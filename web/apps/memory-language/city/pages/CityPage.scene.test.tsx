@@ -59,6 +59,14 @@ function renderCity(chamber = 'city-hash-market') {
 }
 
 describe('the city scene', () => {
+  it('shows a status without mounting the renderer when WebGL is unavailable', () => {
+    vi.mocked(HTMLCanvasElement.prototype.getContext).mockReturnValue(null);
+    renderCity();
+    expect(screen.getByRole('status').textContent).toContain('3D is unavailable');
+    expect(screen.queryByRole('alert')).toBeNull();
+    expect(screen.queryByTestId('canvas')).toBeNull();
+  });
+
   it('keeps the guide when the renderer fails and tries again in the next district', () => {
     vi.spyOn(console, 'error').mockImplementation(() => {});
     scene.failRenderer = true;

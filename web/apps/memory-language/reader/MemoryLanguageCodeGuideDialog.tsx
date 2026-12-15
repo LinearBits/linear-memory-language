@@ -1,12 +1,10 @@
+import { useReaderWindow } from './useReaderWindow';
 import { ReaderWindowControls } from './ReaderWindowControls';
-import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { MEMORY_LANGUAGE_CIPHER_ART } from '@/content/_generated/memoryLanguageCipherArt';
 import { PROGRAMMING_LANGUAGES, PROGRAMMING_LANGUAGE_LABELS } from '@/lib/programmingLanguage';
-import { isEditableTarget } from '@/lib/utils/keyboard';
 import { keepFocusWhenDisabled } from '@/lib/utils/keepFocusWhenDisabled';
-import { useBodyScrollLock } from '@/lib/utils/useBodyScrollLock';
-import { useFocusTrap } from '@/lib/utils/useFocusTrap';
 import { ContentMark } from '@/components/shared/ContentMark';
 import {
   MEMORY_LANGUAGE_CODE_GUIDE_CHAPTERS,
@@ -119,8 +117,6 @@ export function MemoryLanguageCodeGuideDialog({ onClose }: Readonly<{ onClose: (
   const titleId = useId();
   const panelId = useId();
   const panelRef = useRef<HTMLDivElement>(null);
-  const scrimRef = useRef<HTMLDivElement>(null);
-  const dockRef = useRef<HTMLButtonElement>(null);
   const spreadRef = useRef<HTMLDivElement>(null);
   const focusAfterTurn = useRef(false);
   const [index, setIndex] = useState(0);
@@ -142,11 +138,15 @@ export function MemoryLanguageCodeGuideDialog({ onClose }: Readonly<{ onClose: (
   );
   const step = useCallback((delta: number) => changeSpread(index + delta), [changeSpread, index]);
 
-  useFocusTrap(!minimized, panelRef, {
-    onEscape: onClose,
+  const { scrimRef, dockRef, minimize, expand } = useReaderWindow({
+    panelRef,
+    onClose,
+    minimized,
+    setMinimized,
+    step,
     initialFocusSelector: '[data-mlcg-close]',
+    extraArrowOwners: '[role="region"], [role="group"]',
   });
-  useBodyScrollLock(!minimized);
 
   useLayoutEffect(() => {
     if (spreadRef.current) spreadRef.current.scrollTop = 0;
@@ -157,44 +157,6 @@ export function MemoryLanguageCodeGuideDialog({ onClose }: Readonly<{ onClose: (
         ?.focus({ preventScroll: true });
     }
   }, [index]);
-
-  useLayoutEffect(() => {
-    const scrim = scrimRef.current;
-    if (!scrim) return;
-    if (minimized) scrim.setAttribute('inert', '');
-    else scrim.removeAttribute('inert');
-  }, [minimized]);
-
-  useEffect(() => {
-    if (minimized) dockRef.current?.focus({ preventScroll: true });
-  }, [minimized]);
-
-  useEffect(() => {
-    if (minimized) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
-      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
-      if (isEditableTarget(event.target) || event.isComposing) return;
-      if (
-        event.target instanceof Element &&
-        event.target.closest('[role="region"], [role="group"], [role="radiogroup"]')
-      ) {
-        return;
-      }
-      const focusedModal =
-        document.activeElement instanceof Element
-          ? document.activeElement.closest('[aria-modal="true"]')
-          : null;
-      if (focusedModal && focusedModal !== panelRef.current) return;
-      event.preventDefault();
-      // One spread per press: a held key would flip spreads (and their
-      // eager images) at key-repeat speed.
-      if (event.repeat) return;
-      step(event.key === 'ArrowRight' ? 1 : -1);
-    };
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, [minimized, step]);
 
   if (typeof document === 'undefined') return null;
 
@@ -216,7 +178,7 @@ export function MemoryLanguageCodeGuideDialog({ onClose }: Readonly<{ onClose: (
             className="mlqd-dock-open"
             aria-expanded={false}
             aria-controls={panelId}
-            onClick={() => setMinimized(false)}
+            onClick={expand}
           >
             <span className="mlqd-dock-title">Code ↔ picture guide</span>
             <span className="mlqd-score">
@@ -263,7 +225,7 @@ export function MemoryLanguageCodeGuideDialog({ onClose }: Readonly<{ onClose: (
               <ReaderWindowControls
                 panel="code guide"
                 panelId={panelId}
-                onMinimize={() => setMinimized(true)}
+                onMinimize={minimize}
                 onClose={onClose}
               />
             </div>

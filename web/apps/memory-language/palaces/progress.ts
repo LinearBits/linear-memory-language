@@ -4,13 +4,16 @@ import {
   readAccountLocalItem,
 } from '@/lib/persistence/moduleState';
 import { subscribeAccountSession } from '@/lib/session/accountSession';
+import { mergeAccountProgress } from '../chrome/mergeAccountProgress';
 import type { PalaceDefinition } from './palaces';
 import { parseCompletedSceneIds } from './game/roomState';
 
 const PALACES_CLOUD_EXTENSION = 'erp-palaces';
 const PREFIX = 'lb.erp.palaces.';
 const LAST_PALACE_KEY = `${PREFIX}last-palace`;
-const stateStore = createModuleStateStore(PALACES_CLOUD_EXTENSION, { localPrefix: PREFIX });
+const stateStore = createModuleStateStore(PALACES_CLOUD_EXTENSION, {
+  localPrefix: PREFIX,
+});
 
 export const progressKey = (palaceId: string) => `${PREFIX}progress.${palaceId}`;
 
@@ -89,18 +92,12 @@ export function subscribeSceneHydration(
       typeof remote === 'string' ? remote : JSON.stringify(remote),
       sceneIdsOf(palace),
     );
-    if (validRemote.size === 0) return;
-    const local = readCompletedScenes(palace, accountId);
-    const merged = new Set([...local, ...validRemote]);
-    if (merged.size === local.size) return;
-    try {
-      window.localStorage.setItem(
-        accountLocalKey(progressKey(palace.id), accountId),
-        JSON.stringify(Array.from(merged)),
-      );
+    if (
+      mergeAccountProgress(accountId, progressKey(palace.id), validRemote, (account) =>
+        readCompletedScenes(palace, account),
+      )
+    ) {
       onHydrated();
-    } catch {
-      // Ignore private mode storage errors.
     }
   });
 }

@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { PALACES } from './palaces';
 import {
   progressKey,
@@ -8,8 +8,24 @@ import {
   readPalaceProgress,
   rememberLastPalace,
   sceneIdsOf,
+  subscribeSceneHydration,
   writeCompletedScenes,
 } from './progress';
+
+const cloud = vi.hoisted(() => ({
+  arrive: (_remote: unknown, _account: string): void => undefined,
+}));
+
+vi.mock('@/lib/persistence/moduleState', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/lib/persistence/moduleState')>()),
+  createModuleStateStore: () => ({
+    scheduleWrite: vi.fn(),
+    hydrate: (_key: string, applyRemote: typeof cloud.arrive) => {
+      cloud.arrive = applyRemote;
+      return () => undefined;
+    },
+  }),
+}));
 
 const palace = PALACES[0]!;
 
@@ -54,4 +70,18 @@ describe('palace progress storage', () => {
       expect(ids).toHaveLength(candidate.sceneCount);
     }
   });
+});
+
+it('hydrates valid scenes only for the account that requested them', () => {
+  window.localStorage.clear();
+  const [first, second] = sceneIdsOf(palace);
+  const refreshed = vi.fn();
+  const stop = subscribeSceneHydration(palace, refreshed);
+  cloud.arrive([first, first, 'unknown-scene'], 'one');
+  cloud.arrive(JSON.stringify([first]), 'one');
+  cloud.arrive([second], 'two');
+  expect([...readCompletedScenes(palace, 'one')]).toEqual([first]);
+  expect([...readCompletedScenes(palace, 'two')]).toEqual([second]);
+  expect(refreshed).toHaveBeenCalledTimes(2);
+  stop();
 });

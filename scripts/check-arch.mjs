@@ -93,6 +93,8 @@ function targetLayer(fromFile, spec) {
   if (spec.startsWith('@memory/')) return spec.slice('@memory/'.length).split('/')[0];
   if (!spec.startsWith('.')) return null;
   const resolved = path.resolve(path.dirname(fromFile), spec);
+  // The public scene host ships with the standalone city, including detached exports.
+  if (resolved === path.join(ROOT_DIR, 'city/src/RoomSceneHost')) return 'city';
   if (!inside(APP_DIR, resolved)) return 'outside';
   const [first] = path.relative(APP_DIR, resolved).split(path.sep);
   return first;

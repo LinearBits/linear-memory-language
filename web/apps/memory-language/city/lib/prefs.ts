@@ -6,6 +6,8 @@ import {
 import { subscribeAccountSession } from '@/lib/session/accountSession';
 import { subscribeMemoryRoomCacheInvalidation } from '@/platform/api/memoryRoomsApi';
 
+import { mergeAccountProgress } from '../../chrome/mergeAccountProgress';
+
 const BIG_O_CITY_CLOUD_EXTENSION = 'erp-big-o-city';
 const GUIDE_KEY = 'lb.erp.big-o-city.guide';
 const VISITED_KEY = 'lb.erp.big-o-city.visited';
@@ -180,7 +182,10 @@ export function toggleBookmarkedRoom(roomId: string): boolean {
   else next.delete(clean);
   writeStringSet(BOOKMARKS_KEY, next);
   const times = readBookmarkTimes();
-  writeBookmarkTimes({ ...times, [clean]: Math.max(Date.now(), (times[clean] ?? 0) + 1) });
+  writeBookmarkTimes({
+    ...times,
+    [clean]: Math.max(Date.now(), (times[clean] ?? 0) + 1),
+  });
   syncBigOCityCloud();
   return added;
 }
@@ -196,19 +201,23 @@ export function subscribeBigOCityCloudHydration(onHydrated?: () => void): () => 
     let changed = false;
     let cloudBehind = false;
     if (Array.isArray(remote.visited)) {
-      const local = readStringSet(VISITED_KEY, accountId);
-      const merged = new Set([
-        ...local,
-        ...remote.visited.filter((v): v is string => typeof v === 'string'),
-      ]);
-      if (merged.size !== local.size) {
-        writeStringSet(VISITED_KEY, merged, accountId);
-        changed = true;
-      }
+      const visited = new Set(
+        remote.visited.filter((v): v is string => typeof v === 'string' && v.trim() !== ''),
+      );
+      changed = mergeAccountProgress(
+        accountId,
+        VISITED_KEY,
+        visited,
+        (account) => readStringSet(VISITED_KEY, account),
+        MAX_STORED,
+      );
     }
     if (Array.isArray(remote.bookmarks)) {
       const merged = mergeBookmarks(
-        { rooms: readStringSet(BOOKMARKS_KEY, accountId), times: readBookmarkTimes(accountId) },
+        {
+          rooms: readStringSet(BOOKMARKS_KEY, accountId),
+          times: readBookmarkTimes(accountId),
+        },
         {
           rooms: new Set(remote.bookmarks.filter((v): v is string => typeof v === 'string')),
           times: toBookmarkTimes(remote.bookmarkTimes),

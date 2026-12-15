@@ -1,9 +1,7 @@
+import { useReaderWindow } from './useReaderWindow';
 import { ReaderWindowControls } from './ReaderWindowControls';
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { isEditableTarget } from '@/lib/utils/keyboard';
-import { useBodyScrollLock } from '@/lib/utils/useBodyScrollLock';
-import { useFocusTrap } from '@/lib/utils/useFocusTrap';
 import { usePersonalizationAccess } from '@/hooks/usePersonalizationAccess';
 import {
   EMPTY_QUIZ_ANSWER,
@@ -117,9 +115,6 @@ function MemoryLanguageQuizSession({
   const titleId = useId();
   const panelId = useId();
   const panelRef = useRef<HTMLDivElement>(null);
-  const scrimRef = useRef<HTMLDivElement>(null);
-  const dockOpenRef = useRef<HTMLButtonElement>(null);
-  const restoreContentFocus = useRef(false);
   const focusAfterTurn = useRef(false);
   const progress = quiz.useMemoryLanguageQuizProgress();
   const canPersist = access.canMark && !access.pending && !access.accountBlocked;
@@ -276,75 +271,20 @@ function MemoryLanguageQuizSession({
     }));
   }, []);
 
-  useFocusTrap(!minimized, panelRef, {
-    onEscape: onClose,
+  const {
+    scrimRef,
+    dockRef: dockOpenRef,
+    minimize,
+    expand,
+  } = useReaderWindow({
+    panelRef,
+    onClose,
+    minimized,
+    setMinimized,
+    step,
     initialFocusSelector: '[data-mlqd-close]',
+    expandedFocusSelector: '.mlbible-answer-panel h4, .mlqd-finale h3',
   });
-  useBodyScrollLock(!minimized);
-
-  // The trap releases first and returns focus to the page. This effect runs
-  // after it, so minimize lands on the corner card and expand lands back in
-  // the spread instead of on the close button.
-  useEffect(() => {
-    if (minimized) {
-      dockOpenRef.current?.focus({ preventScroll: true });
-      return;
-    }
-    if (!restoreContentFocus.current) return;
-    restoreContentFocus.current = false;
-    panelRef.current
-      ?.querySelector<HTMLElement>('.mlbible-answer-panel h4, .mlqd-finale h3')
-      ?.focus({ preventScroll: true });
-  }, [minimized]);
-
-  useLayoutEffect(() => {
-    const scrim = scrimRef.current;
-    if (!scrim) return;
-    if (minimized) scrim.setAttribute('inert', '');
-    else scrim.removeAttribute('inert');
-  }, [minimized]);
-
-  const minimize = useCallback(() => setMinimized(true), []);
-  const expand = useCallback(() => {
-    restoreContentFocus.current = true;
-    setMinimized(false);
-  }, []);
-
-  // Arrow keys turn the spread — the book affordance. While the dialog is
-  // open it owns bare arrows and consumes them (preventDefault), so a host's
-  // own arrow pagers — the studio catalog pager, the room-to-room pager —
-  // stay still underneath it. Composite widgets and editable targets keep
-  // their own keys, the same exceptions those pagers make.
-  useEffect(() => {
-    if (minimized) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
-      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
-      if (isEditableTarget(event.target) || event.isComposing) return;
-      // A sheet opened from here (the Pro upgrade behind "Save your
-      // progress") owns its arrows while it holds focus.
-      const focusedModal =
-        document.activeElement instanceof Element
-          ? document.activeElement.closest('[aria-modal="true"]')
-          : null;
-      if (focusedModal && focusedModal !== panelRef.current) return;
-      if (
-        event.target instanceof HTMLElement &&
-        event.target.closest(
-          '[role="slider"], [role="tablist"], [role="radiogroup"], [role="listbox"], [role="menu"], [role="spinbutton"]',
-        )
-      ) {
-        return;
-      }
-      event.preventDefault();
-      // One spread per press. A held key would turn ~30 spreads a second, and
-      // each turn mounts two eager scene sheets and preloads two more.
-      if (event.repeat) return;
-      step(event.key === 'ArrowRight' ? 1 : -1);
-    };
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, [minimized, step]);
 
   // Warm the next spread's scenes while the current one is being read.
   useEffect(() => {

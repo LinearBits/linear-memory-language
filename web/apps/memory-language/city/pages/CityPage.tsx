@@ -1,4 +1,4 @@
-import { Component, useEffect, useState, useSyncExternalStore, type ReactNode } from 'react';
+import { useEffect, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { Building2, ChevronLeft, ChevronRight, PanelRightClose, PanelRightOpen } from 'lucide-react';
 import { Btn, chromeText, cn, INPUT_CLS } from '@linearbits/sdk/ui';
 import { BIG_O_CITY_KIT_ROOMS } from '@linearbits/rooms-3d/kitRooms';
@@ -14,6 +14,7 @@ import { Page } from '@memory/chrome/Page';
 import { useKeys } from '@memory/chrome/useKeys';
 import { useQueryParam } from '@memory/chrome/useQueryParam';
 import { readGuideOpen, writeGuideOpen } from '../lib/prefs';
+import { RoomSceneHost } from '../../../../../city/src/RoomSceneHost';
 import { DistrictGuide, routeNumber } from '../components/DistrictGuide';
 
 const CITY_ROOMS: RoomSceneRooms = { kits: BIG_O_CITY_KIT_ROOMS };
@@ -58,35 +59,6 @@ function useSceneShown(element: HTMLElement | null): boolean {
   return pageVisible && onScreen;
 }
 
-function supportsWebGL(): boolean {
-  try {
-    const canvas = document.createElement('canvas');
-    const context = canvas.getContext('webgl2') ?? canvas.getContext('webgl');
-    context?.getExtension('WEBGL_lose_context')?.loseContext();
-    return Boolean(context);
-  } catch {
-    return false;
-  }
-}
-
-class SceneBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
-  override state = { failed: false };
-
-  static getDerivedStateFromError(): { failed: boolean } {
-    return { failed: true };
-  }
-
-  override render(): ReactNode {
-    return this.state.failed ? (
-      <SceneNotice role="alert">
-        This device could not draw the 3D room. {GUIDE_FALLBACK}
-      </SceneNotice>
-    ) : (
-      this.props.children
-    );
-  }
-}
-
 function SceneNotice({
   role,
   children,
@@ -110,7 +82,6 @@ function SceneNotice({
 /** `/learn/memory/city`: the 3D city, one district at a time (`?chamber=<district id>`). */
 export default function CityPage() {
   const [chamber, setChamber] = useQueryParam('chamber', '');
-  const [webgl] = useState(supportsWebGL);
   const [guideOpen, setGuideOpen] = useState(readGuideOpen);
   const [sceneHost, setSceneHost] = useState<HTMLElement | null>(null);
   const sceneShown = useSceneShown(sceneHost);
@@ -194,22 +165,28 @@ export default function CityPage() {
           style={{ backgroundColor: city.atmosphere.background }}
           aria-label={`3D view of ${room.title}`}
         >
-          {webgl ? (
-            <SceneBoundary key={room.id}>
-              <RoomScene
-                room={room}
-                palace={city}
-                rooms={CITY_ROOMS}
-                active={sceneShown}
-                classNames={SCENE_CLASSES}
-                rendererFallback={GUIDE_FALLBACK}
-              />
-            </SceneBoundary>
-          ) : (
-            <SceneNotice role="status">
-              3D is unavailable on this device. {GUIDE_FALLBACK}
-            </SceneNotice>
-          )}
+          <RoomSceneHost
+            roomId={room.id}
+            failure={
+              <SceneNotice role="alert">
+                This device could not draw the 3D room. {GUIDE_FALLBACK}
+              </SceneNotice>
+            }
+            unavailable={
+              <SceneNotice role="status">
+                3D is unavailable on this device. {GUIDE_FALLBACK}
+              </SceneNotice>
+            }
+          >
+            <RoomScene
+              room={room}
+              palace={city}
+              rooms={CITY_ROOMS}
+              active={sceneShown}
+              classNames={SCENE_CLASSES}
+              rendererFallback={GUIDE_FALLBACK}
+            />
+          </RoomSceneHost>
         </section>
         {guideOpen && (
           <DistrictGuide
