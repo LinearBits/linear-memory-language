@@ -1,0 +1,65 @@
+{
+  "id": "prep-trees-print-vertical",
+  "setting": "stairwell-landing",
+  "kit": "gigabyte",
+  "settingLine": "Timber stairwell with an exact five-node vertical-order board and four column trays.",
+  "anchor": {
+    "owner": "gigabyte",
+    "beacon": null,
+    "performer": null,
+    "action": "Gigabyte groups the nodes by horizontal offset and reads four columns from left to right.",
+    "face": "Hunger-joy — mouth wide open in a grin, eyes crescent, belly forward, claws spread at the landing, rings spreading."
+  },
+  "support": [
+    {
+      "owner": null,
+      "beacon": null,
+      "performer": "bruno",
+      "doing": "at full height on the middle landing, boot on the first tread, palm flat on the rail, facing up the well — the room's depth unit",
+      "face": "Measuring stillness — chin lifted, spine straight, mouth closed, gaze running up the well, palm flat on the rail"
+    }
+  ],
+  "cast": [
+    "bruno",
+    "dex"
+  ],
+  "witness": {
+    "human": "dex",
+    "doing": "one pace in on the side wall under the first flight, beside the column hooks, an empty pouch in one hand",
+    "face": "Sheepish oops — shoulders to ears, half-smile, head turned down at the pebbles landing in a pouch he never filled"
+  },
+  "null_marker": null,
+  "data": "Tree [3,9,20,null,null,15,7] → columns [9], [3,15], [20], [7].",
+  "modifiers": [],
+  "props": [],
+  "turn": "Each node carries its column.",
+  "oddity": "Pebbles his ring shakes from the niches drift sideways through the air and drop themselves into the pouch one hook left or right.",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "subtle",
+    "light": "a single lamp under the first flight pooling on the column hooks, the upper well left dim",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "Walk depth-first and a column's values come back in the wrong top-to-bottom order.",
+  "probe": {
+    "room": "stairwell with tree 3 / 9,20 / 15,7 and four column guides",
+    "who": "a teal lizard mid-landing with rings in the floor, a big man measuring the well, a wizard boy at the hooks",
+    "impossible": "node 15 drifting into the same column tray as root 3",
+    "means": "BFS carrying a column offset — left is col-1, right is col+1; append into cols[col]; emit min..max"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/stairwell-landing/gigabyte/prep-trees-print-vertical/variants/room-extended.png",
+      "sha256": "3a43c126e931c9bc169022c06babae4cc08f80f79efcdcd3c23f1417ce2afec1",
+      "bytes": 2408649,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/trees/prep-trees-print-vertical/extended.0044b767e38b.webp",
+      "optimizedSha256": "0044b767e38b461c34becda9fb145c4d30f7bec0aa6507e715ba9f66d67020bc"
+    }
+  ]
+}

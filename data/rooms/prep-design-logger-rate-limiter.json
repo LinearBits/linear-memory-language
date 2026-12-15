@@ -1,0 +1,52 @@
+{
+  "id": "prep-design-logger-rate-limiter",
+  "setting": "workshop-bench",
+  "kit": "open-machine",
+  "settingLine": "A deep, walkable design workshop holds a per-message time register and print gates inside one open bench machine.",
+  "anchor": {
+    "owner": null,
+    "beacon": "open-machine",
+    "performer": "ness",
+    "action": "Ness, the dark-curled teen detective in a black jacket and gold badge, presses fixed gate controls inside the open machine and studies the refused chips.",
+    "face": "Ness studies the refused chips while the last-print stamp stays put."
+  },
+  "support": [],
+  "cast": [
+    "ness"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "staged input: {   \"ops\": [     {\"ts\": 1, \"msg\": \"foo\"},     {\"ts\": 5, \"msg\": \"bar\"},     {\"ts\": 8, \"msg\": \"foo\"},     {\"ts\": 9, \"msg\": \"foo\"}   ] }; output: true, true, false, false.",
+  "modifiers": [],
+  "props": [],
+  "turn": "Refused chip leaves timestamp unchanged",
+  "oddity": "The per-key register remains f → 1, b → 5 after both refusals; f's next allowed time is 11. Rejected calls do not move the last-printed stamp.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "subtle",
+    "light": "One task lamp lights the actor and changing miniature state across a deep, walkable workshop.",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(1) average per message"
+  },
+  "trap": "Keep every message ever printed in a queue and sweep the old ones on every call.",
+  "probe": {
+    "room": "the deep design workshop with its per-message time register and print gates",
+    "who": "Ness, the dark-curled teen detective in a black jacket and gold badge, presses fixed gate controls inside the open machine and studies the refused chips.",
+    "impossible": "The per-key register remains f → 1, b → 5 after both refusals; f's next allowed time is 11. Rejected calls do not move the last-printed stamp.",
+    "means": "store each message's next-allowed time; print and re-stamp it ten later, otherwise refuse"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-visual-cue",
+      "sourcePath": "art/rooms/problems/workshop-bench/open-machine/prep-design-logger-rate-limiter/variants/room-grammar-v2-15-review.png",
+      "sha256": "3782f39f3aa18a1f7afb0b54284df4d233a005fb2a8a3b3e306c1fe3cb510d3d",
+      "bytes": 2306078,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/design/logger-rate-limiter/visual-cue.62df6567b816.webp",
+      "optimizedSha256": "62df6567b8162fd3ac3226c10b36d43bdc06bafa55fdb45add52c2ee56b7fbf6"
+    }
+  ]
+}

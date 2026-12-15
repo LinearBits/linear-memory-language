@@ -1,0 +1,65 @@
+{
+  "id": "prep-math-fizzbuzz",
+  "setting": "compositor-bench",
+  "kit": "chalk-pair",
+  "settingLine": "A print shop has one five-cell output board and two performers.",
+  "anchor": {
+    "owner": null,
+    "beacon": "chalk-pair",
+    "performer": "bruno",
+    "action": "The instructor points along the five finished cells while a tortoise marks the fifth as Buzz.",
+    "face": "Transformation wonder: eyes and mouth round, brows high, both arms lifted, chalk mid-air at the board, weight on the toes."
+  },
+  "support": [
+    {
+      "owner": "buffer",
+      "beacon": null,
+      "performer": null,
+      "doing": "laying the finished word tiles onto the flat output tray one at a time, a trail of tile footprints behind him",
+      "face": "Unbothered serenity: half-lidded eyes, tiny smile, deliberate hands setting each tile perfectly straight"
+    }
+  ],
+  "cast": [
+    "bruno",
+    "leo"
+  ],
+  "witness": {
+    "human": "leo",
+    "doing": "two paces in on the side wall, a chalk stub in his fist, body squared to the board",
+    "face": "Shy wonder gone wide: brows up at the centre, lids wide, mouth open, chin drawn back, weight on his heels, eyes on the shoving fifteen"
+  },
+  "null_marker": null,
+  "data": "The board reads n=5 and output [1,2,Fizz,4,Buzz].",
+  "modifiers": [],
+  "props": [],
+  "turn": "Fifteen must be tested first.",
+  "oddity": "The chalked fifteen climbs off the board and shoulders the three and the five back into the dust, taking the first test itself.",
+  "tone": {
+    "register": "comic chaos",
+    "intensity": "theatrical",
+    "light": "Warm even wash raking from beside the doorway, chalk dust hanging in the air, a tile tray toppling behind.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "Testing %3 and %5 first, so every multiple of fifteen prints Fizz and FizzBuzz never appears.",
+  "probe": {
+    "room": "the print shop with a five-cell classification board",
+    "who": "a big bearded man chalking an arrow from a slug pile to a word tile, a tortoise laying the finished tiles",
+    "impossible": "the third number becoming Fizz and fifth becoming Buzz as the cells are filled",
+    "means": "map each number by a closed-form rule, checking %15 before %3 and %5, else emit the number itself"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/compositor-bench/chalk-pair/prep-math-fizzbuzz/variants/room-extended.png",
+      "sha256": "210c7bbe84915682ff6ef5fd1bcadf8872ed1b9a40a295bcd212a24b983a8889",
+      "bytes": 2658521,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/math/fizzbuzz/extended.7ab6b321c392.webp",
+      "optimizedSha256": "7ab6b321c392b571e30931a30a46840f09d203d8a4ef60d996d8dd3d66110757"
+    }
+  ]
+}

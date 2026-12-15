@@ -1,0 +1,57 @@
+{
+  "id": "prep-streams-io-reverse-content-of-file-in-place",
+  "setting": "pantry-run",
+  "kit": "long-arms",
+  "settingLine": "Warm pantry workbench with one physical file page showing its five bytes before and after reversal.",
+  "anchor": {
+    "owner": null,
+    "beacon": "long-arms",
+    "performer": "tya",
+    "action": "Tya swaps h with o and e with l on the single page while Bruno checks that the center l stays put.",
+    "face": "Focused on the active worked-example state, with hands and gaze directed toward the next verified step."
+  },
+  "support": [],
+  "cast": [
+    "tya",
+    "bruno"
+  ],
+  "witness": {
+    "human": "bruno",
+    "doing": "Tya swaps h with o and e with l on the single page while Bruno checks that the center l stays put.",
+    "face": "Attentive reaction directed toward the checked output."
+  },
+  "null_marker": null,
+  "data": "The same file page reads hello before and olleh after swapping outer then inner byte pairs.",
+  "modifiers": [],
+  "props": [],
+  "turn": "Swap the ends, step inward.",
+  "oddity": "Blue outer and red inner crossing arrows reverse the five-letter byte row without creating a second file.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "medium",
+    "light": "Warm room light with the input, active state, and output legible at thumbnail scale.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(file size)"
+  },
+  "trap": "Write the reversed bytes into a second file — the in-place swap never needed the copy.",
+  "probe": {
+    "room": "Warm pantry workbench with one physical file page showing its five bytes before and after reversal.",
+    "who": "Tya swaps h with o and e with l on the single page while Bruno checks that the center l stays put.",
+    "impossible": "Blue outer and red inner crossing arrows reverse the five-letter byte row without creating a second file.",
+    "means": "reverse the byte slice with two converging indices, then write the reversed bytes back to the same path"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/pantry-run/long-arms/prep-streams-io-reverse-content-of-file-in-place/variants/room-extended.png",
+      "sha256": "47d56ae50bd953e810fd94eb1c0cad95b12a4503b9ba3068359dd2ddbb5e5c32",
+      "bytes": 2663659,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/streams-io/reverse-file-in-place/extended.18e0a48d6e38.webp",
+      "optimizedSha256": "18e0a48d6e38e7ad5f08735d7add8483b277367ececcd5373a3e84578f7bdfea"
+    }
+  ]
+}

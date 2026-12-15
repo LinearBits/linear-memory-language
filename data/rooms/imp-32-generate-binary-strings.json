@@ -1,0 +1,74 @@
+{
+  "id": "imp-32-generate-binary-strings",
+  "setting": "gear-machine",
+  "kit": "badger",
+  "settingLine": "Clock-tower works: exposed meshed gears above, each driving two smaller ones, a branching tunnel dug in the floor beneath.",
+  "anchor": {
+    "owner": "badger",
+    "beacon": null,
+    "performer": null,
+    "action": "Tunneling a three-choice-level decision tree, choosing 0 or 1 at each level; eight unheld finished baskets stand at the ends.",
+    "face": "determination: brows down and in, lids narrowed, lower lip over set jaw, head low, shoulders forward, weight on the front paw"
+  },
+  "support": [
+    {
+      "owner": "buffer",
+      "beacon": null,
+      "performer": null,
+      "doing": "kneeling at the nearest finished tunnel end, laying the two tiles of one basket flat in arrival order, tile footprints behind him",
+      "face": "unbothered serenity: half-lidded eyes, tiny smile, deliberate hands laying one tile straight"
+    }
+  ],
+  "cast": [
+    "leo"
+  ],
+  "witness": {
+    "human": "leo",
+    "doing": "mid-depth beside the works, glasses slid down, head and shoulders tipped toward the tunnel splitting itself in two",
+    "face": "caught thinking: brows up, mouth flattened, finger to chin, head and shoulders tipped toward the doubling tunnel, weight rocked back"
+  },
+  "null_marker": null,
+  "data": "n = 3 slots, each taking 0 or 1. Eight strings: 000,001,010,011,100,101,110,111.",
+  "modifiers": [],
+  "props": [],
+  "turn": "two branches, zero or one",
+  "oddity": "Each swing splits Badger's tunnel into two identical tunnels; the tile in his paw becomes a 0 in one and a 1 in the other.",
+  "tone": {
+    "register": "hushed wonder",
+    "intensity": "theatrical",
+    "light": "cool dimness in the tower, Badger's headlamp the single warm source under the still, unlit gears",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(n * 2^n)"
+  },
+  "trap": null,
+  "probe": {
+    "room": "the clock-tower works with meshed gears above a branching tunnel in the floor",
+    "who": "a miner badger tunneling below the works, a tortoise laying out a finished pair of tiles, a small boy in glasses watching",
+    "impossible": "one tunnel splitting into two identical tunnels at every swing, the same tile reading 0 in one and 1 in the other",
+    "means": "append 0, recurse; append 1, recurse; record the path when its length reaches n — two calls per frame, nothing else"
+  },
+  "images": [
+    {
+      "role": "parent",
+      "roomId": "problem",
+      "sourcePath": "art/rooms/problems/gear-machine/badger/imp-32-generate-binary-strings/room.png",
+      "sha256": "d4ce167963b07f1e46d49a67cdf895bc0c1b761175c22c875e36cdb673719e1f",
+      "bytes": 1511819,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/backtracking/binary-strings.103dfc6c7808.webp",
+      "optimizedSha256": "103dfc6c780830eb83d499f34646e0081125a6e5e8a2b7c3ed55f0c0ac2e4029"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/gear-machine/badger/imp-32-generate-binary-strings/variants/room-extended.png",
+      "sha256": "c1858cd02fda019f85eb77b188bda29ae79982ed2bbe0ace773a65f3cef01337",
+      "bytes": 1540170,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/backtracking/binary-strings/extended.ea8d687d82a3.webp",
+      "optimizedSha256": "ea8d687d82a33d3b397c95690362653dd7c7af384ea516b6a5a48a3a0bbfee6c"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "id": "prep-hash-maps-remove-duplicate-contacts",
+  "setting": "key-cabinet",
+  "kit": "family-table",
+  "settingLine": "Mailroom hall: pegboard of email tags with pouches; two unlike tables butted at a seam on the floor, a third apart.",
+  "anchor": {
+    "owner": null,
+    "beacon": "family-table",
+    "performer": "bruno",
+    "action": "Bruno joins the ID1/ID2 family through b@x and ID3/ID4 through c@x, then displays only canonical contacts ID2 and ID4.",
+    "face": "Protective frown: brows down, mouth pressed tight, stance widened, weight dropped, chest turned to the cord hauling under his hands."
+  },
+  "support": [],
+  "cast": [
+    "bruno"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "Contacts ID1:[a@x,b@x], ID2:[b@x], ID3:[c@x], ID4:[c@x,d@x]. Shared b@x unions 1 with 2, shared c@x unions 3 with 4. Two canonical output contacts are ID2:[b@x] and ID4:[c@x,d@x].",
+  "modifiers": [],
+  "props": [
+    {
+      "id": "map-bare-tag-vs-keyed-tag",
+      "where": "MAP: email tag with a pouch of owner pebbles beneath — email_owner"
+    },
+    {
+      "id": "output-bench",
+      "where": "a low bench at the light end with one representative mug per finished family, in arrival order"
+    }
+  ],
+  "turn": "One shared email, one family",
+  "oddity": "Only the two shared-email cords tighten: b@x draws tables 1 and 2 together, and c@x draws tables 3 and 4 together.",
+  "tone": {
+    "register": "warm triumph",
+    "intensity": "medium",
+    "light": "Golden wash from a high mailroom skylight over the joined tables, dust motes, warm wood.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n·e·log n)"
+  },
+  "trap": "Compare every pair of contacts for a shared email.",
+  "probe": {
+    "room": "the mailroom hall with tables butted at a seam",
+    "who": "a bald bearded strongman, a hand flat on each of two tables",
+    "impossible": "an email tag's cord hauling the two tables together",
+    "means": "email seen before → union(contact, owner); else claim it; emit one contact per root"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/key-cabinet/family-table/prep-hash-maps-remove-duplicate-contacts/variants/room-extended.png",
+      "sha256": "f1d4e56b3a199a4ea5c428edbf8a384a29e90e0a9d544a89d1a0f1c291c93cd7",
+      "bytes": 2493153,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/hash-maps/remove-duplicate-contacts/extended.18d1bee3045b.webp",
+      "optimizedSha256": "18d1bee3045b0563e93f021db28f8ab54920c82dfe496d237b4ecc8c12bb0313"
+    }
+  ]
+}

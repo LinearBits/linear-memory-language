@@ -1,0 +1,76 @@
+{
+  "id": "imp-0-01-bfs-shortest-reach",
+  "setting": "partition-maze",
+  "kit": "gigabyte",
+  "settingLine": "Clipped hedge maze laid over a garden's graph plan, one gate, paving chips at every junction.",
+  "anchor": {
+    "owner": "gigabyte",
+    "beacon": null,
+    "performer": null,
+    "action": "Just landed beside source 0; a BFS ripple reaches peers 1 and 2 together, then 3, then 4, while isolated 5 stays dark.",
+    "face": "Hunger-joy — mouth wide open in a grin, eyes crescent, belly forward, claws spread at the landing, rings spreading."
+  },
+  "support": [],
+  "cast": [
+    "h"
+  ],
+  "witness": {
+    "human": "h",
+    "doing": "one pace inside the gate on the side wall, a coil of garden twine over his shoulder, chest turned to the rising stones",
+    "face": "Measured double-take — brows up, mouth closed, head and chest turned to the stones climbing out of the floor, one hand paused on the twine"
+  },
+  "null_marker": null,
+  "data": "Room data: six nodes 0..5, start 0, exactly five undirected edges 0–1, 0–2, 1–3, 2–3, 3–4; node 5 isolated. Distance chips for nodes 1..5 read 6, 6, 12, 18, -1, matching output [6,6,12,18,-1].",
+  "modifiers": [
+    {
+      "name": "visited",
+      "where": "nodes 1 and 2 share the first lit BFS layer, 3 the second, 4 the third, and isolated 5 remains dark"
+    }
+  ],
+  "props": [
+    {
+      "id": "checker-chip-state",
+      "where": "a distance chip beside each non-source node: 1=6, 2=6, 3=12, 4=18, 5=-1"
+    }
+  ],
+  "turn": "each ring costs exactly six",
+  "oddity": "The ripple splits to light 1 and 2 at equal distance 6, then meets again at 3 and stops before isolated 5.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "medium",
+    "light": "Warm even wash raking in beside the gate at forty-five degrees, pollen drifting over the hedge tops.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(V+E)"
+  },
+  "trap": "Re-running a fresh search from every node instead of one queue-driven sweep out from the start.",
+  "probe": {
+    "room": "the clipped hedge maze laid over a garden graph plan",
+    "who": "a teal lizard just landed at the gate, ripple rings running down the corridors",
+    "impossible": "one ripple lights two first-layer nodes together and leaves isolated node 5 entirely dark",
+    "means": "one queue from source 0; each edge adds six, giving [6,6,12,18,-1] for nodes 1..5"
+  },
+  "images": [
+    {
+      "role": "parent",
+      "roomId": "problem",
+      "sourcePath": "art/rooms/problems/partition-maze/gigabyte/imp-0-01-bfs-shortest-reach/room.png",
+      "sha256": "c48e7555e92c54e98dbb71011b41157337a5c66b66670c7d2cd01a377b44b2a8",
+      "bytes": 1709889,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/graphs/imp-0-01-bfs-shortest-reach.a3bed5dda8ba.webp",
+      "optimizedSha256": "a3bed5dda8baafe60f54b5cae40a5bf97a35aa652612f1c30857820c6b4dbacf"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/partition-maze/gigabyte/imp-0-01-bfs-shortest-reach/variants/room-extended.png",
+      "sha256": "1b9459750124026b5a60292e1c490ad0013493e74f14f5171640c5c6d73b9b5c",
+      "bytes": 1796379,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/graphs/imp-0-01-bfs-shortest-reach/extended.b253a24b7b20.webp",
+      "optimizedSha256": "b253a24b7b201ecf97afaea7af5a5aef1fa21c1247c5b93c2f8b0037db42778f"
+    }
+  ]
+}

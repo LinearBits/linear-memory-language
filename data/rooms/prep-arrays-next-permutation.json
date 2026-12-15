@@ -1,0 +1,57 @@
+{
+  "id": "prep-arrays-next-permutation",
+  "setting": "pantry-run",
+  "kit": "long-arms",
+  "settingLine": "Deep tiled locker pantry: one waist-high five-slot jug shelf, a traversable green floor route past it, and a distinct far passage; no window.",
+  "anchor": {
+    "owner": null,
+    "beacon": "long-arms",
+    "performer": "ness",
+    "action": "After the pivot 3 has swapped with its rightmost larger successor 4, Ness places a flat hand on each end of the descending suffix [5,3,2] to reverse it in place.",
+    "face": "brows raised, lips pressed, head and eyes turned toward the right-hand 2, weight square behind the shelf"
+  },
+  "support": [],
+  "cast": [
+    "ness"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "Five small engravings on the lip of the same shelf preserve full input [1,3,5,4,2]. Five live jugs above show the post-swap state [1,4,5,3,2]. Swapping the tail ends 5 and 2 around the stationary 3 gives [1,4,2,3,5].",
+  "modifiers": [
+    {
+      "name": "reversal",
+      "where": "the single three-slot tail section under jugs [5,3,2] turns about in place behind Ness's hands; the fixed prefix [1,4] stays still"
+    }
+  ],
+  "props": [],
+  "turn": "swap the dip, flip tail",
+  "oddity": "The wooden tail section begins to swivel around its center under Ness's palms, carrying only the last three jugs toward ascending order.",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "medium",
+    "light": "one cool overhead lamp deep in the locker pantry, long shadows on the tiled floor, and green moss following one continuous walkable route toward the far passage",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "Generate and sort every permutation to find the next: many differently ordered miniature jug rows recede into the dim boarded-door recess.",
+  "probe": {
+    "room": "the deep tiled locker pantry with one five-jug shelf and a green route to a far passage",
+    "who": "Ness behind the shelf with long straight arms and flat palms on tail jugs 5 and 2",
+    "impossible": "the three-slot tail shelf starts turning around while the first two slots remain fixed",
+    "means": "scan right for pivot 3, swap it with rightmost larger value 4, then reverse suffix [5,3,2] to reach [1,4,2,3,5]"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/pantry-run/long-arms/prep-arrays-next-permutation/variants/room-audit-scene-texture-v1.png",
+      "sha256": "04539bbaf8fef52a9432be586877cd4bff004387825fb4e3c8a5f1ed1e43a932",
+      "bytes": 2110384,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/arrays/next-permutation/extended.6d13abe1b191.webp",
+      "optimizedSha256": "6d13abe1b191040cfffd8eef928b55fab5f67d82ba15541ea7797b4923cd10ed"
+    }
+  ]
+}

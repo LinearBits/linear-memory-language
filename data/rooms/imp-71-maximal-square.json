@@ -1,0 +1,76 @@
+{
+  "id": "imp-71-maximal-square",
+  "setting": "tiled-floor",
+  "kit": "big-head",
+  "settingLine": "Bathhouse floor room: bold checkerboard tiles wall to wall behind wooden skirting, tiled benches, one central drain.",
+  "anchor": {
+    "owner": null,
+    "beacon": "big-head",
+    "performer": "leo",
+    "action": "Bottom-up body — face/head and chest about 50% canonical scale, waist-to-sole lower body exactly three times waist-to-crown upper part and visibly dominant; standing beside the binary board, pointing at the upper-left 1 of the highlighted two-by-two square.",
+    "face": "Calm upward build: brows level, mouth closed, gaze on the next state; weight grounded through one foot at the base or earlier state."
+  },
+  "support": [],
+  "cast": [
+    "leo",
+    "bruno"
+  ],
+  "witness": {
+    "human": "bruno",
+    "doing": "standing beside the board, one hand at his chin while watching the highlighted square",
+    "face": "Curious recognition — brows lifted and gaze on the selected square"
+  },
+  "null_marker": null,
+  "data": "The example four-by-five binary grid has a filled two-by-two block at rows 1-2, columns 2-3; the three neighbouring DP chips each read 1, so the current chip reads side 2 and area 4.",
+  "modifiers": [],
+  "props": [
+    {
+      "id": "checker-chip-state",
+      "where": "each stored side length is a palm-sized chip laid in the floor's own checker pattern"
+    },
+    {
+      "id": "skirting-bounds",
+      "where": "the wooden strip where the padded zero row and column run out at the wall"
+    }
+  ],
+  "turn": "Square side from three neighbours.",
+  "oddity": "A gold border glows around exactly four 1 chips as the area plaque lights to 4.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "medium",
+    "light": "Warm even door-side wash across wet tile; low steam curling; short shadows off every chip.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(m*n)"
+  },
+  "trap": "Test every candidate square by scanning all its cells — cubic work for a value three neighbours already hold.",
+  "probe": {
+    "room": "the bathhouse checkerboard floor with wooden skirting",
+    "who": "the bottom-up performer with compact upper body over long grounded legs pointing at the selected square, with a bearded man watching",
+    "impossible": "a gold border lighting exactly four 1 chips as the area plaque reads 4",
+    "means": "a one grows its side to min of the chips above, left, and diagonal, plus one"
+  },
+  "images": [
+    {
+      "role": "parent",
+      "roomId": "problem",
+      "sourcePath": "art/rooms/problems/tiled-floor/big-head/imp-71-maximal-square/room.png",
+      "sha256": "b0be0c9b4d634a9cc1b810645c0bd6dd0d933073fe981100cf38d3547510997d",
+      "bytes": 1504639,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/dynamic-programming/maximal-square.59756a84d077.webp",
+      "optimizedSha256": "59756a84d07795d946adb60f609f956c50f8eef9ebbc96e2c9c6e2d5a3950405"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/tiled-floor/big-head/imp-71-maximal-square/variants/room-extended.png",
+      "sha256": "7384eef3869c8137cb63b6ed2235b795d2a6c133683d1fc479aefffd95ad7684",
+      "bytes": 1459767,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/dynamic-programming/maximal-square/extended.6f24ec6b5809.webp",
+      "optimizedSha256": "6f24ec6b5809b3fd39447ff5890793b73862de1b74031dd226a9c1b8d60a070a"
+    }
+  ]
+}

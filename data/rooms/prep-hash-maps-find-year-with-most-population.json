@@ -1,0 +1,62 @@
+{
+  "id": "prep-hash-maps-find-year-with-most-population",
+  "setting": "hotel-booking-board",
+  "kit": "booking-board",
+  "settingLine": "Seaside hotel lobby board: three ledges, shallow year grooves, a brass rod, one key hook per row end, no writing.",
+  "anchor": {
+    "owner": null,
+    "beacon": "booking-board",
+    "performer": "tya",
+    "action": "Tya sweeps birth and death-plus-one events, records first peak 1 at 1993, and retains 1993 when the second lifespan also reaches 1.",
+    "face": "Shock: O-mouth, round eyes, whole body twisted toward the rod growing in her hand."
+  },
+  "support": [],
+  "cast": [
+    "tya"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "Two lifespans [1993,1999] and [2000,2010] do not overlap. The delta sweep peaks at population 1 in both spans; the earliest year reaching that peak is 1993.",
+  "modifiers": [
+    {
+      "name": "sorting",
+      "where": "the slats laid along the ledges in start order — sorted(delta.keys()); the loose tray feeding them"
+    }
+  ],
+  "props": [
+    {
+      "id": "board-loose-slat-tray",
+      "where": "a shallow tray of jumbled slats at the door-side depth station, no hand on it, the board beyond holding its slats in order"
+    }
+  ],
+  "turn": "Births add, deaths subtract, peak",
+  "oddity": "Two separate timeline slats brighten one at a time; the earliest peak notch stays fixed at 1993 after the later tie.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "medium",
+    "light": "Warm even wash from a sea-facing window, sleeves-rolled calm, flat shadows, still salt air.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n log n)"
+  },
+  "trap": "For every year count who is alive — one scan of the people per year.",
+  "probe": {
+    "room": "the seaside hotel lobby with the three-ledge board",
+    "who": "a small girl in a pink hoodie sliding the brass rod, a key held out",
+    "impossible": "the rod growing at each slat start and shrinking at each end, a notch at its tallest",
+    "means": "+1 at birth, -1 at death+1; sweep sorted years with a running sum; the peak year"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/hotel-booking-board/booking-board/prep-hash-maps-find-year-with-most-population/variants/room-extended.png",
+      "sha256": "b57096edda748a64ba93e71a5e2766a53b419ff7acf6178d03f00577c178760d",
+      "bytes": 2465529,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/hash-maps/find-year-with-most-population/extended.21518c4cde19.webp",
+      "optimizedSha256": "21518c4cde190945aa9cc5593fe68df51535218df9907b6664d2846bc07ac149"
+    }
+  ]
+}

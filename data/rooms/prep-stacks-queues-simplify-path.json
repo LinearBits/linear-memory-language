@@ -1,0 +1,52 @@
+{
+  "id": "prep-stacks-queues-simplify-path",
+  "setting": "plate-tower",
+  "kit": "buffer",
+  "settingLine": "Plate Tower directory corridor with six path-component doors and a stack below each.",
+  "anchor": {
+    "owner": "buffer",
+    "beacon": null,
+    "performer": null,
+    "action": "The dot keeps the current directory; the two dot-dot steps pop b then a before c enters.",
+    "face": "Focused on the active worked-example state, with hands and gaze directed toward the next verified step."
+  },
+  "support": [],
+  "cast": [
+    "ben"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "Components a,.,b,..,..,c produce successive stack states [a], [a], [a,b], [a], [], [c].",
+  "modifiers": [],
+  "props": [],
+  "turn": "Dot-dot drops the latest folder",
+  "oddity": "Six separate doors reveal exact stack state after each component.",
+  "tone": {
+    "register": "comic chaos",
+    "intensity": "medium",
+    "light": "Warm room light with the input, active state, and output legible at thumbnail scale.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "Text-replace /./ and /../ in place: chained dot-dots and the root case break.",
+  "probe": {
+    "room": "Plate Tower directory corridor with six path-component doors and a stack below each.",
+    "who": "The dot keeps the current directory; the two dot-dot steps pop b then a before c enters.",
+    "impossible": "Six separate doors reveal exact stack state after each component.",
+    "means": "ignore .; pop one directory for each ..; push ordinary names; join the surviving c"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/plate-tower/buffer/prep-stacks-queues-simplify-path/variants/room-extended.png",
+      "sha256": "bc99239739ab1cc6f130d4679b2da46e9e6bc9624c6d044590d6da1ac6377765",
+      "bytes": 2825693,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/stacks-queues/simplify-path/extended.dfd7563d32ed.webp",
+      "optimizedSha256": "dfd7563d32ed56ad1e74ac8eff1e105e5223435fd39a6153f933334390cffb77"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "id": "prep-math-random-number",
+  "setting": "pantry-run",
+  "kit": "shuffled-deck",
+  "settingLine": "A wooden draw room has six equally sized candidate cards and one result board.",
+  "anchor": {
+    "owner": null,
+    "beacon": "shuffled-deck",
+    "performer": "dex",
+    "action": "A hand lifts the selected 5 card from the inclusive deck.",
+    "face": "blind draw: head turned fully from the deck, eyes shut, brows high, mouth a small round o, weight back"
+  },
+  "support": [],
+  "cast": [
+    "dex",
+    "tya"
+  ],
+  "witness": {
+    "human": "tya",
+    "doing": "one pace in at the side wall, both hands on the bin ledge, body and gaze turned to the sliding bins",
+    "face": "shock: o-mouth, round eyes, whole body twisted toward the bins levelling themselves under the raised card"
+  },
+  "null_marker": null,
+  "data": "minVal3, maxVal8, seed7, pick5.",
+  "modifiers": [],
+  "props": [],
+  "turn": "every slot equally within reach",
+  "oddity": "The four bins slide themselves to exactly equal widths beneath his raised card until no bin is easier to hit.",
+  "tone": {
+    "register": "warm triumph",
+    "intensity": "medium",
+    "light": "golden low sun through a high vent, dust motes over the bin run, warm even fill",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(1)"
+  },
+  "trap": "Take the raw draw modulo the maximum — the low bound is lost and the top value never comes up.",
+  "probe": {
+    "room": "the draw room with a six-card inclusive range",
+    "who": "a wizard boy drawing blind, card held high over the bins, a small girl staring (Dex and Tya)",
+    "impossible": "the same seed lifting the same numbered card each time",
+    "means": "min + rng.Intn(max - min + 1) — the offset restores the low end, the +1 includes the high one"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/pantry-run/shuffled-deck/prep-math-random-number/variants/room-extended.png",
+      "sha256": "e58e6d7f1fa8c01614345cda868d3c9017f70e8cca22e051181940ebeb3746e9",
+      "bytes": 2573354,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/math/random-number/extended.30e00ec485fc.webp",
+      "optimizedSha256": "30e00ec485fcf225af48962b96dbe99b4c4549a6783ea6299a6a07474f342709"
+    }
+  ]
+}

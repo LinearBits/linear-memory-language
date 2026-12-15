@@ -1,0 +1,74 @@
+{
+  "id": "prep-strings-find-repeated-substrings-size-k",
+  "setting": "compositor-bench",
+  "kit": "sliding-window",
+  "settingLine": "Attic compositor bench with one six-tile BANANA rail, two ANA sighting cards, and one output plaque.",
+  "anchor": {
+    "owner": null,
+    "beacon": "sliding-window",
+    "performer": "h",
+    "action": "H compares separate ANA cards from positions 1 and 3 of the same six-tile BANANA input.",
+    "face": "Measured double-take: brows up, mouth closed, head and chest turned to the rising strip, one hand paused on an upright, weight back."
+  },
+  "support": [
+    {
+      "owner": "buffer",
+      "beacon": null,
+      "performer": null,
+      "doing": "Buffer presents the single repeated substring ANA in the output plaque.",
+      "face": "Unbothered serenity: half-lidded, tiny smile, deliberate hands."
+    }
+  ],
+  "cast": [
+    "h"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "BANANA has exactly six indexed tiles B0 A1 N2 A3 N4 A5. With k=3, ANA appears at starts 1 and 3, so output is [\"ana\"].",
+  "modifiers": [
+    {
+      "name": "frequency counting",
+      "where": "identical strip tags stacking on one hook per distinct run — seen[sub] += 1"
+    },
+    {
+      "name": "duplicate detection",
+      "where": "the two unmistakably identical a b c runs on the rail"
+    }
+  ],
+  "props": [
+    {
+      "id": "output-bench",
+      "where": "a single output plaque containing [\"ana\"] with starts 1 and 3"
+    }
+  ],
+  "turn": "Second sighting means a repeat",
+  "oddity": "Two identical ANA sighting cards rise above one BANANA source row, while the output lists the substring only once.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "medium",
+    "light": "warm even wash from the round window, a brighter disc on the rail's last tiles, calm loft air",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n·k)"
+  },
+  "trap": "Compare every length-k slice with every later slice — quadratic pairs instead of one pass through a seen-count map.",
+  "probe": {
+    "room": "the loft bench with one six-tile BANANA source",
+    "who": "H comparing the two ANA cards while Buffer holds the output",
+    "impossible": "two overlapping sightings appearing as separate cards without duplicating any source tile",
+    "means": "slide a k-wide window; count each slice in a map; the moment a slice's count reaches two, emit it"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/compositor-bench/sliding-window/prep-strings-find-repeated-substrings-size-k/variants/room-extended.png",
+      "sha256": "c268ae6d370d6fb1f53e44e980284d0cc62aa22b05233c860ca01e9bc3472091",
+      "bytes": 2360927,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/strings/find-repeated-substrings-size-k/extended.6cc94bf0913c.webp",
+      "optimizedSha256": "6cc94bf0913c51959f253dc552b182a2f3247be292a9fdbfab05975aefafa342"
+    }
+  ]
+}

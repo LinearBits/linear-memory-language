@@ -1,0 +1,71 @@
+{
+  "id": "prep-intervals-weighted-job-scheduler",
+  "setting": "hotel-booking-board",
+  "kit": "big-head",
+  "settingLine": "Joinery loft memory room: four end-ordered job cards above four by-end profit jars.",
+  "anchor": {
+    "owner": null,
+    "beacon": "big-head",
+    "performer": "leo",
+    "action": "Leo’s small upper body and roughly three-times-longer grounded legs mark bottom-up DP as he points to the four by-end state jars 50,70,170,200; Quest and Ness inspect the take-or-skip comparison.",
+    "face": "Calm upward build: brows level, mouth closed, gaze on the next state; weight grounded through one foot at the base state."
+  },
+  "support": [
+    {
+      "owner": null,
+      "beacon": "too-hot-too-cold",
+      "performer": "prof-quest",
+      "doing": "testing hand on the middle mug of five identical mugs standing in the grooves, frost-rimed at one end and steaming at the other, his other hand sliding a partition across the closed-off half",
+      "face": "Too cold: leaning in, brows knotted, lips pursed, testing hand still on the middle mug, weight shifted off the rejected half"
+    }
+  ],
+  "cast": [
+    "leo",
+    "prof-quest",
+    "ness"
+  ],
+  "witness": {
+    "human": "ness",
+    "doing": "at the jar shelf comparing the compatible 170 path with the overlapping 200 job",
+    "face": "Recognition that the long 200-profit job beats the compatible three-job total."
+  },
+  "null_marker": null,
+  "data": "Four jobs in end order J1=(1,3,50), J2=(3,5,20), J3=(6,19,100), J4=(2,100,200). The compatible J1+J2+J3 path earns 170; J4 overlaps them and earns 200 alone.",
+  "modifiers": [
+    {
+      "name": "sorting",
+      "where": "the four job cards are displayed in increasing end-time order"
+    }
+  ],
+  "props": [],
+  "turn": "Take it, or skip it.",
+  "oddity": "The first three compatible job cards feed a 170 jar while the one long overlapping J4 card lights a larger 200 jar.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "medium",
+    "light": "Warm even wash from a rafter window down the ledge, sawdust hanging in the air, no pools",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n log n)"
+  },
+  "trap": "Try every subset of jobs and check each one for overlaps.",
+  "probe": {
+    "room": "the joinery loft with four job cards and four by-end profit jars",
+    "who": "Leo with a small upper body over roughly three-times-longer grounded legs pointing to the by-end DP jars, with Quest and Ness observing",
+    "impossible": "The first three compatible job cards feed a 170 jar while the one long overlapping J4 card lights a larger 200 jar.",
+    "means": "sort by end, use last-compatible search and take-or-skip DP; best values after each job are 50,70,170,200, so max profit is 200"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/hotel-booking-board/big-head/prep-intervals-weighted-job-scheduler/variants/room-extended.png",
+      "sha256": "0c115eb08e49a5c8e3165bc2b90ab76e40517dccc2af6f2f39014200f5626eab",
+      "bytes": 2840521,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/intervals/weighted-job-scheduler/extended.44d7cfd48d82.webp",
+      "optimizedSha256": "44d7cfd48d8249f6439e9f87cfbd3c0c82cb3e63fb7be2bf9cf78be52c70192c"
+    }
+  ]
+}

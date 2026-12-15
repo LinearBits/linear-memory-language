@@ -1,0 +1,76 @@
+{
+  "id": "imp-80-race-car",
+  "setting": "partition-maze",
+  "kit": "gigabyte",
+  "settingLine": "A partition maze of waist-high panels over a straight racecourse plan, one entrance, chequered starting apron.",
+  "anchor": {
+    "owner": "gigabyte",
+    "beacon": null,
+    "performer": null,
+    "action": "Leaping above the corridor as the third acceleration arcs from post 3 over goal 6 to overshoot post 7; a reverse arrow returns left from 7 to 6.",
+    "face": "Hunger-joy — mouth wide open in a grin, eyes crescent, belly forward, claws spread at the landing, rings spreading"
+  },
+  "support": [],
+  "cast": [
+    "ben"
+  ],
+  "witness": {
+    "human": "ben",
+    "doing": "One pace in on the side wall, donut in one hand, the other flat on a hedge panel",
+    "face": "Wide-eyed surprise — brows shot up, round eyes, mouth open, head pulled back, body turned to the doubling rings"
+  },
+  "null_marker": null,
+  "data": "Target position 6. Track posts increase left-to-right 0, 1, 3, 6, 7; five command tiles read A A A R A and the result plaque reads 5. The third acceleration jumps over position 6 to 7, then reversal reaches 6.",
+  "modifiers": [
+    {
+      "name": "visited or seen",
+      "where": "the inner rings already settled and dulled behind him; corridors he has rung stay flat"
+    }
+  ],
+  "props": [
+    {
+      "id": "checker-chip-state",
+      "where": "numbered position posts 0, 1, 3, 6, 7 along the track, with command tiles A A A R A above"
+    }
+  ],
+  "turn": "Overshoot, reverse, arrive in fewest",
+  "oddity": "A blue acceleration arc jumps over goal post 6 and lands at 7; an amber arrow instantly points backward from overshoot 7 to the goal at 6.",
+  "tone": {
+    "register": "comic chaos",
+    "intensity": "theatrical",
+    "light": "Warm rake from beside and above the doorway across the panels, kicked dust, short hard shadows on the ripple relief",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(T·log T)"
+  },
+  "trap": "Accelerate greedily until you pass the target and only then reverse — the fewest moves sometimes reverses before reaching it.",
+  "probe": {
+    "room": "the partition maze laid over a straight racecourse",
+    "who": "a teal lizard mid-landing with rings spreading, a big kid startled at the wall",
+    "impossible": "the blue acceleration leap skipping over goal 6 to 7, followed by an amber reversal arrow back to 6",
+    "means": "BFS the (position, speed) states level by level; the first level that touches the target is the answer"
+  },
+  "images": [
+    {
+      "role": "parent",
+      "roomId": "problem",
+      "sourcePath": "art/rooms/problems/partition-maze/gigabyte/imp-80-race-car/room.png",
+      "sha256": "5d1c79a7fed72c37e0697d30df908a0b1161f4098e692364b6acbbf3807463b8",
+      "bytes": 1532433,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/dynamic-programming/race-car.8c79f41476f2.webp",
+      "optimizedSha256": "8c79f41476f2b0bb570d91fe04b9452a68559800401cb227c6da6b9a6d4ecc57"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/partition-maze/gigabyte/imp-80-race-car/variants/room-extended.png",
+      "sha256": "d995630dbb46179edf302f3ab307a724fb3898480da74c50f7d94c084041c63d",
+      "bytes": 1589281,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/dynamic-programming/race-car/extended.032fbff56e10.webp",
+      "optimizedSha256": "032fbff56e102fff4b17781407f098d6309840c4136b272f8efb79a51e116424"
+    }
+  ]
+}

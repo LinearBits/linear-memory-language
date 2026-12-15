@@ -1,0 +1,62 @@
+{
+  "id": "prep-sorting-the-number-of-weak-characters-in-the-game",
+  "setting": "pantry-run",
+  "kit": "magnifying-glass",
+  "settingLine": "Cellar bin run under low vaults: unnumbered bins, a wall post with a sliding peg, one hanging lamp.",
+  "anchor": {
+    "owner": null,
+    "beacon": "magnifying-glass",
+    "performer": "prof-quest",
+    "action": "Quest scans three sorted shield-bearers, marks only (4,3) weak under running max defense 4, then raises the max to 5 for final (1,5).",
+    "face": "Flustered scramble — knees bent, arms juggling, mouth open, eyes and goggles turned to the shield shrinking under his lens."
+  },
+  "support": [],
+  "cast": [
+    "prof-quest"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "Input (attack,defense) pairs [[1,5],[10,4],[4,3]] sort by attack descending into [(10,4),(4,3),(1,5)]. Running maximum defense is 4,4,5; only (4,3) has both coordinates beaten, so weak count 1.",
+  "modifiers": [
+    {
+      "name": "sorting",
+      "where": "the lineup already graded tallest attack nearest the door, equal heights ordered smaller shield first"
+    }
+  ],
+  "props": [
+    {
+      "id": "high-water-peg",
+      "where": "the sliding peg on the wall post, standing at the largest shield seen so far along the run"
+    }
+  ],
+  "turn": "Weak means below the best.",
+  "oddity": "Only the shield of (4,3) flashes red under the lens; (10,4) and (1,5) remain unmarked.",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "medium",
+    "light": "One low lamp pool along the bin run, long shadows thrown behind the lineup, dusty still air.",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(n log n)"
+  },
+  "trap": "Compare every character against every other to see who is dominated — the double loop the ordering removes.",
+  "probe": {
+    "room": "the vaulted cellar bin run with a row of grey shield-bearers and a peg on the wall post",
+    "who": "a white-haired explorer inspecting the best-defense peg at 6 beside the (1,5) shield",
+    "impossible": "only (5,2) and (1,5) flash red before the explorer completes the scan",
+    "means": "sort attack descending with defense ascending on ties, sweep once, and count everyone whose shield is under the running best"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-alternate-visual-cue-v2-6",
+      "sourcePath": "art/rooms/problems/pantry-run/magnifying-glass/prep-sorting-the-number-of-weak-characters-in-the-game/variants/room-visual-cue-v2.6.png",
+      "sha256": "ccb473aa3762cffb45110c72a4d06ca0b715b4df4c8115f7307b750d0062e5bc",
+      "bytes": 2077184,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/sorting/prep-sorting-the-number-of-weak-characters-in-the-game/alternate/visual-cue-v2.6.d91618db5e41.webp",
+      "optimizedSha256": "d91618db5e4105c4982b863235b22f295986ea5319df4ae90287030dafa3e67b"
+    }
+  ]
+}

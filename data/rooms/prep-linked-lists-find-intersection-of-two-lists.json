@@ -1,0 +1,56 @@
+{
+  "id": "prep-linked-lists-find-intersection-of-two-lists",
+  "setting": "chain-workshop",
+  "kit": "two-windows",
+  "settingLine": "Warm chain workshop with two labeled branches converging into one shared 8→4→5 tail.",
+  "anchor": {
+    "owner": null,
+    "beacon": "two-windows",
+    "performer": null,
+    "action": "A and B branch badges trace to the same physical node 8 before one shared tail continues.",
+    "face": "furniture — no performer face; the frames read by silhouette, one link wide each, no hand on either."
+  },
+  "support": [],
+  "cast": [
+    "ben"
+  ],
+  "witness": {
+    "human": "ben",
+    "doing": "one pace in on the side wall, donut in hand, body snapped toward the stretching wall shadow",
+    "face": "wide-eyed surprise: brows shot up, round eyes, mouth open, head and chest snapped toward the stretching shadow, donut forgotten, weight back"
+  },
+  "null_marker": null,
+  "data": "A prefix [3,7], B prefix [9], and one shared tail [8,4,5]. The first shared node is 8.",
+  "modifiers": [],
+  "props": [],
+  "turn": "Swap heads; the lengths equalize",
+  "oddity": "the frame at the tail's open clip hangs mid-air, hopping toward the long chain's hook; the short chain's wall shadow stretches to the long chain's length.",
+  "tone": {
+    "register": "warm triumph",
+    "intensity": "medium",
+    "light": "golden late-afternoon wash through a high window, dust motes, the weld point brightest",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "compare every link of one chain against every link of the other — quadratic, when two equal-length walks meet on their own.",
+  "probe": {
+    "room": "the workshop with a Y-shaped six-node diagram and one shared tail",
+    "who": "Ben holding a donut beside the convergence",
+    "impossible": "the two unequal paths arriving at the same glowing node 8",
+    "means": "pa walks a then b, pb walks b then a; after a+b steps each they meet at the weld, or both reach the open end together"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/chain-workshop/two-windows/prep-linked-lists-find-intersection-of-two-lists/variants/room-extended.png",
+      "sha256": "2b034c6ce7ae40eb82e4a4d18d1c2894056cde22c959fe0876a9594ea57895dc",
+      "bytes": 2441255,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/linked-lists/find-intersection-of-two-lists/extended.0acd795aedb5.webp",
+      "optimizedSha256": "0acd795aedb5ec82ae729473dd717097cfd4129b4a631622055cf976309344b2"
+    }
+  ]
+}

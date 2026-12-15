@@ -1,0 +1,63 @@
+{
+  "id": "prep-matrices-word-search-on-board",
+  "setting": "partition-maze",
+  "kit": "badger",
+  "settingLine": "Partition maze board with a six-letter orthogonal word path.",
+  "anchor": {
+    "owner": "badger",
+    "beacon": null,
+    "performer": null,
+    "action": "Backtrack through up, down, left, and right neighbors without reusing a cell.",
+    "face": "Focused on the active worked-example state, with hands and gaze directed toward the next verified step."
+  },
+  "support": [],
+  "cast": [
+    "ness",
+    "link"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "Board rows are ABCE / SFCS / ADEE. Path is A(0,0),B(0,1),C(0,2),C(1,2),E(2,2),D(2,1).",
+  "modifiers": [],
+  "props": [],
+  "turn": "Mark, descend, unmark on failure.",
+  "oddity": "The highlighted path spells ABCCED across six distinct board cells.",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "medium",
+    "light": "Warm room light with the input, active state, and output legible at thumbnail scale.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(m·n·4^s)"
+  },
+  "trap": "Copy the visited board for every branch — one shared board, marked going in and unmarked coming out, is enough.",
+  "probe": {
+    "room": "Partition maze board with a six-letter orthogonal word path.",
+    "who": "Backtrack through up, down, left, and right neighbors without reusing a cell.",
+    "impossible": "The highlighted path spells ABCCED across six distinct board cells.",
+    "means": "DFS each starting cell, marking and restoring visited cells while matching the next letter"
+  },
+  "images": [
+    {
+      "role": "parent",
+      "roomId": "problem",
+      "sourcePath": "art/rooms/problems/partition-maze/badger/prep-matrices-word-search-on-board/room.png",
+      "sha256": "227328ab01ce141dd940d0bf9d33e713fdd01d3f86b6f93fba46f30ec6831d6e",
+      "bytes": 2748592,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/matrices/word-search-on-board.d5004e34742e.webp",
+      "optimizedSha256": "d5004e34742e94f792d106c170c8b516705626594fa4bb5bbb4f4601f917708b"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-alternate-v2",
+      "sourcePath": "art/rooms/problems/partition-maze/badger/prep-matrices-word-search-on-board/variants/room-v2.png",
+      "sha256": "3d47d3838fb57099ed94d7b305897fa314d4a64d60781119197af2fe15e0ff4f",
+      "bytes": 1455134,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/matrices/word-search-on-board/alternate/v2.500feefbc2e1.webp",
+      "optimizedSha256": "500feefbc2e17b298ced4311a5652f06e654904cfaa94c0c0a62e6d5a71da47d"
+    }
+  ]
+}

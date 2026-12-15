@@ -1,0 +1,77 @@
+{
+  "id": "prep-math-integer-to-english-words",
+  "setting": "compositor-bench",
+  "kit": "chalk-pair",
+  "settingLine": "Foundry type-shop: tile rail, chest-high chalkboard, output tray, and a wall clock standing open beside them.",
+  "anchor": {
+    "owner": null,
+    "beacon": "chalk-pair",
+    "performer": "link",
+    "action": "Frozen mid-stroke: chalking the arrow from a three-slug chunk to its word tiles, two chunks already chalked; arms lifted, chalk mid-air.",
+    "face": "Transformation wonder: eyes and mouth round, brows high, arms lifted, chalk mid-air at the board, weight on the toes."
+  },
+  "support": [
+    {
+      "owner": "buffer",
+      "beacon": null,
+      "performer": null,
+      "doing": "setting the finished word tiles onto the output tray in scale order, chunk after chunk",
+      "face": "Unbothered serenity: half-lidded eyes, tiny smile, deliberate hands laying each tile perfectly straight"
+    },
+    {
+      "owner": null,
+      "beacon": "gear-nest",
+      "performer": null,
+      "doing": "the open wall clock beside the board: one wheel driving a visibly smaller identical one, the smallest solid and stamped 1 — the helper naming everything under a hundred",
+      "face": null
+    }
+  ],
+  "cast": [
+    "link",
+    "h"
+  ],
+  "witness": {
+    "human": "h",
+    "doing": "one pace in at the bench's near end, one hand flat on the tray rim, chin lifted to the floating words",
+    "face": "Dry appraisal shaken loose: brows raised together, lids wide, mouth open, head tilted back, weight on the back heel, gaze up at the floating Million tile"
+  },
+  "null_marker": null,
+  "data": "Three slug groups on the bench — one; two-three-four; five-six-seven — with the thousand and million scales chalked beside them.",
+  "modifiers": [],
+  "props": [
+    {
+      "id": "output-bench",
+      "where": "the flat tray at the light end holding the finished word tiles in arrival order"
+    }
+  ],
+  "turn": "Chunk by thousands, name each.",
+  "oddity": "Each chalked chunk-word peels off the board and hangs itself in the air in scale order, the Million tile floating highest, unsupported.",
+  "tone": {
+    "register": "warm triumph",
+    "intensity": "medium",
+    "light": "Golden low sun through the shop window, dust motes over the output tray, even wash from the door side.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(1)"
+  },
+  "trap": "Spelling the digits left to right one at a time, so the thousand and million scales never land in the right place.",
+  "probe": {
+    "room": "the foundry type-shop with a chalkboard and an open wall clock",
+    "who": "a boy in goggles chalking a chunk into words, a tortoise setting the word tiles on the tray",
+    "impossible": "the finished chunk-words peeling off the board and hanging in the air in scale order",
+    "means": "split the number into three-digit chunks, name each chunk from the lookup tables, append its scale word"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/compositor-bench/chalk-pair/prep-math-integer-to-english-words/variants/room-extended.png",
+      "sha256": "c3adc9c59ed75c06923c903089bbbbd74d079ccdc75254ff241425115f9c15f2",
+      "bytes": 1689088,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/math/integer-to-english/extended.8bf8c52249a9.webp",
+      "optimizedSha256": "8bf8c52249a92d42ffade9154630d9cdd6b0c8e2264acc9696cd98609d06684e"
+    }
+  ]
+}

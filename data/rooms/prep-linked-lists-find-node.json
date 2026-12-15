@@ -1,0 +1,52 @@
+{
+  "id": "prep-linked-lists-find-node",
+  "setting": "chain-workshop",
+  "kit": "magnifying-glass",
+  "settingLine": "Warm chain workshop with one exact five-node hanging chain and Quest using a magnifying glass.",
+  "anchor": {
+    "owner": null,
+    "beacon": "magnifying-glass",
+    "performer": "prof-quest",
+    "action": "Quest magnifies the third node value 4 while the board identifies target 4 at zero-based index 2.",
+    "face": "flustered scramble: knees bent, arms juggling lens and brush, mouth open, eyes and goggles turned to the link filling the lens, weight forward."
+  },
+  "support": [],
+  "cast": [
+    "prof-quest"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "Values [3,1,4,1,5], find 4; return node[2] with value 4.",
+  "modifiers": [],
+  "props": [],
+  "turn": "Walk until it matches; stop",
+  "oddity": "the target link has lifted off the floor and clipped itself onto the matched link under the lens; the links below hang detached, from nothing.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "subtle",
+    "light": "warm even workshop wash, a soft brighter patch where the lens hovers, still air",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": null,
+  "probe": {
+    "room": "workshop with exactly five linked nodes 3→1→4→1→5",
+    "who": "Quest magnifying the third node value 4",
+    "impossible": "the matching third node glowing when target 4 is found",
+    "means": "while head: if head.val == val return head; head = head.next; return None"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/chain-workshop/magnifying-glass/prep-linked-lists-find-node/variants/room-extended.png",
+      "sha256": "0febc48ef00600b4906a27542c6a6975552fe7d1dbd523cefd9ef91d940950b0",
+      "bytes": 2669811,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/linked-lists/find-node/extended.b29a0f7efbf9.webp",
+      "optimizedSha256": "b29a0f7efbf9a29c50918b2c36cb286ba920d169859b47f46f6b9c1550e707e2"
+    }
+  ]
+}

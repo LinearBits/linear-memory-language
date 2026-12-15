@@ -1,0 +1,57 @@
+{
+  "id": "prep-arrays-find-duplicate-and-missing",
+  "setting": "pantry-run",
+  "kit": "byte-switches",
+  "settingLine": "Deep galley pantry with a low worktable on the walkable route, far shelves, and eight toggle levers on a pale birch right-wall board.",
+  "anchor": {
+    "owner": null,
+    "beacon": "byte-switches",
+    "performer": "dex",
+    "action": "Dex flips one plain bit lever; a two-channel gate separates the unmatched 3 and 2 after equal expected and actual values cancel.",
+    "face": "working focus: one finger on a lever, arm along the row, head still, eyes on that lever, brows level, lips pressed; other hand free."
+  },
+  "support": [],
+  "cast": [
+    "dex"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "Back expected cubbies read [1,2,3,4], with no jar in the 3 cubby. Front actual jars read [1,2,2,4], both 2 jars visible. The left candidate bowl holds 3; the right holds 2. Scanning the actual jars confirms [duplicate, missing] = [2,3].",
+  "modifiers": [
+    {
+      "name": "partitioning",
+      "where": "a hinged two-channel gate beneath the two rows; the lowest set bit routes odd-tagged 1 and 3 toward one side and even-tagged 2 and 4 toward the other, leaving candidate 3 and candidate 2"
+    }
+  ],
+  "props": [],
+  "turn": "one set bit splits pairs",
+  "oddity": "The plain lever rocks the table gate; matched 1, one 2, and 4 cancel across the rows while a wooden 3 and glass 2 remain in opposite bowls.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "focused",
+    "light": "Warm practical pantry light reaches the worktable from above and deeper in the room; all eight switches remain unlit.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "Build a second n-slot counting tray to find the duplicate and missing value; it spends O(n) auxiliary space instead of O(1).",
+  "probe": {
+    "room": "the deep galley pantry with two four-position number rows and eight plain toggles on the wall",
+    "who": "Dex, the wild-haired wizard, holds one unlit lever with his eyes on it",
+    "impossible": "one lever rocks a two-channel gate and leaves 3 and 2 in opposite bowls beneath matching expected and actual rows",
+    "means": "XOR [1,2,3,4] with [1,2,2,4] to get 2^3; its lowest set bit splits odd and even numbers, leaving candidate 3 in the odd bucket and 2 in the even bucket; scan the actual array to confirm 2 occurs twice and return [2,3]"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-alternate-visual-cue-draft",
+      "sourcePath": "art/rooms/problems/pantry-run/byte-switches/prep-arrays-find-duplicate-and-missing/variants/room-audit-scene-texture-v1.png",
+      "sha256": "928b9f4de39f1eb247bd33b0fb1a157bcd35aefa38024200a8e17c565345a8c8",
+      "bytes": 2080491,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/arrays/find-duplicate-and-missing/alternate/visual-cue-draft.925e5fcd6702.webp",
+      "optimizedSha256": "925e5fcd6702d4e191956093705f163ad05717ac3f394a3d46b1029914afe14c"
+    }
+  ]
+}

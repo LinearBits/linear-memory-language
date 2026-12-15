@@ -1,0 +1,61 @@
+{
+  "id": "prep-strings-run-length-encoding",
+  "setting": "compositor-bench",
+  "kit": "buffer",
+  "settingLine": "Narrow galley compositor bench with porthole, complete six-letter input and six-character encoding.",
+  "anchor": {
+    "owner": "buffer",
+    "beacon": null,
+    "performer": null,
+    "action": "Buffer points to the three run counts a×3, b×2, c×1 above the fully written A3B2C1 output.",
+    "face": "Unbothered serenity: half-lidded eyes, tiny closed smile, head tilted to the mismatched pair, deliberate hands flat on both tiles, weight even"
+  },
+  "support": [],
+  "cast": [
+    "leo"
+  ],
+  "witness": {
+    "human": "leo",
+    "doing": "mid-depth beside the output tray, an empty tile box in his hands, head tipped toward the fused tiles",
+    "face": "Caught thinking: brows up, mouth flattened, finger to chin, head and shoulders tipped toward the fused tiles, weight rocked back"
+  },
+  "null_marker": null,
+  "data": "Input aaabbc consists of aaa, bb, c. Encode all three consecutive runs to output a3b2c1.",
+  "modifiers": [],
+  "props": [
+    {
+      "id": "output-bench",
+      "where": "the complete six-character A3B2C1 output plaque"
+    }
+  ],
+  "turn": "Same run grows, change flushes",
+  "oddity": "The three input runs settle into count cards before becoming the complete encoded output.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "subtle",
+    "light": "Warm even wash from the porthole across the oak, sleeves-rolled calm, still air",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": null,
+  "probe": {
+    "room": "the galley bench with a porthole and complete input/output plaques",
+    "who": "Buffer pointing at the three run counts while Leo checks the encoding",
+    "impossible": "the runs counting themselves and joining the finished output",
+    "means": "same as the run: run++; different: flush letter and count, reset"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/compositor-bench/buffer/prep-strings-run-length-encoding/variants/room-extended.png",
+      "sha256": "3dca430855fa637a240f97527ab8255a2146cef66ad62c866b9fc8f5e713e90c",
+      "bytes": 2633523,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/strings/run-length-encoding/extended.9f0b0b58b768.webp",
+      "optimizedSha256": "9f0b0b58b7686e8538547275659b6847037622fbe49088ef64a07ce77eaa5cdb"
+    }
+  ]
+}

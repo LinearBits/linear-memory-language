@@ -1,0 +1,57 @@
+{
+  "id": "prep-trees-inorder-successor-in-bst",
+  "setting": "stairwell-landing",
+  "kit": "split-staircase",
+  "settingLine": "Moody split stairwell with seven-node BST and successor result board.",
+  "anchor": {
+    "owner": null,
+    "beacon": "split-staircase",
+    "performer": "ness",
+    "action": "Ness identifies 10 as the inorder successor immediately after target 8.",
+    "face": "Squint-and-choose: one eye narrowed with the cheek pushed up, chin tucked, head tilted from the niche tile to the chosen flight."
+  },
+  "support": [],
+  "cast": [
+    "ness",
+    "leo"
+  ],
+  "witness": {
+    "human": "leo",
+    "doing": "one pace in on the side wall of the landing below, hands clasped, glasses slid down",
+    "face": "Caught thinking: brows up, mouth flattened, finger to chin, head and shoulders tipped toward the climbing peg, weight rocked back."
+  },
+  "null_marker": null,
+  "data": "BST [20,8,22,4,12,null,null,null,null,10,14], p=8 → successor 10.",
+  "modifiers": [],
+  "props": [],
+  "turn": "Keep the last left-turn candidate",
+  "oddity": "The peg she left three landings above has followed her down the rail by itself and is waiting, warm, against her boot.",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "medium",
+    "light": "one lamp pool at the middle landing, long rail shadows striping the flights below, the upper well cool and dim",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(h)"
+  },
+  "trap": "Run a full inorder traversal and take the node after p, walking the whole tree when the ordering already says which way to go.",
+  "probe": {
+    "room": "stairwell with seven-node BST rooted at 20",
+    "who": "a teen detective on the landing, one boot on the chosen flight, palm to the roped one, a small boy watching below",
+    "impossible": "candidate 10 glowing as the next visited value after 8",
+    "means": "walk down from the root; on every left turn remember this node, and the last one remembered is the successor"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/stairwell-landing/split-staircase/prep-trees-inorder-successor-in-bst/variants/room-extended.png",
+      "sha256": "04da4f1066ac72fc3a8dcbf7dc8235b02806540882c1d18d3f70766c03451beb",
+      "bytes": 2350478,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/trees/prep-trees-inorder-successor-in-bst/extended.fcae5b8603dc.webp",
+      "optimizedSha256": "fcae5b8603dc4dcedd2fd796bf77758a641117c5b1e1153664e9e0bc55457973"
+    }
+  ]
+}

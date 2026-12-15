@@ -1,0 +1,74 @@
+{
+  "id": "prep-strings-longest-substring-with-unique",
+  "setting": "compositor-bench",
+  "kit": "sliding-window",
+  "settingLine": "Brick-walled print shop: the tile rail on the bench, a small free-standing pegboard of tagged hooks at the rail's light end.",
+  "anchor": {
+    "owner": null,
+    "beacon": "sliding-window",
+    "performer": "ness",
+    "action": "Ness, hands on both uprights of a three-tile frame on the rail; left upright just landed past the first a, the second a arriving under the right.",
+    "face": "Doubting lean: head turned to the leapt upright, one eye slitted, cheek pushed up, mouth pulled to one side, weight back on the far hip."
+  },
+  "support": [
+    {
+      "owner": "buffer",
+      "beacon": null,
+      "performer": null,
+      "doing": "laying the second a tile at the frame's right edge, unmistakably identical to the a already inside, tile footprints behind him",
+      "face": "serene: half-lidded, tiny smile, deliberate hand setting the tile straight"
+    }
+  ],
+  "cast": [
+    "ness"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "the rail a b c a b c b b; the frame over b c a; the arriving second a identical to the first; tags a b c on the pegboard with a knotted pouch beneath each",
+  "modifiers": [
+    {
+      "name": "duplicate detection",
+      "where": "the arriving a tile identical in colour and chip to the a already inside the frame"
+    }
+  ],
+  "props": [
+    {
+      "id": "map-bare-tag-vs-keyed-tag",
+      "where": "MAP — each letter tag on the pegboard with a small pouch beneath it, knots for the last index seen"
+    },
+    {
+      "id": "high-water-peg",
+      "where": "a sliding peg on the bench post at three tiles high, the longest window so far"
+    }
+  ],
+  "turn": "left edge jumps past duplicate",
+  "oddity": "The frame's left upright has torn loose and leapt several tiles in one bound, landing just past the twin a, the rail scorched where it skipped.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "medium",
+    "light": "warm even wash from high windows, sleeves-rolled print-shop air, faint paper dust",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "slide the left edge one tile at a time, rechecking the window — the jump to last[c]+1 skips all of that",
+  "probe": {
+    "room": "a brick print shop, a tile rail with a small pegboard of tagged hooks beside it",
+    "who": "a teen detective holding a window frame on the rail, a tortoise laying a tile at its edge",
+    "impossible": "the frame's left upright leaping several tiles in one bound, scorching the rail",
+    "means": "map each char to its last index; when it repeats inside the window, jump l to last[c]+1; track r-l+1"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/compositor-bench/sliding-window/prep-strings-longest-substring-with-unique/variants/room-extended.png",
+      "sha256": "01e502bc54a6bbaadb485709f26b7e17e8d51d7a23b9445065716ac05ac559d6",
+      "bytes": 1738609,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/strings/longest-substring-with-unique/extended.577e2d48b8dd.webp",
+      "optimizedSha256": "577e2d48b8ddb7e3ff807b9da6e32ae2db42873c2aeddb32094b0f7e8e2188d1"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "id": "imp-65-longest-common-subsequence",
+  "setting": "tiled-floor",
+  "kit": "big-head",
+  "settingLine": "A drying-room floor of bold checkerboard tiles, two letter-tile rails set along its near and left edges.",
+  "anchor": {
+    "owner": null,
+    "beacon": "big-head",
+    "performer": "ness",
+    "action": "Bottom-up body — face/head and chest about 50% canonical scale, waist-to-sole lower body exactly three times waist-to-crown upper part and visibly dominant; standing beside two tile rails and pointing to the three matched letters A, C and E as their links glow.",
+    "face": "Calm upward build: brows level, mouth closed, gaze on the next state; weight grounded through one foot at the base or earlier state."
+  },
+  "support": [
+    {
+      "owner": "buffer",
+      "beacon": null,
+      "performer": null,
+      "doing": "steadying the lower rail of letter tiles A C E",
+      "face": "Serene tile-laying: lids half-closed, tiny closed smile, head level, hands deliberate on the next tile"
+    },
+    {
+      "owner": "buffer",
+      "beacon": null,
+      "performer": null,
+      "doing": "steadying the upper rail of letter tiles A B C D E",
+      "face": "Serene tile-laying: lids half-closed, tiny closed smile, chin level, both hands flat on the tile"
+    }
+  ],
+  "cast": [
+    "ness"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "The long rail reads a b c d e and the short rail reads a c e; the a, c and e matches lead to the final LCS length 3.",
+  "modifiers": [],
+  "props": [
+    {
+      "id": "checker-chip-state",
+      "where": "each answered cell's value as a palm-sized chip laid into the floor's own checker pattern"
+    },
+    {
+      "id": "skirting-bounds",
+      "where": "the wooden skirting strip along the zero row and column, every chip on it blank"
+    }
+  ],
+  "turn": "Matched ends extend the diagonal.",
+  "oddity": "Three golden links trace A to A, C to C and E to E while the unmatched B and D stay dim.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "subtle",
+    "light": "Warm even wash from the door side across the whole floor, no lamp lit, the air perfectly still.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(m*n)"
+  },
+  "trap": "Hunt the longest common substring instead — a subsequence may skip letters, so the contiguous answer comes out short.",
+  "probe": {
+    "room": "the drying-room checkerboard floor with a letter-tile rail on two edges",
+    "who": "the bottom-up performer with a compact upper body over long grounded legs; Ness pointing to three matching letters with a tortoise at each rail end",
+    "impossible": "three golden links tracing the A, C and E matches between the two rails",
+    "means": "dp[i][j] = dp[i-1][j-1] + 1 on a match, else max(dp[i-1][j], dp[i][j-1])"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-visual-cue",
+      "sourcePath": "art/rooms/problems/tiled-floor/big-head/imp-65-longest-common-subsequence/variants/room-visual-cue-example-fixed.png",
+      "sha256": "d2c641102d0ef3f7ca8576c103f5374671fb2ec108d919115968541b1619fe70",
+      "bytes": 2286150,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/dynamic-programming/longest-common-subsequence/visual-cue.8a4fba06865e.webp",
+      "optimizedSha256": "8a4fba06865ee5e09514cd4b568bd09e64e3cb49cb1179eedc652951ac4a41ba"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-alternate-visual-cue-v2-6",
+      "sourcePath": "art/rooms/problems/tiled-floor/big-head/imp-65-longest-common-subsequence/variants/room-visual-cue-v2.6.png",
+      "sha256": "38fe87cb247bed10712fc8d485a88b54352926cfb1a055e6dce61107553f3b08",
+      "bytes": 2255088,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/dynamic-programming/longest-common-subsequence/alternate/visual-cue-v2.6.ec10832bff02.webp",
+      "optimizedSha256": "ec10832bff02d681bf9f8587354759003c57f09fcdda1b1e53f0a895776a0093"
+    }
+  ]
+}

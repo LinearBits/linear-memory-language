@@ -1,0 +1,57 @@
+{
+  "id": "prep-arrays-two-sum",
+  "setting": "key-cabinet",
+  "kit": "magnifying-glass",
+  "settingLine": "Timber-panelled entry hall with a wide low free-standing open-lattice key cabinet, a compact four-slot input tray at floor level, an umbrella stand, and a far indoor arch.",
+  "anchor": {
+    "owner": null,
+    "beacon": "magnifying-glass",
+    "performer": "prof-quest",
+    "action": "Quest peers through the lens at stored 2 from index 1; the arriving 7 at index 3 finds its complement to make target 9, and their tied tags reveal [1,3].",
+    "face": "flustered scramble: knees bent, arms juggling lens and brush, mouth open, eyes and goggles turned to the tapping tags"
+  },
+  "support": [],
+  "cast": [
+    "prof-quest"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "One compact input tray reads [11,2,15,7] left to right, with separate small zero-based index markers [0,1,2,3] aligned beneath; target 9. At index 3, values 11, 2, and 15 have been seen; arriving 7 finds stored 2 from index 1 and returns [1,3].",
+  "modifiers": [],
+  "props": [
+    {
+      "id": "map-bare-tag-vs-keyed-tag",
+      "where": "MAP: the matching value-2 tag hangs on the visible lattice hook, with its small grey pouch on a short cord; the aligned input-tray marker shows its zero-based index 1. Previously seen 11 and 15 are not the focal tags. Arriving 7 is loose, not an earlier map entry."
+    }
+  ],
+  "turn": "complement already on its hook",
+  "oddity": "the tied 2 and 7 tags swing up and tap the magnifying lens, the only motion in the main room",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "medium",
+    "light": "one pool of lamplight over the cabinet, the hall beyond in shadow, held-breath stillness",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "one near-flank boarded door stands ajar with tiny horned Destiny behind its leaf; repeated two-tag trials on short stands recede through its dim passage, the wrong quadratic every-pair search",
+  "probe": {
+    "room": "the panelled entry hall with the open-lattice key cabinet and far indoor arch",
+    "who": "Quest peers at the stored 2 tag with his magnifying glass while arriving 7 taps the lens",
+    "impossible": "two tags knotted together, swinging up to tap the lens",
+    "means": "one pass: at each value v check whether target - v is already stored; here 7 at index 3 finds 2 at index 1, so return zero-based indices [1,3]; otherwise store v with its index"
+  },
+  "images": [
+    {
+      "role": "parent",
+      "roomId": "problem",
+      "sourcePath": "art/rooms/problems/key-cabinet/magnifying-glass/prep-arrays-two-sum/variants/room-audit-scene-texture-v3.png",
+      "sha256": "9ff93a9fda09420272eeb8f6550e51c0fd90bcc02234bf19e01ab4f31f6e8a0c",
+      "bytes": 2203688,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/arrays/two-sum.6d2f95ea27f8.webp",
+      "optimizedSha256": "6d2f95ea27f800bd011fa583906d77542c329bd19e2a99bb074cb8e843e51cc8"
+    }
+  ]
+}

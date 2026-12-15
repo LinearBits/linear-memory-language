@@ -1,0 +1,65 @@
+{
+  "id": "trie",
+  "setting": "nesting-drawers",
+  "kit": "buffer",
+  "settingLine": "A drawer classroom contains one branching prefix tree and four word terminals.",
+  "anchor": {
+    "owner": "buffer",
+    "beacon": null,
+    "performer": null,
+    "action": "A child and turtle follow the highlighted c→a→r path.",
+    "face": "Unbothered serenity — half-lidded eyes behind round glasses, tiny closed smile, deliberate hands lowering the tile, shoulders level, weight even."
+  },
+  "support": [
+    {
+      "owner": null,
+      "beacon": null,
+      "performer": "h",
+      "doing": "the depth-scale body at the drawer wall — full height, one palm flat on an open drawer, the wall rising a body-height above his raised hand",
+      "face": "Measuring stillness — chin lifted, gaze running up the drawer wall, palm flat, mouth closed, feet square"
+    }
+  ],
+  "cast": [
+    "h",
+    "tya"
+  ],
+  "witness": {
+    "human": "tya",
+    "doing": "one pace in on the side wall, a stack of blank tiles held against her chest",
+    "face": "Eager shock — up on the toes, brows shot up, mouth open in a small breath, hands frozen, turned to the drawers"
+  },
+  "null_marker": null,
+  "data": "insert cat,car,can,dog; search car→true.",
+  "modifiers": [],
+  "props": [],
+  "turn": "The box, not the drawer.",
+  "oddity": "Drawers open themselves ahead of Buffer's tile and stop dead at the one whose small closed box is missing.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "subtle",
+    "light": "warm even wash from the annex's door side, dust hanging still over the brass pulls",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(L) per operation"
+  },
+  "trap": "Keep the words in a list and scan them all for the prefix — the trie exists so shared letters are walked once.",
+  "probe": {
+    "room": "the drawer classroom with four terminal words",
+    "who": "a tortoise laying letter tiles one at a time into nested drawers",
+    "impossible": "one shared prefix splitting into three distinct completed words",
+    "means": "one drawer per character; create the missing drawer on insert; the closed box marks a whole word, a prefix has none"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/nesting-drawers/buffer/trie/variants/room-extended.png",
+      "sha256": "55f10582ffc6e50e06b45d11dfabf67f6a4e017bb7f4acc5cb387a62f835cd20",
+      "bytes": 2677938,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/trees/trie/extended.89ef1fe7a9be.webp",
+      "optimizedSha256": "89ef1fe7a9be0c2b199029d48a19eb24d1546307fc3f12523ff1ecf96abc4b83"
+    }
+  ]
+}

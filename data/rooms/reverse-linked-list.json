@@ -1,0 +1,71 @@
+{
+  "id": "reverse-linked-list",
+  "setting": "chain-workshop",
+  "kit": "re-link",
+  "settingLine": "Sunlit chain workshop with five-node input and reversed output boards beside Tya on a rolling ladder.",
+  "anchor": {
+    "owner": null,
+    "beacon": "re-link",
+    "performer": "tya",
+    "action": "Tya clips each link backward while the input and output boards show exact five-node reversal.",
+    "face": "live-link calm: brows level, lids relaxed, closed-mouth smile, ponytail still, steady hands on the live link, unhurried shoulders, weight even"
+  },
+  "support": [],
+  "cast": [
+    "tya",
+    "ben"
+  ],
+  "witness": {
+    "human": "ben",
+    "doing": "one pace in on the side wall, donut in hand, chest snapped toward the tail link gliding along the beam",
+    "face": "wide-eyed surprise: brows shot up, round eyes, mouth open, head and chest snapped toward the gliding tail link, weight back, donut forgotten"
+  },
+  "null_marker": null,
+  "data": "Input [1,2,3,4,5]; reverse in place to [5,4,3,2,1] and return prev.",
+  "modifiers": [
+    {
+      "name": "reversal",
+      "where": "the three links behind her re-clipped to point back, the row turned about, standing still"
+    }
+  ],
+  "props": [
+    {
+      "id": "carabiner-saved-next",
+      "where": "a plain snap-hook on a short wrist cord clipped to the link just ahead of the live link"
+    },
+    {
+      "id": "cross-empty-slot",
+      "where": "the old head's clip, first to be turned, hanging open toward nothing — previous began as None"
+    }
+  ],
+  "turn": "old tail becomes the head",
+  "oddity": "the old tail link has unhooked itself and glides along the beam toward her hands to become the head, the old head's clip swinging open",
+  "tone": {
+    "register": "warm triumph",
+    "intensity": "medium",
+    "light": "golden wash from beside the door through the tall windows, dust motes, lifted chins",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "collect the values into an array and rebuild the list — O(n) extra space where three pointers do it in place.",
+  "probe": {
+    "room": "sunlit workshop with 1→2→3→4→5 input and 5→4→3→2→1 output",
+    "who": "Tya on the ladder reversing links as Ben watches",
+    "impossible": "the old tail link unhooking itself and gliding along the beam to become the head",
+    "means": "save next, point current at previous, advance both; return previous — the old tail"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-alternate-v2-5-review",
+      "sourcePath": "art/rooms/problems/chain-workshop/re-link/reverse-linked-list/variants/room-v2.5-review.png",
+      "sha256": "9810bdd37cbe087985f89ac1c597a46729a3e01c89638ddcb932f3d61748b523",
+      "bytes": 2115836,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/linked-lists/reverse-linked-list/alternate/v2.5-review.9f828928c406.webp",
+      "optimizedSha256": "9f828928c406d910b4e860b335faa3dcf18f8be2c892ca76b2ec161cb60a5e74"
+    }
+  ]
+}

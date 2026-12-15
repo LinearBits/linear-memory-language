@@ -1,0 +1,66 @@
+{
+  "id": "prep-math-maximum-split-of-positive-even-integers",
+  "setting": "pantry-run",
+  "kit": "greedy-grab",
+  "settingLine": "A stone pantry holds three numbered sacks beside an even-sum proof board.",
+  "anchor": {
+    "owner": null,
+    "beacon": "greedy-grab",
+    "performer": "ben",
+    "action": "A boy lifts the 6 sack while a detective checks that 2+4+6 reaches 12.",
+    "face": "Decisive grab: brows high, eyes on the sack in hand, open grin, chest out, weight forward, free hand already reaching."
+  },
+  "support": [],
+  "cast": [
+    "ben",
+    "h"
+  ],
+  "witness": {
+    "human": "h",
+    "doing": "one pace in at the shelf's near end, one hand flat on the shelf edge, chin tucked toward the pouring pan",
+    "face": "Dry appraisal broken: brows raised together, lids wide, mouth open, head drawn back, weight on the back heel, gaze on the weight pouring through the air"
+  },
+  "null_marker": null,
+  "data": "Sacks labeled 2,4,6; board finalSum=12, 2+4+6=12, answer=[2,4,6].",
+  "modifiers": [
+    {
+      "name": "sorting",
+      "where": "the sacks standing in a graded row, smallest nearest the door end, the gap where the six stood"
+    },
+    {
+      "name": "running total or prefix accumulation",
+      "where": "the wide balance pan holding everything taken so far, its beam visibly risen"
+    }
+  ],
+  "props": [],
+  "turn": "Take smallest evens, absorb leftover.",
+  "oddity": "The leftover lump pours itself through the air into the sack in his hand, which swells, while the gap behind him seals shut.",
+  "tone": {
+    "register": "warm triumph",
+    "intensity": "medium",
+    "light": "Golden-hour wash raking from beside the doorway across the graded shelf, chaff motes drifting over the pan.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(√n)"
+  },
+  "trap": "Splitting into any distinct even numbers that happen to sum — only taking 2, 4, 6, … in order maximizes how many pieces you get.",
+  "probe": {
+    "room": "the stone pantry with three distinct even sacks",
+    "who": "a big kid with the six-sack closed in one hand, a gap in the row",
+    "impossible": "three separate even sacks exactly balancing the target twelve",
+    "means": "take 2, 4, 6, … while the running sum still fits, then add whatever is left to the last piece taken"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/pantry-run/greedy-grab/prep-math-maximum-split-of-positive-even-integers/variants/room-extended.png",
+      "sha256": "4264df858b1e5ef308186e3c58e20069d177ee8cf5d39762f47a53f4b7435353",
+      "bytes": 2839650,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/math/even-split/extended.c5b242e7a52d.webp",
+      "optimizedSha256": "c5b242e7a52df8cb18462937bd07f9eea02ac62938abb75d30e78cc9fd10ee5e"
+    }
+  ]
+}

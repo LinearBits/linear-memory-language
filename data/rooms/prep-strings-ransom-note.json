@@ -1,0 +1,66 @@
+{
+  "id": "prep-strings-ransom-note",
+  "setting": "key-cabinet",
+  "kit": "buffer",
+  "settingLine": "Entry-hall pegboard with three source letter pegs and a note tray on a low bench beneath it.",
+  "anchor": {
+    "owner": "buffer",
+    "beacon": null,
+    "performer": null,
+    "action": "Buffer gestures from the three magazine pegs B, A, A to three matching note tiles A, A, B below, joined by one-to-one cords.",
+    "face": "Calm satisfaction: open hands toward the three matched cords and a small smile."
+  },
+  "support": [],
+  "cast": [
+    "leo"
+  ],
+  "witness": {
+    "human": "leo",
+    "doing": "mid-depth beside the successful AAB note tray, smiling as every source tile finds a match",
+    "face": "Relieved understanding: lifted brows, bright eyes, and a small smile toward the matching cords."
+  },
+  "null_marker": null,
+  "data": "Magazine BAA supplies two A tiles and one B tile. Note AAB consumes each matching source tile once; the note can be constructed, so the answer is true.",
+  "modifiers": [
+    {
+      "name": "frequency counting",
+      "where": "two A source tags and one B source tag on separate pegs; three cords show exact count consumption"
+    }
+  ],
+  "props": [
+    {
+      "id": "map-bare-tag-vs-keyed-tag",
+      "where": "COUNTER — two A source tiles and one B source tile supply exactly the required frequencies"
+    }
+  ],
+  "turn": "every note letter spends one",
+  "oddity": "Three thin cords spring from the magazine tiles and tie themselves to matching note tiles, each source used once.",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "medium",
+    "light": "Warm lamplight on the three matching cords and completed note tray.",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "search the magazine for each note letter — count the magazine once, then spend",
+  "probe": {
+    "room": "an entry hall with three magazine letter pegs over a note tray",
+    "who": "Buffer smiling beside the three matched letters while Leo watches the completed note",
+    "impossible": "three cords pairing BAA source tiles one-to-one with AAB note tiles",
+    "means": "count magazine letters; consume A twice and B once; every requested count is available, so return true"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/key-cabinet/buffer/prep-strings-ransom-note/variants/room-extended.png",
+      "sha256": "4fb5b6dafabaf53003727ef9a73db9e7b263c88ca4e24581b124e2afbfd2fe04",
+      "bytes": 2312378,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/strings/ransom-note/extended.c36e801b22a4.webp",
+      "optimizedSha256": "c36e801b22a44b67d29c16499cdd09e7675350f83bd71dcfe08967e5a4a0e375"
+    }
+  ]
+}

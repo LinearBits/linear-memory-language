@@ -1,0 +1,76 @@
+{
+  "id": "imp-11-shortest-path-in-a-grid-with-obstacles-eliminati",
+  "setting": "partition-maze",
+  "kit": "gigabyte",
+  "settingLine": "Construction-site maze of hoarding panels over a grid plan, one entrance, a work lamp deep at the far corner.",
+  "anchor": {
+    "owner": "gigabyte",
+    "beacon": null,
+    "performer": null,
+    "action": "Mid-landing beside the five-row grid, the current ring's edge striking the only obstacle on the highlighted route, one elimination token on his belt.",
+    "face": "Hunger-joy — mouth wide open in a grin, eyes crescent, belly plate forward, claws spread, rings spreading down the lanes."
+  },
+  "support": [],
+  "cast": [
+    "leo"
+  ],
+  "witness": {
+    "human": "leo",
+    "doing": "one pace inside the entrance, hard hat sitting too big, hands clasped, glasses slid down his nose",
+    "face": "Caught thinking — brows up, mouth flattened, one finger halfway to his lip, head tilted to the panel standing itself whole again"
+  },
+  "null_marker": null,
+  "data": "staged 5×3 grid rows 000/110/000/011/000, k=1. Six-move path (0,0)→(0,1)→(0,2)→(1,2)→(2,2)→(3,2)→(4,2) spends the only elimination at obstacle (3,2).",
+  "modifiers": [
+    {
+      "name": "visited",
+      "where": "cells the rings have settled are pressed into the site dust, one impression per token count still in hand"
+    }
+  ],
+  "props": [
+    {
+      "id": "checker-chip-state",
+      "where": "three stacked chips in each walked cell, one per remaining elimination, so the same cell can be entered on a different chip"
+    }
+  ],
+  "turn": "the state carries remaining eliminations",
+  "oddity": "Where a ring smashes a panel one belt token crumbles to dust, and the panel stands whole again behind the next ring.",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "theatrical",
+    "light": "One work lamp pooled at the far corner, cold dust, the lanes darkening back toward the entrance.",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(m·n·k)"
+  },
+  "trap": "Marking a cell visited by position alone — a later path arriving with more eliminations left is turned away.",
+  "probe": {
+    "room": "the construction-site maze of hoarding panels over a grid plan",
+    "who": "a teal lizard mid-landing, rings running the five-row lanes with one elimination token",
+    "impossible": "a token crumbling as a ring smashes a panel, the panel standing whole again for the next ring",
+    "means": "BFS over states (row, column, eliminations left); a smashed obstacle costs one, and each state is visited only once"
+  },
+  "images": [
+    {
+      "role": "parent",
+      "roomId": "problem",
+      "sourcePath": "art/rooms/problems/partition-maze/gigabyte/imp-11-shortest-path-in-a-grid-with-obstacles-eliminati/room.png",
+      "sha256": "22ca56901bcf1f60cb2bdff5a22a98958143db109f355ed1b1dea86fd983f8d9",
+      "bytes": 1402694,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/graphs/imp-11-shortest-path-in-a-grid-with-obstacles-eliminati.c4b88e84c274.webp",
+      "optimizedSha256": "c4b88e84c274ce79a165ca296ab06f52817f700fd742461281e9ab96658fcb15"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/partition-maze/gigabyte/imp-11-shortest-path-in-a-grid-with-obstacles-eliminati/variants/room-extended.png",
+      "sha256": "c82d3d87fb94fd5177374592821e7a37d4aa43a9d24d9f58748cc149126110c7",
+      "bytes": 1436406,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/graphs/imp-11-shortest-path-in-a-grid-with-obstacles-eliminati/extended.6310921a4506.webp",
+      "optimizedSha256": "6310921a45069bec1f049b331c1ca5c6e0ed92534a647c96bc7054175176e2fa"
+    }
+  ]
+}

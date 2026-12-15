@@ -1,0 +1,78 @@
+{
+  "id": "prep-strings-longest-happy-string",
+  "setting": "compositor-bench",
+  "kit": "greedy-grab",
+  "settingLine": "Glass-roofed compositor hall with three input count cards, an eight-tile result tray, and one labeled leftover C.",
+  "anchor": {
+    "owner": null,
+    "beacon": "greedy-grab",
+    "performer": "ben",
+    "action": "Ben points to the finished CCACCBCC tray after starting from a=1, b=1, c=7.",
+    "face": "Decisive grab: brows high, eyes on the tile in hand not the row, open grin, chest out, weight forward, hand closed."
+  },
+  "support": [
+    {
+      "owner": "buffer",
+      "beacon": null,
+      "performer": null,
+      "doing": "Buffer watches the complete eight-letter output tray.",
+      "face": "Unbothered serenity: half-lidded, tiny smile, deliberate hands."
+    },
+    {
+      "owner": null,
+      "beacon": "null-doorway",
+      "performer": "tya",
+      "doing": "Tya recoils from the separate unused C tile because the output already ends in CC; Mr. Null marks the forbidden third C.",
+      "face": "Invalidity recoil: brows up, lids wide, mouth pulled tight, head pulled back, the c tile against her chest in the withdrawn hand, weight back from the doorway."
+    }
+  ],
+  "cast": [
+    "ben",
+    "tya"
+  ],
+  "witness": null,
+  "null_marker": "row doorway: a built door frame at the far end of the output tray's straight line from the next empty slot, Mr. Null the flat static cut-out framed in it, the empty tray slots between plain bare wood, a plain pale wall behind him",
+  "data": "Input counts a=1, b=1, c=7 yield \"ccaccbcc\" of length 8, using a1 b1 c6; exactly one C remains unused because another would create CCC.",
+  "modifiers": [
+    {
+      "name": "sorting",
+      "where": "the three stacks stand re-graded tallest-first each step — counts.sort by count descending, the comparator read as height"
+    }
+  ],
+  "props": [
+    {
+      "id": "output-bench",
+      "where": "eight output tiles C C A C C B C C in one long tray"
+    }
+  ],
+  "turn": "Best unless it makes three",
+  "oddity": "A lone C remains outside the completed eight-letter tray, clearly marked unused after the trailing CC.",
+  "tone": {
+    "register": "warm triumph",
+    "intensity": "medium",
+    "light": "golden hour through the sunroom glass, dust motes over the stacks, the doorway at the far end in plain pale wall-light",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(a+b+c)"
+  },
+  "trap": "Lay the letters in a fixed rotation a, b, c — the most plentiful letter must be spent first or it is left over.",
+  "probe": {
+    "room": "the glass-roofed hall with three count cards and an eight-tile output tray",
+    "who": "Ben indicating the result, Buffer beside the tray, Tya recoiling from the unused C, and Mr. Null at the doorway",
+    "impossible": "the final C stopping itself before it could make three Cs in a row",
+    "means": "each step sort counts descending; take the most plentiful letter unless the last two tiles are it, then take the next; stop when none can go"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/compositor-bench/greedy-grab/prep-strings-longest-happy-string/variants/room-extended.png",
+      "sha256": "3ddf10fe2c3bc997348a20e12dc37ab657f92aaa8d95ee1325d562c27033320a",
+      "bytes": 2682646,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/strings/longest-happy-string/extended.6b0208fbf435.webp",
+      "optimizedSha256": "6b0208fbf43537016c1a9e8aa494faa03f14e7e971f1fd5c4a8d11eff8ee33df"
+    }
+  ]
+}

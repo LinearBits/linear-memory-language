@@ -1,0 +1,57 @@
+{
+  "id": "prep-math-prime-number",
+  "setting": "pantry-run",
+  "kit": "chalk-pair",
+  "settingLine": "A sunlit classroom has one primality board and four crossed-out divisor tiles.",
+  "anchor": {
+    "owner": null,
+    "beacon": "chalk-pair",
+    "performer": "ben",
+    "action": "A learner studies the surviving 29 token after checking 2,3,4,5.",
+    "face": "wide-eyed surprise: brows shot up, round eyes, mouth open, head snapped to the dragging chalk, donut forgotten"
+  },
+  "support": [],
+  "cast": [
+    "ben"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "n=29; 2,3,4,5 are not divisors; prime=true.",
+  "modifiers": [
+    {
+      "name": "visited",
+      "where": "bin lids flipped up on the bins behind him, the ones ahead still shut, boundary at his hip"
+    }
+  ],
+  "props": [],
+  "turn": "divisors pair across the root",
+  "oddity": "His chalk hand is dragged across the board drawing the mirror half by itself — every divisor past the diagonal already answered.",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "medium",
+    "light": "one low pool of lamplight over the board deep in the room, the bin run falling into shadow, dusty still air",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(sqrt(n))"
+  },
+  "trap": "Test every divisor from two up to n-1 when the root's bin already decides it.",
+  "probe": {
+    "room": "the classroom with four failed divisor tiles",
+    "who": "a big kid with chalk at the board, donut in his other hand, three odd bins open behind him (Ben, as cast)",
+    "impossible": "the 29 token glowing after every needed divisor failed",
+    "means": "reject n<2 and evens, then test odd i while i*i <= n — past the root every divisor is a partner already tried"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/pantry-run/chalk-pair/prep-math-prime-number/variants/room-extended.png",
+      "sha256": "86de6626da2fee1eab98787659af05b44a71639e5e7fb70bfe9e8c5b5484074e",
+      "bytes": 2450881,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/math/prime-number/extended.46a582c0c3b3.webp",
+      "optimizedSha256": "46a582c0c3b3cc9f972d896e12d93f0d038a0194bb73d42de1562e3613ebf282"
+    }
+  ]
+}

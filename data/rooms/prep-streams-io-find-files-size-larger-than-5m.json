@@ -1,0 +1,56 @@
+{
+  "id": "prep-streams-io-find-files-size-larger-than-5m",
+  "setting": "stairwell-landing",
+  "kit": "badger",
+  "settingLine": "File-storage stairwell with a strict SIZE > 5 MiB gate, four file cards, and a sorted accepted tray.",
+  "anchor": {
+    "owner": "badger",
+    "beacon": null,
+    "performer": null,
+    "action": "Badger checks each file size against >5 MiB while Link confirms the accepted paths are sorted big.bin then huge.zip.",
+    "face": "Focused on the active worked-example state, with hands and gaze directed toward the next verified step."
+  },
+  "support": [],
+  "cast": [
+    "link"
+  ],
+  "witness": {
+    "human": "link",
+    "doing": "Badger checks each file size against >5 MiB while Link confirms the accepted paths are sorted big.bin then huge.zip.",
+    "face": "Attentive reaction directed toward the checked output."
+  },
+  "null_marker": null,
+  "data": "root/small.txt is 1 KiB and root/medium.dat is 3 MiB, both rejected; root/big.bin is 6 MiB and root/huge.zip is 10 MiB, both accepted.",
+  "modifiers": [],
+  "props": [],
+  "turn": "Walk all; keep only heavy.",
+  "oddity": "The strict gate crosses out the 1 KiB and 3 MiB cards and opens only for the 6 MiB and 10 MiB cards.",
+  "tone": {
+    "register": "warm triumph",
+    "intensity": "medium",
+    "light": "Warm room light with the input, active state, and output legible at thumbnail scale.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(entries)"
+  },
+  "trap": "Read each file's bytes to learn how big it is — the directory entry already carries the size.",
+  "probe": {
+    "room": "File-storage stairwell with a strict SIZE > 5 MiB gate, four file cards, and a sorted accepted tray.",
+    "who": "Badger checks each file size against >5 MiB while Link confirms the accepted paths are sorted big.bin then huge.zip.",
+    "impossible": "The strict gate crosses out the 1 KiB and 3 MiB cards and opens only for the 6 MiB and 10 MiB cards.",
+    "means": "walk filesystem entries, skip directories, keep file Size()>5*1024*1024, then sort matches to [root/big.bin,root/huge.zip]"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/stairwell-landing/badger/prep-streams-io-find-files-size-larger-than-5m/variants/room-extended.png",
+      "sha256": "b5c9874225c166939449ce0ce938ce798ae71ac7f8a5f6b5085b59e453a43c03",
+      "bytes": 2822390,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/streams-io/large-files/extended.6e56fcbadf16.webp",
+      "optimizedSha256": "6e56fcbadf1656035cd28d849f11f3a344a289012981ff7b1efb2ee6609fc394"
+    }
+  ]
+}

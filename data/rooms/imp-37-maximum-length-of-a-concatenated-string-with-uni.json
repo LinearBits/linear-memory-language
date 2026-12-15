@@ -1,0 +1,91 @@
+{
+  "id": "imp-37-maximum-length-of-a-concatenated-string-with-uni",
+  "setting": "pantry-run",
+  "kit": "badger",
+  "settingLine": "Pantry: three bins of word tiles, a sliding peg on the wall post, eight toggles above, tunnel below.",
+  "anchor": {
+    "owner": "badger",
+    "beacon": null,
+    "performer": null,
+    "action": "Tunneling past the second bin's fork with its tile pair in his paw, pickaxe mid-swing into the next fork, unheld baskets behind.",
+    "face": "determination: brows down and in, lids narrowed, lower lip over set jaw, head low, shoulders forward, weight on the front paw"
+  },
+  "support": [
+    {
+      "owner": "buffer",
+      "beacon": null,
+      "performer": null,
+      "doing": "at the bins, lifting one word's two tiles out and holding them side by side, tile footprints behind him along the run",
+      "face": "unbothered serenity: half-lidded eyes, tiny smile, deliberate hands, both tiles held level"
+    },
+    {
+      "owner": null,
+      "beacon": "byte-switches",
+      "performer": "ness",
+      "doing": "index finger on one of the eight toggles, arm along the row, the switches for letters already taken standing up, the rest down",
+      "face": "doubting lean: chin tucked, head turned to the switches, one eye narrowed with cheek pushed up, mouth pulled aside, weight back"
+    }
+  ],
+  "cast": [
+    "ness"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "Input words un, iq, ue. Both uniq and ique contain four distinct letters; unue repeats u and is rejected. Maximum length is 4.",
+  "modifiers": [
+    {
+      "name": "duplicate detection",
+      "where": "the two identical u tiles, one in the first bin and one in the third, the pair whose branch closes"
+    }
+  ],
+  "props": [
+    {
+      "id": "high-water-peg",
+      "where": "the sliding peg on the wall post standing at the longest overlap-free run so far, nudged up inside the walk"
+    },
+    {
+      "id": "skipped-lid",
+      "where": "one bin left lidded among the opened ones — a word with a repeated letter inside it, dropped before the walk begins"
+    }
+  ],
+  "turn": "overlapping letters close that branch",
+  "oddity": "Every tile Badger carries throws a toggle on the wall; when two tiles claim one toggle it snaps back and the fork ahead collapses into rubble.",
+  "tone": {
+    "register": "comic chaos",
+    "intensity": "theatrical",
+    "light": "hard flat light off the toggle board, dust shaking from the collapsing fork, shadows jumping along the bins",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(2^n)"
+  },
+  "trap": "Concatenating each candidate and re-scanning it for repeats — one 26-bit mask per word turns the whole test into a single AND.",
+  "probe": {
+    "room": "the pantry run with word-tile bins, a row of eight toggles and a sliding peg",
+    "who": "a miner badger tunneling under the bins with tiles in his paw, a tortoise holding a word's tiles, a teen detective at the toggle row",
+    "impossible": "tiles throwing toggles from a distance, a doubly claimed toggle snapping back and collapsing the fork ahead",
+    "means": "turn each word into a bit mask, drop the ones with an internal repeat, and DFS from the current index taking a word only when its mask misses the path's, keeping the largest bit count"
+  },
+  "images": [
+    {
+      "role": "parent",
+      "roomId": "problem",
+      "sourcePath": "art/rooms/problems/pantry-run/badger/imp-37-maximum-length-of-a-concatenated-string-with-uni/room.png",
+      "sha256": "0ef005c01963bb22b41f9006b3181680983e7aa2f91dd66fd98585ca989cbdf8",
+      "bytes": 1463832,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/backtracking/maximum-unique-concatenation.1eaee6cdb4a0.webp",
+      "optimizedSha256": "1eaee6cdb4a06c2362db539301faca3edebd3499db4a58b92f0dea21c683cdc1"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/pantry-run/badger/imp-37-maximum-length-of-a-concatenated-string-with-uni/variants/room-extended.png",
+      "sha256": "0f9db6a0a881ab967de958b650ea499f49437c9b107b4aee9729189c1c2f5731",
+      "bytes": 1568971,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/backtracking/maximum-unique-concatenation/extended.a47ffa9f856c.webp",
+      "optimizedSha256": "a47ffa9f856caa0f2981a2051c180a4ef68af3e61ce929b4997bc6c66924285a"
+    }
+  ]
+}

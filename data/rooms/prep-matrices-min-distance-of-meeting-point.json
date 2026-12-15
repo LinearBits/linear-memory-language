@@ -1,0 +1,53 @@
+{
+  "id": "prep-matrices-min-distance-of-meeting-point",
+  "setting": "pantry-run",
+  "kit": "long-arms",
+  "settingLine": "Pantry meeting grid with three people and a median meeting point.",
+  "anchor": {
+    "owner": null,
+    "beacon": "long-arms",
+    "performer": null,
+    "action": "Choose coordinate medians separately and sum each person’s distance.",
+    "face": "Focused on the active worked-example state, with hands and gaze directed toward the next verified step."
+  },
+  "support": [],
+  "cast": [
+    "bruno",
+    "tya"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "People stand at (0,0),(1,2),(2,1). The median row and column meet at (1,1); Manhattan distances are 2,1,1 for total 4.",
+  "modifiers": [],
+  "props": [],
+  "turn": "Outer pairs sum the distance.",
+  "oddity": "Three color-coded routes converge at the center without changing its original 0.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "medium",
+    "light": "Warm room light with the input, active state, and output legible at thumbnail scale.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(m·n·log(m·n))"
+  },
+  "trap": "Test every cell as the meeting point and sum all distances — the sorted ends already give the total.",
+  "probe": {
+    "room": "Pantry meeting grid with three people and a median meeting point.",
+    "who": "Choose coordinate medians separately and sum each person’s distance.",
+    "impossible": "Three color-coded routes converge at the center without changing its original 0.",
+    "means": "use row and column medians to minimize total Manhattan distance"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/pantry-run/long-arms/prep-matrices-min-distance-of-meeting-point/variants/room-extended.png",
+      "sha256": "080e4042f6e534c9817a16326f7642002a69e93ae0f83c8cc49bc87104aaf947",
+      "bytes": 2598651,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/matrices/min-distance-of-meeting-point/extended.e12689eef910.webp",
+      "optimizedSha256": "e12689eef91022de951493f3196944089ca607ec31ce921f79e3a7d49033bb36"
+    }
+  ]
+}

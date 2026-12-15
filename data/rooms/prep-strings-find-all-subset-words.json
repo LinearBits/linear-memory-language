@@ -1,0 +1,75 @@
+{
+  "id": "prep-strings-find-all-subset-words",
+  "setting": "key-cabinet",
+  "kit": "magnifying-glass",
+  "settingLine": "Round-skylit entry hall: eight CODEBASE letter tags on a pegboard above five word trays.",
+  "anchor": {
+    "owner": null,
+    "beacon": "magnifying-glass",
+    "performer": "ness",
+    "action": "Ness compares the CODEBASE source letters through her lens against the five valid word trays below.",
+    "face": "Detail fascination: leaning in, lens an inch from the hook, head craned over it, lids wide, mouth slightly open, weight on the toes."
+  },
+  "support": [
+    {
+      "owner": "buffer",
+      "beacon": null,
+      "performer": null,
+      "doing": "Buffer presents the CODE, BASE, CAB, ACE, and BAD trays beneath the source letters.",
+      "face": "Unbothered serenity: half-lidded, tiny smile, deliberate hands."
+    }
+  ],
+  "cast": [
+    "ness",
+    "h"
+  ],
+  "witness": {
+    "human": "h",
+    "doing": "mid-depth beside the source board, a spare tag in one hand, looking at the five accepted trays",
+    "face": "Measured double-take: brows up, mouth closed, head and chest turned to the curling hook, chin lifted, hand paused mid-gesture, weight back on the heels."
+  },
+  "null_marker": null,
+  "data": "Source text CODEBASE has letters C,O,D,E,B,A,S,E. The five checked words CODE, BASE, CAB, ACE, BAD all fit its letter counts; the answer is those five words.",
+  "modifiers": [
+    {
+      "name": "frequency counting",
+      "where": "identical tags stacked per letter hook — the text's tally; the word's own tally is the tiles Buffer has lifted"
+    }
+  ],
+  "props": [
+    {
+      "id": "output-bench",
+      "where": "five separate accepted-word trays under the CODEBASE source board"
+    }
+  ],
+  "turn": "No letter beyond text's count",
+  "oddity": "The five accepted word trays settle into place beneath the source letters as Ness checks their counts.",
+  "tone": {
+    "register": "comic chaos",
+    "intensity": "medium",
+    "light": "bright even skylight wash straight down, the hook's snapping shadow on the tiles below, dust in the shaft",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "Call text.count for every letter of every word — rescanning the text each time instead of counting it once.",
+  "probe": {
+    "room": "the skylit hall with CODEBASE above five output trays",
+    "who": "Ness inspecting the five trays through a lens, Buffer presenting them, and H watching",
+    "impossible": "all five valid words arranging themselves below the available source letters",
+    "means": "count the text once; per word, tally as you go and reject the moment a letter's tally exceeds the text's"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/key-cabinet/magnifying-glass/prep-strings-find-all-subset-words/variants/room-extended.png",
+      "sha256": "80275be09c2d9803c5defa5c8aafb138ccc935b8bbd2fc9231cbb3a9d337b9dc",
+      "bytes": 2661847,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/strings/find-all-subset-words/extended.cc0f828d88d3.webp",
+      "optimizedSha256": "cc0f828d88d35fd017962d5408a76b566e198cd44cded87f9c3b4c2b80366751"
+    }
+  ]
+}

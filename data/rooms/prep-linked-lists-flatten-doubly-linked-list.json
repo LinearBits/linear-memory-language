@@ -1,0 +1,60 @@
+{
+  "id": "prep-linked-lists-flatten-doubly-linked-list",
+  "setting": "chain-workshop",
+  "kit": "badger",
+  "settingLine": "Chain workshop with an exact four-node doubly linked main line and a three-node child branch under node 2.",
+  "anchor": {
+    "owner": "badger",
+    "beacon": null,
+    "performer": null,
+    "action": "Badger climbs from node 2 down its 7↔8↔9 child branch before returning to node 3.",
+    "face": "startle: brows shot up, mouth open, recoil half-step up the chain, weight back, pickaxe paw frozen, free paw thrown up, ears back."
+  },
+  "support": [
+    {
+      "owner": null,
+      "beacon": "re-link",
+      "performer": "link",
+      "doing": "below and behind Badger, both hands clipping the finished child chain's head link up to its parent and its tail link down to the parent's old next — prev and next both",
+      "face": "live-link calm: brows level, lids relaxed, closed-mouth smile, steady hands on the live link, unhurried shoulders, weight even"
+    }
+  ],
+  "cast": [
+    "link"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "Main 1↔2↔3↔4; node 2 child 7↔8↔9. Flatten depth-first to 1↔2↔7↔8↔9↔3↔4; clear child pointers.",
+  "modifiers": [],
+  "props": [],
+  "turn": "Child first; tail becomes prev",
+  "oddity": "the child chain under Badger straightens into the main line as he climbs down, its tail link reaching up unaided to clip the next link.",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "medium",
+    "light": "dim workshop, Badger's headlamp the one pool on the child chain, long shadows up the wall, still air",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "splice the sibling before the child, or drop the child's tail — preorder means child first and the tail becomes prev.",
+  "probe": {
+    "room": "chain workshop with main 1↔2↔3↔4 and child 7↔8↔9 from node 2",
+    "who": "Badger exploring the child branch before the next main node",
+    "impossible": "the child branch straightening into the seven-node doubly linked result",
+    "means": "stack = [head]; pop; link prev<->node; push next then child so child pops first; clear child; prev = node"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/chain-workshop/badger/prep-linked-lists-flatten-doubly-linked-list/variants/room-extended.png",
+      "sha256": "80c27665e057c2b3e80d30a1618bd48a830529ed7a30eb38b24208f9de495e47",
+      "bytes": 2107602,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/linked-lists/flatten-doubly-linked-list/extended.2c18dc323bc8.webp",
+      "optimizedSha256": "2c18dc323bc8134dcee288ea89c53c2485d23bd12297fe935cc89abbef2417bd"
+    }
+  ]
+}

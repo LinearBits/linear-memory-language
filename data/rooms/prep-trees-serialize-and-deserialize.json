@@ -1,0 +1,64 @@
+{
+  "id": "prep-trees-serialize-and-deserialize",
+  "setting": "stairwell-landing",
+  "kit": "gigabyte",
+  "settingLine": "Cool blue stairwell with a five-node tree board, six missing-child markers and BFS token tape.",
+  "anchor": {
+    "owner": "gigabyte",
+    "beacon": null,
+    "performer": null,
+    "action": "Gigabyte points from the tree to the level-order token stream, including the empty slots.",
+    "face": "Hunger-joy — mouth wide open in a grin, eyes crescent, belly forward, claws spread at the landing, rings spreading."
+  },
+  "support": [
+    {
+      "owner": "buffer",
+      "beacon": null,
+      "performer": null,
+      "doing": "laying numeral tiles left to right along the landing rail, one blank tile where a child is missing, a low spacer tile between each pair",
+      "face": "Unbothered serenity — half-lidded, tiny smile, deliberate hands, tile footprints behind him"
+    }
+  ],
+  "cast": [
+    "ness"
+  ],
+  "witness": {
+    "human": "ness",
+    "doing": "at full height on the middle landing, boot on the first tread, palm flat on the rail — the room's depth unit",
+    "face": "Doubting lean — chin tucked, one eye narrowed to a slit, mouth pulled to one side, weight back, head turned to the flattening ring"
+  },
+  "null_marker": null,
+  "data": "Tree [1,2,3,null,null,4,5] serializes as 1,2,3,#,#,4,5,#,#,#,# and rebuilds identically.",
+  "modifiers": [],
+  "props": [],
+  "turn": "Record the gaps; shape survives.",
+  "oddity": "Each ring he throws peels off the well wall, lies flat, and slides onto Buffer's rail as a finished row of tiles.",
+  "tone": {
+    "register": "hushed wonder",
+    "intensity": "theatrical",
+    "light": "cool dim well, the flattening ring itself the single primary source, air completely still",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "Write only the values — without the gaps two different trees serialize to the very same line.",
+  "probe": {
+    "room": "blue stairwell with an exact BFS serialization board",
+    "who": "a teal lizard mid-landing with rings in the floor, a green tortoise laying tiles on the rail, a teen detective measuring the well",
+    "impossible": "six visible missing-child slots become # tokens that preserve the original shape",
+    "means": "BFS the levels, emit each value and a marker for every nil child, join with commas; rebuild by walking the tokens in order"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/stairwell-landing/gigabyte/prep-trees-serialize-and-deserialize/variants/room-extended.png",
+      "sha256": "9706defbb0e9b636c10a3178208c424d205b018adc8db2dca7184389e1baade2",
+      "bytes": 2158956,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/trees/prep-trees-serialize-and-deserialize/extended.b55ae9eda9fe.webp",
+      "optimizedSha256": "b55ae9eda9fe9b6dfc6a9effcb2c0910f58b4d028300eca7ea6ff43601728c32"
+    }
+  ]
+}

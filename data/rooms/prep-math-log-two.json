@@ -1,0 +1,62 @@
+{
+  "id": "prep-math-log-two",
+  "setting": "pantry-run",
+  "kit": "byte-switches",
+  "settingLine": "A wood workshop has one integer-halving ladder on a chalkboard.",
+  "anchor": {
+    "owner": null,
+    "beacon": "byte-switches",
+    "performer": "ness",
+    "action": "A student points to the final 1 after five right shifts.",
+    "face": "Methodical: brows level, lips pressed, fingertip on the switch, arm along the row, eyes on that switch, head still."
+  },
+  "support": [],
+  "cast": [
+    "ness",
+    "leo"
+  ],
+  "witness": {
+    "human": "leo",
+    "doing": "one pace in under the slope, both hands at his sides, head tilted back to the beads rising into the rafters",
+    "face": "Shy wonder: brows high, lids wide behind the huge glasses, mouth open, chin lifted, weight on the toes, gaze on the halves falling upward"
+  },
+  "null_marker": null,
+  "data": "The ladder is 37→18→9→4→2→1; five shifts give floor(log₂37)=5.",
+  "modifiers": [
+    {
+      "name": "running total or prefix accumulation",
+      "where": "the graduated cup in Ness's free hand, three chips deep — the shift count carried forward"
+    }
+  ],
+  "props": [],
+  "turn": "Count the halvings until one.",
+  "oddity": "The bead pile halves itself each time the pattern steps right, and the discarded halves fall upward into the sloped ceiling.",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "medium",
+    "light": "One pool of lamplight low on the switch beam, the rafters above it unlit.",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(log n)"
+  },
+  "trap": "Using a floating-point log and rounding the result — the shift count is exact where the float is not.",
+  "probe": {
+    "room": "the workshop with one six-value halving ladder",
+    "who": "a teen detective pushing the lit pattern one place right, a graduated cup in her free hand",
+    "impossible": "each rightward step halving and truncating the prior integer",
+    "means": "shift right until the value is 1, counting the shifts — that count is the integer log base two"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/pantry-run/byte-switches/prep-math-log-two/variants/room-extended.png",
+      "sha256": "5712ab8ab685e3172822d0ee2afbfafc83aced96ae0ca9c39741284358723453",
+      "bytes": 2677224,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/math/log-two/extended.a66f52f2586a.webp",
+      "optimizedSha256": "a66f52f2586ae4c7459f165157903b1c6b9ae03b94b816de3189d3d9e3941d32"
+    }
+  ]
+}

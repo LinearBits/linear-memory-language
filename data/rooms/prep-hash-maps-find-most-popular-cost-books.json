@@ -1,0 +1,70 @@
+{
+  "id": "prep-hash-maps-find-most-popular-cost-books",
+  "setting": "key-cabinet",
+  "kit": "magnifying-glass",
+  "settingLine": "Bookshop back room: the pegboard key cabinet beside a reading table, a low output bench, a wall post with one peg.",
+  "anchor": {
+    "owner": null,
+    "beacon": "magnifying-glass",
+    "performer": "ness",
+    "action": "Ness counts price tags, selects cost 10 at frequency three, then gathers exactly books A,C,F onto the output bench.",
+    "face": "Doubting lean: chin tucked, head turned to the hanging books, one eye slitted, cheek pushed up, mouth pulled aside, weight back on the far hip."
+  },
+  "support": [],
+  "cast": [
+    "ness"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "Six books A:10, B:20, C:10, D:30, E:20, F:10. Cost frequencies are 10→3,20→2,30→1; the most popular cost is 10 and the output IDs are [A,C,F].",
+  "modifiers": [
+    {
+      "name": "frequency counting",
+      "where": "identical cost-tags stacked on one hook, the taller stack the more books at that price"
+    }
+  ],
+  "props": [
+    {
+      "id": "map-bare-tag-vs-keyed-tag",
+      "where": "COUNTER: identical tags stacked on one hook, the hook bowing"
+    },
+    {
+      "id": "high-water-peg",
+      "where": "a plain wall post beside the cabinet, one peg at three-tag height, no hand on it — the best count so far"
+    },
+    {
+      "id": "output-bench",
+      "where": "a low bench at the light end holding the gathered books in arrival order"
+    }
+  ],
+  "turn": "Tallest pile's hook names answer",
+  "oddity": "The three cost-10 books rise together from their separate hooks and settle on the output bench while the other three stay put.",
+  "tone": {
+    "register": "warm triumph",
+    "intensity": "medium",
+    "light": "Golden-hour shaft from a high shop window onto the cabinet, dust motes, warm wood tones.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": null,
+  "probe": {
+    "room": "the bookshop back room with the pegboard and a wall-post peg",
+    "who": "a teen detective with a lens on the one bowing hook",
+    "impossible": "books hanging in a column from the tallest tag stack",
+    "means": "count each cost; the tallest count's cost wins; gather every book at that cost"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/key-cabinet/magnifying-glass/prep-hash-maps-find-most-popular-cost-books/variants/room-extended.png",
+      "sha256": "c000acaac7e5aa122459e21b129b206a6e06500f08ddfc0be7b5dd2f4e84b6d0",
+      "bytes": 2663134,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/hash-maps/find-most-popular-cost-books/extended.fb8d64e6ca46.webp",
+      "optimizedSha256": "fb8d64e6ca4618b0257cd3e55b5ecdf95b8bf8659869e1d7ffaf901b176fac64"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "id": "prep-arrays-find-duplicate-number",
+  "setting": "pantry-run",
+  "kit": "two-walkers",
+  "settingLine": "Deep walkable boot room with five indexed shoe cubbies across the far wall, one footprint loop in the middle ground, and an amber rug near the entry.",
+  "anchor": {
+    "owner": null,
+    "beacon": "two-walkers",
+    "performer": "leo, bruno",
+    "action": "Leo and Bruno leave short- and double-spaced prints on one loop; an old shared scuff at 4 marks their first collision, then after Leo resets to 0 their one-step paths converge at entrance 2.",
+    "face": "Leo: brows raised, eyes down at his fresh print beside 2, chin tucked, mouth slightly open in quiet recognition, not sadness. Bruno: one boot airborne just behind Leo, arms pumping, eyes on Leo's back, brows level, mouth closed in calm focus, not a scowl."
+  },
+  "support": [],
+  "cast": [
+    "leo",
+    "bruno",
+    "ben"
+  ],
+  "witness": {
+    "human": "ben",
+    "doing": "one pace in on the side wall, a stray shoe in his free hand and his pink donut in the other",
+    "face": "wide-eyed surprise: brows shot up, round eyes, mouth open, head and chest turned toward Leo's entrance at 2, donut forgotten"
+  },
+  "null_marker": null,
+  "data": "Five far cubbies show values [1,3,4,2,2] above smaller indices [0,1,2,3,4]. Their index jumps are 0->1->3->2->4->2. The first slow/fast collision is at index 4; after resetting slow to 0, equal one-step walks meet at cycle entrance 2, the duplicate value.",
+  "modifiers": [],
+  "props": [],
+  "turn": "ring entrance is the duplicate",
+  "oddity": "The third cubby, index 2 with stored value 4, opens two lids from one frame because indices 3 and 4 both point into it; an old 4 footprint mark recedes behind Leo's fresh entrance-2 print.",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "medium",
+    "light": "Warm practical lamp light falls across the far cubbies and middle footprint loop while the near amber rug and side trap remain quieter.",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "Store every visited value in a separate seen-set tray; this finds the duplicate but spends O(n) auxiliary space.",
+  "probe": {
+    "room": "the deep boot room with five indexed cubbies, one looping footprint path, and a near amber rug",
+    "who": "Leo notices the entrance-2 print with brows up and lips parted; calm Bruno approaches one stride behind; Ben reacts from the side",
+    "impossible": "the index-2 cubby opens two lids, an old shared 4 scuff lies deep on the loop, and both walkers converge at the near 2",
+    "means": "treat [1,3,4,2,2] as index links 0->1->3->2->4->2; slow/fast first meet at 4; reset slow to 0 and advance both one link at a time until they meet at cycle entrance 2, the duplicate"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/pantry-run/two-walkers/prep-arrays-find-duplicate-number/variants/room-audit-scene-texture-v1.png",
+      "sha256": "9d561e1e5cb2f555488f4bf4cd31374cf8c5710405476c6bd0ffeabb9a3e2184",
+      "bytes": 2024053,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/arrays/find-duplicate-number/extended.4448b0e136c2.webp",
+      "optimizedSha256": "4448b0e136c205eb7090023b3bdd17f6126f9e66c43e8c4799d10b2c21117870"
+    }
+  ]
+}

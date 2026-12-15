@@ -1,0 +1,80 @@
+{
+  "id": "imp-42-cartesian-product-of-multiple-arrays",
+  "setting": "key-cabinet",
+  "kit": "badger",
+  "settingLine": "An entry hall with a free-standing pegboard of identical hooks, its floor opening into a branching tunnel below.",
+  "anchor": {
+    "owner": "badger",
+    "beacon": null,
+    "performer": null,
+    "action": "Mid-tunnel at the second fork, pickaxe mid-swing into the next open branch; the finished forks behind him each end in an unheld basket of discs.",
+    "face": "Determination — brows down and in, lids narrowed, lower lip over a set jaw, head low, weight on the front paw, pickaxe mid-swing."
+  },
+  "support": [],
+  "cast": [
+    "bruno"
+  ],
+  "witness": {
+    "human": "bruno",
+    "doing": "mid-depth beside the pegboard, a crate of blank tags on one shoulder",
+    "face": "Protective frown — brows down, mouth pressed tight, stance widened, weight dropped, chest turned to the self-hanging tags."
+  },
+  "null_marker": null,
+  "data": "Three arrays [1,2], [3,4], [5] have sizes 2×2×1. Four tuples: [1,3,5], [1,4,5], [2,3,5], [2,4,5].",
+  "modifiers": [
+    {
+      "name": "duplicate detection",
+      "where": "The seen-key set can prevent duplicate finished tuples in general; this exact 2×2×1 example has no repeated input value."
+    }
+  ],
+  "props": [
+    {
+      "id": "map-bare-tag-vs-keyed-tag",
+      "where": "a set: each finished combination's numbered tag hangs alone on its own hook, nothing beneath it"
+    },
+    {
+      "id": "bare-hook",
+      "where": "one empty hook among the hung ones, the newest tag poised over it"
+    }
+  ],
+  "turn": "each finished path hangs once",
+  "oddity": "Each basket Badger fills sends its tag flying up to the pegboard by itself; a duplicate tag bounces off the full hook.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "subtle",
+    "light": "Even warm wash through the hall, the tunnel mouth lit from the pegboard's own lamp, calm air.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(m * n)"
+  },
+  "trap": "Build every combination first and sort the duplicates out at the end.",
+  "probe": {
+    "room": "the entry hall pegboard with trays of discs and a forking tunnel in the floor",
+    "who": "a miner badger tunneling a branching tunnel, baskets of discs at the finished ends",
+    "impossible": "tags flying to their hooks by themselves, a duplicate bouncing off an occupied hook",
+    "means": "pick one item from each list depth-first and hang the path's key only if the hook is bare"
+  },
+  "images": [
+    {
+      "role": "parent",
+      "roomId": "problem",
+      "sourcePath": "art/rooms/problems/key-cabinet/badger/imp-42-cartesian-product-of-multiple-arrays/room.png",
+      "sha256": "c4d2c8357f737b7f771149d756de481a2a93323755d10d58377e9f025cce8f26",
+      "bytes": 1587490,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/backtracking/cartesian-product.30b8a19a9738.webp",
+      "optimizedSha256": "30b8a19a973839507e17873d7ba07c580183021731018edff260190b33b6d024"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/key-cabinet/badger/imp-42-cartesian-product-of-multiple-arrays/variants/room-extended.png",
+      "sha256": "cd5b109eac67c34288659ba48d50581b9ca1e2bbefc5c22d52284d553fbe2b68",
+      "bytes": 1632527,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/backtracking/cartesian-product/extended.85f5f2be12d8.webp",
+      "optimizedSha256": "85f5f2be12d8730d6b019f4265cb5d275b10fea8f851f92f70dd01fbc5be8166"
+    }
+  ]
+}

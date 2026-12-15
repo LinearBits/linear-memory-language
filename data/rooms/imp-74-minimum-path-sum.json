@@ -1,0 +1,76 @@
+{
+  "id": "imp-74-minimum-path-sum",
+  "setting": "tiled-floor",
+  "kit": "big-head",
+  "settingLine": "Ferry-house hall: a narrow checkerboard floor running door to far corner, benches on one wall, wooden skirting.",
+  "anchor": {
+    "owner": null,
+    "beacon": "big-head",
+    "performer": "h",
+    "action": "Bottom-up body — face/head and chest about 50% canonical scale, waist-to-sole lower body exactly three times waist-to-crown upper part and visibly dominant; standing beside the board, one hand points to the top-left starting chip while the cheapest route across the top and down the right lights up.",
+    "face": "Calm upward build: brows level, mouth closed, gaze on the next state; weight grounded through one foot at the base or earlier state."
+  },
+  "support": [],
+  "cast": [
+    "h",
+    "link"
+  ],
+  "witness": {
+    "human": "link",
+    "doing": "beside the board, holding a mop upright in both hands and watching the glowing route",
+    "face": "Curious attention — brows raised, eyes on the glowing path, shoulders still"
+  },
+  "null_marker": null,
+  "data": "The three-by-three cost grid reads [1,3,1], [1,5,1], [4,2,1]. The marked right-right-down-down route adds 1 + 3 + 1 + 1 + 1 = 7.",
+  "modifiers": [],
+  "props": [
+    {
+      "id": "checker-chip-state",
+      "where": "each running path cost is a palm-sized numeral chip set in the floor's own checker pattern"
+    },
+    {
+      "id": "skirting-bounds",
+      "where": "the wooden strip where the first row and first column run out, already accumulated along the edge"
+    }
+  ],
+  "turn": "Each cell adds cheaper neighbour.",
+  "oddity": "Golden arrows light up between the cheaper accumulated neighbor and each next cell along the minimum-cost route.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "subtle",
+    "light": "Even amber wash from the door side, sleeves-rolled daylight; short shadows off the chips; still warm air.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(m*n)"
+  },
+  "trap": "Recurse over every right-and-down path and take the minimum — exponentially many paths sharing the same cells.",
+  "probe": {
+    "room": "the ferry-house hall's narrow checkerboard floor",
+    "who": "the bottom-up performer with a 50%-scale face/chest over a visibly dominant 3:1 waist-down body; a big-headed tall man low over one tile, a boy with a mop on the side wall",
+    "impossible": "golden arrows lighting the cheapest accumulated route from the first chip to the last",
+    "means": "each cell adds the cheaper of its top and left neighbour, edges accumulated first"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-visual-cue",
+      "sourcePath": "art/rooms/problems/tiled-floor/big-head/imp-74-minimum-path-sum/variants/room-visual-cue-v2.6.png",
+      "sha256": "6f2ae2f8b51bf07c92091def2108d89e13b35e5abf789b66e3fc0acae56a7233",
+      "bytes": 2244619,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/dynamic-programming/minimum-path-sum/visual-cue.b1873fe498c2.webp",
+      "optimizedSha256": "b1873fe498c219e94b83be19ab9d82cc8af4aeeb0bcb28cd3776cefa406309e0"
+    },
+    {
+      "role": "parent",
+      "roomId": "problem",
+      "sourcePath": "art/rooms/problems/tiled-floor/big-head/imp-74-minimum-path-sum/room.png",
+      "sha256": "4064c32af77608a89fc655241b17bca8d83a5be36b463e948b2cf8cfceee3ad4",
+      "bytes": 1494683,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/dynamic-programming/minimum-path-sum.c9a12ce508d9.webp",
+      "optimizedSha256": "c9a12ce508d9cde09d1a77161823228e0c6d280b6f81b6aefebf3b082a47b877"
+    }
+  ]
+}

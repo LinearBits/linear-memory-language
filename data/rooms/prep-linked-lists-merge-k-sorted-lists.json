@@ -1,0 +1,81 @@
+{
+  "id": "prep-linked-lists-merge-k-sorted-lists",
+  "setting": "chain-workshop",
+  "kit": "minions",
+  "settingLine": "Chain workshop with three exact sorted input chains and one eight-node output line.",
+  "anchor": {
+    "owner": null,
+    "beacon": "minions",
+    "performer": "h",
+    "action": "H and his two smaller copies merge the A, B, and C chains into one sorted chain without losing duplicates.",
+    "face": "receiving combiner: brows lifted, lips parted, chin level, arms out at waist height, palms up, weight centred"
+  },
+  "support": [
+    {
+      "owner": null,
+      "beacon": "minion-basket",
+      "performer": "h",
+      "doing": "a half-size H, head-top at his waist, same shirt and badge, returning laughing with a fused graded chain held out in both hands at arm's length",
+      "face": "success: brows up, eyes crescent, mouth open wide, chin up, weight forward on the front foot"
+    },
+    {
+      "owner": null,
+      "beacon": "re-link",
+      "performer": "h",
+      "doing": "the other half-size H, back to camera, head down, hands on the live link clipping the smaller of two heads onto an empty starter ring",
+      "face": "face hidden, head down, shoulders hunched to the work, hands steady on the live link"
+    }
+  ],
+  "cast": [
+    "h",
+    "prof-quest"
+  ],
+  "witness": {
+    "human": "prof-quest",
+    "doing": "one pace in on the side wall, a coil of chain in his arms, goggles turned up at the sliding hooks",
+    "face": "flustered scramble: knees bent, arms juggling the coil, mouth open, eyes and goggles turned up to the fusing hooks, weight forward"
+  },
+  "null_marker": null,
+  "data": "A=[1,4,5], B=[1,3,4], C=[2,6]. Merge to [1,1,2,3,4,4,5,6].",
+  "modifiers": [],
+  "props": [
+    {
+      "id": "dummy-ring",
+      "where": "a blank oversized starter ring of dull metal under the working copy's hands, the fused chain growing off it"
+    },
+    {
+      "id": "list-link-size-sorted",
+      "where": "every chain graded small to large; the two heads in the working copy's hands compared by size"
+    }
+  ],
+  "turn": "merge pairs, halve the pile",
+  "oddity": "the four hooks over H's head are sliding toward each other along the beam by themselves, two already fused into one hook above his palms",
+  "tone": {
+    "register": "warm triumph",
+    "intensity": "medium",
+    "light": "golden wash raking in from beside the door, dust motes, a laughing copy, lifted chins",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n log k)"
+  },
+  "trap": "merge the lists one after another into a single accumulator — O(nk) instead of pairing them up each round.",
+  "probe": {
+    "room": "workshop with three sorted chains and an eight-node output",
+    "who": "H with two smaller working copies combining list heads",
+    "impossible": "the chains fusing while both repeated 1 and repeated 4 values remain",
+    "means": "merge the lists two at a time, each round halving the count, until one chain remains"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/chain-workshop/minions/prep-linked-lists-merge-k-sorted-lists/variants/room-extended.png",
+      "sha256": "300e8eee04e39651eac2ea854df8e3d0de0606c2189943e6c5c017dd381fa5b0",
+      "bytes": 2584480,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/linked-lists/merge-k-sorted-lists/extended.b9732ccd737a.webp",
+      "optimizedSha256": "b9732ccd737a917519fa077f057b503658d0d68c465be2ae50ac1876df53ff80"
+    }
+  ]
+}

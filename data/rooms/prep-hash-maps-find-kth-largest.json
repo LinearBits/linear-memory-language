@@ -1,0 +1,62 @@
+{
+  "id": "prep-hash-maps-find-kth-largest",
+  "setting": "pantry-run",
+  "kit": "too-hot-too-cold",
+  "settingLine": "Long cellar pantry, the bin run on a plank counter between two sliding partitions, a stone pillar at the far end.",
+  "anchor": {
+    "owner": null,
+    "beacon": "too-hot-too-cold",
+    "performer": "ben",
+    "action": "Ben partitions six values and points Tya to zero-based target index 4, where value 5 gives the second-largest result.",
+    "face": "Too cold: leaning in, brows knotted, lips pursed, palm on the pivot bin, other hand pushing the low-side partition, weight off that side."
+  },
+  "support": [],
+  "cast": [
+    "ben",
+    "tya"
+  ],
+  "witness": {
+    "human": "tya",
+    "doing": "one pace in on the side wall, a jar lid in both hands, body twisted toward the sinking bins",
+    "face": "Shock: O-mouth, round eyes, whole body twisted toward the sinking bins."
+  },
+  "null_marker": null,
+  "data": "Input [3,2,1,5,6,4], k=2. The target zero-based index is n−k=4, whose value is 5; the ordered preview [1,2,3,4,5,6] confirms 5 is second largest.",
+  "modifiers": [
+    {
+      "name": "partitioning",
+      "where": "a real divider across the run at the pivot bin: smaller piles behind it, larger piles ahead"
+    }
+  ],
+  "props": [],
+  "turn": "Discard a side, never revisit",
+  "oddity": "The partitioned bins settle around the highlighted target position 4 while the value 5 rises into that slot.",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "medium",
+    "light": "One pool of lamplight over the pivot bin, long shadows down the run, still dusty cellar air.",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(n) average (O(n²) worst)"
+  },
+  "trap": "Sort the whole array and read index n-k — the full sort the partition never needed.",
+  "probe": {
+    "room": "the cellar pantry with sliding partitions",
+    "who": "a big kid leaning in with his palm on the pivot bin at the divider",
+    "impossible": "the low-side bins sinking into the counter as the run shortens",
+    "means": "partition around a pivot; if p < n-k go right else left; only one side ever again"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-alternate-v2",
+      "sourcePath": "art/rooms/problems/pantry-run/too-hot-too-cold/prep-hash-maps-find-kth-largest/variants/room-v2.png",
+      "sha256": "0f939c307990038f54103f7cc2a12783b62bc5f8ee80ff80f3ee2956d5472219",
+      "bytes": 1523430,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/hash-maps/find-kth-largest/alternate/v2.e698c64c4d04.webp",
+      "optimizedSha256": "e698c64c4d04c280fc2df69e0b165d5517a06c1576fdd89e031d515f04d9f315"
+    }
+  ]
+}

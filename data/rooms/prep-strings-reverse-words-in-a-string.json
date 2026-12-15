@@ -1,0 +1,70 @@
+{
+  "id": "prep-strings-reverse-words-in-a-string",
+  "setting": "compositor-bench",
+  "kit": "buffer",
+  "settingLine": "Sunlit street-front type shop with four input word cards and a complete four-word output tray.",
+  "anchor": {
+    "owner": "buffer",
+    "beacon": null,
+    "performer": null,
+    "action": "Buffer guides the four input blocks THE SKY IS BLUE into output order BLUE IS SKY THE.",
+    "face": "Unbothered serenity: lids half-lowered, tiny closed smile, head level toward the tray, deliberate hands, weight even mid-step."
+  },
+  "support": [],
+  "cast": [
+    "dex"
+  ],
+  "witness": {
+    "human": "dex",
+    "doing": "mid-depth beside the tray, a dustpan in his hands, eyes down at the blank dust",
+    "face": "Sheepish oops: shoulders to ears, half-smile, eyes down at the crumbled blank dust at his boots."
+  },
+  "null_marker": null,
+  "data": "Exact input \"the sky is blue\" becomes output \"blue is sky the\"; all four words appear once in each row.",
+  "modifiers": [
+    {
+      "name": "reversal",
+      "where": "the word row turned about onto the tray — last word first, standing still, no footprints"
+    }
+  ],
+  "props": [
+    {
+      "id": "spacer-blanks",
+      "where": "single visible gaps between the whole-word cards"
+    },
+    {
+      "id": "output-bench",
+      "where": "the complete reversed four-word row below the input"
+    }
+  ],
+  "turn": "split, reverse words, rejoin",
+  "oddity": "The four whole-word blocks reverse their order while each word retains its letters.",
+  "tone": {
+    "register": "comic chaos",
+    "intensity": "theatrical",
+    "light": "bright shopfront light, dust puffing up mid-crumble, one sheepish witness, the tortoise mid-work",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": null,
+  "probe": {
+    "room": "a street-front shop with four input and four output word cards",
+    "who": "Buffer guiding the reversal and Dex watching beside the bench",
+    "impossible": "the word blocks rearranging themselves into the exact reverse order",
+    "means": "split on whitespace, reverse the word list, join with single spaces"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/compositor-bench/buffer/prep-strings-reverse-words-in-a-string/variants/room-extended.png",
+      "sha256": "a735a39ae928ce201d62449b24551bcddf3512cd5c11144b1a0438b1d998075f",
+      "bytes": 2608734,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/strings/reverse-words-in-a-string/extended.837ff0a54087.webp",
+      "optimizedSha256": "837ff0a54087204c05d88f13804825c2cb4284b6984e969aa90ac67b6a14d8f7"
+    }
+  ]
+}

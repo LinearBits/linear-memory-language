@@ -1,0 +1,56 @@
+{
+  "id": "prep-streams-io-count-words-in-file",
+  "setting": "compositor-bench",
+  "kit": "buffer",
+  "settingLine": "File-scanning compositor room with one three-word page, a token conveyor, a counter, and an EOF gate.",
+  "anchor": {
+    "owner": "buffer",
+    "beacon": null,
+    "performer": null,
+    "action": "Buffer separates the three words while Ness points to the token cards and the clean EOF gate.",
+    "face": "Focused on the active worked-example state, with hands and gaze directed toward the next verified step."
+  },
+  "support": [],
+  "cast": [
+    "ness"
+  ],
+  "witness": {
+    "human": "ness",
+    "doing": "Buffer separates the three words while Ness points to the token cards and the clean EOF gate.",
+    "face": "Attentive reaction directed toward the checked output."
+  },
+  "null_marker": null,
+  "data": "Input page reads exactly hello world foo; three token cards read hello, world, foo; counter reads 3.",
+  "modifiers": [],
+  "props": [],
+  "turn": "Each gap ends one word.",
+  "oddity": "Each scanned word becomes one card and advances the counter; whitespace leaves no card.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "subtle",
+    "light": "Warm room light with the input, active state, and output legible at thumbnail scale.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(file size)"
+  },
+  "trap": "Read the whole file into one string before splitting — memory grows with the file the count never needed.",
+  "probe": {
+    "room": "File-scanning compositor room with one three-word page, a token conveyor, a counter, and an EOF gate.",
+    "who": "Buffer separates the three words while Ness points to the token cards and the clean EOF gate.",
+    "impossible": "Each scanned word becomes one card and advances the counter; whitespace leaves no card.",
+    "means": "configure ScanWords, increment once per successful Scan(), check Err() at EOF, return 3"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/compositor-bench/buffer/prep-streams-io-count-words-in-file/variants/room-extended.png",
+      "sha256": "0d49308577bbbec093aee1effdbcbcbd428929908d340395d64d11ec4c1856d8",
+      "bytes": 2415308,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/streams-io/count-words-in-file/extended.97af29152be3.webp",
+      "optimizedSha256": "97af29152be35492df64baef0c060febbcbc20737fb9c65b174f3b0873d731bd"
+    }
+  ]
+}

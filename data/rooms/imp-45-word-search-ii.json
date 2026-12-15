@@ -1,0 +1,92 @@
+{
+  "id": "imp-45-word-search-ii",
+  "setting": "partition-maze",
+  "kit": "badger",
+  "settingLine": "A lettered tile floor under low partitions; a wall of tiny nesting drawers stands on the side wall.",
+  "anchor": {
+    "owner": "badger",
+    "beacon": null,
+    "performer": null,
+    "action": "Trenching into the next lit tile, pickaxe mid-swing; the abandoned corridor's mouth behind him carries a chalk X, untouched corridors ahead smooth-floored.",
+    "face": "Determination — brows down and in, lids narrowed, lower lip over a set jaw, head low, weight on the front paw, pickaxe mid-swing."
+  },
+  "support": [
+    {
+      "owner": "buffer",
+      "beacon": null,
+      "performer": null,
+      "doing": "at the drawer wall, laying the dictionary's letter tiles into the open nested drawers, tile footprints trailing behind him",
+      "face": "Unbothered serenity — half-lidded eyes, tiny closed smile, deliberate hands, head level, shoulders unhurried."
+    }
+  ],
+  "cast": [
+    "ness"
+  ],
+  "witness": {
+    "human": "ness",
+    "doing": "mid-depth beside the drawer wall, a pin held in her fingers",
+    "face": "Doubting lean — chin tucked, one eye slitted, mouth pulled to one side, head turned to the self-opening drawers, weight back."
+  },
+  "null_marker": null,
+  "data": "Exact 4×4 board rows oaan / etae / ihkr / iflv. Search words oath, pea, eat, rain; found words oath and eat only.",
+  "modifiers": [
+    {
+      "name": "visited or seen",
+      "where": "tiles Badger has trenched stay lit and go dark again when the trench withdraws from them"
+    }
+  ],
+  "props": [
+    {
+      "id": "drawer-depth-matches-trench",
+      "where": "the nested drawers stand open to exactly the depth of Badger's trench, the innermost holding the tile matching his next cell"
+    },
+    {
+      "id": "trie-closed-box-end-of-word",
+      "where": "one small plain closed box on the floor of the drawer that completes a word"
+    },
+    {
+      "id": "cross-empty-slot",
+      "where": "the drawer for the corridor Badger X-ed opens onto bare wood with no smaller drawers inside"
+    }
+  ],
+  "turn": "no child drawer, no corridor",
+  "oddity": "The nested drawers illuminate only prefixes of oath and eat; absent words pea and rain reach no complete drawer.",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "theatrical",
+    "light": "A single hard shaft from a high grate onto the deep drawer wall, corridors beyond in cold gloom.",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(m·n·3^L)"
+  },
+  "trap": "Run a separate board search for every dictionary word instead of walking one shared prefix structure once.",
+  "probe": {
+    "room": "the lettered maze floor with a wall of nesting drawers beside it",
+    "who": "a miner badger trenching one corridor, a tortoise loading word tiles into the drawers",
+    "impossible": "the drawers opening themselves one level deeper at every pickaxe strike",
+    "means": "walk the board with the prefix structure; stop the corridor the moment the drawer has no inner drawer"
+  },
+  "images": [
+    {
+      "role": "parent",
+      "roomId": "problem",
+      "sourcePath": "art/rooms/problems/partition-maze/badger/imp-45-word-search-ii/room.png",
+      "sha256": "74bef4d9c7b3d3274dbdaf0f42ab91f838f24b3fb25a74eb7fbeca14e99f9bdf",
+      "bytes": 1498318,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/backtracking/word-search-ii.171574dee93a.webp",
+      "optimizedSha256": "171574dee93a6853431ab9de43f2a557a1e4e32ae457e840a17b3c56711eb067"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/partition-maze/badger/imp-45-word-search-ii/variants/room-extended.png",
+      "sha256": "ee7225ad78ce1e909db443e005a8639e3e6c31e9c4874267526cbfc594ec8b27",
+      "bytes": 1503742,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/backtracking/word-search-ii/extended.5732c9e323cf.webp",
+      "optimizedSha256": "5732c9e323cf2c7d6694afe1dfe2c17b5b2e74dc443cfe96ece28bbacb6727a5"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "id": "prep-intervals-count-intervals-range",
+  "setting": "hotel-booking-board",
+  "kit": "booking-board",
+  "settingLine": "Seaside guesthouse back office: salt-bleached ledge board, rope-hung lamp, a graduated glass measure on the sill.",
+  "anchor": {
+    "owner": null,
+    "beacon": "booking-board",
+    "performer": "tya",
+    "action": "Tya points to the two merged spans on the booking board while H checks inclusive counts 6 and 4.",
+    "face": "Counting focus: eyes on the two merged spans and the gap at integer seven."
+  },
+  "support": [],
+  "cast": [
+    "tya",
+    "h"
+  ],
+  "witness": {
+    "human": "h",
+    "doing": "beside the board checking the two inclusive span counts",
+    "face": "Measured delight at six plus four covered integers, with seven excluded."
+  },
+  "null_marker": null,
+  "data": "Four input slats [1,3], [2,6], [8,10], [9,11] form merged spans [1,6] and [8,11], leaving integer 7 uncovered.",
+  "modifiers": [
+    {
+      "name": "sorting",
+      "where": "the four input intervals are displayed in increasing start order above the two merged spans"
+    },
+    {
+      "name": "prefix accumulation",
+      "where": "the board totals the inclusive counts six and four into ten"
+    }
+  ],
+  "props": [],
+  "turn": "Count each merged span.",
+  "oddity": "Two pairs of slats fuse into [1,6] and [8,11]; the single unoccupied groove at 7 stays visibly empty as the total rises to 10.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "subtle",
+    "light": "Warm even wash off a salt-hazed window, no pools, still air over the ledge",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n log n)"
+  },
+  "trap": "Walk every covered integer one at a time and tally them.",
+  "probe": {
+    "room": "the seaside guesthouse back office with the bleached ledge board",
+    "who": "Tya points to the two merged spans on the booking board while H checks inclusive counts 6 and 4.",
+    "impossible": "Two pairs of slats fuse into [1,6] and [8,11]; the single unoccupied groove at 7 stays visibly empty as the total rises to 10.",
+    "means": "merge overlapping inclusive intervals, then sum 6 integers from 1..6 and 4 from 8..11 to get 10"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/hotel-booking-board/booking-board/prep-intervals-count-intervals-range/variants/room-extended.png",
+      "sha256": "27e9101bdb95e1cf4870a45ddb941d7493422fd696c020315ec6892e0c294d56",
+      "bytes": 2784969,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/intervals/count-intervals-range/extended.0333caf5864f.webp",
+      "optimizedSha256": "0333caf5864fc976d16c4499c62ef706c10ea1ba313c525967b73278cc0d77a4"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "id": "prep-strings-valid-number",
+  "setting": "compositor-bench",
+  "kit": "buffer",
+  "settingLine": "Customs-booth compositor bench with a frosted window and one four-character tile rail.",
+  "anchor": {
+    "owner": "buffer",
+    "beacon": null,
+    "performer": null,
+    "action": "Buffer presents the 2, e, minus, 3 tiles in order and confirms the exponent ends in a digit.",
+    "face": "Unbothered serenity: half-lidded eyes, tiny smile, head level over the rail, the e tile set straight by deliberate hands, weight even"
+  },
+  "support": [],
+  "cast": [
+    "bruno"
+  ],
+  "witness": {
+    "human": "bruno",
+    "doing": "one pace inside on the side wall, a ledger of tile trays under one arm, chest turned to the flipping flag",
+    "face": "Protective frown: brows down, mouth pressed tight, stance widened, weight dropped, chest turned to the flag tile flipping itself"
+  },
+  "null_marker": null,
+  "data": "The exact input string is 2e-3. The e follows digit 2, the minus sign is immediately after e, and exponent digit 3 makes the whole number valid; result true.",
+  "modifiers": [
+    {
+      "name": "visited or seen",
+      "where": "the three flag tiles on the rim, each flipped face-up once a digit, a dot or an e has been passed — seen_digit, seen_dot, seen_exp"
+    }
+  ],
+  "props": [],
+  "turn": "After e, digits start over",
+  "oddity": "The four-character row settles into a valid exponent pattern, lighting a green TRUE plaque.",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "medium",
+    "light": "One desk lamp pooled on the rail and rim as the only source, the booth falling to shadow, held breath",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "Wrap float(s) in a try/except — it waves through inf, nan and underscores.",
+  "probe": {
+    "room": "the customs-booth bench with the 2e-3 rail",
+    "who": "Buffer presenting the exponent tiles while Bruno checks the green TRUE result",
+    "impossible": "the tiles arranging themselves into a valid exponent with its sign in the only permitted position",
+    "means": "three seen-flags; a sign only at the start or right after e; e needs a digit before it and resets the digit flag; end on a digit"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/compositor-bench/buffer/prep-strings-valid-number/variants/room-extended.png",
+      "sha256": "2783be7426f5d449c7d29b227af38d5e12077239e01ecec13508545a12246ff1",
+      "bytes": 2163755,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/strings/valid-number/extended.dee40e6937d6.webp",
+      "optimizedSha256": "dee40e6937d613ec05ee70b4e36dc24085a352a7003c8645560a01e0f302ea27"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "id": "prep-arrays-rotate-array",
+  "setting": "pantry-run",
+  "kit": "long-arms",
+  "settingLine": "Walkable ship-galley pantry with a modest seven-slot brass-and-wood crock run at mid-depth, a neutral one-stripe rug near the doorway, and a green floor passage into a distinct far indoor galley.",
+  "anchor": {
+    "owner": null,
+    "beacon": "long-arms",
+    "performer": "h",
+    "action": "H's exactly two impossibly long straight navy sleeves end in flat empty palms on the 1 crock in slot four and the 4 crock in slot seven, the endpoints of the last four-slot segment after its reversal. The first three crocks are already settled as [5,6,7]; all seven remain in one physical run.",
+    "face": "brows raised, lips pressed, eyes following the final four-slot segment while his feet remain planted"
+  },
+  "support": [],
+  "cast": [
+    "h",
+    "leo"
+  ],
+  "witness": {
+    "human": "leo",
+    "doing": "seated on a low stool clear of the run, a small tin resting in one hand, one finger at his chin",
+    "face": "caught thinking with brows up and mouth flattened as the last segment's brass hinge sways behind upright crocks"
+  },
+  "null_marker": null,
+  "data": "Learn Example 1 starts with seven values [1,2,3,4,5,6,7], engraved as small numerals beneath the seven positions. With k=3, full reversal yields [7,6,5,4,3,2,1], reversal of the first three yields [5,6,7,4,3,2,1], and reversal of the final four yields the live crock row [5,6,7,1,2,3,4]. A divider marked 3 stands after slot three. The same array is rotated in place; nothing is returned.",
+  "modifiers": [
+    {
+      "name": "reversal",
+      "where": "brass hinge wear and a faint physical swing behind the final four crocks recall the three in-place turns; the seven live crock numerals show their completed order"
+    },
+    {
+      "name": "partitioning",
+      "where": "one narrow brass-and-wood divider after the third crock separates the first k=3 positions from the remaining four without splitting or duplicating the array"
+    }
+  ],
+  "props": [],
+  "turn": "reverse whole, then each piece",
+  "oddity": "the brass hinge behind the last four-slot segment still swings sideways while all seven crocks stand upright, aligned, and fully settled in one straight run",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "subtle",
+    "light": "one warm brass-toned lantern key light across the run, with soft spill into the far indoor galley",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "one near-left flank boarded door stands ajar with tiny Destiny behind its leaf; a small recessed side shelf of crowded unnumbered crocks and repeated scrape marks stages the wrong method of shifting every value right by one, k times",
+  "probe": {
+    "room": "ship-galley pantry with one seven-crock run and a divider after the first three",
+    "who": "H's stretched arms touch the endpoint crocks 1 and 4 of the final four-slot segment while Leo watches the hinge",
+    "impossible": "the last segment's hinge still swings behind seven upright crocks in their completed rotated order",
+    "means": "reduce k modulo n, reverse the whole array, then reverse the first k and remaining n-k positions to rotate right in place"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-alternate-visual-cue-draft",
+      "sourcePath": "art/rooms/problems/pantry-run/long-arms/prep-arrays-rotate-array/variants/room-audit-scene-texture-v1.png",
+      "sha256": "1ddcfe02f3329c75bc3c233f3a472758fa8fba66d9260497b48482798e5917ab",
+      "bytes": 2308855,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/arrays/rotate-array/alternate/visual-cue-draft.a910cc20552d.webp",
+      "optimizedSha256": "a910cc20552d61167824a5d2999ad29dfc3625b4006d0245c8f58321ff4f908e"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "prep-stacks-queues-decode-string",
+  "setting": "compositor-bench",
+  "kit": "buffer",
+  "settingLine": "Nested compositor workshop with inner c archive, middle acc workbench, and outer repeat station.",
+  "anchor": {
+    "owner": "buffer",
+    "beacon": null,
+    "performer": null,
+    "action": "The inner bracket closes before the outer repeat assembles three acc copies.",
+    "face": "Focused on the active worked-example state, with hands and gaze directed toward the next verified step."
+  },
+  "support": [],
+  "cast": [
+    "tya"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "The inner 2[c] gives cc; a+cc gives acc; three copies give accaccacc.",
+  "modifiers": [],
+  "props": [],
+  "turn": "close bracket multiplies, then appends",
+  "oddity": "Nested arches expose cc, then acc, then accaccacc.",
+  "tone": {
+    "register": "warm triumph",
+    "intensity": "medium",
+    "light": "Warm room light with the input, active state, and output legible at thumbnail scale.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n·|out|)"
+  },
+  "trap": null,
+  "probe": {
+    "room": "Nested compositor workshop with inner c archive, middle acc workbench, and outer repeat station.",
+    "who": "The inner bracket closes before the outer repeat assembles three acc copies.",
+    "impossible": "Nested arches expose cc, then acc, then accaccacc.",
+    "means": "decode bracketed strings from the innermost group outward"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/compositor-bench/buffer/prep-stacks-queues-decode-string/variants/room-extended.png",
+      "sha256": "0edf031be87808afd5f8e068673f5bbe69271cf6ca2c3a6b47729507fd672567",
+      "bytes": 2771682,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/stacks-queues/decode-string/extended.1c68034ba05a.webp",
+      "optimizedSha256": "1c68034ba05aef58f364e7493ffd12697e8bb65d3f9158d2361cfad35269f4d4"
+    }
+  ]
+}

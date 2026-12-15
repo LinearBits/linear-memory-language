@@ -1,0 +1,75 @@
+{
+  "id": "prep-tries-find-distinct-palindromic-sub",
+  "setting": "nesting-drawers",
+  "kit": "badger",
+  "settingLine": "Attic apothecary wall of tiny nesting drawers, floor to ceiling, each opened drawer revealing smaller drawers inside.",
+  "anchor": {
+    "owner": "badger",
+    "beacon": null,
+    "performer": null,
+    "action": "Badger stands beneath five substring drawers while exactly a, aba, and b glow; the two Buffer tortoises each hold an a tile but it counts once.",
+    "face": "Startle — brows shot up, mouth open, half-step recoil, weight back, pickaxe paw frozen, free paw thrown toward the flipping rail."
+  },
+  "support": [
+    {
+      "owner": "buffer",
+      "beacon": null,
+      "performer": null,
+      "doing": "at the near end of the tile rail on the open drawer's floor, holding his end tile up toward the far tortoise",
+      "face": "Unbothered serenity — half-lidded eyes, tiny smile, both deliberate hands raising the tile, shoulders level"
+    },
+    {
+      "owner": "buffer",
+      "beacon": null,
+      "performer": null,
+      "doing": "at the far end of that same rail holding up the identical tile, tile footprints trailing behind him",
+      "face": "Unbothered serenity — half-lidded eyes, tiny smile, deliberate hands, chin level, weight even"
+    }
+  ],
+  "cast": [],
+  "witness": null,
+  "null_marker": null,
+  "data": "Input aba yields five distinct nonempty substrings {a,ab,aba,b,ba}. Only a, aba, and b read the same in both directions, so the distinct-palindrome count is 3.",
+  "modifiers": [
+    {
+      "name": "duplicate detection",
+      "where": "the two input a positions feed one glowing a drawer, not two answers"
+    }
+  ],
+  "props": [
+    {
+      "id": "drawer-depth-matches-trench",
+      "where": "five opened substring drawers a, ab, aba, b, ba across the wall"
+    }
+  ],
+  "turn": "Paths that read both ways.",
+  "oddity": "The two separated a tiles feed a single glowing a drawer, while aba reflects symmetrically; ab and ba stay dark.",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "medium",
+    "light": "Single headlamp pool in a dim attic, cool shadow beyond the drawer wall, dust hanging still",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(s^2)"
+  },
+  "trap": "Generate every substring and test each for a palindrome — the trie's shared drawer paths already are the substrings.",
+  "probe": {
+    "room": "the attic drawer wall of tiny nesting drawers",
+    "who": "Badger under five substring drawers with two tortoises each holding one a tile",
+    "impossible": "the two separated a tiles sharing one glowing answer drawer",
+    "means": "enumerate each distinct substring once, check whether it equals its reversal, and count a, aba, and b"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/nesting-drawers/badger/prep-tries-find-distinct-palindromic-sub/variants/room-extended.png",
+      "sha256": "54c7946d8da4f25897153eb5cac40f6f4bdc91ec62c331ad860a50119e4a0a04",
+      "bytes": 2594456,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/tries/prep-tries-find-distinct-palindromic-sub/extended.c979468ed73f.webp",
+      "optimizedSha256": "c979468ed73fdcfba83a278d048c85290ca6cfad7a85b3918170a506d58e5802"
+    }
+  ]
+}

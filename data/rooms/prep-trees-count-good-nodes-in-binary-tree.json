@@ -1,0 +1,65 @@
+{
+  "id": "prep-trees-count-good-nodes-in-binary-tree",
+  "setting": "stairwell-landing",
+  "kit": "badger",
+  "settingLine": "Ranger stairwell with a six-node tree board and path-maximum peg.",
+  "anchor": {
+    "owner": "badger",
+    "beacon": null,
+    "performer": null,
+    "action": "Badger compares each node with the largest value on its own root-to-node path.",
+    "face": "Determination — brows down and in, lids narrowed, lower lip over a set jaw, head low, weight on the front paw."
+  },
+  "support": [
+    {
+      "owner": null,
+      "beacon": null,
+      "performer": "bruno",
+      "doing": "the depth-scale body on the mid landing — full height, boot on the first step, palm on that landing's rail, a flight above his head and one under his feet",
+      "face": "Measuring stillness — chin lifted, gaze running up the well, palm flat on the rail, mouth closed, feet square"
+    }
+  ],
+  "cast": [
+    "bruno",
+    "leo"
+  ],
+  "witness": {
+    "human": "leo",
+    "doing": "one pace in on the side wall at the near edge, a tally strap of knots in one hand",
+    "face": "Startled recognition — head up, brows raised, mouth open, glasses slid down, body turned to the peg sliding back alone"
+  },
+  "null_marker": null,
+  "data": "Tree [3,1,4,3,null,1,5] has four good nodes: root 3, left leaf 3, right node 4, and right leaf 5.",
+  "modifiers": [],
+  "props": [],
+  "turn": "The maximum resets going back.",
+  "oddity": "The peg climbs the post by itself whenever Badger passes a taller tile, then slides back down the instant he leaves that flight.",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "medium",
+    "light": "a dim well with one moving pool of headlamp light on the treads, long shadows behind",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "Compare every node with the root alone — a good node must beat every ancestor on its own path.",
+  "probe": {
+    "room": "stairwell with exact six-node 3/1,4/3,1,5 tree",
+    "who": "a miner badger swinging into a landing floor, the peg riding at his shoulder",
+    "impossible": "four good nodes lighting up as the path maximum advances along each branch",
+    "means": "DFS carrying the path maximum; count the node when its value is at least that maximum, then pass the larger down"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/stairwell-landing/badger/prep-trees-count-good-nodes-in-binary-tree/variants/room-extended.png",
+      "sha256": "b43e075755daad7508d89eb4ace3044d0b6910c7fe9f732632e6ec846c42cc82",
+      "bytes": 2452757,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/trees/prep-trees-count-good-nodes-in-binary-tree/extended.4a8a237b1ddd.webp",
+      "optimizedSha256": "4a8a237b1ddddc7daec07e62c283f637d416ad8c598dfd16dc83fd9442afd416"
+    }
+  ]
+}

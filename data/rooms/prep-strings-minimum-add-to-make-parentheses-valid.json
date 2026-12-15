@@ -1,0 +1,61 @@
+{
+  "id": "prep-strings-minimum-add-to-make-parentheses-valid",
+  "setting": "compositor-bench",
+  "kit": "buffer",
+  "settingLine": "Narrow tiled-wall workroom: a short bench rail of three bracket tiles, a second graduated vessel standing at the rail's light end.",
+  "anchor": {
+    "owner": "buffer",
+    "beacon": null,
+    "performer": null,
+    "action": "Buffer setting the third tile, a close bracket, onto the rail; the open-balance vessel in his other hand empty, the first two tiles laid straight behind him.",
+    "face": "Unbothered serenity: lids half-lowered, tiny closed smile, head level over the tile, deliberate hands, weight even."
+  },
+  "support": [],
+  "cast": [
+    "ben"
+  ],
+  "witness": {
+    "human": "ben",
+    "doing": "mid-depth beside the rail, donut in hand, body turned to the ghost shadow on the rail",
+    "face": "Wide-eyed surprise: brows shot up, round eyes, mouth open, head and chest snapped toward the ghost shadow, weight back, donut forgotten."
+  },
+  "null_marker": null,
+  "data": "the rail ( ) ); the close tile under his hand; the in-hand vessel drained to empty; the end vessel holding one tally",
+  "modifiers": [
+    {
+      "name": "running total",
+      "where": "the open-balance vessel in Buffer's free hand filling and draining as opens meet closes; a second vessel at the rail's end tallying stranded closes"
+    }
+  ],
+  "props": [],
+  "turn": "stranded close needs an open",
+  "oddity": "The stranded close tile under Buffer's hand casts a crisp open-bracket shadow on the empty rail to its left: the tile that must be added.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "subtle",
+    "light": "warm even wash, workroom quiet, a little chalk dust in the air",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "push every open onto a stack — one running balance and a stranded-close count are all it takes",
+  "probe": {
+    "room": "a narrow tiled workroom with a short rail of three bracket tiles",
+    "who": "a tortoise setting down a close bracket, an empty vessel in his other hand, a big kid with a donut watching",
+    "impossible": "the close tile casting the shadow of an open bracket that is not there",
+    "means": "scan with an open balance; a close with no open counts as one to add; leftover opens add too"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/compositor-bench/buffer/prep-strings-minimum-add-to-make-parentheses-valid/variants/room-extended.png",
+      "sha256": "8173bcfc919c989910bcd46eebacf5d4bc7ae8cd32699973b7bfe80a12b3fd46",
+      "bytes": 1510337,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/strings/minimum-add-to-make-parentheses-valid/extended.0eb7cb431599.webp",
+      "optimizedSha256": "0eb7cb43159976f06d67ca49f22d68b97bf6979411571ddf34f1b4ba7473d5fe"
+    }
+  ]
+}

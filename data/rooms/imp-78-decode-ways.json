@@ -1,0 +1,75 @@
+{
+  "id": "imp-78-decode-ways",
+  "setting": "compositor-bench",
+  "kit": "rolled-sheet",
+  "settingLine": "Station telegraph office: a short digit-tile rail on a counter bench, brass fittings, frosted glass partition.",
+  "anchor": {
+    "owner": null,
+    "beacon": "rolled-sheet",
+    "performer": "leo",
+    "action": "Bottom-up body — face/head and chest about 50% canonical scale, waist-to-sole lower body exactly three times waist-to-crown upper part and visibly dominant; At the counter rail's live end, torso-sized clipboard tilted in with two tally marks, free hand dropping a torn page into the bin without looking.",
+    "face": "Calm upward build: brows level, mouth closed, gaze on the next state; weight grounded through one foot at the base or earlier state."
+  },
+  "support": [
+    {
+      "owner": "buffer",
+      "beacon": null,
+      "performer": null,
+      "doing": "holding the digit rail at its left end while the three digit tiles glow in sequence",
+      "face": "Unbothered serenity — half-lidded eyes, tiny smile, deliberate hands, head level, weight even"
+    }
+  ],
+  "cast": [
+    "leo",
+    "ben"
+  ],
+  "witness": {
+    "human": "ben",
+    "doing": "one pace inside at the counter's far end, donut in one hand, elbow on the brass rail",
+    "face": "Bright surprise — brows lifted, eyes wide, a small delighted smile, head and chest turned toward the digit rail"
+  },
+  "null_marker": null,
+  "data": "Three digit tiles on the short rail read 2, 2, 6. A result cup labeled 3 holds three way pebbles.",
+  "modifiers": [],
+  "props": [],
+  "turn": "One digit, or two together.",
+  "oddity": "Two golden arcs spring over adjacent digits to mark the valid pairs 22 and 26 as three white way pebbles collect in the result cup.",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "medium",
+    "light": "One amber pool on the digit rail; the office beyond in blue-grey shadow; steam drifting past the partition.",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "Enumerate every way of splitting the digits into pieces and validate each — exponential branching for a two-term recurrence.",
+  "probe": {
+    "room": "the station telegraph office with a short digit rail on the counter",
+    "who": "the bottom-up performer with a 50%-scale face/chest over a visibly dominant 3:1 waist-down body; with a two-mark clipboard, a tortoise setting digit tiles, a big kid at the rail",
+    "impossible": "two glowing arcs leaping over the adjacent pairs 22 and 26 while exactly three way pebbles gather in the cup",
+    "means": "carry two running counts: this digit alone if non-zero, plus the pair when it reads ten to twenty-six"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-visual-cue",
+      "sourcePath": "art/rooms/problems/compositor-bench/rolled-sheet/imp-78-decode-ways/variants/room-visual-cue-example-fixed.png",
+      "sha256": "6736345bc9d665b4b504012fd692d49f4c71ec68a7e1a88e80751ed8c7a16001",
+      "bytes": 2329333,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/dynamic-programming/decode-ways/visual-cue.6cfcf908f5ff.webp",
+      "optimizedSha256": "6cfcf908f5ff27eb5dd6e909218c5a666759a9669e039e8e0051538a24f1d47e"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-alternate-visual-cue-v2-6",
+      "sourcePath": "art/rooms/problems/compositor-bench/rolled-sheet/imp-78-decode-ways/variants/room-visual-cue-v2.6.png",
+      "sha256": "30f56eee81a106f67bf1528853cfb3828b8ffac0a05ee5b6f9b134a639fed375",
+      "bytes": 2271815,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/dynamic-programming/decode-ways/alternate/visual-cue-v2.6.206680ef7925.webp",
+      "optimizedSha256": "206680ef7925078d936b6923735163019c27b6d94ed30797abc9f3094b7f09a5"
+    }
+  ]
+}

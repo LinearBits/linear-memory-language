@@ -1,0 +1,64 @@
+{
+  "id": "prep-trees-serialize-and-deserialize-binary-tree",
+  "setting": "stairwell-landing",
+  "kit": "badger",
+  "settingLine": "Warm stairwell with a five-node tree board and eleven preorder token boxes.",
+  "anchor": {
+    "owner": "badger",
+    "beacon": null,
+    "performer": null,
+    "action": "The miner badger traces preorder through the tree and records explicit null slots on the tape.",
+    "face": "Determination — brows down and in, lids narrowed, lower lip out over a set jaw, head low, weight forward."
+  },
+  "support": [
+    {
+      "owner": "buffer",
+      "beacon": null,
+      "performer": null,
+      "doing": "walking the rail one step behind Badger, laying the numeral tile for each landing entered and a blank tile for each capped rail, spacers between",
+      "face": "Unbothered serenity — half-lidded, tiny smile, deliberate hands, tile footprints behind him"
+    }
+  ],
+  "cast": [
+    "prof-quest"
+  ],
+  "witness": {
+    "human": "prof-quest",
+    "doing": "at full height on the top landing, boot on the first tread, palm flat on the rail — the room's depth unit",
+    "face": "Flustered scramble — knees bent, arms juggling, mouth open, goggles and eyes turned to the staircase growing out of the rail"
+  },
+  "null_marker": null,
+  "data": "Tree [1,2,3,null,null,4,5] yields preorder tokens 1,2,null,null,3,4,null,null,5,null,null and round-trips all 5 nodes.",
+  "modifiers": [],
+  "props": [],
+  "turn": "Preorder with nulls rebuilds exactly.",
+  "oddity": "The tiles Buffer has laid behind Badger are re-growing a second staircase straight out of the rail, landing by landing.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "medium",
+    "light": "warm even wash down the well, sleeves rolled, faint dust over the pine treads",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "Skip the null tokens — preorder alone cannot tell you where one subtree ended and the next began.",
+  "probe": {
+    "room": "warm stairwell with a preorder tree and token tape",
+    "who": "a miner badger swinging into the left flight, a green tortoise laying tiles behind him, an explorer measuring the well",
+    "impossible": "every absent child becomes a visible null token that reconstructs the same shape",
+    "means": "preorder DFS writing value or null for every node; read back with one shared index, building left then right"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/stairwell-landing/badger/prep-trees-serialize-and-deserialize-binary-tree/variants/room-extended.png",
+      "sha256": "4c37d07a36ceafe04ec5d597ec26afb464ac552e5c1dbdcdcf2dbdc656a63a92",
+      "bytes": 2355428,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/trees/prep-trees-serialize-and-deserialize-binary-tree/extended.85c28ce2c802.webp",
+      "optimizedSha256": "85c28ce2c802c6d6bef801848df2068c83549b450f2c0d5680586881f1ab86b1"
+    }
+  ]
+}

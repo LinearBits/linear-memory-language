@@ -1,0 +1,61 @@
+{
+  "id": "prep-math-add-binary",
+  "setting": "compositor-bench",
+  "kit": "buffer",
+  "settingLine": "A print-shop compositor bench holds a board with two aligned binary input rows and one output row.",
+  "anchor": {
+    "owner": "buffer",
+    "beacon": null,
+    "performer": null,
+    "action": "Two buffer tortoises work from right to left across the aligned 11 and 01 rows, passing carry markers to the next column.",
+    "face": "Unbothered serenity: half-lidded eyes, tiny closed smile, deliberate hands, each shell squared to its own rail."
+  },
+  "support": [],
+  "cast": [
+    "ben"
+  ],
+  "witness": {
+    "human": "ben",
+    "doing": "one pace in on the side wall beside the output tray, donut lowered in one hand",
+    "face": "Wide-eyed surprise: brows shot up, mouth open, head and chest snapped toward the tile laid in empty air."
+  },
+  "null_marker": null,
+  "data": "The board shows a = 11, b = 01, two carries of 1, and output 100.",
+  "modifiers": [
+    {
+      "name": "reversal",
+      "where": "the finished output tray stands turned end-for-end on the bench, the tiles read back the other way"
+    }
+  ],
+  "props": [],
+  "turn": "the carry outlives both rails",
+  "oddity": "Past the left end of both rails a fourth tile hangs set in empty air, holding the carry where no rail exists.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "medium",
+    "light": "Warm even wash from a high shop window, sleeves rolled, a faint ink haze lying over both rails.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(max(len))"
+  },
+  "trap": "Parse both strings to integers, add, print in binary — it dies the moment the input is longer than a machine word.",
+  "probe": {
+    "room": "a print-shop compositor bench with aligned binary rows",
+    "who": "two tortoises at the right ends, a carry pebble passing between them",
+    "impossible": "a carry marker crossing the left edge of the operand rows to create the new leading 1",
+    "means": "add from the right: bit = sum % 2, carry = sum / 2, keep going while either rail or the carry survives, then reverse"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/compositor-bench/buffer/prep-math-add-binary/variants/room-extended.png",
+      "sha256": "98112ca03fe6cc3b8ab22638158e64db8f10848127d4636e97ae2826bdd052ac",
+      "bytes": 1970144,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/math/add-binary/extended.3a0cd178cfcb.webp",
+      "optimizedSha256": "3a0cd178cfcb5dac38c1d2dc5733f3576595b59a8f7a4988844a925d19e3bbed"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "id": "prep-prefix-sum-array-manipulation",
+  "setting": "pantry-run",
+  "kit": "rolled-sheet",
+  "settingLine": "School cloakroom: one long run of identical lidded bins along a tiled wall, a wall post at its far end.",
+  "anchor": {
+    "owner": null,
+    "beacon": "rolled-sheet",
+    "performer": "link",
+    "action": "Bottom-up Link with a small upper body and three-times-taller lower body holds the rolled clipboard by the three query spans; Bruno watches as Link identifies the 200 peak.",
+    "face": "Calm already-know-it — brows level, lids half-lowered, small closed smile, head tilted to the clipboard, never turning toward the bin."
+  },
+  "support": [],
+  "cast": [
+    "link",
+    "bruno"
+  ],
+  "witness": {
+    "human": "bruno",
+    "doing": "standing at the far end of the five-bin run, watching the hovering range cords",
+    "face": "Protective frown — brows down, mouth pressed tight, gaze fixed on the newly raised middle bins"
+  },
+  "null_marker": null,
+  "data": "Five 1-indexed bins. Queries [1,2,100], [2,5,100], [3,4,100] span the exact indicated cells; the reconstructed values are [100,200,200,200,100] and max=200.",
+  "modifiers": [
+    {
+      "name": "running total or prefix accumulation",
+      "where": "the values 100,200,200,200,100 below five consecutive bins"
+    }
+  ],
+  "props": [
+    {
+      "id": "high-water-peg",
+      "where": "the max=200 plaque below the middle bins"
+    }
+  ],
+  "turn": "Mark the ends, sweep once.",
+  "oddity": "Three colored range cords hover unsupported over the bins and deposit 100 at every cell in their exact inclusive span, making the three middle values rise to 200.",
+  "tone": {
+    "register": "comic chaos",
+    "intensity": "theatrical",
+    "light": "Bright amber wash on five open bins and the three unsupported colored range cords",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n + m)"
+  },
+  "trap": "Add k to every index of every query range — the difference array is what collapses that inner loop.",
+  "probe": {
+    "room": "the school cloakroom's long run of lidded bins",
+    "who": "bottom-up Link with very long legs, small head and chest, and a clipboard; Bruno watching",
+    "impossible": "three unsupported colored range cords depositing 100 across their exact inclusive spans",
+    "means": "add k at the range start and subtract it just past the end, then sweep once, keeping only the running sum and its max"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-alternate-visual-cue-v2-6",
+      "sourcePath": "art/rooms/problems/pantry-run/rolled-sheet/prep-prefix-sum-array-manipulation/variants/room-visual-cue-v2.6.png",
+      "sha256": "9addc77c605069a292c5fd9a65fadc47a1a1d89643e6c8567e65292f1489aab8",
+      "bytes": 2347794,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/prefix-sum/array-manipulation/alternate/visual-cue-v2.6.0a7951f6f34e.webp",
+      "optimizedSha256": "0a7951f6f34eef944097354e262a91292bb9a9d9d310d53f955c70045824bf77"
+    }
+  ]
+}

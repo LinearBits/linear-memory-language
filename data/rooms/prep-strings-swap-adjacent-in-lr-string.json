@@ -1,0 +1,69 @@
+{
+  "id": "prep-strings-swap-adjacent-in-lr-string",
+  "setting": "compositor-bench",
+  "kit": "buffer",
+  "settingLine": "Sunlit print shop with two nine-tile START and TARGET racks on the compositor bench.",
+  "anchor": {
+    "owner": "buffer",
+    "beacon": null,
+    "performer": null,
+    "action": "Start Buffer and target Buffer compare the exact nine-tile racks beside a green confirmation check.",
+    "face": "Unbothered serenity: half-lidded eyes, tiny smile, head level along the rail, one deliberate hand riding the sliding tile, weight even"
+  },
+  "support": [
+    {
+      "owner": "buffer",
+      "beacon": null,
+      "performer": null,
+      "doing": "The second Buffer stands by the TARGET rack, checking matching non-X letter order.",
+      "face": "Unbothered serenity: half-lidded eyes, tiny smile, head turned to the upper rail, tile held up in both hands, weight even"
+    }
+  ],
+  "cast": [
+    "ben"
+  ],
+  "witness": {
+    "human": "ben",
+    "doing": "one pace inside on the side wall, donut in hand, head and chest snapped toward the self-sliding tile",
+    "face": "Wide-eyed surprise: brows shot up, round eyes, mouth open, head and chest snapped toward the sliding L, weight back, donut forgotten"
+  },
+  "null_marker": null,
+  "data": "START RXXLRXRXL transforms to TARGET XRLXXRRLX under legal XL→LX and RX→XR moves; answer true.",
+  "modifiers": [],
+  "props": [
+    {
+      "id": "spacer-blanks",
+      "where": "each X tile is a skipped spacer in the two nine-tile racks"
+    }
+  ],
+  "turn": "L slides left, R right",
+  "oddity": "The L tile slides leftward on its own under Buffer's hand, riding the blank tiles toward the spot where the target Buffer's L waits",
+  "tone": {
+    "register": "comic chaos",
+    "intensity": "theatrical",
+    "light": "Bright flat daylight through the shop windows, hard edges, the sliding tile the one moving thing, Ben mid-startle",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "Simulate the swaps — a BFS over every reachable string — instead of matching the non-X letters in order.",
+  "probe": {
+    "room": "the sunlit print shop with START and TARGET nine-tile racks",
+    "who": "two Buffers comparing the complete racks while Ben looks on",
+    "impossible": "the legal target arrangement settling into place beside the green check",
+    "means": "skip X on both; letters must match in order; an L may only move left (i >= j), an R only right (i <= j)"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/compositor-bench/buffer/prep-strings-swap-adjacent-in-lr-string/variants/room-extended.png",
+      "sha256": "1348bf0a09b0ef923e591cecbb46ee9347ddef79db0fe0727870b9512cfeae7c",
+      "bytes": 2663956,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/strings/swap-adjacent-in-lr-string/extended.eb09d160dcc4.webp",
+      "optimizedSha256": "eb09d160dcc41498f6181cc0d7f36419e75344dacaa6d91e5eaaa03adf58e75e"
+    }
+  ]
+}

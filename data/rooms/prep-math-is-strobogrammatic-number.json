@@ -1,0 +1,61 @@
+{
+  "id": "prep-math-is-strobogrammatic-number",
+  "setting": "compositor-bench",
+  "kit": "buffer",
+  "settingLine": "Compositor's alcove: one long tile rail on a scarred bench, a blank spacer tile at each end.",
+  "anchor": {
+    "owner": "buffer",
+    "beacon": null,
+    "performer": null,
+    "action": "Two tortoises at opposite ends of one rail, each lifting his end tile and holding it up toward the other, tiles level.",
+    "face": "Both serene: half-lidded eyes, tiny smiles, deliberate hands holding each tile level and perfectly straight, shells square to the rail."
+  },
+  "support": [],
+  "cast": [
+    "ben"
+  ],
+  "witness": {
+    "human": "ben",
+    "doing": "one pace in on the side wall at the bench's near edge, donut in one hand, the other flat on the bench top",
+    "face": "Wide-eyed surprise: brows shot up, round O-mouth, chin back, weight rocked onto his heels, body and gaze turned to the turning tiles"
+  },
+  "null_marker": null,
+  "data": "Four numeral tiles on the rail — 1, 9, 6, 1 — with a blank spacer tile lying lower at each end.",
+  "modifiers": [],
+  "props": [
+    {
+      "id": "spacer-blanks",
+      "where": "the blank, slightly lower spacer tiles at each end of the rail, stepped over untouched"
+    }
+  ],
+  "turn": "Each pair must survive rotation.",
+  "oddity": "Both held tiles turn a slow half-circle in the tortoises' hands and swap identities mid-air — the six becoming a nine, the nine a six.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "subtle",
+    "light": "Warm even wash raking from beside the doorway along the rail, fine ink dust hanging still above it.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "Checking only that the two ends look alike, so 2 and 5 slip through — a turned digit must map through 0, 1, 8 and the 6/9 swap.",
+  "probe": {
+    "room": "the compositor's alcove with one long tile rail",
+    "who": "two tortoises at opposite ends of the rail, each holding his end tile up",
+    "impossible": "both held tiles turning half a circle and swapping identities in mid-air",
+    "means": "lo and hi from the ends; each outer pair must map through 0/1/8/6/9 or the answer is false"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/compositor-bench/buffer/prep-math-is-strobogrammatic-number/variants/room-extended.png",
+      "sha256": "ef694a1796508732c70273e7148aea8b0c6148414d22f55114883c0bf8d86ceb",
+      "bytes": 1584561,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/math/strobogrammatic-number/extended.a5ec834e07ea.webp",
+      "optimizedSha256": "a5ec834e07ea8d218248f673a72a77af86e6bf58262e1034632518d88678a8d3"
+    }
+  ]
+}

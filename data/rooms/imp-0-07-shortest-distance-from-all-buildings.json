@@ -1,0 +1,80 @@
+{
+  "id": "imp-0-07-shortest-distance-from-all-buildings",
+  "setting": "tiled-floor",
+  "kit": "gigabyte",
+  "settingLine": "Cool tiled cellar with the staged three-row, five-column grid raised as one countable floor board.",
+  "anchor": {
+    "owner": "gigabyte",
+    "beacon": null,
+    "performer": null,
+    "action": "Standing beside the grid, showing the separate BFS distances 3, 3, and 1 adding to 7 at the center empty tile.",
+    "face": "Hunger-joy — mouth wide open in a grin, eyes crescent, belly plate forward, claws spread on the tiles, rings spreading."
+  },
+  "support": [],
+  "cast": [
+    "dex"
+  ],
+  "witness": {
+    "human": "dex",
+    "doing": "beside the grid, gesturing at the center measuring cup and its sum of seven",
+    "face": "Wonder — brows up, mouth open in a small round o, shoulders raised, hands spread toward the winning cup"
+  },
+  "null_marker": null,
+  "data": "The room grid is exactly 3×5: top row [1,0,2,0,1], middle [0,0,0,0,0], bottom [0,0,1,0,0]. Buildings are at (0,0),(0,4),(2,2); sole obstacle at (0,2). The empty cell (1,2) has distances 3+3+1=7 and is the minimum total; output 7.",
+  "modifiers": [
+    {
+      "name": "running total or prefix accumulation",
+      "where": "one highlighted measuring cup on empty tile (1,2) shows the three building distances 3+3+1=7"
+    },
+    {
+      "name": "visited",
+      "where": "three separate BFS walks start at the three building crates and traverse only empty 0 tiles, avoiding obstacle 2"
+    }
+  ],
+  "props": [
+    {
+      "id": "skirting-bounds",
+      "where": "the checkerboard stops a hand's width short of every wall behind a plain wooden skirting strip"
+    }
+  ],
+  "turn": "reached by all, total smallest",
+  "oddity": "The center empty tile's measuring cup fills itself in three steps of 3, 3, and 1, then glows with total 7.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "subtle",
+    "light": "Even cool wash from beside the door, damp air, faint steam rising off the crate tops.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(B·m·n)"
+  },
+  "trap": "One combined sweep out from all buildings at once, which hides the cells some building can never reach.",
+  "probe": {
+    "room": "the tiled cellar with an exact three-by-five example grid",
+    "who": "Gigabyte and Dex point to the center empty tile between three building crates",
+    "impossible": "one measuring cup adds 3+3+1 and shines with total 7",
+    "means": "run BFS separately from all three buildings, sum distances on empty tiles, and choose empty cell (1,2) with minimum total 7"
+  },
+  "images": [
+    {
+      "role": "parent",
+      "roomId": "problem",
+      "sourcePath": "art/rooms/problems/tiled-floor/gigabyte/imp-0-07-shortest-distance-from-all-buildings/room.png",
+      "sha256": "7b3705f868b7c250a5f1bda93a55330e8a85bd8b582bb4c3c710958391243039",
+      "bytes": 1524350,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/graphs/imp-0-07-shortest-distance-from-all-buildings.d30518aab24c.webp",
+      "optimizedSha256": "d30518aab24c94ad05500327a62b584a9a73575097db76a9e26753489d022397"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/tiled-floor/gigabyte/imp-0-07-shortest-distance-from-all-buildings/variants/room-extended.png",
+      "sha256": "90f7a7df6dbd53f9ac888a5f6382dbda38de446df4bf141b62965fd23132d083",
+      "bytes": 1533329,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/graphs/imp-0-07-shortest-distance-from-all-buildings/extended.fcee079bff64.webp",
+      "optimizedSha256": "fcee079bff649385a9ac55ec0c2f43b3d742ffeac6f0812fae8dfd56a0b0d3a3"
+    }
+  ]
+}

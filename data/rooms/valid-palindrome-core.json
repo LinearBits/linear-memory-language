@@ -1,0 +1,69 @@
+{
+  "id": "valid-palindrome-core",
+  "setting": "compositor-bench",
+  "kit": "buffer",
+  "settingLine": "Long warm gallery compositor bench with five exact Ab_a! tiles and a true answer plaque.",
+  "anchor": {
+    "owner": "buffer",
+    "beacon": null,
+    "performer": null,
+    "action": "Near-end Buffer points to uppercase A while the far Buffer points to lowercase a, skipping the trailing exclamation and central underscore.",
+    "face": "Unbothered serenity: half-lidded gaze along the shortened rail, tiny closed smile, tile held up in deliberate hands, weight even"
+  },
+  "support": [
+    {
+      "owner": "buffer",
+      "beacon": null,
+      "performer": null,
+      "doing": "Far-end Buffer checks the lowercase a against the uppercase A after passing the exclamation tile.",
+      "face": "Unbothered serenity: half-lidded gaze along the rail, tiny smile, tile held up in both hands, weight even"
+    }
+  ],
+  "cast": [
+    "bruno"
+  ],
+  "witness": {
+    "human": "bruno",
+    "doing": "one pace inside on the side wall, one hand flat on the bench top where the rail's end is vanishing",
+    "face": "Protective frown: brows down, mouth pressed tight, stance widened, weight dropped, chest turned to the vanishing rail end"
+  },
+  "null_marker": null,
+  "data": "staged input s=\"Ab_a!\" gives true: skip _ and !, lowercase A, then compare a-b-a from both ends.",
+  "modifiers": [],
+  "props": [
+    {
+      "id": "spacer-blanks",
+      "where": "the lower underscore and exclamation tiles skipped as non-alphanumeric characters"
+    }
+  ],
+  "turn": "Ends match, step both inward",
+  "oddity": "The rail shortens from both ends — each Buffer's prints run on into empty air where rail was, the end vanishing under Bruno's flat hand",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "subtle",
+    "light": "Warm even wash the length of the gallery, sleeves-rolled calm, still air",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "Build the cleaned string and compare it with its reverse — a second copy for a check two pointers do in place.",
+  "probe": {
+    "room": "the warm gallery bench with exactly five Ab_a! tiles and a true plaque",
+    "who": "two Buffers comparing A and a while Bruno watches",
+    "impossible": "the two matching end letters aligning as the punctuation tiles sink to be skipped",
+    "means": "l and r from the ends, skip non-alphanumeric characters, compare lowercased, step both in"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/compositor-bench/buffer/valid-palindrome-core/variants/room-extended.png",
+      "sha256": "d68cdfa178af7b71e41d9dd031ed500e653e0a93f045084ed2363188a3c1a84f",
+      "bytes": 2454684,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/strings/valid-palindrome/extended.c59b5239d0cc.webp",
+      "optimizedSha256": "c59b5239d0cc93dac03b76e98145315ddcc3282102ef0890edb94716ff4ebd74"
+    }
+  ]
+}

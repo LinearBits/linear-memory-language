@@ -1,0 +1,65 @@
+{
+  "id": "prep-trees-is-balanced",
+  "setting": "stairwell-landing",
+  "kit": "badger",
+  "settingLine": "Warm split stairwell with the exact five-node balance-check tree board.",
+  "anchor": {
+    "owner": "badger",
+    "beacon": null,
+    "performer": null,
+    "action": "Badger checks subtree heights for 3, 9, 20, 15, and 7.",
+    "face": "Determination: brows down and in, lids narrowed, lower lip over a set jaw, head low, shoulders driving, pickaxe mid-swing."
+  },
+  "support": [
+    {
+      "owner": null,
+      "beacon": "sad-return",
+      "performer": "dex",
+      "doing": "trudging back up the deep flight over his own out-and-back prints, both hands empty, the well tilting past him",
+      "face": "Empty-handed: brows drawn in and up at the centre, lids heavy, mouth flat, head down, shoulders dropped, palms turned out, walking."
+    }
+  ],
+  "cast": [
+    "prof-quest",
+    "dex"
+  ],
+  "witness": {
+    "human": "prof-quest",
+    "doing": "full height on the top landing, palm flat on its rail, one flight above his head and one below his boots",
+    "face": "Flustered scramble: knees bent, arms juggling, mouth open, eyes and goggles turned to the tilting well, weight forward."
+  },
+  "null_marker": null,
+  "data": "Tree [3,9,20,null,null,15,7] is height-balanced: true.",
+  "modifiers": [],
+  "props": [],
+  "turn": "Minus one means give up",
+  "oddity": "The whole well leans away from Badger the instant the deep flight reports, landings tilting under him while the plumb line stays stubbornly vertical.",
+  "tone": {
+    "register": "comic chaos",
+    "intensity": "theatrical",
+    "light": "hard door-side wash, short shadows snapping sideways as the well tilts, dust shaken loose from the rails",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "Call height() from scratch at every node instead of letting one bottom-up pass carry the failure, turning O(n) into O(n squared).",
+  "probe": {
+    "room": "timber stairwell with five-node tree 3 / 9,20 / 15,7 under 20",
+    "who": "a miner badger climbing out of the deep flight, a boy wizard trudging back empty-handed, an explorer measuring above",
+    "impossible": "the balanced verdict glowing when every local height difference is at most one",
+    "means": "one bottom-up pass; a child that returns the failure flag is passed straight up without measuring anything else"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/stairwell-landing/badger/prep-trees-is-balanced/variants/room-extended.png",
+      "sha256": "27c06537748b296509d0522d65bab49714a5d334c5fd4ae5d3046aff4779a38a",
+      "bytes": 2498941,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/trees/prep-trees-is-balanced/extended.aa43d279dc4d.webp",
+      "optimizedSha256": "aa43d279dc4d27af34ea5a422f3638407656a8c6bca838a27b0a1c5471aef448"
+    }
+  ]
+}

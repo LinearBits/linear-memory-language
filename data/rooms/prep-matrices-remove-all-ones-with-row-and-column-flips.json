@@ -1,0 +1,52 @@
+{
+  "id": "prep-matrices-remove-all-ones-with-row-and-column-flips",
+  "setting": "tiled-floor",
+  "kit": "two-windows",
+  "settingLine": "Three-panel tiled floor demonstrating a middle-row and middle-column flip.",
+  "anchor": {
+    "owner": null,
+    "beacon": "two-windows",
+    "performer": null,
+    "action": "Invert the middle row, then the middle column, checking every intermediate cell.",
+    "face": "Focused on the active worked-example state, with hands and gaze directed toward the next verified step."
+  },
+  "support": [],
+  "cast": [
+    "ness"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "Input rows 010 / 101 / 010. Flip zero-based row 1 to get 010 / 010 / 010; flip zero-based column 1 to get all zeros.",
+  "modifiers": [],
+  "props": [],
+  "turn": "Every row mirrors row zero.",
+  "oddity": "A cross-shaped pattern disappears in two exact flips.",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "subtle",
+    "light": "Warm room light with the input, active state, and output legible at thumbnail scale.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(m·n)"
+  },
+  "trap": "Try every combination of row and column flips — the whole answer is row zero and its negative.",
+  "probe": {
+    "room": "Three-panel tiled floor demonstrating a middle-row and middle-column flip.",
+    "who": "Invert the middle row, then the middle column, checking every intermediate cell.",
+    "impossible": "A cross-shaped pattern disappears in two exact flips.",
+    "means": "normalize rows by their first bit, then verify compatible column flips"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/tiled-floor/two-windows/prep-matrices-remove-all-ones-with-row-and-column-flips/variants/room-extended.png",
+      "sha256": "fe67a65bfefaea9fba08b32eecca34c5992e1cc645c798195890c4d4db6d5bb6",
+      "bytes": 2768261,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/matrices/remove-all-ones-with-row-and-column-flips/extended.6b57961f4c77.webp",
+      "optimizedSha256": "6b57961f4c7744483defb248d29568481da5e1a205a2cb9dd21bcddb32d38c01"
+    }
+  ]
+}

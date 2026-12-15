@@ -1,0 +1,93 @@
+{
+  "id": "imp-68-longest-string-chain",
+  "setting": "key-cabinet",
+  "kit": "big-head",
+  "settingLine": "A cottage entry hall: a free-standing pegboard of identical hooks hung with word tags, boot bench beneath.",
+  "anchor": {
+    "owner": null,
+    "beacon": "big-head",
+    "performer": "link",
+    "action": "Bottom-up body — face/head and chest about 50% canonical scale, waist-to-sole lower body exactly three times waist-to-crown upper part and visibly dominant; both hands hold the BA tag on its hook while the chain lines connect B, BA, BDA and BDCA.",
+    "face": "Calm upward build: brows level, mouth closed, gaze on the next state; weight grounded through one foot at the base or earlier state."
+  },
+  "support": [
+    {
+      "owner": "buffer",
+      "beacon": null,
+      "performer": null,
+      "doing": "steadying the unlinked BCA tag beneath the four-link word chain",
+      "face": "Serene tile-laying: lids half-closed, tiny closed smile, head level, deliberate hands on the next tile"
+    }
+  ],
+  "cast": [
+    "link",
+    "ben"
+  ],
+  "witness": {
+    "human": "ben",
+    "doing": "one pace in on the side wall, his donut in one hand",
+    "face": "Delighted recognition — eyes wide, warm smile, donut in one hand as he watches the chain complete"
+  },
+  "null_marker": null,
+  "data": "Six word tags read a, b, ba, bca, bda, bdca. A four-link chain b to ba to bda to bdca is marked by pouches 1, 2, 3, 4.",
+  "modifiers": [
+    {
+      "name": "sorting",
+      "where": "the tags already hung left to right in length order, shortest nearest the door, nobody sorting them"
+    }
+  ],
+  "props": [
+    {
+      "id": "bare-hook",
+      "where": "one empty hook among the hung tags — a predecessor word that is not in the map"
+    },
+    {
+      "id": "map-bare-tag-vs-keyed-tag",
+      "where": "every word tag carries a small pouch beneath it holding its chain length — a map, not a set"
+    },
+    {
+      "id": "high-water-peg",
+      "where": "a sliding peg on the board's edge post at the longest chain found so far"
+    }
+  ],
+  "turn": "Drop one letter, find predecessor.",
+  "oddity": "Three golden lines draw themselves from B to BA to BDA to BDCA while the unrelated A and BCA tags remain unlinked.",
+  "tone": {
+    "register": "warm triumph",
+    "intensity": "medium",
+    "light": "Golden hour raking from beside the doorway across the pegboard, dust motes lifting, chins up.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n log n + n·L²)"
+  },
+  "trap": "Compare every pair of words for the add-one-letter relation — quadratic in the word count, and it loses the shortest-first order.",
+  "probe": {
+    "room": "the cottage entry hall with a free-standing pegboard of word tags",
+    "who": "the bottom-up performer with a 50%-scale face/chest over a visibly dominant 3:1 waist-down body; a big-headed goggled boy hanging a tag, a tortoise laying letter tiles, a big kid with a donut startled",
+    "impossible": "three golden links drawing themselves along B to BA to BDA to BDCA",
+    "means": "sort words by length, then dp[w] = 1 + max dp of every word with one letter removed"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-visual-cue",
+      "sourcePath": "art/rooms/problems/key-cabinet/big-head/imp-68-longest-string-chain/variants/room-visual-cue-example-fixed.png",
+      "sha256": "6a6ae5f65d86acd6d7708a9d9f7e9c651edf9eb213cc32a6c66e63149dff5a80",
+      "bytes": 2548451,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/dynamic-programming/longest-string-chain/visual-cue.507b3d015e4a.webp",
+      "optimizedSha256": "507b3d015e4a0533d26e3776fa3033d1f3e53e1e54370933ae99aac34491a294"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-alternate-visual-cue-v2-6",
+      "sourcePath": "art/rooms/problems/key-cabinet/big-head/imp-68-longest-string-chain/variants/room-visual-cue-v2.6.png",
+      "sha256": "b4e18568ae33bbc01f0768876b324a75dbae3638e4e4a613262c12a4cf4c2952",
+      "bytes": 2510389,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/dynamic-programming/longest-string-chain/alternate/visual-cue-v2.6.c65a44424415.webp",
+      "optimizedSha256": "c65a44424415b61c63ec8afdf729bd24d1a8f7ec4dc46efdaaf27a7a2fea58d1"
+    }
+  ]
+}

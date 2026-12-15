@@ -1,0 +1,52 @@
+{
+  "id": "prep-design-design-parking-system",
+  "setting": "workshop-bench",
+  "kit": "open-machine",
+  "settingLine": "A deep, walkable design workshop holds a three-lane parking gate cabinet with remaining-space counters inside one open bench machine.",
+  "anchor": {
+    "owner": null,
+    "beacon": "open-machine",
+    "performer": "tya",
+    "action": "Tya, with her high ponytail and pink hoodie, operates fixed gate controls inside a single open cabinet and reacts to the refused third arrival.",
+    "face": "Tya reacts to the third car being refused at its empty lane."
+  },
+  "support": [],
+  "cast": [
+    "tya"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "staged input: {   \"big\": 1,   \"medium\": 1,   \"small\": 0,   \"cars\": [1, 2, 1, 3] }; output: [true, true, false, false].",
+  "modifiers": [],
+  "props": [],
+  "turn": "Matching gate spends one space",
+  "oddity": "The first blue type-1 and yellow type-2 miniature cars have passed their gates. A second blue type-1 and a green type-3 car face lowered gates. Four small result lenses read green, green, red, red in arrival order.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "theatrical",
+    "light": "One task lamp lights the actor and changing miniature state across a deep, walkable workshop.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(1)"
+  },
+  "trap": "Keep a list of every parked car and count matches on each arrival — a scan where one counter suffices.",
+  "probe": {
+    "room": "the deep design workshop with its three-lane parking gate cabinet with remaining-space counters",
+    "who": "Tya, with her high ponytail and pink hoodie, operates fixed gate controls inside a single open cabinet and reacts to the refused third arrival.",
+    "impossible": "The first blue type-1 and yellow type-2 miniature cars have passed their gates. A second blue type-1 and a green type-3 car face lowered gates. Four small result lenses read green, green, red, red in arrival order.",
+    "means": "one counter per car type; if that type's count is zero return false, else decrement and return true"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-visual-cue",
+      "sourcePath": "art/rooms/problems/workshop-bench/open-machine/prep-design-design-parking-system/variants/room-grammar-v2-15-review.png",
+      "sha256": "ae5bbe1b9c48aabe00dd664ced8babcef99ae83f5255a37829af7e0e982c8972",
+      "bytes": 2231070,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/design/design-parking-system/visual-cue.e15094b41789.webp",
+      "optimizedSha256": "e15094b41789623422ec4dcedac5cf00b3b29aa4bbe69f2094cd495afe72e372"
+    }
+  ]
+}

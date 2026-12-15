@@ -1,0 +1,65 @@
+{
+  "id": "prep-trees-lowest-common-ancestor-of-a-binary-tree-iii",
+  "setting": "stairwell-landing",
+  "kit": "two-windows",
+  "settingLine": "Narrow tower stairwell with nine-node tree and twin ancestor paths.",
+  "anchor": {
+    "owner": null,
+    "beacon": "two-windows",
+    "performer": null,
+    "action": "Two pointer markers climb from 7 and 8 to their first shared ancestor 3.",
+    "face": "Furniture beacon — no performer face; both frames stand square on their rails, nobody within arm's reach of either upright."
+  },
+  "support": [
+    {
+      "owner": null,
+      "beacon": null,
+      "performer": "prof-quest",
+      "doing": "Standing full height on the middle landing, boot on its first step, palm flat on that landing's rail, a flight above his head and one below his feet",
+      "face": "Measuring stillness — full height, chin lifted, palm flat on the rail, gaze running up the well, weight even."
+    }
+  ],
+  "cast": [
+    "prof-quest",
+    "link"
+  ],
+  "witness": {
+    "human": "link",
+    "doing": "Two paces inside on the side wall at the plate's near edge, chains clipped at his belt, both hands free",
+    "face": "Wince — shoulders up, teeth showing, head turned to the rail curving over into its twin, flinching lean-back."
+  },
+  "null_marker": null,
+  "data": "Tree [3,5,1,6,2,0,8,null,null,7,4], p=7, q=8 → LCA 3.",
+  "modifiers": [],
+  "props": [],
+  "turn": "swap starts; the depths equalize",
+  "oddity": "Each frame reaching its rail's top cap is carried on: the rail curves over and becomes the other rail, one endless double climb.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "subtle",
+    "light": "Even cool daylight from the doorway behind the viewer, both handrails catching one long highlight up the well.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(h)"
+  },
+  "trap": "Dump one node's ancestors into a set and walk the other up — extra space for what two swapping walkers do free.",
+  "probe": {
+    "room": "tower well with nine-node tree and blue/orange ancestor rails",
+    "who": "nobody at the frames — one one-tile frame riding each rail",
+    "impossible": "the two upward pointer routes meeting at green root 3",
+    "means": "climb parents from p and q; on nil jump to the other's start; they meet at the LCA"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/stairwell-landing/two-windows/prep-trees-lowest-common-ancestor-of-a-binary-tree-iii/variants/room-extended.png",
+      "sha256": "b84bcd7d3bc57b19911e9870b3f3934efac28cfb7b06df8baed168b648d76830",
+      "bytes": 2479145,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/trees/prep-trees-lowest-common-ancestor-of-a-binary-tree-iii/extended.b50c41ab16be.webp",
+      "optimizedSha256": "b50c41ab16be467079688f5f90bb1f63300eaeab4052dfde67346e15f3f69327"
+    }
+  ]
+}

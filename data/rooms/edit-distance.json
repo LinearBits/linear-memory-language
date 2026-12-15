@@ -1,0 +1,86 @@
+{
+  "id": "edit-distance",
+  "setting": "tiled-floor",
+  "kit": "big-head",
+  "settingLine": "A workshop floor tiled in bold checkerboard, low tile rails running along its top and left edges.",
+  "anchor": {
+    "owner": null,
+    "beacon": "big-head",
+    "performer": "link",
+    "action": "Bottom-up body — face/head and chest about 50% canonical scale, waist-to-sole lower body exactly three times waist-to-crown upper part and visibly dominant; Kneeling at the current floor chip, one finger resting on the diagonal chip behind him, the other hand pressing the new chip into its tile.",
+    "face": "Calm upward build: brows level, mouth closed, gaze on the next state; weight grounded through one foot at the base or earlier state."
+  },
+  "support": [
+    {
+      "owner": "buffer",
+      "beacon": null,
+      "performer": null,
+      "doing": "Laying the first word's letter tiles along the floor's top rail, tile footprints behind him",
+      "face": "Unbothered serenity — half-lidded, tiny smile, deliberate hands, each tile laid perfectly straight"
+    },
+    {
+      "owner": "buffer",
+      "beacon": null,
+      "performer": null,
+      "doing": "Laying the second word's letter tiles down the left rail, holding one up against the other rail's tile",
+      "face": "Unbothered serenity — half-lidded, tiny smile, deliberate hands, the tile held perfectly straight"
+    }
+  ],
+  "cast": [
+    "link"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "The top letter rail reads HORSE and the left rail reads ROS; the final table chip at their far corner reads 3 edits.",
+  "modifiers": [],
+  "props": [
+    {
+      "id": "checker-chip-state",
+      "where": "each answered cell is a palm-sized chip in the floor's own checker pattern"
+    },
+    {
+      "id": "skirting-bounds",
+      "where": "the wooden skirting strip along the top and left edges — the first row and column, filled by position alone"
+    }
+  ],
+  "turn": "Equal letters take the diagonal",
+  "oddity": "The chip under his finger is climbing the diagonal by itself, a new chip forming at every corner where the two rails' tiles match.",
+  "tone": {
+    "register": "warm triumph",
+    "intensity": "medium",
+    "light": "Golden late rake from beside and above the doorway across the tiles, dust motes, lifted chins",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(m·n)"
+  },
+  "trap": "Recurse on insert, delete and replace without memoizing — the same suffix pair re-solved exponentially often.",
+  "probe": {
+    "room": "the checkerboard workshop floor with letter rails on its top and left edges",
+    "who": "the bottom-up performer with a 50%-scale face/chest over a visibly dominant 3:1 waist-down body; a big-headed goggled boy kneeling with a finger on the diagonal chip, two tortoises on the rails",
+    "impossible": "chips climbing the diagonal on their own wherever the two rails' tiles match",
+    "means": "equal letters take the diagonal unchanged; otherwise one plus the smallest of up, left and diagonal"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-visual-cue",
+      "sourcePath": "art/rooms/problems/tiled-floor/big-head/edit-distance/variants/room-visual-cue-v2.6.png",
+      "sha256": "d1a0862815ddb12eea3cc8ae36ccd6497fca9083f7a441b297a64cd54cc7d2f9",
+      "bytes": 2471673,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/dynamic-programming/edit-distance/visual-cue.f2387a56d335.webp",
+      "optimizedSha256": "f2387a56d3351d599ff41033dd5aa28172629a047b100923e6c7b6b82a42089e"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/tiled-floor/big-head/edit-distance/variants/room-extended.png",
+      "sha256": "f970f8ba595a9b9d737b148105b2a90a9fe69ceb16564f685076b90e972ffa87",
+      "bytes": 1535951,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/dynamic-programming/edit-distance/extended.3261aaf16323.webp",
+      "optimizedSha256": "3261aaf16323d4f204a474226bce7c7aef2fc9d1261dfcbf24c599cca996632c"
+    }
+  ]
+}

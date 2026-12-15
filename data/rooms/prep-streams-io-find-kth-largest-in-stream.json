@@ -1,0 +1,57 @@
+{
+  "id": "prep-streams-io-find-kth-largest-in-stream",
+  "setting": "trophy-shelf",
+  "kit": "shelf-rank",
+  "settingLine": "Trophy room with three bounded top-k trays, discarded trophies, and an answer ribbon.",
+  "anchor": {
+    "owner": null,
+    "beacon": "shelf-rank",
+    "performer": "dex",
+    "action": "Dex adds 8, rejects 2, and admits 9 while removing 4; H checks the three tray minima.",
+    "face": "Focused on the active worked-example state, with hands and gaze directed toward the next verified step."
+  },
+  "support": [],
+  "cast": [
+    "dex",
+    "h"
+  ],
+  "witness": {
+    "human": "h",
+    "doing": "Dex adds 8, rejects 2, and admits 9 while removing 4; H checks the three tray minima.",
+    "face": "Attentive reaction directed toward the checked output."
+  },
+  "null_marker": null,
+  "data": "After 8 the retained values are 4,5,8 and answer 4; after 2 they remain 4,5,8 and answer 4; after 9 they are 5,8,9 and answer 5.",
+  "modifiers": [],
+  "props": [],
+  "turn": "Keep k best; smallest answers.",
+  "oddity": "The three-slot shelf refuses 2, then evicts 4 when 9 arrives; the answer ribbon reads 4,4,5.",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "medium",
+    "light": "Warm room light with the input, active state, and output legible at thumbnail scale.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n log k)"
+  },
+  "trap": "Sort the whole stream after every arrival to read the kth value — you only ever needed k of them.",
+  "probe": {
+    "room": "Trophy room with three bounded top-k trays, discarded trophies, and an answer ribbon.",
+    "who": "Dex adds 8, rejects 2, and admits 9 while removing 4; H checks the three tray minima.",
+    "impossible": "The three-slot shelf refuses 2, then evicts 4 when 9 arrives; the answer ribbon reads 4,4,5.",
+    "means": "maintain a min-heap of size k=3; after each add report its minimum, yielding [4,4,5]"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/trophy-shelf/shelf-rank/prep-streams-io-find-kth-largest-in-stream/variants/room-extended.png",
+      "sha256": "b62ef6f04f456834a0819c7233e7d2f4e61586e10f3a5497fc0f9b8ad42b84d3",
+      "bytes": 2527248,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/streams-io/kth-largest-stream/extended.12a71be8f975.webp",
+      "optimizedSha256": "12a71be8f97596702a05914f78f0d881a1d3a77af6ecb9bd34b278c2bb9dcbb6"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "id": "prep-sorting-minimum-deletions-to-make-character-frequencies-unique",
+  "setting": "compositor-bench",
+  "kit": "buffer",
+  "settingLine": "Printer's compositor bench under a skylight: long tile rail, flat wooden type case, ink-dark shelves behind.",
+  "anchor": {
+    "owner": "buffer",
+    "beacon": null,
+    "performer": null,
+    "action": "Buffer counts two a tiles and one b tile; the used-frequency set accepts 2 and 1 without a collision or deletion.",
+    "face": "Unbothered serenity — half-lidded eyes, tiny smile, head level, shoulders easy, one hand lifting the tile perfectly straight up."
+  },
+  "support": [],
+  "cast": [
+    "link"
+  ],
+  "witness": {
+    "human": "link",
+    "doing": "one pace inside the room at the bench's side, a tile-stick held loose in both hands",
+    "face": "Wince — shoulders up, teeth showing, head turned to the sinking stack, flinching lean-back"
+  },
+  "null_marker": null,
+  "data": "The exact three-character input aab has frequencies a:2 and b:1. They are already unique, so no tile is removed and the minimum deletion count is 0.",
+  "modifiers": [
+    {
+      "name": "frequency counting",
+      "where": "tile stacks in the fixed compartments of the type case, taller stack meaning more of that letter"
+    },
+    {
+      "name": "sorting",
+      "where": "the filled compartments read tallest to shortest along the bench, his hand starting at the tall end"
+    },
+    {
+      "name": "duplicate detection",
+      "where": "the two stacks standing at exactly equal height, side by side under his hand"
+    }
+  ],
+  "props": [
+    {
+      "id": "string-type-case",
+      "where": "the flat wooden type case on the bench, one fixed compartment per letter, most of them visibly empty"
+    }
+  ],
+  "turn": "No two heights may match.",
+  "oddity": "The cord between the frequency stacks hangs slack because heights two and one never collide; all three letter tiles remain.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "subtle",
+    "light": "Cool even skylight wash down the length of the bench, fine sawdust drifting, nothing hurried.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "Delete one character and re-count the whole string, again and again, until no two counts collide.",
+  "probe": {
+    "room": "the compositor's bench with its flat type case of letter compartments",
+    "who": "a tortoise lifting the third b tile above the two b tiles left seated in their compartment",
+    "impossible": "a red cord knots itself across the b and c stacks when both stand two tiles high",
+    "means": "count each letter, then walk the counts from largest down, shaving each until its height is one nobody else holds"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-alternate-visual-cue-v2-6",
+      "sourcePath": "art/rooms/problems/compositor-bench/buffer/prep-sorting-minimum-deletions-to-make-character-frequencies-unique/variants/room-visual-cue-v2.6.png",
+      "sha256": "38c87879e58de03906fa84803b4e54da6a1d631cf949eeb4fe8f6ce3b1bc2415",
+      "bytes": 2440772,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/sorting/prep-sorting-minimum-deletions-to-make-character-frequencies-unique/alternate/visual-cue-v2.6.ab2dff92509a.webp",
+      "optimizedSha256": "ab2dff92509a8b764dbb1076dd70ae1e04fa5b5bdd6ca20ef2aec5d93bb354be"
+    }
+  ]
+}

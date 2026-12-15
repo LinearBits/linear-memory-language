@@ -1,0 +1,71 @@
+{
+  "id": "imp-50-find-right-interval",
+  "setting": "hotel-booking-board",
+  "kit": "too-hot-too-cold",
+  "settingLine": "A hotel booking board of ledges and grooves in a narrowing alcove, brass day-rod and row key hooks intact.",
+  "anchor": {
+    "owner": null,
+    "beacon": "too-hot-too-cold",
+    "performer": "h",
+    "action": "Frozen mid-test: palm flat on the slat at the exact middle groove still open under the heat lamp, other hand sliding the left partition shut.",
+    "face": "Too cold: leaning in, brows knotted, lips pursed, palm still ON the middle slat, weight shifted off the closed left side."
+  },
+  "support": [],
+  "cast": [
+    "h",
+    "tya"
+  ],
+  "witness": {
+    "human": "tya",
+    "doing": "mid-depth beside the board, a loose slat hugged to her chest, gaze on the stretching slat",
+    "face": "Quick shock: brows shot up, eyes round, mouth open, chin thrown up at the growing slat, heels back."
+  },
+  "null_marker": null,
+  "data": "Three interval slats in original order: index 0 [3,4] maps to -1; index 1 [2,3] maps to 0; index 2 [1,2] maps to 1.",
+  "modifiers": [
+    {
+      "name": "sorting",
+      "where": "the slats already lie in start order along the ledge, the jumbled tray emptied at the door before the search"
+    }
+  ],
+  "props": [
+    {
+      "id": "board-loose-slat-tray",
+      "where": "a shallow tray of jumbled slats at the door-side depth station, no hand on it, the board beyond already in order"
+    },
+    {
+      "id": "high-water-peg",
+      "where": "a sliding peg on the door-jamb parked at the last slat that started before the key — res"
+    }
+  ],
+  "turn": "Record last below; answer next.",
+  "oddity": "The peg's remembered slat keeps stretching rightward under his palm, its far end chasing the brass rod deeper into the board.",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "medium",
+    "light": "One lamp pool over the middle grooves, the shut half of the board in shadow, wood dust hanging still.",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(n log n)"
+  },
+  "trap": "Compare every interval against every other — the starts were already in order, so one halving search answers each end.",
+  "probe": {
+    "room": "the hotel booking board of ledges and grooves, walls sliding in",
+    "who": "a tall man in a navy shirt with his palm on the middle slat, closing a partition",
+    "impossible": "the remembered slat stretching itself rightward, chasing the brass rod",
+    "means": "binary search the sorted starts: on a start below the key, record it and search right, else search left"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/hotel-booking-board/too-hot-too-cold/imp-50-find-right-interval/variants/room-extended.png",
+      "sha256": "e7dbe7e45a148c210e75eb7507c1555e6ca5828805918b5c3b9c3b42c3eadb44",
+      "bytes": 1397258,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/binary-search/imp-50-find-right-interval/extended.0988c0da5297.webp",
+      "optimizedSha256": "0988c0da5297026bb76c546ecbc29fdd52f310db626facaf6482adb1330bf0d7"
+    }
+  ]
+}

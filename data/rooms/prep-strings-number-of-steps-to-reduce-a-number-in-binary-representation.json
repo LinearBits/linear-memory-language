@@ -1,0 +1,61 @@
+{
+  "id": "prep-strings-number-of-steps-to-reduce-a-number-in-binary-representation",
+  "setting": "compositor-bench",
+  "kit": "buffer",
+  "settingLine": "Warm print workshop with a large seven-state binary transition board.",
+  "anchor": {
+    "owner": "buffer",
+    "beacon": null,
+    "performer": null,
+    "action": "Buffer checks the complete six-step path from 1101 to 1 on the board.",
+    "face": "Unbothered serenity: lids half-lowered, tiny closed smile, head level over the tile, deliberate hands, weight even."
+  },
+  "support": [],
+  "cast": [
+    "bruno"
+  ],
+  "witness": {
+    "human": "bruno",
+    "doing": "one pace in on the side wall, a crate of blank tiles on his shoulder, chest turned to the floating carry tile",
+    "face": "Protective frown: brows down, mouth pressed tight, stance widened, weight dropped, chest turned to the carry tile."
+  },
+  "null_marker": null,
+  "data": "Input s=\"1101\". Six operations: 1101→1110→111→1000→100→10→1. Answer 6.",
+  "modifiers": [
+    {
+      "name": "running total",
+      "where": "six arrows on the board count each operation"
+    }
+  ],
+  "props": [],
+  "turn": "odd bit costs two, carry rides",
+  "oddity": "The sequence of binary states appears on the oversized board as Buffer follows each arrow.",
+  "tone": {
+    "register": "comic chaos",
+    "intensity": "theatrical",
+    "light": "hard bench-lamp light, tiles mid-flip, one startled witness, the tortoise heads-down mid-work",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "parse the string to an integer and simulate — the string may be hundreds of bits; walk it from the right with a carry",
+  "probe": {
+    "room": "the workshop with an oversized seven-state binary board",
+    "who": "Buffer checking the six-step transition while Bruno watches",
+    "impossible": "a full binary path appearing state by state on the board",
+    "means": "from the right: bit plus carry odd adds two steps and sets carry; even adds one; finish with steps plus carry"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/compositor-bench/buffer/prep-strings-number-of-steps-to-reduce-a-number-in-binary-representation/variants/room-extended.png",
+      "sha256": "c4d626e8d2a23966fd99d894d709e12ae9789e40ce8e100850609dbfa4a57bdb",
+      "bytes": 2334170,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/strings/reduce-binary-to-one/extended.26849744f635.webp",
+      "optimizedSha256": "26849744f635aa4e77881da1b2081814faec530a3a4d10d3806e0a3eb1491f78"
+    }
+  ]
+}

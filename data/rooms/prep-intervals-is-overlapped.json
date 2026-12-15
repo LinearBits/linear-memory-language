@@ -1,0 +1,57 @@
+{
+  "id": "prep-intervals-is-overlapped",
+  "setting": "hotel-booking-board",
+  "kit": "chalk-pair",
+  "settingLine": "Fairground pitch office: plank ledge board of grooves, and a chalkboard at chest height beside it.",
+  "anchor": {
+    "owner": null,
+    "beacon": "chalk-pair",
+    "performer": "ben",
+    "action": "Ben points at the shared green patch and the true result while Link studies the two rectangles.",
+    "face": "Transformation wonder: pointing at the nonzero green shared patch and the true result."
+  },
+  "support": [],
+  "cast": [
+    "ben",
+    "link"
+  ],
+  "witness": {
+    "human": "link",
+    "doing": "one pace in on the side wall, chains clipped at his belt, a mallet leaning against his boot",
+    "face": "A nervous glance at the two overlapping chalk rectangles."
+  },
+  "null_marker": null,
+  "data": "A schematic blue rectangle P=(1,1)..(6,6) and orange rectangle Q=(4,3)..(9,7) share a green nonzero patch x=4..6, y=3..6.",
+  "modifiers": [],
+  "props": [],
+  "turn": "Both axes must overlap positively.",
+  "oddity": "Only the intersection of the two coloured chalk rectangles glows green; both axis ranges overlap with positive width.",
+  "tone": {
+    "register": "warm triumph",
+    "intensity": "medium",
+    "light": "Golden late-afternoon wash off the fairground outside, dust motes across the chalkboard, no lamp",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(1)"
+  },
+  "trap": "Test whether a corner of one rectangle lies inside the other, which misses the crossing case.",
+  "probe": {
+    "room": "the fairground pitch office with a schematic rectangle-overlap chalkboard",
+    "who": "Ben points at the shared green patch and the true result while Link studies the two rectangles.",
+    "impossible": "Only the intersection of the two coloured chalk rectangles glows green; both axis ranges overlap with positive width.",
+    "means": "compare x and y ranges independently; both have positive overlap, so return true"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/hotel-booking-board/chalk-pair/prep-intervals-is-overlapped/variants/room-extended.png",
+      "sha256": "470cf201957842aea829f47c368eae786784b815a3385c534fbc3a0d38e00221",
+      "bytes": 2545459,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/intervals/is-overlapped/extended.6a75c7a6b440.webp",
+      "optimizedSha256": "6a75c7a6b4402f209784ce3331401c8654de6e09fd5213b0b96fd6179487231e"
+    }
+  ]
+}

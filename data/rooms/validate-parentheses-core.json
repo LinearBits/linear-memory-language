@@ -1,0 +1,52 @@
+{
+  "id": "validate-parentheses-core",
+  "setting": "plate-tower",
+  "kit": "buffer",
+  "settingLine": "Sunlit Plate Tower bracket room with a six-tile input row and reverse-order matching stations.",
+  "anchor": {
+    "owner": "buffer",
+    "beacon": null,
+    "performer": null,
+    "action": "Three opening bracket tiles are pushed, then each closing bracket removes its matching top.",
+    "face": "Focused on the active worked-example state, with hands and gaze directed toward the next verified step."
+  },
+  "support": [],
+  "cast": [
+    "ness"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "The exact sequence ([{}]) pushes (, [, { then matches {}, [], () in that order, leaving an empty stack.",
+  "modifiers": [],
+  "props": [],
+  "turn": "Closer must match the top",
+  "oddity": "The nested brackets form three perfectly matched pairs and light the true result.",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "subtle",
+    "light": "Warm room light with the input, active state, and output legible at thumbnail scale.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "Count opens minus closes: the count balances while ( [ ) ] still fails.",
+  "probe": {
+    "room": "Sunlit Plate Tower bracket room with a six-tile input row and reverse-order matching stations.",
+    "who": "Three opening bracket tiles are pushed, then each closing bracket removes its matching top.",
+    "impossible": "The nested brackets form three perfectly matched pairs and light the true result.",
+    "means": "push opening types; require each closing type to match the stack top; succeed when empty"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/plate-tower/buffer/validate-parentheses-core/variants/room-extended.png",
+      "sha256": "2c7ef724fb6e60a71bd510dd21bdf90ad694a356b60d698c9981cd6c6207aa04",
+      "bytes": 2646015,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/stacks-queues/validate-parentheses/extended.93b8d267b371.webp",
+      "optimizedSha256": "93b8d267b3719c5203c2a072dbdb1a6d5f02caf2cf94f2e42963b09a27eea21c"
+    }
+  ]
+}

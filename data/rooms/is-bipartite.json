@@ -1,0 +1,71 @@
+{
+  "id": "is-bipartite",
+  "setting": "partition-maze",
+  "kit": "gigabyte",
+  "settingLine": "A low hedge maze behind a large three-node triangle at the entrance, with each corridor edge visible.",
+  "anchor": {
+    "owner": "gigabyte",
+    "beacon": null,
+    "performer": null,
+    "action": "Gigabyte points at the cracked edge joining nodes 0 and 2 after the BFS coloring gives both nodes the same blue sunken ring.",
+    "face": "Hunger-joy: mouth wide open in a grin, eyes on the conflicting edge, belly forward, one short claw pointing."
+  },
+  "support": [],
+  "cast": [
+    "ben"
+  ],
+  "witness": {
+    "human": "ben",
+    "doing": "beside the maze entrance, holding one pink donut and looking at the buckled 0–2 edge",
+    "face": "Wide-eyed surprise — brows shot up, round eyes, mouth open, chest snapped toward the buckling corridor, grip loosened"
+  },
+  "null_marker": null,
+  "data": "The staged false example is the three-node triangle: adjacency 0:[1,2], 1:[0,2], 2:[0,1]. Node 0 and node 2 have matching blue sunken rings, node 1 has a contrasting red raised ring, and the 0–2 edge joins same-color endpoints. The result plaque reads BIPARTITE: FALSE. No fourth node is present.",
+  "modifiers": [
+    {
+      "name": "Visited or seen",
+      "where": "each visited node has a visible ring: 0 and 2 match in both blue color and sunken shape, while 1 contrasts with a red raised ring"
+    }
+  ],
+  "props": [],
+  "turn": "Same-ring neighbours break it",
+  "oddity": "The 0–2 corridor joins two blue sunken-ring nodes and buckles upward with a red crack, exposing the coloring conflict.",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "medium",
+    "light": "One lantern pool at the maze entrance, hedge tops catching it, the far corridors held in shadow.",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(V+E)"
+  },
+  "trap": "Hunt for an odd cycle by enumerating cycles, when one colouring sweep from each unvisited cell answers it.",
+  "probe": {
+    "room": "the low hedge maze laid over a graph plan",
+    "who": "Gigabyte points at the cracked 0–2 edge while Ben reacts with his donut in hand",
+    "impossible": "the edge between two matching blue sunken-ring nodes cracks and buckles by itself",
+    "means": "BFS two-colors every component; the triangle 0–1–2–0 has a same-color 0–2 edge, so this example is false"
+  },
+  "images": [
+    {
+      "role": "parent",
+      "roomId": "problem",
+      "sourcePath": "art/rooms/problems/partition-maze/gigabyte/is-bipartite/room.png",
+      "sha256": "0f0193c3557d62a4c4dd9f41a90391f1b4fa97e65f6c64848b6b17536c86be3e",
+      "bytes": 1552851,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/graphs/is-bipartite.e65af5b407e4.webp",
+      "optimizedSha256": "e65af5b407e4c0e73be750b0542225272fc549b68efe8d2f133b024588c06afa"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/partition-maze/gigabyte/is-bipartite/variants/room-extended.png",
+      "sha256": "6833869748d49584728876dcb7414c97c2c75a3e278664d1a6dc9015100ab826",
+      "bytes": 1713492,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/graphs/is-bipartite/extended.b7418f9894e7.webp",
+      "optimizedSha256": "b7418f9894e79de364eca10682dcccc2e4c82a5ab0aff7559a464e384151d8c7"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "prep-design-load-balancer",
+  "setting": "workshop-bench",
+  "kit": "open-machine",
+  "settingLine": "A deep, walkable design workshop holds a server turntable with a fixed round-robin pointer inside one open bench machine.",
+  "anchor": {
+    "owner": null,
+    "beacon": "open-machine",
+    "performer": "h",
+    "action": "H, tall in navy with a gold star badge, works fixed pointer controls inside the open cabinet and appraises the card under the pointer.",
+    "face": "H appraises server B under the unchanged round-robin pointer."
+  },
+  "support": [],
+  "cast": [
+    "h"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "staged input: {   \"servers\": [\"A\", \"B\"],   \"ops\": [     {\"kind\": \"next\"},     {\"kind\": \"next\"},     {\"kind\": \"next\"},     {\"kind\": \"add\", \"server\": \"C\"},     {\"kind\": \"next\"}   ] }; output: A, B, A, B.",
+  "modifiers": [],
+  "props": [],
+  "turn": "Pointer advances after serving current backend",
+  "oddity": "Serving reads the current card before stepping modulo the current pool size; the newly appended C waits after B on this lap.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "subtle",
+    "light": "One task lamp lights the actor and changing miniature state across a deep, walkable workshop.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(1) next · O(n) add/remove"
+  },
+  "trap": "Rescan every backend for the least loaded one on each request instead of just stepping the index.",
+  "probe": {
+    "room": "the deep design workshop with its server turntable with a fixed round-robin pointer",
+    "who": "H, tall in navy with a gold star badge, works fixed pointer controls inside the open cabinet and appraises the card under the pointer.",
+    "impossible": "Serving reads the current card before stepping modulo the current pool size; the newly appended C waits after B on this lap.",
+    "means": "serve servers[index], then index = (index + 1) mod length — the pointer wraps, nothing is searched"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-visual-cue",
+      "sourcePath": "art/rooms/problems/workshop-bench/open-machine/prep-design-load-balancer/variants/room-grammar-v2-15-review.png",
+      "sha256": "e341ae4b3e654ddcde00f48f31089faf8cb8e85207519a7a9ca42105c1843b94",
+      "bytes": 2297901,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/design/load-balancer/visual-cue.3642cd75baea.webp",
+      "optimizedSha256": "3642cd75baeaf3848becd6797a3369f9265d2f83668130ee06a3c02b2d147ba8"
+    }
+  ]
+}

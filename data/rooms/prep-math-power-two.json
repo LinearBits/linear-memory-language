@@ -1,0 +1,52 @@
+{
+  "id": "prep-math-power-two",
+  "setting": "pantry-run",
+  "kit": "byte-switches",
+  "settingLine": "A wooden classroom has one binary proof board and five digit tiles.",
+  "anchor": {
+    "owner": null,
+    "beacon": "byte-switches",
+    "performer": "h",
+    "action": "A learner points to the single lit bit and the zero AND result.",
+    "face": "measured double-take: brows up, mouth closed, chin lifted, head and chest turned to the flipping row, hand paused"
+  },
+  "support": [],
+  "cast": [
+    "h"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "n=16, binary 10000₂, 16&15=0, true.",
+  "modifiers": [],
+  "props": [],
+  "turn": "one switch alone means power",
+  "oddity": "Under his finger the one raised toggle drops, the three below snap up, and both rows fold into each other and go dark.",
+  "tone": {
+    "register": "comic chaos",
+    "intensity": "theatrical",
+    "light": "hard raking light along the switch row, dust jumping off the wall, one bright band at the toggles",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(1)"
+  },
+  "trap": "Halve the number in a loop and check the remainder each time — the whole loop one AND replaces.",
+  "probe": {
+    "room": "the wooden classroom with the binary proof board",
+    "who": "a tall man in a navy shirt, finger on the one raised toggle, arm along the row (H, as cast)",
+    "impossible": "one lit bit proving the positive number is a power of two",
+    "means": "n > 0 and n & (n-1) == 0 — subtracting one flips the lone set bit and everything under it, so the AND clears"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/pantry-run/byte-switches/prep-math-power-two/variants/room-extended.png",
+      "sha256": "6313976c8b963174d5359124788e256edcebdaf235be9a22550994a6f359f13c",
+      "bytes": 2631259,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/math/power-two/extended.96d42bc3c56a.webp",
+      "optimizedSha256": "96d42bc3c56aa7179bde10bb6369fd8880b35da866a43802fc783596fd1a476a"
+    }
+  ]
+}

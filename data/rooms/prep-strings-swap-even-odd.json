@@ -1,0 +1,56 @@
+{
+  "id": "prep-strings-swap-even-odd",
+  "setting": "compositor-bench",
+  "kit": "buffer",
+  "settingLine": "Basement compositor bench under a bare bulb with two complete six-letter rows and three swap arrows.",
+  "anchor": {
+    "owner": "buffer",
+    "beacon": null,
+    "performer": null,
+    "action": "Buffer gestures to the three adjacent-pair swaps that turn A B C D E F into B A D C F E.",
+    "face": "Unbothered serenity: half-lidded eyes, tiny smile, head bent to the slot, both hands flat on the sliding tile, weight even"
+  },
+  "support": [],
+  "cast": [
+    "prof-quest"
+  ],
+  "witness": {
+    "human": "prof-quest",
+    "doing": "one pace inside on the side wall, goggles up, a crate of tile boxes in his arms, eyes turned down to the swapped footprints",
+    "face": "Flustered scramble: knees bent, arms juggling the crate, mouth open, eyes and goggles turned to the swapped prints, weight forward"
+  },
+  "null_marker": null,
+  "data": "Input \"abcdef\" has six letters. Swap positions (0,1), (2,3), and (4,5) to produce exact output \"badcfe\".",
+  "modifiers": [],
+  "props": [],
+  "turn": "Swap pairs, stride by two",
+  "oddity": "Three arrows appear between the six-letter input and output rows, one above each adjacent pair.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "medium",
+    "light": "Warm even wash from the bulb overhead along the rail, small hard shadows under each tile, workshop stillness",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": null,
+  "probe": {
+    "room": "the basement bench under a bare bulb",
+    "who": "Buffer pointing to the final pair swap while Quest watches the complete rows",
+    "impossible": "three neighboring pairs trading places together under the arrows",
+    "means": "i stepping by two: swap b[i] and b[i+1] in place through a temp"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/compositor-bench/buffer/prep-strings-swap-even-odd/variants/room-extended.png",
+      "sha256": "f7cc367d6a98cbba5341e1f8be9b36bb0d7c2cd081560ec5f60cde96085de516",
+      "bytes": 2367691,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/strings/swap-even-odd/extended.0a57301600ee.webp",
+      "optimizedSha256": "0a57301600eecdf402be23529327ec6f89c823e54ecf7203e1ed3bcdb07840df"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "id": "prep-trees-step-by-step-directions-from-a-binary-tree-node-to-another",
+  "setting": "stairwell-landing",
+  "kit": "badger",
+  "settingLine": "Warm stairwell with a six-node route board from node 3 to node 6.",
+  "anchor": {
+    "owner": "badger",
+    "beacon": null,
+    "performer": null,
+    "action": "The miner badger follows the highlighted route up to root 5, then right and left to 6.",
+    "face": "Determination — brows down and in, lids narrowed, lower lip out over a set jaw, head low, weight forward."
+  },
+  "support": [
+    {
+      "owner": "buffer",
+      "beacon": null,
+      "performer": null,
+      "doing": "on the upper rail, one paw on the direction tile that matches the rail below, stopped dead at the first tile that does not",
+      "face": "Unbothered serenity — half-lidded, tiny smile, deliberate hands, tile footprints behind him"
+    },
+    {
+      "owner": "buffer",
+      "beacon": null,
+      "performer": null,
+      "doing": "on the lower rail directly beneath his twin, one paw on the matching tile, the next tile plainly a different one",
+      "face": "Unbothered serenity — half-lidded, tiny smile, deliberate hands, tile footprints behind him"
+    }
+  ],
+  "cast": [
+    "h"
+  ],
+  "witness": {
+    "human": "h",
+    "doing": "at full height on the middle landing, boot on the first tread, palm flat on the rail — the room's depth unit",
+    "face": "Measured double-take — brows up, mouth closed, head and chest turned to the burning tiles, chin lifted, weight back on the heels"
+  },
+  "null_marker": null,
+  "data": "Tree [5,1,2,3,null,6,4], start 3, destination 6: path 3→1→5→2→6 gives UURL.",
+  "modifiers": [],
+  "props": [],
+  "turn": "Cancel the shared head tiles.",
+  "oddity": "Tiles the two tortoises match burn away from both rails at once, and the stubs stack themselves into U-tiles on Badger's pickaxe.",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "medium",
+    "light": "one lamp at the well's head, long shadows down both rails, the air held still",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "Find the lowest common ancestor first and then walk twice more — three passes where two root paths suffice.",
+  "probe": {
+    "room": "stairwell with an exact six-node direction board",
+    "who": "a miner badger mid-swing on a flight, two green tortoises stopped on the two rails, a tall man measuring the well",
+    "impossible": "the route climbs two edges to the shared root before turning right and left",
+    "means": "find the root path to each node as L/R tiles, drop the common prefix, emit one U per leftover start step, then the rest of the destination path"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/stairwell-landing/badger/prep-trees-step-by-step-directions-from-a-binary-tree-node-to-another/variants/room-extended.png",
+      "sha256": "97971ff0f25f480b36e26c47ad54066e7594aba999bccd3330a9d9071382da60",
+      "bytes": 2294210,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/trees/prep-trees-step-by-step-directions-from-a-binary-tree-node-to-another/extended.102ddc561354.webp",
+      "optimizedSha256": "102ddc5613549280063ecc085d78a10d15f43a02da17ae8275fb310d0d8fe2e1"
+    }
+  ]
+}

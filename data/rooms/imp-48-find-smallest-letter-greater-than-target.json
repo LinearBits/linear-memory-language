@@ -1,0 +1,77 @@
+{
+  "id": "imp-48-find-smallest-letter-greater-than-target",
+  "setting": "compositor-bench",
+  "kit": "too-hot-too-cold",
+  "settingLine": "A compositor's bench in a narrowing alcove: one long tile rail of letter tiles, sliding partitions at both walls.",
+  "anchor": {
+    "owner": null,
+    "beacon": "too-hot-too-cold",
+    "performer": "ness",
+    "action": "Ness holds the target a card as Link points to the first tile c on the sorted rail.",
+    "face": "Too hot: head jerked back, brows up, mouth open, fingertip still ON the middle tile, weight off the closed side."
+  },
+  "support": [],
+  "cast": [
+    "ness",
+    "link"
+  ],
+  "witness": {
+    "human": "link",
+    "doing": "one pace inside on the side wall, a spare tile held flat in both hands, gaze on the peg",
+    "face": "Wince: brows drawn up, one eye squeezed, teeth showing, shoulders lifted, head turned to the tile crawling off the rail."
+  },
+  "null_marker": null,
+  "data": "Exactly three sorted letter tiles c, f, j stand on one rail. Ness holds target a and Link selects c, the first strictly greater letter.",
+  "modifiers": [
+    {
+      "name": "sorting",
+      "where": "the tiles already stand in alphabet order along the rail, handed over sorted before the search begins"
+    }
+  ],
+  "props": [
+    {
+      "id": "high-water-peg",
+      "where": "a sliding peg on the bench post parked at the last tile that beat the target tag — res"
+    }
+  ],
+  "turn": "Record the candidate, keep left.",
+  "oddity": "The peg's remembered tile pulls itself out of the rail and slides nearer her hand each time a partition shuts.",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "subtle",
+    "light": "A single lamp pool over the middle of the rail, both closed halves in shadow, ink dust hanging.",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(log n)"
+  },
+  "trap": "Walk the letters from the first one until something beats the target — the alphabet order already lets you jump.",
+  "probe": {
+    "room": "the compositor's bench, one letter rail in a narrowing alcove",
+    "who": "a teen detective with a fingertip on the middle tile, a tortoise laying tiles beyond her",
+    "impossible": "the remembered tile climbing out of the rail and sliding toward her hand",
+    "means": "on a tile greater than the target, record it and search left; otherwise search right"
+  },
+  "images": [
+    {
+      "role": "parent",
+      "roomId": "problem",
+      "sourcePath": "art/rooms/problems/compositor-bench/too-hot-too-cold/imp-48-find-smallest-letter-greater-than-target/room.png",
+      "sha256": "1401a47d88978f05a5c0bb54ff0d166ec15b218b3314f349e32d997bb1ca4f6e",
+      "bytes": 1410765,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/binary-search/imp-48-find-smallest-letter-greater-than-target.48cca64e02bd.webp",
+      "optimizedSha256": "48cca64e02bdc78ce2fb3e050c5bca4290dcd2e7f2c7bf6f520893a699c45c0a"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/compositor-bench/too-hot-too-cold/imp-48-find-smallest-letter-greater-than-target/variants/room-extended.png",
+      "sha256": "12318544556e722d922acc02f09663b16bef2c548d9198aad4cf549cc997765f",
+      "bytes": 1489815,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/binary-search/imp-48-find-smallest-letter-greater-than-target/extended.bbf2da8cab81.webp",
+      "optimizedSha256": "bbf2da8cab81ebeea7674c865567434cdecc910d0956b2d732556fb04ea403ec"
+    }
+  ]
+}

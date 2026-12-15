@@ -1,0 +1,53 @@
+{
+  "id": "prep-matrices-spiral-matrix",
+  "setting": "tiled-floor",
+  "kit": "tile-march",
+  "settingLine": "Second spatial view of the same exact three-by-three spiral.",
+  "anchor": {
+    "owner": null,
+    "beacon": "tile-march",
+    "performer": null,
+    "action": "Traverse the clockwise outer ring before the center 5.",
+    "face": "Focused on the active worked-example state, with hands and gaze directed toward the next verified step."
+  },
+  "support": [],
+  "cast": [
+    "prof-quest",
+    "dex"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "Rows 123 / 456 / 789 yield spiral order 1,2,3,6,9,8,7,4,5.",
+  "modifiers": [],
+  "props": [],
+  "turn": "Four bounds close each lap.",
+  "oddity": "Two distinct room framings preserve the same nine-cell spiral.",
+  "tone": {
+    "register": "comic chaos",
+    "intensity": "theatrical",
+    "light": "Warm room light with the input, active state, and output legible at thumbnail scale.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(m·n)"
+  },
+  "trap": "Mark a visited grid and turn when you hit a mark — the four bounds already know where to stop.",
+  "probe": {
+    "room": "Second spatial view of the same exact three-by-three spiral.",
+    "who": "Traverse the clockwise outer ring before the center 5.",
+    "impossible": "Two distinct room framings preserve the same nine-cell spiral.",
+    "means": "shrink top, right, bottom, and left bounds until every cell is visited once"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/tiled-floor/tile-march/prep-matrices-spiral-matrix/variants/room-extended.png",
+      "sha256": "af54f1a203b69410eb18f3915cc3165f3638fad0300cb5594279a16daecebc25",
+      "bytes": 2758606,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/matrices/spiral-matrix/extended.d3b6e7367902.webp",
+      "optimizedSha256": "d3b6e736790272487f7ebdc77f0c4c8c87923f197ca079445e95da9846145e0a"
+    }
+  ]
+}

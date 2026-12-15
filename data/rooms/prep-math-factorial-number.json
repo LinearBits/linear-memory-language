@@ -1,0 +1,57 @@
+{
+  "id": "prep-math-factorial-number",
+  "setting": "pantry-run",
+  "kit": "chalk-pair",
+  "settingLine": "A pantry workshop has five numbered ingredient trays, one accumulator vessel, and a factorial board.",
+  "anchor": {
+    "owner": null,
+    "beacon": "chalk-pair",
+    "performer": "bruno",
+    "action": "The instructor points from the five factors on the board to the vessel marked 120.",
+    "face": "Warm astonishment: brows high, closed smile broken open, chin up, chalk hand stopped mid-air, chest turned to the swelling heap."
+  },
+  "support": [],
+  "cast": [
+    "bruno"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "Five factor trays read 1, 2, 3, 4, 5; the board reads 5! = 1 × 2 × 3 × 4 × 5 = 120; the vessel reads 120.",
+  "modifiers": [
+    {
+      "name": "running total",
+      "where": "a graduated vessel on the bin shelf, its level jumping a whole band as each multiplier weight goes in"
+    }
+  ],
+  "props": [],
+  "turn": "multiply everything into one accumulator",
+  "oddity": "The chalked heap redraws itself larger under his own chalk each time he adds a weight, chalk dust falling up into the board.",
+  "tone": {
+    "register": "hushed wonder",
+    "intensity": "theatrical",
+    "light": "Cool dimness; the chalked heap on the slate is the room's own light source, flour dust turning slowly in it.",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": null,
+  "probe": {
+    "room": "the pantry workshop with five factor trays",
+    "who": "a big bearded man chalking a transformation pair, chalk stopped mid-air",
+    "impossible": "the five individual factors resolving into a vessel marked 120",
+    "means": "start the accumulator at one and multiply in every i from 2 to n — the whole answer is one running product"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/pantry-run/chalk-pair/prep-math-factorial-number/variants/room-extended.png",
+      "sha256": "f3247c67de48c55f0421d67357b8bbb8d9e1044e4c804ffc33d90cc013144bb1",
+      "bytes": 2775651,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/math/factorial-number/extended.d0546be74512.webp",
+      "optimizedSha256": "d0546be74512272f6472a1a1f180c5e6c88883d5365bd5893b38cbb97b9d8d9e"
+    }
+  ]
+}

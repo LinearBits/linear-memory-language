@@ -1,0 +1,65 @@
+{
+  "id": "prep-strings-minimum-remove-to-make-valid-parentheses",
+  "setting": "compositor-bench",
+  "kit": "buffer",
+  "settingLine": "Workroom bench with the tile rail, a plain plate tower within the tortoise's reach, a flat output tray at the light end.",
+  "anchor": {
+    "owner": "buffer",
+    "beacon": null,
+    "performer": null,
+    "action": "Buffer at the rail's second tile, a close bracket, his hand setting it down; the plate tower beside him reduced to its bare trivet, the first tile laid behind him.",
+    "face": "Unbothered serenity: lids half-lowered, tiny closed smile, head level, deliberate hands, weight even on flat feet."
+  },
+  "support": [],
+  "cast": [
+    "link"
+  ],
+  "witness": {
+    "human": "link",
+    "doing": "one pace in on the side wall, a tile brush in hand, body turned to the clearing tile",
+    "face": "Wince: shoulders up, teeth showing, head turned to the clearing tile, flinching lean-back."
+  },
+  "null_marker": null,
+  "data": "the lowercase rail a ) b ( c ) d, with its unmatched second-slot ) clearing to glass; the plate tower's bare trivet beside Buffer; the flat output tray holding the first lowercase tile a; removing that ) yields ab(c)d",
+  "modifiers": [],
+  "props": [
+    {
+      "id": "plate-and-lid",
+      "where": "open tiles add a plate to the nested tower, close tiles lid the top plate; a close with no plate is marked for removal — the bare trivet"
+    },
+    {
+      "id": "output-bench",
+      "where": "the flat tray of surviving tiles at the light end"
+    }
+  ],
+  "turn": "unmatched brackets are erased",
+  "oddity": "The close tile Buffer lays with no plate to lid has turned clear as glass in his hand, the rail showing through it, its face gone.",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "subtle",
+    "light": "long shadows, one lamp over the tower and rail, dust hanging still",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "rescan and delete one bad bracket at a time — the stack of open indices marks them all in one pass",
+  "probe": {
+    "room": "a workroom bench with a plate tower beside the tile rail and an output tray",
+    "who": "a tortoise laying a close-bracket tile beside a bare trivet, a goggled boy wincing",
+    "impossible": "the close tile gone clear as glass in his hand",
+    "means": "push open indices; a close pops one, or is marked; mark leftover opens; rebuild without the marks"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/compositor-bench/buffer/prep-strings-minimum-remove-to-make-valid-parentheses/variants/room-extended.png",
+      "sha256": "fe6b190598ec4a542a396b771d298fdab3b88edefbfb58c411c513870b52fecb",
+      "bytes": 1803046,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/strings/minimum-remove-to-make-valid-parentheses/extended.1a8d1f817435.webp",
+      "optimizedSha256": "1a8d1f817435997257ccfdcf168acaafa090f81a7ab9a7c3e09440f3a1496b30"
+    }
+  ]
+}

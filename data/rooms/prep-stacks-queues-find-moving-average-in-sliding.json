@@ -1,0 +1,52 @@
+{
+  "id": "prep-stacks-queues-find-moving-average-in-sliding",
+  "setting": "conveyor-slot",
+  "kit": "magnifying-glass",
+  "settingLine": "Conveyor workshop with four arrival stations and a queue limited to three items.",
+  "anchor": {
+    "owner": null,
+    "beacon": "magnifying-glass",
+    "performer": null,
+    "action": "The oldest value 1 leaves before value 5 joins the last queue.",
+    "face": "Focused on the active worked-example state, with hands and gaze directed toward the next verified step."
+  },
+  "support": [],
+  "cast": [
+    "dex"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "Queues after each arrival are [1], [1,10], [1,10,3], [10,3,5]; their displayed averages are 1,5.5,4.667,6.",
+  "modifiers": [],
+  "props": [],
+  "turn": "what falls off leaves sum",
+  "oddity": "Four queue snapshots show the window filling, then evicting its oldest item.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "subtle",
+    "light": "Warm room light with the input, active state, and output legible at thumbnail scale.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(1) per next"
+  },
+  "trap": "re-add every value in the window on each call — the k-sum per next.",
+  "probe": {
+    "room": "Conveyor workshop with four arrival stations and a queue limited to three items.",
+    "who": "The oldest value 1 leaves before value 5 joins the last queue.",
+    "impossible": "Four queue snapshots show the window filling, then evicting its oldest item.",
+    "means": "keep a bounded queue and running sum; divide by current queue length after each arrival"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/conveyor-slot/magnifying-glass/prep-stacks-queues-find-moving-average-in-sliding/variants/room-extended.png",
+      "sha256": "b57ab5526e26e7f99416c4b6d2d00e144fe64320b94e82f3b055b972e679dfcd",
+      "bytes": 2779264,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/stacks-queues/find-moving-average-in-sliding/extended.18c348943db6.webp",
+      "optimizedSha256": "18c348943db693774ecc21a58a2564ab70f66943942ced564973a908d9c7742e"
+    }
+  ]
+}

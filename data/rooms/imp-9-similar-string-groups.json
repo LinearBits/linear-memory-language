@@ -1,0 +1,82 @@
+{
+  "id": "imp-9-similar-string-groups",
+  "setting": "compositor-bench",
+  "kit": "family-table",
+  "settingLine": "Compositor's hall: two long tile rails on trestles, and two butted family tables of set trays beneath the window.",
+  "anchor": {
+    "owner": null,
+    "beacon": "family-table",
+    "performer": "dex",
+    "action": "Pushing two tile-tray tables together at the seam, one hand flat on each, the smaller table's chairs already dragged to the head chair.",
+    "face": "Sheepish oops: shoulders to ears, half-smile, eyes down at the tiles pouring through the seam beneath his palms."
+  },
+  "support": [
+    {
+      "owner": "buffer",
+      "beacon": null,
+      "performer": null,
+      "doing": "holding his rail level beside the second tortoise's, one hand on the first of the two tiles that differ",
+      "face": "Unbothered serenity — half-lidded, tiny smile, deliberate hands, entirely untroubled by the pouring seam"
+    },
+    {
+      "owner": "buffer",
+      "beacon": null,
+      "performer": null,
+      "doing": "holding the second rail against the first, his hand on the other differing tile, the rest of the rail matching tile for tile",
+      "face": "Unbothered serenity — half-lidded, tiny smile, deliberate hands, gaze level along the two rails"
+    }
+  ],
+  "cast": [
+    "dex"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "staged four strings: tars, rats, arts, star. One-swap links tars↔rats and rats↔arts join the first three into one group; star has no link to them and is the second group.",
+  "modifiers": [],
+  "props": [
+    {
+      "id": "drag-scuffs",
+      "where": "short straight scuffs from the smaller table's legs stop at the seam; nowhere else on the floorboards"
+    }
+  ],
+  "turn": "Two differences still one family",
+  "oddity": "The two trays pour tiles through the seam under his palms, each pair swapping places mid-air and settling matched.",
+  "tone": {
+    "register": "hushed wonder",
+    "intensity": "theatrical",
+    "light": "Cool dim hall where the pouring tiles' own pale sheen is the single source; the rails stand in shadow.",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(n²·L)"
+  },
+  "trap": "Generate every one-swap neighbour of every string and search that huge graph, when testing each pair of the given strings is enough.",
+  "probe": {
+    "room": "the compositor's hall, tile rails on trestles over two butted tables",
+    "who": "a wizard boy pushing two trays' tables together, two tortoises holding their rails side by side",
+    "impossible": "tiles pour through the seam and swap places in mid-air, settling matched",
+    "means": "compare each pair position by position — zero or exactly two differences means similar — and union those two into one group; the answer is the groups left"
+  },
+  "images": [
+    {
+      "role": "parent",
+      "roomId": "problem",
+      "sourcePath": "art/rooms/problems/compositor-bench/family-table/imp-9-similar-string-groups/room.png",
+      "sha256": "dd33e7d5cf66e740b379afccf0b59e14a91ab06a8f928b1f3dcbb48700e75062",
+      "bytes": 1435214,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/graphs/imp-9-similar-string-groups.7d0689f5b8e8.webp",
+      "optimizedSha256": "7d0689f5b8e8032c3472e4e7767c3d7563cac27a324f6cf82102d19eea84f0b7"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/compositor-bench/family-table/imp-9-similar-string-groups/variants/room-extended.png",
+      "sha256": "d4b5f781db44bf413a308e84765165520eddd8153d23f962b75bc3d3edf4b22b",
+      "bytes": 1415501,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/graphs/imp-9-similar-string-groups/extended.5be5e52dac21.webp",
+      "optimizedSha256": "5be5e52dac213adf312ea2c1e96825378585ae08e34a98231e20691982e3f90d"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "id": "imp-33-strobogrammatic-number-ii",
+  "setting": "compositor-bench",
+  "kit": "badger",
+  "settingLine": "Compositor's bench: one long mirrored rail on trestles, blank slots between its ends, a branching tunnel underneath.",
+  "anchor": {
+    "owner": "badger",
+    "beacon": null,
+    "performer": null,
+    "action": "Tunneling the mirrored fork under the rail's middle, pickaxe mid-swing, the tunnel ahead open, unheld baskets of paired tiles at finished ends.",
+    "face": "startle: brows shot up, mouth open, recoil half-step, weight back, pickaxe paw frozen mid-swing, free paw thrown up, ears back"
+  },
+  "support": [
+    {
+      "owner": "buffer",
+      "beacon": null,
+      "performer": null,
+      "doing": "at the rail's near end, setting the outer tile of the pair into the low slot, tile footprints behind him along the rail",
+      "face": "unbothered serenity: half-lidded eyes, tiny smile, deliberate hands laying one tile straight"
+    },
+    {
+      "owner": "buffer",
+      "beacon": null,
+      "performer": null,
+      "doing": "at the rail's far end, hands closing on the high slot as the matching tile appears in it already set, his own tile still in the other hand",
+      "face": "unbothered serenity: half-lidded eyes, tiny smile, deliberate hands, tile held level"
+    }
+  ],
+  "cast": [],
+  "witness": null,
+  "null_marker": null,
+  "data": "n = 2. Four valid non-leading-zero numbers remain unchanged when rotated: 11,69,88,96.",
+  "modifiers": [],
+  "props": [
+    {
+      "id": "output-bench",
+      "where": "a flat tray of set tiles below the rail's midpoint holding the finished numbers"
+    }
+  ],
+  "turn": "fill both ends as mirrors",
+  "oddity": "Badger's tunnel forks in mirror image under his own paws, and every tile the near Buffer sets stamps itself upside-down at the far end.",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "subtle",
+    "light": "low side light along the rail, both ends held in equal shadow, dust hanging, air completely still",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n · 5^(n/2))"
+  },
+  "trap": "Generating every n-digit number and testing each for symmetry — building the outer pair first keeps only the five legal pairings alive.",
+  "probe": {
+    "room": "the compositor's bench with one long rail and a mirrored tunnel beneath it",
+    "who": "two tortoises at opposite ends of one rail setting a matching pair, a miner badger recoiling mid-swing below them",
+    "impossible": "the tunnel forking in mirror image and each near tile stamping itself upside-down at the far end",
+    "means": "recurse inward from both ends filling one of the five rotatable pairs each call, never 0 at the outermost slot, and put 0, 1 or 8 in the middle when the length is odd"
+  },
+  "images": [
+    {
+      "role": "parent",
+      "roomId": "problem",
+      "sourcePath": "art/rooms/problems/compositor-bench/badger/imp-33-strobogrammatic-number-ii/room.png",
+      "sha256": "08ac4e3c3827e34cadbdf398309fb118d459af9b1b9afddf8468c397e6466636",
+      "bytes": 1496725,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/backtracking/strobogrammatic-number-ii.0c65bfcab15d.webp",
+      "optimizedSha256": "0c65bfcab15deb622b3308ad2945fa1af2b4319aa37b1a153d231a5dc0b90c11"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/compositor-bench/badger/imp-33-strobogrammatic-number-ii/variants/room-extended.png",
+      "sha256": "1cf8bee0b37f1a691e5fc71456e377a246d42ede38c53692c05982e9e155d66c",
+      "bytes": 1554306,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/backtracking/strobogrammatic-number-ii/extended.83a1abdb7ead.webp",
+      "optimizedSha256": "83a1abdb7ead283347d63bcb2c4bbf0e4313a27f37076ad8b3e873709a76b44e"
+    }
+  ]
+}

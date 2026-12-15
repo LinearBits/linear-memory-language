@@ -1,0 +1,52 @@
+{
+  "id": "prep-math-minimum-cost-to-set-cooking-time",
+  "setting": "pantry-run",
+  "kit": "chalk-pair",
+  "settingLine": "A teaching kitchen has a microwave keypad and two candidate cards.",
+  "anchor": {
+    "owner": null,
+    "beacon": "chalk-pair",
+    "performer": "dex",
+    "action": "A blue cursor path moves from key 1 to key 0 while the cheaper encoding glows.",
+    "face": "sheepish oops: shoulders up to the ears, half-smile, eyes down at the tiles spilling into the bins, chalk stalled"
+  },
+  "support": [],
+  "cast": [
+    "dex"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "startAt1, moveCost2, pushCost1, targetSeconds600; minimum cost6.",
+  "modifiers": [],
+  "props": [],
+  "turn": "one target, two digit spellings",
+  "oddity": "Under his chalk the 90 tile splits in two and drops into the bins as both 1 3 0 and 9 0.",
+  "tone": {
+    "register": "hushed wonder",
+    "intensity": "theatrical",
+    "light": "cool dim pantry, the chalk lines glowing as the room's only primary source, still air, the source deep inside",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(1)"
+  },
+  "trap": "Price all ten thousand four-digit keypad entries when only two spellings ever reach the target.",
+  "probe": {
+    "room": "the teaching kitchen with two minute-second candidate cards",
+    "who": "a wizard boy with chalk at a board, a 90 tile arrowed into a digit row (Dex, as cast)",
+    "impossible": "one keypad cursor path proving the cheaper valid encoding",
+    "means": "minutes = t//60 and seconds = t%60 spell one entry, minutes-1 with seconds+60 the other; price both digit walks, keep the cheaper"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/pantry-run/chalk-pair/prep-math-minimum-cost-to-set-cooking-time/variants/room-extended.png",
+      "sha256": "3705d7510dee981c63d1b3eee0306dbc9aa5682e31c1b9d0dc740c30838723fd",
+      "bytes": 2444204,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/math/cooking-time/extended.0b794671eb5c.webp",
+      "optimizedSha256": "0b794671eb5c33ab4bc66f94cb41ffb742f27b7ba007b90e86e146eeb2bb2641"
+    }
+  ]
+}

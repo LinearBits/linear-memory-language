@@ -1,0 +1,62 @@
+{
+  "id": "prep-math-count-set-bits-in-number",
+  "setting": "pantry-run",
+  "kit": "byte-switches",
+  "settingLine": "A boiler-room workshop has one eight-switch panel, a binary board, and one tally jar.",
+  "anchor": {
+    "owner": null,
+    "beacon": "byte-switches",
+    "performer": "leo",
+    "action": "A boy with glasses points at the three lit switches in the eight-position row.",
+    "face": "Methodical: brows level, lips pressed, index finger on one lever, arm along the row, eyes on that lever, head still."
+  },
+  "support": [],
+  "cast": [
+    "leo",
+    "dex"
+  ],
+  "witness": {
+    "human": "dex",
+    "doing": "mid-depth by the shelf, coat hem swinging, both hands held away from the jar",
+    "face": "Eureka wonder: eyes and mouth round, brows high, arms lifted, body turned to the jar filling itself."
+  },
+  "null_marker": null,
+  "data": "The panel reads 0 0 0 0 1 1 0 1, the board shows 13 = 00001101 and set bits = 3, and the jar holds three pebbles.",
+  "modifiers": [
+    {
+      "name": "running total",
+      "where": "the tally jar on the shelf, one pebble per lever already dropped, its level the count so far"
+    }
+  ],
+  "props": [],
+  "turn": "n and n-1 drops lowest",
+  "oddity": "The tally jar on the shelf gains one pebble out of nowhere each time a lever falls, though no hand ever goes near it.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "medium",
+    "light": "Warm even wash from a caged bulb, boiler pipes behind, the light steady all along the lever row.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(bits set)"
+  },
+  "trap": "Shift a mask through all sixty-four positions — you pay for every zero as well.",
+  "probe": {
+    "room": "the boiler-room workshop with an eight-switch panel",
+    "who": "a boy in huge glasses with one finger on the lowest raised lever",
+    "impossible": "only the three one-bit switches lighting up as the tally jar reaches three",
+    "means": "n &= n - 1 clears the lowest set bit; count the iterations, so you pay only for the ones"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/pantry-run/byte-switches/prep-math-count-set-bits-in-number/variants/room-extended.png",
+      "sha256": "9c5fc2f2a1f42aa42a7687fc987ae949b31747521a7e8be991ad1a703bc41190",
+      "bytes": 2728722,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/math/count-set-bits/extended.9d58741c2d53.webp",
+      "optimizedSha256": "9d58741c2d5360fa3b77450ff51185288680dadbdab3f844bfd4ebd410d1639d"
+    }
+  ]
+}

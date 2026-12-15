@@ -1,0 +1,83 @@
+{
+  "id": "imp-30-decode-numbers",
+  "setting": "key-cabinet",
+  "kit": "badger",
+  "settingLine": "Entry hall: a free-standing pegboard of tagged hooks, a digit-tile rail below it, a branching tunnel under the flagstones.",
+  "anchor": {
+    "owner": "badger",
+    "beacon": null,
+    "performer": null,
+    "action": "Tunneling under the flagstones at the fork below tag 12, pickaxe mid-swing into the fork ahead, unheld baskets of set letter tiles behind.",
+    "face": "determination: brows down and in, lids narrowed, lower lip over set jaw, head low, shoulders forward, weight on the front paw"
+  },
+  "support": [
+    {
+      "owner": "buffer",
+      "beacon": null,
+      "performer": null,
+      "doing": "at the rail, laying the decoded letter tile into the output tray, tile footprints behind him, the digit tiles left untouched on the rail",
+      "face": "unbothered serenity: half-lidded eyes, tiny smile, deliberate hands laying one tile straight"
+    }
+  ],
+  "cast": [
+    "tya"
+  ],
+  "witness": {
+    "human": "tya",
+    "doing": "mid-depth beside the pegboard, up on her toes, whole body twisted toward the keys leaping off their hooks",
+    "face": "shock: O-mouth, round eyes, brows high, whole body twisted toward the leaping tagged keys, weight on the toes"
+  },
+  "null_marker": null,
+  "data": "Digit string 12 splits as 1|2 → ab or stays 12 → l. Exactly two decodings.",
+  "modifiers": [],
+  "props": [
+    {
+      "id": "map-bare-tag-vs-keyed-tag",
+      "where": "every hook carries a numbered tag with a small pouch on a short cord beneath it — a map, key to decoded letter"
+    },
+    {
+      "id": "output-bench",
+      "where": "a flat tray of set letter tiles at the rail's light end holding the finished decodings"
+    }
+  ],
+  "turn": "match a key, jump ahead",
+  "oddity": "Tagged keys leap off the pegboard onto the tiles ahead of Badger's pickaxe; the one that fits melts into a single lettered tile.",
+  "tone": {
+    "register": "warm triumph",
+    "intensity": "medium",
+    "light": "golden hall light across the pegboard, dust motes over the digit rail, warm even air, lifted chins",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(s * d^s)"
+  },
+  "trap": null,
+  "probe": {
+    "room": "the entry hall with a pegboard of tagged hooks over a digit-tile rail",
+    "who": "a miner badger tunneling under the flagstones, a tortoise setting decoded letters in a tray, a small girl in a pink hoodie recoiling",
+    "impossible": "tags leaping off their hooks onto the digit tiles, the matching one melting into one lettered tile",
+    "means": "at each index try every dictionary key whose text matches the prefix there, recurse from index plus the key's length, record the path when the index reaches the end"
+  },
+  "images": [
+    {
+      "role": "parent",
+      "roomId": "problem",
+      "sourcePath": "art/rooms/problems/key-cabinet/badger/imp-30-decode-numbers/room.png",
+      "sha256": "2854c88a6308f30924abb3460791438ed4e6dcd35f20b01f9c34775089bcc252",
+      "bytes": 1684170,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/backtracking/decode-numbers.2b13410a2eb2.webp",
+      "optimizedSha256": "2b13410a2eb2f02cf6375cc0d5d10d37a4fc119b9e4767744a7972da15114428"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/key-cabinet/badger/imp-30-decode-numbers/variants/room-extended.png",
+      "sha256": "ac17412455f9abbcc0dfeda422db0260b5665051a9a054df2eb5ba001e680c8b",
+      "bytes": 1708269,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/backtracking/decode-numbers/extended.5e326fa921c7.webp",
+      "optimizedSha256": "5e326fa921c734949bbd17a26e8e9700bb8a31d938a6397965d4fdee656b77ad"
+    }
+  ]
+}

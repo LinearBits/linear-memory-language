@@ -1,0 +1,62 @@
+{
+  "id": "prep-stacks-queues-infix-to-postfix",
+  "setting": "plate-tower",
+  "kit": "buffer",
+  "settingLine": "Plate Tower precedence workshop with an infix input arch and postfix output conveyor.",
+  "anchor": {
+    "owner": "buffer",
+    "beacon": null,
+    "performer": null,
+    "action": "The higher-precedence multiplication operator is emitted before the addition operator.",
+    "face": "Focused on the active worked-example state, with hands and gaze directed toward the next verified step."
+  },
+  "support": [],
+  "cast": [
+    "tya"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "Input 2+3*4 becomes output tokens 2,3,4,*,+ and exact string 234*+.",
+  "modifiers": [],
+  "props": [],
+  "turn": "Stronger-or-equal waiters leave first",
+  "oddity": "An operator tower holds * above + while the output conveyor emits 2,3,4,*,+.",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "medium",
+    "light": "Warm room light with the input, active state, and output legible at thumbnail scale.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "Pop only strictly higher precedence and break the left-to-right order of equal operators.",
+  "probe": {
+    "room": "Plate Tower precedence workshop with an infix input arch and postfix output conveyor.",
+    "who": "The higher-precedence multiplication operator is emitted before the addition operator.",
+    "impossible": "An operator tower holds * above + while the output conveyor emits 2,3,4,*,+.",
+    "means": "use an operator stack to emit operands immediately and operators by precedence"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-visual-cue",
+      "sourcePath": "art/rooms/problems/plate-tower/buffer/prep-stacks-queues-infix-to-postfix/variants/room-visual-cue.png",
+      "sha256": "a04e314eb53345b98b1494ef725372cb4ff1b93a458421a8da5167cb5c0376bd",
+      "bytes": 2828025,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/stacks-queues/infix-to-postfix/visual-cue.ed8b312341b7.webp",
+      "optimizedSha256": "ed8b312341b71c203e9bbe4d7dca5108dda26cf27598886e5fa8a63546f5dcc4"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/plate-tower/buffer/prep-stacks-queues-infix-to-postfix/variants/room-extended.png",
+      "sha256": "a827f869d49f4c89e10c9e8af821cd92fde4d6e08afe58cecd743f84035fb8d0",
+      "bytes": 2847162,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/stacks-queues/infix-to-postfix/extended.0c687b6642c4.webp",
+      "optimizedSha256": "0c687b6642c414f0775759f3b3793092972c1236ef257cd598ce79b8562a76ea"
+    }
+  ]
+}

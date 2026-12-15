@@ -1,0 +1,74 @@
+{
+  "id": "imp-40-restore-ip-addresses",
+  "setting": "compositor-bench",
+  "kit": "sad-return",
+  "settingLine": "A print shop: one long tile rail of digit tiles on the bench, a flat output tray beside it.",
+  "anchor": {
+    "owner": null,
+    "beacon": "sad-return",
+    "performer": "ness",
+    "action": "Walking back from an invalid dot placement among the eleven input digit tiles before the two valid four-segment addresses are shown.",
+    "face": "Empty-handed return — brows drawn in and up at the centre, lids heavy, mouth flat, head down, shoulders dropped, palms out, walking."
+  },
+  "support": [
+    {
+      "owner": "buffer",
+      "beacon": null,
+      "performer": null,
+      "doing": "at the rail laying the next digit tile, a trail of tile footprints behind him, untouched tiles ahead",
+      "face": "Unbothered serenity — half-lidded eyes, tiny closed smile, deliberate hands, head level, shoulders unhurried."
+    }
+  ],
+  "cast": [
+    "ness",
+    "link"
+  ],
+  "witness": {
+    "human": "link",
+    "doing": "one pace in on the side wall at the plate's near edge, a composing stick in both hands",
+    "face": "Wince — shoulders up, teeth showing, head turned to the reversing dot tile, flinching lean-back, weight off the rail."
+  },
+  "null_marker": null,
+  "data": "Input digit string 25525511135. Exactly two valid addresses: 255.255.11.135 and 255.255.111.35.",
+  "modifiers": [],
+  "props": [
+    {
+      "id": "spacer-blanks",
+      "where": "the three low blank spacer tiles standing in the rail wherever a dot was placed"
+    },
+    {
+      "id": "output-bench",
+      "where": "the flat tray of set tiles at the bench's light end holding the finished addresses in arrival order"
+    }
+  ],
+  "turn": "three dots, four legal octets",
+  "oddity": "A failed dot tile backs itself out of the digit rail; the digits slide together without changing their order.",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "medium",
+    "light": "Door-side wash down the bench, the rail's far end falling into long shadow, the air completely still.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(1)"
+  },
+  "trap": "Place dots anywhere and validate the whole address at the end instead of rejecting an octet the moment it passes 255.",
+  "probe": {
+    "room": "the print shop bench with one long digit-tile rail",
+    "who": "a teen detective trudging back empty-handed along her own prints, a tortoise laying the next tile",
+    "impossible": "a dot tile reversing out of the rail by itself, the digits closing the gap",
+    "means": "place a dot after one to three digits, recurse, and undo the dot when the octet or the tail is illegal"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/compositor-bench/sad-return/imp-40-restore-ip-addresses/variants/room-extended.png",
+      "sha256": "17a4e4461b331f166f12e6ca1f00f722b6c50205ca0e98f8004ec16ec92479b6",
+      "bytes": 1557546,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/backtracking/restore-addresses/extended.7472c7712ae9.webp",
+      "optimizedSha256": "7472c7712ae98869be3dc7ea25c25f44830f1ea2681d0358fc29010ae23977e1"
+    }
+  ]
+}

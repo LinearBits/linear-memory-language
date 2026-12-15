@@ -1,0 +1,76 @@
+{
+  "id": "imp-14-the-earliest-moment-when-everyone-become-friends",
+  "setting": "detective-corkboard",
+  "kit": "family-table",
+  "settingLine": "Night duty office: cork wall of friend photos and string above two café tables butted on scuffed parquet.",
+  "anchor": {
+    "owner": null,
+    "beacon": "family-table",
+    "performer": "bruno",
+    "action": "Both palms flat, one per table, pressing the seam shut; drag scuffs behind the smaller table, the head chair already at the joined end.",
+    "face": "Protective frown — brows down, mouth pressed tight, stance widened, weight dropped, chest turned to the chairs sliding under his hands."
+  },
+  "support": [],
+  "cast": [
+    "bruno"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "staged six-person logs: 20190101 0–1; 20190104 3–4; 20190107 2–3; 20190211 1–5; 20190224 2–4; 20190301 0–3. The last pair first connects all six, so earliest=20190301; later logs 20190312 1–2 and 20190322 4–5 cannot change it.",
+  "modifiers": [
+    {
+      "name": "sorting",
+      "where": "the timestamp cards already clipped in rising order along the rail, no hand on them"
+    }
+  ],
+  "props": [
+    {
+      "id": "drag-scuffs",
+      "where": "short straight scuffs under the smaller table's legs, ending at the seam; the larger table undisturbed"
+    },
+    {
+      "id": "graph-clusters-components",
+      "where": "two photo clusters on the cork with bare cork between them, one string just crossing"
+    }
+  ],
+  "turn": "One family left — that timestamp.",
+  "oddity": "As his palms meet, every chair in the room slides itself to the single head chair and the seam under his hands disappears.",
+  "tone": {
+    "register": "warm triumph",
+    "intensity": "medium",
+    "light": "Golden late lamplight washing door-side across the tables, dust motes lifting, the cork wall warm behind.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(m log m)"
+  },
+  "trap": "Re-check whether everyone is connected after every single log, walking the whole graph each time.",
+  "probe": {
+    "room": "a night duty office where two café tables have been butted under a corkboard",
+    "who": "a big bearded man joining the two tables, one palm flat on each",
+    "impossible": "every chair sliding by itself to one head chair as the seam vanishes",
+    "means": "sort the logs by time, union the two people in each, and answer the moment the component count reaches one."
+  },
+  "images": [
+    {
+      "role": "parent",
+      "roomId": "problem",
+      "sourcePath": "art/rooms/problems/detective-corkboard/family-table/imp-14-the-earliest-moment-when-everyone-become-friends/room.png",
+      "sha256": "d2d2149a775ff88e53b61a40a36bed5571abb0d42c4963b9279f394f2eab5afd",
+      "bytes": 1631593,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/graphs/imp-14-the-earliest-moment-when-everyone-become-friends.13e40259ca49.webp",
+      "optimizedSha256": "13e40259ca49ceb9d297e82a8bd35b4b83d2062f7c8d384ff142b6aac3fb93e2"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/detective-corkboard/family-table/imp-14-the-earliest-moment-when-everyone-become-friends/variants/room-extended.png",
+      "sha256": "9738721dd90889bc76adcb8cd1ed8d110d782353362b7d243c5bd72482c9d123",
+      "bytes": 1660662,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/graphs/imp-14-the-earliest-moment-when-everyone-become-friends/extended.5055cff39b9f.webp",
+      "optimizedSha256": "5055cff39b9f868464345eecd0611273e181cdf45bc33d403b2c4f8635c13364"
+    }
+  ]
+}

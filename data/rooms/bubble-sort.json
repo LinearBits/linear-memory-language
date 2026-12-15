@@ -1,0 +1,65 @@
+{
+  "id": "bubble-sort",
+  "setting": "pantry-run",
+  "kit": "height-lineup",
+  "settingLine": "A deep walkable honey-pine pantry with one front-facing rectangular sorting table: two matching six-socket rails, rear INPUT and front ACTION, brass row plates at left, a clear aisle, receding shelves, and a distinct far wall.",
+  "anchor": {
+    "owner": null,
+    "beacon": null,
+    "performer": "tya",
+    "action": "Tya presses the front ACTION 5 into slot 2 against front ACTION 2 in slot 1; soap foam bursts between the two cubes, recording the first adjacent swap of input [5,2,8,1,9,3] into [2,5,8,1,9,3].",
+    "face": "Shock: round eyes and O-mouth aimed at the foam impact under her hand while the two front numerals stay readable"
+  },
+  "support": [],
+  "cast": [
+    "tya",
+    "h",
+    "ness",
+    "dex"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "The shared table has exactly two fully occupied six-socket rails. Rear brass INPUT row: [5,2,8,1,9,3], untouched. Front brass ACTION row: [2,5,8,1,9,3], the state immediately after the first adjacent 5/2 swap; only those two positions change. The rows are time records of one in-place array. The later first full pass [2,5,1,8,3,9] and final [1,2,3,5,8,9] belong in the explanation, not as extra visible rows.",
+  "modifiers": [
+    {
+      "name": "sorting",
+      "where": "The foam impact links only neighboring front ACTION cubes 2 and 5, showing the first adjacent inversion has swapped; later passes continue along the same array, fixing the largest remaining value at the right"
+    }
+  ],
+  "props": [
+    {
+      "id": "adjacent-hands",
+      "where": "Tya's hand presses front ACTION 5 beside front ACTION 2; their collision is a neighboring comparison, not a long-distance or end-pointer swap"
+    }
+  ],
+  "turn": "largest floats to the end",
+  "oddity": "A dense white soap-foam burst crushes between the seated front ACTION 2 and 5 as Tya slams 5 into its swapped slot; a few small bubbles spray outward without hiding any digit or touching the pristine INPUT row.",
+  "tone": {
+    "register": "comic chaos",
+    "intensity": "theatrical",
+    "light": "warm workshop light across Tya and the table, with deep shelves and a clear route to the far wall",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n²)"
+  },
+  "trap": "rescanning the already fixed suffix on every pass and continuing after a swap-free pass, instead of shrinking the unsorted prefix and stopping early",
+  "probe": {
+    "room": "the shared two-rail INPUT/ACTION sorting table in the deep pantry",
+    "who": "Tya faces us behind the table, slamming the front ACTION 5 beside 2",
+    "impossible": "a forceful foam explosion bursts from the adjacent ACTION pair while all twelve digits stay intact",
+    "means": "compare and swap adjacent inversions in place; each pass fixes the next-largest at the right, shrinks the unsorted prefix, and stops early after a swap-free pass"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-alternate-visual-cue-v2-6",
+      "sourcePath": "art/rooms/problems/pantry-run/height-lineup/bubble-sort/variants/room-audit-scene-texture-v1.png",
+      "sha256": "3e51717e945bc6853dd6a344861779f931e4a61cd00d2a18c888c568e7861c04",
+      "bytes": 2213680,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/sorting/bubble-sort/alternate/visual-cue-v2.6.803a7f560c77.webp",
+      "optimizedSha256": "803a7f560c773934b0ab1db97bc6b14f1aabfbb22be71388f1a6bf93a4e641e7"
+    }
+  ]
+}

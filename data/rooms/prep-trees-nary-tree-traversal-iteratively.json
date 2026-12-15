@@ -1,0 +1,70 @@
+{
+  "id": "prep-trees-nary-tree-traversal-iteratively",
+  "setting": "stairwell-landing",
+  "kit": "badger",
+  "settingLine": "Workshop stairwell landing with a six-node iterative preorder tree board.",
+  "anchor": {
+    "owner": "badger",
+    "beacon": null,
+    "performer": null,
+    "action": "The miner badger points to the stack note and follows the node order 1, 2, 5, 6, 3, 4.",
+    "face": "Determination — pickaxe mid-swing, brows down and in, lids narrowed, lower lip over set jaw, head low, weight on front paw."
+  },
+  "support": [
+    {
+      "owner": null,
+      "beacon": null,
+      "performer": "ness",
+      "doing": "Standing full height on the landing above, boot on its first step, palm flat on that landing's iron rail, a flight rising over her head",
+      "face": "Measuring stillness — full height, chin lifted, palm flat on the rail, gaze running up the well, weight even."
+    }
+  ],
+  "cast": [
+    "ness",
+    "dex"
+  ],
+  "witness": {
+    "human": "dex",
+    "doing": "Two paces inside on the side wall at the plate's near edge, beside the trays sliding past him",
+    "face": "Sheepish oops — shoulders to ears, half-smile, eyes down at the trays sliding back up the tower."
+  },
+  "null_marker": null,
+  "data": "Root 1 has children 2, 3, 4; 2 has children 5, 6. Iterative preorder is [1,2,5,6,3,4].",
+  "modifiers": [
+    {
+      "name": "reversal",
+      "where": "the children Badger has just set out stand turned about in one row, facing back the way they came"
+    }
+  ],
+  "props": [],
+  "turn": "pop, emit, push children reversed",
+  "oddity": "The trays Badger sets down keep sliding back onto the tower's top by themselves, the tower re-stacking itself in reverse behind him.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "medium",
+    "light": "Warm even wash from the doorway behind the viewer, sleeves-rolled daylight, the tray tower edge-lit.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "Push the children left to right — the stack hands them back reversed, so the pre-order comes out mirrored.",
+  "probe": {
+    "room": "workshop stairwell with a six-node N-ary tree board",
+    "who": "a miner badger lifting the top tray, trenching the tread it names",
+    "impossible": "the reversed stack push makes the leftmost child appear next",
+    "means": "pop, emit, push the children reversed — the stack replays them left to right"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/stairwell-landing/badger/prep-trees-nary-tree-traversal-iteratively/variants/room-extended.png",
+      "sha256": "242d65059081e723df898f4384be8a652bd4b1a891dcb7e84fedd0898c367d26",
+      "bytes": 2264997,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/trees/prep-trees-nary-tree-traversal-iteratively/extended.13a236198af5.webp",
+      "optimizedSha256": "13a236198af50ce03c5868762b2d74c1906d998f56b1aad0dcee5239a22ef583"
+    }
+  ]
+}

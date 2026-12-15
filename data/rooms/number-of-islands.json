@@ -1,0 +1,100 @@
+{
+  "id": "number-of-islands",
+  "setting": "partition-maze",
+  "kit": "badger",
+  "settingLine": "Panelled maze behind a three-by-three tiled floor showing the staged second example: a four-cell T-shaped island and two isolated single cells.",
+  "anchor": {
+    "owner": "badger",
+    "beacon": null,
+    "performer": null,
+    "action": "Trenching the connected four-cell T-shaped island, pickaxe mid-swing at its upper-left edge; the two isolated lower land cells remain smooth.",
+    "face": "Determination: brows down and in, lids narrowed, lower lip over a set jaw, head low, weight on the front paw, pickaxe mid-swing."
+  },
+  "support": [],
+  "cast": [
+    "prof-quest"
+  ],
+  "witness": {
+    "human": "prof-quest",
+    "doing": "one pace in on the side wall at the plate's near edge, a rolled survey chart under his arm",
+    "face": "Flustered scramble — knees bent, arms juggling the chart, mouth open, goggles turned to the sinking island"
+  },
+  "null_marker": null,
+  "data": "A three-by-three room grid. From far/top to near/bottom, land=1 and water=0: [1,1,1]; [0,1,0]; [1,0,1]. Six land cells form exactly three four-direction islands of sizes 4, 1, and 1; diagonal contact does not connect them.",
+  "modifiers": [
+    {
+      "name": "Visited or seen",
+      "where": "the hand-deep trench along every tile he has walked; finished islands stay trenched"
+    }
+  ],
+  "props": [
+    {
+      "id": "graph-clusters-components",
+      "where": "the four connected upper land tiles form one T-shaped island; the two isolated lower land tiles each start a new island"
+    },
+    {
+      "id": "skirting-bounds",
+      "where": "the checker stops a hand's width short of every wall behind a plain skirting strip; his next step toward it is held back"
+    }
+  ],
+  "turn": "Each new start counts one",
+  "oddity": "His trench races along all four connected upper land tiles as one mark while the two isolated lower tiles stay untouched.",
+  "tone": {
+    "register": "hushed wonder",
+    "intensity": "theatrical",
+    "light": "Cool dim maze lit only by his headlamp, the sinking island rimmed in that single beam.",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(m·n)"
+  },
+  "trap": "Count every land cell, or restart the walk from cells you have already sunk, instead of drowning each island once.",
+  "probe": {
+    "room": "the panelled maze behind the exact three-by-three example grid",
+    "who": "a miner badger trenching the four-cell T-shaped island, headlamp on its upper-left cell",
+    "impossible": "his trench races across the four connected land tiles while both isolated lower tiles stay untouched",
+    "means": "loop the cells; on each unvisited land cell add one to the count and DFS the whole island, marking as you go"
+  },
+  "images": [
+    {
+      "role": "parent",
+      "roomId": "problem",
+      "sourcePath": "art/rooms/problems/partition-maze/badger/number-of-islands/room.png",
+      "sha256": "0fc9dfe5bd7829ce27c2a007a62c7736be25eca28a014673d84e0fc9b1a3386d",
+      "bytes": 1466349,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/graphs/number-of-islands.a45a3398d4f1.webp",
+      "optimizedSha256": "a45a3398d4f1e0fb68e752128f6c5a37a8681191d96879252b91d82f15bc436c"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/partition-maze/badger/number-of-islands/variants/room-extended.png",
+      "sha256": "69b7deb80b5ff639944e15a8a2b28b39fb5ab96893bf63535f718b000c3e1f0e",
+      "bytes": 1425738,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/graphs/number-of-islands/extended.b9bf195e6522.webp",
+      "optimizedSha256": "b9bf195e65227d656e1c3c3760fc388d7cb822296109eae49a72ad558e82a460"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-alternate-book-4x5-grid",
+      "sourcePath": "art/rooms/problems/partition-maze/badger/number-of-islands/variants/room-book-4x5-grid.png",
+      "sha256": "f70ed111fd666ca29e3c96be730f8f9721c2f2fba0b5ff562e759ca85319a35d",
+      "bytes": 1961638,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/graphs/number-of-islands/alternate/book-4x5-grid.e3a74d45363c.webp",
+      "optimizedSha256": "e3a74d45363cc583f76c737756ef26d86c6f0722e69cf6b00635bdef95b96b74"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-alternate-v2",
+      "sourcePath": "art/rooms/problems/partition-maze/badger/number-of-islands/variants/room-v2.png",
+      "sha256": "c7bb0482c9fe7ce5466f380b9273dfe9ed8f4622e7d1628429c2b9c2cb97b1c0",
+      "bytes": 1463688,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/graphs/number-of-islands/alternate/v2.8f028bd933dd.webp",
+      "optimizedSha256": "8f028bd933dd832bbd25db03b79eeb54813a63af6474458aa2d50dbe53adbdd5"
+    }
+  ]
+}

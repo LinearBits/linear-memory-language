@@ -1,0 +1,57 @@
+{
+  "id": "prep-hash-maps-find-k-closest-to-center",
+  "setting": "pantry-run",
+  "kit": "magnifying-glass",
+  "settingLine": "Round pantry, a target mat and center peg on the floor, one bin run curving along the wall toward the light.",
+  "anchor": {
+    "owner": null,
+    "beacon": "magnifying-glass",
+    "performer": "leo",
+    "action": "Leo checks squared distance labels 1,8,10,89, then sets the cut after the second puck and takes (0,1),(-2,2).",
+    "face": "Caught thinking: brows up, mouth flattened, brush-hand finger to chin, head and shoulders tipped toward the reeling cords, weight rocked back."
+  },
+  "support": [],
+  "cast": [
+    "leo"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "Input points [(1,3),(-2,2),(5,8),(0,1)], k=2. Squared distances are 10,8,89,1; sorted points are (0,1),(−2,2),(1,3),(5,8), so the first two are (0,1),(-2,2).",
+  "modifiers": [
+    {
+      "name": "sorting",
+      "where": "comparator keyed by a visible rule: the pucks sit in the bins by cord length to the center peg, shortest first; no hand does the sort"
+    }
+  ],
+  "props": [],
+  "turn": "Sort by distance, keep first k",
+  "oddity": "The two selected pucks pull their shortest cords tight at the center peg while the longer pair stays beyond the cut.",
+  "tone": {
+    "register": "hushed wonder",
+    "intensity": "medium",
+    "light": "Cool dim pantry, the center peg's pale glow the single source, cords catching it, still air.",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(n log n)"
+  },
+  "trap": null,
+  "probe": {
+    "room": "the round pantry with a target mat and center peg",
+    "who": "a small boy in huge glasses with a lens on the seam after the second bin",
+    "impossible": "pucks reeling back to the peg down self-winding cords",
+    "means": "sort by x*x + y*y, no sqrt; return the first k"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/pantry-run/magnifying-glass/prep-hash-maps-find-k-closest-to-center/variants/room-extended.png",
+      "sha256": "c8b409cbf7dd0792a1788114c57cd02b9022c7000c44f48530937ff3dc63ef0b",
+      "bytes": 2424742,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/hash-maps/find-k-closest-to-center/extended.07df2e3de871.webp",
+      "optimizedSha256": "07df2e3de871b33727d2e1451a07f510ef255c6dfca3e87d97de47204e3fc241"
+    }
+  ]
+}

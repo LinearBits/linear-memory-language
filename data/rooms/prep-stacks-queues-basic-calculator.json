@@ -1,0 +1,52 @@
+{
+  "id": "prep-stacks-queues-basic-calculator",
+  "setting": "plate-tower",
+  "kit": "buffer",
+  "settingLine": "Warm Plate Tower calculator room with nested expression trays and a final answer plate.",
+  "anchor": {
+    "owner": "buffer",
+    "beacon": null,
+    "performer": null,
+    "action": "The inner tray resolves before the outer tray and the answer plate receives 9.",
+    "face": "Focused on the active worked-example state, with hands and gaze directed toward the next verified step."
+  },
+  "support": [],
+  "cast": [
+    "leo"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "The inner 4+5+2 is 11; the outer expression is 1+11-3=9.",
+  "modifiers": [],
+  "props": [],
+  "turn": "outer sign flips whole inner sum",
+  "oddity": "Nested trays expose the exact inner subtotal 11 before the final 9.",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "subtle",
+    "light": "Warm room light with the input, active state, and output legible at thumbnail scale.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": null,
+  "probe": {
+    "room": "Warm Plate Tower calculator room with nested expression trays and a final answer plate.",
+    "who": "The inner tray resolves before the outer tray and the answer plate receives 9.",
+    "impossible": "Nested trays expose the exact inner subtotal 11 before the final 9.",
+    "means": "evaluate the inner parentheses first, then add and subtract left to right to get 9"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/plate-tower/buffer/prep-stacks-queues-basic-calculator/variants/room-extended.png",
+      "sha256": "3b25cf3df7d07e323d15d91aa9e451237ca2cc6d6df626b3160cbb6bf14beec1",
+      "bytes": 2583860,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/stacks-queues/basic-calculator/extended.00f59c87fc4b.webp",
+      "optimizedSha256": "00f59c87fc4b29f921b9def5c9b0268b190895e7d820a271ff90e292b30f64b2"
+    }
+  ]
+}

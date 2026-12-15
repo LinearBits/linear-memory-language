@@ -1,0 +1,77 @@
+{
+  "id": "union-find",
+  "setting": "detective-corkboard",
+  "kit": "shortest-rope",
+  "settingLine": "Attic case room under a sloped ceiling: a corkboard holding the six-node weighted graph for this room.",
+  "anchor": {
+    "owner": null,
+    "beacon": "shortest-rope",
+    "performer": "link",
+    "action": "Kneeling beneath the board, Link pulls the fifth accepted gold rope taut after rejecting two gray ropes that would close cycles.",
+    "face": "Appraising: one knee down, one eye narrowed to a slit, cheek pushed up, head tilted toward the ropes, lips pressed."
+  },
+  "support": [],
+  "cast": [
+    "link",
+    "leo"
+  ],
+  "witness": {
+    "human": "leo",
+    "doing": "beside the corkboard, a spool of unused rope held in both hands",
+    "face": "Caught thinking — brows up, mouth flattened, finger to chin, head and shoulders tipped toward the self-untying rope"
+  },
+  "null_marker": null,
+  "data": "The room graph has six nodes 0..5 and eight undirected weighted edges: 0–1:4, 0–2:3, 1–2:1, 1–3:2, 2–3:4, 3–4:2, 4–5:6, 2–5:5. Kruskal accepts 1–2:1, 1–3:2, 3–4:2, 0–2:3, 2–5:5 for MST total 13. Edges 0–1:4 and 2–3:4 are rejected cycles; 4–5:6 remains unprocessed after five accepted edges.",
+  "modifiers": [
+    {
+      "name": "Sorting",
+      "where": "eight labeled rope tickets identify the candidates; five gold ropes enter the MST, two gray ropes carry red cycle X marks, and the final gray rope remains unused"
+    }
+  ],
+  "props": [
+    {
+      "id": "edge-list-on-the-desk",
+      "where": "a readable edge list on the corkboard names exactly the eight staged weighted pairs"
+    }
+  ],
+  "turn": "Cheapest rope unless it loops",
+  "oddity": "Each rope that would close a cycle grays out and gains a red X; the five taut gold ropes link all six photos for total weight 13.",
+  "tone": {
+    "register": "warm triumph",
+    "intensity": "medium",
+    "light": "Golden dormer shaft across the floorboards, dust motes above the tables, the corkboard in soft shadow.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(E log E)"
+  },
+  "trap": "Take the cheapest ropes in order without checking whether both ends already sit at one table, and tie a loop instead of a tree.",
+  "probe": {
+    "room": "the attic case room with a six-photo weighted graph on its corkboard",
+    "who": "Link kneels with the fifth accepted rope while Leo watches the cycle ropes gray out",
+    "impossible": "the two cycle-forming ropes mark themselves with red X signs while five gold ropes link all six photos",
+    "means": "Kruskal accepts weights 1,2,2,3,5 for a five-edge MST totaling 13; it skips the weight-4 cycle edges and stops"
+  },
+  "images": [
+    {
+      "role": "parent",
+      "roomId": "problem",
+      "sourcePath": "art/rooms/problems/detective-corkboard/shortest-rope/union-find/room.png",
+      "sha256": "8949f0c8d8211cfe8d7cc015774443a5bc2f1c92d93fe31959f172cb477f08ac",
+      "bytes": 1540831,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/graphs/union-find.b5ffbf971222.webp",
+      "optimizedSha256": "b5ffbf9712220bdcb6af95ac170353a6478246ca1f5b98968a21d46dc2024237"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/detective-corkboard/shortest-rope/union-find/variants/room-extended.png",
+      "sha256": "257b5d3a8c28feb51a369da0b1841d247cfa93f6861cd84e2d361824bcf2045b",
+      "bytes": 1568231,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/graphs/union-find/extended.ac9d64e64f08.webp",
+      "optimizedSha256": "ac9d64e64f08e2eef4138f878da913d3160287ca19807c903f2de5834cd6fd8b"
+    }
+  ]
+}

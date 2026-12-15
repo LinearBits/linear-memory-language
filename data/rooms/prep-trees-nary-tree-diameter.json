@@ -1,0 +1,65 @@
+{
+  "id": "prep-trees-nary-tree-diameter",
+  "setting": "stairwell-landing",
+  "kit": "badger",
+  "settingLine": "Brick stairwell with a six-node tree board and a red five-edge diameter route.",
+  "anchor": {
+    "owner": "badger",
+    "beacon": null,
+    "performer": null,
+    "action": "The miner badger traces the complete path from 6 through the root to 5.",
+    "face": "Determination — pickaxe mid-swing, brows down and in, lids narrowed, lower lip over set jaw, head low, weight on front paw."
+  },
+  "support": [
+    {
+      "owner": null,
+      "beacon": null,
+      "performer": "bruno",
+      "doing": "Standing full height on the landing below, boot on its first step, palm flat on that landing's iron rail, a flight rising above his head",
+      "face": "Measuring stillness — full height, chin lifted, palm flat on the rail, gaze running up the well, weight even."
+    }
+  ],
+  "cast": [
+    "bruno",
+    "tya"
+  ],
+  "witness": {
+    "human": "tya",
+    "doing": "One pace inside on the side wall at the plate's near edge, a numeral tile held against her chest",
+    "face": "Shock — O-mouth, round eyes, whole body twisted toward the welded arch overhead."
+  },
+  "null_marker": null,
+  "data": "Binary-indexed sample [1,2,3,4,null,5,null,6] forms edges 1–2, 1–3, 2–4, 3–5, 4–6. Diameter 6→4→2→1→3→5 is 5 edges.",
+  "modifiers": [],
+  "props": [],
+  "turn": "two tallest children, joined through",
+  "oddity": "The two tallest flights below have bent toward each other and welded into one arch over Badger's head, treads running straight through.",
+  "tone": {
+    "register": "warm triumph",
+    "intensity": "medium",
+    "light": "Golden-hour light raking across the landing from a tall stair window, dust motes drifting through the arch.",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "Assume the diameter passes through the root — the longest path can sit entirely inside one child's subtree.",
+  "probe": {
+    "room": "brick stairwell with a six-node diameter board",
+    "who": "a miner badger at the landing lip, every child flight trenched below him",
+    "impossible": "one red route spans the complete tree from leaf 6 to leaf 5",
+    "means": "height each child; through a node it is the two tallest heights + 2, checked against each child's own diameter"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/stairwell-landing/badger/prep-trees-nary-tree-diameter/variants/room-extended.png",
+      "sha256": "ff22360d31e2765c2d5a757491f445829d53e5bc02fc1200ba91268fc768f4bc",
+      "bytes": 2730498,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/trees/prep-trees-nary-tree-diameter/extended.b203bacfd57f.webp",
+      "optimizedSha256": "b203bacfd57f48726ce990513d9da284158da62acf491b997e4d55b44f8562a0"
+    }
+  ]
+}

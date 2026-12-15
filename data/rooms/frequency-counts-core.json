@@ -1,0 +1,62 @@
+{
+  "id": "frequency-counts-core",
+  "setting": "key-cabinet",
+  "kit": "magnifying-glass",
+  "settingLine": "Sunlit timber entry hall with a brass value-key cabinet, bead pouches, six-tile input rail, and counting ledger.",
+  "anchor": {
+    "owner": null,
+    "beacon": "magnifying-glass",
+    "performer": "prof-quest",
+    "action": "Quest closes the value-1 pouch after its third bead arrives, then reads the three counts.",
+    "face": "Delighted recognition as three visits leave three beads on one value hook."
+  },
+  "support": [],
+  "cast": [
+    "prof-quest"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "Input [1,1,1,2,2,3] has one pouch per distinct value: keys 1,2,3 hold respectively 3,2,1 beads; the returned map is {1:3,2:2,3:1}.",
+  "modifiers": [
+    {
+      "name": "frequency counting",
+      "where": "Each visit adds one bead to the pouch for that value, rather than opening another key."
+    }
+  ],
+  "props": [
+    {
+      "id": "map-bare-tag-vs-keyed-tag",
+      "where": "The keyed counter map stores one count pouch per distinct input value."
+    }
+  ],
+  "turn": "A returning value adds a bead to its existing pouch.",
+  "oddity": "Six separate input tiles leave only three value hooks, yet all six occurrence beads remain visible.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "subtle",
+    "light": "Warm amber lamps light the shared timber cabinet and ledger.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "Count each value by rescanning the whole list — a nested loop that never needed to exist.",
+  "probe": {
+    "room": "the sunlit timber hall with a brass key cabinet and a wooden counting ledger",
+    "who": "Prof. Quest closing the three-bead pouch for value 1",
+    "impossible": "Six visits become three keys without losing any occurrence",
+    "means": "For each input value, merge one into its hash-map count, then return the completed frequency table."
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/key-cabinet/magnifying-glass/frequency-counts-core/variants/room-extended.png",
+      "sha256": "0f28c86c10031f87a4bba577036cb5f64b28ffe2156e4458e36b26f9c0d53e47",
+      "bytes": 2305584,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/hash-maps/build-frequency-table/extended.1b92344d27be.webp",
+      "optimizedSha256": "1b92344d27be5f150d7b2b1767fcdfe6848e62d3b91b12c637519bf4dda384ec"
+    }
+  ]
+}

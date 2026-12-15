@@ -1,0 +1,57 @@
+{
+  "id": "file-line-iterator-core",
+  "setting": "conveyor-slot",
+  "kit": "magnifying-glass",
+  "settingLine": "Warm file-reading conveyor room with one page, a parked-line buffer, and a returned-line tray.",
+  "anchor": {
+    "owner": null,
+    "beacon": "magnifying-glass",
+    "performer": "leo",
+    "action": "Leo inspects one parked alpha card; two hasNext() questions point to that same card before next() returns it to Ness.",
+    "face": "Focused on the active worked-example state, with hands and gaze directed toward the next verified step."
+  },
+  "support": [],
+  "cast": [
+    "leo",
+    "ness"
+  ],
+  "witness": {
+    "human": "ness",
+    "doing": "Leo inspects one parked alpha card; two hasNext() questions point to that same card before next() returns it to Ness.",
+    "face": "Attentive reaction directed toward the checked output."
+  },
+  "null_marker": null,
+  "data": "The input page contains exactly alpha, beta, gamma on three successive lines; the final tray holds [alpha,beta,gamma] in that order.",
+  "modifiers": [],
+  "props": [],
+  "turn": "Each Next serves one line.",
+  "oddity": "Both hasNext() arrows converge on one transparent alpha buffer while beta and gamma wait on the conveyor.",
+  "tone": {
+    "register": "hushed wonder",
+    "intensity": "theatrical",
+    "light": "Warm room light with the input, active state, and output legible at thumbnail scale.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(1) per line"
+  },
+  "trap": "Read every line into a list first — the whole file must then fit in memory before the first is served.",
+  "probe": {
+    "room": "Warm file-reading conveyor room with one page, a parked-line buffer, and a returned-line tray.",
+    "who": "Leo inspects one parked alpha card; two hasNext() questions point to that same card before next() returns it to Ness.",
+    "impossible": "Both hasNext() arrows converge on one transparent alpha buffer while beta and gamma wait on the conveyor.",
+    "means": "scan only when no line is parked; repeated hasNext() leaves the parked line intact; next() returns and clears it, yielding alpha, beta, gamma once each"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/conveyor-slot/magnifying-glass/file-line-iterator-core/variants/room-extended.png",
+      "sha256": "adf50e0ac6a752c1c1b9b0ae59750e1ef2682ad25fbc647385f391b089ef2c7b",
+      "bytes": 2411171,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/streams-io/file-line-iterator/extended.880499919913.webp",
+      "optimizedSha256": "8804999199133337e314194e547468e6e3df45a07cc2c5a50fa913b6fcbb0e36"
+    }
+  ]
+}

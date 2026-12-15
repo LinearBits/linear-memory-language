@@ -1,0 +1,65 @@
+{
+  "id": "prep-trees-is-bst",
+  "setting": "stairwell-landing",
+  "kit": "badger",
+  "settingLine": "Split stairwell with one exact seven-node BST board and blank background niches.",
+  "anchor": {
+    "owner": "badger",
+    "beacon": null,
+    "performer": null,
+    "action": "Badger checks every branch against the strict bounds around root 5.",
+    "face": "Determination: brows down and in, lids narrowed, lower lip pushed over a set jaw, head low, weight on the front paw."
+  },
+  "support": [
+    {
+      "owner": null,
+      "beacon": null,
+      "performer": "tya",
+      "doing": "at the landing below, the offending numeral tile pulled out of its niche and held back against her chest",
+      "face": "Invalidity recoil: brows up, lids wide, mouth pulled tight, head pulled back, the tile held against her chest, weight back."
+    }
+  ],
+  "cast": [
+    "h",
+    "tya"
+  ],
+  "witness": {
+    "human": "h",
+    "doing": "full height on the landing above, palm flat on its rail, one flight over his head and one below his boots",
+    "face": "Measured double-take: brows up, mouth closed, head and chest turned to the closing stops, chin lifted, one hand paused on the rail."
+  },
+  "null_marker": null,
+  "data": "Tree [5,3,8,2,4,7,9] satisfies strict BST bounds; return valid BST.",
+  "modifiers": [],
+  "props": [],
+  "turn": "Every node inside its window",
+  "oddity": "The two rail stops slide closer at every step Badger takes down, the gap between them shrinking until only one tile could fit.",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "medium",
+    "light": "one pool of lamplight on the contested landing, the flights above and below in long cool shadow",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "Compare each node only with its two children, which passes trees where a deep descendant breaks the order.",
+  "probe": {
+    "room": "stairwell with BST 5 / 3,8 / 2,4,7,9",
+    "who": "Badger checking the bounds while H watches above",
+    "impossible": "the valid subtrees illuminating as the bound checks pass",
+    "means": "carry an open low-high window down the tree; going left tightens the high bound, going right tightens the low one"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/stairwell-landing/badger/prep-trees-is-bst/variants/room-extended.png",
+      "sha256": "89ff927975db513a0312409c68f18d2bb161b2fc8d30486b48ae3d7cac693bd2",
+      "bytes": 2376353,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/trees/prep-trees-is-bst/extended.0ae718effa39.webp",
+      "optimizedSha256": "0ae718effa39ebaf003c43d79920bee1f57aab1583692e9bcb69a9fa6ca182d4"
+    }
+  ]
+}

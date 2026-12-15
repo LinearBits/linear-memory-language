@@ -1,0 +1,89 @@
+{
+  "id": "imp-38-nested-list-weight-sum",
+  "setting": "stairwell-landing",
+  "kit": "badger",
+  "settingLine": "A stone stairwell whose staircase splits at every landing, each landing carrying a chest-high pebble niche.",
+  "anchor": {
+    "owner": "badger",
+    "beacon": null,
+    "performer": null,
+    "action": "Tunneling through the two-depth nested list, assigning each integer a weight equal to its nesting depth.",
+    "face": "Determination — brows down and in, lids narrowed, lower lip over a set jaw, head low, weight on the front paw, pickaxe mid-swing."
+  },
+  "support": [
+    {
+      "owner": null,
+      "beacon": null,
+      "performer": "h",
+      "doing": "standing full height on the middle landing, palm flat on its rail, a flight rising above his head and one dropping below his boots",
+      "face": "Measuring stillness — chin lifted, gaze running up the well, palm flat on the landing rail, spine straight, weight even."
+    }
+  ],
+  "cast": [
+    "h",
+    "leo"
+  ],
+  "witness": {
+    "human": "leo",
+    "doing": "one pace in on the side wall at the plate's near edge, a lantern hook in both hands",
+    "face": "Caught thinking — brows up, mouth flattened, finger to chin, head and shoulders tipped toward the swelling pebbles, weight rocked back."
+  },
+  "null_marker": null,
+  "data": "Nested list [[1,1],2,[1,1]]. Four 1s at depth 2 and one 2 at depth 1: (1+1)×2 + 2×1 + (1+1)×2 = 10.",
+  "modifiers": [
+    {
+      "name": "running total or prefix accumulation",
+      "where": "a small graduated glass measure clipped at Badger's hip, its level risen one step per landing he has passed"
+    }
+  ],
+  "props": [
+    {
+      "id": "landing-niche-value",
+      "where": "each landing's chest-high niche holds that level's pebbles — the integers compared at the node"
+    },
+    {
+      "id": "rail-end-cap",
+      "where": "the deepest landing's handrail ends in a rounded cap on a short newel post, plain floor beyond — the base case"
+    }
+  ],
+  "turn": "depth multiplies each integer's weight",
+  "oddity": "Each depth-two 1 gains twice its face value while the standalone depth-one 2 keeps weight one.",
+  "tone": {
+    "register": "hushed wonder",
+    "intensity": "theatrical",
+    "light": "Cool dim well; Badger's headlamp the single primary source pooling on the deepest landing, dust hanging still.",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(N)"
+  },
+  "trap": "Flatten the nested list first and lose the depth each integer had to be weighted by.",
+  "probe": {
+    "room": "the split stairwell with a pebble niche on every landing",
+    "who": "a miner badger tunneling down one flight, a tall man measuring the well at full height",
+    "impossible": "the pebbles swelling one size per landing, the deepest ones outgrowing their niche",
+    "means": "recurse into each nested list at depth+1 and add value times depth"
+  },
+  "images": [
+    {
+      "role": "parent",
+      "roomId": "problem",
+      "sourcePath": "art/rooms/problems/stairwell-landing/badger/imp-38-nested-list-weight-sum/room.png",
+      "sha256": "80a5d730146eeade7b2e50ee3ef1c9c531b3300898f8fd3000c279a4d5117a4b",
+      "bytes": 1426070,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/backtracking/nested-list-weight-sum.acaa2894ca34.webp",
+      "optimizedSha256": "acaa2894ca349bfdfa5411e3ec8d1ac71455256e97e9040cef884c080c820972"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/stairwell-landing/badger/imp-38-nested-list-weight-sum/variants/room-extended.png",
+      "sha256": "a928c6b4099cafe7ddb478a59181badd6dc2b69188a1712118e877ca79d17dea",
+      "bytes": 1430825,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/backtracking/nested-list-weight-sum/extended.c974e87c275f.webp",
+      "optimizedSha256": "c974e87c275f43d5b4968d4c9e26d3ef232781848545925b25f69ab67f1fbf77"
+    }
+  ]
+}

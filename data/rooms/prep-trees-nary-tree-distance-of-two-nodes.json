@@ -1,0 +1,72 @@
+{
+  "id": "prep-trees-nary-tree-distance-of-two-nodes",
+  "setting": "stairwell-landing",
+  "kit": "gigabyte",
+  "settingLine": "Blue stairwell with an eight-node N-ary tree board and a five-edge route through LCA 1.",
+  "anchor": {
+    "owner": "gigabyte",
+    "beacon": null,
+    "performer": null,
+    "action": "Gigabyte points from both target branches back to their shared ancestor 1.",
+    "face": "Hunger-joy — mouth wide open in a grin, eyes crescent, belly forward, claws spread at the landing, rings spreading."
+  },
+  "support": [
+    {
+      "owner": "badger",
+      "beacon": null,
+      "performer": null,
+      "doing": "Higher up the well, pickaxe mid-swing, the two child flights holding the sought nodes trenched to their bottoms behind him",
+      "face": "Determination — pickaxe mid-swing, brows down and in, lids narrowed, lower lip over set jaw, head low, weight on front paw."
+    },
+    {
+      "owner": null,
+      "beacon": null,
+      "performer": "h",
+      "doing": "Standing full height on the landing below, boot on its first step, palm flat on that landing's rail, a flight above his head and one below",
+      "face": "Measuring stillness — full height, chin lifted, palm flat on the rail, gaze running up the well, weight even."
+    }
+  ],
+  "cast": [
+    "h",
+    "ben"
+  ],
+  "witness": {
+    "human": "ben",
+    "doing": "Mid-depth beside the well wall's rung marks, donut in one hand",
+    "face": "Wide-eyed surprise — brows shot up, round eyes, mouth open, head and chest snapped toward the lit rungs, donut forgotten."
+  },
+  "null_marker": null,
+  "data": "Root 1 children 2,3,4; 2 children 5,6; 4 child 7; 5 child 8. The route 8→5→2→1→4→7 is 3+2=5 edges.",
+  "modifiers": [],
+  "props": [],
+  "turn": "count rings down from ancestor",
+  "oddity": "Each ring prints one rung on the well wall behind Gigabyte, and the two sought treads' rungs stay lit long after the rings pass.",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "medium",
+    "light": "One lantern hung at the ancestor landing, its pool falling down the well, the upper flights left in shadow.",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "Search the whole tree for a route between them — the path only ever bends at their lowest common ancestor.",
+  "probe": {
+    "room": "blue stairwell with an eight-node N-ary tree board",
+    "who": "a teal lizard rippling downward from one landing, a badger trenching above him",
+    "impossible": "both target paths glow back to shared ancestor 1 before the lengths add",
+    "means": "find the LCA by DFS, then BFS down from it; distance is the two level counts added"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/stairwell-landing/gigabyte/prep-trees-nary-tree-distance-of-two-nodes/variants/room-extended.png",
+      "sha256": "479422264ee45865ea46ac14a384944357cedcba452511eec0d4b206eded3c03",
+      "bytes": 2363810,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/trees/prep-trees-nary-tree-distance-of-two-nodes/extended.4577d902c1d5.webp",
+      "optimizedSha256": "4577d902c1d590a5b22022c4921fc90c6c84298ef7d51ec0ef8ea1896e01fa10"
+    }
+  ]
+}

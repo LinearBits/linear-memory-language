@@ -1,0 +1,81 @@
+{
+  "id": "binary-search-recursive",
+  "setting": "gear-machine",
+  "kit": "gear-nest",
+  "settingLine": "A clock tower's works stand open to the room, a short graded jar run laid along the machine's housing ledge.",
+  "anchor": {
+    "owner": null,
+    "beacon": "gear-nest",
+    "performer": "dex",
+    "action": "Dex points toward a nest of three progressively smaller gears as the search narrows to jar 9 and unwinds with index 5.",
+    "face": "Hushed wonder: lids wide, brows high, mouth parted, head craned toward the smallest gear, hands still, leaning past his balance."
+  },
+  "support": [
+    {
+      "owner": null,
+      "beacon": "too-hot-too-cold",
+      "performer": "leo",
+      "doing": "hand flat on the middle jar of the stretch still open on the housing ledge, the other sliding a small partition shut",
+      "face": "Too cold: leaning in, brows knotted, lips pursed, hand still ON the middle jar, weight off the shut side."
+    }
+  ],
+  "cast": [
+    "dex",
+    "leo",
+    "h"
+  ],
+  "witness": {
+    "human": "h",
+    "doing": "one pace inside on the side wall, a lowered lantern in one hand, gaze up into the works",
+    "face": "Dry appraisal broken open: brows shot up, both eyes wide, mouth fallen open, chin lifted at the swallowed jars, weight back."
+  },
+  "null_marker": null,
+  "data": "Exactly nine sorted jars on the gear-machine ledge: 1, 3, 4, 6, 8, 9, 11, 14, 17. Jar 9 glows at zero-based index 5.",
+  "modifiers": [
+    {
+      "name": "sorting",
+      "where": "the ledge jars stand graded frost to steam along the housing — temperature is the value"
+    }
+  ],
+  "props": [],
+  "turn": "Each call halves, then returns.",
+  "oddity": "Each wheel that turns pulls a jar off the ledge into itself, so the run left outside the works is always half the last.",
+  "tone": {
+    "register": "hushed wonder",
+    "intensity": "theatrical",
+    "light": "Cool dimness; the open works are the room's only source, a faint glow through the gear teeth, motes drifting slowly.",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(log n)"
+  },
+  "trap": "Recurse into both halves on every call — only one of them can still contain the target.",
+  "probe": {
+    "room": "the open clock works with a graded jar run on the machine's housing ledge",
+    "who": "a boy wizard leaning into the gears, a small boy testing the middle jar below",
+    "impossible": "each turning wheel swallowing a jar so the run outside is always half the last",
+    "means": "one call per halving: compare mid, then call yourself on only the surviving side until the range is empty"
+  },
+  "images": [
+    {
+      "role": "parent",
+      "roomId": "problem",
+      "sourcePath": "art/rooms/problems/gear-machine/gear-nest/binary-search-recursive/room.png",
+      "sha256": "18b73ce13ee7d303c8b0534ad35e4d1f9e49daf61db2b81655b51297978aea8e",
+      "bytes": 1569263,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/binary-search/binary-search-recursive.b7fd5f1f23b8.webp",
+      "optimizedSha256": "b7fd5f1f23b800879a6f9a5d8483f917160f28d264c061770fbe9150b7b9f53a"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-alternate-v2-5-review-v1",
+      "sourcePath": "art/rooms/problems/gear-machine/gear-nest/binary-search-recursive/variants/room-v2.5-review-v1.png",
+      "sha256": "29122cea2db47d56d54222809418962f4f53499f5824a93dfc6af8395efaf910",
+      "bytes": 2145565,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/binary-search/binary-search-recursive/alternate/v2.5-review-v1.3caa5a00ab4f.webp",
+      "optimizedSha256": "3caa5a00ab4fae7c8559137d3c0786de68f695f34934d3902525421413703d75"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "prep-stacks-queues-buildings-with-an-ocean-view",
+  "setting": "pantry-run",
+  "kit": "magnifying-glass",
+  "settingLine": "Ocean-facing pantry terrace with four index-and-height plaques and the ocean on the right.",
+  "anchor": {
+    "owner": null,
+    "beacon": "magnifying-glass",
+    "performer": null,
+    "action": "A right-to-left scan keeps the taller visible buildings and rejects only index 1.",
+    "face": "Focused on the active worked-example state, with hands and gaze directed toward the next verified step."
+  },
+  "support": [],
+  "cast": [
+    "ness"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "Building heights by index are 0:4, 1:2, 2:3, 3:1. Indices 0,2,3 see the ocean; index 1 is blocked by height 3.",
+  "modifiers": [],
+  "props": [],
+  "turn": "taller than all seaward sees",
+  "oddity": "The 2-height building is hidden behind the 3-height building toward the ocean.",
+  "tone": {
+    "register": "hushed wonder",
+    "intensity": "theatrical",
+    "light": "Warm room light with the input, active state, and output legible at thumbnail scale.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "for each building, look at every building to its right — the quadratic look-ahead.",
+  "probe": {
+    "room": "Ocean-facing pantry terrace with four index-and-height plaques and the ocean on the right.",
+    "who": "A right-to-left scan keeps the taller visible buildings and rejects only index 1.",
+    "impossible": "The 2-height building is hidden behind the 3-height building toward the ocean.",
+    "means": "scan from right with a maximum-so-far height, retaining an index only when its height exceeds that maximum"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/pantry-run/magnifying-glass/prep-stacks-queues-buildings-with-an-ocean-view/variants/room-extended.png",
+      "sha256": "2327d5758e54c0dd70cee15d27d372dd873e46bf96eaa7dbdf9dc4ebab1538e2",
+      "bytes": 2531911,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/stacks-queues/buildings-with-an-ocean-view/extended.2a04d228f614.webp",
+      "optimizedSha256": "2a04d228f614e49a39606da283a28145de23b96c23b60fdda50c763fc308b0ed"
+    }
+  ]
+}
