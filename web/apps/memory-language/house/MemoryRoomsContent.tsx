@@ -40,8 +40,9 @@ export function MemoryRoomsContent() {
   const plan = useSessionPlan();
   const { canSave: savePersonalization } = usePersonalizationAccess();
 
+  const roomTitle = page.withheldPageTitle ?? page.door?.title;
   useAppHeader({
-    title: page.door ? `Memory room · ${page.door.title}` : 'Memory House',
+    title: roomTitle ? `Memory room · ${roomTitle}` : 'Memory House',
   });
 
   // The house-wide `>` actions: each one is a control the HUD or the House

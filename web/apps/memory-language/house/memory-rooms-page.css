@@ -222,6 +222,7 @@
 
 .mroom-page__house-strip[data-placement='header'] {
   flex: 1 1 auto;
+  gap: 0.375rem 0.5rem;
   padding-inline: 0;
   border-bottom: 0;
   background: none;
@@ -240,8 +241,8 @@
 /*
  * The HUD: one glass row over the room — wordmark, pager and door identity on
  * the left, what the walk is limited to in the middle, search and the House on
- * the right. This row must not grow a second line — the title ellipsizes
- * instead, and narrower bars shed labels (see the `mroom-bar` queries).
+ * the right. Narrow bars shed labels (see the `mroom-bar` queries); on a
+ * phone the action group can wrap when the touch targets no longer fit.
  */
 .mroom-page__home-walk {
   display: flex;
@@ -303,7 +304,7 @@
   justify-content: space-between;
   gap: 0.45rem 0.75rem;
   min-width: 0;
-  min-height: var(--mroom-hud-h, 2.75rem);
+  min-height: var(--mroom-hud-h, var(--studio-header-h, 2.75rem));
   overflow: hidden;
   padding: 0.3rem clamp(0.75rem, 1.6vw, 1.25rem);
   border-bottom: 1px solid var(--mroom-hud-line, var(--mroom-edge));
@@ -951,10 +952,10 @@
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
-  min-height: 2rem;
-  padding: 0.28rem 0.7rem;
+  min-height: var(--studio-control-h, 2rem);
+  padding: 0.25rem 0.5rem;
   border: 1px solid var(--mroom-hud-line, var(--mroom-glass-border));
-  border-radius: var(--radius-pill, 999px);
+  border-radius: var(--studio-control, 0.375rem);
   background: color-mix(in srgb, var(--mroom-surface-2) 72%, transparent);
   color: var(--mroom-ink-2);
   font: inherit;
@@ -991,8 +992,8 @@
 .mroom-page__jump svg,
 .mroom-page__sweep svg {
   flex: none;
-  width: 0.95rem;
-  height: 0.95rem;
+  width: var(--studio-nav-icon, 1rem);
+  height: var(--studio-nav-icon, 1rem);
 }
 
 .mroom-page__jump kbd {
@@ -1130,7 +1131,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding: 0.75rem 0.85rem 0.55rem 1rem;
+  min-height: var(--studio-header-h, 2.75rem);
+  padding: 0.25rem 0.75rem;
 }
 
 .mroom-house__eyebrow {
@@ -1155,10 +1157,10 @@
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  min-height: 2rem;
-  padding: 0.28rem 0.7rem;
+  min-height: var(--studio-control-h, 2rem);
+  padding: 0.25rem 0.5rem;
   border: 1px solid var(--mroom-hud-line, var(--mroom-edge));
-  border-radius: var(--radius-pill, 999px);
+  border-radius: var(--studio-control, 0.375rem);
   background: transparent;
   color: var(--mroom-ink-2);
   font: inherit;
@@ -1192,7 +1194,7 @@
   margin: 0 0.85rem 0.7rem;
   padding: 0.2rem;
   border: 1px solid var(--mroom-edge);
-  border-radius: var(--radius-pill, 999px);
+  border-radius: var(--studio-card, 0.5rem);
   background: color-mix(in srgb, var(--mroom-ink) 5%, transparent);
 }
 
@@ -1202,10 +1204,10 @@
   justify-content: center;
   gap: 0.35rem;
   min-width: 0;
-  min-height: 2rem;
+  min-height: var(--studio-control-h, 2rem);
   padding: 0.28rem 0.6rem;
   border: 1px solid transparent;
-  border-radius: var(--radius-pill, 999px);
+  border-radius: var(--studio-control, 0.375rem);
   background: transparent;
   color: var(--mroom-ink-2);
   font: inherit;
@@ -2154,11 +2156,11 @@
   }
 }
 
-/* Phones: one house-strip row, no native horizontal scrollbar. */
 @media (max-width: 480px) {
   .mroom-page__house-strip {
+    flex-wrap: wrap;
     gap: 0.3rem;
-    overflow: hidden;
+    overflow: visible;
     min-height: 3rem;
     padding-inline: 1rem;
   }
@@ -2168,16 +2170,21 @@
   }
 
   .mroom-page__hud-actions {
+    flex-wrap: wrap;
+    justify-content: flex-end;
     gap: 0.25rem;
+    max-inline-size: 100%;
+    margin-inline-start: auto;
   }
 
   /* Thumb-sized: every HUD key is a 2.75rem target on a phone. */
   .mroom-page__wordmark,
   .mroom-page__jump,
-  .mroom-page__house {
+  .mroom-page__house,
+  .mroom-page__scratch {
     justify-content: center;
-    min-width: 2.75rem;
-    min-height: 2.75rem;
+    min-width: var(--studio-target-h, 2.75rem);
+    min-height: var(--studio-target-h, 2.75rem);
   }
 
   .mroom-house__tabs button,

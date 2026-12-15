@@ -1,5 +1,5 @@
 import { Component, useEffect, useState, useSyncExternalStore, type ReactNode } from 'react';
-import { ChevronLeft, ChevronRight, PanelRightClose, PanelRightOpen } from 'lucide-react';
+import { Building2, ChevronLeft, ChevronRight, PanelRightClose, PanelRightOpen } from 'lucide-react';
 import { Btn, chromeText, cn, INPUT_CLS } from '@linearbits/sdk/ui';
 import { BIG_O_CITY_KIT_ROOMS } from '@linearbits/rooms-3d/kitRooms';
 import {
@@ -135,6 +135,7 @@ export default function CityPage() {
 
   return (
     <Page
+      icon={Building2}
       title="Big O City"
       description={`Learn the city. Remember the code. ${countOf(count, 'district')} · one route.`}
       fill

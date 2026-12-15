@@ -88,6 +88,19 @@ describe('world picker', () => {
     expect(screen.getByText(`${palace.sceneCount} / 65`)).toBeTruthy();
   });
 
+  it('updates the library display when a preference changes in another tab', () => {
+    renderAt('/learn/memory/palaces');
+    const key = 'lb.memory.view.palaces.layout';
+
+    act(() => {
+      window.localStorage.setItem(key, 'list');
+      window.dispatchEvent(new StorageEvent('storage', { key, newValue: 'list' }));
+    });
+
+    expect(screen.getByRole('button', { name: 'List' }).getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getByRole('rowheader', { name: 'All worlds' })).toBeTruthy();
+  });
+
   it('leaves the walk buttons out of print', () => {
     renderAt('/learn/memory/palaces');
     const enter = screen.getAllByRole('link', { name: /Walk this palace/ });
@@ -99,12 +112,13 @@ describe('world picker', () => {
     );
   });
 
-  it('hides the featured journey and the palace art from the display menu', () => {
+  it('hides the featured journey and the palace art from library preferences', () => {
     const { container } = renderAt('/learn/memory/palaces');
     expect(container.querySelectorAll('.palaces-card .palace-portrait')).toHaveLength(
       PALACES.length,
     );
-    fireEvent.click(screen.getByRole('button', { name: 'Display' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Preferences' }));
+    expect(screen.getByRole('group', { name: 'Palace library preferences' })).toBeTruthy();
     fireEvent.click(screen.getByRole('switch', { name: 'Featured journey' }));
     fireEvent.click(screen.getByRole('switch', { name: 'Palace art' }));
 

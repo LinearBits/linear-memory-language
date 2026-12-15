@@ -82,7 +82,11 @@ export function Switch({
   const switchId = useId();
   return (
     <div
-      className={cn('flex justify-between gap-3', hint ? 'items-start' : 'items-center', className)}
+      className={cn(
+        'flex justify-between gap-3 pointer-coarse:min-h-[var(--studio-target-h,2.75rem)]',
+        hint ? 'items-start' : 'items-center',
+        className,
+      )}
     >
       <span className="min-w-0">
         <label
@@ -111,6 +115,7 @@ export function Switch({
         className={cn(
           focusRing,
           'relative inline-flex h-5 w-9 shrink-0 items-center rounded-full border transition-colors motion-reduce:transition-none disabled:opacity-50',
+          "pointer-coarse:before:absolute pointer-coarse:before:inset-x-[-0.25rem] pointer-coarse:before:inset-y-[-0.75rem] pointer-coarse:before:content-['']",
           hint && 'mt-0.5',
           checked ? 'border-transparent bg-[var(--eh,var(--accent))]' : 'border-edge2 bg-panel2',
         )}

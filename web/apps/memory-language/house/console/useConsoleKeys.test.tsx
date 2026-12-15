@@ -1,5 +1,5 @@
 /** @vitest-environment happy-dom */
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { STORAGE_KEYS } from '@/store/storageKeys';
 import type { ConsoleFace } from './consoleContext';
@@ -115,5 +115,36 @@ describe('LetterKeysToggle', () => {
     expect(localStorage.getItem(STORAGE_KEYS.MEMORY_ROOMS_LETTER_KEYS)).toBeNull();
     press('l');
     expect(setFace).toHaveBeenCalledWith('spatial', { reveal: true });
+  });
+
+  it('still disables the keys when writing the browser preference fails', () => {
+    const setFace = vi.fn<SetFace>();
+    vi.spyOn(window.localStorage, 'setItem').mockImplementationOnce(() => {
+      throw new DOMException('Browser storage is full', 'QuotaExceededError');
+    });
+    render(
+      <>
+        <Keys setFace={setFace} />
+        <LetterKeysToggle />
+      </>,
+    );
+    const toggle = screen.getByRole<HTMLInputElement>('checkbox', {
+      name: 'Single-letter keys for this page (E, L, S)',
+    });
+    fireEvent.click(toggle);
+
+    expect(toggle.checked).toBe(false);
+    expect(localStorage.getItem(STORAGE_KEYS.MEMORY_ROOMS_LETTER_KEYS)).toBeNull();
+    press('e');
+    expect(setFace).not.toHaveBeenCalled();
+
+    act(() => {
+      window.dispatchEvent(new StorageEvent('storage', { storageArea: window.sessionStorage }));
+    });
+    expect(toggle.checked).toBe(false);
+
+    fireEvent.click(toggle);
+    press('e');
+    expect(setFace).toHaveBeenCalledWith('depth', { reveal: true });
   });
 });

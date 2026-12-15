@@ -1,0 +1,129 @@
+.memory-system-strip {
+  position: relative;
+  flex: none;
+  padding: 0.25rem 0.75rem;
+  border-block-end: 1px solid var(--edge, var(--border));
+  background: var(--studio-rail, var(--surface));
+}
+
+.memory-system-strip__links {
+  display: flex;
+  gap: 0.25rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.memory-system-strip__trigger,
+.memory-system-strip__link {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: var(--studio-control-h, 2rem);
+  padding-inline: 0.5rem;
+  border-radius: var(--studio-control, 0.375rem);
+  color: var(--ink2, var(--text-2));
+  font-size: var(--studio-nav-font, 0.8125rem);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.memory-system-strip__trigger {
+  inline-size: 100%;
+  min-block-size: var(--studio-control-h, 2rem);
+  text-align: start;
+}
+
+.memory-system-strip__trigger[hidden] {
+  display: none;
+}
+
+.memory-system-strip__trigger svg,
+.memory-system-strip__link svg {
+  flex: none;
+  inline-size: var(--studio-nav-icon, 1rem);
+  block-size: var(--studio-nav-icon, 1rem);
+}
+
+.memory-system-strip__trigger svg:last-child {
+  margin-inline-start: auto;
+  transition: rotate 160ms ease;
+}
+
+.memory-system-strip__trigger[aria-expanded='true'] svg:last-child {
+  rotate: 180deg;
+}
+
+.memory-system-strip__link {
+  flex: none;
+}
+
+.memory-system-strip__trigger:hover,
+.memory-system-strip__trigger[aria-expanded='true'],
+.memory-system-strip__link:hover {
+  color: var(--ink, var(--text));
+  background: var(--studio-selected, var(--surface-2));
+}
+
+.memory-system-strip__link[aria-current] {
+  color: var(--ink, var(--text));
+  background: var(--accent-bg);
+  font-weight: 600;
+}
+
+.memory-system-strip__link[aria-current] svg {
+  color: var(--accent);
+}
+
+.memory-system-strip[data-compact] .memory-system-strip__links {
+  position: absolute;
+  z-index: var(--z-chrome, 40);
+  inset: calc(100% + 0.25rem) 0.75rem auto;
+  flex-direction: column;
+  max-block-size: min(52dvh, 19rem);
+  padding: 0.25rem;
+  overflow-y: auto;
+  border: 1px solid var(--edge, var(--border));
+  border-radius: var(--studio-card, 0.5rem);
+  background: var(--studio-rail, var(--surface));
+  box-shadow: 0 8px 24px -8px color-mix(in oklab, var(--ink, var(--text)) 30%, transparent);
+  transition:
+    opacity 130ms ease,
+    translate 160ms ease,
+    display 160ms allow-discrete;
+}
+
+.memory-system-strip[data-compact] .memory-system-strip__links[hidden] {
+  display: none;
+  opacity: 0;
+  translate: 0 -0.25rem;
+}
+
+.memory-system-strip:where([data-compact]) .memory-system-strip__link {
+  min-block-size: var(--studio-row-h, 1.875rem);
+  border-inline-start: 2px solid transparent;
+}
+
+.memory-system-strip[data-compact] .memory-system-strip__link[aria-current] {
+  border-inline-start-color: var(--accent);
+}
+
+@media (pointer: coarse) {
+  .memory-system-strip__trigger,
+  .memory-system-strip .memory-system-strip__link {
+    min-block-size: var(--studio-target-h, 2.75rem);
+  }
+}
+
+@starting-style {
+  .memory-system-strip[data-compact] .memory-system-strip__links:not([hidden]) {
+    opacity: 0;
+    translate: 0 -0.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .memory-system-strip[data-compact] .memory-system-strip__links,
+  .memory-system-strip__trigger svg:last-child {
+    transition: none;
+  }
+}

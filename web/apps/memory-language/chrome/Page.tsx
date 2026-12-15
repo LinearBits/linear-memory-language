@@ -27,21 +27,22 @@ function Crumb({
     screen && screen.path !== screen.modulePath && screen.moduleTitle !== title ? screen : null;
   if (!parent && !eyebrow) return null;
   return (
-    <p className={cn(chromeText.xs, 'flex min-w-0 items-center gap-1 text-ink3')}>
+    <span className={cn(chromeText.xs, 'inline-flex min-w-0 items-center gap-1 text-ink3')}>
       {parent ? (
-        <>
-          <Link
-            to={parent.modulePath}
-            className={cn(focusRing, 'truncate rounded-sm underline-offset-2 hover:underline')}
-          >
-            {parent.moduleTitle}
-          </Link>
-          <ChevronRight aria-hidden="true" className="size-3 shrink-0 rtl:-scale-x-100" />
-        </>
+        <Link
+          to={parent.modulePath}
+          className={cn(
+            focusRing,
+            'inline-flex min-w-0 items-center rounded-sm underline-offset-2 hover:underline pointer-coarse:min-h-[var(--studio-target-h,2.75rem)]',
+          )}
+        >
+          <span className="truncate">{parent.moduleTitle}</span>
+        </Link>
       ) : (
         <span className="truncate">{eyebrow}</span>
       )}
-    </p>
+      <ChevronRight aria-hidden="true" className="size-3 shrink-0 rtl:-scale-x-100" />
+    </span>
   );
 }
 
@@ -75,24 +76,23 @@ export function Page({
   useDocumentTitle(eyebrow && eyebrow !== title ? `${title} · ${eyebrow}` : title);
   return (
     <section className="flex min-h-0 min-w-0 flex-1 flex-col" aria-labelledby={titleId}>
-      <header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-edge bg-panel px-[var(--hpad,1rem)] py-3">
-        <div className="flex min-w-0 items-center gap-3">
+      <header className="flex min-h-[var(--studio-header-h,2.75rem)] shrink-0 flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-edge bg-[var(--studio-rail,var(--surface))] px-[var(--hpad,0.75rem)] py-1">
+        <div className="flex min-w-0 items-center gap-2">
           {TileIcon && (
             <span
               aria-hidden="true"
-              className="grid size-8 shrink-0 place-items-center rounded-md border border-edge bg-panel2 text-ink2"
+              className="grid size-[var(--studio-subrow-h,1.75rem)] shrink-0 place-items-center rounded-[var(--studio-control,0.375rem)] bg-[var(--eh-soft,var(--accent-bg))] text-[var(--eh-ink,var(--accent))]"
             >
-              <TileIcon className="size-4" />
+              <TileIcon className="size-[var(--studio-nav-icon,1rem)]" />
             </span>
           )}
           <div className="min-w-0">
-            <Crumb eyebrow={eyebrow} title={title} />
-            <h1
-              id={titleId}
-              className="text-xl leading-tight font-semibold tracking-tight text-ink"
-            >
-              {title}
-            </h1>
+            <div className="flex flex-wrap items-center gap-x-1.5">
+              <Crumb eyebrow={eyebrow} title={title} />
+              <h1 id={titleId} className="text-sm leading-tight font-semibold text-ink">
+                {title}
+              </h1>
+            </div>
             {description && (
               <p className={cn(chromeText.xs, 'mt-0.5 line-clamp-2 max-w-[65ch] text-ink3')}>
                 {description}
@@ -100,7 +100,11 @@ export function Page({
             )}
           </div>
         </div>
-        {actions && <div className="flex flex-wrap items-center gap-1.5">{actions}</div>}
+        {actions && (
+          <div className="flex min-w-0 flex-wrap items-center gap-1 [&_:is(button,select)]:min-h-[var(--studio-control-h,2rem)] pointer-coarse:[&_:is(button,select)]:min-h-[var(--studio-target-h,2.75rem)]">
+            {actions}
+          </div>
+        )}
       </header>
       <div
         className={cn(

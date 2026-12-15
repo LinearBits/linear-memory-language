@@ -1,5 +1,5 @@
 import { ListTree } from 'lucide-react';
-import { chromeText, cn, EmptyState, focusRing } from '@linearbits/sdk/ui';
+import { cn, EmptyState, focusRing } from '@linearbits/sdk/ui';
 import { Switch } from '@memory/chrome/controls';
 import { noMatchesEmpty, SearchField } from '@memory/chrome/feedback';
 import { countOf } from '@memory/chrome/format';
@@ -8,11 +8,12 @@ import type { Heading } from '../lib/markdown';
 
 function entryClass(level: number, current: boolean): string {
   return cn(
-    chromeText.xs,
     focusRing,
-    'block truncate rounded-[calc(var(--radius)-2px)] px-2 py-1 pointer-coarse:py-2',
+    'flex min-h-[var(--studio-subrow-h,1.75rem)] items-center rounded-[var(--studio-control,0.375rem)] px-2 text-[length:var(--studio-nav-font,0.8125rem)] pointer-coarse:min-h-[var(--studio-target-h,2.75rem)]',
     level === 2 ? 'font-medium text-ink' : level === 3 ? 'ps-4 text-ink2' : 'ps-6 text-ink3',
-    current ? 'bg-[var(--eh-soft-2)] text-[var(--eh-ink)]' : 'hover:bg-panel2',
+    current
+      ? 'bg-[var(--accent-bg)] font-semibold text-ink shadow-[inset_2px_0_var(--accent)] rtl:shadow-[inset_-2px_0_var(--accent)]'
+      : 'hover:bg-panel2',
   );
 }
 
@@ -41,7 +42,7 @@ export function GrammarContents({
     <nav
       aria-label="Grammar contents"
       data-print="hide"
-      className="flex max-h-[35%] shrink-0 flex-col border-b border-edge bg-panel md:max-h-none md:w-72 md:border-e md:border-b-0"
+      className="flex max-h-[35%] shrink-0 flex-col border-b border-edge bg-[var(--studio-rail,var(--surface))] md:max-h-none md:w-[var(--studio-rail-w,14.5rem)] md:border-e md:border-b-0"
     >
       <Stack tight className="border-b border-edge p-2">
         <SearchField
@@ -78,7 +79,7 @@ export function GrammarContents({
                 className={entryClass(heading.level, current === heading.id)}
                 title={heading.text}
               >
-                {heading.text}
+                <span className="truncate">{heading.text}</span>
               </a>
             </li>
           ))}
