@@ -76,7 +76,7 @@ export function Page({
   useDocumentTitle(eyebrow && eyebrow !== title ? `${title} · ${eyebrow}` : title);
   return (
     <section className="flex min-h-0 min-w-0 flex-1 flex-col" aria-labelledby={titleId}>
-      <header className="flex min-h-[var(--studio-header-h,2.75rem)] shrink-0 flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-edge bg-[var(--studio-rail,var(--surface))] px-[var(--hpad,0.75rem)] py-1">
+      <header className="flex min-h-[var(--studio-header-h,2.75rem)] shrink-0 flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-edge bg-surface-75 px-[var(--hpad,0.75rem)] py-1">
         <div className="flex min-w-0 items-center gap-2">
           {TileIcon && (
             <span
