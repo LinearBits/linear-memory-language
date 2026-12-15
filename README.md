@@ -4,9 +4,9 @@
 
 [Discussions](https://github.com/LinearBits/linear-memory-language/discussions) · [Contributing](CONTRIBUTING.md) · [Support](SUPPORT.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md)
 
-[**Explore Big O City**](https://linearbits.github.io/linear-memory-language/) · [Mobile screenshot](docs/screenshots/big-o-city-mobile.png) · [Room library](docs/screenshots/room-library.png) · [Source release and 3D utilities](https://github.com/LinearBits/linear-memory-language/releases/tag/release/2026-12-15-oss)
+[**Explore Big O City**](https://city.linearbits.com/) · [Mobile screenshot](docs/screenshots/big-o-city-mobile.png) · [Room library](docs/screenshots/room-library.png) · [Source release and 3D utilities](https://github.com/LinearBits/linear-memory-language/releases/tag/release/2026-12-15-oss)
 
-[![Big O City and the open room library](docs/screenshots/big-o-city.png)](https://linearbits.github.io/linear-memory-language/)
+[![Big O City and the open room library](docs/screenshots/big-o-city.png)](https://city.linearbits.com/)
 
 **A visual language for remembering algorithms.** Each coding problem becomes a room: a small, physical scene in which one impossible event shows the decision the code has to make. You read the scene, name what you see, and rebuild the algorithm from it.
 
