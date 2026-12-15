@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "path": "content/memory-language/grammar.md",
+    "version": "v2.16",
+    "sha256": "387aca6ffc1abbacc37c624897de1053319be5142f8098de16762f4dbee7b79d"
+  },
+  "id": "deadline-stop",
+  "name": "Deadline stop",
+  "meaning": "unfinished work stops when its allotted deadline is reached",
+  "observation": "Beside Bruno's unfinished clay press, a fixed hourglass-shaped sand reservoir has emptied into a separate lower receiving cup. That cup visibly weighs down a broad lever whose opposite end has stopped the press handle; a half-shaped piece remains under the arrested plate.",
+  "inference": "the available interval has expired and triggers the physical stop; the remaining work is cancelled before completion.",
+  "hops": 2,
+  "code": "Set a deadline, detect its expiry, and have cooperative work or a cancellation-aware operation stop when that deadline is reached. Merely timing out the caller does not prove the underlying work stopped.",
+  "when": "The reference both observes a timeout or deadline and actually cancels or halts the unfinished operation; a caller giving up alone is insufficient. Authoring limits: Show elapsed timer, causal stop and unfinished work together. aged-wait proves elapsed delay without cancellation; normal completion leaves no unfinished task. This cue does not imply instant interruption, rollback, reclaimed side effects or cancellation of every child task. The timer has no recursion gears or numeric duration. Its upper reservoir is fixed and its lower receiving cup moves independently: a sealed hourglass has constant total weight and cannot trigger this lever merely by redistributing its sand.",
+  "guard": "An emptied fixed reservoir fills an independent cup that trips a visible stop against unfinished work; elapsed time without stopping is insufficient.",
+  "budget": "One existing human and unfinished DATA group; the sand timer with independently supported receiving cup and directly linked stop costs one mechanism element unless already part of the setting. It never substitutes for environmental Big-O danger.",
+  "prompt": "Handcrafted 1:12 miniature diorama stop-motion still, 4:3, deep focus, warm clay workshop, one soft light. Canonical Bruno, bald bearded muscular man in black UNO tee, holds a plain lever press arrested above a visibly HALF-shaped clay star. Beside the handle, an hourglass-shaped timer has a fixed EMPTY upper sand reservoir with an open narrow neck, clearly separated from an independent lower receiving cup now FULL of sand. The cup sits on one end of a broad pivoted wooden lever; its gained sand weight lowers that end and raises the opposite stop into solid contact with the press handle. Show the fixed reservoir, air gap, independent cup and short linkage clearly, no hidden gearwork. Bruno has raised brows, closed flat mouth, shoulders pulled back, feet braced and eyes on the blocked handle while unfinished clay stays untouched. No clock numerals, fire, arrows, extra people or text beyond canonical costume text.",
+  "question": "Why has the press stopped while the clay piece is still unfinished?",
+  "hint": "Trace the emptied fixed reservoir, separate filled cup, and lever touching the stopped handle.",
+  "nearMiss": "A long wait during which the task remains able to continue",
+  "nearMissRequires": "ongoing work without a deadline-triggered stop; here the elapsed timer has physically arrested the unfinished operation",
+  "family": "inference",
+  "path": "memory-language/inference-cues/deadline-stop",
+  "spec": "memory-language/inference-cues/deadline-stop/spec.json",
+  "promptPath": "memory-language/inference-cues/deadline-stop/prompt.md",
+  "sheet": "memory-language/inference-cues/deadline-stop/sheet.png",
+  "artKey": "inference/deadline-stop",
+  "characterReferences": [
+    "memory-language/characters/bruno/sheet.png"
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "id": "imp-84-student-attendance-record-ii",
+  "setting": "pantry-run",
+  "kit": "rolled-sheet",
+  "settingLine": "A narrow scullery pantry: one run of identical bins along a whitewashed wall under a louvred vent.",
+  "anchor": {
+    "owner": null,
+    "beacon": "rolled-sheet",
+    "performer": "dex",
+    "action": "Bottom-up body — face/head and chest about 50% canonical scale, waist-to-sole lower body exactly three times waist-to-crown upper part and visibly dominant; Big head over a half-height body, torso-sized clipboard tilted to the work, free hand dropping a torn page into the bin at his boot without looking.",
+    "face": "Calm upward build: brows level, mouth closed, gaze on the next state; weight grounded through one foot at the base or earlier state."
+  },
+  "support": [
+    {
+      "owner": "buffer",
+      "beacon": null,
+      "performer": null,
+      "doing": "Laying the P, L and A tiles into the shallow tray on the bin ledge, one at a time",
+      "face": "Unbothered serenity — half-lidded, tiny smile, deliberate hands, tile footprints behind him"
+    }
+  ],
+  "cast": [
+    "dex",
+    "ben"
+  ],
+  "witness": {
+    "human": "ben",
+    "doing": "beside the record display with his donut, watching the eight cards",
+    "face": "Warm recognition — brows raised, eyes on the valid records, a small smile"
+  },
+  "null_marker": null,
+  "data": "For n = 2 days, exactly eight awardable record cards read PP, PL, LP, LL, PA, AP, AL, LA. The result plaque reads 8.",
+  "modifiers": [],
+  "props": [
+    {
+      "id": "under-arm-temp",
+      "where": "the two-mark rolling clipboard and the old torn page discarded beside the bin"
+    }
+  ],
+  "turn": "Six running counts remember everything",
+  "oddity": "Eight valid record cards arrange themselves into two neat rows while the old tally page drops away and the answer plaque lights 8.",
+  "tone": {
+    "register": "comic chaos",
+    "intensity": "theatrical",
+    "light": "Hard warm rake from beside and above the doorway, ash flakes hanging bright in the beam",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "Generate every P/L/A record of length n and check each one — 3^n strings where six running counters suffice.",
+  "probe": {
+    "room": "the narrow scullery bin run under a louvred vent",
+    "who": "the bottom-up performer with a 50%-scale face/chest over a visibly dominant 3:1 waist-down body; a big-headed wizard boy with a torso-sized clipboard, a big kid recoiling; a tortoise at the tile tray",
+    "impossible": "eight valid two-day record cards arranging themselves into rows while the old tally page falls away",
+    "means": "carry six counts (absences by lates) and roll them forward one day at a time, modulo 1e9+7"
+  },
+  "images": [
+    {
+      "role": "parent",
+      "roomId": "problem",
+      "sourcePath": "art/rooms/problems/pantry-run/rolled-sheet/imp-84-student-attendance-record-ii/room.png",
+      "sha256": "6e9507c5d54ed9723b89fb30d78cfb0402737227583630efdc1b312c1cce564f",
+      "bytes": 1690004,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/dynamic-programming/student-attendance-record-ii.6c08a62e512a.webp",
+      "optimizedSha256": "6c08a62e512aad2d6dcdf829003bd2fd89186be4a343db26699d6e1c288b5d59"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/pantry-run/rolled-sheet/imp-84-student-attendance-record-ii/variants/room-extended.png",
+      "sha256": "c29ff6049f6a4de459a88881cf568c68bbde225f6dd2b89f11e3489e9f9df29d",
+      "bytes": 1743763,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/dynamic-programming/student-attendance-record-ii/extended.a088a809098b.webp",
+      "optimizedSha256": "a088a809098b24275ec4d8ff2d2eb3f074ad6472451fd393cf975e85ff2895bb"
+    }
+  ]
+}

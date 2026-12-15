@@ -1,0 +1,56 @@
+{
+  "id": "prep-strings-rotate-string",
+  "setting": "compositor-bench",
+  "kit": "buffer",
+  "settingLine": "White-brick skylit compositor room with a ten-tile doubled rail and exact input, goal, and result plaques.",
+  "anchor": {
+    "owner": "buffer",
+    "beacon": null,
+    "performer": null,
+    "action": "Buffer points to CDEAB at indices 2 through 6 of the doubled ABCDEABCDE rail.",
+    "face": "Unbothered serenity: half-lidded eyes, tiny closed smile, head level over the joint, deliberate hands on the short rail, weight even"
+  },
+  "support": [],
+  "cast": [
+    "ness"
+  ],
+  "witness": {
+    "human": "ness",
+    "doing": "one pace inside on the side wall, a spare tile box against her hip, body turned to the ring's joint",
+    "face": "Doubting lean: chin tucked, one eye slitted, cheek up, mouth pulled aside, head turned to the joint, weight back on the far hip"
+  },
+  "null_marker": null,
+  "data": "s=\"abcde\", goal=\"cdeab\". Doubled s is \"abcdeabcde\"; the goal appears contiguously starting at index 2, so return true.",
+  "modifiers": [],
+  "props": [],
+  "turn": "The rotation hides inside s+s",
+  "oddity": "The five-tile CDEAB segment glows inside the doubled source rail as TRUE lights below.",
+  "tone": {
+    "register": "hushed wonder",
+    "intensity": "medium",
+    "light": "Cool dim bench, one hanging lamp pooled on the ring's joint as the only source, dust still in the beam",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(n²)"
+  },
+  "trap": "Build each rotation separately and compare it; the doubled string already contains every rotation as a window.",
+  "probe": {
+    "room": "the skylit room with the ABCDEABCDE doubled rail",
+    "who": "Buffer pointing to the highlighted CDEAB segment while Ness checks the goal",
+    "impossible": "the rotation segment lighting up inside the doubled source",
+    "means": "if lengths match, goal is a substring of s+s"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/compositor-bench/buffer/prep-strings-rotate-string/variants/room-extended.png",
+      "sha256": "5cd114c8ea62e223c3ef44f0efb7aad0e3a23bab3139f255d865f07b49939912",
+      "bytes": 2369558,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/strings/rotate-string/extended.69d8cc311532.webp",
+      "optimizedSha256": "69d8cc3115328e136178e18793034223da7157f4912ff8a31a13cd2bbe31abb8"
+    }
+  ]
+}

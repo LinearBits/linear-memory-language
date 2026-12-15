@@ -1,0 +1,69 @@
+{
+  "id": "prep-strings-number-of-matching-subsequences",
+  "setting": "key-cabinet",
+  "kit": "buffer",
+  "settingLine": "Entry hall with a free-standing pegboard of lettered hooks, the long tile rail of s running along the wall beneath it.",
+  "anchor": {
+    "owner": "buffer",
+    "beacon": null,
+    "performer": null,
+    "action": "Buffer at the rail's c tile, lifting two short word rails off the c hook, each slid one tile forward, about to re-hang them on the d and e hooks.",
+    "face": "Unbothered serenity: lids half-lowered, tiny closed smile, head level toward the hooks, deliberate hands, weight even."
+  },
+  "support": [],
+  "cast": [
+    "prof-quest"
+  ],
+  "witness": {
+    "human": "prof-quest",
+    "doing": "one pace in on the side wall, a crate of spare hooks in his arms, goggles turned to the crawling rails",
+    "face": "Flustered scramble: knees bent, arms juggling the crate, mouth open, eyes and goggles turned to the self-hanging rails, weight forward."
+  },
+  "null_marker": null,
+  "data": "the rail a b c d e; word rails a, bb, acd, ace — a finished on the tray, bb hung at b, acd and ace lifted off c",
+  "modifiers": [],
+  "props": [
+    {
+      "id": "map-bare-tag-vs-keyed-tag",
+      "where": "MAP — each hook wears one letter tag and hangs the short word rails waiting for that letter"
+    },
+    {
+      "id": "bare-hook",
+      "where": "the d and e hooks bare until the rails arrive; a letter with no waiting word is met by a bare hook"
+    },
+    {
+      "id": "output-bench",
+      "where": "a flat tray at the light end holding the finished word rail a"
+    }
+  ],
+  "turn": "words wait at next letter",
+  "oddity": "The word rails are hanging themselves: the two in Buffer's grip tug free and crawl tile by tile through the air toward their next hooks.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "medium",
+    "light": "warm even wash down the hall, unhurried, motes over the pegboard",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(|s| + Σ|word|)"
+  },
+  "trap": "test each word against s on its own — park every word on the hook of the letter it needs next and walk s once",
+  "probe": {
+    "room": "an entry hall with a lettered pegboard and the long tile rail beneath it",
+    "who": "a tortoise lifting two short word rails off one hook, an old explorer juggling a crate",
+    "impossible": "the word rails pulling free of his hands and crawling to their next hooks on their own",
+    "means": "bucket words by next needed char; for each char of s, advance its bucket's words one step and re-bucket; count completions"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/key-cabinet/buffer/prep-strings-number-of-matching-subsequences/variants/room-extended.png",
+      "sha256": "c2242b5f7b25306d9283c7cb867790a94ff5afcea86442617c0ce2812b1439c9",
+      "bytes": 1570446,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/strings/number-of-matching-subsequences/extended.c3a66c987233.webp",
+      "optimizedSha256": "c3a66c987233edbaecb751ad2f1ed1c3e61dc1a29616ad8e4e51d46cc0b8a482"
+    }
+  ]
+}

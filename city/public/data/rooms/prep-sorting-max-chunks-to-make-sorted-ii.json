@@ -1,0 +1,66 @@
+{
+  "id": "prep-sorting-max-chunks-to-make-sorted-ii",
+  "setting": "pantry-run",
+  "kit": "taller-arrival",
+  "settingLine": "School boot-room: a painted locker wall of identical bins, low benches, and a wall post carrying a sliding peg.",
+  "anchor": {
+    "owner": null,
+    "beacon": "taller-arrival",
+    "performer": "h",
+    "action": "H sees each smaller arriving value merge into the existing chunk-max 5 until the stack holds one maximum and no cut remains.",
+    "face": "Arrival — brows up, mouth closed with the corners up, chin up, chest forward, mid-stride, weight on the front foot."
+  },
+  "support": [],
+  "cast": [
+    "h",
+    "leo"
+  ],
+  "witness": {
+    "human": "leo",
+    "doing": "perched on the low bench at the locker wall's far end, a boot in his lap",
+    "face": "Caught thinking — brows up, mouth flattened, finger to chin, head and shoulders tipped toward the figures pouring into the boots"
+  },
+  "null_marker": null,
+  "data": "Five input positions [5,4,3,2,1] are strictly descending. The monotonic stack merges each would-be chunk into one chunk with maximum 5; sorting that one chunk yields [1,2,3,4,5], so answer 1.",
+  "modifiers": [],
+  "props": [
+    {
+      "id": "high-water-peg",
+      "where": "the sliding peg on the wall post, set at the running maximum of the chunk being formed"
+    },
+    {
+      "id": "open-lids-behind",
+      "where": "bin lids flipped up behind the arrival — the prefix already cut into chunks; lidded bins ahead"
+    }
+  ],
+  "turn": "Each chunk keeps its maximum.",
+  "oddity": "The five descending data blocks draw one continuous boundary around themselves as the chunk-maximum stack collapses to a single 5.",
+  "tone": {
+    "register": "comic chaos",
+    "intensity": "theatrical",
+    "light": "Hard flat daylight through high windows, even across the locker wall, chalk dust kicked up at the trailing heel.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "Sort a copy and cut wherever the running prefix of the original matches the prefix of the sorted array — a sort the stack never needs.",
+  "probe": {
+    "room": "the boot-room locker wall with a row of grey people along it",
+    "who": "a tall man with empty palm presenting the final 1 slot, the height-three and height-four figures yielding",
+    "impossible": "the four figures still stand in their input slots while their one combined maximum 4 appears on a separate plinth",
+    "means": "keep a stack of chunk maxima; while the top exceeds the new value, pop and keep the largest, then push it back"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-alternate-visual-cue-v2-6",
+      "sourcePath": "art/rooms/problems/pantry-run/taller-arrival/prep-sorting-max-chunks-to-make-sorted-ii/variants/room-visual-cue-v2.6.png",
+      "sha256": "2a3037e1fa0404c553a143624f777c1168f0a22359f3e88c91824e54b49d2937",
+      "bytes": 2105270,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/sorting/prep-sorting-max-chunks-to-make-sorted-ii/alternate/visual-cue-v2.6.66ac11f4fce6.webp",
+      "optimizedSha256": "66ac11f4fce686d605c11568d67f0068e57a54cf629721cbf0f8b449eeb20643"
+    }
+  ]
+}

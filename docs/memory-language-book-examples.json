@@ -1,0 +1,386 @@
+{
+  "schemaVersion": 1,
+  "language": "go",
+  "sharedMarkers": ["list-node"],
+  "examples": [
+    {
+      "id": "two-sum",
+      "topic": "arrays",
+      "title": "Two Sum",
+      "task": "Return two distinct indices whose integer values sum to the target, or ok=false.",
+      "example": {
+        "input": "nums = [11, 2, 15, 7], target = 9",
+        "output": "1, 3, true"
+      },
+      "steps": [
+        "Store 11 at index 0, then 2 at index 1 and 15 at index 2 after their lookups miss.",
+        "At 7 at index 3, the needed 2 is already stored at index 1.",
+        "Return indices 1 and 3; the same occurrence was never used twice."
+      ],
+      "remember": "Ask the cabinet for the complement before hanging the current tag.",
+      "guard": "Look up before inserting. Equal values need distinct indices; a wrapped complement must never count as an answer.",
+      "time": "Expected O(n), assuming expected constant-time hash operations.",
+      "space": "O(n) auxiliary map entries.",
+      "sceneKey": "book-problems/two-sum",
+      "codeMarker": "two-sum",
+      "sharedMarkers": [],
+      "diagram": {
+        "kind": "array",
+        "labels": ["11", "2", "15", "7"],
+        "trace": ["i=1: need 7; save 2 \u2192 1", "i=3: need 2; found index 1", "2 + 7 = 9"],
+        "highlight": [1, 3]
+      }
+    },
+    {
+      "id": "best-time-to-buy-sell-stock",
+      "topic": "arrays",
+      "title": "Best Time to Buy and Sell Stock",
+      "task": "With at most one buy followed by one sale, return the largest profit; doing nothing earns zero.",
+      "example": {
+        "input": "prices = [7, 1, 5, 3, 6, 4]",
+        "output": "5"
+      },
+      "steps": [
+        "Remember the cheapest price seen while moving forward in time.",
+        "At price 6, the earlier minimum is 1, so the candidate profit is 5.",
+        "Keep the best profit; later prices cannot move the buy into the future."
+      ],
+      "remember": "Carry the earlier minimum and replace the best-profit card only when profit improves.",
+      "guard": "Prices must be nonnegative ints. Buy before selling; a falling or empty series returns zero, not a loss.",
+      "time": "O(n), one pass.",
+      "space": "O(1) auxiliary state.",
+      "sceneKey": "book-problems/best-time-to-buy-sell-stock",
+      "codeMarker": "best-time-to-buy-sell-stock",
+      "sharedMarkers": [],
+      "diagram": {
+        "kind": "array",
+        "labels": ["7", "1", "5", "3", "6", "4"],
+        "trace": ["lowest: 7 \u2192 1", "sell at 6: 6 \u2212 1 = 5", "best profit stays 5"],
+        "highlight": [1, 4]
+      }
+    },
+    {
+      "id": "product-except-self",
+      "topic": "arrays",
+      "title": "Product Except Self",
+      "task": "For every position, multiply all the other values without division.",
+      "example": {
+        "input": "nums = [1, 2, 3, 4]",
+        "output": "[24, 12, 8, 6]"
+      },
+      "steps": [
+        "Write the product strictly before each position into the output.",
+        "Walk backward, multiplying by the product strictly after that position.",
+        "The two sides meet without including the current value; zeros need no division rule."
+      ],
+      "remember": "The two end vessels meet at each output; the current item stays out.",
+      "guard": "Every computed prefix, suffix and output product must fit int. Empty input returns []; a singleton returns [1].",
+      "time": "O(n), two passes.",
+      "space": "O(1) auxiliary state beyond the O(n) output.",
+      "sceneKey": "book-problems/product-except-self",
+      "codeMarker": "product-except-self",
+      "sharedMarkers": [],
+      "diagram": {
+        "kind": "array",
+        "labels": ["1", "2", "3", "4"],
+        "trace": ["before: [1, 1, 2, 6]", "after: [24, 12, 4, 1]", "output: [24, 12, 8, 6]"]
+      }
+    },
+    {
+      "id": "reverse-linked-list",
+      "topic": "linked-lists",
+      "title": "Reverse Linked List",
+      "task": "Reverse the links of an acyclic singly linked list in place and return its new head.",
+      "example": {
+        "input": "1 \u2192 2 \u2192 3 \u2192 nil",
+        "output": "3 \u2192 2 \u2192 1 \u2192 nil"
+      },
+      "steps": [
+        "Save the next link before changing the current link.",
+        "Point the current node backward toward the already reversed prefix.",
+        "Advance along the saved link; the last processed node becomes the new head."
+      ],
+      "remember": "Clip the next link safely before turning the live link around.",
+      "guard": "The input must be acyclic. Save next before rewiring; reversing links mutates the original nodes.",
+      "time": "O(n), one visit per node.",
+      "space": "O(1) auxiliary pointers.",
+      "sceneKey": "book-problems/reverse-linked-list",
+      "codeMarker": "reverse-linked-list",
+      "sharedMarkers": ["list-node"],
+      "diagram": {
+        "kind": "linked-list",
+        "labels": ["1", "2", "3"],
+        "trace": ["save next = 2", "nil \u2190 1    2 \u2192 3", "nil \u2190 1 \u2190 2 \u2190 3"],
+        "edges": [
+          [0, 1],
+          [1, 2]
+        ]
+      }
+    },
+    {
+      "id": "merge-two-sorted-lists",
+      "topic": "linked-lists",
+      "title": "Merge Two Sorted Lists",
+      "task": "Splice two sorted lists into one sorted chain, reusing their existing nodes.",
+      "example": {
+        "input": "a = 1 \u2192 3 \u2192 5; b = 2 \u2192 4 \u2192 6",
+        "output": "1 \u2192 2 \u2192 3 \u2192 4 \u2192 5 \u2192 6"
+      },
+      "steps": [
+        "Compare the two exposed heads; attach the smaller to the output tail.",
+        "Advance only the list that supplied that node, then advance the tail.",
+        "When one list ends, attach the other's remaining already sorted chain."
+      ],
+      "remember": "Compare the two front links, then re-clip the chosen one onto the output.",
+      "guard": "Inputs must be sorted, acyclic and disjoint. Links are consumed; equality chooses the first list's node first.",
+      "time": "O(a + b) in the worst case for list lengths a and b.",
+      "space": "O(1) auxiliary pointers; existing nodes become the output.",
+      "sceneKey": "book-problems/merge-two-sorted-lists",
+      "codeMarker": "merge-two-sorted-lists",
+      "sharedMarkers": ["list-node"],
+      "diagram": {
+        "kind": "linked-list",
+        "labels": ["1", "3", "5", "2", "4", "6"],
+        "trace": [
+          "fronts 1 and 2 \u2192 take 1",
+          "fronts 3 and 2 \u2192 take 2",
+          "repeat; attach the remaining tail"
+        ],
+        "edges": [
+          [0, 1],
+          [1, 2],
+          [3, 4],
+          [4, 5]
+        ]
+      }
+    },
+    {
+      "id": "linked-list-cycle",
+      "topic": "linked-lists",
+      "title": "Linked List Cycle",
+      "task": "Return whether following Next pointers eventually revisits the same node.",
+      "example": {
+        "input": "3 \u2192 2 \u2192 0 \u2192 \u22124; the final link returns to node 2",
+        "output": "true"
+      },
+      "steps": [
+        "Advance the slow pointer once and the fast pointer twice.",
+        "On the same loop, fast eventually catches slow at one node identity.",
+        "If fast reaches nil first, the chain has an end and no cycle."
+      ],
+      "remember": "Two walkers share one looping track; the faster stride eventually catches the slower.",
+      "guard": "Compare node pointers, not values. Check fast and fast.Next before taking two steps; the list stays unchanged.",
+      "time": "O(n) over the distinct nodes reached.",
+      "space": "O(1) auxiliary pointers.",
+      "sceneKey": "book-problems/linked-list-cycle",
+      "codeMarker": "linked-list-cycle",
+      "sharedMarkers": ["list-node"],
+      "diagram": {
+        "kind": "linked-list",
+        "labels": ["3", "2", "0", "\u22124"],
+        "trace": [
+          "start: slow=3, fast=3",
+          "step 1: slow=2, fast=0",
+          "step 3: both reach the \u22124 node"
+        ],
+        "edges": [
+          [0, 1],
+          [1, 2],
+          [2, 3],
+          [3, 1]
+        ],
+        "cycleTo": 1
+      }
+    },
+    {
+      "id": "unweighted-shortest-path",
+      "topic": "graphs",
+      "title": "Unweighted Shortest Path",
+      "task": "Return one fewest-edge path between two vertices, or nil when no path exists.",
+      "example": {
+        "input": "0 \u2192 {1, 2}; 1 \u2192 3; 2 \u2192 3; start=0, goal=3",
+        "output": "[0, 1, 3]"
+      },
+      "steps": [
+        "Enqueue the start and mark it discovered before the search begins.",
+        "Serve the queue front; record each new neighbour's parent when enqueuing it.",
+        "At the goal, follow parent links back and reverse that path."
+      ],
+      "remember": "Gigabyte's complete frontier advances before the next ring begins.",
+      "guard": "Edges must have equal unit cost and endpoints in 0\u2026n\u22121. Mark on enqueue; adjacency order breaks shortest-path ties.",
+      "time": "O(V + E) for adjacency lists, including O(V) initialization and path recovery.",
+      "space": "O(V) auxiliary parents and queue, plus up to O(V) output.",
+      "sceneKey": "book-problems/unweighted-shortest-path",
+      "codeMarker": "unweighted-shortest-path",
+      "sharedMarkers": [],
+      "diagram": {
+        "kind": "graph",
+        "labels": ["0", "1", "2", "3"],
+        "trace": ["distance 0: [0]", "distance 1: [1, 2]", "distance 2: [3]; parent[3]=1"],
+        "edges": [
+          [0, 1],
+          [0, 2],
+          [1, 3],
+          [2, 3]
+        ],
+        "highlight": [0, 1, 3]
+      }
+    },
+    {
+      "id": "number-of-islands",
+      "topic": "graphs",
+      "title": "Number of Islands",
+      "task": "Count groups of land cells connected horizontally or vertically, using an explicit DFS stack.",
+      "example": {
+        "input": "grid rows: 11000 / 11000 / 00100 / 00011",
+        "output": "3"
+      },
+      "steps": [
+        "An unvisited land cell starts a new island and increments the count.",
+        "Mark it as water when pushing it; drain its whole component through the stack.",
+        "Resume the outer scan; the next remaining land cell starts another island."
+      ],
+      "remember": "Badger finishes one connected patch before the scan starts another.",
+      "guard": "Requires a rectangular 0/1 grid. Diagonals do not connect; land is changed to water in the caller's grid.",
+      "time": "O(rows \u00d7 cols), linear in the total number of cells.",
+      "space": "O(rows \u00d7 cols) worst-case auxiliary stack; visited marks reuse the input.",
+      "sceneKey": "book-problems/number-of-islands",
+      "codeMarker": "number-of-islands",
+      "sharedMarkers": [],
+      "diagram": {
+        "kind": "grid",
+        "labels": ["11000", "11000", "00100", "00011"],
+        "trace": [
+          "start (0,0): mark four cells",
+          "start (2,2): mark one cell",
+          "start (3,3): mark two cells \u2192 3 islands"
+        ]
+      }
+    },
+    {
+      "id": "course-schedule",
+      "topic": "graphs",
+      "title": "Course Schedule",
+      "task": "Return whether every course can be completed; each pair is [course, prerequisite].",
+      "example": {
+        "input": "count=4, prerequisites=[[1,0],[2,0],[3,1],[3,2]]",
+        "output": "true"
+      },
+      "steps": [
+        "Count each course's unmet prerequisites and enqueue every zero-count course.",
+        "Complete a ready course; release each dependent and enqueue it when its count reaches zero.",
+        "All courses enqueued means success; a trapped remainder contains a dependency cycle."
+      ],
+      "remember": "Build the bicycle only from ready parts; a dependency loop cannot lift off the floor.",
+      "guard": "Orient prerequisite \u2192 course, not the reverse meaning. Invalid IDs return false; count=0 with no edges is true.",
+      "time": "O(V + E), with one visit per course and prerequisite edge.",
+      "space": "O(V + E) auxiliary adjacency, indegree counts and queue.",
+      "sceneKey": "book-problems/course-schedule",
+      "codeMarker": "course-schedule",
+      "sharedMarkers": [],
+      "diagram": {
+        "kind": "graph",
+        "labels": ["0", "1", "2", "3"],
+        "trace": ["ready: [0]", "after 0: [1, 2]", "after 1 and 2: [3]; all four finish"],
+        "edges": [
+          [0, 1],
+          [0, 2],
+          [1, 3],
+          [2, 3]
+        ]
+      }
+    },
+    {
+      "id": "climbing-stairs",
+      "topic": "dp",
+      "title": "Climbing Stairs",
+      "task": "Count the ways to climb n steps with moves of one or two; zero steps has one empty way.",
+      "example": {
+        "input": "n = 5",
+        "output": "8, true"
+      },
+      "steps": [
+        "Start with ways[0]=1 and ways[1]=1.",
+        "The next count combines ways ending with one step and ways ending with two.",
+        "Keep only the latest two counts, computing the sum before replacing either."
+      ],
+      "remember": "Carry the latest two counts; combine them before replacing either one.",
+      "guard": "ok=false rejects negative n or uint64 overflow. n=92 fits; n=93 does not. Multiple assignment preserves both old counts.",
+      "time": "O(n) additions for representable results; overflow stops further work.",
+      "space": "O(1) auxiliary fixed-width counters.",
+      "sceneKey": "book-problems/climbing-stairs",
+      "codeMarker": "climbing-stairs",
+      "sharedMarkers": [],
+      "diagram": {
+        "kind": "dp",
+        "labels": ["0:1", "1:1", "2:2", "3:3", "4:5", "5:8"],
+        "trace": ["two bases: 1, 1", "latest pair: 3, 5", "next count: 3 + 5 = 8"],
+        "highlight": [3, 4, 5]
+      }
+    },
+    {
+      "id": "coin-change",
+      "topic": "dp",
+      "title": "Coin Change",
+      "task": "With unlimited positive-denomination coins, return the minimum number needed for an amount, or \u22121 if impossible.",
+      "example": {
+        "input": "coins = [1, 3, 4], amount = 6",
+        "output": "2, using 3 + 3"
+      },
+      "steps": [
+        "Set dp[0]=0; each later amount begins as unreachable.",
+        "For each usable last coin, try one plus the earlier amount's solved minimum.",
+        "Keep the smallest count: amount 6 chooses 3+3 over the greedy 4+1+1."
+      ],
+      "remember": "Every amount's cubby receives its cheapest answer from an already solved smaller amount.",
+      "guard": "Coins must be positive; amount must fit an allocatable int-indexed table. Invalid or unreachable requests return \u22121; unreachable states are never incremented.",
+      "time": "O(amount \u00d7 number of coin denominations).",
+      "space": "O(amount) auxiliary DP entries.",
+      "sceneKey": "book-problems/coin-change",
+      "codeMarker": "coin-change",
+      "sharedMarkers": [],
+      "diagram": {
+        "kind": "dp",
+        "labels": ["0:0", "1:1", "2:2", "3:1", "4:1", "5:2", "6:2"],
+        "trace": [
+          "dp[3]=1 using coin 3",
+          "dp[6] can use dp[3]+1",
+          "minimum 2 beats greedy 3 coins"
+        ],
+        "highlight": [3, 6]
+      }
+    },
+    {
+      "id": "house-robber",
+      "topic": "dp",
+      "title": "House Robber",
+      "task": "Maximize money from nonadjacent houses on one linear street, allowing the choice to take none.",
+      "example": {
+        "input": "houses = [2, 7, 9, 3, 1]",
+        "output": "12, true; take 2 + 9 + 1"
+      },
+      "steps": [
+        "Keep the best answer before the previous house and before the current house.",
+        "Compare skipping this house with taking it plus the answer from two houses back.",
+        "Save the larger answer, then roll both states forward together."
+      ],
+      "remember": "Take this house only with the two-back answer; the neighbouring house must stay out.",
+      "guard": "This is the linear-street variant. ok=false rejects negative amounts or an optimal total exceeding int; empty input returns 0,true.",
+      "time": "O(n), one recurrence per house.",
+      "space": "O(1) auxiliary DP values.",
+      "sceneKey": "book-problems/house-robber",
+      "codeMarker": "house-robber",
+      "sharedMarkers": [],
+      "diagram": {
+        "kind": "dp",
+        "labels": ["2", "7", "9", "3", "1"],
+        "trace": [
+          "best prefixes: 2, 7, 11",
+          "skip 3: best remains 11",
+          "take 1 with two-back 11 \u2192 12"
+        ],
+        "highlight": [0, 2, 4]
+      }
+    }
+  ]
+}

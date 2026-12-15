@@ -1,0 +1,52 @@
+{
+  "id": "prep-linked-lists-delete-every-kth-node-in-dll",
+  "setting": "chain-workshop",
+  "kit": "re-link",
+  "settingLine": "Chain workshop with an exact six-node doubly linked input and three-node survivor board.",
+  "anchor": {
+    "owner": null,
+    "beacon": "re-link",
+    "performer": "bruno",
+    "action": "Bruno holds a removed link while the board marks every second input node 2, 4, and 6 for deletion.",
+    "face": "protective frown: brows down, mouth pressed tight, stance widened, weight dropped, chest turned to the neighbour links snapping shut across the gap."
+  },
+  "support": [],
+  "cast": [
+    "bruno"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "INPUT [1,2,3,4,5,6], k=2. Delete original positions 2,4,6; RESULT [1,3,5] with both forward and backward links.",
+  "modifiers": [],
+  "props": [],
+  "turn": "Unclip both sides; neighbours rejoin",
+  "oddity": "before the freed link has left his hands, the links above and below it stretch toward each other and clip together across the gap unaided.",
+  "tone": {
+    "register": "comic chaos",
+    "intensity": "theatrical",
+    "light": "bright flat overhead wash, mid-snap energy, chain dust kicked up, Bruno the one startled figure",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "relink prev.next and forget next.prev — half a deletion; the backward walk still finds the ghost.",
+  "probe": {
+    "room": "chain workshop with six input nodes and three bidirectional survivor nodes",
+    "who": "Bruno holding a removed link beside the complete board",
+    "impossible": "the neighboring links reconnecting around each even-positioned deletion",
+    "means": "walk counting; at step k: prev.next = next, next.prev = prev, reset the count, continue from next"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-alternate-v2",
+      "sourcePath": "art/rooms/problems/chain-workshop/re-link/prep-linked-lists-delete-every-kth-node-in-dll/variants/room-v2.png",
+      "sha256": "68764827f67ebd5b684d7b2d6bdbc8e0919a9084673c778c804e9d6e5bc49ace",
+      "bytes": 1471422,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/linked-lists/delete-every-kth-node-in-dll/alternate/v2.880530e5d1d1.webp",
+      "optimizedSha256": "880530e5d1d14fd636f59e33dbd010d3337732fa529fc3239ec0b2a0abd38548"
+    }
+  ]
+}

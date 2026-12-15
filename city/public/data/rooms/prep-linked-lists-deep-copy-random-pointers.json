@@ -1,0 +1,80 @@
+{
+  "id": "prep-linked-lists-deep-copy-random-pointers",
+  "setting": "key-cabinet",
+  "kit": "big-head",
+  "settingLine": "Warm key cabinet with two detached five-tag chains and a random-index map.",
+  "anchor": {
+    "owner": null,
+    "beacon": "big-head",
+    "performer": "tya",
+    "action": "Tya, with a giant thinking head and tiny body, points at the complete original and copy chains.",
+    "face": "calm already-know-it: brows level, lids half-lowered, small closed smile, head tilted toward the hung tag, finger resting on it, weight on both feet."
+  },
+  "support": [
+    {
+      "owner": null,
+      "beacon": "gear-nest",
+      "performer": null,
+      "doing": "Unmanned open clock-works on the side wall, with plain unlabeled gears.",
+      "face": null
+    }
+  ],
+  "cast": [
+    "tya",
+    "ness"
+  ],
+  "witness": {
+    "human": "ness",
+    "doing": "one pace in on the side wall beside the pegboard, head turned up to the cord climbing from the tag under Tya's finger",
+    "face": "doubting lean: chin tucked, head turned to the climbing cord, one eye narrowed to a slit, mouth pulled to one side, weight on the far hip, free hand half-raised"
+  },
+  "null_marker": null,
+  "data": "Original values [7,13,11,10,1]; random indices [null,0,4,2,0]. All five clones have corresponding internal Next and Random links; output copied 5/5.",
+  "modifiers": [],
+  "props": [
+    {
+      "id": "map-bare-tag-vs-keyed-tag",
+      "where": "the complete ORIGINAL and COPY tag rows form the five cached mappings"
+    }
+  ],
+  "turn": "Seen before? Reuse its copy",
+  "oddity": "the copy-link fob under her finger stretches its cord up to the copy chain overhead, clipping itself in where the original's random cord points.",
+  "tone": {
+    "register": "hushed wonder",
+    "intensity": "theatrical",
+    "light": "cool dim hall; one warm shaft on the pegboard and the finger-tag as the room's single primary source; slow dust motes",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "copy the next chain first, then chase every random cord from the head again — a full walk per link, quadratic.",
+  "probe": {
+    "room": "the key cabinet with two five-tag chains and exact random map",
+    "who": "Tya with a visibly enormous head above a small narrow body, alongside Ness",
+    "impossible": "five detached clone tags retaining their own pointer targets",
+    "means": "seen[node] returns the cached copy; otherwise make it, store it, then recurse on next and random"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/key-cabinet/big-head/prep-linked-lists-deep-copy-random-pointers/variants/room-extended.png",
+      "sha256": "a4f0505457d7949ec3eb7b01c117c8debddadacb34e1764161a99432146e3f40",
+      "bytes": 2388284,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/linked-lists/deep-copy-random-pointers/extended.2d84195d2293.webp",
+      "optimizedSha256": "2d84195d2293ef3671a050fca70d8cff097a50689944fe7fdf60d2471c1e480d"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-alternate-visual-cue-v2-6",
+      "sourcePath": "art/rooms/problems/key-cabinet/big-head/prep-linked-lists-deep-copy-random-pointers/variants/room-visual-cue-v2.6.png",
+      "sha256": "46cd7de3babb01b7c163f91c83d22f3c8ba36c115b1e36f5fef1d1f1a1754297",
+      "bytes": 2483890,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/linked-lists/deep-copy-random-pointers/alternate/visual-cue-v2.6.5a400f4fb003.webp",
+      "optimizedSha256": "5a400f4fb003708eada5ad4b93de2c9a5c60c3717a2b766185fbebbf56e99b5e"
+    }
+  ]
+}

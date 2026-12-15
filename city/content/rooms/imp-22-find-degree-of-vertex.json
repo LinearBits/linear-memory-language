@@ -1,0 +1,62 @@
+{
+  "id": "imp-22-find-degree-of-vertex",
+  "setting": "detective-corkboard",
+  "kit": "magnifying-glass",
+  "settingLine": "Attic case room: sloped ceiling, one dormer, a cork wall of photos and string over bare boards.",
+  "anchor": {
+    "owner": null,
+    "beacon": "magnifying-glass",
+    "performer": "ness",
+    "action": "Dinner-plate lens an inch from one photo's pin where four strings knot in, brush paused in her other hand, the rest of the board untouched.",
+    "face": "Doubting lean — chin tucked, one eye narrowed to a slit, cheek pushed up, mouth pulled sideways, weight back on the far hip."
+  },
+  "support": [],
+  "cast": [
+    "ness"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "staged query vertex 2 has adjacency [0,1,3,4], four distinct neighbors, so deg(2)=4. The six-node graph also includes road 4–5.",
+  "modifiers": [],
+  "props": [],
+  "turn": "Degree is arrowheads both ways.",
+  "oddity": "Under the lens exactly four distinct strings radiate from vertex 2 to 0, 1, 3, and 4; their count resolves instantly.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "subtle",
+    "light": "Even daylight wash from the dormer at the door side, slow dust, soft short shadows on the boards.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(1)"
+  },
+  "trap": "Scan the whole edge list to answer one vertex when its own row already holds the answer.",
+  "probe": {
+    "room": "a sloped attic case room with one dormer and a corkboard",
+    "who": "a teen detective with a magnifying glass on one photo's pin",
+    "impossible": "exactly four distinct strings glow out of vertex 2 under the lens",
+    "means": "in this undirected adjacency list, vertex 2's degree is the length of row 2: four neighbours."
+  },
+  "images": [
+    {
+      "role": "parent",
+      "roomId": "problem",
+      "sourcePath": "art/rooms/problems/detective-corkboard/magnifying-glass/imp-22-find-degree-of-vertex/room.png",
+      "sha256": "ad6b83082ec5a12a757af7c3431ce702ae12bcc3311b0c353377216b03e748fc",
+      "bytes": 1673225,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/graphs/imp-22-find-degree-of-vertex.2a5ca1ec5bed.webp",
+      "optimizedSha256": "2a5ca1ec5bed90131514e058312d4f3c93063bd034820e62c72060ac85789aea"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/detective-corkboard/magnifying-glass/imp-22-find-degree-of-vertex/variants/room-extended.png",
+      "sha256": "899c39c686364e5e6dbf373e127d670da30a9df2a969421e461123d7a9f3edf0",
+      "bytes": 1677291,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/graphs/imp-22-find-degree-of-vertex/extended.712e819f93bf.webp",
+      "optimizedSha256": "712e819f93bfd7e161bb00900094b003fb461523e0f3e2c2a704d58242231a9b"
+    }
+  ]
+}

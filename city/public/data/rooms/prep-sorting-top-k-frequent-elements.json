@@ -1,0 +1,79 @@
+{
+  "id": "prep-sorting-top-k-frequent-elements",
+  "setting": "pantry-run",
+  "kit": "greedy-grab",
+  "settingLine": "Tenement shoe-cubby wall: a grid of open cubbies indexed bottom to top, a low sorting bench beside it.",
+  "anchor": {
+    "owner": null,
+    "beacon": "greedy-grab",
+    "performer": "ben",
+    "action": "Ben gathers the three value-1 tiles from count-three bucket, then two value-2 tiles from count-two bucket, stopping when two distinct values [1,2] are selected.",
+    "face": "Decisive grab — brows high and relaxed, eyes on the shoes in his closed hand, open grin, weight rocked onto the front foot."
+  },
+  "support": [],
+  "cast": [
+    "ben",
+    "leo"
+  ],
+  "witness": {
+    "human": "leo",
+    "doing": "mid-depth beside the sorting bench, a shoe-brush held still in both hands",
+    "face": "Caught thinking — brows up, mouth flattened, finger to chin, head and shoulders tipped toward the stack hanging above his palm"
+  },
+  "null_marker": null,
+  "data": "Six input tiles [1,1,1,2,2,3], k=2. Frequency buckets are value 1→3, value 2→2, value 3→1; scanning from highest count selects output [1,2].",
+  "modifiers": [
+    {
+      "name": "frequency counting",
+      "where": "matching shoes piled together, each pile sitting in the cubby whose position is its count"
+    },
+    {
+      "name": "sorting",
+      "where": "the cubby grid graded by count, the fullest counts at the top, so his hand starts high and walks down"
+    }
+  ],
+  "props": [
+    {
+      "id": "pigeonhole-bucket-rack",
+      "where": "the count-indexed cubby grid: three red value-1 shoes have left count three, two blue value-2 shoes have left count two, and one green value-3 shoe remains at count one"
+    },
+    {
+      "id": "output-bench",
+      "where": "the low bench holds the two blue value-2 shoes with selected-value plaques 1 and 2; Ben holds the red value-1 trio over the first plaque"
+    },
+    {
+      "id": "lidded-run-ahead",
+      "where": "the scan stops at k=2 selected values while the single green shoe remains in the lower count-one cubby"
+    }
+  ],
+  "turn": "Counts become the shelf index.",
+  "oddity": "The shoes he lifts stay stacked in mid-air above his open palm, exactly three high — as tall as the number of the cubby they came from.",
+  "tone": {
+    "register": "warm triumph",
+    "intensity": "medium",
+    "light": "Late golden light across the cubby wall, motes lifting where the pile came out, warm still air.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "Sort the whole frequency table by count — an O(n log n) sort when the counts themselves can be the index.",
+  "probe": {
+    "room": "the shoe-cubby wall whose cubbies are numbered by how many, with a sorting bench beside it",
+    "who": "a big kid holding the three red shoes lifted from the empty count-three cubby, with the blue pair already selected on the bench",
+    "impossible": "the lifted pile hangs stacked in the air, as tall as the cubby's own number",
+    "means": "count with a map, drop each item into the cubby of its count, then walk the cubbies downward until k are taken"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/pantry-run/greedy-grab/prep-sorting-top-k-frequent-elements/variants/room-extended.png",
+      "sha256": "921780942b77e200ce71f94c2641dd59d02eab4dd306ad84ca43b591722f2325",
+      "bytes": 1489124,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/sorting/prep-sorting-top-k-frequent-elements/extended.ec9c396f20d2.webp",
+      "optimizedSha256": "ec9c396f20d2fd144bb2bbd40e31625f2e0098e0e07bd8b54f18793a8ebca930"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+import { BookOpenText, Building2, DoorOpen, LibraryBig } from 'lucide-react';
+import { defineModule } from '@linearbits/sdk';
+
+/**
+ * Big O City and Memory Language: the explorable 3D city of 16 algorithm
+ * districts, the library of Memory Language rooms, and the grammar every
+ * room follows, at `/erp/big-o-city`. The pages live in `@memory/city`; Learn
+ * serves the runtime data from `public/erp-apps/big-o-city/`.
+ */
+export default defineModule({
+  id: 'big-o-city',
+  suite: 'kernel',
+  title: 'Big O City',
+  description:
+    'An explorable 3D city of algorithm districts, the Memory Language room library, and its grammar.',
+  icon: Building2,
+  category: 'Learning',
+  order: 60,
+  scope: 'both',
+  backendModules: [],
+  pages: [
+    {
+      path: '',
+      title: 'The city',
+      icon: Building2,
+      load: () => import('@memory/city/pages/CityPage'),
+    },
+    {
+      path: 'rooms',
+      title: 'Room library',
+      icon: LibraryBig,
+      load: () => import('@memory/city/pages/RoomLibraryPage'),
+    },
+    {
+      path: 'rooms/:slug',
+      title: 'Memory room',
+      icon: DoorOpen,
+      nav: false,
+      load: () => import('@memory/city/pages/RoomDetailPage'),
+    },
+    {
+      path: 'grammar',
+      title: 'Memory Language grammar',
+      icon: BookOpenText,
+      load: () => import('@memory/city/pages/GrammarPage'),
+    },
+  ],
+});

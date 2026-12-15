@@ -1,0 +1,61 @@
+{
+  "id": "prep-trees-is-complete",
+  "setting": "stairwell-landing",
+  "kit": "gigabyte",
+  "settingLine": "Warm stairwell with a six-node complete-tree board and queue rope.",
+  "anchor": {
+    "owner": "gigabyte",
+    "beacon": null,
+    "performer": null,
+    "action": "Gigabyte scans levels 1, then 2 and 3, then 4, 5, and 6 before the final empty slot.",
+    "face": "Hunger-joy: mouth wide open in a grin, eyes crescent, belly forward, claws spread on the landing, rings spreading outward."
+  },
+  "support": [],
+  "cast": [
+    "bruno"
+  ],
+  "witness": {
+    "human": "bruno",
+    "doing": "full height on the level above, palm flat on its rail, one flight over his head and one below his boots",
+    "face": "Protective frown: brows down, mouth pressed tight, stance widened, weight dropped, chest turned to the spreading bare slot."
+  },
+  "null_marker": null,
+  "data": "Tree [1,2,3,4,5,6] is complete: true.",
+  "modifiers": [
+    {
+      "name": "visited",
+      "where": "the settled inner rings frozen in the landings Gigabyte's wavefront has already passed"
+    }
+  ],
+  "props": [],
+  "turn": "After a gap, nothing allowed",
+  "oddity": "The bare slot's shape rides outward on Gigabyte's ring, and every landing the ring reaches past it goes bare too, tiles and all.",
+  "tone": {
+    "register": "comic chaos",
+    "intensity": "medium",
+    "light": "even door-side wash across every landing, short shadows under the raised rings, air full of shaken dust",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "Check only that every level above the last is full, and miss a gap sitting inside the last level.",
+  "probe": {
+    "room": "stairwell with tree 1 / 2,3 / 4,5,6,empty",
+    "who": "a teal lizard landed on the third level, rings lifting along it, a big bald man measuring the well above",
+    "impossible": "the queue rope reaching the one final empty slot without a later node",
+    "means": "level-order the tree with the empty children in the queue; once a gap is served, any real node after it fails"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/stairwell-landing/gigabyte/prep-trees-is-complete/variants/room-extended.png",
+      "sha256": "f3f6e01b84549a55c299faa44714a6daf1cfc3c4d679223c178a4e54e554eb48",
+      "bytes": 2252451,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/trees/prep-trees-is-complete/extended.e9e2e112ef7b.webp",
+      "optimizedSha256": "e9e2e112ef7b8f55722ff30cfda96d758739b98c184c5528a9cb05d2521f967c"
+    }
+  ]
+}

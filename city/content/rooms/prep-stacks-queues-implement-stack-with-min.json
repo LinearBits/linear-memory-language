@@ -1,0 +1,62 @@
+{
+  "id": "prep-stacks-queues-implement-stack-with-min",
+  "setting": "plate-tower",
+  "kit": "magnifying-glass",
+  "settingLine": "Plate Tower with paired value and running-minimum stacks.",
+  "anchor": {
+    "owner": null,
+    "beacon": "magnifying-glass",
+    "performer": null,
+    "action": "The top 2 leaves both stacks, exposing a helper minimum of 3.",
+    "face": "Focused on the active worked-example state, with hands and gaze directed toward the next verified step."
+  },
+  "support": [],
+  "cast": [
+    "prof-quest"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "Main stack bottom-to-top is 5,3,7,2; helper minima bottom-to-top are 5,3,3,2. Min=2, Pop=2, then Min=3.",
+  "modifiers": [],
+  "props": [],
+  "turn": "Every plate remembers its min",
+  "oddity": "A second blue stack records each depth minimum beside the gold value stack.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "subtle",
+    "light": "Warm room light with the input, active state, and output legible at thumbnail scale.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(1) per op"
+  },
+  "trap": "Keep one running min and lose it when that element pops.",
+  "probe": {
+    "room": "Plate Tower with paired value and running-minimum stacks.",
+    "who": "The top 2 leaves both stacks, exposing a helper minimum of 3.",
+    "impossible": "A second blue stack records each depth minimum beside the gold value stack.",
+    "means": "push the value and current minimum together, then pop both together"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-visual-cue",
+      "sourcePath": "art/rooms/problems/plate-tower/magnifying-glass/prep-stacks-queues-implement-stack-with-min/variants/room-visual-cue.png",
+      "sha256": "8ef0775f7a4970fabdefae2f1533847787f028419491e64527e0bec42442ab18",
+      "bytes": 2742201,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/stacks-queues/implement-stack-with-min/visual-cue.388ef300be43.webp",
+      "optimizedSha256": "388ef300be43bef5a7ff1ac8f37a35e9d4f42310edcead4c071f0a54e6c3c415"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/plate-tower/magnifying-glass/prep-stacks-queues-implement-stack-with-min/variants/room-extended.png",
+      "sha256": "2f932b49933e0309cb1566dbccf0787e2e8007a698fba0c178a30818fca580cb",
+      "bytes": 2734546,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/stacks-queues/implement-stack-with-min/extended.92e1eedd1150.webp",
+      "optimizedSha256": "92e1eedd1150f9b39a63f695468e00fe7a3e4aec2aca2ef34a85abc5aeb846c6"
+    }
+  ]
+}

@@ -1,0 +1,398 @@
+[
+ {
+  "id": "lru-cache-core",
+  "title": "LRU cache",
+  "difficulty": "Medium",
+  "course": "System Design",
+  "topic": "Foundation",
+  "tags": [
+   "design",
+   "hash-map"
+  ],
+  "pattern": "Hash map + doubly linked list LRU",
+  "summary": "Map key->node; the list keeps MRU at the front, LRU at the tail",
+  "brief": {
+   "statements": [
+    "Given a capacity and a sequence of get(key) and put(key, value) calls on an LRU cache, return the result of every get call: the key's current value, or -1 if it is not cached. A get hit or any put makes that key the most recently used, and putting a new key into a full cache first evicts the least recently used key.",
+    "Map key->node; the list keeps MRU at the front, LRU at the tail."
+   ],
+   "recipe": "get/put -> remove+insertFront; over capacity -> evict tail.prev",
+   "equation": null
+  },
+  "timeComplexity": "O(1) get/put",
+  "spaceComplexity": "O(capacity)",
+  "echoes": [],
+  "similar": [],
+  "legacyRoom": "design/lru-cache",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type node struct {\n\tkey, val   int\n\tprev, next *node\n}\n\ntype LRUCache struct {\n\tcap        int\n\tcache      map[int]*node\n\thead, tail *node\n}\n\nfunc Constructor(capacity int) LRUCache {\n\th, t := &node{}, &node{}\n\th.next, t.prev = t, h\n\treturn LRUCache{cap: capacity, cache: map[int]*node{}, head: h, tail: t}\n}\n\nfunc (c *LRUCache) remove(n *node) { n.prev.next, n.next.prev = n.next, n.prev }\nfunc (c *LRUCache) addHead(n *node) {\n\tn.next, n.prev = c.head.next, c.head\n\tc.head.next.prev, c.head.next = n, n\n}\nfunc (c *LRUCache) moveHead(n *node) { c.remove(n); c.addHead(n) }\n\nfunc (c *LRUCache) Get(key int) int {\n\tif n, ok := c.cache[key]; ok {\n\t\tc.moveHead(n)\n\t\treturn n.val\n\t}\n\treturn -1\n}\n\nfunc (c *LRUCache) Put(key, value int) {\n\tif n, ok := c.cache[key]; ok {\n\t\tn.val = value\n\t\tc.moveHead(n)\n\t\treturn\n\t}\n\tif len(c.cache) >= c.cap {\n\t\tlru := c.tail.prev\n\t\tc.remove(lru)\n\t\tdelete(c.cache, lru.key)\n\t}\n\tn := &node{key: key, val: value}\n\tc.cache[key] = n\n\tc.addHead(n)\n}\n"
+  },
+  "portSolution": null
+ },
+ {
+  "id": "prep-design-amount-of-new-area-painted-each-day",
+  "title": "Amount of New Area Painted Each Day",
+  "difficulty": "Medium",
+  "course": "System Design",
+  "topic": "Design",
+  "tags": [
+   "design",
+   "array"
+  ],
+  "pattern": "Jump Array",
+  "summary": "A jump array links each painted unit to the next candidate coordinate; follow links across old paint and count only newly visited units.",
+  "brief": {
+   "statements": [
+    "Given paint, where paint[i] = [start_i, end_i) is the half-open stretch painted on day i, return an array whose i-th value is how much of day i's stretch had not been painted on any earlier day.",
+    "A jump array links each painted unit to the next candidate coordinate; follow links across old paint and count only newly visited units."
+   ],
+   "recipe": "Jump-worm paint: unpainted cells eat paint & hop; painted cells teleport past whole ranges via path compression",
+   "equation": null
+  },
+  "timeComplexity": "O((n + C) log C)",
+  "spaceComplexity": "O(C)",
+  "echoes": [
+   "guard-empty",
+   "running-best"
+  ],
+  "similar": [],
+  "legacyRoom": "design/amount-of-new-area-painted-each-day",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func amountPainted(paint [][]int) []int {\n\tmaxR := 0\n\tfor _, p := range paint {\n\t\tif p[1] > maxR {\n\t\t\tmaxR = p[1]\n\t\t}\n\t}\n\tjump := make([]int, maxR+1)\n\tres := make([]int, len(paint))\n\tfor day, p := range paint {\n\t\tl, r := p[0], p[1]\n\t\tcnt := 0\n\t\tfor i := l; i < r; {\n\t\t\tif jump[i] == 0 {\n\t\t\t\tjump[i] = i + 1\n\t\t\t\tcnt++\n\t\t\t\ti++\n\t\t\t} else {\n\t\t\t\tnext := jump[i]\n\t\t\t\tjump[i] = r\n\t\t\t\ti = next\n\t\t\t}\n\t\t}\n\t\tres[day] = cnt\n\t}\n\treturn res\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def amount_painted(paint: list[list[int]]) -> list[int]:\n    max_end = max((end for _, end in paint), default=0)\n    jump = [0] * (max_end + 1)\n    result = []\n    for start, end in paint:\n        added, position = 0, start\n        while position < end:\n            if jump[position] == 0:\n                jump[position] = position + 1\n                added += 1\n                position += 1\n            else:\n                next_position = jump[position]\n                jump[position] = end\n                position = next_position\n        result.append(added)\n    return result"
+  }
+ },
+ {
+  "id": "prep-design-design-an-expression-tree-with-evaluate-function",
+  "title": "Expression Tree / Design an Expression Tree",
+  "difficulty": "Medium",
+  "course": "System Design",
+  "topic": "Design",
+  "tags": [
+   "design",
+   "stack"
+  ],
+  "pattern": "Stack",
+  "summary": "Build an expression tree from postfix tokens so each operator node can recursively evaluate its operands.",
+  "brief": {
+   "statements": [
+    "Given a valid postfix expression as a list of tokens (non-negative integers and the operators +, -, *, /), build the corresponding binary expression tree and return the integer its root's evaluate() returns, where / truncates toward zero.",
+    "Build an expression tree from postfix tokens so each operator node can recursively evaluate its operands."
+   ],
+   "recipe": "scan postfix tokens; push values; for an operator, pop right then left, attach them, and push the new node",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "node-struct"
+  ],
+  "similar": [
+   "prep-design-exclusive-time-of-functions",
+   "prep-stacks-queues-simplify-path",
+   "prep-math-basic-calculator-ii",
+   "imp-69-longest-valid-parentheses"
+  ],
+  "legacyRoom": "design/design-an-expression-tree-with-evaluate-function",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "import \"strconv\"\n\ntype ExprNode struct {\n\tval         string\n\tleft, right *ExprNode\n}\n\nfunc (n *ExprNode) Evaluate() int {\n\tif n.left == nil {\n\t\tv, _ := strconv.Atoi(n.val)\n\t\treturn v\n\t}\n\tl, r := n.left.Evaluate(), n.right.Evaluate()\n\tswitch n.val {\n\tcase \"+\":\n\t\treturn l + r\n\tcase \"-\":\n\t\treturn l - r\n\tcase \"*\":\n\t\treturn l * r\n\tcase \"/\":\n\t\treturn l / r\n\t}\n\treturn 0\n}\n\nfunc buildTree(postfix []string) *ExprNode {\n\tvar stack []*ExprNode\n\tfor _, tok := range postfix {\n\t\tif tok == \"+\" || tok == \"-\" || tok == \"*\" || tok == \"/\" {\n\t\t\tr, l := stack[len(stack)-1], stack[len(stack)-2]\n\t\t\tstack = stack[:len(stack)-2]\n\t\t\tstack = append(stack, &ExprNode{tok, l, r})\n\t\t} else {\n\t\t\tstack = append(stack, &ExprNode{val: tok})\n\t\t}\n\t}\n\treturn stack[0]\n}\n\ntype TreeBuilder struct{}\n\nfunc (tb *TreeBuilder) BuildTree(postfix []string) *ExprNode {\n\treturn buildTree(postfix)\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "class ExprNode:\n    def __init__(self, value: str, left=None, right=None):\n        self.value, self.left, self.right = value, left, right\n\n    def evaluate(self) -> int:\n        if self.left is None:\n            return int(self.value)\n        left, right = self.left.evaluate(), self.right.evaluate()\n        if self.value == \"+\":\n            return left + right\n        if self.value == \"-\":\n            return left - right\n        if self.value == \"*\":\n            return left * right\n        quotient = abs(left) // abs(right)\n        return quotient if (left < 0) == (right < 0) else -quotient\n\ndef build_tree(postfix: list[str]) -> ExprNode:\n    stack = []\n    for token in postfix:\n        if token in {\"+\", \"-\", \"*\", \"/\"}:\n            right, left = stack.pop(), stack.pop()\n            stack.append(ExprNode(token, left, right))\n        else:\n            stack.append(ExprNode(token))\n    return stack[-1]"
+  }
+ },
+ {
+  "id": "prep-design-design-in-memory-file-system",
+  "title": "Design In-Memory File System",
+  "difficulty": "Medium",
+  "course": "System Design",
+  "topic": "Design",
+  "tags": [
+   "design"
+  ],
+  "pattern": "Trie + Path Traversal",
+  "summary": "Model directories as trie nodes and support path lookup, mkdir, file append, and lexicographically sorted listing.",
+  "brief": {
+   "statements": [
+    "Design a FileSystem over absolute paths with ls(path), which returns [name] for a file path or the directory's entry names in lexicographic order, mkdir(path), which creates the directory and any missing parents, addContentToFile(filePath, content), which creates the file or appends to it, and readContentFromFile(filePath), which returns its content. Given a sequence of calls, return the results of the ls and read calls in order.",
+    "Model directories as trie nodes and support path lookup, mkdir, file append, and lexicographically sorted listing."
+   ],
+   "recipe": "Slash-split trie dungeon: walk `/` doors, mkdir spawns nodes, files bleed appended text from leaf vaults",
+   "equation": null
+  },
+  "timeComplexity": "O(p + k log k) ls · O(p) mkdir · O(p + L) add/read",
+  "spaceComplexity": "O(total stored data)",
+  "echoes": [
+   "guard-empty",
+   "node-struct",
+   "sort-call",
+   "prefix-sum",
+   "trie-descend"
+  ],
+  "similar": [
+   "prep-design-dictionary-and-spell",
+   "prep-design-phone-directory",
+   "prep-design-random-pick-with-weight",
+   "prep-design-snapshot-array",
+   "prep-design-version-control-snapshot"
+  ],
+  "legacyRoom": "design/design-in-memory-file-system",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "import (\n\t\"sort\"\n\t\"strings\"\n)\n\ntype fsNode struct {\n\tchildren map[string]*fsNode\n\tcontent  string\n\tisFile   bool\n}\n\ntype FileSystem struct{ root *fsNode }\n\nfunc Constructor() FileSystem {\n\treturn FileSystem{&fsNode{children: map[string]*fsNode{}}}\n}\n\nfunc (fs *FileSystem) find(path string) (*fsNode, bool) {\n\tcur := fs.root\n\tif path == \"/\" {\n\t\treturn cur, true\n\t}\n\tfor _, part := range strings.Split(path[1:], \"/\") {\n\t\tif part == \"\" {\n\t\t\tcontinue\n\t\t}\n\t\tchild, ok := cur.children[part]\n\t\tif !ok {\n\t\t\treturn nil, false\n\t\t}\n\t\tcur = child\n\t}\n\treturn cur, true\n}\n\nfunc (fs *FileSystem) ensureDir(path string) *fsNode {\n\tcur := fs.root\n\tif path == \"/\" {\n\t\treturn cur\n\t}\n\tfor _, part := range strings.Split(path[1:], \"/\") {\n\t\tif part == \"\" {\n\t\t\tcontinue\n\t\t}\n\t\tif _, ok := cur.children[part]; !ok {\n\t\t\tcur.children[part] = &fsNode{children: map[string]*fsNode{}}\n\t\t}\n\t\tcur = cur.children[part]\n\t}\n\treturn cur\n}\n\nfunc (fs *FileSystem) Ls(path string) []string {\n\tnode, ok := fs.find(path)\n\tif !ok {\n\t\treturn []string{}\n\t}\n\tif node.isFile {\n\t\tclean := strings.TrimSuffix(path, \"/\")\n\t\tparts := strings.Split(clean, \"/\")\n\t\treturn []string{parts[len(parts)-1]}\n\t}\n\tres := make([]string, 0, len(node.children))\n\tfor name := range node.children {\n\t\tres = append(res, name)\n\t}\n\tsort.Strings(res)\n\treturn res\n}\n\nfunc (fs *FileSystem) Mkdir(path string) { fs.ensureDir(path) }\n\nfunc (fs *FileSystem) AddContentToFile(filePath string, content string) {\n\tnode := fs.ensureDir(filePath)\n\tnode.isFile = true\n\tnode.content += content\n}\n\nfunc (fs *FileSystem) ReadContentFromFile(filePath string) string {\n\tnode, ok := fs.find(filePath)\n\tif !ok {\n\t\treturn \"\"\n\t}\n\treturn node.content\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "class Node:\n    def __init__(self):\n        self.children: dict[str, Node] = {}\n        self.content: list[str] = []\n\nclass FileSystem:\n    def __init__(self):\n        self.root = Node()\n\n    def _find(self, path: str, create: bool = False) -> Node:\n        node = self.root\n        for part in filter(None, path.split(\"/\")):\n            if create:\n                node = node.children.setdefault(part, Node())\n            else:\n                node = node.children[part]\n        return node\n\n    def ls(self, path: str) -> list[str]:\n        node = self._find(path)\n        if node.content:\n            return [path.rsplit(\"/\", 1)[-1]]\n        return sorted(node.children)\n\n    def mkdir(self, path: str) -> None:\n        self._find(path, True)\n\n    def add_content_to_file(self, path: str, content: str) -> None:\n        self._find(path, True).content.append(content)\n\n    def read_content_from_file(self, path: str) -> str:\n        return \"\".join(self._find(path).content)"
+  }
+ },
+ {
+  "id": "prep-design-design-parking-system",
+  "title": "Design Parking System",
+  "difficulty": "Easy",
+  "course": "System Design",
+  "topic": "Design",
+  "tags": [
+   "design"
+  ],
+  "pattern": "Capacity Counters by Car Type",
+  "summary": "Track remaining spaces by car type and accept a car only when its matching capacity is available.",
+  "brief": {
+   "statements": [
+    "Given the numbers of big, medium and small parking spaces and a sequence of addCar(carType) calls (1 = big, 2 = medium, 3 = small), return for each call whether that car can park, that is, whether a space of its own size is still free; parking uses up that space.",
+    "Track remaining spaces by car type and accept a car only when its matching capacity is available."
+   ],
+   "recipe": "right type decrements or the gate slams shut",
+   "equation": null
+  },
+  "timeComplexity": "O(1)",
+  "spaceComplexity": "O(1)",
+  "echoes": [],
+  "similar": [
+   "prep-design-design-in-memory-file-system",
+   "prep-design-design-tic-tac-toe",
+   "prep-design-detect-squares"
+  ],
+  "legacyRoom": "design/design-parking-system",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type ParkingSystem struct{ slots [4]int }\n\nfunc Constructor(big, medium, small int) ParkingSystem {\n\treturn ParkingSystem{slots: [4]int{0, big, medium, small}}\n}\n\nfunc (p *ParkingSystem) AddCar(carType int) bool {\n\tif p.slots[carType] > 0 {\n\t\tp.slots[carType]--\n\t\treturn true\n\t}\n\treturn false\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "class ParkingSystem:\n    def __init__(self, big: int, medium: int, small: int):\n        self.slots = [0, big, medium, small]\n\n    def add_car(self, car_type: int) -> bool:\n        if self.slots[car_type] == 0:\n            return False\n        self.slots[car_type] -= 1\n        return True"
+  }
+ },
+ {
+  "id": "prep-design-design-tic-tac-toe",
+  "title": "Design Tic-Tac-Toe",
+  "difficulty": "Medium",
+  "course": "System Design",
+  "topic": "Design",
+  "tags": [
+   "design"
+  ],
+  "pattern": "Row, Column, and Diagonal Counters",
+  "summary": "Maintain row, column, and diagonal counters so each move can report a winner in O(1).",
+  "brief": {
+   "statements": [
+    "Given n and a sequence of valid moves (row, col, player) on an n × n Tic-Tac-Toe board, where player is 1 or 2 and each move takes an empty cell, return for each move the player's number if that move completes a full row, column or diagonal of that player's marks, and 0 otherwise.",
+    "Maintain row, column, and diagonal counters so each move can report a winner in O(1)."
+   ],
+   "recipe": "±1 flood on rows/cols/diags: each move poisons lines; first axis hitting ±n crowns the winner",
+   "equation": null
+  },
+  "timeComplexity": "O(1) per move",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "backtrack-undo"
+  ],
+  "similar": [
+   "prep-design-detect-squares",
+   "prep-design-design-parking-system",
+   "prep-design-design-in-memory-file-system"
+  ],
+  "legacyRoom": "design/design-tic-tac-toe",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type TicTacToe struct {\n\trows, cols     []int\n\tdiag, antiDiag int\n\tn              int\n}\n\nfunc Constructor(n int) TicTacToe {\n\treturn TicTacToe{rows: make([]int, n), cols: make([]int, n), n: n}\n}\n\nfunc (t *TicTacToe) Move(row, col, player int) int {\n\tadd := 1\n\tif player == 2 {\n\t\tadd = -1\n\t}\n\tt.rows[row] += add\n\tt.cols[col] += add\n\tif row == col {\n\t\tt.diag += add\n\t}\n\tif row+col == t.n-1 {\n\t\tt.antiDiag += add\n\t}\n\tif abs(t.rows[row]) == t.n || abs(t.cols[col]) == t.n || abs(t.diag) == t.n || abs(t.antiDiag) == t.n {\n\t\treturn player\n\t}\n\treturn 0\n}\n\nfunc abs(x int) int {\n\tif x < 0 {\n\t\treturn -x\n\t}\n\treturn x\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "class TicTacToe:\n    def __init__(self, size: int):\n        self.size = size\n        self.rows = [0] * size\n        self.columns = [0] * size\n        self.diagonal = self.anti_diagonal = 0\n\n    def move(self, row: int, column: int, player: int) -> int:\n        value = 1 if player == 1 else -1\n        self.rows[row] += value\n        self.columns[column] += value\n        if row == column:\n            self.diagonal += value\n        if row + column == self.size - 1:\n            self.anti_diagonal += value\n        if self.size in map(abs, (self.rows[row], self.columns[column], self.diagonal, self.anti_diagonal)):\n            return player\n        return 0"
+  }
+ },
+ {
+  "id": "prep-design-detect-squares",
+  "title": "Detect Squares",
+  "difficulty": "Medium",
+  "course": "System Design",
+  "topic": "Design",
+  "tags": [
+   "design"
+  ],
+  "pattern": "Point Frequency Map + Square Enumeration",
+  "summary": "Store point frequencies and count axis-aligned squares containing each queried point, including duplicate multiplicities.",
+  "brief": {
+   "statements": [
+    "Given a sequence of add(point) and count(point) calls on 2D integer points, where repeated additions count as separate points, return for each count call the number of ways to choose three added points that form an axis-aligned square of positive area together with the query point.",
+    "Store point frequencies and count axis-aligned squares containing each queried point, including duplicate multiplicities."
+   ],
+   "recipe": "enumerate diagonal candidates with equal nonzero x/y gaps; multiply the three stored corner frequencies",
+   "equation": null
+  },
+  "timeComplexity": "O(1) add · O(p) count",
+  "spaceComplexity": "O(p)",
+  "echoes": [
+   "hashmap-count"
+  ],
+  "similar": [
+   "prep-design-design-tic-tac-toe",
+   "prep-design-insert-delete-getrandom-o1",
+   "prep-design-log-analyzer",
+   "prep-design-logger-rate-limiter",
+   "prep-design-tiny-url"
+  ],
+  "legacyRoom": "design/detect-squares",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type DetectSquares struct {\n\tcnt map[[2]int]int\n}\n\nfunc Constructor() DetectSquares { return DetectSquares{cnt: map[[2]int]int{}} }\n\nfunc (d *DetectSquares) Add(point []int) {\n\td.cnt[[2]int{point[0], point[1]}]++\n}\n\nfunc (d *DetectSquares) Count(point []int) int {\n\tqx, qy, res := point[0], point[1], 0\n\tfor p, freq := range d.cnt {\n\t\tpx, py := p[0], p[1]\n\t\tif px == qx || abs(px-qx) != abs(py-qy) {\n\t\t\tcontinue\n\t\t}\n\t\tres += freq * d.cnt[[2]int{px, qy}] * d.cnt[[2]int{qx, py}]\n\t}\n\treturn res\n}\n\nfunc abs(x int) int {\n\tif x < 0 {\n\t\treturn -x\n\t}\n\treturn x\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from collections import Counter\n\nclass DetectSquares:\n    def __init__(self):\n        self.counts = Counter()\n\n    def add(self, point: list[int]) -> None:\n        self.counts[tuple(point)] += 1\n\n    def count(self, point: list[int]) -> int:\n        x, y = point\n        total = 0\n        for (other_x, other_y), frequency in self.counts.items():\n            if other_x == x or abs(other_x - x) != abs(other_y - y):\n                continue\n            total += frequency * self.counts[(other_x, y)] * self.counts[(x, other_y)]\n        return total"
+  }
+ },
+ {
+  "id": "prep-design-dictionary-and-spell",
+  "title": "Dictionary and spell",
+  "difficulty": "Hard",
+  "course": "System Design",
+  "topic": "Design",
+  "tags": [
+   "design",
+   "trie"
+  ],
+  "pattern": "Trie dictionary + spell suggest",
+  "summary": "Prefix tree of words; DFS from the prefix node to collect suggestions",
+  "brief": {
+   "statements": [
+    "Given an initial list of lowercase words and a sequence of addWord(word), search(word) and suggest(prefix, limit) calls, return in order the result of every search (whether that exact word has been added) and every suggest (the lexicographically smallest limit added words that start with prefix, in lexicographic order, or all of them if there are fewer).",
+    "Prefix tree of words; DFS from the prefix node to collect suggestions."
+   ],
+   "recipe": "addWord char-by-char; suggest = DFS collecting words under prefix",
+   "equation": null
+  },
+  "timeComplexity": "O(L) add/search · O(P + K·L²) suggest",
+  "spaceComplexity": "O(total chars)",
+  "echoes": [
+   "guard-empty",
+   "node-struct",
+   "sort-call",
+   "trie-descend"
+  ],
+  "similar": [
+   "prep-design-phone-directory",
+   "prep-design-design-in-memory-file-system",
+   "prep-tries-find-distinct-palindromic-sub",
+   "trie",
+   "prep-design-detect-squares"
+  ],
+  "legacyRoom": "design/dictionary-and-spell",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "import \"sort\"\n\ntype dictNode struct {\n\tchildren map[rune]*dictNode\n\tword     bool\n}\n\ntype dictionaryAndSpell struct {\n\troot *dictNode\n}\n\nfunc newDictionaryAndSpell(words []string) *dictionaryAndSpell {\n\td := &dictionaryAndSpell{root: &dictNode{children: map[rune]*dictNode{}}}\n\tfor _, w := range words {\n\t\td.addWord(w)\n\t}\n\treturn d\n}\n\nfunc (d *dictionaryAndSpell) addWord(word string) {\n\tnode := d.root\n\tfor _, ch := range word {\n\t\tif node.children[ch] == nil {\n\t\t\tnode.children[ch] = &dictNode{children: map[rune]*dictNode{}}\n\t\t}\n\t\tnode = node.children[ch]\n\t}\n\tnode.word = true\n}\n\nfunc (d *dictionaryAndSpell) search(word string) bool {\n\tnode := d.root\n\tfor _, ch := range word {\n\t\tif node.children[ch] == nil {\n\t\t\treturn false\n\t\t}\n\t\tnode = node.children[ch]\n\t}\n\treturn node.word\n}\n\nfunc (d *dictionaryAndSpell) suggest(prefix string, limit int) []string {\n\tout := []string{}\n\tnode := d.root\n\tfor _, ch := range prefix {\n\t\tif node.children[ch] == nil {\n\t\t\treturn out\n\t\t}\n\t\tnode = node.children[ch]\n\t}\n\tvar dfs func(n *dictNode, path string)\n\tdfs = func(n *dictNode, path string) {\n\t\tif len(out) >= limit {\n\t\t\treturn\n\t\t}\n\t\tif n.word {\n\t\t\tout = append(out, path)\n\t\t}\n\t\tletters := make([]rune, 0, len(n.children))\n\t\tfor ch := range n.children {\n\t\t\tletters = append(letters, ch)\n\t\t}\n\t\tsort.Slice(letters, func(i, j int) bool { return letters[i] < letters[j] })\n\t\tfor _, ch := range letters {\n\t\t\tdfs(n.children[ch], path+string(ch))\n\t\t}\n\t}\n\tdfs(node, prefix)\n\treturn out\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "class TrieNode:\n    def __init__(self):\n        self.children: dict[str, \"TrieNode\"] = {}\n        self.is_word = False\n\nclass Dictionary:\n    def __init__(self, words: list[str] | None = None):\n        self.root = TrieNode()\n        for word in words or []:\n            self.add_word(word)\n\n    def add_word(self, word: str) -> None:\n        node = self.root\n        for ch in word:\n            node = node.children.setdefault(ch, TrieNode())\n        node.is_word = True\n\n    def _walk(self, text: str) -> TrieNode | None:\n        node = self.root\n        for ch in text:\n            node = node.children.get(ch)\n            if node is None:\n                return None\n        return node\n\n    def search(self, word: str) -> bool:\n        node = self._walk(word)\n        return node is not None and node.is_word\n\n    def suggest(self, prefix: str, limit: int) -> list[str]:\n        result: list[str] = []\n        start = self._walk(prefix)\n        if start is None:\n            return result\n        stack = [(start, prefix)]\n        while stack and len(result) < limit:\n            node, path = stack.pop()\n            if node.is_word:\n                result.append(path)\n            for ch in sorted(node.children, reverse=True):\n                stack.append((node.children[ch], path + ch))\n        return result"
+  }
+ },
+ {
+  "id": "prep-design-dot-product-of-two-sparse-vectors",
+  "title": "Dot Product of Two Sparse Vectors",
+  "difficulty": "Medium",
+  "course": "System Design",
+  "topic": "Design",
+  "tags": [
+   "design"
+  ],
+  "pattern": "Sparse Index Intersection",
+  "summary": "Store only nonzero entries and intersect their indices to compute the sparse-vector dot product.",
+  "brief": {
+   "statements": [
+    "Given two integer arrays nums1 and nums2 of the same length, build a SparseVector from each that stores the vector compactly, and return the dot product of the two vectors, the sum of nums1[i] · nums2[i] over all i.",
+    "Store only nonzero entries and intersect their indices to compute the sparse-vector dot product."
+   ],
+   "recipe": "matching indices kiss-multiply, mismatch skips ahead",
+   "equation": null
+  },
+  "timeComplexity": "O(a + b)",
+  "spaceComplexity": "O(a + b)",
+  "echoes": [
+   "running-best",
+   "prefix-sum"
+  ],
+  "similar": [
+   "prep-design-detect-squares"
+  ],
+  "legacyRoom": "design/dot-product-of-two-sparse-vectors",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type SparseVector struct {\n\tpairs [][2]int\n}\n\nfunc Constructor(nums []int) SparseVector {\n\tvar pairs [][2]int\n\tfor i, v := range nums {\n\t\tif v != 0 {\n\t\t\tpairs = append(pairs, [2]int{i, v})\n\t\t}\n\t}\n\treturn SparseVector{pairs}\n}\n\nfunc (sv *SparseVector) DotProduct(vec SparseVector) int {\n\tres, i, j := 0, 0, 0\n\tfor i < len(sv.pairs) && j < len(vec.pairs) {\n\t\tif sv.pairs[i][0] == vec.pairs[j][0] {\n\t\t\tres += sv.pairs[i][1] * vec.pairs[j][1]\n\t\t\ti++\n\t\t\tj++\n\t\t} else if sv.pairs[i][0] < vec.pairs[j][0] {\n\t\t\ti++\n\t\t} else {\n\t\t\tj++\n\t\t}\n\t}\n\treturn res\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "class SparseVector:\n    def __init__(self, nums: list[int]):\n        self.pairs = [(index, value) for index, value in enumerate(nums) if value]\n\n    def dot_product(self, other: \"SparseVector\") -> int:\n        total = i = j = 0\n        while i < len(self.pairs) and j < len(other.pairs):\n            left_index, left_value = self.pairs[i]\n            right_index, right_value = other.pairs[j]\n            if left_index == right_index:\n                total += left_value * right_value\n                i += 1\n                j += 1\n            elif left_index < right_index:\n                i += 1\n            else:\n                j += 1\n        return total"
+  }
+ },
+ {
+  "id": "prep-design-exclusive-time-of-functions",
+  "title": "Exclusive Time of Functions",
+  "difficulty": "Medium",
+  "course": "System Design",
+  "topic": "Design",
+  "tags": [
+   "design",
+   "stack"
+  ],
+  "pattern": "Stack",
+  "summary": "Use a call stack and timestamps to compute each function's exclusive execution time from nested logs.",
+  "brief": {
+   "statements": [
+    "Given n functions and a time-ordered list of logs 'id:start:t' and 'id:end:t' from a single-threaded CPU, where a start begins at the start of tick t and an end finishes at the end of tick t, return an array whose i-th value is the exclusive time of function i: the ticks it spent running, not counting the ticks of the calls it made.",
+    "Use a call stack and timestamps to compute each function's exclusive execution time from nested logs."
+   ],
+   "recipe": "nested calls bleed time upward",
+   "equation": null
+  },
+  "timeComplexity": "O(logs)",
+  "spaceComplexity": "O(n + logs)",
+  "echoes": [
+   "dequeue",
+   "enqueue"
+  ],
+  "similar": [
+   "prep-design-design-an-expression-tree-with-evaluate-function",
+   "prep-stacks-queues-simplify-path",
+   "prep-math-basic-calculator-ii",
+   "imp-69-longest-valid-parentheses"
+  ],
+  "legacyRoom": "design/exclusive-time-of-functions",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "import (\n\t\"strconv\"\n\t\"strings\"\n)\n\nfunc exclusiveTime(n int, logs []string) []int {\n\tres := make([]int, n)\n\tvar stack []int\n\tprev := 0\n\tfor _, log := range logs {\n\t\tparts := strings.Split(log, \":\")\n\t\tid, _ := strconv.Atoi(parts[0])\n\t\tts, _ := strconv.Atoi(parts[2])\n\t\tif parts[1] == \"start\" {\n\t\t\tif len(stack) > 0 {\n\t\t\t\tres[stack[len(stack)-1]] += ts - prev\n\t\t\t}\n\t\t\tstack = append(stack, id)\n\t\t\tprev = ts\n\t\t} else {\n\t\t\tres[stack[len(stack)-1]] += ts - prev + 1\n\t\t\tstack = stack[:len(stack)-1]\n\t\t\tprev = ts + 1\n\t\t}\n\t}\n\treturn res\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def exclusive_time(count: int, logs: list[str]) -> list[int]:\n    result, stack, previous = [0] * count, [], 0\n    for log in logs:\n        function, event, timestamp = log.split(\":\")\n        timestamp = int(timestamp)\n        if event == \"start\":\n            if stack:\n                result[stack[-1]] += timestamp - previous\n            stack.append(int(function))\n            previous = timestamp\n        else:\n            result[stack.pop()] += timestamp - previous + 1\n            previous = timestamp + 1\n    return result"
+  }
+ }
+]

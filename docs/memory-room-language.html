@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Big O City Memory Language — Field Grammar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0f0c; --bg2:#0d1410; --panel:#111a14; --panel2:#141f18;
+    --line:rgba(180,220,195,.10); --line2:rgba(180,220,195,.16);
+    --ink:#e9f2ec; --mut:#93a89b; --dim:#5f7568;
+    --green:#3ddc84; --green2:#1fae62; --greenD:rgba(61,220,132,.12);
+    --amber:#f0b23e; --red:#e5604f; --violet:#b48df2; --teal:#4fc8c4;
+    --pink:#ef8fb4; --blue:#6aa6f5; --slate:#9aa7b5;
+    --serif:"Fraunces",Georgia,serif; --sans:"Inter",-apple-system,"Segoe UI",sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:13px;line-height:1.45;
+    background-image:radial-gradient(1200px 500px at 20% -10%,rgba(61,220,132,.07),transparent 60%),
+                     radial-gradient(900px 400px at 90% 0%,rgba(79,200,196,.05),transparent 55%)}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 22px 60px}
+
+  /* ---------- hero ---------- */
+  header.hero{padding:34px 0 18px;border-bottom:1px solid var(--line)}
+  .eyebrow{font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--green);display:flex;gap:10px;align-items:center}
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+  h1{font-family:var(--serif);font-weight:600;font-size:clamp(28px,4vw,44px);letter-spacing:-.01em;margin:8px 0 6px}
+  h1 em{font-style:italic;color:var(--green)}
+  .sub{color:var(--mut);max-width:760px;font-size:14px}
+  .sub b{color:var(--ink);font-weight:600}
+  .hero-row{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between}
+  .stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .stat{border:1px solid var(--line2);border-radius:999px;padding:5px 12px;font-family:var(--mono);font-size:10.5px;color:var(--mut)}
+  .stat b{color:var(--green);font-weight:600}
+
+  nav.pills{position:sticky;top:0;z-index:50;background:rgba(10,15,12,.92);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);display:flex;gap:4px;padding:9px 0;margin-bottom:8px;overflow-x:auto}
+  nav.pills a{color:var(--mut);text-decoration:none;font-size:11.5px;font-weight:600;padding:6px 12px;border-radius:999px;white-space:nowrap}
+  nav.pills a:hover{color:var(--ink);background:var(--panel2)}
+  nav.pills a.hot{color:#08130c;background:var(--green)}
+
+  /* ---------- sections ---------- */
+  section{padding:26px 0 8px}
+  .sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+  .sec-num{font-family:var(--mono);color:var(--green);font-size:11px}
+  h2{font-family:var(--serif);font-weight:600;font-size:22px;letter-spacing:-.01em}
+  .sec-note{color:var(--dim);font-size:11.5px;margin-left:auto;font-family:var(--mono)}
+
+  .card{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:12px;padding:14px}
+  .microtitle{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+
+  /* ---------- sentence ---------- */
+  .formula{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:14px;border:1px solid var(--line2);
+    border-radius:12px;background:linear-gradient(180deg,#101a13,#0c120e);font-family:var(--mono);font-size:12px}
+  .tok{padding:6px 10px;border-radius:7px;font-weight:600;border:1px solid transparent;cursor:default;position:relative}
+  .tok small{display:block;font-weight:400;font-size:8.5px;letter-spacing:.05em;opacity:.75;margin-top:1px}
+  .op{color:var(--dim);font-size:13px;padding:0 1px}
+  .t-set{background:rgba(79,200,196,.12);color:var(--teal);border-color:rgba(79,200,196,.3)}
+  .t-anc{background:rgba(61,220,132,.14);color:var(--green);border-color:rgba(61,220,132,.35)}
+  .t-act{background:rgba(61,220,132,.07);color:#8ce6b4;border-color:rgba(61,220,132,.2)}
+  .t-sup{background:rgba(106,166,245,.10);color:var(--blue);border-color:rgba(106,166,245,.25)}
+  .t-dat{background:rgba(240,178,62,.10);color:var(--amber);border-color:rgba(240,178,62,.3)}
+  .t-tin{background:rgba(229,96,79,.10);color:#f0907f;border-color:rgba(229,96,79,.28)}
+  .t-odd{background:rgba(180,141,242,.12);color:var(--violet);border-color:rgba(180,141,242,.3)}
+  .t-ton{background:rgba(239,143,180,.10);color:var(--pink);border-color:rgba(239,143,180,.28)}
+  .t-cli{background:rgba(154,167,181,.10);color:var(--slate);border-color:rgba(154,167,181,.28)}
+  .t-tra{background:rgba(154,167,181,.05);color:var(--dim);border-color:rgba(154,167,181,.16);border-style:dashed}
+
+  .sentence-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:12px;margin-top:12px}
+  @media(max-width:900px){.sentence-grid{grid-template-columns:1fr}}
+  .slot-table{width:100%;border-collapse:collapse;font-size:11.5px}
+  .slot-table td{padding:5px 8px;border-top:1px solid var(--line);vertical-align:top}
+  .slot-table tr:first-child td{border-top:none}
+  .slot-table .s{font-family:var(--mono);font-weight:600;white-space:nowrap}
+  .slot-table .b{color:var(--dim);font-family:var(--mono);font-size:10px;white-space:nowrap}
+  .slot-table .d{color:var(--mut)}
+
+  .readpath{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .rp{display:flex;flex-direction:column;align-items:center;gap:3px;background:var(--panel2);border:1px solid var(--line2);
+    border-radius:10px;padding:9px 14px;min-width:86px}
+  .rp .g{font-size:18px}
+  .rp .n{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--green)}
+  .rp .m{font-size:10px;color:var(--dim)}
+  .rp-arrow{color:var(--green);font-size:15px}
+  .rp.off{opacity:.55;border-style:dashed}
+  .rp.off .n{color:var(--mut)}
+
+  .prime{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:12px}
+  @media(max-width:900px){.prime{grid-template-columns:repeat(3,1fr)}}
+  .prime .p{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 10px}
+  .prime .p b{display:block;font-size:11px;color:var(--ink)}
+  .prime .p span{font-size:10px;color:var(--dim);line-height:1.35;display:block;margin-top:2px}
+  .prime .p i{font-style:normal;font-size:14px;display:block;margin-bottom:3px}
+
+  /* ---------- cast ---------- */
+  .cast-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+  @media(max-width:1050px){.cast-grid{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:760px){.cast-grid{grid-template-columns:repeat(2,1fr)}}
+  .cc{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:11px;padding:11px 12px;cursor:pointer;transition:border-color .15s}
+  .cc:hover{border-color:rgba(61,220,132,.35)}
+  .cc .top{display:flex;align-items:center;gap:8px}
+  .cc .av{font-size:21px;filter:saturate(1.1)}
+  .cc .nm{font-family:var(--serif);font-weight:700;font-size:14.5px;letter-spacing:.01em}
+  .cc .tag{margin-left:auto;font-family:var(--mono);font-size:8.5px;color:var(--dim);letter-spacing:.08em;text-align:right}
+  .cc .owns{margin-top:6px;font-size:11px;color:var(--green);font-weight:600;line-height:1.35}
+  .cc .owns .also{color:var(--teal);font-weight:500}
+  .cc .verb{margin-top:5px;font-size:10.5px;color:var(--mut);line-height:1.4}
+  .cc .modes{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+  .mode{font-family:var(--mono);font-size:8.5px;letter-spacing:.05em;padding:2.5px 7px;border-radius:999px;background:var(--greenD);color:var(--green);border:1px solid rgba(61,220,132,.22)}
+  .mode.alt{background:rgba(79,200,196,.09);color:var(--teal);border-color:rgba(79,200,196,.22)}
+  .mode.alt2{background:rgba(180,141,242,.09);color:var(--violet);border-color:rgba(180,141,242,.22)}
+  .mode.warn{background:rgba(240,178,62,.08);color:var(--amber);border-color:rgba(240,178,62,.2)}
+  .cc .more{display:none;margin-top:9px;padding-top:9px;border-top:1px dashed var(--line2);font-size:10.5px;color:var(--mut);line-height:1.45}
+  .cc.open .more{display:block}
+  .cc .more b{color:var(--ink);font-weight:600}
+  .cc .more .k{font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--green);display:block;margin-top:6px}
+  .cc .more .k:first-child{margin-top:0}
+  .cc .hint{margin-top:8px;font-family:var(--mono);font-size:8.5px;color:var(--dim)}
+  .cast-foot{display:grid;grid-template-columns:1.15fr .85fr;gap:12px;margin-top:12px}
+  @media(max-width:900px){.cast-foot{grid-template-columns:1fr}}
+  .flow{display:flex;flex-direction:column;gap:7px}
+  .flow .f{display:flex;gap:10px;align-items:flex-start}
+  .flow .fn{font-family:var(--mono);color:var(--green);font-size:10.5px;background:var(--greenD);border:1px solid rgba(61,220,132,.25);
+    border-radius:6px;min-width:22px;text-align:center;padding:2px 0;margin-top:1px}
+  .flow .ft{font-size:11.5px;color:var(--mut)}
+  .flow .ft b{color:var(--ink)}
+  .pairs{display:flex;flex-wrap:wrap;gap:6px}
+  .pair{border:1px solid var(--line2);background:var(--panel2);border-radius:8px;padding:6px 9px;font-size:10.5px;color:var(--mut)}
+  .pair b{color:var(--ink);font-weight:600}
+
+  /* ---------- rooms ---------- */
+  .room-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  @media(max-width:1000px){.room-grid{grid-template-columns:repeat(2,1fr)}}
+  .rr{display:flex;gap:9px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+  .rr .ic{font-size:17px;margin-top:1px}
+  .rr .st{font-family:var(--mono);font-size:10px;color:var(--teal);letter-spacing:.06em;text-transform:uppercase}
+  .rr .rm{font-size:11.5px;font-weight:600;color:var(--ink);margin-top:1px}
+  .rr .dt{font-size:10px;color:var(--dim);margin-top:2px;line-height:1.4}
+  .rr .who{font-family:var(--mono);font-size:9px;color:var(--green);margin-top:3px}
+  .bike{margin-top:12px;border:1px solid rgba(240,178,62,.25);background:linear-gradient(180deg,rgba(240,178,62,.06),transparent);border-radius:12px;padding:13px 15px;display:flex;gap:13px;align-items:flex-start}
+  .bike .big{font-size:26px}
+  .bike h3{font-family:var(--serif);font-size:15px;color:var(--amber);font-weight:600}
+  .bike p{font-size:11px;color:var(--mut);margin-top:3px;max-width:900px}
+  .bike .canon{font-family:var(--serif);font-style:italic;color:var(--ink)}
+
+  /* ---------- channels ---------- */
+  .chan-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  @media(max-width:1000px){.chan-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:700px){.chan-grid{grid-template-columns:1fr}}
+  .chan h3{font-family:var(--serif);font-size:15px;font-weight:600;margin-bottom:2px}
+  .chan .what{font-size:10.5px;color:var(--dim);margin-bottom:9px}
+  .rugs{display:flex;gap:10px}
+  .rug{flex:1;text-align:center}
+  .rug svg{width:100%;height:auto}
+  .rug .l{font-size:10px;color:var(--mut);margin-top:4px}
+  .rug .l b{color:var(--ink)}
+  .tone-row{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-top:1px solid var(--line)}
+  .tone-row:first-of-type{border-top:none}
+  .tone-sw{width:14px;height:14px;border-radius:50%;margin-top:2px;flex:none}
+  .tone-row .tn{font-size:11.5px;font-weight:600}
+  .tone-row .ti{font-family:var(--mono);font-size:8.5px;color:var(--dim);margin-left:5px}
+  .tone-row .tf{font-size:10px;color:var(--mut);line-height:1.35;margin-top:1px}
+  .oddity-x{border-color:rgba(180,141,242,.3);background:linear-gradient(180deg,rgba(180,141,242,.07),var(--bg2))}
+  .lightc{border-color:rgba(240,220,150,.18)}
+  .kv{font-size:10.5px;color:var(--mut);line-height:1.5}
+  .kv b{color:var(--ink)}
+  .kv .em{color:var(--violet);font-weight:600}
+  .ex{margin-top:7px;padding:7px 9px;background:rgba(180,141,242,.06);border-left:2px solid var(--violet);border-radius:0 7px 7px 0;font-size:10px;color:var(--mut)}
+
+  /* ---------- climb gallery ---------- */
+  .climb-intro{font-size:11.5px;color:var(--mut);max-width:860px;margin-bottom:12px}
+  .climb-intro b{color:var(--ink)}
+  .climb-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:9px}
+  @media(max-width:1100px){.climb-grid{grid-template-columns:repeat(4,1fr)}}
+  @media(max-width:700px){.climb-grid{grid-template-columns:repeat(2,1fr)}}
+  .frame{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px}
+  .frame .pic{background:#f2ead8;border:5px solid #40382c;border-radius:3px;box-shadow:inset 0 0 0 3px #d9cdb4;overflow:hidden}
+  .frame .pic svg{display:block;width:100%;height:auto}
+  .frame .o{font-family:var(--mono);font-weight:600;font-size:12px;color:var(--green);margin-top:7px}
+  .frame .shape{font-size:10.5px;font-weight:600;color:var(--ink);margin-top:1px}
+  .frame .mean{font-size:9.5px;color:var(--dim);line-height:1.4;margin-top:3px}
+  .climb-rules{margin-top:10px;font-size:10.5px;color:var(--dim)}
+  .climb-rules b{color:var(--mut)}
+
+  /* ---------- read & recall ---------- */
+  .recall-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:12px}
+  @media(max-width:900px){.recall-grid{grid-template-columns:1fr}}
+  .probe{display:flex;flex-direction:column;gap:8px}
+  .probe .q{display:flex;gap:11px;align-items:flex-start;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .probe .qn{font-family:var(--serif);font-size:19px;color:var(--green);line-height:1;min-width:16px}
+  .probe .qq{font-size:12.5px;font-weight:600}
+  .probe .qa{font-size:10.5px;color:var(--dim);margin-top:2px}
+  .ladder td{padding:5px 8px;border-top:1px solid var(--line);font-size:11px;color:var(--mut)}
+  .ladder tr:first-child td{border-top:none}
+  .ladder .r{font-family:var(--mono);color:var(--green);font-size:10px}
+  .ladder b{color:var(--ink)}
+  details.enc{margin-top:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+  details.enc summary{cursor:pointer;padding:12px 15px;font-family:var(--serif);font-size:14px;font-weight:600;list-style:none;display:flex;align-items:center;gap:9px}
+  details.enc summary::before{content:"+";font-family:var(--mono);color:var(--green);font-size:15px;width:14px}
+  details.enc[open] summary::before{content:"–"}
+  details.enc summary .hintt{margin-left:auto;font-family:var(--mono);font-size:9.5px;color:var(--dim);font-weight:400}
+  .enc-body{padding:2px 15px 14px;display:grid;grid-template-columns:1fr 1fr;gap:4px 24px}
+  @media(max-width:800px){.enc-body{grid-template-columns:1fr}}
+  .enc-body .e{display:flex;gap:9px;font-size:11px;color:var(--mut);padding:4px 0}
+  .enc-body .en{font-family:var(--mono);color:var(--green);font-size:10px;min-width:18px;text-align:right}
+  .enc-body b{color:var(--ink)}
+
+  footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px;align-items:center;color:var(--dim);font-size:10.5px}
+  footer .fx{font-family:var(--mono)}
+  footer .grow{flex:1}
+  .kbd{font-family:var(--mono);font-size:9.5px;border:1px solid var(--line2);border-radius:5px;padding:1px 6px;color:var(--mut)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ================= HERO ================= -->
+  <header class="hero">
+    <div class="eyebrow"><span class="dot"></span> BIG O CITY &middot; THE MEMORY ROOM LANGUAGE &middot; FIELD GRAMMAR v1.10</div>
+    <div class="hero-row">
+      <div>
+        <h1>Every room is a <em>sentence</em>.</h1>
+        <p class="sub">A problem is encoded as a <b>walkable interior</b>: the furniture is the data structure, the character is the technique, one impossible detail is the aha. Walk in, read the scene, recover the algorithm — <b>without a single written word</b>.</p>
+      </div>
+    </div>
+    <div class="stats">
+      <span class="stat"><b>16</b> cast members</span>
+      <span class="stat"><b>18</b> room settings</span>
+      <span class="stat"><b>7</b> climb shapes</span>
+      <span class="stat"><b>5</b> tone registers</span>
+      <span class="stat"><b>3</b> rug tints</span>
+      <span class="stat"><b>≤7</b> salient elements</span>
+      <span class="stat"><b>0</b> words in frame</span>
+    </div>
+  </header>
+
+  <nav class="pills" id="nav">
+    <a href="#sentence" class="hot">The Sentence</a>
+    <a href="#cast">The Cast</a>
+    <a href="#rooms">The Rooms</a>
+    <a href="#climb">The Climb</a>
+    <a href="#channels">Silent Channels</a>
+    <a href="#recall">Read &amp; Recall</a>
+  </nav>
+
+  <!-- ================= SENTENCE ================= -->
+  <section id="sentence">
+    <div class="sec-head"><span class="sec-num">01</span><h2>The Room Sentence</h2><span class="sec-note">one grammar, every room</span></div>
+
+    <div class="formula">
+      <span class="tok t-set">SETTING<small>the structure</small></span><span class="op">+</span>
+      <span class="tok t-anc">ANCHOR<small>the technique</small></span><span class="op">!</span>
+      <span class="tok t-act">ACTION<small>one verb</small></span><span class="op">+</span>
+      <span class="tok t-sup">SUPPORT<small>×0–2</small></span><span class="op">+</span>
+      <span class="tok t-dat">DATA<small>the input</small></span><span class="op">+</span>
+      <span class="tok t-tin">TINT<small>the rug</small></span><span class="op">+</span>
+      <span class="tok t-odd">ODDITY<small>the turn</small></span><span class="op">+</span>
+      <span class="tok t-ton">TONE<small>the register</small></span><span class="op">+</span>
+      <span class="tok t-cli">CLIMB<small>the complexity</small></span><span class="op">+</span>
+      <span class="tok t-tra">TRAP<small>0–1, rare</small></span>
+    </div>
+
+    <div class="sentence-grid">
+      <div class="card">
+        <div class="microtitle">Slot legend — what each encodes</div>
+        <table class="slot-table">
+          <tr><td class="s" style="color:var(--teal)">SETTING</td><td class="d">The invariant-carrying data structure, as built-in furniture</td><td class="b">1 room type</td></tr>
+          <tr><td class="s" style="color:var(--green)">ANCHOR</td><td class="d">The core solving technique — a character frozen mid-move</td><td class="b">1 (or co-anchor pair)</td></tr>
+          <tr><td class="s" style="color:#8ce6b4">ACTION</td><td class="d">The algorithm's key move — the one verb of the room</td><td class="b">exactly 1 verb</td></tr>
+          <tr><td class="s" style="color:var(--blue)">SUPPORT</td><td class="d">Secondary techniques, smaller, feeding the anchor</td><td class="b">0–2 characters</td></tr>
+          <tr><td class="s" style="color:var(--amber)">DATA</td><td class="d">Input &amp; target as physical objects — countable beats readable</td><td class="b">1 staged group</td></tr>
+          <tr><td class="s" style="color:#f0907f">TINT</td><td class="d">Difficulty — the rug: color + border-stripe count</td><td class="b">exactly 1</td></tr>
+          <tr><td class="s" style="color:var(--violet)">ODDITY</td><td class="d">The solution's turning point, entangled with the anchor</td><td class="b">exactly 1</td></tr>
+          <tr><td class="s" style="color:var(--pink)">TONE</td><td class="d">Emotional register — key light, air, body language</td><td class="b">1 of 5, at an intensity</td></tr>
+          <tr><td class="s" style="color:var(--slate)">CLIMB</td><td class="d">Time complexity — the framed climb picture on the wall</td><td class="b">1 small frame</td></tr>
+          <tr><td class="s" style="color:var(--dim)">TRAP</td><td class="d">The canonical wrong approach — a boarded door beside the entry</td><td class="b">0–1, rare</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <div class="microtitle">The first read — how the eye decodes a room</div>
+        <div class="readpath">
+          <div class="rp"><span class="g">🚪</span><span class="n">DOOR</span><span class="m">you enter</span></div>
+          <span class="rp-arrow">→</span>
+          <div class="rp"><span class="g">🧍</span><span class="n">ANCHOR</span><span class="m">what technique</span></div>
+          <span class="rp-arrow">→</span>
+          <div class="rp"><span class="g">🫙</span><span class="n">DATA</span><span class="m">on what input</span></div>
+          <span class="rp-arrow">→</span>
+          <div class="rp"><span class="g">✨</span><span class="n">ODDITY</span><span class="m">with what twist</span></div>
+        </div>
+        <div class="readpath" style="margin-top:8px">
+          <div class="rp off"><span class="g">🧶</span><span class="n">RUG</span><span class="m">later discovery</span></div>
+          <div class="rp off"><span class="g">🖼️</span><span class="n">CLIMB</span><span class="m">later discovery</span></div>
+          <div class="rp off"><span class="g">🚧</span><span class="n">TRAP</span><span class="m">seen on the way out</span></div>
+        </div>
+        <p style="margin-top:10px;font-size:10.5px;color:var(--dim)">Multi-phase solutions stage as <b style="color:var(--mut)">depth stations</b>: earlier phase near the door, final phase deepest at the light, a hand-off prop connecting them. Depth, not left/right — every room must survive mirroring.</p>
+      </div>
+    </div>
+
+    <div class="prime">
+      <div class="p"><i>🚶</i><b>Walkable</b><span>A believable interior a person could step into — never a diagram.</span></div>
+      <div class="p"><i>👁️</i><b>One idea per glance</b><span>The anchor names the technique in under 3 seconds.</span></div>
+      <div class="p"><i>🔇</i><b>No language</b><span>Only numerals, single letters, + − × = &lt;, and arrowheads.</span></div>
+      <div class="p"><i>🌍</i><b>Universal objects</b><span>Nameable by a 10-year-old on any continent. Physics explains.</span></div>
+      <div class="p"><i>🎬</i><b>Story beats decoration</b><span>A character doing the move beats ten symbolic props.</span></div>
+      <div class="p"><i>🕯️</i><b>Calm density</b><span>At most 7 salient elements, 3 characters. A quiet room.</span></div>
+    </div>
+  </section>
+
+  <!-- ================= CAST ================= -->
+  <section id="cast">
+    <div class="sec-head"><span class="sec-num">02</span><h2>The Cast Codex</h2><span class="sec-note">click a card for props &amp; recognition · a fired rule is never dropped</span></div>
+    <div class="cast-grid">
+
+      <div class="cc"><div class="top"><span class="av">💡</span><span class="nm">Lumen</span><span class="tag">SHORTEST<br>PATH</span></div>
+        <div class="owns">Shortest path &amp; weighted graphs <span class="also">· keeper of every room's key light</span></div>
+        <div class="verb">Lifts her lantern into a junction — the nearest corridor lights first. Her light reaches a room by the cheapest way, never the straightest.</div>
+        <div class="modes"><span class="mode">anchor · Dijkstra / Bellman-Ford / A*</span><span class="mode alt">key light · off-frame, zero cost</span></div>
+        <div class="more"><span class="k">Recognize</span>Lamplighter girl — long coat, flat cap, brass lantern on a hooked pole; usually <b>felt, not seen</b>.
+          <span class="k">Light bindings</span>Corridor length = edge cost · next-brightest doorway = frontier · re-brightening = relaxation · black glass = unreachable · a corridor that <b>drinks</b> light = negative edge · re-walking = Bellman-Ford · a warm draft from the goal = A* heuristic.</div>
+        <div class="hint">＋ props &amp; bindings</div></div>
+
+      <div class="cc"><div class="top"><span class="av">🐢</span><span class="nm">Buffer</span><span class="tag">STRINGS</span></div>
+        <div class="owns">Strings — essential in every string problem <span class="also">· string matching (KMP, Rabin-Karp)</span></div>
+        <div class="verb">Slowly lays letter tiles one at a time, unbothered. Matching: slides a short pattern rail under the text rail — a mismatch shoves it forward by its own repeated head.</div>
+        <div class="modes"><span class="mode">laying · tile rail</span><span class="mode alt">matching · pattern rail</span></div>
+        <div class="more"><span class="k">Recognize</span>Green tortoise, round glasses, gray "BUFFERING…" cap.
+          <span class="k">Props</span>Letter tiles on a rail, tile footprints · short pattern rail under the long one.
+          <span class="k">Law</span>Never the slow pointer, never the reaction witness — his presence is a reliable <b>"strings" certificate</b>; his non-reaction is a running gag.</div>
+        <div class="hint">＋ props &amp; laws</div></div>
+
+      <div class="cc"><div class="top"><span class="av">👧</span><span class="nm">Tya</span><span class="tag">WINDOW</span></div>
+        <div class="owns">Sliding window <span class="also">· converging two pointers · sorting, when essential</span></div>
+        <div class="verb">Slides a physical window frame along a rail — or closes that same frame from both ends, a hand on each edge, the discarded outside behind her.</div>
+        <div class="modes"><span class="mode">window · frame on rails</span><span class="mode alt">sorting · jar size-ramp</span></div>
+        <div class="more"><span class="k">Recognize</span>Small girl, high ponytail, pink hoodie, "T" tee.
+          <span class="k">Props</span>Wooden window frame on rails · size-ramp of jars. Never both prop kits in one room.
+          <span class="k">Division of labor</span>Tya <b>performs</b> an ordering; Ben chooses what it means.</div>
+        <div class="hint">＋ props</div></div>
+
+      <div class="cc"><div class="top"><span class="av">🕵️</span><span class="nm">H</span><span class="tag">HALVING ·<br>TREES</span></div>
+        <div class="owns">Binary search <span class="also">· trees &amp; tries — essential in every tree or trie room</span></div>
+        <div class="verb">Halving: shrouds half the shelf with a cloth, finger on the center jar. Height: stands full-height against the stairwell or drawer wall — his body reads the depth.</div>
+        <div class="modes"><span class="mode">halving · discard cloth</span><span class="mode alt">height · the measuring stick</span></div>
+        <div class="more"><span class="k">Recognize</span>The <b>tallest human in the cast</b> — navy shirt, gold star badge on a chain.
+          <span class="k">Height law</span>A tree or trie room without H fails QA — boot on the bottom step, palm on the top rail.
+          <span class="k">BST</span>The sanctioned overlap: he descends the stairwell shrouding the branch not taken — that descent <b>is</b> a halving.</div>
+        <div class="hint">＋ height law</div></div>
+
+      <div class="cc"><div class="top"><span class="av">🥾</span><span class="nm">Leo</span><span class="tag">DP</span></div>
+        <div class="owns">Dynamic programming <span class="also">· rolled-state DP — O(1) space (Kadane)</span></div>
+        <div class="verb">Fills a worn notebook whose open page is visibly built from earlier pages, pinned open and feeding it. Rolled: one loose sheet on a clipboard, torn pages in the bin.</div>
+        <div class="modes"><span class="mode">table · memo notebook</span><span class="mode alt">rolled · clipboard + bin</span></div>
+        <div class="more"><span class="k">Recognize</span>8-year-old, huge round glasses, olive jacket, oversized boots.
+          <span class="k">Props</span>Memo notebook, staircase of small results, pinned sub-answers · clipboard with one sheet, bin of torn-out pages — the thrown-away table <b>is</b> the point: two lines kept.</div>
+        <div class="hint">＋ props</div></div>
+
+      <div class="cc"><div class="top"><span class="av">🍩</span><span class="nm">Ben</span><span class="tag">GREEDY</span></div>
+        <div class="owns">Greedy <span class="also">· custom ordering — comparator design</span></div>
+        <div class="verb">Takes the best one now, every time — from a <b>visible</b> gradient, top item already in hand, gap in the row. Key mode: a tray re-graded by a rule of his own.</div>
+        <div class="modes"><span class="mode">greedy · graded tray</span><span class="mode alt">key · re-graded tray</span></div>
+        <div class="more"><span class="k">Recognize</span>Big kid, navy hoodie with badge, warm grin, pink donut in hand (personal treat only — never the data).
+          <span class="k">Law</span>The choice must read from size or front-position — never hidden criteria.
+          <span class="k">Key mode</span>Old arrangement swept aside behind him: soonest-ending, cheapest-per-weight — he <b>chooses what "best" means</b>.</div>
+        <div class="hint">＋ props &amp; laws</div></div>
+
+      <div class="cc"><div class="top"><span class="av">🧶</span><span class="nm">Ness</span><span class="tag">BACKTRACK</span></div>
+        <div class="owns">Backtracking <span class="also">· pruning / branch-and-bound</span></div>
+        <div class="verb">Walks a maze of choices unspooling thread, rewinding out of dead ends. Prune: shears snip the thread at the mouth of a branch she <b>never entered</b>.</div>
+        <div class="modes"><span class="mode">backtrack · thread</span><span class="mode alt">prune · shears + chalk X</span></div>
+        <div class="more"><span class="k">Recognize</span>Teen detective, long dark curls, black jacket, gold badge.
+          <span class="k">Props</span>Thread spool, chalk X marks, crossed-out branches · shears, X on an unwalked branch mouth, dark uncut branches beyond — <b>cut before you descend</b>.
+          <span class="k">Overlap</span>Shears may ride with thread when the prune is the big idea (sanctioned).</div>
+        <div class="hint">＋ props</div></div>
+
+      <div class="cc"><div class="top"><span class="av">🦡</span><span class="nm">Badger</span><span class="tag">DFS</span></div>
+        <div class="owns">Depth-first search <span class="also">· prefix sums</span></div>
+        <div class="verb">Pickaxe in hand, tunneling one branch to the bottom before climbing back. Prefix: conductor's cap, coupling ore carts whose loads accumulate along a rail.</div>
+        <div class="modes"><span class="mode">DFS · pickaxe + tunnel</span><span class="mode alt">prefix · running-total carts</span></div>
+        <div class="more"><span class="k">Recognize</span>Miner badger — headlamp helmet, overalls.
+          <span class="k">Props</span>Pickaxe, deep tunnel mouth · accumulating carts on rails. Never both in one room; his headlamp lights his work but never carries the room's meaning.</div>
+        <div class="hint">＋ props</div></div>
+
+      <div class="cc"><div class="top"><span class="av">🦖</span><span class="nm">Gigabyte</span><span class="tag">BFS · HEAP</span></div>
+        <div class="owns">Breadth-first search <span class="also">· the heap as a technique (push/pop loop)</span></div>
+        <div class="verb">Devours the world one ring at a time — inner rings consumed, current mid-bite, outer untouched. Heap: eats only the watched top item while the loser tips into the bin.</div>
+        <div class="modes"><span class="mode">BFS · floor rings</span><span class="mode alt">heap · k-slot shelf + bin</span></div>
+        <div class="more"><span class="k">Recognize</span>Chubby teal lizard, purple spines, green matrix belly.
+          <span class="k">Props</span>Ripple rings, cleared inner circles · k-slot trophy shelf, eject bin.
+          <span class="k">Boundary</span>A heap merely <b>held</b> is furniture (structure-star); a push/pop loop over it anchors him.</div>
+        <div class="hint">＋ props</div></div>
+
+      <div class="cc"><div class="top"><span class="av">⛓️</span><span class="nm">Link</span><span class="tag">LISTS ·<br>INTERVALS</span></div>
+        <div class="owns">Linked lists · intervals · merging <span class="also">· sweep line</span></div>
+        <div class="verb">Welds two chains into one, reverses a chain link by link, fuses overlapping bands. Sweep: walks a plumb line down the calendar wall, a counter reading crossings at its foot.</div>
+        <div class="modes"><span class="mode">re-link · chains + torch</span><span class="mode alt">sweep · plumb line</span></div>
+        <div class="more"><span class="k">Recognize</span>Boy with goggles, green jacket, chains in both hands.
+          <span class="k">Props</span>Chains, carabiners, overlapping colored bands on a wall track · plumb line on a rolling rail, running count of crossed bands.</div>
+        <div class="hint">＋ props</div></div>
+
+      <div class="cc"><div class="top"><span class="av">💪</span><span class="nm">Bruno</span><span class="tag">UNION-FIND</span></div>
+        <div class="owns">Union-Find · connectivity · grouping <span class="also">· minimum spanning tree (Kruskal)</span></div>
+        <div class="verb">Pushes two groups' tables together into one family table, one hand per group. Spanning: ties the nearest tables with the shortest rope first — one slack rope dropped.</div>
+        <div class="modes"><span class="mode">merge · joined tables</span><span class="mode alt">spanning · graded ropes</span></div>
+        <div class="more"><span class="k">Recognize</span>Bald muscular man, beard, black "UNO" tee.
+          <span class="k">Props</span>Joined tables, one-big-family bench, root-parent seat · graded ropes, one dropped slack rope (both ends already at the same table — the cycle skip).
+          <span class="k">Boundary</span>Bruno's ropes = cost of <b>joining</b>; Lumen's corridors = cost of <b>travelling</b>.</div>
+        <div class="hint">＋ props &amp; boundary</div></div>
+
+      <div class="cc"><div class="top"><span class="av">🤖</span><span class="nm">Bitty</span><span class="tag">BITS ·<br>3 MODES</span></div>
+        <div class="owns">Bit manipulation &amp; low-level math <span class="also">· monotonic stack · matrix simulation</span></div>
+        <div class="verb">Flips a wall row of 8 switches — a byte. Stack: shoves an oversized plate in low so the smaller ones above pop off mid-crash. Simulation: wind-up key, marching the tiles.</div>
+        <div class="modes"><span class="mode">bits · switch panel</span><span class="mode alt">stack · plate tower</span><span class="mode alt2">sim · wind-up key</span></div>
+        <div class="more"><span class="k">Recognize</span>Knee-high navy CRT-head robot. <b>Screen lock:</b> the screen always shows canonical teal binary — never a face.
+          <span class="k">Props</span>Switch panel, on/off lamp pairs, toggle levers · plate tower + step stool, popped plates mid-air · wind-up key, half-turned floor tiles. Never two prop sets in one room.</div>
+        <div class="hint">＋ 3 prop kits</div></div>
+
+      <div class="cc"><div class="top"><span class="av">🧙</span><span class="nm">Dex</span><span class="tag">MATH</span></div>
+        <div class="owns">Math &amp; cipher problems <span class="also">· randomized selection — quickselect, reservoir, shuffles</span></div>
+        <div class="verb">Chalks a transformation pair: object A, arrow, visibly changed A′ (3 coins → 9 coins). Chance: a lidded jar shaken blind, one item drawn out and held high.</div>
+        <div class="modes"><span class="mode">chalk · transformation</span><span class="mode alt">chance · shaker jar</span></div>
+        <div class="more"><span class="k">Recognize</span>Boy wizard, wild purple hair, rune-covered coat. Usually works <b>with</b> Bitty (math above, bits below).
+          <span class="k">Chance mode</span>Where the draw is a pivot, the row has already parted around it — smaller behind, larger ahead.</div>
+        <div class="hint">＋ props</div></div>
+
+      <div class="cc"><div class="top"><span class="av">🚴</span><span class="nm">Dash</span><span class="tag">STREAM</span></div>
+        <div class="owns">Streaming <span class="also">· cycle detection</span></div>
+        <div class="verb">Processes a never-ending conveyor of parcels one at a time, keeping only a small tray. Cycle: mid-run on a track where his own skid marks loop back under his feet.</div>
+        <div class="modes"><span class="mode">stream · conveyor + tray</span><span class="mode alt">cycle · looping skid marks</span></div>
+        <div class="more"><span class="k">Recognize</span>Courier kid, black helmet, orange-black gear, huge sneakers.
+          <span class="k">Props</span>Conveyor through a wall slot, one-in-one-out tray · looping skid marks. Cycle detection is Dash's solo mode — Buffer is never the slow pointer.</div>
+        <div class="hint">＋ props</div></div>
+
+      <div class="cc"><div class="top"><span class="av">⚙️</span><span class="nm">Cogs</span><span class="tag">RECURSION</span></div>
+        <div class="owns">Recursion, when it is the load-bearing idea <span class="also">· the explicit stack</span></div>
+        <div class="verb">Swings his chest case open — a smaller identical Cogs inside doing the same job, gears meshed. Unwound: his gears stacked on a spindle, only the top one workable.</div>
+        <div class="modes"><span class="mode">nested · chest case</span><span class="mode alt">unwound · spindle stack</span><span class="mode warn">sheet pending</span></div>
+        <div class="more"><span class="k">Recognize</span>Brass clockwork boy of exposed meshing cogs — cog shoulders and hips, big chest wheel, pocket-watch hinge.
+          <span class="k">Gear law</span>Cogs are plural and load-bearing: exposed &amp; meshed, same shape half the size, ≤3 deep, base case stamped <b>1</b>, one turn direction (call <i>or</i> return). The gearworks work <b>unmanned</b> — recursion-as-support ships today.</div>
+        <div class="hint">＋ gear law</div></div>
+
+      <div class="cc"><div class="top"><span class="av">🎒</span><span class="nm">Prof. Quest</span><span class="tag">D&amp;C · DESIGN ·<br>EXAMINER</span></div>
+        <div class="owns">Divide &amp; conquer <span class="also">· every design-course problem · the Examiner of structure-star rooms</span></div>
+        <div class="verb">Examiner: magnifying glass on the furniture's telling detail. D&amp;C: the expedition map torn in two, solved halves re-pinned at the seam. Design: hands inside the open-panel machine.</div>
+        <div class="modes"><span class="mode">examiner · magnifier</span><span class="mode alt">D&amp;C · torn map</span><span class="mode alt2">design · open machine</span></div>
+        <div class="more"><span class="k">Recognize</span>White-haired explorer, goggles, giant backpack (its compartments become the machine's parts in design mode).
+          <span class="k">Law</span>When zero technique rules fire, the furniture is the star and Quest investigates. Lore keeper for classic named algorithms (Euclid's worn measuring rods).</div>
+        <div class="hint">＋ 3 signatures</div></div>
+    </div>
+
+    <div class="cast-foot">
+      <div class="card">
+        <div class="microtitle">Who anchors? — resolution is mechanical</div>
+        <div class="flow">
+          <div class="f"><span class="fn">1</span><span class="ft"><b>Exactly one anchor-grade rule fires</b> → that character anchors. Done.</span></div>
+          <div class="f"><span class="fn">2</span><span class="ft"><b>Several fire</b> → the Big Idea test: <i>"what one sentence would you whisper to a friend?"</i> Tiebreaks: <b>the loop beats the prep</b>, then the ladder — paradigm &gt; structure-transform &gt; traversal &gt; search &amp; order &gt; substrate.</span></div>
+          <div class="f"><span class="fn">3</span><span class="ft"><b>Zero rules fire</b> (plain hash map, held stack) → <b>the furniture is the star</b>, examined by Quest. Trees &amp; tries are never zero-rule: H always fires.</span></div>
+          <div class="f"><span class="fn">4</span><span class="ft"><b>Design course</b> → Quest anchors in design mode, hands in the machine — always.</span></div>
+          <div class="f"><span class="fn">★</span><span class="ft">Displaced characters demote to support — <b>a fired rule is never dropped</b>. Cap: 3 characters (overflow to 4 only when fired rules force it).</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="microtitle">Pairs with chemistry — one shared action</div>
+        <div class="pairs">
+          <span class="pair">🧙＋🤖 <b>Dex + Bitty</b> — math above, bits below</span>
+          <span class="pair">🚴＋🧙 <b>Dash + Dex</b> — reservoir sampling: parcels into the jar</span>
+          <span class="pair">🚴＋🦖 <b>Dash + Gigabyte</b> — a streamed heap</span>
+          <span class="pair">🕵️＋👧 <b>H + Tya</b> — sort, then binary search (depth stations)</span>
+          <span class="pair">🦡＋🧶 <b>Badger + Ness</b> — DFS tied to the backtrack thread</span>
+        </div>
+        <p style="margin-top:10px;font-size:10.5px;color:var(--dim)">Co-anchors share <b style="color:var(--mut)">one action</b> as a single visual unit and count as 2 of the 3-character budget. Never two separate focal actions.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ROOMS ================= -->
+  <section id="rooms">
+    <div class="sec-head"><span class="sec-num">03</span><h2>The Settings Lexicon</h2><span class="sec-note">structure → room · one setting per room, a second structure nests as furniture</span></div>
+    <div class="room-grid">
+      <div class="rr"><span class="ic">🫙</span><div><div class="st">Array / list</div><div class="rm">Pantry of identical bins</div><div class="dt">One long run; position IS the index — bins unnumbered.</div></div></div>
+      <div class="rr"><span class="ic">🔤</span><div><div class="st">String</div><div class="rm">Compositor's bench</div><div class="dt">A long rail of single-letter tiles in one row.</div><div class="who">Buffer's home turf</div></div></div>
+      <div class="rr"><span class="ic">🗝️</span><div><div class="st">Hash map / set</div><div class="rm">Entry-hall key cabinet</div><div class="dt">Pegboard of hooks — each key has exactly one hook, found instantly.</div></div></div>
+      <div class="rr"><span class="ic">🍽️</span><div><div class="st">Stack</div><div class="rm">Tower of plates</div><div class="dt">Only the top is liftable. Monotonic: an oversized plate forces the rest off, mid-crash.</div><div class="who">monotonic → Bitty</div></div></div>
+      <div class="rr"><span class="ic">🎟️</span><div><div class="st">Queue</div><div class="rm">Ticket hallway</div><div class="dt">Rope-line from door to counter — first in line, first served.</div></div></div>
+      <div class="rr"><span class="ic">⛓️</span><div><div class="st">Linked list</div><div class="rm">Link's workshop</div><div class="dt">Chains across the ceiling, each link clipped to the next only.</div></div></div>
+      <div class="rr"><span class="ic">🪜</span><div><div class="st">Tree</div><div class="rm">Splitting stairwell</div><div class="dt">A staircase that splits in two at every landing.</div><div class="who">H stands in it — always</div></div></div>
+      <div class="rr"><span class="ic">📌</span><div><div class="st">Graph</div><div class="rm">Detective case room</div><div class="dt">Corkboard of photos joined by taut string; paper arrowheads give direction.</div></div></div>
+      <div class="rr"><span class="ic">🏁</span><div><div class="st">Grid / matrix</div><div class="rm">Tiled floor room</div><div class="dt">Bold checkerboard — the floor is the input.</div><div class="who">rule-marching → Bitty (sim)</div></div></div>
+      <div class="rr"><span class="ic">🏆</span><div><div class="st">Heap</div><div class="rm">Trophy shelf</div><div class="dt">The watched item floats to the top slot; k slots, overflow ejected.</div><div class="who">push/pop loop → Gigabyte</div></div></div>
+      <div class="rr"><span class="ic">🗄️</span><div><div class="st">Trie</div><div class="rm">Wall of nesting drawers</div><div class="dt">Drawers inside drawers, floor to ceiling; shared prefixes are shared outer drawers.</div><div class="who">H at the wall — always</div></div></div>
+      <div class="rr"><span class="ic">📅</span><div><div class="st">Intervals / ranges</div><div class="rm">Calendar wall</div><div class="dt">Horizontal colored bands that can overlap; window blinds also serve.</div></div></div>
+      <div class="rr"><span class="ic">📦</span><div><div class="st">Stream</div><div class="rm">Conveyor window</div><div class="dt">Parcels arriving endlessly through a wall slot; the kept structure is the setting.</div></div></div>
+      <div class="rr"><span class="ic">⚙️</span><div><div class="st">Recursion / call stack</div><div class="rm">Clock-tower gearworks</div><div class="dt">Meshed cogs, each driving a smaller one; innermost stamped 1. Renders unmanned as furniture.</div></div></div>
+      <div class="rr"><span class="ic">🏮</span><div><div class="st">Weighted graph</div><div class="rm">Lantern corridor junction</div><div class="dt">Corridors of visibly different lengths off one hub; brightness falls with distance.</div><div class="who">Lumen's room</div></div></div>
+      <div class="rr"><span class="ic">🎚️</span><div><div class="st">Range query / seg tree</div><div class="rm">Breaker panel</div><div class="dt">Each upper switch governs the span of switches beneath it — one flip, a whole range.</div><div class="who">provisional · H</div></div></div>
+      <div class="rr"><span class="ic">🔧</span><div><div class="st">Design / system</div><div class="rm">Workshop bench</div><div class="dt">The machine being designed, panel open; its internals encode the real structures.</div><div class="who">Quest's hands inside</div></div></div>
+      <div class="rr"><span class="ic">🚲</span><div><div class="st">Topological sort</div><div class="rm">The bike assembly stand</div><div class="dt">Mandated analogy — overrides the graph room. See below.</div><div class="who">Gigabyte (Kahn) · Badger (DFS)</div></div></div>
+    </div>
+
+    <div class="bike">
+      <span class="big">🚲</span>
+      <div>
+        <h3>Mandated analogy — topological sort is always the bicycle</h3>
+        <p><span class="canon">"Find your wheel first, take care of it, then the next level."</span> A half-built bicycle clamped in a repair stand; loose parts strung to the parts they can't be built without. In-degree 0 = a part no string still pulls on. Processing = mounting it, its strings go slack. A Kahn layer = a whole tier becoming mountable at once. A cycle = parts strung in a closed loop — <b style="color:var(--ink)">the bike that can never be built</b>. The bike stays clamped, unridden, no skid marks — never Dash's turf. Wherever topological sort is mentioned, in any medium, the bicycle rides along.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CLIMB ================= -->
+  <section id="climb">
+    <div class="sec-head"><span class="sec-num">04</span><h2>The Climb — complexity on the wall</h2><span class="sec-note">§7a · one small framed picture per room</span></div>
+    <p class="climb-intro">Every room hangs <b>one modest framed landscape</b>: a flight of stairs climbing a hillside. <b>The drawn shape of the climb is the reference solution's worst-case time complexity.</b> Shape, not color, is the channel — it survives grayscale by construction. The frame is hallway-art scale, unlit, never window-like, never focal, and nothing in the room refers to it: a slow discovery, off the recall path.</p>
+    <div class="climb-grid">
+      <div class="frame"><div class="pic"><svg viewBox="0 0 120 80">
+        <path d="M0,62 Q30,56 60,58 T120,54" fill="none" stroke="#b9a77e" stroke-width="1.5"/>
+        <path d="M8,66 H88 v-8 h14" fill="none" stroke="#4a4234" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M104,58 v-12 M112,58 v-12 M102,46 h12" fill="none" stroke="#4a4234" stroke-width="2"/>
+      </svg></div>
+      <div class="o">O(1)</div><div class="shape">No climb</div><div class="mean">A flat garden path, one step up to the gate. The answer is one move away, whatever the input.</div></div>
+
+      <div class="frame"><div class="pic"><svg viewBox="0 0 120 80">
+        <path d="M0,66 Q40,60 120,64" fill="none" stroke="#b9a77e" stroke-width="1.5"/>
+        <path d="M10,70 L74,58 L34,48 L82,40 L52,33 L84,27 L66,22 L84,18" fill="none" stroke="#4a4234" stroke-width="2.5" stroke-linejoin="round"/>
+      </svg></div>
+      <div class="o">O(log n)</div><div class="shape">Short switchback</div><div class="mean">A few zigzag flights, each visibly shorter than the last — at the top almost immediately. Halving.</div></div>
+
+      <div class="frame"><div class="pic"><svg viewBox="0 0 120 80">
+        <path d="M0,68 Q40,64 120,66" fill="none" stroke="#b9a77e" stroke-width="1.5"/>
+        <path d="M8,72 h12 v-8 h12 v-8 h12 v-8 h12 v-8 h12 v-8 h12 v-8 h12 v-8 h12 v-8 h10" fill="none" stroke="#4a4234" stroke-width="2.5" stroke-linejoin="round"/>
+      </svg></div>
+      <div class="o">O(n)</div><div class="shape">One straight run</div><div class="mean">Evenly spaced steps climbing out of the top of the frame. One pass, one step per item.</div></div>
+
+      <div class="frame"><div class="pic"><svg viewBox="0 0 120 80">
+        <path d="M0,68 Q40,64 120,66" fill="none" stroke="#b9a77e" stroke-width="1.5"/>
+        <path d="M8,72 h10 v-7 h10 v-7 h10" fill="none" stroke="#4a4234" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M38,58 l8,-4 l-6,-4 l8,-3" fill="none" stroke="#4a4234" stroke-width="2"/>
+        <path d="M48,47 h10 v-7 h10" fill="none" stroke="#4a4234" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M68,40 l8,-4 l-6,-4 l8,-3" fill="none" stroke="#4a4234" stroke-width="2"/>
+        <path d="M78,29 h10 v-7 h10 v-7 h10" fill="none" stroke="#4a4234" stroke-width="2.5" stroke-linejoin="round"/>
+      </svg></div>
+      <div class="o">O(n log n)</div><div class="shape">Run with switchback landings</div><div class="mean">The long straight climb of O(n), with the little zigzag repeating at every landing. Sort-shaped work.</div></div>
+
+      <div class="frame"><div class="pic"><svg viewBox="0 0 120 80">
+        <path d="M0,70 Q40,66 120,68" fill="none" stroke="#b9a77e" stroke-width="1.5"/>
+        <path d="M14,72 H106 V12 H26 V58 H92 V26 H42 V44 H74" fill="none" stroke="#4a4234" stroke-width="2.5" stroke-linejoin="round"/>
+      </svg></div>
+      <div class="o">O(n²)</div><div class="shape">A run doubling back on itself</div><div class="mean">A square spiral — every side as long as the whole first flight. Every item walked for every item.</div></div>
+
+      <div class="frame"><div class="pic"><svg viewBox="0 0 120 80">
+        <path d="M0,70 Q40,66 120,68" fill="none" stroke="#b9a77e" stroke-width="1.5"/>
+        <path d="M60,74 V60 M60,60 L40,48 M60,60 L80,48 M40,48 L28,36 M40,48 L52,36 M80,48 L68,36 M80,48 L94,36 M28,36 L21,26 M28,36 L34,26 M52,36 L46,26 M52,36 L58,26 M68,36 L62,26 M68,36 L74,26 M94,36 L88,26 M94,36 L101,26" fill="none" stroke="#4a4234" stroke-width="2.2" stroke-linejoin="round"/>
+      </svg></div>
+      <div class="o">O(2ⁿ)</div><div class="shape">Stairs splitting at every landing</div><div class="mean">The hillside fills with branching flights — two choices per step. Untamed recursion &amp; subsets.</div></div>
+
+      <div class="frame"><div class="pic"><svg viewBox="0 0 120 80">
+        <path d="M0,70 Q40,66 120,68" fill="none" stroke="#b9a77e" stroke-width="1.5"/>
+        <path d="M60,74 V62 M60,62 L12,30 M60,62 L30,24 M60,62 L48,18 M60,62 L66,16 M60,62 L84,20 M60,62 L104,28 M60,62 L114,40 M30,24 L22,14 M30,24 L38,12 M48,18 L44,8 M48,18 L56,8 M84,20 L80,10 M84,20 L92,10" fill="none" stroke="#4a4234" stroke-width="2" stroke-linejoin="round"/>
+      </svg></div>
+      <div class="o">O(n!)</div><div class="shape">A fan at every landing</div><div class="mean">An unclimbable spray — no single path readable. Permutations; the hillside gives up.</div></div>
+    </div>
+    <p class="climb-rules"><b>Binding rules:</b> worst case, from the reference solution — not average, not amortized · the only framed picture in the room · flat and unlit, never the key light · in a Tree room, hung clear of the stairwell · costs one salient element, and when a room is over budget the rug and the climb stay — something else goes. <b>Space complexity is deliberately not drawn</b>: it isn't spatial; it rides in the spec and the recall probe.</p>
+  </section>
+
+  <!-- ================= CHANNELS ================= -->
+  <section id="channels">
+    <div class="sec-head"><span class="sec-num">05</span><h2>Silent Channels</h2><span class="sec-note">meaning carried by tint, light, air &amp; one impossibility</span></div>
+    <div class="chan-grid">
+
+      <div class="card chan">
+        <h3>🧶 The Rug — difficulty</h3>
+        <div class="what">Exactly one per room. Two redundant channels that must agree: color, and a countable stripe border. Underfoot, partly beneath furniture, never focal — a collector's detail discovered after a few rooms.</div>
+        <div class="rugs">
+          <div class="rug"><svg viewBox="0 0 90 58"><rect x="3" y="3" width="84" height="52" rx="5" fill="#2e5c40"/><rect x="9" y="9" width="72" height="40" rx="3" fill="none" stroke="#8fd6a8" stroke-width="2.5"/></svg><div class="l"><b>Easy</b> · soft green · 1 stripe</div></div>
+          <div class="rug"><svg viewBox="0 0 90 58"><rect x="3" y="3" width="84" height="52" rx="5" fill="#7a5a22"/><rect x="8" y="8" width="74" height="42" rx="3" fill="none" stroke="#f3c96e" stroke-width="2.2"/><rect x="13" y="13" width="64" height="32" rx="2" fill="none" stroke="#f3c96e" stroke-width="2.2"/></svg><div class="l"><b>Medium</b> · warm amber · 2 stripes</div></div>
+          <div class="rug"><svg viewBox="0 0 90 58"><rect x="3" y="3" width="84" height="52" rx="5" fill="#6e2a22"/><rect x="7" y="7" width="76" height="44" rx="3" fill="none" stroke="#f09a8a" stroke-width="2"/><rect x="11.5" y="11.5" width="67" height="35" rx="2" fill="none" stroke="#f09a8a" stroke-width="2"/><rect x="16" y="16" width="58" height="26" rx="2" fill="none" stroke="#f09a8a" stroke-width="2"/></svg><div class="l"><b>Hard</b> · deep red · 3 stripes</div></div>
+        </div>
+        <p style="margin-top:9px;font-size:10px;color:var(--dim)">No other object may be color-coded to difficulty; strong red elsewhere is budgeted so the rug keeps meaning. The rug sits in neutral fill or shadow so its hue survives any register's light.</p>
+      </div>
+
+      <div class="card chan oddity-x">
+        <h3>✨ The Oddity — the turn</h3>
+        <div class="what">Exactly one impossible detail per room, and it is the per-room memory.</div>
+        <div class="kv"><span class="em">1.</span> It encodes the <b>solution's turning point</b> — the invariant, the aha — never the technique (the anchor already says that), never random surrealism. State the turn in five words first; then build the image.<br>
+        <span class="em">2.</span> It is <b>entangled with the anchor's body or action</b> — touched, caused, or reacted to. An anomaly on a far shelf is furniture; one the anchor is wrestling with is a memory.</div>
+        <div class="ex">Rotated array → the bin run wraps past the wall corner, 7 then 0 around the bend — under H's very finger.</div>
+        <div class="ex">Cycle detection → Dash is mid-stride ON his own earlier skid marks.</div>
+        <div class="ex">Duplicate found → the tile Buffer is placing is pixel-identical to one already on the rail — both glow.</div>
+        <p style="margin-top:8px;font-size:10px;color:var(--dim)">Be boldly impossible, not gently — vivid interactive strangeness is what sticks. The oddity alone may bend light.</p>
+      </div>
+
+      <div class="card chan">
+        <h3>🎭 Tone — the register</h3>
+        <div class="what">Exactly one of five, at a stated intensity (subtle / medium / theatrical). Carried by key-light temperature &amp; shape, then air. Neighbor rooms must differ in register — or in intensity when they can't.</div>
+        <div class="tone-row"><span class="tone-sw" style="background:radial-gradient(circle at 35% 35%,#ffe9c4,#c98d3f)"></span><div><span class="tn">Steady craft</span><span class="ti">subtle</span><div class="tf">Warm even wash, sleeves rolled. Sorting, two pointers, prefix sums, window sweeps, table DP.</div></div></div>
+        <div class="tone-row"><span class="tone-sw" style="background:radial-gradient(circle at 35% 35%,#cfd8e6,#39424f)"></span><div><span class="tn">Quiet suspense</span><span class="ti">subtle→medium</span><div class="tf">Held breath, long shadows, one pool of lamplight. Search, backtracking mid-hunt, detection.</div></div></div>
+        <div class="tone-row"><span class="tone-sw" style="background:radial-gradient(circle at 35% 35%,#ffd98e,#e08b2d)"></span><div><span class="tn">Warm triumph</span><span class="ti">medium</span><div class="tf">Golden hour, dust motes, lifted chins. Greedy picks, final merges, answer reveals.</div></div></div>
+        <div class="tone-row"><span class="tone-sw" style="background:radial-gradient(circle at 35% 35%,#ffb3a0,#c8452e)"></span><div><span class="tn">Comic chaos</span><span class="ti">theatrical</span><div class="tf">Mid-crash energy, ONE startled witness, something toppling. Overflow traps, stack crashes.</div></div></div>
+        <div class="tone-row"><span class="tone-sw" style="background:radial-gradient(circle at 35% 35%,#b8f0d4,#1e6e57)"></span><div><span class="tn">Hushed wonder</span><span class="ti">theatrical, slow</span><div class="tf">Cool dimness, the glowing focus is the only source. Recursion reveals, divide &amp; conquer.</div></div></div>
+      </div>
+
+      <div class="card chan lightc">
+        <h3>🏮 The Light Law</h3>
+        <div class="kv">Exactly <b>one primary light source</b> per room — and it is <b>Lumen's lantern</b>, off-frame at the doorway, at zero density cost. The door-side wash leads the eye door → anchor.<br><br>
+        <b>Deep-source exception:</b> quiet suspense &amp; hushed wonder may move the single source deep into the room — still her light, carried in unseen.<br><br>
+        No technique may encode in glow, beams, or shadow unless Lumen anchors. Exempt: small <b>state-marker glows</b> (lit tiles, lamp pairs) which never cast light, and <b>the oddity</b>, whose job is impossibility.</div>
+      </div>
+
+      <div class="card chan">
+        <h3>🚧 The Trap Door — the wrong turn</h3>
+        <div class="kv">Optional and rare. When a problem has one canonical trap — the brute force everyone reaches for — it becomes <b>the door you didn't take</b>: boarded, cobwebbed, same size as the entry, set in the flanking wall <b>beside</b> the door.<br><br>
+        Discovered on the way <b>out</b>, never on the read path. Still, dull, dust-colored — the oddity moves, the trap never does. It says <b>"not this way"</b>, never what this way was. Costs one salient element.</div>
+      </div>
+
+      <div class="card chan">
+        <h3>😊 Faces — the emotional score</h3>
+        <div class="kv">No neutral faces, ever. Every character holds <b>one</b> legible emotion, whole-body.<br><br>
+        The anchor wears their <b>Working Face</b> — the emotion OF their technique (Gigabyte's hunger-joy, Buffer's serenity, Dex's eureka). <b>Exactly one Reaction Face</b> per room: the oddity's witness, gaze and body aimed at it — undescribable without naming what it reacts to.<br><br>
+        <b>Banned gestures:</b> thumbs-up, OK ring, V sign, winks, pointing at people. Buffer never reacts — his stillness is the running gag.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RECALL ================= -->
+  <section id="recall">
+    <div class="sec-head"><span class="sec-num">06</span><h2>Read &amp; Recall — where the memory is built</h2><span class="sec-note">cue → attempt → reveal → repair · the plate is feedback, never the prompt</span></div>
+    <div class="recall-grid">
+      <div>
+        <div class="microtitle" style="margin-bottom:8px">The probe — four questions, in order</div>
+        <div class="probe">
+          <div class="q"><span class="qn">1</span><div><div class="qq">Which room is this problem?</div><div class="qa">The setting — the structure. "The entry hall with the key cabinet."</div></div></div>
+          <div class="q"><span class="qn">2</span><div><div class="qq">Who is in it, doing what?</div><div class="qa">The anchor — the technique. "Quest, magnifying glass over one hook."</div></div></div>
+          <div class="q"><span class="qn">3</span><div><div class="qq">What is impossible in it?</div><div class="qa">The oddity — the turn. "Two tags knotted together, swaying on their own."</div></div></div>
+          <div class="q"><span class="qn">4</span><div><div class="qq">What does the impossible thing mean?</div><div class="qa">The turn, back in code — the transfer that makes it worth remembering.</div></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="microtitle">The cue ladder — on a miss, climb one rung</div>
+        <table class="ladder" style="width:100%;border-collapse:collapse">
+          <tr><td class="r">RUNG 1</td><td><b>The route</b> — "third door, hashing hallway"</td><td style="color:var(--dim)">the walk</td></tr>
+          <tr><td class="r">RUNG 2</td><td><b>The setting</b> — "the key cabinet room"</td><td style="color:var(--dim)">structure recall</td></tr>
+          <tr><td class="r">RUNG 3</td><td><b>The anchor's silhouette</b></td><td style="color:var(--dim)">technique recall</td></tr>
+          <tr><td class="r">RUNG 4</td><td><b>The plate</b></td><td style="color:var(--dim)">the reveal — nothing exercised</td></tr>
+        </table>
+        <p style="margin-top:10px;font-size:10.5px;color:var(--mut)"><b style="color:var(--ink)">Walk, don't search.</b> Review runs in route order down a hallway — the door you just left is the strongest cue for the next. The house: a course is a wing, a topic is a floor, a problem is a door, and every room's <span style="font-family:var(--mono);font-size:9.5px">locus</span> address (wing/floor/door) is frozen forever.</p>
+        <p style="margin-top:7px;font-size:10.5px;color:var(--mut)"><b style="color:var(--ink)">Repair belongs to the room.</b> Recalling the wrong room is a locus collision — re-author the confusable room; don't drill the learner harder.</p>
+      </div>
+    </div>
+
+    <details class="enc">
+      <summary>Encoding a problem — the ten steps <span class="hintt">problem → room spec → render prompt</span></summary>
+      <div class="enc-body">
+        <div class="e"><span class="en">1</span><span><b>List techniques</b> actually used by the reference solution — not the tag.</span></div>
+        <div class="e"><span class="en">2</span><span><b>Fire the cast rules</b> — mark every MUST-appear character, with mode.</span></div>
+        <div class="e"><span class="en">3</span><span><b>Pick the anchor</b> — displaced must-appears become support, never cut.</span></div>
+        <div class="e"><span class="en">4</span><span><b>Choose the setting</b> — the invariant-carrying structure's room; a mandated analogy wins.</span></div>
+        <div class="e"><span class="en">5</span><span><b>Stage the data</b> — one group, countable where possible.</span></div>
+        <div class="e"><span class="en">6</span><span><b>Find the oddity</b> — five-word turn → one impossible, anchor-entangled detail.</span></div>
+        <div class="e"><span class="en">7</span><span><b>Score it</b> — every face assigned, one register at an intensity.</span></div>
+        <div class="e"><span class="en">8</span><span><b>Lay the rug &amp; hang the climb</b> — difficulty tint + worst-case shape.</span></div>
+        <div class="e"><span class="en">9</span><span><b>Place it in the house</b> — claim the locus, record from/to, check neighbors.</span></div>
+        <div class="e"><span class="en">10</span><span><b>Write the probe</b> — the four recall answers, plus the trap sentence if canonical.</span></div>
+      </div>
+    </details>
+  </section>
+
+  <footer>
+    <span class="fx">BIG O CITY · MEMORY ROOM LANGUAGE</span>
+    <span>·</span><span>derived from <span class="kbd">docs/memory-room-grammar.md</span> v1.10</span>
+    <span class="grow"></span>
+    <span>Expandable by design — open slots: a segment-tree owner, a signature sound per room. Amendments bump the version; never a silent exception.</span>
+  </footer>
+</div>
+
+<script>
+  // expand/collapse character cards
+  document.querySelectorAll('.cc').forEach(function(c){
+    c.addEventListener('click',function(){ c.classList.toggle('open');
+      c.querySelector('.hint').textContent = c.classList.contains('open') ? '－ close' : c.querySelector('.hint').dataset.t || c.querySelector('.hint').textContent;
+    });
+    var h=c.querySelector('.hint'); if(h) h.dataset.t=h.textContent;
+  });
+  // active nav pill on scroll
+  var links=document.querySelectorAll('nav.pills a');
+  var secs=[].slice.call(document.querySelectorAll('section')).map(function(s){return s.id});
+  window.addEventListener('scroll',function(){
+    var cur=secs[0];
+    secs.forEach(function(id){ var el=document.getElementById(id); if(el && el.getBoundingClientRect().top<120) cur=id; });
+    links.forEach(function(a){ a.classList.toggle('hot', a.getAttribute('href')==='#'+cur); });
+  },{passive:true});
+</script>
+</body>
+</html>

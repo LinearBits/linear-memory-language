@@ -1,0 +1,525 @@
+[
+ {
+  "id": "prep-math-minimum-cost-to-set-cooking-time",
+  "title": "Minimum Cost to Set Cooking Time",
+  "difficulty": "Medium",
+  "course": "Math",
+  "topic": "Math",
+  "tags": [
+   "math"
+  ],
+  "pattern": "Enumerate 2 candidates",
+  "summary": "Evaluate the only two valid minute-second encodings, m:ss and (m-1):(s+60), by simulating cursor moves and digit presses.",
+  "brief": {
+   "statements": [
+    "Given the key startAt under your finger, the cost moveCost of moving to a different key, the cost pushCost of pressing a key, and targetSeconds, return the minimum cost to set a microwave to targetSeconds, where up to four typed digits are read as mm:ss (minutes and seconds each 0–99).",
+    "Evaluate the only two valid minute-second encodings, m:ss and (m-1):(s+60), by simulating cursor moves and digit presses."
+   ],
+   "recipe": "try m:ss and the valid (m-1):(s+60) encoding; simulate cursor moves and digit presses, then take the cheaper cost",
+   "equation": null
+  },
+  "timeComplexity": "O(1)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "running-best"
+  ],
+  "similar": [
+   "prep-math-multiply-string-numbers",
+   "prep-math-minimum-moves-to-equal-array-elements"
+  ],
+  "legacyRoom": "math/cooking-time",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func minCostSetTime(startAt int, moveCost int, pushCost int, targetSeconds int) int {\n\tcostOf := func(m, s int) int {\n\t\tif m < 0 || m > 99 || s < 0 || s > 99 {\n\t\t\treturn 1 << 30\n\t\t}\n\t\tvar digits []int\n\t\tif m >= 10 {\n\t\t\tdigits = append(digits, m/10)\n\t\t}\n\t\tif m > 0 {\n\t\t\tdigits = append(digits, m%10)\n\t\t}\n\t\tif len(digits) > 0 || s >= 10 {\n\t\t\tdigits = append(digits, s/10)\n\t\t}\n\t\tdigits = append(digits, s%10)\n\t\tcost, pos := 0, startAt\n\t\tfor _, d := range digits {\n\t\t\tif d != pos {\n\t\t\t\tcost += moveCost\n\t\t\t\tpos = d\n\t\t\t}\n\t\t\tcost += pushCost\n\t\t}\n\t\treturn cost\n\t}\n\tm, s := targetSeconds/60, targetSeconds%60\n\tc1 := costOf(m, s)\n\tc2 := costOf(m-1, s+60)\n\tif c1 < c2 {\n\t\treturn c1\n\t}\n\treturn c2\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def minCostSetTime(startAt, moveCost, pushCost, targetSeconds):\n    def costOf(m, s):\n        if m < 0 or m > 99 or s < 0 or s > 99:\n            return 1 << 30\n        digits = []\n        if m >= 10:\n            digits.append(m // 10)\n        if m > 0:\n            digits.append(m % 10)\n        if len(digits) > 0 or s >= 10:\n            digits.append(s // 10)\n        digits.append(s % 10)\n        cost, pos = 0, startAt\n        for d in digits:\n            if d != pos:\n                cost += moveCost\n                pos = d\n            cost += pushCost\n        return cost\n    m, s = targetSeconds // 60, targetSeconds % 60\n    c1 = costOf(m, s)\n    c2 = costOf(m - 1, s + 60)\n    return c1 if c1 < c2 else c2"
+  }
+ },
+ {
+  "id": "prep-math-minimum-moves-to-equal-array-elements",
+  "title": "Minimum Moves to Equal Array Elements",
+  "difficulty": "Easy",
+  "course": "Math",
+  "topic": "Math",
+  "tags": [
+   "math"
+  ],
+  "pattern": "Math (sum - n*min)",
+  "summary": "Incrementing n-1 values is equivalent to decrementing one value, so every element descends to the minimum and the answer is sum(nums) - n*min(nums).",
+  "brief": {
+   "statements": [
+    "Given an integer array nums of length n, return the minimum number of moves needed to make all elements equal, where one move adds 1 to n − 1 of the elements.",
+    "Incrementing n-1 values is equivalent to decrementing one value, so every element descends to the minimum and the answer is sum(nums) - n*min(nums)."
+   ],
+   "recipe": "take the minimum value; incrementing n-1 elements equals decrementing one, so answer sum(nums) - n*min(nums)",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "sort-call",
+   "prefix-sum"
+  ],
+  "similar": [
+   "prep-math-minimum-cost-to-set-cooking-time",
+   "prep-math-multiply-strings",
+   "prep-math-multiply-string-numbers"
+  ],
+  "legacyRoom": "math/minimum-moves",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func minMoves(nums []int) int {\n\tmn, sum := nums[0], 0\n\tfor _, x := range nums {\n\t\tsum += x\n\t\tif x < mn {\n\t\t\tmn = x\n\t\t}\n\t}\n\treturn sum - len(nums)*mn\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def min_moves(nums):\n    mn, s = nums[0], 0\n    for x in nums:\n        s += x\n        if x < mn:\n            mn = x\n    return s - len(nums) * mn"
+  }
+ },
+ {
+  "id": "prep-math-multiply-string-numbers",
+  "title": "Multiply string numbers",
+  "difficulty": "Medium",
+  "course": "Math",
+  "topic": "Math",
+  "tags": [
+   "math"
+  ],
+  "pattern": "Grade-school multiplication",
+  "summary": "Each digit product a[i]*b[j] lands at result[i+j+1]",
+  "brief": {
+   "statements": [
+    "Given two non-negative integers num1 and num2 as decimal strings (no leading zeros except \"0\" itself), return their product as a decimal string without converting the whole inputs to built-in integers.",
+    "Each digit product a[i]*b[j] lands at result[i+j+1]."
+   ],
+   "recipe": "result[i+j+1]+=mul; carry to [i+j]; strip leading zeros",
+   "equation": "result[i + j+1] += mul"
+  },
+  "timeComplexity": "O(m*n)",
+  "spaceComplexity": "O(m+n)",
+  "echoes": [
+   "guard-empty",
+   "dequeue",
+   "running-best",
+   "window-slide"
+  ],
+  "similar": [
+   "prep-math-multiply-strings",
+   "prep-math-minimum-cost-to-set-cooking-time"
+  ],
+  "legacyRoom": "math/multiply-string-numbers",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "import (\n\t\"strings\"\n)\n\nfunc multiplyStringNumbers(num1 string, num2 string) string {\n\tif num1 == \"0\" || num2 == \"0\" {\n\t\treturn \"0\"\n\t}\n\tm, n := len(num1), len(num2)\n\tresult := make([]int, m+n)\n\tfor i := m - 1; i >= 0; i-- {\n\t\tfor j := n - 1; j >= 0; j-- {\n\t\t\tmul := int(num1[i]-'0') * int(num2[j]-'0')\n\t\t\tsum := mul + result[i+j+1]\n\t\t\tresult[i+j+1] = sum % 10\n\t\t\tresult[i+j] += sum / 10\n\t\t}\n\t}\n\tstart := 0\n\tfor start < len(result)-1 && result[start] == 0 {\n\t\tstart++\n\t}\n\tvar out strings.Builder\n\tfor ; start < len(result); start++ {\n\t\tout.WriteByte(byte('0' + result[start]))\n\t}\n\treturn out.String()\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def multiply_string_numbers(num1: str, num2: str) -> str:\n    if num1 == \"0\" or num2 == \"0\":\n        return \"0\"\n    b1 = num1.encode(\"utf-8\")\n    b2 = num2.encode(\"utf-8\")\n    m, n = len(b1), len(b2)\n    result = [0] * (m + n)\n    for i in range(m - 1, -1, -1):\n        for j in range(n - 1, -1, -1):\n            mul = (b1[i] - ord('0')) * (b2[j] - ord('0'))\n            s = mul + result[i + j + 1]\n            result[i + j + 1] = s % 10\n            result[i + j] += s // 10\n    start = 0\n    while start < len(result) - 1 and result[start] == 0:\n        start += 1\n    out = []\n    while start < len(result):\n        out.append(chr(ord('0') + result[start]))\n        start += 1\n    return \"\".join(out)"
+  }
+ },
+ {
+  "id": "prep-math-multiply-strings",
+  "title": "Multiply Strings",
+  "difficulty": "Medium",
+  "course": "Math",
+  "topic": "Math",
+  "tags": [
+   "math"
+  ],
+  "pattern": "Grade-school multiplication",
+  "summary": "Every digit pair adds its product into a length m+n place-value array; propagate carries left and omit leading zeros.",
+  "brief": {
+   "statements": [
+    "Given two non-negative integers num1 and num2 as decimal strings (no leading zeros except \"0\" itself), return their product as a decimal string without converting the whole inputs to built-in integers.",
+    "Every digit pair adds its product into a length m+n place-value array; propagate carries left and omit leading zeros."
+   ],
+   "recipe": "multiply every digit pair into positions i+j and i+j+1 of an m+n array, propagate carries, then trim leading zeros",
+   "equation": null
+  },
+  "timeComplexity": "O(m·n)",
+  "spaceComplexity": "O(m+n)",
+  "echoes": [
+   "swap",
+   "prefix-sum",
+   "carry-digit"
+  ],
+  "similar": [
+   "prep-math-multiply-string-numbers",
+   "prep-math-add-binary",
+   "prep-math-add-two-big-string-numbers"
+  ],
+  "legacyRoom": "math/multiply-strings",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func multiply(num1 string, num2 string) string {\n\tif num1 == \"0\" || num2 == \"0\" {\n\t\treturn \"0\"\n\t}\n\tm, n := len(num1), len(num2)\n\tpos := make([]int, m+n)\n\tfor i := m - 1; i >= 0; i-- {\n\t\tfor j := n - 1; j >= 0; j-- {\n\t\t\tmul := int(num1[i]-'0') * int(num2[j]-'0')\n\t\t\tsum := mul + pos[i+j+1]\n\t\t\tpos[i+j+1] = sum % 10\n\t\t\tpos[i+j] += sum / 10\n\t\t}\n\t}\n\tvar res []byte\n\tfor _, p := range pos {\n\t\tif len(res) > 0 || p != 0 {\n\t\t\tres = append(res, byte('0'+p))\n\t\t}\n\t}\n\treturn string(res)\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def multiply(num1: str, num2: str) -> str:\n    if num1 == \"0\" or num2 == \"0\":\n        return \"0\"\n    a = num1.encode(\"utf-8\")\n    b = num2.encode(\"utf-8\")\n    m, n = len(a), len(b)\n    pos = [0] * (m + n)\n    for i in range(m - 1, -1, -1):\n        for j in range(n - 1, -1, -1):\n            mul = (a[i] - ord('0')) * (b[j] - ord('0'))\n            s = mul + pos[i + j + 1]\n            pos[i + j + 1] = s % 10\n            pos[i + j] += s // 10\n    res = []\n    for p in pos:\n        if res or p != 0:\n            res.append(ord('0') + p)\n    return bytes(res).decode(\"utf-8\")"
+  }
+ },
+ {
+  "id": "prep-math-next-greater-element-iii",
+  "title": "Next Greater Element III",
+  "difficulty": "Medium",
+  "course": "Math",
+  "topic": "Math",
+  "tags": [
+   "math"
+  ],
+  "pattern": "Next Permutation",
+  "summary": "Find the rightmost ascent, swap its pivot with the smallest larger suffix digit, reverse the suffix, and reject 32-bit overflow.",
+  "brief": {
+   "statements": [
+    "Given a positive integer n (1 ≤ n ≤ 2³¹ − 1), return the smallest integer greater than n that uses exactly the same digits, or −1 if no such integer exists or it does not fit in a signed 32-bit integer.",
+    "Find the rightmost ascent, swap its pivot with the smallest larger suffix digit, reverse the suffix, and reject 32-bit overflow."
+   ],
+   "recipe": "find the rightmost ascent, swap its pivot with the rightmost larger digit, reverse the suffix, and reject 32-bit overflow",
+   "equation": null
+  },
+  "timeComplexity": "O(d)",
+  "spaceComplexity": "O(d)",
+  "echoes": [
+   "window-slide",
+   "swap",
+   "hashmap-count",
+   "two-pointer-move"
+  ],
+  "similar": [
+   "prep-math-power-two",
+   "prep-math-power-x-of-y",
+   "prep-math-multiply-string-numbers",
+   "prep-math-multiply-strings"
+  ],
+  "legacyRoom": "math/next-greater-element",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "import (\n\t\"math\"\n\t\"strconv\"\n)\n\nfunc nextGreaterElement(n int) int {\n\ts := []byte(strconv.Itoa(n))\n\tk := len(s)\n\ti := k - 2\n\tfor i >= 0 && s[i] >= s[i+1] {\n\t\ti--\n\t}\n\tif i < 0 {\n\t\treturn -1\n\t}\n\tj := k - 1\n\tfor s[j] <= s[i] {\n\t\tj--\n\t}\n\ts[i], s[j] = s[j], s[i]\n\tfor l, r := i+1, k-1; l < r; l, r = l+1, r-1 {\n\t\ts[l], s[r] = s[r], s[l]\n\t}\n\tval, _ := strconv.Atoi(string(s))\n\tif val > math.MaxInt32 {\n\t\treturn -1\n\t}\n\treturn val\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "INT32_MAX = 2**31 - 1\n\ndef next_greater_element(n: int) -> int:\n    s = list(str(n))\n    k = len(s)\n    i = k - 2\n    while i >= 0 and s[i] >= s[i + 1]:\n        i -= 1\n    if i < 0:\n        return -1\n    j = k - 1\n    while s[j] <= s[i]:\n        j -= 1\n    s[i], s[j] = s[j], s[i]\n    l, r = i + 1, k - 1\n    while l < r:\n        s[l], s[r] = s[r], s[l]\n        l += 1\n        r -= 1\n    val = int(\"\".join(s))\n    if val > INT32_MAX:\n        return -1\n    return val"
+  }
+ },
+ {
+  "id": "prep-math-power-two",
+  "title": "Power of two",
+  "difficulty": "Easy",
+  "course": "Math",
+  "topic": "Math",
+  "tags": [
+   "math"
+  ],
+  "pattern": "Bit trick power of two",
+  "summary": "n & (n-1) clears the lowest set bit, leaving zero only when n had a single set bit",
+  "brief": {
+   "statements": [
+    "Given an integer n, return true if n is a power of two (n = 2^k for some integer k ≥ 0), and false otherwise.",
+    "n & (n-1) clears the lowest set bit, leaving zero only when n had a single set bit."
+   ],
+   "recipe": "n>0 && n&(n-1)==0",
+   "equation": "n = 2 ^ k"
+  },
+  "timeComplexity": "O(1)",
+  "spaceComplexity": "O(1)",
+  "echoes": [],
+  "similar": [
+   "prep-math-is-binary",
+   "prep-math-power-x-of-y",
+   "prep-math-multiply-strings",
+   "prep-math-next-greater-element-iii",
+   "prep-math-prime-number"
+  ],
+  "legacyRoom": "math/power-two",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func powerTwo(n int) bool {\n\treturn n > 0 && (n&(n-1)) == 0\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def power_two(n):\n    return n > 0 and (n & (n - 1)) == 0"
+  }
+ },
+ {
+  "id": "prep-math-power-x-of-y",
+  "title": "Power X of Y",
+  "difficulty": "Easy",
+  "course": "Math",
+  "topic": "Math",
+  "tags": [
+   "math"
+  ],
+  "pattern": "Binary exponentiation",
+  "summary": "Square the base each step; multiply in when the exponent bit is 1",
+  "brief": {
+   "statements": [
+    "Given integers base and exp, return base raised to the power exp as a 64-bit integer: 1 when exp is 0 (0^0 included) and 0 when exp is negative.",
+    "Square the base each step; multiply in when the exponent bit is 1."
+   ],
+   "recipe": "exp odd -> res*=base; base*=base; exp>>=1",
+   "equation": "res *= base"
+  },
+  "timeComplexity": "O(log exp)",
+  "spaceComplexity": "O(1)",
+  "echoes": [],
+  "similar": [
+   "prep-math-powx-n",
+   "prep-math-power-two",
+   "prep-math-is-binary",
+   "prep-math-next-greater-element-iii",
+   "prep-math-prime-number"
+  ],
+  "legacyRoom": "math/power-x-y",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func powerXOfY(base int, exp int) int {\n\tif exp < 0 {\n\t\treturn 0\n\t}\n\tresult := 1\n\tfor exp > 0 {\n\t\tif exp&1 == 1 {\n\t\t\tresult *= base\n\t\t}\n\t\tbase *= base\n\t\texp >>= 1\n\t}\n\treturn result\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "_MASK64 = (1 << 64) - 1\n\ndef _to_int64(x: int) -> int:\n    x &= _MASK64\n    if x >= (1 << 63):\n        x -= (1 << 64)\n    return x\n\ndef powerXOfY(base: int, exp: int) -> int:\n    if exp < 0:\n        return 0\n    result = 1\n    while exp > 0:\n        if exp & 1 == 1:\n            result = _to_int64(result * base)\n        base = _to_int64(base * base)\n        exp >>= 1\n    return result"
+  }
+ },
+ {
+  "id": "prep-math-prime-number",
+  "title": "Prime number",
+  "difficulty": "Easy",
+  "course": "Math",
+  "topic": "Math",
+  "tags": [
+   "math"
+  ],
+  "pattern": "Primality trial division",
+  "summary": "Test divisors only up to sqrt(n)",
+  "brief": {
+   "statements": [
+    "Given an integer n, return true if n is a prime number (an integer greater than 1 whose only positive divisors are 1 and itself), and false otherwise.",
+    "Test divisors only up to sqrt(n)."
+   ],
+   "recipe": "n<2 false; even -> n==2; test odd i with i*i<=n",
+   "equation": null
+  },
+  "timeComplexity": "O(sqrt(n))",
+  "spaceComplexity": "O(1)",
+  "echoes": [],
+  "similar": [
+   "prep-math-power-two",
+   "prep-math-random-number",
+   "prep-math-random-number-not-in-array",
+   "prep-math-power-x-of-y"
+  ],
+  "legacyRoom": "math/prime-number",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func primeNumber(n int) bool {\n\tif n < 2 {\n\t\treturn false\n\t}\n\tif n%2 == 0 {\n\t\treturn n == 2\n\t}\n\tfor i := 3; i*i <= n; i += 2 {\n\t\tif n%i == 0 {\n\t\t\treturn false\n\t\t}\n\t}\n\treturn true\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def prime_number(n):\n    if n < 2:\n        return False\n    if n % 2 == 0:\n        return n == 2\n    i = 3\n    while i * i <= n:\n        if n % i == 0:\n            return False\n        i += 2\n    return True"
+  }
+ },
+ {
+  "id": "prep-math-random-number",
+  "title": "Random number",
+  "difficulty": "Easy",
+  "course": "Math",
+  "topic": "Math",
+  "tags": [
+   "math"
+  ],
+  "pattern": "Uniform random in range",
+  "summary": "Uniform pick within [min,max] inclusive",
+  "brief": {
+   "statements": [
+    "Given two integers minVal and maxVal (in either order) and an integer seed, return an integer chosen uniformly at random from the inclusive range between them, using a random generator seeded with seed so the same inputs always give the same result.",
+    "Uniform pick within [min,max] inclusive."
+   ],
+   "recipe": "min + rng.Intn(max-min+1)",
+   "equation": null
+  },
+  "timeComplexity": "O(1)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "xor-fold"
+  ],
+  "similar": [
+   "prep-math-random-number-not-in-array",
+   "prep-math-find-missing-number",
+   "prep-math-find-single-number",
+   "prep-math-prime-number",
+   "prep-math-reverse-number"
+  ],
+  "legacyRoom": "math/random-number",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "import (\n\t\"math/rand\"\n)\n\nfunc randomNumber(minVal int, maxVal int, seed int64) int {\n\trng := rand.New(rand.NewSource(seed))\n\tif minVal > maxVal {\n\t\tminVal, maxVal = maxVal, minVal\n\t}\n\treturn minVal + rng.Intn(maxVal-minVal+1)\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "RNG_LEN = 607\nRNG_TAP = 273\nINT32_MAX = (1 << 31) - 1\nRNG_MASK = (1 << 63) - 1\nU64 = (1 << 64) - 1\n\n# rngCooked table from Go's math/rand/rng.go (607 entries)\nRNG_COOKED = [\n    -4181792142133755926, -4576982950128230565, 1395769623340756751, 5333664234075297259,\n    -6347679516498800754, 9033628115061424579, 7143218595135194537, 4812947590706362721,\n    7937252194349799378, 5307299880338848416, 8209348851763925077, -7107630437535961764,\n    4593015457530856296, 8140875735541888011, -5903942795589686782, -603556388664454774,\n    -7496297993371156308, 113108499721038619, 4569519971459345583, -4160538177779461077,\n    -6835753265595711384, -6507240692498089696, 6559392774825876886, 7650093201692370310,\n    7684323884043752161, -8965504200858744418, -2629915517445760644, 271327514973697897,\n    -6433985589514657524, 1065192797246149621, 3344507881999356393, -4763574095074709175,\n    7465081662728599889, 1014950805555097187, -4773931307508785033, -5742262670416273165,\n    2418672789110888383, 5796562887576294778, 4484266064449540171, 3738982361971787048,\n    -4699774852342421385, 10530508058128498, -589538253572429690, -6598062107225984180,\n    8660405965245884302, 10162832508971942, -2682657355892958417, 7031802312784620857,\n    6240911277345944669, 831864355460801054, -1218937899312622917, 2116287251661052151,\n    2202309800992166967, 9161020366945053561, 4069299552407763864, 4936383537992622449,\n    457351505131524928, -8881176990926596454, -6375600354038175299, -7155351920868399290,\n    4368649989588021065, 887231587095185257, -3659780529968199312, -2407146836602825512,\n    5616972787034086048, -751562733459939242, 1686575021641186857, -5177887698780513806,\n    -4979215821652996885, -1375154703071198421, 5632136521049761902, -8390088894796940536,\n    -193645528485698615, -5979788902190688516, -4907000935050298721, -285522056888777828,\n    -2776431630044341707, 1679342092332374735, 6050638460742422078, -2229851317345194226,\n    -1582494184340482199, 5881353426285907985, 812786550756860885, 4541845584483343330,\n    -6497901820577766722, 4980675660146853729, -4012602956251539747, -329088717864244987,\n    -2896929232104691526, 1495812843684243920, -2153620458055647789, 7370257291860230865,\n    -2466442761497833547, 4706794511633873654, -1398851569026877145, 8549875090542453214,\n    -9189721207376179652, -7894453601103453165, 7297902601803624459, 1011190183918857495,\n    -6985347000036920864, 5147159997473910359, -8326859945294252826, 2659470849286379941,\n    6097729358393448602, -7491646050550022124, -5117116194870963097, -896216826133240300,\n    -745860416168701406, 5803876044675762232, -787954255994554146, -3234519180203704564,\n    -4507534739750823898, -1657200065590290694, 505808562678895611, -4153273856159712438,\n    -8381261370078904295, 572156825025677802, 1791881013492340891, 3393267094866038768,\n    -5444650186382539299, 2352769483186201278, -7930912453007408350, -325464993179687389,\n    -3441562999710612272, -6489413242825283295, 5092019688680754699, -227247482082248967,\n    4234737173186232084, 5027558287275472836, 4635198586344772304, -536033143587636457,\n    5907508150730407386, -8438615781380831356, 972392927514829904, -3801314342046600696,\n    -4064951393885491917, -174840358296132583, 2407211146698877100, -1640089820333676239,\n    3940796514530962282, -5882197405809569433, 3095313889586102949, -1818050141166537098,\n    5832080132947175283, 7890064875145919662, 8184139210799583195, -8073512175445549678,\n    -7758774793014564506, -4581724029666783935, 3516491885471466898, -8267083515063118116,\n    6657089965014657519, 5220884358887979358, 1796677326474620641, 5340761970648932916,\n    1147977171614181568, 5066037465548252321, 2574765911837859848, 1085848279845204775,\n    -5873264506986385449, 6116438694366558490, 2107701075971293812, -7420077970933506541,\n    2469478054175558874, -1855128755834809824, -5431463669011098282, -9038325065738319171,\n    -6966276280341336160, 7217693971077460129, -8314322083775271549, 7196649268545224266,\n    -3585711691453906209, -5267827091426810625, 8057528650917418961, -5084103596553648165,\n    -2601445448341207749, -7850010900052094367, 6527366231383600011, 3507654575162700890,\n    9202058512774729859, 1954818376891585542, -2582991129724600103, 8299563319178235687,\n    -5321504681635821435, 7046310742295574065, -2376176645520785576, -7650733936335907755,\n    8850422670118399721, 3631909142291992901, 5158881091950831288, -6340413719511654215,\n    4763258931815816403, 6280052734341785344, -4979582628649810958, 2043464728020827976,\n    -2678071570832690343, 4562580375758598164, 5495451168795427352, -7485059175264624713,\n    553004618757816492, 6895160632757959823, -989748114590090637, 7139506338801360852,\n    -672480814466784139, 5535668688139305547, 2430933853350256242, -3821430778991574732,\n    -1063731997747047009, -3065878205254005442, 7632066283658143750, 6308328381617103346,\n    3681878764086140361, 3289686137190109749, 6587997200611086848, 244714774258135476,\n    -5143583659437639708, 8090302575944624335, 2945117363431356361, -8359047641006034763,\n    3009039260312620700, -793344576772241777, 401084700045993341, -1968749590416080887,\n    4707864159563588614, -3583123505891281857, -3240864324164777915, -5908273794572565703,\n    -3719524458082857382, -5281400669679581926, 8118566580304798074, 3839261274019871296,\n    7062410411742090847, -8481991033874568140, 6027994129690250817, -6725542042704711878,\n    -2971981702428546974, -7854441788951256975, 8809096399316380241, 6492004350391900708,\n    2462145737463489636, -8818543617934476634, -5070345602623085213, -8961586321599299868,\n    -3758656652254704451, -8630661632476012791, 6764129236657751224, -709716318315418359,\n    -3403028373052861600, -8838073512170985897, -3999237033416576341, -2920240395515973663,\n    -2073249475545404416, 368107899140673753, -6108185202296464250, -6307735683270494757,\n    4782583894627718279, 6718292300699989587, 8387085186914375220, 3387513132024756289,\n    4654329375432538231, -292704475491394206, -3848998599978456535, 7623042350483453954,\n    7725442901813263321, 9186225467561587250, -5132344747257272453, -6865740430362196008,\n    2530936820058611833, 1636551876240043639, -3658707362519810009, 1452244145334316253,\n    -7161729655835084979, -7943791770359481772, 9108481583171221009, -3200093350120725999,\n    5007630032676973346, 2153168792952589781, 6720334534964750538, -3181825545719981703,\n    3433922409283786309, 2285479922797300912, 3110614940896576130, -2856812446131932915,\n    -3804580617188639299, 7163298419643543757, 4891138053923696990, 580618510277907015,\n    1684034065251686769, 4429514767357295841, -8893025458299325803, -8103734041042601133,\n    7177515271653460134, 4589042248470800257, -1530083407795771245, 143607045258444228,\n    246994305896273627, -8356954712051676521, 6473547110565816071, 3092379936208876896,\n    2058427839513754051, -4089587328327907870, 8785882556301281247, -3074039370013608197,\n    -637529855400303673, 6137678347805511274, -7152924852417805802, 5708223427705576541,\n    -3223714144396531304, 4358391411789012426, 325123008708389849, 6837621693887290924,\n    4843721905315627004, -3212720814705499393, -3825019837890901156, 4602025990114250980,\n    1044646352569048800, 9106614159853161675, -8394115921626182539, -4304087667751778808,\n    2681532557646850893, 3681559472488511871, -3915372517896561773, -2889241648411946534,\n    -6564663803938238204, -8060058171802589521, 581945337509520675, 3648778920718647903,\n    -4799698790548231394, -7602572252857820065, 220828013409515943, -1072987336855386047,\n    4287360518296753003, -4633371852008891965, 5513660857261085186, -2258542936462001533,\n    -8744380348503999773, 8746140185685648781, 228500091334420247, 1356187007457302238,\n    3019253992034194581, 3152601605678500003, -8793219284148773595, 5559581553696971176,\n    4916432985369275664, -8559797105120221417, -5802598197927043732, 2868348622579915573,\n    -7224052902810357288, -5894682518218493085, 2587672709781371173, -7706116723325376475,\n    3092343956317362483, -5561119517847711700, 972445599196498113, -1558506600978816441,\n    1708913533482282562, -2305554874185907314, -6005743014309462908, -6653329009633068701,\n    -483583197311151195, 2488075924621352812, -4529369641467339140, -4663743555056261452,\n    2997203966153298104, 1282559373026354493, 240113143146674385, 8665713329246516443,\n    628141331766346752, -4651421219668005332, -7750560848702540400, 7596648026010355826,\n    -3132152619100351065, 7834161864828164065, 7103445518877254909, 4390861237357459201,\n    -4780718172614204074, -319889632007444440, 622261699494173647, -3186110786557562560,\n    -8718967088789066690, -1948156510637662747, -8212195255998774408, -7028621931231314745,\n    2623071828615234808, -4066058308780939700, -5484966924888173764, -6683604512778046238,\n    -6756087640505506466, 5256026990536851868, 7841086888628396109, 6640857538655893162,\n    -8021284697816458310, -7109857044414059830, -1689021141511844405, -4298087301956291063,\n    -4077748265377282003, -998231156719803476, 2719520354384050532, 9132346697815513771,\n    4332154495710163773, -2085582442760428892, 6994721091344268833, -2556143461985726874,\n    -8567931991128098309, 59934747298466858, -3098398008776739403, -265597256199410390,\n    2332206071942466437, -7522315324568406181, 3154897383618636503, -7585605855467168281,\n    -6762850759087199275, 197309393502684135, -8579694182469508493, 2543179307861934850,\n    4350769010207485119, -4468719947444108136, -7207776534213261296, -1224312577878317200,\n    4287946071480840813, 8362686366770308971, 6486469209321732151, -5605644191012979782,\n    -1669018511020473564, 4450022655153542367, -7618176296641240059, -3896357471549267421,\n    -4596796223304447488, -6531150016257070659, -8982326463137525940, -4125325062227681798,\n    -1306489741394045544, -8338554946557245229, 5329160409530630596, 7790979528857726136,\n    4955070238059373407, -4304834761432101506, -6215295852904371179, 3007769226071157901,\n    -6753025801236972788, 8928702772696731736, 7856187920214445904, -4748497451462800923,\n    7900176660600710914, -7082800908938549136, -6797926979589575837, -6737316883512927978,\n    4186670094382025798, 1883939007446035042, -414705992779907823, 3734134241178479257,\n    4065968871360089196, 6953124200385847784, -7917685222115876751, -7585632937840318161,\n    -5567246375906782599, -5256612402221608788, 3106378204088556331, -2894472214076325998,\n    4565385105440252958, 1979884289539493806, -6891578849933910383, 3783206694208922581,\n    8464961209802336085, 2843963751609577687, 3030678195484896323, -4429654462759003204,\n    4459239494808162889, 402587895800087237, 8057891408711167515, 4541888170938985079,\n    1042662272908816815, -3666068979732206850, 2647678726283249984, 2144477441549833761,\n    -3417019821499388721, -2105601033380872185, 5916597177708541638, -8760774321402454447,\n    8833658097025758785, 5970273481425315300, 563813119381731307, -6455022486202078793,\n    1598828206250873866, -4016978389451217698, -2988328551145513985, -6071154634840136312,\n    8469693267274066490, 125672920241807416, -3912292412830714870, -2559617104544284221,\n    -486523741806024092, -4735332261862713930, 5923302823487327109, -9082480245771672572,\n    -1808429243461201518, 7990420780896957397, 4317817392807076702, 3625184369705367340,\n    -6482649271566653105, -3480272027152017464, -3225473396345736649, -368878695502291645,\n    -3981164001421868007, -8522033136963788610, 7609280429197514109, 3020985755112334161,\n    -2572049329799262942, 2635195723621160615, 5144520864246028816, -8188285521126945980,\n    1567242097116389047, 8172389260191636581, -2885551685425483535, -7060359469858316883,\n    -6480181133964513127, -7317004403633452381, 6011544915663598137, 5932255307352610768,\n    2241128460406315459, -8327867140638080220, 3094483003111372717, 4583857460292963101,\n    9079887171656594975, -384082854924064405, -3460631649611717935, 4225072055348026230,\n    -7385151438465742745, 3801620336801580414, -399845416774701952, -7446754431269675473,\n    7899055018877642622, 5421679761463003041, 5521102963086275121, -4975092593295409910,\n    8735487530905098534, -7462844945281082830, -2080886987197029914, -1000715163927557685,\n    -4253840471931071485, -5828896094657903328, 6424174453260338141, 359248545074932887,\n    -5949720754023045210, -2426265837057637212, 3030918217665093212, -9077771202237461772,\n    -3186796180789149575, 740416251634527158, -2142944401404840226, 6951781370868335478,\n    399922722363687927, -8928469722407522623, -1378421100515597285, -8343051178220066766,\n    -3030716356046100229, -8811767350470065420, 9026808440365124461, 6440783557497587732,\n    4615674634722404292, 539897290441580544, 2096238225866883852, 8751955639408182687,\n    -7316147128802486205, 7381039757301768559, 6157238513393239656, -1473377804940618233,\n    8629571604380892756, 5280433031239081479, 7101611890139813254, 2479018537985767835,\n    7169176924412769570, -1281305539061572506, -7865612307799218120, 2278447439451174845,\n    3625338785743880657, 6477479539006708521, 8976185375579272206, -3712000482142939688,\n    1326024180520890843, 7537449876596048829, 5464680203499696154, 3189671183162196045,\n    6346751753565857109, -8982212049534145501, -6127578587196093755, -245039190118465649,\n    -6320577374581628592, 7208698530190629697, 7276901792339343736, -7490986807540332668,\n    4133292154170828382, 2918308698224194548, -7703910638917631350, -3929437324238184044,\n    -4300543082831323144, -6344160503358350167, 5896236396443472108, -758328221503023383,\n    -1894351639983151068, -307900319840287220, -6278469401177312761, -2171292963361310674,\n    8382142935188824023, 9103922860780351547, 4152330101494654406,\n]\n\ndef _to_int32(x):\n    \"\"\"Interpret the low 32 bits of x as a signed 32-bit integer (Go int32).\"\"\"\n    x &= 0xFFFFFFFF\n    if x & 0x80000000:\n        x -= 1 << 32\n    return x\n\ndef _to_int64(x):\n    \"\"\"Interpret the low 64 bits of x as a signed 64-bit integer (Go int64).\"\"\"\n    x &= U64\n    if x & (1 << 63):\n        x -= 1 << 64\n    return x\n\ndef _trunc_div(a, b):\n    \"\"\"Integer division truncating toward zero, like Go/C for int types.\"\"\"\n    q = abs(a) // abs(b)\n    if (a < 0) != (b < 0):\n        q = -q\n    return q\n\ndef _seedrand(x):\n    # seed rng x[n+1] = 48271 * x[n] mod (2**31 - 1); Go int32 arithmetic.\n    A = 48271\n    Q = 44488\n    R = 3399\n    hi = _trunc_div(x, Q)\n    lo = x - hi * Q  # truncated-division remainder (same sign as x)\n    x = A * lo - R * hi\n    if x < 0:\n        x += INT32_MAX\n    return _to_int32(x)\n\nclass RngSource:\n    \"\"\"Faithful port of Go's math/rand.rngSource (Additive Lagged Fibonacci Generator).\"\"\"\n\n    def __init__(self):\n        self.tap = 0\n        self.feed = 0\n        self.vec = [0] * RNG_LEN\n\n    def seed(self, seed):\n        self.tap = 0\n        self.feed = RNG_LEN - RNG_TAP\n        # Go: seed = seed % int32max (truncated toward zero), then if <0 add int32max\n        seed = seed - _trunc_div(seed, INT32_MAX) * INT32_MAX\n        if seed < 0:\n            seed += INT32_MAX\n        if seed == 0:\n            seed = 89482311\n        x = _to_int32(seed)\n        for i in range(-20, RNG_LEN):\n            x = _seedrand(x)\n            if i >= 0:\n                u = _to_int64(x) << 40\n                x = _seedrand(x)\n                u ^= _to_int64(x) << 20\n                x = _seedrand(x)\n                u ^= _to_int64(x)\n                u ^= RNG_COOKED[i]\n                self.vec[i] = _to_int64(u)\n\n    def uint64(self):\n        self.tap -= 1\n        if self.tap < 0:\n            self.tap += RNG_LEN\n        self.feed -= 1\n        if self.feed < 0:\n            self.feed += RNG_LEN\n        x = _to_int64(self.vec[self.feed] + self.vec[self.tap])\n        self.vec[self.feed] = x\n        return x & U64\n\n    def int63(self):\n        return _to_int64(self.uint64() & RNG_MASK)\n\nclass GoRand:\n    \"\"\"Faithful port of Go's math/rand.Rand for Int63/Int31/Intn.\"\"\"\n\n    def __init__(self, src):\n        self.src = src\n\n    def int63(self):\n        return self.src.int63()\n\n    def int31(self):\n        # int32(Int63() >> 32)\n        return _to_int32(self.int63() >> 32)\n\n    def int31n(self, n):\n        if n <= 0:\n            raise ValueError(\"invalid argument to Int31n\")\n        if (n & (n - 1)) == 0:  # power of two, can mask\n            return self.int31() & (n - 1)\n        maxv = _to_int32((1 << 31) - 1 - ((1 << 31) % n))\n        v = self.int31()\n        while v > maxv:\n            v = self.int31()\n        return v % n\n\n    def int63n(self, n):\n        if n <= 0:\n            raise ValueError(\"invalid argument to Int63n\")\n        if (n & (n - 1)) == 0:  # power of two, can mask\n            return self.int63() & (n - 1)\n        maxv = _to_int64((1 << 63) - 1 - ((1 << 63) % n))\n        v = self.int63()\n        while v > maxv:\n            v = self.int63()\n        return v % n\n\n    def intn(self, n):\n        if n <= 0:\n            raise ValueError(\"invalid argument to Intn\")\n        if n <= (1 << 31) - 1:\n            return int(self.int31n(n))\n        return int(self.int63n(n))\n\ndef new_source(seed):\n    src = RngSource()\n    src.seed(seed)\n    return src\n\ndef random_number(min_val, max_val, seed):\n    rng = GoRand(new_source(seed))\n    if min_val > max_val:\n        min_val, max_val = max_val, min_val\n    return min_val + rng.intn(max_val - min_val + 1)"
+  }
+ },
+ {
+  "id": "prep-math-random-number-not-in-array",
+  "title": "Random number not in array",
+  "difficulty": "Medium",
+  "course": "Math",
+  "topic": "Math",
+  "tags": [
+   "math"
+  ],
+  "pattern": "Random rank among free values",
+  "summary": "Draw a random rank k among the values that aren't blocked, then walk to the kth free value",
+  "brief": {
+   "statements": [
+    "Given an integer maxVal, an integer array blocked and an integer seed, return an integer chosen uniformly at random from [0, maxVal] that is not in blocked (repeated values and values outside that range block nothing), using a random generator seeded with seed; return −1 if every value in [0, maxVal] is blocked.",
+    "Draw a random rank k among the values that aren't blocked, then walk to the kth free value."
+   ],
+   "recipe": "available=max+1-|distinct blocked in [0,max]|; k=rng.Intn(available); walk free slots to the kth",
+   "equation": null
+  },
+  "timeComplexity": "O(max + b)",
+  "spaceComplexity": "O(b)",
+  "echoes": [
+   "guard-empty",
+   "xor-fold"
+  ],
+  "similar": [
+   "prep-math-random-number",
+   "prep-math-find-missing-number",
+   "prep-math-find-single-number",
+   "prep-math-is-strobogrammatic-number",
+   "prep-math-cinema-seat-allocation"
+  ],
+  "legacyRoom": "math/random-exclusion",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "import (\n\t\"math/rand\"\n)\n\nfunc randomNumberNotInArray(maxVal int, blocked []int, seed int64) int {\n\tblockedSet := make(map[int]bool, len(blocked))\n\tfor _, v := range blocked {\n\t\tif v >= 0 && v <= maxVal {\n\t\t\tblockedSet[v] = true\n\t\t}\n\t}\n\tavailable := maxVal + 1 - len(blockedSet)\n\tif available <= 0 {\n\t\treturn -1\n\t}\n\trng := rand.New(rand.NewSource(seed))\n\tk := rng.Intn(available)\n\tfor v := 0; v <= maxVal; v++ {\n\t\tif blockedSet[v] {\n\t\t\tcontinue\n\t\t}\n\t\tif k == 0 {\n\t\t\treturn v\n\t\t}\n\t\tk--\n\t}\n\treturn -1\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\n# Faithful port of Go's math/rand (rngSource + Rand.Intn) so that\n# randomNumberNotInArray reproduces the exact Go output byte-for-byte.\n\n_RNG_LEN = 607\n_RNG_TAP = 273\n_MASK64 = (1 << 64) - 1\n_RNG_MASK = (1 << 63) - 1  # rngMax - 1\n_INT32_MAX = (1 << 31) - 1\n\n# rngCooked table (identical to Go's math/rand/rng.go). 607 entries.\n_RNG_COOKED = [\n    -4181792142133755926, -4576982950128230565, 1395769623340756751, 5333664234075297259, -6347679516498800754, 9033628115061424579,\n    7143218595135194537, 4812947590706362721, 7937252194349799378, 5307299880338848416, 8209348851763925077, -7107630437535961764,\n    4593015457530856296, 8140875735541888011, -5903942795589686782, -603556388664454774, -7496297993371156308, 113108499721038619,\n    4569519971459345583, -4160538177779461077, -6835753265595711384, -6507240692498089696, 6559392774825876886, 7650093201692370310,\n    7684323884043752161, -8965504200858744418, -2629915517445760644, 271327514973697897, -6433985589514657524, 1065192797246149621,\n    3344507881999356393, -4763574095074709175, 7465081662728599889, 1014950805555097187, -4773931307508785033, -5742262670416273165,\n    2418672789110888383, 5796562887576294778, 4484266064449540171, 3738982361971787048, -4699774852342421385, 10530508058128498,\n    -589538253572429690, -6598062107225984180, 8660405965245884302, 10162832508971942, -2682657355892958417, 7031802312784620857,\n    6240911277345944669, 831864355460801054, -1218937899312622917, 2116287251661052151, 2202309800992166967, 9161020366945053561,\n    4069299552407763864, 4936383537992622449, 457351505131524928, -8881176990926596454, -6375600354038175299, -7155351920868399290,\n    4368649989588021065, 887231587095185257, -3659780529968199312, -2407146836602825512, 5616972787034086048, -751562733459939242,\n    1686575021641186857, -5177887698780513806, -4979215821652996885, -1375154703071198421, 5632136521049761902, -8390088894796940536,\n    -193645528485698615, -5979788902190688516, -4907000935050298721, -285522056888777828, -2776431630044341707, 1679342092332374735,\n    6050638460742422078, -2229851317345194226, -1582494184340482199, 5881353426285907985, 812786550756860885, 4541845584483343330,\n    -6497901820577766722, 4980675660146853729, -4012602956251539747, -329088717864244987, -2896929232104691526, 1495812843684243920,\n    -2153620458055647789, 7370257291860230865, -2466442761497833547, 4706794511633873654, -1398851569026877145, 8549875090542453214,\n    -9189721207376179652, -7894453601103453165, 7297902601803624459, 1011190183918857495, -6985347000036920864, 5147159997473910359,\n    -8326859945294252826, 2659470849286379941, 6097729358393448602, -7491646050550022124, -5117116194870963097, -896216826133240300,\n    -745860416168701406, 5803876044675762232, -787954255994554146, -3234519180203704564, -4507534739750823898, -1657200065590290694,\n    505808562678895611, -4153273856159712438, -8381261370078904295, 572156825025677802, 1791881013492340891, 3393267094866038768,\n    -5444650186382539299, 2352769483186201278, -7930912453007408350, -325464993179687389, -3441562999710612272, -6489413242825283295,\n    5092019688680754699, -227247482082248967, 4234737173186232084, 5027558287275472836, 4635198586344772304, -536033143587636457,\n    5907508150730407386, -8438615781380831356, 972392927514829904, -3801314342046600696, -4064951393885491917, -174840358296132583,\n    2407211146698877100, -1640089820333676239, 3940796514530962282, -5882197405809569433, 3095313889586102949, -1818050141166537098,\n    5832080132947175283, 7890064875145919662, 8184139210799583195, -8073512175445549678, -7758774793014564506, -4581724029666783935,\n    3516491885471466898, -8267083515063118116, 6657089965014657519, 5220884358887979358, 1796677326474620641, 5340761970648932916,\n    1147977171614181568, 5066037465548252321, 2574765911837859848, 1085848279845204775, -5873264506986385449, 6116438694366558490,\n    2107701075971293812, -7420077970933506541, 2469478054175558874, -1855128755834809824, -5431463669011098282, -9038325065738319171,\n    -6966276280341336160, 7217693971077460129, -8314322083775271549, 7196649268545224266, -3585711691453906209, -5267827091426810625,\n    8057528650917418961, -5084103596553648165, -2601445448341207749, -7850010900052094367, 6527366231383600011, 3507654575162700890,\n    9202058512774729859, 1954818376891585542, -2582991129724600103, 8299563319178235687, -5321504681635821435, 7046310742295574065,\n    -2376176645520785576, -7650733936335907755, 8850422670118399721, 3631909142291992901, 5158881091950831288, -6340413719511654215,\n    4763258931815816403, 6280052734341785344, -4979582628649810958, 2043464728020827976, -2678071570832690343, 4562580375758598164,\n    5495451168795427352, -7485059175264624713, 553004618757816492, 6895160632757959823, -989748114590090637, 7139506338801360852,\n    -672480814466784139, 5535668688139305547, 2430933853350256242, -3821430778991574732, -1063731997747047009, -3065878205254005442,\n    7632066283658143750, 6308328381617103346, 3681878764086140361, 3289686137190109749, 6587997200611086848, 244714774258135476,\n    -5143583659437639708, 8090302575944624335, 2945117363431356361, -8359047641006034763, 3009039260312620700, -793344576772241777,\n    401084700045993341, -1968749590416080887, 4707864159563588614, -3583123505891281857, -3240864324164777915, -5908273794572565703,\n    -3719524458082857382, -5281400669679581926, 8118566580304798074, 3839261274019871296, 7062410411742090847, -8481991033874568140,\n    6027994129690250817, -6725542042704711878, -2971981702428546974, -7854441788951256975, 8809096399316380241, 6492004350391900708,\n    2462145737463489636, -8818543617934476634, -5070345602623085213, -8961586321599299868, -3758656652254704451, -8630661632476012791,\n    6764129236657751224, -709716318315418359, -3403028373052861600, -8838073512170985897, -3999237033416576341, -2920240395515973663,\n    -2073249475545404416, 368107899140673753, -6108185202296464250, -6307735683270494757, 4782583894627718279, 6718292300699989587,\n    8387085186914375220, 3387513132024756289, 4654329375432538231, -292704475491394206, -3848998599978456535, 7623042350483453954,\n    7725442901813263321, 9186225467561587250, -5132344747257272453, -6865740430362196008, 2530936820058611833, 1636551876240043639,\n    -3658707362519810009, 1452244145334316253, -7161729655835084979, -7943791770359481772, 9108481583171221009, -3200093350120725999,\n    5007630032676973346, 2153168792952589781, 6720334534964750538, -3181825545719981703, 3433922409283786309, 2285479922797300912,\n    3110614940896576130, -2856812446131932915, -3804580617188639299, 7163298419643543757, 4891138053923696990, 580618510277907015,\n    1684034065251686769, 4429514767357295841, -8893025458299325803, -8103734041042601133, 7177515271653460134, 4589042248470800257,\n    -1530083407795771245, 143607045258444228, 246994305896273627, -8356954712051676521, 6473547110565816071, 3092379936208876896,\n    2058427839513754051, -4089587328327907870, 8785882556301281247, -3074039370013608197, -637529855400303673, 6137678347805511274,\n    -7152924852417805802, 5708223427705576541, -3223714144396531304, 4358391411789012426, 325123008708389849, 6837621693887290924,\n    4843721905315627004, -3212720814705499393, -3825019837890901156, 4602025990114250980, 1044646352569048800, 9106614159853161675,\n    -8394115921626182539, -4304087667751778808, 2681532557646850893, 3681559472488511871, -3915372517896561773, -2889241648411946534,\n    -6564663803938238204, -8060058171802589521, 581945337509520675, 3648778920718647903, -4799698790548231394, -7602572252857820065,\n    220828013409515943, -1072987336855386047, 4287360518296753003, -4633371852008891965, 5513660857261085186, -2258542936462001533,\n    -8744380348503999773, 8746140185685648781, 228500091334420247, 1356187007457302238, 3019253992034194581, 3152601605678500003,\n    -8793219284148773595, 5559581553696971176, 4916432985369275664, -8559797105120221417, -5802598197927043732, 2868348622579915573,\n    -7224052902810357288, -5894682518218493085, 2587672709781371173, -7706116723325376475, 3092343956317362483, -5561119517847711700,\n    972445599196498113, -1558506600978816441, 1708913533482282562, -2305554874185907314, -6005743014309462908, -6653329009633068701,\n    -483583197311151195, 2488075924621352812, -4529369641467339140, -4663743555056261452, 2997203966153298104, 1282559373026354493,\n    240113143146674385, 8665713329246516443, 628141331766346752, -4651421219668005332, -7750560848702540400, 7596648026010355826,\n    -3132152619100351065, 7834161864828164065, 7103445518877254909, 4390861237357459201, -4780718172614204074, -319889632007444440,\n    622261699494173647, -3186110786557562560, -8718967088789066690, -1948156510637662747, -8212195255998774408, -7028621931231314745,\n    2623071828615234808, -4066058308780939700, -5484966924888173764, -6683604512778046238, -6756087640505506466, 5256026990536851868,\n    7841086888628396109, 6640857538655893162, -8021284697816458310, -7109857044414059830, -1689021141511844405, -4298087301956291063,\n    -4077748265377282003, -998231156719803476, 2719520354384050532, 9132346697815513771, 4332154495710163773, -2085582442760428892,\n    6994721091344268833, -2556143461985726874, -8567931991128098309, 59934747298466858, -3098398008776739403, -265597256199410390,\n    2332206071942466437, -7522315324568406181, 3154897383618636503, -7585605855467168281, -6762850759087199275, 197309393502684135,\n    -8579694182469508493, 2543179307861934850, 4350769010207485119, -4468719947444108136, -7207776534213261296, -1224312577878317200,\n    4287946071480840813, 8362686366770308971, 6486469209321732151, -5605644191012979782, -1669018511020473564, 4450022655153542367,\n    -7618176296641240059, -3896357471549267421, -4596796223304447488, -6531150016257070659, -8982326463137525940, -4125325062227681798,\n    -1306489741394045544, -8338554946557245229, 5329160409530630596, 7790979528857726136, 4955070238059373407, -4304834761432101506,\n    -6215295852904371179, 3007769226071157901, -6753025801236972788, 8928702772696731736, 7856187920214445904, -4748497451462800923,\n    7900176660600710914, -7082800908938549136, -6797926979589575837, -6737316883512927978, 4186670094382025798, 1883939007446035042,\n    -414705992779907823, 3734134241178479257, 4065968871360089196, 6953124200385847784, -7917685222115876751, -7585632937840318161,\n    -5567246375906782599, -5256612402221608788, 3106378204088556331, -2894472214076325998, 4565385105440252958, 1979884289539493806,\n    -6891578849933910383, 3783206694208922581, 8464961209802336085, 2843963751609577687, 3030678195484896323, -4429654462759003204,\n    4459239494808162889, 402587895800087237, 8057891408711167515, 4541888170938985079, 1042662272908816815, -3666068979732206850,\n    2647678726283249984, 2144477441549833761, -3417019821499388721, -2105601033380872185, 5916597177708541638, -8760774321402454447,\n    8833658097025758785, 5970273481425315300, 563813119381731307, -6455022486202078793, 1598828206250873866, -4016978389451217698,\n    -2988328551145513985, -6071154634840136312, 8469693267274066490, 125672920241807416, -3912292412830714870, -2559617104544284221,\n    -486523741806024092, -4735332261862713930, 5923302823487327109, -9082480245771672572, -1808429243461201518, 7990420780896957397,\n    4317817392807076702, 3625184369705367340, -6482649271566653105, -3480272027152017464, -3225473396345736649, -368878695502291645,\n    -3981164001421868007, -8522033136963788610, 7609280429197514109, 3020985755112334161, -2572049329799262942, 2635195723621160615,\n    5144520864246028816, -8188285521126945980, 1567242097116389047, 8172389260191636581, -2885551685425483535, -7060359469858316883,\n    -6480181133964513127, -7317004403633452381, 6011544915663598137, 5932255307352610768, 2241128460406315459, -8327867140638080220,\n    3094483003111372717, 4583857460292963101, 9079887171656594975, -384082854924064405, -3460631649611717935, 4225072055348026230,\n    -7385151438465742745, 3801620336801580414, -399845416774701952, -7446754431269675473, 7899055018877642622, 5421679761463003041,\n    5521102963086275121, -4975092593295409910, 8735487530905098534, -7462844945281082830, -2080886987197029914, -1000715163927557685,\n    -4253840471931071485, -5828896094657903328, 6424174453260338141, 359248545074932887, -5949720754023045210, -2426265837057637212,\n    3030918217665093212, -9077771202237461772, -3186796180789149575, 740416251634527158, -2142944401404840226, 6951781370868335478,\n    399922722363687927, -8928469722407522623, -1378421100515597285, -8343051178220066766, -3030716356046100229, -8811767350470065420,\n    9026808440365124461, 6440783557497587732, 4615674634722404292, 539897290441580544, 2096238225866883852, 8751955639408182687,\n    -7316147128802486205, 7381039757301768559, 6157238513393239656, -1473377804940618233, 8629571604380892756, 5280433031239081479,\n    7101611890139813254, 2479018537985767835, 7169176924412769570, -1281305539061572506, -7865612307799218120, 2278447439451174845,\n    3625338785743880657, 6477479539006708521, 8976185375579272206, -3712000482142939688, 1326024180520890843, 7537449876596048829,\n    5464680203499696154, 3189671183162196045, 6346751753565857109, -8982212049534145501, -6127578587196093755, -245039190118465649,\n    -6320577374581628592, 7208698530190629697, 7276901792339343736, -7490986807540332668, 4133292154170828382, 2918308698224194548,\n    -7703910638917631350, -3929437324238184044, -4300543082831323144, -6344160503358350167, 5896236396443472108, -758328221503023383,\n    -1894351639983151068, -307900319840287220, -6278469401177312761, -2171292963361310674, 8382142935188824023, 9103922860780351547,\n    4152330101494654406,\n]\n\ndef _to_int64(v: int) -> int:\n    \"\"\"Interpret the low 64 bits of v as a signed int64 (Go int64 semantics).\"\"\"\n    v &= _MASK64\n    if v >= (1 << 63):\n        v -= (1 << 64)\n    return v\n\ndef _to_int32(v: int) -> int:\n    v &= 0xFFFFFFFF\n    if v >= (1 << 31):\n        v -= (1 << 32)\n    return v\n\ndef _seedrand(x: int) -> int:\n    # x[n+1] = 48271 * x[n] mod (2**31 - 1), via Schrage's method on int32.\n    A = 48271\n    Q = 44488\n    R = 3399\n    # Go int division truncates toward zero; x stays in [0, int32max) here, so // matches.\n    hi = x // Q\n    lo = x % Q\n    x = A * lo - R * hi\n    if x < 0:\n        x += _INT32_MAX\n    return x\n\nclass _RngSource:\n    __slots__ = (\"tap\", \"feed\", \"vec\")\n\n    def __init__(self, seed: int):\n        self.tap = 0\n        self.feed = 0\n        self.vec = [0] * _RNG_LEN\n        self.seed(seed)\n\n    def seed(self, seed: int) -> None:\n        self.tap = 0\n        self.feed = _RNG_LEN - _RNG_TAP\n        seed = seed % _INT32_MAX\n        if seed < 0:\n            seed += _INT32_MAX\n        if seed == 0:\n            seed = 89482311\n        x = _to_int32(seed)\n        i = -20\n        while i < _RNG_LEN:\n            x = _seedrand(x)\n            if i >= 0:\n                u = _to_int64(x) << 40\n                x = _seedrand(x)\n                u ^= _to_int64(x) << 20\n                x = _seedrand(x)\n                u ^= _to_int64(x)\n                u ^= _RNG_COOKED[i]\n                self.vec[i] = _to_int64(u)\n            i += 1\n\n    def uint64(self) -> int:\n        self.tap -= 1\n        if self.tap < 0:\n            self.tap += _RNG_LEN\n        self.feed -= 1\n        if self.feed < 0:\n            self.feed += _RNG_LEN\n        x = _to_int64(self.vec[self.feed] + self.vec[self.tap])\n        self.vec[self.feed] = x\n        return x & _MASK64\n\n    def int63(self) -> int:\n        return _to_int64(self.uint64() & _RNG_MASK)\n\nclass _Rand:\n    def __init__(self, src: _RngSource):\n        self.src = src\n\n    def int63(self) -> int:\n        return self.src.int63()\n\n    def int31(self) -> int:\n        return _to_int32(self.int63() >> 32)\n\n    def int31n(self, n: int) -> int:\n        if n <= 0:\n            raise ValueError(\"invalid argument to Int31n\")\n        if n & (n - 1) == 0:  # power of two\n            return self.int31() & (n - 1)\n        maxv = _to_int32(_INT32_MAX - ((1 << 31) % (n & 0xFFFFFFFF)))\n        v = self.int31()\n        while v > maxv:\n            v = self.int31()\n        return v % n\n\n    def int63n(self, n: int) -> int:\n        if n <= 0:\n            raise ValueError(\"invalid argument to Int63n\")\n        if n & (n - 1) == 0:\n            return self.int63() & (n - 1)\n        maxv = _to_int64((1 << 63) - 1 - ((1 << 63) % (n & _MASK64)))\n        v = self.int63()\n        while v > maxv:\n            v = self.int63()\n        return v % n\n\n    def intn(self, n: int) -> int:\n        if n <= 0:\n            raise ValueError(\"invalid argument to Intn\")\n        if n <= (1 << 31) - 1:\n            return self.int31n(n)\n        return self.int63n(n)\n\ndef _new_rand(seed: int) -> _Rand:\n    return _Rand(_RngSource(seed))\n\ndef random_number_not_in_array(max_val: int, blocked: List[int], seed: int) -> int:\n    blocked_set = {v for v in blocked if 0 <= v <= max_val}\n    available = max_val + 1 - len(blocked_set)\n    if available <= 0:\n        return -1\n    rng = _new_rand(seed)\n    k = rng.intn(available)\n    v = 0\n    while v <= max_val:\n        if v in blocked_set:\n            v += 1\n            continue\n        if k == 0:\n            return v\n        k -= 1\n        v += 1\n    return -1"
+  }
+ },
+ {
+  "id": "prep-math-reverse-number",
+  "title": "Reverse number",
+  "difficulty": "Easy",
+  "course": "Math",
+  "topic": "Math",
+  "tags": [
+   "math"
+  ],
+  "pattern": "Digit reversal",
+  "summary": "Pop the last digit and push it onto the reversed value",
+  "brief": {
+   "statements": [
+    "Given an integer n, return the integer formed by writing the decimal digits of |n| in reverse order with n's sign kept (leading zeros of the reversal disappear, so 1200 → 21 and −507 → −705).",
+    "Pop the last digit and push it onto the reversed value."
+   ],
+   "recipe": "rev=rev*10+n%10; n/=10",
+   "equation": "rev = rev * 10 + n%10"
+  },
+  "timeComplexity": "O(log n)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "swap",
+   "binary-search-init"
+  ],
+  "similar": [
+   "prep-math-random-number-not-in-array",
+   "prep-math-sum-of-digits",
+   "prep-math-random-number",
+   "prep-math-square-root"
+  ],
+  "legacyRoom": "math/reverse-number",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func reverseNumber(n int) int {\n\tneg := n < 0\n\tif neg {\n\t\tn = -n\n\t}\n\trev := 0\n\tfor n > 0 {\n\t\trev = rev*10 + n%10\n\t\tn /= 10\n\t}\n\tif neg {\n\t\treturn -rev\n\t}\n\treturn rev\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "MASK = (1 << 64) - 1\n\ndef _to_int64(x):\n    \"\"\"Emulate Go's 64-bit signed int wraparound (Go `int` is 64-bit).\"\"\"\n    x &= MASK\n    if x >= (1 << 63):\n        x -= (1 << 64)\n    return x\n\ndef reverse_number(n):\n    neg = n < 0\n    if neg:\n        n = _to_int64(-n)\n    rev = 0\n    while n > 0:\n        rev = _to_int64(rev * 10 + n % 10)\n        n = _to_int64(n // 10)\n    if neg:\n        return _to_int64(-rev)\n    return rev"
+  }
+ },
+ {
+  "id": "prep-math-square-root",
+  "title": "Square root",
+  "difficulty": "Easy",
+  "course": "Math",
+  "topic": "Math",
+  "tags": [
+   "math"
+  ],
+  "pattern": "Binary search sqrt",
+  "summary": "Binary search the answer in [1, x/2]",
+  "brief": {
+   "statements": [
+    "Given a non-negative integer x, return its integer square root: the largest integer r with r² ≤ x (√x rounded down), without using a built-in square-root or power function.",
+    "Binary search the answer in [1, x/2]."
+   ],
+   "recipe": "mid<=x/mid -> ans=mid, lo=mid+1; else hi=mid-1",
+   "equation": "hi = mid - 1"
+  },
+  "timeComplexity": "O(log x)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "window-slide",
+   "binary-search-mid",
+   "binary-search-bound"
+  ],
+  "similar": [
+   "prep-math-random-number-not-in-array",
+   "prep-math-reverse-number",
+   "prep-math-sum-of-digits",
+   "prep-hash-maps-find-x-to-make-array-sum-to-k"
+  ],
+  "legacyRoom": "math/square-root",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func squareRoot(x int) int {\n\tif x < 2 {\n\t\treturn x\n\t}\n\tlo, hi := 1, x/2\n\tans := 1\n\tfor lo <= hi {\n\t\tmid := lo + (hi-lo)/2\n\t\tif mid <= x/mid {\n\t\t\tans = mid\n\t\t\tlo = mid + 1\n\t\t} else {\n\t\t\thi = mid - 1\n\t\t}\n\t}\n\treturn ans\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def square_root(x):\n    if x < 2:\n        return x\n    lo, hi = 1, x // 2\n    ans = 1\n    while lo <= hi:\n        mid = lo + (hi - lo) // 2\n        if mid <= x // mid:\n            ans = mid\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return ans"
+  }
+ },
+ {
+  "id": "prep-math-sum-of-digits",
+  "title": "Sum of digits",
+  "difficulty": "Easy",
+  "course": "Math",
+  "topic": "Math",
+  "tags": [
+   "math"
+  ],
+  "pattern": "Digit sum",
+  "summary": "Strip digits one at a time with %10 and /10",
+  "brief": {
+   "statements": [
+    "Given an integer n, return the sum of its decimal digits, ignoring the sign (for example 12345 → 15 and −908 → 9 + 0 + 8 = 17).",
+    "Strip digits one at a time with %10 and /10."
+   ],
+   "recipe": "n=|n|; sum=0; while n>0 { sum+=n%10; n/=10 }",
+   "equation": "n = |n|"
+  },
+  "timeComplexity": "O(log n)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "prefix-sum"
+  ],
+  "similar": [
+   "prep-math-reverse-number",
+   "prep-math-square-root"
+  ],
+  "legacyRoom": "math/sum-digits",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func sumOfDigits(n int) int {\n\tif n < 0 {\n\t\tn = -n\n\t}\n\tsum := 0\n\tfor n > 0 {\n\t\tsum += n % 10\n\t\tn /= 10\n\t}\n\treturn sum\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def sum_of_digits(n: int) -> int:\n    if n < 0:\n        n = -n\n    total = 0\n    while n > 0:\n        total += n % 10\n        n //= 10\n    return total"
+  }
+ }
+]

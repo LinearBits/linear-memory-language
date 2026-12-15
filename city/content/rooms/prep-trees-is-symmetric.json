@@ -1,0 +1,56 @@
+{
+  "id": "prep-trees-is-symmetric",
+  "setting": "stairwell-landing",
+  "kit": "badger",
+  "settingLine": "Exact mirrored twin stairwell with a seven-node symmetric tree board.",
+  "anchor": {
+    "owner": "badger",
+    "beacon": null,
+    "performer": null,
+    "action": "Badger compares mirrored node pairs 2=2, outer 3=3, and inner 4=4.",
+    "face": "Determination: brows down and in, lids narrowed, lower lip pushed over a set jaw, head low, weight on the front paw."
+  },
+  "support": [],
+  "cast": [
+    "prof-quest"
+  ],
+  "witness": {
+    "human": "prof-quest",
+    "doing": "full height on the top landing, palm flat on its rail, one flight above his head and one below his boots",
+    "face": "Flustered scramble: knees bent, arms juggling, mouth open, eyes and goggles turned to the self-digging trench, weight forward."
+  },
+  "null_marker": null,
+  "data": "Tree [1,2,2,3,4,4,3] is symmetric across the root; return true.",
+  "modifiers": [],
+  "props": [],
+  "turn": "Left must mirror the right",
+  "oddity": "The right flight digs its own mirror trench in step with Badger's, step for step, with no one holding a pickaxe over there.",
+  "tone": {
+    "register": "hushed wonder",
+    "intensity": "medium",
+    "light": "cool dimness; the two trenches' own faint glow is the room's single source, the upper landings lost in shadow",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "Invert a whole copy of the tree and compare it with the original, building a second tree you never needed.",
+  "probe": {
+    "room": "stairwell with mirror tree 1 / 2,2 / 3,4,4,3",
+    "who": "a miner badger trenching down the left flight, an explorer measuring the well full height above",
+    "impossible": "both sides of the tree matching across the central axis",
+    "means": "walk the two halves together, pairing each node's left child with the other's right child"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/stairwell-landing/badger/prep-trees-is-symmetric/variants/room-extended.png",
+      "sha256": "dc2451caf07a2aefec15deb81875e53592f7839b05ab352d353bfcbcdbd8baea",
+      "bytes": 2498255,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/trees/prep-trees-is-symmetric/extended.4e26dd1eb583.webp",
+      "optimizedSha256": "4e26dd1eb583896b23b3cd866b74b8f96ed5ccd2207d5ec695f18565029002b8"
+    }
+  ]
+}

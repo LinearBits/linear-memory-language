@@ -1,0 +1,423 @@
+[
+ {
+  "id": "imp-38-nested-list-weight-sum",
+  "title": "Nested List Weight Sum",
+  "difficulty": "Easy",
+  "course": "Backtracking",
+  "topic": "Reference problems",
+  "tags": [
+   "dfs",
+   "backtracking"
+  ],
+  "pattern": "DFS nested integer depth sum",
+  "summary": "An integer contributes Val*depth; a list recurses at depth+1",
+  "brief": {
+   "statements": [
+    "Given a nested list whose elements are integers or further nested lists, return the sum of each integer multiplied by its depth, where integers in the outermost list have depth 1.",
+    "An integer contributes Val*depth; a list recurses at depth+1."
+   ],
+   "recipe": "DFS nested integer depth sum; An integer contributes Val*depth; a list recurses at depth+1",
+   "equation": null
+  },
+  "timeComplexity": "O(N)",
+  "spaceComplexity": "O(D)",
+  "echoes": [
+   "dequeue",
+   "enqueue",
+   "prefix-sum"
+  ],
+  "similar": [
+   "imp-0-06-print-all-paths-from-source-to-destination",
+   "imp-13-robot-room-cleaner",
+   "prep-trees-serialize-and-deserialize-binary-tree",
+   "prep-trees-binary-tree-right-side-view",
+   "prep-trees-print-all-root-to-leaf-paths"
+  ],
+  "legacyRoom": "backtracking/nested-list-weight-sum",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type NestedInteger struct {\n\tInteger bool\n\tVal     int\n\tList    []*NestedInteger\n}\n\nfunc depthSum(list []*NestedInteger) int {\n\treturn btDepthSum(list, 1)\n}\n\nfunc btDepthSum(list []*NestedInteger, depth int) int {\n\tsum := 0\n\tfor _, item := range list {\n\t\tif item.Integer {\n\t\t\tsum += item.Val * depth\n\t\t} else {\n\t\t\tsum += btDepthSum(item.List, depth+1)\n\t\t}\n\t}\n\treturn sum\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List, Optional\n\nclass NestedInteger:\n    def __init__(self, integer: bool, val: int = 0,\n                 lst: Optional[List[\"NestedInteger\"]] = None):\n        self.integer = integer\n        self.val = val\n        self.list = lst if lst is not None else []\n\ndef depth_sum(nested_list: List[NestedInteger]) -> int:\n    return _bt_depth_sum(nested_list, 1)\n\ndef _bt_depth_sum(nested_list: List[NestedInteger], depth: int) -> int:\n    total = 0\n    for item in nested_list:\n        if item.integer:\n            total += item.val * depth\n        else:\n            total += _bt_depth_sum(item.list, depth + 1)\n    return total"
+  }
+ },
+ {
+  "id": "imp-39-different-ways-to-add-parentheses",
+  "title": "Different Ways to Add Parentheses",
+  "difficulty": "Hard",
+  "course": "Backtracking",
+  "topic": "Reference problems",
+  "tags": [
+   "divide-and-conquer",
+   "backtracking"
+  ],
+  "pattern": "Divide-and-conquer with memoization",
+  "summary": "Split the expression at each operator; combine every left result with every right result under that operator",
+  "brief": {
+   "statements": [
+    "Given a string expression made of non-negative integers and the operators '+', '-' and '*', return the value of the expression under every way of fully parenthesizing it (one value per grouping, duplicates included), in any order.",
+    "Split the expression at each operator; combine every left result with every right result under that operator."
+   ],
+   "recipe": "Divide-and-conquer with memoization; Split the expression at each operator; combine every left result with every right result under that operator",
+   "equation": null
+  },
+  "timeComplexity": "O(C_n)",
+  "spaceComplexity": "O(C_n)",
+  "echoes": [
+   "memo-hit"
+  ],
+  "similar": [
+   "imp-42-cartesian-product-of-multiple-arrays",
+   "imp-30-decode-numbers",
+   "imp-31-expression-add-operators"
+  ],
+  "legacyRoom": "backtracking/different-ways-to-add-parentheses",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "import \"strconv\"\n\nfunc operatorCombinations(expr string) []int {\n\tmemo := make(map[string][]int)\n\treturn btWays(expr, memo)\n}\n\nfunc btWays(expr string, memo map[string][]int) []int {\n\tif cached, ok := memo[expr]; ok {\n\t\treturn cached\n\t}\n\tres := make([]int, 0)\n\tfor i := 0; i < len(expr); i++ {\n\t\top := expr[i]\n\t\tif op != '+' && op != '-' && op != '*' {\n\t\t\tcontinue\n\t\t}\n\t\tleft := btWays(expr[:i], memo)\n\t\tright := btWays(expr[i+1:], memo)\n\t\tfor _, a := range left {\n\t\t\tfor _, b := range right {\n\t\t\t\tres = append(res, btApply(a, op, b))\n\t\t\t}\n\t\t}\n\t}\n\tif len(res) == 0 {\n\t\tvalue, _ := strconv.Atoi(expr)\n\t\tres = append(res, value)\n\t}\n\tmemo[expr] = res\n\treturn res\n}\n\nfunc btApply(a int, op byte, b int) int {\n\tswitch op {\n\tcase '+':\n\t\treturn a + b\n\tcase '-':\n\t\treturn a - b\n\t}\n\treturn a * b\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import Dict, List\n\ndef operator_combinations(expr: str) -> List[int]:\n    memo: Dict[str, List[int]] = {}\n    return _bt_ways(expr, memo)\n\ndef _bt_ways(expr: str, memo: Dict[str, List[int]]) -> List[int]:\n    if expr in memo:\n        return memo[expr]\n    res: List[int] = []\n    for i, op in enumerate(expr):\n        if op not in \"+-*\":\n            continue\n        left = _bt_ways(expr[:i], memo)\n        right = _bt_ways(expr[i + 1:], memo)\n        for a in left:\n            for b in right:\n                if op == \"+\":\n                    res.append(a + b)\n                elif op == \"-\":\n                    res.append(a - b)\n                else:\n                    res.append(a * b)\n    if not res:\n        res.append(int(expr))\n    memo[expr] = res\n    return res"
+  }
+ },
+ {
+  "id": "imp-40-restore-ip-addresses",
+  "title": "Restore IP Addresses",
+  "difficulty": "Hard",
+  "course": "Backtracking",
+  "topic": "Reference problems",
+  "tags": [
+   "backtracking",
+   "string"
+  ],
+  "pattern": "Backtracking IP address partition",
+  "summary": "Place dots after 1-3 digit segments; each octet must be 0-255",
+  "brief": {
+   "statements": [
+    "Given a string digits made only of decimal digits, return every valid IPv4 address that can be formed by inserting exactly three dots into it without reordering or removing digits, in any order; a valid address is four integers 0–255 with no leading zeros (a lone 0 is fine).",
+    "Place dots after 1-3 digit segments; each octet must be 0-255."
+   ],
+   "recipe": "Backtracking IP address partition; Place dots after 1-3 digit segments; each octet must be 0-255",
+   "equation": null
+  },
+  "timeComplexity": "O(1)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "guard-empty"
+  ],
+  "similar": [
+   "imp-42-cartesian-product-of-multiple-arrays"
+  ],
+  "legacyRoom": "backtracking/restore-addresses",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func partitionCombinations(digits string) []string {\n\tif len(digits) > 12 {\n\t\treturn []string{}\n\t}\n\tres := make([]string, 0)\n\tbtIP(digits, 0, 0, \"\", &res)\n\treturn res\n}\n\nfunc btIP(s string, idx, dots int, path string, res *[]string) {\n\tif dots == 3 {\n\t\tif btValidIPPart(s[idx:]) {\n\t\t\t*res = append(*res, path+\".\"+s[idx:])\n\t\t}\n\t\treturn\n\t}\n\tfor i := idx; i < len(s); i++ {\n\t\tif i > idx && s[idx] == '0' {\n\t\t\tbreak\n\t\t}\n\t\tpart := s[idx : i+1]\n\t\tif !btValidIPPart(part) {\n\t\t\tcontinue\n\t\t}\n\t\tsep := \".\"\n\t\tif path == \"\" {\n\t\t\tsep = \"\"\n\t\t}\n\t\tbtIP(s, i+1, dots+1, path+sep+part, res)\n\t}\n}\n\nfunc btValidIPPart(part string) bool {\n\tif len(part) == 0 || len(part) > 3 {\n\t\treturn false\n\t}\n\tif len(part) > 1 && part[0] == '0' {\n\t\treturn false\n\t}\n\tval := 0\n\tfor i := 0; i < len(part); i++ {\n\t\tval = val*10 + int(part[i]-'0')\n\t}\n\treturn val <= 255\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\ndef partition_combinations(digits: str) -> List[str]:\n    if len(digits) > 12:\n        return []\n    res: List[str] = []\n    _bt_ip(digits, 0, 0, \"\", res)\n    return res\n\ndef _bt_ip(s: str, idx: int, dots: int, path: str, res: List[str]) -> None:\n    if dots == 3:\n        if _bt_valid_ip_part(s[idx:]):\n            res.append(path + \".\" + s[idx:])\n        return\n    for i in range(idx, len(s)):\n        if i > idx and s[idx] == '0':\n            break\n        part = s[idx:i + 1]\n        if not _bt_valid_ip_part(part):\n            continue\n        sep = \".\" if path != \"\" else \"\"\n        _bt_ip(s, i + 1, dots + 1, path + sep + part, res)\n\ndef _bt_valid_ip_part(part: str) -> bool:\n    if len(part) == 0 or len(part) > 3:\n        return False\n    if len(part) > 1 and part[0] == '0':\n        return False\n    val = 0\n    for ch in part:\n        val = val * 10 + (ord(ch) - ord('0'))\n    return val <= 255"
+  }
+ },
+ {
+  "id": "imp-41-permutations",
+  "title": "Permutations",
+  "difficulty": "Medium",
+  "course": "Backtracking",
+  "topic": "Reference problems",
+  "tags": [
+   "backtracking",
+   "array"
+  ],
+  "pattern": "Swap-backtracking permutations",
+  "summary": "Swap each candidate into position, recurse, then swap back",
+  "brief": {
+   "statements": [
+    "Given an array nums of distinct integers, return all of its permutations (every ordering of its elements, n! arrays), in any order.",
+    "Swap each candidate into position, recurse, then swap back."
+   ],
+   "recipe": "Swap-backtracking permutations; Swap each candidate into position, recurse, then swap back",
+   "equation": null
+  },
+  "timeComplexity": "O(n · n!)",
+  "spaceComplexity": "O(n · n!)",
+  "echoes": [
+   "swap",
+   "backtrack-undo"
+  ],
+  "similar": [
+   "imp-43-permutations",
+   "imp-44-word-search",
+   "imp-45-word-search-ii",
+   "n-queens"
+  ],
+  "legacyRoom": "backtracking/permutations",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func permArray(a []int) [][]int {\n\tres := make([][]int, 0)\n\tnums := make([]int, len(a))\n\tcopy(nums, a)\n\tbtPerm(nums, 0, &res)\n\treturn res\n}\n\nfunc btPerm(a []int, idx int, res *[][]int) {\n\tif idx == len(a) {\n\t\trow := make([]int, len(a))\n\t\tcopy(row, a)\n\t\t*res = append(*res, row)\n\t\treturn\n\t}\n\tfor i := idx; i < len(a); i++ {\n\t\ta[idx], a[i] = a[i], a[idx]\n\t\tbtPerm(a, idx+1, res)\n\t\ta[idx], a[i] = a[i], a[idx]\n\t}\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\ndef perm_array(a: List[int]) -> List[List[int]]:\n    res: List[List[int]] = []\n    nums = list(a)\n    _bt_perm(nums, 0, res)\n    return res\n\ndef _bt_perm(a: List[int], idx: int, res: List[List[int]]) -> None:\n    if idx == len(a):\n        res.append(list(a))\n        return\n    for i in range(idx, len(a)):\n        a[idx], a[i] = a[i], a[idx]\n        _bt_perm(a, idx + 1, res)\n        a[idx], a[i] = a[i], a[idx]"
+  }
+ },
+ {
+  "id": "imp-42-cartesian-product-of-multiple-arrays",
+  "title": "Cartesian Product of Multiple Arrays",
+  "difficulty": "Medium",
+  "course": "Backtracking",
+  "topic": "Reference problems",
+  "tags": [
+   "backtracking"
+  ],
+  "pattern": "DFS cartesian product across lists",
+  "summary": "Pick one element from each list depth-first; dedupe with a key set",
+  "brief": {
+   "statements": [
+    "Given lists, an array of string arrays, return every distinct tuple that takes exactly one element from each list, in list order. Return the tuples in any order; a tuple that can be built more than once, because a list repeats an element, appears only once.",
+    "Pick one element from each list depth-first; dedupe with a key set."
+   ],
+   "recipe": "DFS cartesian product across lists; Pick one element from each list depth-first; dedupe with a key set",
+   "equation": null
+  },
+  "timeComplexity": "O(m · n^m)",
+  "spaceComplexity": "O(m · n^m)",
+  "echoes": [
+   "guard-empty",
+   "visited-mark",
+   "path-snapshot"
+  ],
+  "similar": [
+   "imp-27-combinations",
+   "imp-29-combination-sum-ii",
+   "imp-30-decode-numbers",
+   "imp-39-different-ways-to-add-parentheses",
+   "imp-40-restore-ip-addresses"
+  ],
+  "legacyRoom": "backtracking/cartesian-product",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "import \"strconv\"\n\nfunc permMultipleArrays(lists [][]string) [][]string {\n\tres := make([][]string, 0)\n\tseen := make(map[string]bool)\n\tbtPermLists(lists, []string{}, &res, seen)\n\treturn res\n}\n\nfunc btPermLists(lists [][]string, path []string, res *[][]string, seen map[string]bool) {\n\tif len(lists) == 0 {\n\t\tkey := btPathKey(path)\n\t\tif seen[key] {\n\t\t\treturn\n\t\t}\n\t\tseen[key] = true\n\t\trow := make([]string, len(path))\n\t\tcopy(row, path)\n\t\t*res = append(*res, row)\n\t\treturn\n\t}\n\tfor _, s := range lists[0] {\n\t\tbtPermLists(lists[1:], append(path, s), res, seen)\n\t}\n}\n\n// btPathKey length-prefixes every element, so [\"a,b\" \"c\"] and [\"a\" \"b,c\"] get different keys.\nfunc btPathKey(path []string) string {\n\tkey := \"\"\n\tfor _, s := range path {\n\t\tkey += strconv.Itoa(len(s)) + \":\" + s + \";\"\n\t}\n\treturn key\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\ndef perm_multiple_arrays(lists: List[List[str]]) -> List[List[str]]:\n    res: List[List[str]] = []\n    seen = set()\n    _bt_perm_lists(lists, [], res, seen)\n    return res\n\ndef _bt_perm_lists(lists, path, res, seen):\n    if len(lists) == 0:\n        key = tuple(path)\n        if key in seen:\n            return\n        seen.add(key)\n        res.append(list(path))\n        return\n    for s in lists[0]:\n        _bt_perm_lists(lists[1:], path + [s], res, seen)"
+  }
+ },
+ {
+  "id": "imp-43-permutations",
+  "title": "Permutations (string)",
+  "difficulty": "Medium",
+  "course": "Backtracking",
+  "topic": "Reference problems",
+  "tags": [
+   "backtracking",
+   "string"
+  ],
+  "pattern": "Swap-backtracking string permutations",
+  "summary": "Swap on byte slice; collect at low==high; swap back",
+  "brief": {
+   "statements": [
+    "Given a string s of distinct lowercase letters, return all of its permutations, i.e. every string that uses each character of s exactly once (s! strings), in any order.",
+    "Swap on byte slice; collect at low==high; swap back."
+   ],
+   "recipe": "Swap-backtracking string permutations; Swap on byte slice; collect at low==high; swap back",
+   "equation": null
+  },
+  "timeComplexity": "O(s · s!)",
+  "spaceComplexity": "O(s · s!)",
+  "echoes": [
+   "guard-empty",
+   "swap",
+   "backtrack-undo"
+  ],
+  "similar": [
+   "imp-41-permutations",
+   "imp-44-word-search",
+   "imp-45-word-search-ii",
+   "n-queens",
+   "imp-42-cartesian-product-of-multiple-arrays"
+  ],
+  "legacyRoom": "backtracking/string-permutations",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func permString(str string) []string {\n\tres := make([]string, 0)\n\tpath := []byte(str)\n\tbtPermStr(path, 0, len(path)-1, &res)\n\treturn res\n}\n\nfunc btPermStr(path []byte, low, high int, res *[]string) {\n\tif low == high {\n\t\t*res = append(*res, string(path))\n\t\treturn\n\t}\n\tfor i := low; i <= high; i++ {\n\t\tpath[low], path[i] = path[i], path[low]\n\t\tbtPermStr(path, low+1, high, res)\n\t\tpath[low], path[i] = path[i], path[low]\n\t}\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def perm_string(s):\n    res = []\n    path = list(s)\n    _bt_perm_str(path, 0, len(path) - 1, res)\n    return res\n\ndef _bt_perm_str(path, low, high, res):\n    if low == high:\n        res.append(\"\".join(path))\n        return\n    for i in range(low, high + 1):\n        path[low], path[i] = path[i], path[low]\n        _bt_perm_str(path, low + 1, high, res)\n        path[low], path[i] = path[i], path[low]"
+  }
+ },
+ {
+  "id": "imp-44-word-search",
+  "title": "Word Search",
+  "difficulty": "Hard",
+  "course": "Backtracking",
+  "topic": "Reference problems",
+  "tags": [
+   "backtracking",
+   "grid"
+  ],
+  "pattern": "In-place marking DFS from every cell",
+  "summary": "If board[r][c] != word[idx] prune; mark '#', recurse 4 dirs, restore",
+  "brief": {
+   "statements": [
+    "Given an m × n grid of letters board and a string word, return true if word can be spelled by a path of horizontally or vertically adjacent cells that uses each cell at most once, and false otherwise.",
+    "If board[r][c] != word[idx] prune; mark '#', recurse 4 dirs, restore."
+   ],
+   "recipe": "In-place marking DFS from every cell; If board[r][c] != word[idx] prune; mark '#', recurse 4 dirs, restore",
+   "equation": null
+  },
+  "timeComplexity": "O(m·n·3^L)",
+  "spaceComplexity": "O(L)",
+  "echoes": [
+   "guard-empty",
+   "dequeue",
+   "enqueue",
+   "grid-dims",
+   "in-bounds",
+   "backtrack-undo",
+   "flood-mark"
+  ],
+  "similar": [
+   "prep-matrices-word-search-on-board",
+   "prep-matrices-check-if-word-can-be-placed-in-crossword",
+   "prep-matrices-battleships-in-a-board",
+   "prep-matrices-nearest-bikes",
+   "prep-matrices-print-matrix-in-spiral-order"
+  ],
+  "legacyRoom": "backtracking/word-search",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func exist(board [][]byte, word string) bool {\n\tm, n := len(board), len(board[0])\n\tfor r := 0; r < m; r++ {\n\t\tfor c := 0; c < n; c++ {\n\t\t\tif btWordSearch(board, word, m, n, r, c, 0) {\n\t\t\t\treturn true\n\t\t\t}\n\t\t}\n\t}\n\treturn false\n}\n\nfunc btWordSearch(board [][]byte, word string, m, n, r, c, idx int) bool {\n\tif idx == len(word) {\n\t\treturn true\n\t}\n\tif r < 0 || r >= m || c < 0 || c >= n || board[r][c] != word[idx] {\n\t\treturn false\n\t}\n\ttmp := board[r][c]\n\tboard[r][c] = '#'\n\tfound := btWordSearch(board, word, m, n, r+1, c, idx+1) ||\n\t\tbtWordSearch(board, word, m, n, r-1, c, idx+1) ||\n\t\tbtWordSearch(board, word, m, n, r, c+1, idx+1) ||\n\t\tbtWordSearch(board, word, m, n, r, c-1, idx+1)\n\tboard[r][c] = tmp\n\treturn found\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\ndef exist(board: List[List[str]], word: str) -> bool:\n    m, n = len(board), len(board[0])\n\n    def bt(r: int, c: int, idx: int) -> bool:\n        if idx == len(word):\n            return True\n        if r < 0 or r >= m or c < 0 or c >= n or board[r][c] != word[idx]:\n            return False\n        tmp = board[r][c]\n        board[r][c] = '#'\n        found = (\n            bt(r + 1, c, idx + 1)\n            or bt(r - 1, c, idx + 1)\n            or bt(r, c + 1, idx + 1)\n            or bt(r, c - 1, idx + 1)\n        )\n        board[r][c] = tmp\n        return found\n    for r in range(m):\n        for c in range(n):\n            if bt(r, c, 0):\n                return True\n    return False"
+  }
+ },
+ {
+  "id": "imp-45-word-search-ii",
+  "title": "Word Search II",
+  "difficulty": "Hard",
+  "course": "Backtracking",
+  "topic": "Reference problems",
+  "tags": [
+   "backtracking",
+   "trie"
+  ],
+  "pattern": "Trie-guided DFS from every cell",
+  "summary": "Build trie from words; DFS guided by trie; prune when no child",
+  "brief": {
+   "statements": [
+    "Given an m × n grid of lowercase letters board and a list of distinct words, return, in any order, every word that can be spelled by a path of horizontally or vertically adjacent cells that uses each cell at most once.",
+    "Build trie from words; DFS guided by trie; prune when no child."
+   ],
+   "recipe": "Trie-guided DFS from every cell; Build trie from words; DFS guided by trie; prune when no child",
+   "equation": null
+  },
+  "timeComplexity": "O(m·n·3^L)",
+  "spaceComplexity": "O(total word chars)",
+  "echoes": [
+   "guard-empty",
+   "node-struct",
+   "grid-dims",
+   "in-bounds",
+   "trie-descend",
+   "backtrack-undo",
+   "flood-mark"
+  ],
+  "similar": [
+   "imp-44-word-search",
+   "imp-43-permutations",
+   "imp-41-permutations",
+   "n-queens",
+   "prep-design-dictionary-and-spell"
+  ],
+  "legacyRoom": "backtracking/word-search-ii",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type trieNode struct {\n\tchildren [26]*trieNode\n\tword     string\n}\n\nfunc findWords(board [][]byte, words []string) []string {\n\troot := &trieNode{}\n\tfor _, w := range words {\n\t\tcur := root\n\t\tfor i := 0; i < len(w); i++ {\n\t\t\tidx := w[i] - 'a'\n\t\t\tif cur.children[idx] == nil {\n\t\t\t\tcur.children[idx] = &trieNode{}\n\t\t\t}\n\t\t\tcur = cur.children[idx]\n\t\t}\n\t\tcur.word = w\n\t}\n\tm, n := len(board), len(board[0])\n\tres := make([]string, 0)\n\tfor r := 0; r < m; r++ {\n\t\tfor c := 0; c < n; c++ {\n\t\t\tbtWordSearchII(board, m, n, r, c, root, &res)\n\t\t}\n\t}\n\treturn res\n}\n\nfunc btWordSearchII(board [][]byte, m, n, r, c int, node *trieNode, res *[]string) {\n\tif r < 0 || r >= m || c < 0 || c >= n || board[r][c] == '#' {\n\t\treturn\n\t}\n\tch := board[r][c]\n\tchild := node.children[ch-'a']\n\tif child == nil {\n\t\treturn\n\t}\n\tif child.word != \"\" {\n\t\t*res = append(*res, child.word)\n\t\tchild.word = \"\"\n\t}\n\tboard[r][c] = '#'\n\tbtWordSearchII(board, m, n, r+1, c, child, res)\n\tbtWordSearchII(board, m, n, r-1, c, child, res)\n\tbtWordSearchII(board, m, n, r, c+1, child, res)\n\tbtWordSearchII(board, m, n, r, c-1, child, res)\n\tboard[r][c] = ch\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\nclass TrieNode:\n    __slots__ = (\"children\", \"word\")\n\n    def __init__(self):\n        self.children = [None] * 26\n        self.word = \"\"\n\ndef findWords(board: List[List[str]], words: List[str]) -> List[str]:\n    root = TrieNode()\n    for w in words:\n        cur = root\n        for ch in w:\n            idx = ord(ch) - ord('a')\n            if cur.children[idx] is None:\n                cur.children[idx] = TrieNode()\n            cur = cur.children[idx]\n        cur.word = w\n    m = len(board)\n    n = len(board[0])\n    res: List[str] = []\n    for r in range(m):\n        for c in range(n):\n            _bt(board, m, n, r, c, root, res)\n    return res\n\ndef _bt(board, m, n, r, c, node, res):\n    if r < 0 or r >= m or c < 0 or c >= n or board[r][c] == '#':\n        return\n    ch = board[r][c]\n    child = node.children[ord(ch) - ord('a')]\n    if child is None:\n        return\n    if child.word != \"\":\n        res.append(child.word)\n        child.word = \"\"\n    board[r][c] = '#'\n    _bt(board, m, n, r + 1, c, child, res)\n    _bt(board, m, n, r - 1, c, child, res)\n    _bt(board, m, n, r, c + 1, child, res)\n    _bt(board, m, n, r, c - 1, child, res)\n    board[r][c] = ch"
+  }
+ },
+ {
+  "id": "subsets",
+  "title": "Subsets",
+  "difficulty": "Medium",
+  "course": "Backtracking",
+  "topic": "Enumeration",
+  "tags": [
+   "backtracking",
+   "array"
+  ],
+  "pattern": "Subsets via start-index recursion",
+  "summary": "Include or skip each element; record path at every call",
+  "brief": {
+   "statements": [
+    "Given an array nums of distinct integers, return all of its subsets (the power set, including the empty set) in any order.",
+    "Include or skip each element; record path at every call."
+   ],
+   "recipe": "Subsets via start-index recursion; Include or skip each element; record path at every call",
+   "equation": null
+  },
+  "timeComplexity": "O(n * 2^n)",
+  "spaceComplexity": "O(n * 2^n)",
+  "echoes": [],
+  "similar": [],
+  "legacyRoom": "backtracking/subsets",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func allSubsets(a []int) [][]int {\n\tres := make([][]int, 0)\n\tbtSubsets(a, 0, []int{}, &res)\n\treturn res\n}\n\nfunc btSubsets(a []int, idx int, path []int, res *[][]int) {\n\trow := make([]int, len(path))\n\tcopy(row, path)\n\t*res = append(*res, row)\n\tfor i := idx; i < len(a); i++ {\n\t\tbtSubsets(a, i+1, append(path, a[i]), res)\n\t}\n}\n"
+  },
+  "portSolution": null
+ },
+ {
+  "id": "n-queens",
+  "title": "N-Queens",
+  "difficulty": "Hard",
+  "course": "Backtracking",
+  "topic": "Constraint placement",
+  "tags": [
+   "backtracking",
+   "grid",
+   "recursion"
+  ],
+  "pattern": "Choose, explore, and unchoose backtracking",
+  "summary": "Place one queen per row; try columns left to right, recurse when a spot is safe, and backtrack when a row runs out. Stops at the first full solution.",
+  "brief": {
+   "statements": [
+    "Given an integer n, place n queens on an n×n board so that no two share a row, column or diagonal, and return the lexicographically smallest such placement as the 0-based queen column of each row together with true, or null and false when no placement exists (n = 2 or 3).",
+    "Stops at the first full solution."
+   ],
+   "recipe": "place one queen per row; reject used columns and diagonals; recurse; undo failed placements",
+   "equation": null
+  },
+  "timeComplexity": "O(n!)",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "backtrack-undo"
+  ],
+  "similar": [
+   "imp-44-word-search",
+   "prep-linked-lists-print-from-end",
+   "binary-search-recursive",
+   "imp-41-permutations",
+   "imp-43-permutations"
+  ],
+  "legacyRoom": "backtracking/n-queens",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func solveNQueens(n int) ([]int, bool) {\n\tqueens := make([]int, n)\n\tfor i := range queens {\n\t\tqueens[i] = -1\n\t}\n\n\tsafe := func(row, col int) bool {\n\t\tfor r := 0; r < row; r++ {\n\t\t\tc := queens[r]\n\t\t\tif c == col || abs(c-col) == abs(r-row) {\n\t\t\t\treturn false\n\t\t\t}\n\t\t}\n\t\treturn true\n\t}\n\n\tvar place func(row int) bool\n\tplace = func(row int) bool {\n\t\tif row == n {\n\t\t\treturn true\n\t\t}\n\t\tfor col := 0; col < n; col++ {\n\t\t\tif safe(row, col) {\n\t\t\t\tqueens[row] = col\n\t\t\t\tif place(row + 1) {\n\t\t\t\t\treturn true\n\t\t\t\t}\n\t\t\t\tqueens[row] = -1 // backtrack\n\t\t\t}\n\t\t}\n\t\treturn false\n\t}\n\n\tif place(0) {\n\t\treturn queens, true\n\t}\n\treturn nil, false\n}\n\nfunc abs(x int) int {\n\tif x < 0 {\n\t\treturn -x\n\t}\n\treturn x\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def solve_n_queens(n: int) -> tuple[list[int] | None, bool]:\n    queens = [-1] * n\n\n    def place(row: int) -> bool:\n        if row == n:\n            return True\n        for column in range(n):\n            if all(column != queens[r] and abs(column - queens[r]) != row - r for r in range(row)):\n                queens[row] = column\n                if place(row + 1):\n                    return True\n                queens[row] = -1\n        return False\n    return (queens, True) if place(0) else (None, False)"
+  }
+ }
+]

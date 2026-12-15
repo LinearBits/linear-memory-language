@@ -1,0 +1,2 @@
+Use case: precise-object-edit. Input image is the edit target.
+Change ONLY the right background behind Bruno: remove every additional sofa, armchair, bench, seat cushion or seating furniture from the background and edges; replace that small area with a plain warm wall. Retain exactly the TWO foreground narrow wooden chairs occupied by Ness and Bruno; retain Tya hovering in her half-squat without any chair beneath her. Preserve all three character identities, costumes, expressions, hands, feet, foreground chairs, composition, lighting, 4:3 size and every other detail.

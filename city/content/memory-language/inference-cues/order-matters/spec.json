@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "path": "content/memory-language/grammar.md",
+    "version": "v2.16",
+    "sha256": "387aca6ffc1abbacc37c624897de1053319be5142f8098de16762f4dbee7b79d"
+  },
+  "id": "order-matters",
+  "name": "Order matters",
+  "meaning": "exchanging the order of two operations can change the result",
+  "observation": "Tya compares two matching cupcakes with matching candles. On one, icing has flowed around and over the already-inserted candle; on the other, a clean candle passes through a fresh puncture in an already-set smooth icing cap.",
+  "inference": "icing after inserting the candle coats it, while inserting after icing leaves it clean; the reversed operation order gives different outcomes.",
+  "hops": 2,
+  "code": "For the pictured input, f(g(x)) != g(f(x)); preserve the reference's required operation order instead of assuming the operations commute.",
+  "when": "The reference depends on sequencing two transformations, validates before mutating, or demonstrates noncommuting operations with an actual counterexample. Authoring limits: Both operation orders must leave visible physical evidence on otherwise matching inputs. Mere different outputs do not prove the order changed; input differences, tools and materials must be controlled. Do not infer which order is correct without the stated task. No left-to-right arrows: the evidence must survive mirroring. Candles remain unlit.",
+  "guard": "Otherwise identical inputs show icing over one candle and a clean candle puncturing set icing; the physical traces must establish reversed order.",
+  "budget": "One existing human; the two controlled outcomes form one comparison DATA group on existing furniture. No duplicated person, comic panels or temporal arrows.",
+  "prompt": "Handcrafted 1:12 miniature diorama stop-motion still, 4:3, deep focus, warm baking table, one soft light. Canonical Tya, high ponytail and pink hoodie over T tee, compares TWO otherwise identical cupcakes with identical UNLIT plain candles. On one cupcake, a thick poured icing layer visibly continues UP and OVER its already-inserted candle, coating the candle's sides. On the other, a clean candle has just been pushed through a crisp puncture in an already-set smooth icing cap; lifted crumbs of icing ring its clean shaft. Show both causal textures large. Tya's hands hover separately over the two results, brows raised, closed smile, head tilted between them and shoulders open. No flames, unequal ingredients, third cupcake, arrows, sequence numbers or text beyond canonical costume text.",
+  "question": "Why did the same two ingredients produce different candle surfaces?",
+  "hint": "Decide which operation must have happened last from the icing's physical edges.",
+  "nearMiss": "Two operations whose order never changes the result",
+  "nearMissRequires": "equal results for both orders on the same input; these controlled examples leave different final surfaces",
+  "family": "inference",
+  "path": "memory-language/inference-cues/order-matters",
+  "spec": "memory-language/inference-cues/order-matters/spec.json",
+  "promptPath": "memory-language/inference-cues/order-matters/prompt.md",
+  "sheet": "memory-language/inference-cues/order-matters/sheet.png",
+  "artKey": "inference/order-matters",
+  "characterReferences": [
+    "memory-language/characters/tya/sheet.png"
+  ]
+}

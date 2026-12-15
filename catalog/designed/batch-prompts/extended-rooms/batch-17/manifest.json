@@ -1,0 +1,983 @@
+{
+  "batch": 17,
+  "mode": "extended",
+  "images": 20,
+  "jobs": [
+    {
+      "setting": "nesting-drawers",
+      "kit": "buffer",
+      "roomId": "prep-strings-sum-of-prefix-scores-of-strings",
+      "outputName": "nesting-drawers__buffer__prep-strings-sum-of-prefix-scores-of-strings__extended.png",
+      "destination": "problems/nesting-drawers/buffer/prep-strings-sum-of-prefix-scores-of-strings/variants/room-extended.png",
+      "parentImage": "problems/nesting-drawers/buffer/prep-strings-sum-of-prefix-scores-of-strings/room.png",
+      "parentSha256": "094ff27ad1707ecdc08b00e15dd19de626956e842ab23384f8ec633aae7c515d",
+      "sourcePrompt": "problems/nesting-drawers/buffer/prep-strings-sum-of-prefix-scores-of-strings/prompt.md",
+      "references": [
+        {
+          "id": "parent-prep-strings-sum-of-prefix-scores-of-strings",
+          "category": "parents"
+        },
+        {
+          "id": "nesting-drawers",
+          "category": "settings"
+        },
+        {
+          "id": "buffer",
+          "category": "characters"
+        },
+        {
+          "id": "ness",
+          "category": "characters"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "nesting-drawers",
+      "kit": "buffer",
+      "roomId": "trie",
+      "outputName": "nesting-drawers__buffer__trie__extended.png",
+      "destination": "problems/nesting-drawers/buffer/trie/variants/room-extended.png",
+      "parentImage": "problems/nesting-drawers/buffer/trie/room.png",
+      "parentSha256": "c1cd92e605e2f578d5efb787b1209f36c4252d6fa3a347878554438c0452d123",
+      "sourcePrompt": "problems/nesting-drawers/buffer/trie/prompt.md",
+      "references": [
+        {
+          "id": "parent-trie",
+          "category": "parents"
+        },
+        {
+          "id": "nesting-drawers",
+          "category": "settings"
+        },
+        {
+          "id": "buffer",
+          "category": "characters"
+        },
+        {
+          "id": "tya",
+          "category": "characters"
+        },
+        {
+          "id": "trie-closed-box-end-of-word",
+          "category": "props"
+        },
+        {
+          "id": "cross-empty-slot",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "chain-workshop",
+      "kit": "two-walkers",
+      "roomId": "linked-list-cycle",
+      "outputName": "chain-workshop__two-walkers__linked-list-cycle__extended.png",
+      "destination": "problems/chain-workshop/two-walkers/linked-list-cycle/variants/room-extended.png",
+      "parentImage": "problems/chain-workshop/two-walkers/linked-list-cycle/room.png",
+      "parentSha256": "49b4f7949e26786da198b6892a13126715bcde776771ac3a749446183ecfd716",
+      "sourcePrompt": "problems/chain-workshop/two-walkers/linked-list-cycle/prompt.md",
+      "references": [
+        {
+          "id": "parent-linked-list-cycle",
+          "category": "parents"
+        },
+        {
+          "id": "chain-workshop",
+          "category": "settings"
+        },
+        {
+          "id": "two-walkers",
+          "category": "beacons"
+        },
+        {
+          "id": "ness",
+          "category": "characters"
+        },
+        {
+          "id": "bruno",
+          "category": "characters"
+        },
+        {
+          "id": "leo",
+          "category": "characters"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "chain-workshop",
+      "kit": "two-walkers",
+      "roomId": "prep-linked-lists-detect-loop",
+      "outputName": "chain-workshop__two-walkers__prep-linked-lists-detect-loop__extended.png",
+      "destination": "problems/chain-workshop/two-walkers/prep-linked-lists-detect-loop/variants/room-extended.png",
+      "parentImage": "problems/chain-workshop/two-walkers/prep-linked-lists-detect-loop/room.png",
+      "parentSha256": "152738abee01245a88c774cbefa5f39b3de12e9f1bfcf73fd70fd6a4afaae8c8",
+      "sourcePrompt": "problems/chain-workshop/two-walkers/prep-linked-lists-detect-loop/prompt.md",
+      "references": [
+        {
+          "id": "parent-prep-linked-lists-detect-loop",
+          "category": "parents"
+        },
+        {
+          "id": "chain-workshop",
+          "category": "settings"
+        },
+        {
+          "id": "two-walkers",
+          "category": "beacons"
+        },
+        {
+          "id": "dex",
+          "category": "characters"
+        },
+        {
+          "id": "h",
+          "category": "characters"
+        },
+        {
+          "id": "prof-quest",
+          "category": "characters"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "key-cabinet",
+      "kit": "big-head",
+      "roomId": "imp-68-longest-string-chain",
+      "outputName": "key-cabinet__big-head__imp-68-longest-string-chain__extended.png",
+      "destination": "problems/key-cabinet/big-head/imp-68-longest-string-chain/variants/room-extended.png",
+      "parentImage": "problems/key-cabinet/big-head/imp-68-longest-string-chain/room.png",
+      "parentSha256": "992d1e9c9d5419cfe3f25741830fdba166ec5eb42464972da3e0f2d4b5e66599",
+      "sourcePrompt": "problems/key-cabinet/big-head/imp-68-longest-string-chain/prompt.md",
+      "references": [
+        {
+          "id": "parent-imp-68-longest-string-chain",
+          "category": "parents"
+        },
+        {
+          "id": "key-cabinet",
+          "category": "settings"
+        },
+        {
+          "id": "big-head",
+          "category": "beacons"
+        },
+        {
+          "id": "link",
+          "category": "characters"
+        },
+        {
+          "id": "buffer",
+          "category": "characters"
+        },
+        {
+          "id": "ben",
+          "category": "characters"
+        },
+        {
+          "id": "bare-hook",
+          "category": "props"
+        },
+        {
+          "id": "map-bare-tag-vs-keyed-tag",
+          "category": "props"
+        },
+        {
+          "id": "high-water-peg",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "key-cabinet",
+      "kit": "big-head",
+      "roomId": "prep-linked-lists-deep-copy-random-pointers",
+      "outputName": "key-cabinet__big-head__prep-linked-lists-deep-copy-random-pointers__extended.png",
+      "destination": "problems/key-cabinet/big-head/prep-linked-lists-deep-copy-random-pointers/variants/room-extended.png",
+      "parentImage": "problems/key-cabinet/big-head/prep-linked-lists-deep-copy-random-pointers/room.png",
+      "parentSha256": "eab129bb6a146a689dd635a829521cdde583e27a05a8ec565419988325ca5c4d",
+      "sourcePrompt": "problems/key-cabinet/big-head/prep-linked-lists-deep-copy-random-pointers/prompt.md",
+      "references": [
+        {
+          "id": "parent-prep-linked-lists-deep-copy-random-pointers",
+          "category": "parents"
+        },
+        {
+          "id": "key-cabinet",
+          "category": "settings"
+        },
+        {
+          "id": "big-head",
+          "category": "beacons"
+        },
+        {
+          "id": "tya",
+          "category": "characters"
+        },
+        {
+          "id": "gear-nest",
+          "category": "beacons"
+        },
+        {
+          "id": "ness",
+          "category": "characters"
+        },
+        {
+          "id": "map-bare-tag-vs-keyed-tag",
+          "category": "props"
+        },
+        {
+          "id": "bare-hook",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "plate-tower",
+      "kit": "magnifying-glass",
+      "roomId": "prep-stacks-queues-calculate-postfix",
+      "outputName": "plate-tower__magnifying-glass__prep-stacks-queues-calculate-postfix__extended.png",
+      "destination": "problems/plate-tower/magnifying-glass/prep-stacks-queues-calculate-postfix/variants/room-extended.png",
+      "parentImage": "problems/plate-tower/magnifying-glass/prep-stacks-queues-calculate-postfix/room.png",
+      "parentSha256": "b9054150a945441500db643bc7978ba383875fbbe3ae86618df6fa737f9e7ba6",
+      "sourcePrompt": "problems/plate-tower/magnifying-glass/prep-stacks-queues-calculate-postfix/prompt.md",
+      "references": [
+        {
+          "id": "parent-prep-stacks-queues-calculate-postfix",
+          "category": "parents"
+        },
+        {
+          "id": "plate-tower",
+          "category": "settings"
+        },
+        {
+          "id": "magnifying-glass",
+          "category": "beacons"
+        },
+        {
+          "id": "prof-quest",
+          "category": "characters"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "plate-tower",
+      "kit": "magnifying-glass",
+      "roomId": "prep-stacks-queues-implement-stack-with-min",
+      "outputName": "plate-tower__magnifying-glass__prep-stacks-queues-implement-stack-with-min__extended.png",
+      "destination": "problems/plate-tower/magnifying-glass/prep-stacks-queues-implement-stack-with-min/variants/room-extended.png",
+      "parentImage": "problems/plate-tower/magnifying-glass/prep-stacks-queues-implement-stack-with-min/room.png",
+      "parentSha256": "fbe514bfe87c59f61d2144a5eb0b0aa785a4285e2c1c96b7c12a1d704950c96b",
+      "sourcePrompt": "problems/plate-tower/magnifying-glass/prep-stacks-queues-implement-stack-with-min/prompt.md",
+      "references": [
+        {
+          "id": "parent-prep-stacks-queues-implement-stack-with-min",
+          "category": "parents"
+        },
+        {
+          "id": "plate-tower",
+          "category": "settings"
+        },
+        {
+          "id": "magnifying-glass",
+          "category": "beacons"
+        },
+        {
+          "id": "prof-quest",
+          "category": "characters"
+        },
+        {
+          "id": "lashed-pair",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "conveyor-slot",
+      "kit": "magnifying-glass",
+      "roomId": "file-line-iterator-core",
+      "outputName": "conveyor-slot__magnifying-glass__file-line-iterator-core__extended.png",
+      "destination": "problems/conveyor-slot/magnifying-glass/file-line-iterator-core/variants/room-extended.png",
+      "parentImage": "problems/conveyor-slot/magnifying-glass/file-line-iterator-core/room.png",
+      "parentSha256": "0b70ba0b0099f0b057972f17565e2617db016924f773d20654e0ba0f08a7706e",
+      "sourcePrompt": "problems/conveyor-slot/magnifying-glass/file-line-iterator-core/prompt.md",
+      "references": [
+        {
+          "id": "parent-file-line-iterator-core",
+          "category": "parents"
+        },
+        {
+          "id": "conveyor-slot",
+          "category": "settings"
+        },
+        {
+          "id": "magnifying-glass",
+          "category": "beacons"
+        },
+        {
+          "id": "leo",
+          "category": "characters"
+        },
+        {
+          "id": "ness",
+          "category": "characters"
+        },
+        {
+          "id": "peek-flap",
+          "category": "props"
+        },
+        {
+          "id": "armful-batch",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "conveyor-slot",
+      "kit": "magnifying-glass",
+      "roomId": "prep-stacks-queues-find-moving-average-in-sliding",
+      "outputName": "conveyor-slot__magnifying-glass__prep-stacks-queues-find-moving-average-in-sliding__extended.png",
+      "destination": "problems/conveyor-slot/magnifying-glass/prep-stacks-queues-find-moving-average-in-sliding/variants/room-extended.png",
+      "parentImage": "problems/conveyor-slot/magnifying-glass/prep-stacks-queues-find-moving-average-in-sliding/room.png",
+      "parentSha256": "e6b9a3d60fc5483d7008f628b4b8b4200d43e4fccf5375e016fe9e5e8ebdb247",
+      "sourcePrompt": "problems/conveyor-slot/magnifying-glass/prep-stacks-queues-find-moving-average-in-sliding/prompt.md",
+      "references": [
+        {
+          "id": "parent-prep-stacks-queues-find-moving-average-in-sliding",
+          "category": "parents"
+        },
+        {
+          "id": "conveyor-slot",
+          "category": "settings"
+        },
+        {
+          "id": "magnifying-glass",
+          "category": "beacons"
+        },
+        {
+          "id": "dex",
+          "category": "characters"
+        },
+        {
+          "id": "stream-k-trough",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "tiled-floor",
+      "kit": "long-arms",
+      "roomId": "prep-matrices-search-a-2d-matrix-ii",
+      "outputName": "tiled-floor__long-arms__prep-matrices-search-a-2d-matrix-ii__extended.png",
+      "destination": "problems/tiled-floor/long-arms/prep-matrices-search-a-2d-matrix-ii/variants/room-extended.png",
+      "parentImage": "problems/tiled-floor/long-arms/prep-matrices-search-a-2d-matrix-ii/room.png",
+      "parentSha256": "9ee591d57c3fa69d420ed906e5baf70f3157f50e66f9cdb9a5cedfa407eb4a02",
+      "sourcePrompt": "problems/tiled-floor/long-arms/prep-matrices-search-a-2d-matrix-ii/prompt.md",
+      "references": [
+        {
+          "id": "parent-prep-matrices-search-a-2d-matrix-ii",
+          "category": "parents"
+        },
+        {
+          "id": "tiled-floor",
+          "category": "settings"
+        },
+        {
+          "id": "long-arms",
+          "category": "beacons"
+        },
+        {
+          "id": "tya",
+          "category": "characters"
+        },
+        {
+          "id": "bruno",
+          "category": "characters"
+        },
+        {
+          "id": "checker-chip-state",
+          "category": "props"
+        },
+        {
+          "id": "skirting-bounds",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "tiled-floor",
+      "kit": "long-arms",
+      "roomId": "sorted-matrix-search-core",
+      "outputName": "tiled-floor__long-arms__sorted-matrix-search-core__extended.png",
+      "destination": "problems/tiled-floor/long-arms/sorted-matrix-search-core/variants/room-extended.png",
+      "parentImage": "problems/tiled-floor/long-arms/sorted-matrix-search-core/room.png",
+      "parentSha256": "ab1c4983ef26fe7001c82b69d4c3126ded92d4aba6c2764ea58a1de75c82c1c3",
+      "sourcePrompt": "problems/tiled-floor/long-arms/sorted-matrix-search-core/prompt.md",
+      "references": [
+        {
+          "id": "parent-sorted-matrix-search-core",
+          "category": "parents"
+        },
+        {
+          "id": "tiled-floor",
+          "category": "settings"
+        },
+        {
+          "id": "long-arms",
+          "category": "beacons"
+        },
+        {
+          "id": "tya",
+          "category": "characters"
+        },
+        {
+          "id": "ben",
+          "category": "characters"
+        },
+        {
+          "id": "skirting-bounds",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "partition-maze",
+      "kit": "big-head",
+      "roomId": "prep-matrices-longest-increasing-path",
+      "outputName": "partition-maze__big-head__prep-matrices-longest-increasing-path__extended.png",
+      "destination": "problems/partition-maze/big-head/prep-matrices-longest-increasing-path/variants/room-extended.png",
+      "parentImage": "problems/partition-maze/big-head/prep-matrices-longest-increasing-path/room.png",
+      "parentSha256": "38b47649f8d75c1f6117f86a861d03820ed14c47843c66cfd2bcbc671f84677d",
+      "sourcePrompt": "problems/partition-maze/big-head/prep-matrices-longest-increasing-path/prompt.md",
+      "references": [
+        {
+          "id": "parent-prep-matrices-longest-increasing-path",
+          "category": "parents"
+        },
+        {
+          "id": "partition-maze",
+          "category": "settings"
+        },
+        {
+          "id": "big-head",
+          "category": "beacons"
+        },
+        {
+          "id": "tya",
+          "category": "characters"
+        },
+        {
+          "id": "badger",
+          "category": "characters"
+        },
+        {
+          "id": "prof-quest",
+          "category": "characters"
+        },
+        {
+          "id": "skirting-bounds",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "partition-maze",
+      "kit": "big-head",
+      "roomId": "prep-matrices-longest-increasing-path-in-a-matrix",
+      "outputName": "partition-maze__big-head__prep-matrices-longest-increasing-path-in-a-matrix__extended.png",
+      "destination": "problems/partition-maze/big-head/prep-matrices-longest-increasing-path-in-a-matrix/variants/room-extended.png",
+      "parentImage": "problems/partition-maze/big-head/prep-matrices-longest-increasing-path-in-a-matrix/room.png",
+      "parentSha256": "4af74516b54e99d480300ef08e758f5cc0c8ea63cf779eeb3590bb6e9b29ce27",
+      "sourcePrompt": "problems/partition-maze/big-head/prep-matrices-longest-increasing-path-in-a-matrix/prompt.md",
+      "references": [
+        {
+          "id": "parent-prep-matrices-longest-increasing-path-in-a-matrix",
+          "category": "parents"
+        },
+        {
+          "id": "partition-maze",
+          "category": "settings"
+        },
+        {
+          "id": "big-head",
+          "category": "beacons"
+        },
+        {
+          "id": "leo",
+          "category": "characters"
+        },
+        {
+          "id": "badger",
+          "category": "characters"
+        },
+        {
+          "id": "ness",
+          "category": "characters"
+        },
+        {
+          "id": "skirting-bounds",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "tiled-floor",
+      "kit": "magnifying-glass",
+      "roomId": "imp-81-range-sum-query-2d-immutable",
+      "outputName": "tiled-floor__magnifying-glass__imp-81-range-sum-query-2d-immutable__extended.png",
+      "destination": "problems/tiled-floor/magnifying-glass/imp-81-range-sum-query-2d-immutable/variants/room-extended.png",
+      "parentImage": "problems/tiled-floor/magnifying-glass/imp-81-range-sum-query-2d-immutable/room.png",
+      "parentSha256": "549ace5e55f57444c0ab99e9752aec146389164df05a73380fc3f7a4cc0c768d",
+      "sourcePrompt": "problems/tiled-floor/magnifying-glass/imp-81-range-sum-query-2d-immutable/prompt.md",
+      "references": [
+        {
+          "id": "parent-imp-81-range-sum-query-2d-immutable",
+          "category": "parents"
+        },
+        {
+          "id": "tiled-floor",
+          "category": "settings"
+        },
+        {
+          "id": "magnifying-glass",
+          "category": "beacons"
+        },
+        {
+          "id": "prof-quest",
+          "category": "characters"
+        },
+        {
+          "id": "checker-chip-state",
+          "category": "props"
+        },
+        {
+          "id": "skirting-bounds",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "tiled-floor",
+      "kit": "magnifying-glass",
+      "roomId": "prep-matrices-nearest-bikes",
+      "outputName": "tiled-floor__magnifying-glass__prep-matrices-nearest-bikes__extended.png",
+      "destination": "problems/tiled-floor/magnifying-glass/prep-matrices-nearest-bikes/variants/room-extended.png",
+      "parentImage": "problems/tiled-floor/magnifying-glass/prep-matrices-nearest-bikes/room.png",
+      "parentSha256": "798a218c1bfc608c81124f6b184c32d4d5f748c920df315829ede425b793b909",
+      "sourcePrompt": "problems/tiled-floor/magnifying-glass/prep-matrices-nearest-bikes/prompt.md",
+      "references": [
+        {
+          "id": "parent-prep-matrices-nearest-bikes",
+          "category": "parents"
+        },
+        {
+          "id": "tiled-floor",
+          "category": "settings"
+        },
+        {
+          "id": "magnifying-glass",
+          "category": "beacons"
+        },
+        {
+          "id": "prof-quest",
+          "category": "characters"
+        },
+        {
+          "id": "leo",
+          "category": "characters"
+        },
+        {
+          "id": "checker-chip-state",
+          "category": "props"
+        },
+        {
+          "id": "skirting-bounds",
+          "category": "props"
+        },
+        {
+          "id": "high-water-peg",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "key-cabinet",
+      "kit": "badger",
+      "roomId": "imp-30-decode-numbers",
+      "outputName": "key-cabinet__badger__imp-30-decode-numbers__extended.png",
+      "destination": "problems/key-cabinet/badger/imp-30-decode-numbers/variants/room-extended.png",
+      "parentImage": "problems/key-cabinet/badger/imp-30-decode-numbers/room.png",
+      "parentSha256": "2854c88a6308f30924abb3460791438ed4e6dcd35f20b01f9c34775089bcc252",
+      "sourcePrompt": "problems/key-cabinet/badger/imp-30-decode-numbers/prompt.md",
+      "references": [
+        {
+          "id": "parent-imp-30-decode-numbers",
+          "category": "parents"
+        },
+        {
+          "id": "key-cabinet",
+          "category": "settings"
+        },
+        {
+          "id": "badger",
+          "category": "characters"
+        },
+        {
+          "id": "buffer",
+          "category": "characters"
+        },
+        {
+          "id": "tya",
+          "category": "characters"
+        },
+        {
+          "id": "map-bare-tag-vs-keyed-tag",
+          "category": "props"
+        },
+        {
+          "id": "output-bench",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "key-cabinet",
+      "kit": "badger",
+      "roomId": "imp-42-cartesian-product-of-multiple-arrays",
+      "outputName": "key-cabinet__badger__imp-42-cartesian-product-of-multiple-arrays__extended.png",
+      "destination": "problems/key-cabinet/badger/imp-42-cartesian-product-of-multiple-arrays/variants/room-extended.png",
+      "parentImage": "problems/key-cabinet/badger/imp-42-cartesian-product-of-multiple-arrays/room.png",
+      "parentSha256": "c4d2c8357f737b7f771149d756de481a2a93323755d10d58377e9f025cce8f26",
+      "sourcePrompt": "problems/key-cabinet/badger/imp-42-cartesian-product-of-multiple-arrays/prompt.md",
+      "references": [
+        {
+          "id": "parent-imp-42-cartesian-product-of-multiple-arrays",
+          "category": "parents"
+        },
+        {
+          "id": "key-cabinet",
+          "category": "settings"
+        },
+        {
+          "id": "badger",
+          "category": "characters"
+        },
+        {
+          "id": "bruno",
+          "category": "characters"
+        },
+        {
+          "id": "map-bare-tag-vs-keyed-tag",
+          "category": "props"
+        },
+        {
+          "id": "bare-hook",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "compositor-bench",
+      "kit": "gigabyte",
+      "roomId": "imp-10-word-ladder",
+      "outputName": "compositor-bench__gigabyte__imp-10-word-ladder__extended.png",
+      "destination": "problems/compositor-bench/gigabyte/imp-10-word-ladder/variants/room-extended.png",
+      "parentImage": "problems/compositor-bench/gigabyte/imp-10-word-ladder/room.png",
+      "parentSha256": "dc23b10a848343536188f66ec13e79da7003dfe5ddfd0f1227b6520c8eb55805",
+      "sourcePrompt": "problems/compositor-bench/gigabyte/imp-10-word-ladder/prompt.md",
+      "references": [
+        {
+          "id": "parent-imp-10-word-ladder",
+          "category": "parents"
+        },
+        {
+          "id": "compositor-bench",
+          "category": "settings"
+        },
+        {
+          "id": "gigabyte",
+          "category": "characters"
+        },
+        {
+          "id": "buffer",
+          "category": "characters"
+        },
+        {
+          "id": "prof-quest",
+          "category": "characters"
+        },
+        {
+          "id": "bare-hook",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "compositor-bench",
+      "kit": "gigabyte",
+      "roomId": "imp-3-remove-invalid-parentheses",
+      "outputName": "compositor-bench__gigabyte__imp-3-remove-invalid-parentheses__extended.png",
+      "destination": "problems/compositor-bench/gigabyte/imp-3-remove-invalid-parentheses/variants/room-extended.png",
+      "parentImage": "problems/compositor-bench/gigabyte/imp-3-remove-invalid-parentheses/room.png",
+      "parentSha256": "aa1eafffbc997b98fa69634f249282a9803fcbc73e003147f2983ec20d159830",
+      "sourcePrompt": "problems/compositor-bench/gigabyte/imp-3-remove-invalid-parentheses/prompt.md",
+      "references": [
+        {
+          "id": "parent-imp-3-remove-invalid-parentheses",
+          "category": "parents"
+        },
+        {
+          "id": "compositor-bench",
+          "category": "settings"
+        },
+        {
+          "id": "gigabyte",
+          "category": "characters"
+        },
+        {
+          "id": "buffer",
+          "category": "characters"
+        },
+        {
+          "id": "leo",
+          "category": "characters"
+        },
+        {
+          "id": "output-bench",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    }
+  ]
+}

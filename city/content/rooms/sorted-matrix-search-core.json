@@ -1,0 +1,53 @@
+{
+  "id": "sorted-matrix-search-core",
+  "setting": "tiled-floor",
+  "kit": "long-arms",
+  "settingLine": "Sorted matrix staircase with four visited cells and the found coordinate.",
+  "anchor": {
+    "owner": null,
+    "beacon": "long-arms",
+    "performer": null,
+    "action": "Compare the key against one current cell and discard a row or column.",
+    "face": "Focused on the active worked-example state, with hands and gaze directed toward the next verified step."
+  },
+  "support": [],
+  "cast": [
+    "tya",
+    "ben"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "Start top right at 11, move down to 22, down to 30, then left to 29 at zero-based coordinate (2,2).",
+  "modifiers": [],
+  "props": [],
+  "turn": "Each step deletes a line.",
+  "oddity": "The two downward decisions and final left decision find 29 without inspecting unrelated cells.",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "medium",
+    "light": "Warm room light with the input, active state, and output legible at thumbnail scale.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(m+n)"
+  },
+  "trap": "Binary-search every row — a log factor the corner start never needed, since one comparison there deletes a whole line.",
+  "probe": {
+    "room": "Sorted matrix staircase with four visited cells and the found coordinate.",
+    "who": "Compare the key against one current cell and discard a row or column.",
+    "impossible": "The two downward decisions and final left decision find 29 without inspecting unrelated cells.",
+    "means": "from the top right, move down on a smaller value and left on a larger value"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/tiled-floor/long-arms/sorted-matrix-search-core/variants/room-extended.png",
+      "sha256": "a6c6812e428df290f4806677f2c079b5e6becf0007a4eba7a9f351a23cd94b33",
+      "bytes": 2809731,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/matrices/search-a-sorted-matrix/extended.0483a61688e0.webp",
+      "optimizedSha256": "0483a61688e02d91fcfa2156291fe50645e4a3d76da48ef095d6bd968d61a8d3"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "id": "prep-trees-convert-binary-tree-to-doubly",
+  "setting": "chain-workshop",
+  "kit": "re-link",
+  "settingLine": "Tiled chain workshop with exact five-node tree and linear five-node list boards.",
+  "anchor": {
+    "owner": null,
+    "beacon": "re-link",
+    "performer": "leo",
+    "action": "Leo clips the inorder sequence 4,3,5,1,2 into a linear doubly linked list.",
+    "face": "Live-link calm — brows level, lids relaxed, closed-mouth smile, both hands steady on the live link, unhurried shoulders."
+  },
+  "support": [
+    {
+      "owner": "badger",
+      "beacon": null,
+      "performer": null,
+      "doing": "tunnelling down the nested stair unit's flights, pickaxe mid-swing into the left flight's tread, the finished flights behind him trenched dark",
+      "face": "Determination — brows down and in, lids narrowed, lower lip over a set jaw, head low, weight on the front paw"
+    }
+  ],
+  "cast": [
+    "leo",
+    "dex"
+  ],
+  "witness": {
+    "human": "dex",
+    "doing": "one pace in on the side wall by the hook row, coat sleeves pushed back",
+    "face": "Sly delight — crooked grin, chin down, eyes up at the vanishing stair, one hand half-raised toward the warm new link"
+  },
+  "null_marker": null,
+  "data": "Tree [1,3,2,4,5] → NIL←4⇄3⇄5⇄1⇄2→NIL.",
+  "modifiers": [],
+  "props": [],
+  "turn": "The in-order walk sets order.",
+  "oddity": "The stair landing Badger leaves vanishes, and a new link is already hanging warm on the hook beside Leo, still un-clipped.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "subtle",
+    "light": "warm even wash off the white tile, air still, sleeves rolled",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "Read the values into an array and build the chain afterwards — the in-order visit already gives prev exactly when you need it.",
+  "probe": {
+    "room": "chain workshop with five-node tree and linear list board",
+    "who": "a boy clipping each new link onto the live end while a miner badger tunnels the stair unit",
+    "impossible": "the tree nodes becoming a linear chain 4⇄3⇄5⇄1⇄2 with NIL at both terminal pointers",
+    "means": "in-order DFS; make a node for each visit and clip prev to cur both ways; keep the first as head"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/chain-workshop/re-link/prep-trees-convert-binary-tree-to-doubly/variants/room-extended.png",
+      "sha256": "de95d6afc23b84e30f84f3e420084ba477cc47daf2eeca55f815f955137334f0",
+      "bytes": 2317437,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/trees/prep-trees-convert-binary-tree-to-doubly/extended.16cef88044f9.webp",
+      "optimizedSha256": "16cef88044f9420f0770ffd5d7f945ae12d63e1981cb1110a0db3cfe166a7098"
+    }
+  ]
+}

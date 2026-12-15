@@ -1,0 +1,80 @@
+{
+  "id": "imp-1-subset-component",
+  "setting": "pantry-run",
+  "kit": "badger",
+  "settingLine": "Pantry bin run whose floor opens into two branching tunnel mouths; a small joined table stands alongside.",
+  "anchor": {
+    "owner": "badger",
+    "beacon": null,
+    "performer": null,
+    "action": "Halfway into the left tunnel mouth, pickaxe mid-swing, a floor basket at the finished branch end, the right mouth still open.",
+    "face": "Determination — brows down and in, lids narrowed, lower lip over a set jaw, head low, shoulders driving, headlamp on the branch."
+  },
+  "support": [
+    {
+      "owner": null,
+      "beacon": "family-table",
+      "performer": "bruno",
+      "doing": "one hand flat on each of two small tables, pushing them into one at the seam, the head chair at its end",
+      "face": "Joining joy — brows soft, eyes open, closed-mouth smile, chin up, arms wide over the joined tables, weight centred"
+    }
+  ],
+  "cast": [
+    "bruno",
+    "tya"
+  ],
+  "witness": {
+    "human": "tya",
+    "doing": "at the bin run's near end, looking from jars 2, 5, and 9 to the two include/exclude tunnel mouths",
+    "face": "Shock — O-mouth, round eyes, brows shot up, hands clasped at her chest, body turned toward the twin tunnel mouths"
+  },
+  "null_marker": null,
+  "data": "Room data d=[2,5,9]: jar 2 has bit 1 only (0010), jar 5 has bits 0 and 2 (0101), jar 9 has bits 0 and 3 (1001). For subsets of [5,9], component counts are {}→64, {5}→63, {9}→63, {5,9}→62, totaling 252. Including or excluding singleton-bit 2 doubles this to 504.",
+  "modifiers": [],
+  "props": [
+    {
+      "id": "open-lids-behind",
+      "where": "bins behind the tunnel mouths have their hinged lids flipped up; the bins ahead of them stay lidded"
+    }
+  ],
+  "turn": "include or exclude, then union",
+  "oddity": "Both of Badger's tunnel mouths show the same pantry beyond — one bin dark in one, lit in the other.",
+  "tone": {
+    "register": "hushed wonder",
+    "intensity": "theatrical",
+    "light": "Cool dimness; the lit bin inside the right tunnel mouth is the room's only source, the air dead still.",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(2ⁿ · 64²)"
+  },
+  "trap": "Enumerating subsets of every value, including the ones with fewer than two set bits that can join nothing.",
+  "probe": {
+    "room": "the pantry bin run whose floor opens into two branching tunnels",
+    "who": "a miner badger in one branching tunnel, a big man pushing two tables into one beside the run",
+    "impossible": "both tunnel mouths showing the same pantry, one bin dark in one view and lit in the other",
+    "means": "subset branches for 5 and 9 give 64+63+63+62=252; choosing or omitting 2 does not change unions, so the answer is 504"
+  },
+  "images": [
+    {
+      "role": "parent",
+      "roomId": "problem",
+      "sourcePath": "art/rooms/problems/pantry-run/badger/imp-1-subset-component/room.png",
+      "sha256": "44357066fc05a512ef20fa867310dad40c420ff530a7273b9dab5393ba4ec7d1",
+      "bytes": 1454375,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/graphs/imp-1-subset-component.3c3830974ae1.webp",
+      "optimizedSha256": "3c3830974ae1754c89a4deaf35c9dfe832761ec04decfa897f146373560084f5"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/pantry-run/badger/imp-1-subset-component/variants/room-extended.png",
+      "sha256": "dd6a2a2072ac4b5681a7f9565a2169efaae7be246a02a670a30946233038e81d",
+      "bytes": 1483828,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/graphs/imp-1-subset-component/extended.07e9bf83a4a4.webp",
+      "optimizedSha256": "07e9bf83a4a4cfbe6156e9c05db8aac2103cc029c1a4e93b130953b8b1794620"
+    }
+  ]
+}

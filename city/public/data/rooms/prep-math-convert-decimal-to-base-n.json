@@ -1,0 +1,57 @@
+{
+  "id": "prep-math-convert-decimal-to-base-n",
+  "setting": "pantry-run",
+  "kit": "magnifying-glass",
+  "settingLine": "A brick pantry workshop holds a base-conversion board, a divide-by-two wheel, and four digit tiles.",
+  "anchor": {
+    "owner": null,
+    "beacon": "magnifying-glass",
+    "performer": "prof-quest",
+    "action": "Quest inspects the four output bits through a magnifier while the conversion wheel stands beside the board.",
+    "face": "Scholarly fascination broken: lids wide, mouth open, goggles pushed up, head craned over the chip halving in his own hand."
+  },
+  "support": [],
+  "cast": [
+    "prof-quest"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "The board shows 13 (base 10) to 1101 (base 2); the digit tiles are 1, 1, 0, 1.",
+  "modifiers": [
+    {
+      "name": "reversal",
+      "where": "the finished tray of chips stands turned end-for-end on the nearer shelf, ready to be read"
+    }
+  ],
+  "props": [],
+  "turn": "each remainder is one digit",
+  "oddity": "The number chip in his hand halves itself every time he looks through the lens, shedding its remainder into the next bin with no hand touching it.",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "subtle",
+    "light": "One cellar lamp pooled on the open bin, brick receding into dark either side; cold, still air.",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(log n)"
+  },
+  "trap": "Emit the remainders in the order they fall — the answer comes out backwards.",
+  "probe": {
+    "room": "a brick pantry workshop with one conversion board and digit tiles",
+    "who": "a white-haired explorer with a lens over the newest chip",
+    "impossible": "four remainder tiles turning into the reversed binary answer 1101",
+    "means": "while n is non-zero take digits[n % base], divide n by base, and reverse the collected run at the end"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/pantry-run/magnifying-glass/prep-math-convert-decimal-to-base-n/variants/room-extended.png",
+      "sha256": "05ddbb5e5d0d5607357d0ef350e4285465bad899487571748ce98532345d538c",
+      "bytes": 2809297,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/math/convert-base/extended.063ead336d6c.webp",
+      "optimizedSha256": "063ead336d6c627c917c596ccbb4195be5647030226db8083c2dc255d03d46c7"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "id": "prep-matrices-print-matrix-in-spiral-order",
+  "setting": "tiled-floor",
+  "kit": "tile-march",
+  "settingLine": "Nine-tile floor with clockwise perimeter arrows and a center finish.",
+  "anchor": {
+    "owner": null,
+    "beacon": "tile-march",
+    "performer": null,
+    "action": "Peel the top, right, bottom, and left boundaries, then take the center.",
+    "face": "Focused on the active worked-example state, with hands and gaze directed toward the next verified step."
+  },
+  "support": [],
+  "cast": [
+    "link",
+    "ben"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "Rows are 1 2 3 / 4 5 6 / 7 8 9. The clockwise spiral visits 1,2,3,6,9,8,7,4,5.",
+  "modifiers": [],
+  "props": [],
+  "turn": "Peel a ring, shrink bounds.",
+  "oddity": "The perimeter wraps once around the single remaining center tile 5.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "subtle",
+    "light": "Warm room light with the input, active state, and output legible at thumbnail scale.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(m·n)"
+  },
+  "trap": "Recurse on the inner submatrix with a fresh copy each lap — four indices peel it in place.",
+  "probe": {
+    "room": "Nine-tile floor with clockwise perimeter arrows and a center finish.",
+    "who": "Peel the top, right, bottom, and left boundaries, then take the center.",
+    "impossible": "The perimeter wraps once around the single remaining center tile 5.",
+    "means": "shrink four bounds after each directed edge of the spiral"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/tiled-floor/tile-march/prep-matrices-print-matrix-in-spiral-order/variants/room-extended.png",
+      "sha256": "5e5f9469f4f91d40e5514e7ef3c5c03152168234100c3b452d0086aa809043a4",
+      "bytes": 2825801,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/matrices/print-matrix-in-spiral-order/extended.d2b70e1f8043.webp",
+      "optimizedSha256": "d2b70e1f8043f01663cf577f09741d943bb63d9e38acd4c117af88005db90a2e"
+    }
+  ]
+}

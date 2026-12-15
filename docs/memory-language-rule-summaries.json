@@ -1,0 +1,141 @@
+{
+  "version": "v2.19",
+  "sections": [
+    {
+      "id": "1",
+      "summary": "Build a walkable, wordless room whose anchor names one technique at a glance; show each pictured event's supported side effect without losing code evidence or exceeding the density budget."
+    },
+    {
+      "id": "2",
+      "summary": "Build one room sentence around one action: structure, anchor, data, supported event effects, difficulty stripes, oddity, tone and runtime danger, with only the permitted support and optional cues."
+    },
+    {
+      "id": "3",
+      "summary": "Owners and beacons identify techniques, modifiers show helper steps, and inference cues add supported consequences; cast humans for expression and fit, never for algorithm meaning."
+    },
+    {
+      "id": "3-1",
+      "summary": "Include every owner required by the reference solution: Badger for DFS, Gigabyte for BFS, Buffer for strings, and Mr. Null only for an invalid choice, never as anchor."
+    },
+    {
+      "id": "3-2",
+      "summary": "Use each beacon with its fixed meaning, complete prop signature and required body recipe; preserve its distinctive silhouette and never borrow another beacon’s props."
+    },
+    {
+      "id": "3-3",
+      "summary": "Stage helper steps through their prescribed natural cues beneath the main action; a modifier becomes the anchor only when that helper step is the whole solution."
+    },
+    {
+      "id": "3-4",
+      "summary": "Cast the nine canonical humans by emotion, physical fit and variety; preserve their identities, use only permitted transformations, and avoid repeating the starring human in adjacent rooms."
+    },
+    {
+      "id": "3-5",
+      "summary": "Apply the binding pairings and bans before composing: each combination must express its prescribed relationship, preserve its members’ meanings, and obey anchor, support and marker roles."
+    },
+    {
+      "id": "3-6",
+      "summary": "Paste the canonical owner, cast and beacon appearance blocks verbatim, then supply action and face directions separately; costume text and human identity never encode the technique."
+    },
+    {
+      "id": "3-7",
+      "summary": "Use at most one inference relationship supported by the reference code, with visible proof, no more than two deductions, one consequence, and enough evidence to reject its nearest alternative."
+    },
+    {
+      "id": "3a",
+      "summary": "Show recursion as exposed, meshed gears in a real machine: repeated smaller work, visible call branching, one call-or-return instant, and solid smallest gears stamped 1."
+    },
+    {
+      "id": "3b",
+      "summary": "Use exactly one primary light source, normally beside the doorway; preserve the documented tone exceptions and the narrowly defined state, oddity and shortest-path light meanings."
+    },
+    {
+      "id": "4",
+      "summary": "Choose the anchor from the reference solution’s driving idea using the stated precedence rules; retain every fired owner or beacon, and use fallbacks only where their conditions hold."
+    },
+    {
+      "id": "5",
+      "summary": "Let the invariant-carrying structure define the room; place secondary structures as reachable furniture physically connected to the anchor’s action, never as a separate room."
+    },
+    {
+      "id": "implementation-props",
+      "summary": "Use the prescribed ordinary props to show structural boundaries, flags, temporary values and loop state; each prop must express one code idea beneath the main action."
+    },
+    {
+      "id": "5a",
+      "summary": "Keep every mandated analogy wherever its technique appears—in rooms, specifications, teaching and narration—so the same technique always retrieves the same figure."
+    },
+    {
+      "id": "topological-sort",
+      "summary": "Represent topological sorting as building a bicycle from the ground up, with visible prerequisites; preserve the canonical phrasing and the distinct Kahn and DFS bindings."
+    },
+    {
+      "id": "5b",
+      "summary": "Place rooms on a continuous, stable route: course as wing, topic as floor, problem as door; freeze each address and append new doors without renumbering old ones."
+    },
+    {
+      "id": "6",
+      "summary": "Stage valid example data as clear, countable physical objects; use canonical people only where allowed, preserve script-free meaning, and show absence through the structure’s own empty slot."
+    },
+    {
+      "id": "7",
+      "summary": "Encode difficulty only through the neutral rug’s countable border stripes: one for Easy, two for Medium, three for Hard; keep a full stripe band visible."
+    },
+    {
+      "id": "7a",
+      "summary": "Map the verified reference solution’s exact time bound to one environmental danger signature; retain input variables, expected or amortized qualifications, and assumptions instead of guessing from difficulty."
+    },
+    {
+      "id": "8",
+      "summary": "Give the room exactly one problem-specific impossible turn, entangled with the anchor and recoverable as code; fixed technique distortions do not count as extra oddities."
+    },
+    {
+      "id": "8a",
+      "summary": "Assign each face its proper job—working, algorithm state or reaction—and give the room one coherent tone. Event effects show a participant's verified state without adding an oddity reaction."
+    },
+    {
+      "id": "faces",
+      "summary": "Give each visible character one legible whole-body expression and normally one oddity-directed reaction per room; preserve state faces, fixed owner rules and explicitly justified at-cap exemptions."
+    },
+    {
+      "id": "tone",
+      "summary": "Choose one of five emotional registers at a stated intensity, carried mainly by the single key light and air; preserve canonical costumes, surfaces and difficulty stripes."
+    },
+    {
+      "id": "8b",
+      "summary": "Use the optional boarded trap door sparingly for a canonical wrong approach. Small Destiny peeks from behind it, while a dim physical clue in the recess makes the trap inferable without obscuring the target, input or main action."
+    },
+    {
+      "id": "9",
+      "summary": "Frame one action in deep focus from the doorway, with a walkable foreground, middle ground and far plane. Show its past and next states and add two small lived-in textures, one beside an important value or action, without obscuring the teaching cues. Keep every cue readable at thumbnail size and respect the explicit mirroring exception."
+    },
+    {
+      "id": "10",
+      "summary": "Encode the reference solution and verified example through the prescribed steps; record supported event effects with trace evidence and counterfactual status alongside the room spec, address, runtime and recall answers."
+    },
+    {
+      "id": "11",
+      "summary": "Use worked examples to learn how the rules combine, then verify their implementation and runtime assumptions against the selected reference before producing a problem-specific room."
+    },
+    {
+      "id": "12",
+      "summary": "Assemble prompts in the prescribed order with verbatim style and appearance blocks; keep supported event effects, face contrasts and complete code evidence within the word budget."
+    },
+    {
+      "id": "13",
+      "summary": "Ship only after visual, technical, event-effect, inference and retrieval checks pass; depicted events must have truthful visible causes while the target, input and code remain legible."
+    },
+    {
+      "id": "14",
+      "summary": "Use roster decisions and legacy mappings to interpret older material; preserve current ownership, reserved meanings and documented boundaries instead of reviving obsolete human-to-technique associations."
+    },
+    {
+      "id": "15",
+      "summary": "Practice cue, attempt, reveal, repair: recall the room, anchor, oddity and code meaning before seeing the plate; use gradual hints and repair confusing rooms."
+    },
+    {
+      "id": "amendment-log",
+      "summary": "Trace every room to its grammar version; change the standard through an explicit dated version amendment, and distinguish legacy artwork from the rules governing new rooms."
+    }
+  ]
+}

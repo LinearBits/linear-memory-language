@@ -1,0 +1,70 @@
+{
+  "id": "prep-trees-vertical-order-traversal-of-a-binary-tree",
+  "setting": "stairwell-landing",
+  "kit": "gigabyte",
+  "settingLine": "Bright stairwell with a five-node vertical traversal board and four output columns.",
+  "anchor": {
+    "owner": "gigabyte",
+    "beacon": null,
+    "performer": null,
+    "action": "Gigabyte points across the columns from 9 through 7, grouping 3 with 15.",
+    "face": "Hunger-joy — mouth wide open in a grin, eyes crescent, belly forward, claws spread at the landing, rings spreading."
+  },
+  "support": [
+    {
+      "owner": null,
+      "beacon": null,
+      "performer": "prof-quest",
+      "doing": "at full height on the middle landing, boot on the first tread, palm flat on the rail, facing up the well — the room's depth unit",
+      "face": "Measuring stillness — chin lifted, spine straight, mouth closed, gaze running up the well, palm flat on the rail"
+    }
+  ],
+  "cast": [
+    "prof-quest",
+    "link"
+  ],
+  "witness": {
+    "human": "link",
+    "doing": "one pace in on the side wall beneath the tray rack, chains clipped at his belt, both hands off the work",
+    "face": "Wince — shoulders up, teeth showing, head turned to the re-stacking tray, flinching lean-back from the rattling rack"
+  },
+  "null_marker": null,
+  "data": "Tree [3,9,20,null,null,15,7] produces columns [9], [3,15], [20], [7].",
+  "modifiers": [
+    {
+      "name": "sorting",
+      "where": "each tray's pebbles graded shallow-row first and ties by size — the comparator readable in the grading itself"
+    }
+  ],
+  "props": [],
+  "turn": "Same column: row, then value.",
+  "oddity": "Every time his ring passes, the zero tray's pebbles re-stack themselves — deeper ones sliding under shallower, ties settling by size.",
+  "tone": {
+    "register": "comic chaos",
+    "intensity": "theatrical",
+    "light": "hard bright light from the well head, the tray rack rattling, dust kicked up around it",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n log n)"
+  },
+  "trap": "Trust the queue's order inside a column — two nodes can share a cell and still need a tiebreak.",
+  "probe": {
+    "room": "bright stairwell with a five-node vertical column board",
+    "who": "a teal lizard mid-landing with rings in the floor, an explorer measuring the well, a boy flinching under the rack",
+    "impossible": "values at different depths stack in the same column before output is read left to right",
+    "means": "BFS carrying (row, col); group by col; sort each column by row then by value; emit min..max"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/stairwell-landing/gigabyte/prep-trees-vertical-order-traversal-of-a-binary-tree/variants/room-extended.png",
+      "sha256": "e9034aa0931701a9bcbced219ac11d1ecc4cfcdee9ee57cc5ee7815c78b9357f",
+      "bytes": 2375263,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/trees/prep-trees-vertical-order-traversal-of-a-binary-tree/extended.dfd4c453bd4a.webp",
+      "optimizedSha256": "dfd4c453bd4a0880cd82a8ab79fedc1481c6ec53626ef407c69383313181a33c"
+    }
+  ]
+}

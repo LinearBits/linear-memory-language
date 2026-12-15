@@ -1,0 +1,104 @@
+/*
+ * Memory-room chip: always a compact icon control. Lucide defaults to 24×24
+ * with no enclosing size, so an unstyled button paints a loose brain + lock
+ * on the page — problem and lesson mastheads are where that leak shows first.
+ */
+
+.problem-memory-room-button {
+  position: relative;
+  display: inline-flex;
+  width: 1.55rem;
+  height: 1.55rem;
+  min-width: 1.55rem;
+  min-height: 1.55rem;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  padding: 0;
+  isolation: isolate;
+  border: none;
+  border-radius: 0.45rem;
+  color: var(--ink2, var(--text-2));
+  background: color-mix(in srgb, var(--ink3, var(--text-3)) 14%, var(--panel, var(--surface)));
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.problem-memory-room-button:hover,
+.problem-memory-room-button[aria-expanded='true'] {
+  color: var(--ink, var(--text));
+  background: color-mix(in srgb, var(--accent) 20%, var(--panel, var(--surface)));
+}
+
+.problem-memory-room-button__brain,
+.problem-memory-room-button__lock {
+  display: block;
+  width: 1.05rem;
+  height: 1.05rem;
+  flex: 0 0 auto;
+}
+
+.problem-memory-room-button--locked .problem-memory-room-button__lock {
+  position: absolute;
+  right: -0.12rem;
+  bottom: -0.12rem;
+  z-index: 1;
+  width: 0.7rem;
+  height: 0.7rem;
+  pointer-events: none;
+}
+
+/* The frame shown while a room's payload is on its way, or after it failed. */
+.problem-memory-room__pending-title {
+  margin: 0;
+  font-size: var(--fs-md, 1rem);
+  font-weight: 600;
+}
+.problem-memory-room__pending {
+  display: grid;
+  gap: 0.75rem;
+  place-items: center;
+  min-height: 12rem;
+  padding: 1.5rem;
+  color: var(--ink3);
+  font-size: var(--fs-sm, 0.875rem);
+  text-align: center;
+}
+.problem-memory-room__pending p {
+  margin: 0;
+}
+
+.problem-memory-room__pending-glyph {
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0.6rem;
+  border: 1px solid color-mix(in srgb, var(--accent, #5ee09a) 40%, transparent);
+  border-radius: 0.9rem;
+  background: color-mix(in srgb, var(--accent, #5ee09a) 12%, transparent);
+  color: var(--accent, #5ee09a);
+}
+
+.problem-memory-room__pending[role='status'] .problem-memory-room__pending-glyph {
+  animation: problem-memory-room-pending-glow 1.6s ease-in-out infinite;
+}
+
+@keyframes problem-memory-room-pending-glow {
+  50% {
+    box-shadow: 0 0 0 0.5rem color-mix(in srgb, var(--accent, #5ee09a) 10%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .problem-memory-room__pending[role='status'] .problem-memory-room__pending-glyph {
+    animation: none;
+  }
+}
+
+.problem-memory-room__pending button {
+  border: 1px solid var(--edge);
+  border-radius: 0.5rem;
+  padding: 0.375rem 0.75rem;
+  color: var(--ink);
+  background: var(--panel);
+}

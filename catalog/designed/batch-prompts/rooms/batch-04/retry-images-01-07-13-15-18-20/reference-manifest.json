@@ -1,0 +1,142 @@
+{
+  "references": [
+    {
+      "uploadOrder": 1,
+      "id": "map-bare-tag-vs-keyed-tag",
+      "filename": "map-bare-tag-vs-keyed-tag.png",
+      "category": "props"
+    },
+    {
+      "uploadOrder": 2,
+      "id": "compositor-bench",
+      "filename": "compositor-bench.png",
+      "category": "settings"
+    },
+    {
+      "uploadOrder": 3,
+      "id": "buffer",
+      "filename": "buffer.png",
+      "category": "characters"
+    },
+    {
+      "uploadOrder": 4,
+      "id": "tya",
+      "filename": "tya.png",
+      "category": "characters"
+    },
+    {
+      "uploadOrder": 5,
+      "id": "difficulty-rug",
+      "filename": "difficulty-rug.png",
+      "category": "channels"
+    },
+    {
+      "uploadOrder": 6,
+      "id": "climb-picture",
+      "filename": "climb-picture.png",
+      "category": "channels"
+    },
+    {
+      "uploadOrder": 7,
+      "id": "trap-door",
+      "filename": "trap-door.png",
+      "category": "channels"
+    },
+    {
+      "uploadOrder": 8,
+      "id": "workshop-bench",
+      "filename": "workshop-bench.png",
+      "category": "settings"
+    },
+    {
+      "uploadOrder": 9,
+      "id": "open-machine",
+      "filename": "open-machine.png",
+      "category": "beacons"
+    },
+    {
+      "uploadOrder": 10,
+      "id": "prof-quest",
+      "filename": "prof-quest.png",
+      "category": "characters"
+    },
+    {
+      "uploadOrder": 11,
+      "id": "bench-slot-lever-lip",
+      "filename": "bench-slot-lever-lip.png",
+      "category": "props"
+    },
+    {
+      "uploadOrder": 12,
+      "id": "h",
+      "filename": "h.png",
+      "category": "characters"
+    },
+    {
+      "uploadOrder": 13,
+      "id": "null-doorway",
+      "filename": "null-doorway.png",
+      "category": "beacons"
+    },
+    {
+      "uploadOrder": 14,
+      "id": "bruno",
+      "filename": "bruno.png",
+      "category": "characters"
+    },
+    {
+      "uploadOrder": 15,
+      "id": "mr-null",
+      "filename": "mr-null.png",
+      "category": "characters"
+    },
+    {
+      "uploadOrder": 16,
+      "id": "bare-hook",
+      "filename": "bare-hook.png",
+      "category": "props"
+    },
+    {
+      "uploadOrder": 17,
+      "id": "shelf-rank",
+      "filename": "shelf-rank.png",
+      "category": "beacons"
+    },
+    {
+      "uploadOrder": 18,
+      "id": "ness",
+      "filename": "ness.png",
+      "category": "characters"
+    },
+    {
+      "uploadOrder": 19,
+      "id": "lazy-susan-ring-buffer",
+      "filename": "lazy-susan-ring-buffer.png",
+      "category": "props"
+    },
+    {
+      "uploadOrder": 20,
+      "id": "lashed-pair",
+      "filename": "lashed-pair.png",
+      "category": "props"
+    },
+    {
+      "uploadOrder": 21,
+      "id": "shuffled-deck",
+      "filename": "shuffled-deck.png",
+      "category": "beacons"
+    },
+    {
+      "uploadOrder": 22,
+      "id": "leo",
+      "filename": "leo.png",
+      "category": "characters"
+    },
+    {
+      "uploadOrder": 23,
+      "id": "under-arm-temp",
+      "filename": "under-arm-temp.png",
+      "category": "props"
+    }
+  ]
+}

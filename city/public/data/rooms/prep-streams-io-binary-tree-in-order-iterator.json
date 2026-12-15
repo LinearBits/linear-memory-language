@@ -1,0 +1,56 @@
+{
+  "id": "prep-streams-io-binary-tree-in-order-iterator",
+  "setting": "stairwell-landing",
+  "kit": "badger",
+  "settingLine": "Stairwell landing with a seven-node wooden binary tree, a card stack, and a traversal ribbon.",
+  "anchor": {
+    "owner": "badger",
+    "beacon": null,
+    "performer": null,
+    "action": "Badger points at leftmost node 4 beside the persistent stack while Leo follows the left-root-right traversal.",
+    "face": "Focused on the active worked-example state, with hands and gaze directed toward the next verified step."
+  },
+  "support": [],
+  "cast": [
+    "leo"
+  ],
+  "witness": {
+    "human": "leo",
+    "doing": "Badger points at leftmost node 4 beside the persistent stack while Leo follows the left-root-right traversal.",
+    "face": "Attentive reaction directed toward the checked output."
+  },
+  "null_marker": null,
+  "data": "Tree root 1 has children 2 and 3; 2 has children 4 and 5; 3 has children 6 and 7. The ribbon reads 4,2,5,1,6,3,7.",
+  "modifiers": [],
+  "props": [],
+  "turn": "Stack lefts; pop, then right.",
+  "oddity": "The glowing route returns from each left child to its parent, then visits the right child, until all seven values appear once.",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "medium",
+    "light": "Warm room light with the input, active state, and output legible at thumbnail scale.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(1) amortized"
+  },
+  "trap": "Walk the whole tree into a list in the constructor — O(n) space up front and the iterator stops being lazy.",
+  "probe": {
+    "room": "Stairwell landing with a seven-node wooden binary tree, a card stack, and a traversal ribbon.",
+    "who": "Badger points at leftmost node 4 beside the persistent stack while Leo follows the left-root-right traversal.",
+    "impossible": "The glowing route returns from each left child to its parent, then visits the right child, until all seven values appear once.",
+    "means": "push the left spine, pop the next node, then push the right child's left spine; hasNext() observes the stack without consuming it"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/stairwell-landing/badger/prep-streams-io-binary-tree-in-order-iterator/variants/room-extended.png",
+      "sha256": "ea0987cc1a606390b775e161f847c41f6b8f3517f896a8664d1e8ac51a60e925",
+      "bytes": 2642423,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/streams-io/binary-tree-inorder-iterator/extended.521791a9a2e6.webp",
+      "optimizedSha256": "521791a9a2e6fc299011b3433dbe85bbe7bb4194ffd91295f6fb9de05976527a"
+    }
+  ]
+}

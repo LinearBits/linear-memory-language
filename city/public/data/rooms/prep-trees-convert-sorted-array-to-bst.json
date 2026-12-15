@@ -1,0 +1,66 @@
+{
+  "id": "prep-trees-convert-sorted-array-to-bst",
+  "setting": "stairwell-landing",
+  "kit": "minions",
+  "settingLine": "Warm split stairwell with exact sorted input jars and one balanced BST output board.",
+  "anchor": {
+    "owner": null,
+    "beacon": "minions",
+    "performer": "ben",
+    "action": "Ben selects middle value 0 as root and his helpers build the left and right ranges.",
+    "face": "Wide-eyed surprise — brows shot up, mouth open, chin dropped toward the unfolding jar in his palms, weight rocked back."
+  },
+  "support": [
+    {
+      "owner": null,
+      "beacon": null,
+      "performer": "h",
+      "doing": "the depth-scale body on the lowest landing — full height, boot on the first step, palm on the rail, a flight above his head and one under his feet",
+      "face": "Measuring stillness — chin lifted, gaze running up the well, palm flat on the rail, mouth closed, feet square"
+    }
+  ],
+  "cast": [
+    "ben",
+    "h"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "Sorted array [-10,-3,0,5,9] → BST level order [0,-10,5,null,-3,null,9].",
+  "modifiers": [
+    {
+      "name": "sorting",
+      "where": "the bin run's jars stand in one naturally graded row, smallest at the near end"
+    }
+  ],
+  "props": [],
+  "turn": "The middle becomes the root.",
+  "oddity": "The middle jar lifts itself out of the bin run into Ben's open palms and unfolds there into the landing he is standing on.",
+  "tone": {
+    "register": "warm triumph",
+    "intensity": "medium",
+    "light": "golden hour down the well, dust motes over the graded jars, chins lifted",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "Insert the sorted values one by one into a BST — sorted input degenerates into a single sloping flight.",
+  "probe": {
+    "room": "warm stairwell with five sorted jars and a five-node BST board",
+    "who": "a big kid with palms up at the landing and a half-size copy returning with a basket of treads",
+    "impossible": "the middle jar becoming root while the remaining jars form balanced subtrees",
+    "means": "take the middle element as the root, build the left half and the right half the same way, hang them under it"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/stairwell-landing/minions/prep-trees-convert-sorted-array-to-bst/variants/room-extended.png",
+      "sha256": "710d9ad746650f5ceb02d772ef8f696b8516b081fd1d301564b27f24b75bd189",
+      "bytes": 2768110,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/trees/prep-trees-convert-sorted-array-to-bst/extended.03801c7537f3.webp",
+      "optimizedSha256": "03801c7537f3751e5f233f767babac7cd7c41620afb7fce0c06bc4022f6930cf"
+    }
+  ]
+}

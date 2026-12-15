@@ -1,0 +1,71 @@
+{
+  "id": "imp-0-05-has-path-from-source-to-destination",
+  "setting": "partition-maze",
+  "kit": "gigabyte",
+  "settingLine": "Greenhouse maze of glass panels over a six-node tree graph, with source 0 and flagged destination 5.",
+  "anchor": {
+    "owner": "gigabyte",
+    "beacon": null,
+    "performer": null,
+    "action": "At source 0, sending a green BFS reachability trail through 2 and 4 to flagged destination 5.",
+    "face": "Hunger-joy — mouth wide open in a grin, eyes crescent-happy, belly plate forward, claws spread on the gravel, rings spreading."
+  },
+  "support": [],
+  "cast": [
+    "ben"
+  ],
+  "witness": {
+    "human": "ben",
+    "doing": "beside destination 5 with a pink donut, turning toward its raised green flag",
+    "face": "Wide-eyed surprise — brows shot up, round eyes, mouth open, donut hand frozen, whole body turned to the flag"
+  },
+  "null_marker": null,
+  "data": "Room data: six nodes 0..5 and exactly five undirected edges 0–1, 1–3, 0–2, 2–4, 4–5. Source 0 reaches destination 5 via highlighted path 0→2→4→5; branch 0→1→3 is a dead end. Output is path exists / true.",
+  "modifiers": [
+    {
+      "name": "visited",
+      "where": "the reached 0→2→4→5 route glows green; the separate 0→1→3 branch stays muted"
+    }
+  ],
+  "props": [],
+  "turn": "true the moment it's reached",
+  "oddity": "Destination 5 raises a green flag the instant the 0→2→4→5 trail reaches it, announcing true.",
+  "tone": {
+    "register": "warm triumph",
+    "intensity": "medium",
+    "light": "Golden low sun through the glass panels from beside the door, dust motes lifting off the gravel.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(V+E)"
+  },
+  "trap": "Building the full distance table when the question only asks whether any path exists.",
+  "probe": {
+    "room": "the greenhouse maze of glass panels over a graph plan",
+    "who": "a teal lizard mid-landing at the source, rings running to the far gate",
+    "impossible": "destination 5 raises its green flag as the reachability trail arrives",
+    "means": "BFS from 0 finds 5 through 2 and 4; return true on reaching the destination"
+  },
+  "images": [
+    {
+      "role": "parent",
+      "roomId": "problem",
+      "sourcePath": "art/rooms/problems/partition-maze/gigabyte/imp-0-05-has-path-from-source-to-destination/room.png",
+      "sha256": "a148ac60bf52b6abc1b9b7911104245093c32fece0753ed6a08b2eb8b233a012",
+      "bytes": 1638861,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/graphs/imp-0-05-has-path-from-source-to-destination.a7900da555ce.webp",
+      "optimizedSha256": "a7900da555cefa75842af71b3409f296df24470e14a0ad1e8606812aed88ff02"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/partition-maze/gigabyte/imp-0-05-has-path-from-source-to-destination/variants/room-extended.png",
+      "sha256": "5a6983124d9a4edfa36bcde8b5b730a6f1a9072c50846c7fda234d9e9e313f2a",
+      "bytes": 1710915,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/graphs/imp-0-05-has-path-from-source-to-destination/extended.bbac5333a4c8.webp",
+      "optimizedSha256": "bbac5333a4c86fee79b2a9ee9b5073728ac9ef004e3284310cab3b8e64ff5701"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+# Contributing
+
+Contributions are accepted under the [LinearBits Contributor Assignment Agreement](../CLA.md), which the CLA bot asks you to sign on your first pull request. Code is published under `AGPL-3.0-or-later`, text and prompts under `CC-BY-NC-SA-4.0`, and artwork under `CC-BY-NC-ND-4.0`. By submitting a contribution, you confirm that you own it, or that its source license expressly permits this distribution and adaptation. Add a source, creator, license, and any required attribution for every new visual asset or substantial borrowed text.
+
+Do not submit proprietary problem statements, full reference solutions from another source, private learner data, credentials, rejected artwork, or assets with unclear publication rights. Changes to the room library should update the spec and prompt together. Run `npm run refresh:manifest`, `npm run check:content`, and `npm run build` before proposing a change. The refresh command updates the public gallery, web copies and hashes. New artwork needs a rights review. Run `npm run check:content -- --release` to verify the approved license and inventory. The approval digest is SHA-256 of the sorted lines `<lowercase sha256>  <relative path>`, each terminated by LF. Update the approval only after the owner clears the revised inventory.
+
+The maintainer may request provenance evidence before accepting art or text. Keep that evidence outside public Git history when it contains personal or private data; summarize the permission and attribution in the manifest.

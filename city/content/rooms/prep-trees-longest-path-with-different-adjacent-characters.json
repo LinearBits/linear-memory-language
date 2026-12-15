@@ -1,0 +1,72 @@
+{
+  "id": "prep-trees-longest-path-with-different-adjacent-characters",
+  "setting": "stairwell-landing",
+  "kit": "badger",
+  "settingLine": "Stone stairwell with a six-node indexed letter tree carved into the central wall.",
+  "anchor": {
+    "owner": "badger",
+    "beacon": null,
+    "performer": null,
+    "action": "The miner badger points to the lit a→b→c path while repeated-letter branches are barred.",
+    "face": "Determination — pickaxe mid-swing, brows down and in, lids narrowed, lower lip over set jaw, head low, weight on front paw."
+  },
+  "support": [
+    {
+      "owner": "buffer",
+      "beacon": null,
+      "performer": null,
+      "doing": "Laying the next single-letter tile into a landing niche, a trail of tile footprints along the treads behind him",
+      "face": "Unbothered serenity — half-lidded eyes, tiny closed smile, deliberate hands setting the tile perfectly straight."
+    },
+    {
+      "owner": null,
+      "beacon": null,
+      "performer": "h",
+      "doing": "Standing full height on the landing above, boot on its first step, palm flat on that landing's rail, a flight rising over his head",
+      "face": "Measuring stillness — full height, chin lifted, palm flat on the rail, gaze running up the well, weight even."
+    }
+  ],
+  "cast": [
+    "h",
+    "leo"
+  ],
+  "witness": {
+    "human": "leo",
+    "doing": "Mid-depth beside the crumbling flight's mouth, a spare letter tile in his hands",
+    "face": "Caught thinking — brows up, mouth flattened, finger to chin, head and shoulders tipped toward the crumbling flight, weight rocked back."
+  },
+  "null_marker": null,
+  "data": "parent [-1,0,0,1,1,2], s=abacbe: 0:a children 1:b and 2:a; 1:b children 3:c and 4:b; 2:a child 5:e. Longest valid path has 3 nodes.",
+  "modifiers": [],
+  "props": [],
+  "turn": "same letter breaks the chain",
+  "oddity": "In the next flight over, every tread repeating the letter above it crumbles to sand the moment Badger's trench reaches its mouth.",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "medium",
+    "light": "One pool of Badger's headlamp light in a dim stone well, long shadows climbing the flights.",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "Take the two tallest child returns regardless of letter — a child sharing its parent's character can never join the path.",
+  "probe": {
+    "room": "stone stairwell with a six-node letter tree",
+    "who": "a miner badger trenching one flight down, a tortoise laying letter tiles",
+    "impossible": "the same-letter edges show red barriers while the a-b-c route glows",
+    "means": "DFS post-order; keep the two longest child returns whose letter differs; path through a node is max1 + max2 + 1"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/stairwell-landing/badger/prep-trees-longest-path-with-different-adjacent-characters/variants/room-extended.png",
+      "sha256": "905148ec0f857fd725c9dfa56e848e3b37475587831c8e550644e0987a40a0a3",
+      "bytes": 2434920,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/trees/prep-trees-longest-path-with-different-adjacent-characters/extended.5278d7cb2778.webp",
+      "optimizedSha256": "5278d7cb2778eaa4df98b9b3f9f2977b6952b12d16f9f10b01221ef7df340c61"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "id": "imp-39-different-ways-to-add-parentheses",
+  "setting": "pantry-run",
+  "kit": "minions",
+  "settingLine": "A vaulted cellar pantry: one long bin run down the wall, a wide combining table at the light end.",
+  "anchor": {
+    "owner": null,
+    "beacon": "minions",
+    "performer": "prof-quest",
+    "action": "At the table's centre, arms out at waist height palms up; one half-size Quest returning with a basket, an earlier basket already at his elbow, unsplit jars beyond.",
+    "face": "Flustered scramble — knees bent, arms juggling, mouth open, eyes and goggles turned to the multiplying jars, weight forward."
+  },
+  "support": [
+    {
+      "owner": null,
+      "beacon": "minion-basket",
+      "performer": "prof-quest",
+      "doing": "a half-size Quest mid-stride to the table, a basket of result jars held out in both hands at arm's length",
+      "face": "Laughing return — brows up, eyes crescent, mouth open wide, chin up, basket at arm's length, weight forward."
+    },
+    {
+      "owner": null,
+      "beacon": "big-head",
+      "performer": "tya",
+      "doing": "beside the table, a shelf of small answer jars at her shoulder, one finger resting on an already-full jar for a token run seen before",
+      "face": "Calm already-know-it — brows level, lids half-lowered, small closed smile, head tilted to the full jar, finger resting on it."
+    }
+  ],
+  "cast": [
+    "prof-quest",
+    "tya"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "Expression 2-1-1 has two full groupings: (2-1)-1 = 0 and 2-(1-1) = 2. Return [0,2].",
+  "modifiers": [
+    {
+      "name": "partitioning",
+      "where": "a notched wooden divider standing in the run at the operator where this split was taken"
+    }
+  ],
+  "props": [
+    {
+      "id": "output-bench",
+      "where": "a plain plank surface at the light end holding the finished result jars in arrival order"
+    }
+  ],
+  "turn": "split anywhere, combine both sides",
+  "oddity": "The two split branches recombine the same three operand jars under different grouping, producing separate result jars 0 and 2.",
+  "tone": {
+    "register": "warm triumph",
+    "intensity": "medium",
+    "light": "Golden-hour wash from the light end, dust motes over the combining table, the bin run in warm shadow.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(C_n)"
+  },
+  "trap": "Re-parenthesize from scratch on every path and recompute the same sub-expression again and again.",
+  "probe": {
+    "room": "the cellar pantry with a bin run and a wide combining table",
+    "who": "an explorer with palms up at the table, a half-size copy bringing a basket back, a big-headed girl at a shelf of answer jars",
+    "impossible": "every pair he combines multiplying into a new jar, the baskets refusing to empty",
+    "means": "split at each operator, recurse both sides, combine every left with every right, and memo the token run"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/pantry-run/minions/imp-39-different-ways-to-add-parentheses/variants/room-extended.png",
+      "sha256": "622309293d1a0d5291fa37bcc4da242422a3e3860f18d0b356bc2baeabf948e2",
+      "bytes": 1683124,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/backtracking/different-ways-to-add-parentheses/extended.85b33a1e1bb9.webp",
+      "optimizedSha256": "85b33a1e1bb98655f3d4c3e7d0ea6d871a4a1c5ce054f0b701a4fa6959c5a7f7"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-alternate-visual-cue-v2-6",
+      "sourcePath": "art/rooms/problems/pantry-run/minions/imp-39-different-ways-to-add-parentheses/variants/room-visual-cue-v2.6.png",
+      "sha256": "d6f5a9cf48b4ce51d46cc9bb6dbc8b9e3d7a19c0c2096d01e208f85cd6a9965a",
+      "bytes": 2430430,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/backtracking/different-ways-to-add-parentheses/alternate/visual-cue-v2.6.e975a3b044b8.webp",
+      "optimizedSha256": "e975a3b044b83e75cd74a7a42207342155ce5f35f8383c59909e7c2cb72aa4a2"
+    }
+  ]
+}

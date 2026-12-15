@@ -1,0 +1,53 @@
+{
+  "id": "prep-matrices-rotate-matrix-by-90-degrees",
+  "setting": "tiled-floor",
+  "kit": "chalk-pair",
+  "settingLine": "Paired four-by-four floor grids connected by a clockwise quarter-turn.",
+  "anchor": {
+    "owner": null,
+    "beacon": "chalk-pair",
+    "performer": null,
+    "action": "Transpose then reverse each row, or map (r,c) to (c,n-1-r).",
+    "face": "Focused on the active worked-example state, with hands and gaze directed toward the next verified step."
+  },
+  "support": [],
+  "cast": [
+    "dex",
+    "ben"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "The original rows 1..4 / 5..8 / 9..12 / 13..16 rotate to rows 13,9,5,1 / 14,10,6,2 / 15,11,7,3 / 16,12,8,4.",
+  "modifiers": [],
+  "props": [],
+  "turn": "Each ring turns one quarter.",
+  "oddity": "Sixteen values retain identity while each moves to its exact rotated cell.",
+  "tone": {
+    "register": "warm triumph",
+    "intensity": "medium",
+    "light": "Warm room light with the input, active state, and output legible at thumbnail scale.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(m·n)"
+  },
+  "trap": "Build a whole second grid and copy into it — the four-corner cycle needs only one tile set aside.",
+  "probe": {
+    "room": "Paired four-by-four floor grids connected by a clockwise quarter-turn.",
+    "who": "Transpose then reverse each row, or map (r,c) to (c,n-1-r).",
+    "impossible": "Sixteen values retain identity while each moves to its exact rotated cell.",
+    "means": "apply the clockwise coordinate mapping to every matrix entry"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/tiled-floor/chalk-pair/prep-matrices-rotate-matrix-by-90-degrees/variants/room-extended.png",
+      "sha256": "325e041f2990825a9368700c9c618b309f4b4a3ec6d386faa3b0c1b755fe9e71",
+      "bytes": 2612482,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/matrices/rotate-matrix-by-90-degrees/extended.4e13febc5775.webp",
+      "optimizedSha256": "4e13febc577546d9aedde88dbd93920bea1afe91b2eea2776f210b20174d3542"
+    }
+  ]
+}

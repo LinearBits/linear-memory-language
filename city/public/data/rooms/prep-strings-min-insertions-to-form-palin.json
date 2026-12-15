@@ -1,0 +1,77 @@
+{
+  "id": "prep-strings-min-insertions-to-form-palin",
+  "setting": "compositor-bench",
+  "kit": "big-head",
+  "settingLine": "Low tile room: the rail on the bench, a stepped triangle of small jars on the shelf above, one jar per span.",
+  "anchor": {
+    "owner": null,
+    "beacon": "big-head",
+    "performer": "tya",
+    "action": "Tya, head twice canon, body half height, fingertip on the inner span's jar, other hand holding the current span's jar beneath the two end tiles the Buffers raise.",
+    "face": "Calm already-know-it: brows level and relaxed, lids half-lowered, small closed smile, head tilted toward the inner jar, weight still on both feet."
+  },
+  "support": [
+    {
+      "owner": "buffer",
+      "beacon": null,
+      "performer": null,
+      "doing": "at the span's left end tile m, lifting it toward his twin at the other end",
+      "face": "serene: half-lidded, tiny smile, deliberate hands"
+    },
+    {
+      "owner": "buffer",
+      "beacon": null,
+      "performer": null,
+      "doing": "at the span's right end tile m, lifting it toward his twin; the two tiles identical",
+      "face": "serene: half-lidded, tiny smile, deliberate hands"
+    }
+  ],
+  "cast": [
+    "tya"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "the rail m b a d m; the jar triangle on the shelf, one pebble in each diagonal jar, the inner span's jar holding one, the current jar receiving",
+  "modifiers": [],
+  "props": [],
+  "turn": "matching ends add two inside",
+  "oddity": "The two matching end tiles slide out of the Buffers' grips through the air into Tya's jar, settling on the inner jar's pebbles already inside.",
+  "tone": {
+    "register": "hushed wonder",
+    "intensity": "theatrical",
+    "light": "cool dim room; the lit jar shelf and rail are the single primary source, slow dust, wide stillness",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(n^2)"
+  },
+  "trap": "greedily insert at whichever end mismatches first — it is the LPS length you need, n minus it",
+  "probe": {
+    "room": "a low tile room with a stepped triangle of jars on the shelf above the rail",
+    "who": "a big-headed small girl with a fingertip on an inner jar, two tortoises raising the span's end tiles",
+    "impossible": "the two matching end tiles flying out of the tortoises' hands into her jar",
+    "means": "dp over spans: ends match, inner plus two; else max of dropping either end; answer n minus dp[0][n-1]"
+  },
+  "images": [
+    {
+      "role": "parent",
+      "roomId": "problem",
+      "sourcePath": "art/rooms/problems/compositor-bench/big-head/prep-strings-min-insertions-to-form-palin/room.png",
+      "sha256": "9156f4f6d18ceed15f2ed1645d888026579d8ff7c421f2516680509f0553393d",
+      "bytes": 1495554,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/strings/min-insertions-to-form-palin.38c719d55471.webp",
+      "optimizedSha256": "38c719d554710f1ad65969e5dfec273ff8fa9e820fdde749baa2aa03e56d252a"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/compositor-bench/big-head/prep-strings-min-insertions-to-form-palin/variants/room-extended.png",
+      "sha256": "ffe2319e1c970cea52e96bb4313e4c8825409aa7e1c9c507ad48c8b8f20a5985",
+      "bytes": 1591140,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/strings/min-insertions-to-form-palin/extended.067163b0f970.webp",
+      "optimizedSha256": "067163b0f970f4c20f872023eb8595eaa186f2baf2612eccb396077f08ce94cd"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "id": "prep-intervals-insert-interval",
+  "setting": "hotel-booking-board",
+  "kit": "booking-board",
+  "settingLine": "Ferry terminal booking hut: narrow ledge board over a counter, grooves worn smooth, life-ring on the plank wall.",
+  "anchor": {
+    "owner": null,
+    "beacon": "booking-board",
+    "performer": "ness",
+    "action": "Ness inserts [2,5] and widens [1,3] into [1,5], leaving [6,9] unchanged while Bruno watches.",
+    "face": "Counting focus: eyes on new interval [2,5] widening the single overlapping [1,3] slat."
+  },
+  "support": [],
+  "cast": [
+    "ness",
+    "bruno"
+  ],
+  "witness": {
+    "human": "bruno",
+    "doing": "one pace in at the counter's end, a coil of mooring rope over his shoulder",
+    "face": "Protective attention on untouched [6,9] as the first two slats merge."
+  },
+  "null_marker": null,
+  "data": "Existing sorted slats [1,3] and [6,9], plus new slat [2,5]; only the first existing slat overlaps the new one.",
+  "modifiers": [
+    {
+      "name": "sorting",
+      "where": "the ledge's slats already lying in start order, handed over sorted — nothing to re-lay"
+    }
+  ],
+  "props": [],
+  "turn": "One slat swallows every overlap.",
+  "oddity": "The new purple slat pours into the first green slat, extending its right end from 3 to 5 without touching the blue [6,9] slat.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "medium",
+    "light": "Warm even wash through a salt-streaked window over the counter, no pools, quiet air",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "Append the new interval, then re-sort and re-merge the whole list.",
+  "probe": {
+    "room": "the ferry terminal booking hut with its narrow ledge board",
+    "who": "Ness inserts [2,5] and widens [1,3] into [1,5], leaving [6,9] unchanged while Bruno watches.",
+    "impossible": "The new purple slat pours into the first green slat, extending its right end from 3 to 5 without touching the blue [6,9] slat.",
+    "means": "copy intervals before the new one, merge all overlaps into [1,5], then append the untouched [6,9]"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/hotel-booking-board/booking-board/prep-intervals-insert-interval/variants/room-extended.png",
+      "sha256": "fefe2b4f17cddee60af9952eaf1202e2bc02efe2c804d3c67c3886b69c4c79c8",
+      "bytes": 2698586,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/intervals/insert-interval/extended.47e76395f9fd.webp",
+      "optimizedSha256": "47e76395f9fdf2257c2ee8957ea6093afbc6c6ba18023c282eda47fb1ebb70fa"
+    }
+  ]
+}

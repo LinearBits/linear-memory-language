@@ -1,0 +1,284 @@
+[
+ {
+  "id": "prep-sorting-equal-sum-arrays-with-minimum-number-of-operations",
+  "title": "Equal Sum Arrays with Minimum Number of Operations",
+  "difficulty": "Medium",
+  "course": "Sorting",
+  "topic": "Sorting",
+  "tags": [
+   "sorting",
+   "greedy"
+  ],
+  "pattern": "Greedy Contribution Counting",
+  "summary": "Answer `-1` when one array's smallest possible sum (its length) exceeds the other's largest (`6 ×` its length); otherwise bucket each die's best gain and spend gains from 5 down",
+  "brief": {
+   "statements": [
+    "Given two arrays nums1 and nums2 of dice values 1–6, where one operation changes any single value in either array to any value from 1 to 6, return the minimum number of operations that makes the two sums equal, or -1 if that is impossible.",
+    "Answer `-1` when one array's smallest possible sum (its length) exceeds the other's largest (`6 ×` its length); otherwise bucket each die's best gain and spend gains from 5 down."
+   ],
+   "recipe": "check length feasibility; compute the sum gap; collect every element’s maximum possible gain; consume gains from largest to smallest until the gap closes",
+   "equation": null
+  },
+  "timeComplexity": "O(n+m)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "sort-call"
+  ],
+  "similar": [],
+  "legacyRoom": "sorting/prep-sorting-equal-sum-arrays-with-minimum-number-of-operations",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func minOperations(nums1 []int, nums2 []int) int {\n\tif len(nums1) > len(nums2)*6 || len(nums2) > len(nums1)*6 {\n\t\treturn -1\n\t}\n\tsum1, sum2 := 0, 0\n\tfor _, x := range nums1 {\n\t\tsum1 += x\n\t}\n\tfor _, x := range nums2 {\n\t\tsum2 += x\n\t}\n\tif sum1 > sum2 {\n\t\tnums1, nums2 = nums2, nums1\n\t\tsum1, sum2 = sum2, sum1\n\t}\n\tdiff := sum2 - sum1\n\tif diff == 0 {\n\t\treturn 0\n\t}\n\tvar contrib [6]int\n\tfor _, x := range nums1 {\n\t\tcontrib[6-x]++\n\t}\n\tfor _, x := range nums2 {\n\t\tcontrib[x-1]++\n\t}\n\tops := 0\n\tfor c := 5; c >= 1 && diff > 0; c-- {\n\t\ttake := contrib[c]\n\t\tneed := (diff + c - 1) / c\n\t\tif take > need {\n\t\t\ttake = need\n\t\t}\n\t\tops += take\n\t\tdiff -= take * c\n\t}\n\tif diff > 0 {\n\t\treturn -1\n\t}\n\treturn ops\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\ndef minOperations(nums1: List[int], nums2: List[int]) -> int:\n    if len(nums1) > len(nums2) * 6 or len(nums2) > len(nums1) * 6:\n        return -1\n    sum1 = sum(nums1)\n    sum2 = sum(nums2)\n    if sum1 > sum2:\n        nums1, nums2 = nums2, nums1\n        sum1, sum2 = sum2, sum1\n    diff = sum2 - sum1\n    if diff == 0:\n        return 0\n    contrib = [0] * 6\n    for x in nums1:\n        contrib[6 - x] += 1\n    for x in nums2:\n        contrib[x - 1] += 1\n    ops = 0\n    c = 5\n    while c >= 1 and diff > 0:\n        take = contrib[c]\n        need = (diff + c - 1) // c\n        if take > need:\n            take = need\n        ops += take\n        diff -= take * c\n        c -= 1\n    if diff > 0:\n        return -1\n    return ops"
+  }
+ },
+ {
+  "id": "prep-sorting-max-chunks-to-make-sorted-ii",
+  "title": "Max Chunks To Make Sorted II",
+  "difficulty": "Medium",
+  "course": "Sorting",
+  "topic": "Sorting",
+  "tags": [
+   "sorting",
+   "stack"
+  ],
+  "pattern": "Monotonic Stack",
+  "summary": "Use a **monotonic stack** storing the max of each chunk",
+  "brief": {
+   "statements": [
+    "Given an integer array arr, split it into the largest number of contiguous chunks such that sorting each chunk on its own and concatenating the chunks gives arr in sorted order; return that number of chunks.",
+    "Use a **monotonic stack** storing the max of each chunk."
+   ],
+   "recipe": "Use a **monotonic stack** storing the max of each chunk; For each `val`: if `val < stack top`, merge chunks (pop) keeping the largest max, then push that max",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "guard-empty",
+   "dequeue",
+   "enqueue",
+   "running-best",
+   "mono-stack"
+  ],
+  "similar": [
+   "prep-arrays-max-rectangle-in-histogram",
+   "imp-70-maximal-rectangle"
+  ],
+  "legacyRoom": "sorting/prep-sorting-max-chunks-to-make-sorted-ii",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func maxChunksToSorted(arr []int) int {\n\tvar stack []int\n\tfor _, val := range arr {\n\t\tmx := val\n\t\tfor len(stack) > 0 && stack[len(stack)-1] > val {\n\t\t\ttop := stack[len(stack)-1]\n\t\t\tstack = stack[:len(stack)-1]\n\t\t\tif top > mx {\n\t\t\t\tmx = top\n\t\t\t}\n\t\t}\n\t\tstack = append(stack, mx)\n\t}\n\treturn len(stack)\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\ndef maxChunksToSorted(arr: List[int]) -> int:\n    stack: List[int] = []\n    for val in arr:\n        mx = val\n        while stack and stack[-1] > val:\n            top = stack.pop()\n            if top > mx:\n                mx = top\n        stack.append(mx)\n    return len(stack)"
+  }
+ },
+ {
+  "id": "prep-sorting-minimum-deletions-to-make-character-frequencies-unique",
+  "title": "Minimum Deletions to Make Character Frequencies Unique",
+  "difficulty": "Medium",
+  "course": "Sorting",
+  "topic": "Sorting",
+  "tags": [
+   "sorting",
+   "hash-map"
+  ],
+  "pattern": "Frequency Count + Used-Set Collision Decrement",
+  "summary": "Count frequencies, sort descending",
+  "brief": {
+   "statements": [
+    "Given a string s of lowercase English letters, return the minimum number of characters to delete so that no two different letters remaining in s occur the same number of times.",
+    "Count frequencies, sort descending."
+   ],
+   "recipe": "Count frequencies, sort descending; For each frequency, if already used, decrement it until it's unique or 0",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "sort-call",
+   "running-best",
+   "hashmap-count",
+   "visited-mark"
+  ],
+  "similar": [
+   "prep-sorting-sort-integers-by-the-power-value",
+   "prep-sorting-the-number-of-weak-characters-in-the-game",
+   "prep-sorting-top-k-frequent-elements",
+   "prep-hash-maps-find-top-k-tweet-words-in-last",
+   "prep-hash-maps-find-year-with-most-population"
+  ],
+  "legacyRoom": "sorting/prep-sorting-minimum-deletions-to-make-character-frequencies-unique",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "import \"sort\"\n\nfunc minDeletions(s string) int {\n\tvar freq [26]int\n\tfor i := 0; i < len(s); i++ {\n\t\tfreq[s[i]-'a']++\n\t}\n\tsort.Ints(freq[:])\n\tdels := 0\n\tused := make(map[int]bool)\n\tfor i := 25; i >= 0; i-- {\n\t\tfor freq[i] > 0 && used[freq[i]] {\n\t\t\tfreq[i]--\n\t\t\tdels++\n\t\t}\n\t\tif freq[i] > 0 {\n\t\t\tused[freq[i]] = true\n\t\t}\n\t}\n\treturn dels\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def minDeletions(s: str) -> int:\n    freq = [0] * 26\n    b = s.encode('utf-8')\n    for i in range(len(b)):\n        freq[b[i] - ord('a')] += 1\n    freq.sort()\n    dels = 0\n    used = set()\n    for i in range(25, -1, -1):\n        while freq[i] > 0 and freq[i] in used:\n            freq[i] -= 1\n            dels += 1\n        if freq[i] > 0:\n            used.add(freq[i])\n    return dels"
+  }
+ },
+ {
+  "id": "prep-sorting-sort-integers-by-the-power-value",
+  "title": "Sort Integers by The Power Value",
+  "difficulty": "Medium",
+  "course": "Sorting",
+  "topic": "Sorting",
+  "tags": [
+   "sorting"
+  ],
+  "pattern": "Memoized Collatz + Sort",
+  "summary": "Compute Collatz power for each number with memoization (recursive)",
+  "brief": {
+   "statements": [
+    "Given integers lo, hi and k, where the power of x is the number of steps to reach 1 by replacing x with x / 2 when x is even and with 3x + 1 when x is odd, sort the integers in [lo, hi] by power ascending (ties by the smaller value) and return the k-th one (1-based).",
+    "Compute Collatz power for each number with memoization (recursive)."
+   ],
+   "recipe": "Compute Collatz power for each number with memoization (recursive); Sort `[lo..hi]` by `(power, value)`, return k-th element",
+   "equation": null
+  },
+  "timeComplexity": "O(n·C + n log n)",
+  "spaceComplexity": "O(n·C)",
+  "echoes": [
+   "sort-call",
+   "memo-hit"
+  ],
+  "similar": [
+   "prep-sorting-the-number-of-weak-characters-in-the-game",
+   "prep-sorting-minimum-deletions-to-make-character-frequencies-unique",
+   "prep-sorting-top-k-frequent-elements",
+   "prep-sorting-3sum",
+   "prep-hash-maps-find-k-closest-to-center"
+  ],
+  "legacyRoom": "sorting/prep-sorting-sort-integers-by-the-power-value",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "import \"sort\"\n\nfunc getKth(lo int, hi int, k int) int {\n\tmemo := map[int]int{}\n\tvar power func(n int) int\n\tpower = func(n int) int {\n\t\tif n == 1 {\n\t\t\treturn 0\n\t\t}\n\t\tif v, ok := memo[n]; ok {\n\t\t\treturn v\n\t\t}\n\t\tvar res int\n\t\tif n%2 == 0 {\n\t\t\tres = 1 + power(n/2)\n\t\t} else {\n\t\t\tres = 1 + power(3*n+1)\n\t\t}\n\t\tmemo[n] = res\n\t\treturn res\n\t}\n\tnums := make([]int, hi-lo+1)\n\tfor i := lo; i <= hi; i++ {\n\t\tnums[i-lo] = i\n\t}\n\tsort.Slice(nums, func(i, j int) bool {\n\t\tpi, pj := power(nums[i]), power(nums[j])\n\t\tif pi == pj {\n\t\t\treturn nums[i] < nums[j]\n\t\t}\n\t\treturn pi < pj\n\t})\n\treturn nums[k-1]\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "import functools\n\nclass Solution:\n    def getKth(self, lo: int, hi: int, k: int) -> int:\n        memo = {}\n\n        def power(n: int) -> int:\n            if n == 1:\n                return 0\n            if n in memo:\n                return memo[n]\n            if n % 2 == 0:\n                res = 1 + power(n // 2)\n            else:\n                res = 1 + power(3 * n + 1)\n            memo[n] = res\n            return res\n        nums = list(range(lo, hi + 1))\n        nums.sort(key=lambda x: (power(x), x))\n        return nums[k - 1]"
+  }
+ },
+ {
+  "id": "prep-sorting-the-number-of-weak-characters-in-the-game",
+  "title": "The Number of Weak Characters in the Game",
+  "difficulty": "Medium",
+  "course": "Sorting",
+  "topic": "Sorting",
+  "tags": [
+   "sorting"
+  ],
+  "pattern": "Sort (attack desc, defense asc) + Max Sweep",
+  "summary": "Sort by attack **descending**, ties by defense **ascending**",
+  "brief": {
+   "statements": [
+    "Given an array properties where properties[i] = [attack, defense] describes a game character, return the number of weak characters — characters for which some other character has both strictly greater attack and strictly greater defense.",
+    "Sort by attack **descending**, ties by defense **ascending**."
+   ],
+   "recipe": "Sort by attack **descending**, ties by defense **ascending**; Sweep left-to-right tracking `maxDef`; if `defense < maxDef`, it's weak",
+   "equation": null
+  },
+  "timeComplexity": "O(n log n)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "sort-call"
+  ],
+  "similar": [
+   "prep-sorting-sort-integers-by-the-power-value",
+   "prep-sorting-minimum-deletions-to-make-character-frequencies-unique",
+   "prep-sorting-top-k-frequent-elements",
+   "prep-sorting-3sum",
+   "prep-hash-maps-find-k-closest-to-center"
+  ],
+  "legacyRoom": "sorting/prep-sorting-the-number-of-weak-characters-in-the-game",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "import \"sort\"\n\nfunc numberOfWeakCharacters(properties [][]int) int {\n\tsort.Slice(properties, func(i, j int) bool {\n\t\tif properties[i][0] == properties[j][0] {\n\t\t\treturn properties[i][1] < properties[j][1]\n\t\t}\n\t\treturn properties[i][0] > properties[j][0]\n\t})\n\tmaxDef, cnt := 0, 0\n\tfor _, p := range properties {\n\t\tif p[1] < maxDef {\n\t\t\tcnt++\n\t\t} else {\n\t\t\tmaxDef = p[1]\n\t\t}\n\t}\n\treturn cnt\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def numberOfWeakCharacters(properties):\n    properties.sort(key=lambda p: (-p[0], p[1]))\n    maxDef = 0\n    cnt = 0\n    for p in properties:\n        if p[1] < maxDef:\n            cnt += 1\n        else:\n            maxDef = p[1]\n    return cnt"
+  }
+ },
+ {
+  "id": "prep-sorting-top-k-frequent-elements",
+  "title": "Top K Frequent Elements",
+  "difficulty": "Medium",
+  "course": "Sorting",
+  "topic": "Sorting",
+  "tags": [
+   "sorting"
+  ],
+  "pattern": "Bucket Sort",
+  "summary": "Count frequencies with a map, then use **bucket sort**: `buckets[freq]` holds elements with that frequency",
+  "brief": {
+   "statements": [
+    "Given an integer array nums and an integer k, return the k values that occur most often in nums, in any order; the answer is guaranteed to be unique.",
+    "Count frequencies with a map, then use **bucket sort**: `buckets[freq]` holds elements with that frequency."
+   ],
+   "recipe": "Count frequencies, bucket values by frequency, then scan buckets from highest to lowest until `k` values have been collected.",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "dequeue",
+   "enqueue",
+   "sort-call",
+   "swap",
+   "hashmap-count"
+  ],
+  "similar": [
+   "prep-hash-maps-find-top-k-frequent-elements",
+   "prep-sorting-sort-integers-by-the-power-value",
+   "prep-hash-maps-get-all-element-counts",
+   "prep-sorting-minimum-deletions-to-make-character-frequencies-unique",
+   "prep-sorting-the-number-of-weak-characters-in-the-game"
+  ],
+  "legacyRoom": "sorting/prep-sorting-top-k-frequent-elements",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func topKFrequent(nums []int, k int) []int {\n\tfreq := map[int]int{}\n\tfor _, num := range nums {\n\t\tfreq[num]++\n\t}\n\tbuckets := make([][]int, len(nums)+1)\n\tfor num, cnt := range freq {\n\t\tbuckets[cnt] = append(buckets[cnt], num)\n\t}\n\tvar res []int\n\tfor i := len(buckets) - 1; i >= 0 && len(res) < k; i-- {\n\t\tfor _, num := range buckets[i] {\n\t\t\tres = append(res, num)\n\t\t\tif len(res) == k {\n\t\t\t\treturn res\n\t\t\t}\n\t\t}\n\t}\n\treturn res\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from collections import defaultdict\nfrom typing import List\n\ndef topKFrequent(nums: List[int], k: int) -> List[int]:\n    freq = defaultdict(int)\n    for num in nums:\n        freq[num] += 1\n    buckets = [[] for _ in range(len(nums) + 1)]\n    for num, cnt in freq.items():\n        buckets[cnt].append(num)\n    res: List[int] = []\n    i = len(buckets) - 1\n    while i >= 0 and len(res) < k:\n        for num in buckets[i]:\n            res.append(num)\n            if len(res) == k:\n                return res\n        i -= 1\n    return res"
+  }
+ },
+ {
+  "id": "three-sum-core",
+  "title": "3Sum",
+  "difficulty": "Medium",
+  "course": "Sorting",
+  "topic": "Foundation",
+  "tags": [
+   "sorting"
+  ],
+  "pattern": "Sort + Two Pointers",
+  "summary": "Sort, then fix `nums[i]`, use two pointers `l=i+1, r=n-1` for the remaining pair",
+  "brief": {
+   "statements": [
+    "Given an integer array nums, return every distinct triplet [a, b, c] of values taken from three different positions with a + b + c = 0, in any order (an empty list when there is none).",
+    "Sort, then fix `nums[i]`, use two pointers `l=i+1, r=n-1` for the remaining pair."
+   ],
+   "recipe": "Sort, fix each distinct `nums[i]`, and move two pointers toward the target; record each zero-sum triplet and skip duplicate values.",
+   "equation": "l = i + 1"
+  },
+  "timeComplexity": "O(n²)",
+  "spaceComplexity": "O(1)",
+  "echoes": [],
+  "similar": [],
+  "legacyRoom": "sorting/three-sum-core",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "import \"sort\"\n\nfunc threeSum(nums []int) [][]int {\n\tsort.Ints(nums)\n\tres := [][]int{}\n\tn := len(nums)\n\tfor i := 0; i < n-2; i++ {\n\t\tif i > 0 && nums[i] == nums[i-1] {\n\t\t\tcontinue\n\t\t}\n\t\tl, r := i+1, n-1\n\t\tfor l < r {\n\t\t\tsum := nums[i] + nums[l] + nums[r]\n\t\t\tif sum == 0 {\n\t\t\t\tres = append(res, []int{nums[i], nums[l], nums[r]})\n\t\t\t\tl++\n\t\t\t\tr--\n\t\t\t\tfor l < r && nums[l] == nums[l-1] {\n\t\t\t\t\tl++\n\t\t\t\t}\n\t\t\t\tfor l < r && nums[r] == nums[r+1] {\n\t\t\t\t\tr--\n\t\t\t\t}\n\t\t\t} else if sum < 0 {\n\t\t\t\tl++\n\t\t\t} else {\n\t\t\t\tr--\n\t\t\t}\n\t\t}\n\t}\n\treturn res\n}\n"
+  },
+  "portSolution": null
+ }
+]

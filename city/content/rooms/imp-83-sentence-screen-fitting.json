@@ -1,0 +1,79 @@
+{
+  "id": "imp-83-sentence-screen-fitting",
+  "setting": "compositor-bench",
+  "kit": "sliding-window",
+  "settingLine": "A tall compositor's loft: one long tile rail on the bench, a ruled screen board fixed above it.",
+  "anchor": {
+    "owner": null,
+    "beacon": "sliding-window",
+    "performer": "h",
+    "action": "Hands flat on both uprights of the glassless frame spanning four tiles, dragging it back one tile onto the blank spacer before a word, leaning that way.",
+    "face": "Appraising jolt — one eye narrowed to a slit, cheek pushed up, head snapped up at the curving rail, hands locked on the uprights"
+  },
+  "support": [
+    {
+      "owner": "buffer",
+      "beacon": null,
+      "performer": null,
+      "doing": "Laying the sentence tiles along the rail, a low blank spacer tile set after each word",
+      "face": "Unbothered serenity — half-lidded, tiny smile, deliberate hands laying each tile perfectly straight"
+    }
+  ],
+  "cast": [
+    "h"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "Sentence words HELLO and WORLD; a two-row, eight-column screen board shows HELLO plus three blanks on the first row and WORLD plus three blanks on the second, completing one sentence.",
+  "modifiers": [],
+  "props": [
+    {
+      "id": "spacer-blanks",
+      "where": "the low blank tiles after each word — the joined spaces the frame's left edge must land on"
+    },
+    {
+      "id": "lazy-susan-ring-buffer",
+      "where": "the rail closing into a ring so the index runs on past the last tile into the first"
+    }
+  ],
+  "turn": "Advance one endless looping sentence",
+  "oddity": "The word-tile rail bends around the bench and continues toward a looping return while the frame keeps tracing its repeating sequence.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "medium",
+    "light": "Warm even rake from beside and above the doorway along the rail, sawdust hanging in the beam",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(rows · maxWordLen)"
+  },
+  "trap": "Fill the screen cell by cell, word by word, for every row — simulating characters instead of jumping one index per row.",
+  "probe": {
+    "room": "the compositor's loft, a tile rail under a ruled screen board",
+    "who": "a very tall man with a hand on each upright of a wooden frame, a tortoise laying tiles",
+    "impossible": "the word-tile rail curving back toward its own beginning while carrying the frame",
+    "means": "join the sentence with trailing spaces, jump the index by cols per row, then back up to a space"
+  },
+  "images": [
+    {
+      "role": "parent",
+      "roomId": "problem",
+      "sourcePath": "art/rooms/problems/compositor-bench/sliding-window/imp-83-sentence-screen-fitting/room.png",
+      "sha256": "2cd93746c5bfb284b67d5c2b202967bcc423ba8790851a767151ddcaffe83350",
+      "bytes": 1493503,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/dynamic-programming/sentence-screen-fitting.cd1d560a94bd.webp",
+      "optimizedSha256": "cd1d560a94bd98d2304eedf221458bdaa6dcb2e9ccdb8f569bcb768eb79c48ec"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/compositor-bench/sliding-window/imp-83-sentence-screen-fitting/variants/room-extended.png",
+      "sha256": "4e3961bdc994816763d9b7b9997516412db7c8c8ce3b886500b74ee4627e4c7d",
+      "bytes": 1594061,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/dynamic-programming/sentence-screen-fitting/extended.8f56a6226ad0.webp",
+      "optimizedSha256": "8f56a6226ad0ad19e919120b7b27914176cf0896f328dbd258afaa70a24eaa9b"
+    }
+  ]
+}

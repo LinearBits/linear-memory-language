@@ -1,0 +1,295 @@
+[
+ {
+  "id": "prep-stacks-queues-basic-calculator",
+  "title": "Basic Calculator",
+  "difficulty": "Medium",
+  "course": "Stacks & Queues",
+  "topic": "Stacks & queues",
+  "tags": [
+   "stack"
+  ],
+  "pattern": "Stack (push res+sign on '(')",
+  "summary": "Track running `res` and `sign` (+1 or -1)",
+  "brief": {
+   "statements": [
+    "Given a string s holding a valid expression of non-negative integers, '+', '-', parentheses and spaces, where '-' may also be unary (\"-2\", \"-(2 + 3)\"), return the value of the expression without using a built-in evaluator.",
+    "Track running `res` and `sign` (+1 or -1)."
+   ],
+   "recipe": "scan each number with its pending sign; on an opening parenthesis save the outer result and sign; on closing, collapse the inner result; ignore spaces",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "dequeue",
+   "enqueue"
+  ],
+  "similar": [
+   "prep-stacks-queues-calculate-postfix",
+   "prep-stacks-queues-prefix-to-postfix",
+   "prep-stacks-queues-simplify-path",
+   "prep-stacks-queues-calculate-infix",
+   "prep-stacks-queues-buildings-with-an-ocean-view"
+  ],
+  "legacyRoom": "stacks-queues/basic-calculator",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func calculate(s string) int {\n\tvar stack []int\n\tres, sign := 0, 1\n\tfor i := 0; i < len(s); i++ {\n\t\tc := s[i]\n\t\tif c >= '0' && c <= '9' {\n\t\t\tnum := 0\n\t\t\tfor i < len(s) && s[i] >= '0' && s[i] <= '9' {\n\t\t\t\tnum = num*10 + int(s[i]-'0')\n\t\t\t\ti++\n\t\t\t}\n\t\t\ti--\n\t\t\tres += sign * num\n\t\t} else if c == '+' {\n\t\t\tsign = 1\n\t\t} else if c == '-' {\n\t\t\tsign = -1\n\t\t} else if c == '(' {\n\t\t\tstack = append(stack, res, sign)\n\t\t\tres, sign = 0, 1\n\t\t} else if c == ')' {\n\t\t\tprevSign := stack[len(stack)-1]\n\t\t\tprevRes := stack[len(stack)-2]\n\t\t\tstack = stack[:len(stack)-2]\n\t\t\tres = prevRes + prevSign*res\n\t\t}\n\t}\n\treturn res\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def calculate(s: str) -> int:\n    b = s.encode('utf-8')\n    stack = []\n    res, sign = 0, 1\n    i = 0\n    n = len(b)\n    while i < n:\n        c = b[i]\n        if ord('0') <= c <= ord('9'):\n            num = 0\n            while i < n and ord('0') <= b[i] <= ord('9'):\n                num = num * 10 + (b[i] - ord('0'))\n                i += 1\n            i -= 1\n            res += sign * num\n        elif c == ord('+'):\n            sign = 1\n        elif c == ord('-'):\n            sign = -1\n        elif c == ord('('):\n            stack.append(res)\n            stack.append(sign)\n            res, sign = 0, 1\n        elif c == ord(')'):\n            prev_sign = stack.pop()\n            prev_res = stack.pop()\n            res = prev_res + prev_sign * res\n        i += 1\n    return res"
+  }
+ },
+ {
+  "id": "prep-stacks-queues-buildings-with-an-ocean-view",
+  "title": "Buildings With an Ocean View",
+  "difficulty": "Easy",
+  "course": "Stacks & Queues",
+  "topic": "Stacks & queues",
+  "tags": [
+   "stack"
+  ],
+  "pattern": "Right-to-Left Max Scan",
+  "summary": "Scan right-to-left tracking `maxH`; if `heights[i] > maxH`, building `i` has a view",
+  "brief": {
+   "statements": [
+    "Given an array heights of positive building heights in a row, with the ocean to the right of the last building, return the 0-based indices, in increasing order, of the buildings whose every building to the right is strictly shorter.",
+    "Scan right-to-left tracking `maxH`; if `heights[i] > maxH`, building `i` has a view."
+   ],
+   "recipe": "Scan right-to-left tracking `maxH`; if `heights[i] > maxH`, building `i` has a view; Collect indices in reverse, then reverse the result at the end",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "dequeue",
+   "enqueue",
+   "swap",
+   "two-pointer-move",
+   "mono-stack"
+  ],
+  "similar": [
+   "prep-stacks-queues-trapping-rain-water",
+   "prep-stacks-queues-find-max-in-sliding-window",
+   "prep-stacks-queues-basic-calculator",
+   "prep-stacks-queues-calculate-infix",
+   "prep-stacks-queues-calculate-postfix"
+  ],
+  "legacyRoom": "stacks-queues/buildings-with-an-ocean-view",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func findBuildings(heights []int) []int {\n\tvar res []int\n\tmaxH := 0\n\tfor i := len(heights) - 1; i >= 0; i-- {\n\t\tif heights[i] > maxH {\n\t\t\tres = append(res, i)\n\t\t\tmaxH = heights[i]\n\t\t}\n\t}\n\tfor i, j := 0, len(res)-1; i < j; i, j = i+1, j-1 {\n\t\tres[i], res[j] = res[j], res[i]\n\t}\n\treturn res\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\ndef findBuildings(heights: List[int]) -> List[int]:\n    res: List[int] = []\n    maxH = 0\n    for i in range(len(heights) - 1, -1, -1):\n        if heights[i] > maxH:\n            res.append(i)\n            maxH = heights[i]\n    i, j = 0, len(res) - 1\n    while i < j:\n        res[i], res[j] = res[j], res[i]\n        i, j = i + 1, j - 1\n    return res"
+  }
+ },
+ {
+  "id": "prep-stacks-queues-calculate-infix",
+  "title": "Calculate infix",
+  "difficulty": "Medium",
+  "course": "Stacks & Queues",
+  "topic": "Stacks & queues",
+  "tags": [
+   "stack"
+  ],
+  "pattern": "Dual-stack infix calculator",
+  "summary": "Two stacks (numbers and ops); flush pending ops by precedence",
+  "brief": {
+   "statements": [
+    "Given a string exp holding a valid infix expression of non-negative integers, the binary operators +, -, * and /, and optional spaces (no parentheses), return its value: * and / bind tighter than + and -, equal-precedence operators apply left to right, and / is integer division.",
+    "Two stacks (numbers and ops); flush pending ops by precedence."
+   ],
+   "recipe": "parse multi-digit; apply pending ops with prec>=cur; flush",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "guard-empty",
+   "dequeue"
+  ],
+  "similar": [
+   "prep-stacks-queues-calculate-postfix",
+   "prep-stacks-queues-decode-string",
+   "prep-stacks-queues-basic-calculator",
+   "prep-stacks-queues-buildings-with-an-ocean-view"
+  ],
+  "legacyRoom": "stacks-queues/calculate-infix",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func applyInfix(a, b int64, op byte) int64 {\n\tswitch op {\n\tcase '+':\n\t\treturn a + b\n\tcase '-':\n\t\treturn a - b\n\tcase '*':\n\t\treturn a * b\n\tcase '/':\n\t\treturn a / b\n\t}\n\treturn 0\n}\n\nfunc opPrec(op byte) int {\n\tif op == '+' || op == '-' {\n\t\treturn 1\n\t}\n\treturn 2\n}\n\nfunc calculateInfix(exp string) int64 {\n\tvar nums []int64\n\tvar ops []byte\n\tapplyTop := func() {\n\t\top := ops[len(ops)-1]\n\t\tops = ops[:len(ops)-1]\n\t\tb := nums[len(nums)-1]\n\t\ta := nums[len(nums)-2]\n\t\tnums = nums[:len(nums)-2]\n\t\tnums = append(nums, applyInfix(a, b, op))\n\t}\n\ti, n := 0, len(exp)\n\tfor i < n {\n\t\tc := exp[i]\n\t\tif c == ' ' {\n\t\t\ti++\n\t\t\tcontinue\n\t\t}\n\t\tif c >= '0' && c <= '9' {\n\t\t\tvar val int64\n\t\t\tfor i < n && exp[i] >= '0' && exp[i] <= '9' {\n\t\t\t\tval = val*10 + int64(exp[i]-'0')\n\t\t\t\ti++\n\t\t\t}\n\t\t\tnums = append(nums, val)\n\t\t\tcontinue\n\t\t}\n\t\tfor len(ops) > 0 && opPrec(ops[len(ops)-1]) >= opPrec(c) {\n\t\t\tapplyTop()\n\t\t}\n\t\tops = append(ops, c)\n\t\ti++\n\t}\n\tfor len(ops) > 0 {\n\t\tapplyTop()\n\t}\n\treturn nums[0]\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "MASK = (1 << 64) - 1\n\ndef _wrap64(x):\n    x &= MASK\n    if x >= (1 << 63):\n        x -= (1 << 64)\n    return x\n\ndef apply_infix(a, b, op):\n    if op == ord('+'):\n        return _wrap64(a + b)\n    if op == ord('-'):\n        return _wrap64(a - b)\n    if op == ord('*'):\n        return _wrap64(a * b)\n    if op == ord('/'):\n        # Go int64 division truncates toward zero\n        q = abs(a) // abs(b)\n        if (a < 0) != (b < 0):\n            q = -q\n        return _wrap64(q)\n    return 0\n\ndef op_prec(op):\n    if op == ord('+') or op == ord('-'):\n        return 1\n    return 2\n\ndef calculate_infix(exp):\n    b = exp.encode('utf-8')\n    nums = []\n    ops = []\n\n    def apply_top():\n        op = ops.pop()\n        y = nums.pop()\n        x = nums.pop()\n        nums.append(apply_infix(x, y, op))\n    i, n = 0, len(b)\n    while i < n:\n        c = b[i]\n        if c == ord(' '):\n            i += 1\n            continue\n        if ord('0') <= c <= ord('9'):\n            val = 0\n            while i < n and ord('0') <= b[i] <= ord('9'):\n                val = _wrap64(val * 10 + (b[i] - ord('0')))\n                i += 1\n            nums.append(val)\n            continue\n        while ops and op_prec(ops[-1]) >= op_prec(c):\n            apply_top()\n        ops.append(c)\n        i += 1\n    while ops:\n        apply_top()\n    return nums[0]"
+  }
+ },
+ {
+  "id": "prep-stacks-queues-calculate-postfix",
+  "title": "Calculate postfix",
+  "difficulty": "Medium",
+  "course": "Stacks & Queues",
+  "topic": "Stacks & queues",
+  "tags": [
+   "stack"
+  ],
+  "pattern": "Postfix evaluation stack",
+  "summary": "Numbers push; an operator pops two and pushes the result",
+  "brief": {
+   "statements": [
+    "Given an array tokens that forms a valid postfix (Reverse Polish) expression, where each token is an integer (possibly negative) or one of the operators +, -, * and /, return the value of the expression, with division truncating toward zero.",
+    "Numbers push; an operator pops two and pushes the result."
+   ],
+   "recipe": "switch token; pop b then a; applyOp; stack[0] is answer",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "enqueue"
+  ],
+  "similar": [
+   "prep-stacks-queues-calculate-infix",
+   "prep-stacks-queues-prefix-to-postfix",
+   "prep-stacks-queues-basic-calculator",
+   "prep-stacks-queues-simplify-path",
+   "prep-stacks-queues-buildings-with-an-ocean-view"
+  ],
+  "legacyRoom": "stacks-queues/calculate-postfix",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func applyOp(a, b int, op string) int {\n\tswitch op {\n\tcase \"+\":\n\t\treturn a + b\n\tcase \"-\":\n\t\treturn a - b\n\tcase \"*\":\n\t\treturn a * b\n\tcase \"/\":\n\t\treturn a / b\n\t}\n\treturn 0\n}\n\nfunc calculatePostfix(tokens []string) int {\n\tvar stack []int\n\tfor _, tok := range tokens {\n\t\tswitch tok {\n\t\tcase \"+\", \"-\", \"*\", \"/\":\n\t\t\tb := stack[len(stack)-1]\n\t\t\ta := stack[len(stack)-2]\n\t\t\tstack = stack[:len(stack)-2]\n\t\t\tstack = append(stack, applyOp(a, b, tok))\n\t\tdefault:\n\t\t\tsign, start := 1, 0\n\t\t\tif tok[0] == '-' {\n\t\t\t\tsign, start = -1, 1\n\t\t\t}\n\t\t\tv := 0\n\t\t\tfor i := start; i < len(tok); i++ {\n\t\t\t\tv = v*10 + int(tok[i]-'0')\n\t\t\t}\n\t\t\tstack = append(stack, sign*v)\n\t\t}\n\t}\n\treturn stack[0]\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "MASK = (1 << 64) - 1\n\ndef _to_i64(x):\n    x &= MASK\n    if x >= (1 << 63):\n        x -= (1 << 64)\n    return x\n\ndef _trunc_div(a, b):\n    q = abs(a) // abs(b)\n    if (a < 0) != (b < 0):\n        q = -q\n    return q\n\ndef apply_op(a, b, op):\n    if op == \"+\":\n        return _to_i64(a + b)\n    if op == \"-\":\n        return _to_i64(a - b)\n    if op == \"*\":\n        return _to_i64(a * b)\n    if op == \"/\":\n        return _to_i64(_trunc_div(a, b))\n    return 0\n\ndef calculate_postfix(tokens):\n    stack = []\n    for tok in tokens:\n        if tok in (\"+\", \"-\", \"*\", \"/\"):\n            b = stack[-1]\n            a = stack[-2]\n            del stack[-2:]\n            stack.append(apply_op(a, b, tok))\n        else:\n            sign, start = 1, 0\n            if tok[0] == \"-\":\n                sign, start = -1, 1\n            v = 0\n            for ch in tok[start:]:\n                v = _to_i64(v * 10 + (ord(ch) - ord(\"0\")))\n            stack.append(_to_i64(sign * v))\n    return stack[0]"
+  }
+ },
+ {
+  "id": "prep-stacks-queues-decode-string",
+  "title": "Decode String",
+  "difficulty": "Medium",
+  "course": "Stacks & Queues",
+  "topic": "Stacks & queues",
+  "tags": [
+   "stack"
+  ],
+  "pattern": "Dual Stack (counts + strings)",
+  "summary": "Two stacks: one for counts, one for strings built so far",
+  "brief": {
+   "statements": [
+    "Given a valid encoded string s of lowercase letters, digits and square brackets, where k[text] stands for text repeated k times (k ≥ 1, groups may nest), return the decoded string.",
+    "Two stacks: one for counts, one for strings built so far."
+   ],
+   "recipe": "accumulate the repeat count; on an opening bracket save the count and prefix; on closing, expand the inner text and append it to the restored prefix",
+   "equation": null
+  },
+  "timeComplexity": "O(n·|out|)",
+  "spaceComplexity": "O(n + |out|)",
+  "echoes": [
+   "dequeue"
+  ],
+  "similar": [
+   "prep-stacks-queues-calculate-infix",
+   "prep-stacks-queues-calculate-postfix",
+   "prep-stacks-queues-find-max-in-sliding-window"
+  ],
+  "legacyRoom": "stacks-queues/decode-string",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "import \"strings\"\n\nfunc decodeString(s string) string {\n\tvar cntStack []int\n\tvar strStack []string\n\tcur := \"\"\n\tnum := 0\n\tfor i := 0; i < len(s); i++ {\n\t\tc := s[i]\n\t\tif c >= '0' && c <= '9' {\n\t\t\tnum = num*10 + int(c-'0')\n\t\t} else if c == '[' {\n\t\t\tcntStack = append(cntStack, num)\n\t\t\tstrStack = append(strStack, cur)\n\t\t\tnum, cur = 0, \"\"\n\t\t} else if c == ']' {\n\t\t\tk := cntStack[len(cntStack)-1]\n\t\t\tcntStack = cntStack[:len(cntStack)-1]\n\t\t\tprev := strStack[len(strStack)-1]\n\t\t\tstrStack = strStack[:len(strStack)-1]\n\t\t\tcur = prev + strings.Repeat(cur, k)\n\t\t} else {\n\t\t\tcur += string(c)\n\t\t}\n\t}\n\treturn cur\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def decode_string(text: str) -> str:\n    counts, parts, current, number = [], [], [], 0\n    for char in text:\n        if char.isdigit():\n            number = number * 10 + int(char)\n        elif char == \"[\":\n            counts.append(number)\n            parts.append(current)\n            current, number = [], 0\n        elif char == \"]\":\n            current = parts.pop() + current * counts.pop()\n        else:\n            current.append(char)\n    return \"\".join(current)"
+  }
+ },
+ {
+  "id": "prep-stacks-queues-find-max-in-sliding-window",
+  "title": "Find max in sliding window",
+  "difficulty": "Medium",
+  "course": "Stacks & Queues",
+  "topic": "Stacks & queues",
+  "tags": [
+   "stack"
+  ],
+  "pattern": "Monotonic decreasing deque",
+  "summary": "Decreasing deque of indices; the front holds the window max",
+  "brief": {
+   "statements": [
+    "Given an integer array nums and a window size k with 1 ≤ k ≤ nums.length, return the maximum of every contiguous window of k elements, in order from left to right.",
+    "Decreasing deque of indices; the front holds the window max."
+   ],
+   "recipe": "pop smaller tail; drop front if out of window; record at i>=k-1",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(k)",
+  "echoes": [
+   "guard-empty",
+   "dequeue",
+   "enqueue",
+   "swap",
+   "mono-stack"
+  ],
+  "similar": [
+   "prep-stacks-queues-buildings-with-an-ocean-view",
+   "prep-stacks-queues-trapping-rain-water",
+   "prep-stacks-queues-implement-queue-with-max",
+   "prep-sorting-max-chunks-to-make-sorted-ii",
+   "prep-stacks-queues-calculate-postfix"
+  ],
+  "legacyRoom": "stacks-queues/find-max-in-sliding-window",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func findMaxInSlidingWindow(nums []int, k int) []int {\n\tif k == 0 || len(nums) == 0 {\n\t\treturn nil\n\t}\n\tvar dq []int\n\tvar res []int\n\tfor i, x := range nums {\n\t\tfor len(dq) > 0 && nums[dq[len(dq)-1]] <= x {\n\t\t\tdq = dq[:len(dq)-1]\n\t\t}\n\t\tdq = append(dq, i)\n\t\tif dq[0] <= i-k {\n\t\t\tdq = dq[1:]\n\t\t}\n\t\tif i >= k-1 {\n\t\t\tres = append(res, nums[dq[0]])\n\t\t}\n\t}\n\treturn res\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from collections import deque\nfrom typing import Deque, List, Optional\n\ndef find_max_in_sliding_window(nums: List[int], k: int) -> Optional[List[int]]:\n    if k == 0 or len(nums) == 0:\n        return None\n    dq: Deque[int] = deque()\n    res: List[int] = []\n    for i, x in enumerate(nums):\n        while len(dq) > 0 and nums[dq[-1]] <= x:\n            dq.pop()\n        dq.append(i)\n        if dq[0] <= i - k:\n            dq.popleft()\n        if i >= k - 1:\n            res.append(nums[dq[0]])\n    return res"
+  }
+ },
+ {
+  "id": "prep-stacks-queues-find-moving-average-in-sliding",
+  "title": "Find moving average in sliding window",
+  "difficulty": "Easy",
+  "course": "Stacks & Queues",
+  "topic": "Stacks & queues",
+  "tags": [
+   "stack",
+   "queue"
+  ],
+  "pattern": "Sliding window queue + running sum",
+  "summary": "Fixed-size window slides; answer is sum ÷ values currently in the window",
+  "brief": {
+   "statements": [
+    "Given a window size k ≥ 1 and a stream of integers passed one at a time to next(val), return the result of every call: the average of the last k values seen, or of all values seen while fewer than k have arrived.",
+    "Fixed-size window slides; answer is sum ÷ values currently in the window."
+   ],
+   "recipe": "append val and add; if over size evict front; return sum/len",
+   "equation": null
+  },
+  "timeComplexity": "O(1) per next",
+  "spaceComplexity": "O(k)",
+  "echoes": [
+   "guard-empty",
+   "dequeue",
+   "prefix-sum"
+  ],
+  "similar": [
+   "prep-stacks-queues-implement-queue-with-max"
+  ],
+  "legacyRoom": "stacks-queues/find-moving-average-in-sliding",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type MovingAverage struct {\n\twinSize int\n\tsum     float64\n\tdq      []int\n}\n\nfunc NewMovingAverage(size int) *MovingAverage {\n\treturn &MovingAverage{winSize: size}\n}\n\nfunc (m *MovingAverage) Next(val int) float64 {\n\tm.dq = append(m.dq, val)\n\tm.sum += float64(val)\n\tif len(m.dq) > m.winSize {\n\t\tm.sum -= float64(m.dq[0])\n\t\tm.dq = m.dq[1:]\n\t}\n\treturn m.sum / float64(len(m.dq))\n}\n\nfunc findMovingAverageInSliding(size int) *MovingAverage {\n\treturn NewMovingAverage(size)\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from collections import deque\n\nclass MovingAverage:\n    def __init__(self, size):\n        self.win_size = size\n        self.sum = 0.0\n        self.dq = deque()\n\n    def next(self, val):\n        self.dq.append(val)\n        self.sum += float(val)\n        if len(self.dq) > self.win_size:\n            self.sum -= float(self.dq[0])\n            self.dq.popleft()\n        return self.sum / float(len(self.dq))\n\ndef find_moving_average_in_sliding(size):\n    return MovingAverage(size)"
+  }
+ }
+]

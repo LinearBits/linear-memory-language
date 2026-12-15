@@ -1,0 +1,61 @@
+{
+  "id": "prep-math-reverse-number",
+  "setting": "pantry-run",
+  "kit": "chalk-pair",
+  "settingLine": "A wooden digit workshop has one input tray and one output tray.",
+  "anchor": {
+    "owner": null,
+    "beacon": "chalk-pair",
+    "performer": "link",
+    "action": "A child moves the 7 to the front of the signed output tray.",
+    "face": "wince: shoulders up, teeth showing, head turned to the tiles climbing his jug, flinching lean-back"
+  },
+  "support": [],
+  "cast": [
+    "link"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "Input -507, output -705.",
+  "modifiers": [
+    {
+      "name": "running total",
+      "where": "the graduated jug in his free hand, its fill carrying everything already stripped off the number"
+    },
+    {
+      "name": "reversal",
+      "where": "the tile row in the bins turned about, every tile facing back the way it came, standing still"
+    }
+  ],
+  "props": [],
+  "turn": "last digit becomes first digit",
+  "oddity": "Each tile that drops into his jug shoves the fill a whole mark higher, the level climbing a place for every digit swallowed.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "subtle",
+    "light": "warm even wash down the bin run, one shelf lamp, quiet dust, no pools",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(log n)"
+  },
+  "trap": "Turn the number into text, reverse the characters and parse it back — a string round-trip for pure arithmetic.",
+  "probe": {
+    "room": "the digit workshop with two signed trays",
+    "who": "a goggled boy chalking a digit row into its reverse, a graduated jug at his hip (Link, as cast)",
+    "impossible": "the outer digits swapping while the minus sign remains at the front",
+    "means": "rev = rev * 10 + n % 10, then n //= 10 — pop the last digit, push it onto the reversed value"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/pantry-run/chalk-pair/prep-math-reverse-number/variants/room-extended.png",
+      "sha256": "b2d0caa04ba69654bf85405761b7e461f810de333cede352c0d71e11237b7aaa",
+      "bytes": 2697535,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/math/reverse-number/extended.959334b04e38.webp",
+      "optimizedSha256": "959334b04e38a73a6d3425ed6542309e4e03a535200610cf3b65898a9811c0f1"
+    }
+  ]
+}

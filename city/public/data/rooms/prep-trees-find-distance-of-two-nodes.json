@@ -1,0 +1,65 @@
+{
+  "id": "prep-trees-find-distance-of-two-nodes",
+  "setting": "stairwell-landing",
+  "kit": "badger",
+  "settingLine": "Moody split stairwell with a nine-node tree and highlighted target path.",
+  "anchor": {
+    "owner": "badger",
+    "beacon": null,
+    "performer": null,
+    "action": "Badger traces from 6 up to LCA 5, then down through 2 to 4.",
+    "face": "Determination: brows down and in, lids narrowed, lower lip over a set jaw, head low, weight on the front paw, pickaxe mid-swing."
+  },
+  "support": [
+    {
+      "owner": null,
+      "beacon": "sad-return",
+      "performer": "leo",
+      "doing": "trudging back up the flight that held neither target, walking his own out-and-back prints, hands empty",
+      "face": "Empty-handed: brows drawn in and up at the centre, lids heavy, mouth flat, head down, shoulders dropped, palms turned out, walking."
+    }
+  ],
+  "cast": [
+    "h",
+    "leo"
+  ],
+  "witness": {
+    "human": "h",
+    "doing": "full height on the fork landing, palm on its rail, one flight rising above his head and one dropping below his boots",
+    "face": "Measured double-take: brows up, mouth closed, head and chest turned to the bowing flights, chin lifted, weight back on the heels."
+  },
+  "null_marker": null,
+  "data": "Tree [3,5,1,6,2,0,8,null,null,7,4], p=6, q=4 → distance 3 edges.",
+  "modifiers": [],
+  "props": [],
+  "turn": "Both depths counted from LCA",
+  "oddity": "Below Badger's boot the two target flights bow toward each other until both landings touch, the joined rail knotting itself once per step.",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "medium",
+    "light": "one deep pool of lamplight down the well, the upper flights fading to cool shadow, dust hanging still",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "Walk up from each node to the root and compare the paths, which needs parent pointers the tree never gave you.",
+  "probe": {
+    "room": "stairwell with full nine-node tree and targets 6 and 4",
+    "who": "a miner badger trenching down from the fork landing while a small boy trudges back empty-handed",
+    "impossible": "the three path edges between 6 and 4 glowing through LCA 5",
+    "means": "find the lowest common landing, then add the steps down from it to each node"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/stairwell-landing/badger/prep-trees-find-distance-of-two-nodes/variants/room-extended.png",
+      "sha256": "95f1d98e06cf8c1bf4c4ace203bb0e10dc7ef35b74d9daf0d6e020657ffd4e43",
+      "bytes": 2126213,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/trees/prep-trees-find-distance-of-two-nodes/extended.f528be0a8ea8.webp",
+      "optimizedSha256": "f528be0a8ea8ab9823fa47bcf07577598ee32590cbfb61a0998631a55495ac8c"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "id": "prep-math-convert-integer-to-roman-numeral",
+  "setting": "pantry-run",
+  "kit": "greedy-grab",
+  "settingLine": "A stonecutter's store room: a graded run of open shelves holding numeral plaques, an output tray beneath.",
+  "anchor": {
+    "owner": null,
+    "beacon": "greedy-grab",
+    "performer": "ben",
+    "action": "One hand closed on the fifty plaque, a gap where it stood in the graded row, the other already reaching down the row; L and V set in the tray.",
+    "face": "Decisive grab: brows high, open grin, chest out, weight on the front foot, one hand closed on the plaque."
+  },
+  "support": [],
+  "cast": [
+    "ben",
+    "dex"
+  ],
+  "witness": {
+    "human": "dex",
+    "doing": "mid-depth beside the counter dial, coat sleeves pushed back, both hands open and lifted",
+    "face": "Eureka wonder: eyes and mouth round, brows high, arms lifted, whole body turned to the emptying counter dial."
+  },
+  "null_marker": null,
+  "data": "A counter dial reading 58; graded plaques 50, 10, 5, 1 along the shelves; tiles L and V in the output tray.",
+  "modifiers": [
+    {
+      "name": "sorting",
+      "where": "the plaque shelves graded largest to smallest from left to right, the run itself the order"
+    }
+  ],
+  "props": [
+    {
+      "id": "skipped-lid",
+      "where": "one shelf hatch shut between open ones — the plaques too large to fit, passed over without a hand"
+    },
+    {
+      "id": "output-bench",
+      "where": "the low tray under the shelves collecting the emitted symbols in the order they were taken"
+    }
+  ],
+  "turn": "take the largest that fits",
+  "oddity": "The counter dial reading 58 spins down to 8 the instant his hand closes on the 50 plaque, its lost digits pouring into the gap.",
+  "tone": {
+    "register": "warm triumph",
+    "intensity": "medium",
+    "light": "Golden hour through a high door, raking down the graded shelves onto the tray; stone dust hanging in it.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(1)"
+  },
+  "trap": "Handle only the seven plain symbols and 4 comes out IIII, 9 comes out VIIII.",
+  "probe": {
+    "room": "the stonecutter's store room, plaques graded along open shelves",
+    "who": "a big kid with one hand closed on the fifty plaque, a wizard beside the dial",
+    "impossible": "the counter dial spinning down by exactly the plaque's value, its digits pouring into the gap",
+    "means": "walk a descending value table that already includes 900, 400, 90, 40, 9, 4; while the number is at least the value, emit and subtract"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/pantry-run/greedy-grab/prep-math-convert-integer-to-roman-numeral/variants/room-extended.png",
+      "sha256": "fc131d20a6a3f7832b14e19d95e2b72a431e4ff2c8f5f87920d53daf55f25c56",
+      "bytes": 1620751,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/math/integer-to-roman/extended.2f323e8721bf.webp",
+      "optimizedSha256": "2f323e8721bff426febce0dd856cc3b45b20d8e82f5acbc0469bce244eee66f4"
+    }
+  ]
+}

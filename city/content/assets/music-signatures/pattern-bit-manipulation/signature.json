@@ -1,0 +1,58 @@
+{
+  "$schema": "../signature.schema.json",
+  "schemaVersion": 1,
+  "patternId": "pattern-bit-manipulation",
+  "displayName": "Bit Manipulation",
+  "scope": "course",
+  "source": {
+    "collection": "pattern-memory-scenes",
+    "memorySceneId": "bit-manipulation",
+    "palace": "algorithms-house",
+    "semanticCue": "eight switches encode and shift one binary state"
+  },
+  "sceneAssetIds": [
+    "byte-switches"
+  ],
+  "signature": {
+    "tempo": {
+      "bpm": 128,
+      "unit": "quarter"
+    },
+    "meter": "4/4",
+    "bars": 4,
+    "tonality": {
+      "tonic": "C-sharp",
+      "mode": "aeolian"
+    },
+    "motif": {
+      "notation": "scale-degree",
+      "degrees": ["8", "1", "8", "8", "1", "1", "8", "1"],
+      "durations": ["e", "e", "e", "e", "e", "e", "e", "e"]
+    },
+    "leadTimbre": "soft pulse synth and switch click",
+    "arrangement": "Bar 1 states the hook, bar 2 repeats it, bar 3 applies the semantic variation, and bar 4 resolves to the tonic for a seamless return to bar 1; keep the melody foregrounded with no more than four sparse layers.",
+    "semanticMapping": "high/low pitches encode 10110010 and bar 3 circularly shifts the bits"
+  },
+  "generation": {
+    "promptFile": "prompt.md",
+    "negativePrompt": "No vocals, speech, lyrics, named artists, song or franchise imitation, recognizable existing melody, copyrighted samples, harsh retro-game beeps, alarms, trailer drums, cinematic risers, sudden impacts, dense ambience, long reverb, tempo drift, key change, fade-in, fade-out, silence pad, or audible loop seam."
+  },
+  "render": {
+    "seamlessLoop": true,
+    "sampleRateHz": 48000,
+    "bitDepth": 24,
+    "integratedLufs": -18,
+    "truePeakDbtp": -1,
+    "formats": ["wav", "ogg", "mp3"],
+    "reservedFiles": {
+      "motifMidi": "motif.mid",
+      "master": "loop-master.wav",
+      "web": "loop.ogg",
+      "fallback": "loop.mp3"
+    }
+  },
+  "bindings": {
+    "problemIds": []
+  },
+  "status": "designed"
+}

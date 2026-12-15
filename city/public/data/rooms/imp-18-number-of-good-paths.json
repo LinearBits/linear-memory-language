@@ -1,0 +1,81 @@
+{
+  "id": "imp-18-number-of-good-paths",
+  "setting": "detective-corkboard",
+  "kit": "family-table",
+  "settingLine": "Brick-vaulted archive cellar: low arches, a cork wall of numbered portraits, two mismatched tables butted beneath.",
+  "anchor": {
+    "owner": null,
+    "beacon": "family-table",
+    "performer": "h",
+    "action": "One palm flat on each butted table, joining two clusters of equal-pebble portraits; the head chair at the seam, lower-value portraits already gathered behind him.",
+    "face": "Joining joy — brows soft, lids open, closed-mouth smile, chin up, arms wide, one hand flat on each table, weight centred."
+  },
+  "support": [],
+  "cast": [
+    "h",
+    "dex"
+  ],
+  "witness": {
+    "human": "dex",
+    "doing": "mid-depth beside the cork wall, a ledger open and forgotten on his forearm",
+    "face": "Eureka wonder — eyes and mouth round, brows high, arms lifting toward the portraits refusing the seam, weight on the toes."
+  },
+  "null_marker": null,
+  "data": "staged five nodes have values [1,3,2,1,3] and edges 0–1, 1–2, 2–3, 2–4. Five singleton paths plus the equal-value pair 1–2–4 give six good paths.",
+  "modifiers": [
+    {
+      "name": "sorting",
+      "where": "the portraits hung along the rail in rising pebble order, no hand on them"
+    },
+    {
+      "name": "frequency counting",
+      "where": "identical pebble groups clustered per table — the size of each equal-valued family at its head chair"
+    }
+  ],
+  "props": [
+    {
+      "id": "graph-clusters-components",
+      "where": "two portrait clusters on the cork with bare cork between, one string crossing the gap"
+    }
+  ],
+  "turn": "Join upward; count equal endpoints.",
+  "oddity": "Every portrait holding more pebbles than the pair in his hands lifts off the cork and hangs, refusing the seam until its own turn.",
+  "tone": {
+    "register": "warm triumph",
+    "intensity": "theatrical",
+    "light": "Warm lamplight from the cellar stair washing door-side over the tables, motes lifting under the low brick arches.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n log n)"
+  },
+  "trap": "Walk every pair of nodes and check the largest value along the path between them.",
+  "probe": {
+    "room": "a brick-vaulted archive cellar with two mismatched tables butted under a corkboard",
+    "who": "the tallest man in the cast joining the tables, one palm on each",
+    "impossible": "higher-numbered portraits lifting off the cork and refusing the seam until their turn",
+    "means": "sort nodes by value, union each node with neighbours of value at most its own, then count pairs inside each family."
+  },
+  "images": [
+    {
+      "role": "parent",
+      "roomId": "problem",
+      "sourcePath": "art/rooms/problems/detective-corkboard/family-table/imp-18-number-of-good-paths/room.png",
+      "sha256": "2b2817e7ac3248fa2c6c717927c498e6e60683447bfff171c16d74815cc0cc32",
+      "bytes": 1648543,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/graphs/imp-18-number-of-good-paths.4596329179bc.webp",
+      "optimizedSha256": "4596329179bce998dc366b866d06f7c34cdd74cc7082fb62394eb549215190fc"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/detective-corkboard/family-table/imp-18-number-of-good-paths/variants/room-extended.png",
+      "sha256": "cc31bb01b769d7e6793c8d62b8779ddb67136846298190ede4b7f5400f15a112",
+      "bytes": 1751410,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/graphs/imp-18-number-of-good-paths/extended.95c31b6c2aa5.webp",
+      "optimizedSha256": "95c31b6c2aa5d362303aa2cb975366c71d3aa2ae3e46cb97d2debf5b9bf6c02f"
+    }
+  ]
+}

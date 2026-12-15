@@ -1,0 +1,62 @@
+{
+  "id": "prep-math-find-single-number",
+  "setting": "pantry-run",
+  "kit": "byte-switches",
+  "settingLine": "A tile workshop holds one five-value input row and a single-number board.",
+  "anchor": {
+    "owner": null,
+    "beacon": "byte-switches",
+    "performer": "dex",
+    "action": "A child points at the glowing 4 while the repeated 1 and 2 tiles remain separate in the original input order.",
+    "face": "Methodical: brows level, lips pressed, index finger on one switch, arm straight along the row, eyes on that switch, head still."
+  },
+  "support": [],
+  "cast": [
+    "dex",
+    "ben"
+  ],
+  "witness": {
+    "human": "ben",
+    "doing": "one pace in on the side wall, donut in one hand, the other flat on the bin run's edge",
+    "face": "Wide-eyed surprise: brows shot up, round O-mouth, chin pulled back, weight rocked onto his heels, body and gaze turned to the cancelling jars"
+  },
+  "null_marker": null,
+  "data": "The board reads nums=[4,1,2,1,2] and single=4; the five tiles repeat 4,1,2,1,2 without misleading grouping bands.",
+  "modifiers": [
+    {
+      "name": "duplicate detection",
+      "where": "the two unmistakably identical striped jars sitting among the plain ones in the run"
+    }
+  ],
+  "props": [],
+  "turn": "Pairs cancel; the loner survives.",
+  "oddity": "The two striped jars meet over his switch hand and cancel into nothing, leaving two bare bins and the amber jar standing alone.",
+  "tone": {
+    "register": "hushed wonder",
+    "intensity": "theatrical",
+    "light": "Cool dim cellar; the surviving amber jar is the room's single source, its glow pooling on the switch board.",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "Counting every value into a hash map first — a whole extra structure the XOR fold never needed.",
+  "probe": {
+    "room": "the tile workshop with five input tiles",
+    "who": "a wizard boy with one finger on a toggle, arm along the row",
+    "impossible": "the lone 4 staying bright while each duplicate value cancels conceptually",
+    "means": "fold every value with XOR into one accumulator; equal pairs cancel and the survivor is the answer"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/pantry-run/byte-switches/prep-math-find-single-number/variants/room-extended.png",
+      "sha256": "c84d05db891ea52917597ecb7a36c8b0fb57afdf8e2635007420efe7261b0267",
+      "bytes": 2738199,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/math/single-number/extended.07128d25cad7.webp",
+      "optimizedSha256": "07128d25cad791492f091761fc130d5aa725740ebe12be720aa592de25ef31bd"
+    }
+  ]
+}

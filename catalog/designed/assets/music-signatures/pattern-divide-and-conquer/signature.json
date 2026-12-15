@@ -1,0 +1,43 @@
+{
+  "$schema": "../signature.schema.json",
+  "schemaVersion": 1,
+  "patternId": "pattern-divide-and-conquer",
+  "displayName": "Divide & Conquer",
+  "scope": "course",
+  "source": {
+    "collection": "pattern-memory-scenes",
+    "memorySceneId": "divide-and-conquer",
+    "palace": "algorithms-house",
+    "semanticCue": "Odd and even notes split to left and right, solve independently, then reunite on the high tonic."
+  },
+  "sceneAssetIds": ["minions", "minion-basket"],
+  "signature": {
+    "tempo": {"bpm": 96, "unit": "quarter"},
+    "meter": "4/4",
+    "bars": 4,
+    "tonality": {"tonic": "B", "mode": "aeolian"},
+    "motif": {
+      "notation": "scale-degree",
+      "degrees": ["1", "5", "2", "6", "3", "7", "5", "8"],
+      "durations": ["s", "s", "s", "s", "e", "e", "q", "q"]
+    },
+    "leadTimbre": "twin felt pianos and cello",
+    "arrangement": "Bar 1 states the hook clearly; bar 2 repeats it; bar 3 performs the semantic variation; bar 4 resolves to the tonic and loops seamlessly into bar 1.",
+    "semanticMapping": "Odd and even notes split to left and right, solve independently, then reunite on the high tonic."
+  },
+  "generation": {
+    "promptFile": "prompt.md",
+    "negativePrompt": "No vocals, speech, lyrics, named artists, song or franchise imitation, recognizable existing melody, copyrighted samples, harsh retro-game beeps, alarms, trailer drums, cinematic risers, sudden impacts, dense ambience, long reverb, tempo drift, key change, fade-in, fade-out, silence pad, or audible loop seam."
+  },
+  "render": {
+    "seamlessLoop": true,
+    "sampleRateHz": 48000,
+    "bitDepth": 24,
+    "integratedLufs": -18,
+    "truePeakDbtp": -1,
+    "formats": ["wav", "ogg", "mp3"],
+    "reservedFiles": {"motifMidi": "motif.mid", "master": "loop-master.wav", "web": "loop.ogg", "fallback": "loop.mp3"}
+  },
+  "bindings": {"problemIds": []},
+  "status": "designed"
+}

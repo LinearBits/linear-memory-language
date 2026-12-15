@@ -1,0 +1,66 @@
+{
+  "id": "prep-hash-maps-find-x-to-make-array-sum-to-k",
+  "setting": "pantry-run",
+  "kit": "too-hot-too-cold",
+  "settingLine": "Brick pantry: a bin run of pebble piles, a tall grooved post with a sliding cap-bar, a balance scale at the end.",
+  "anchor": {
+    "owner": null,
+    "beacon": "too-hot-too-cold",
+    "performer": "h",
+    "action": "H sets the cap bar at 3 over four source bins while Bruno verifies 1+2+3+3=9 and cap 2 gives only 7.",
+    "face": "Too cold: leaning in, brows knotted, lips pursed, hand on the frosted bar, other hand pushing the lower block away, weight off that side."
+  },
+  "support": [],
+  "cast": [
+    "h",
+    "bruno"
+  ],
+  "witness": {
+    "human": "bruno",
+    "doing": "mid-depth beside the scale, a sack of pebbles against his hip, chest turned to the floating pebbles",
+    "face": "Protective frown: brows down, mouth pressed tight, stance widened, weight dropped, chest turned to the floating pebbles."
+  },
+  "null_marker": null,
+  "data": "Input [1,2,5,8], target K=9. At cap x=3, capped values [1,2,3,3] sum to 9; cap x=2 gives [1,2,2,2] sum 7. The smallest cap reaching at least 9 is x=3.",
+  "modifiers": [
+    {
+      "name": "sorting",
+      "where": "the piles graded small to large along the run — a.sort() first"
+    },
+    {
+      "name": "prefix accumulation",
+      "where": "the graduated glass vessel on the scale pan holding every capped pebble gathered — the capped sum against the target"
+    }
+  ],
+  "props": [],
+  "turn": "Raise the cap, sum only rises",
+  "oddity": "Exactly the excess above cap 3 floats out of the 5 and 8 bins, leaving visible capped amounts 3 and 3 beneath the bar.",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "subtle",
+    "light": "One low lamp pool over the post and scale, long shadows up the brick, frost breath hanging in the air.",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(n log n)"
+  },
+  "trap": "Try every x from the smallest value upward, recomputing the capped sum each time.",
+  "probe": {
+    "room": "the brick pantry with a grooved post and a balance scale",
+    "who": "the tallest man with his hand on a frosted cap-bar at the post's middle",
+    "impossible": "pebbles above the bar floating weightless, rising with it",
+    "means": "capped sum rises with x — binary-search x; if cappedSum(mid) >= target, hi = mid"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-alternate-v2",
+      "sourcePath": "art/rooms/problems/pantry-run/too-hot-too-cold/prep-hash-maps-find-x-to-make-array-sum-to-k/variants/room-v2.png",
+      "sha256": "ef882950df89f65a7b66d958e35fb87999c8bce5fba6ae7ae8f0931f046b8008",
+      "bytes": 1563190,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/hash-maps/find-x-to-make-array-sum-to-k/alternate/v2.44b1c2e528c7.webp",
+      "optimizedSha256": "44b1c2e528c7fb9159df9f9d9529f5a8a1d93ddf9f4d6ba1094c724147757cec"
+    }
+  ]
+}

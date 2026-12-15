@@ -1,0 +1,82 @@
+{
+  "$schema": "../signature.schema.json",
+  "schemaVersion": 1,
+  "patternId": "pattern-sorting",
+  "displayName": "Sort, Then Solve",
+  "scope": "course",
+  "source": {
+    "collection": "pattern-memory-scenes",
+    "memorySceneId": "sort-then-solve",
+    "palace": "algorithms-house",
+    "semanticCue": "scrambled values become ordered structure"
+  },
+  "sceneAssetIds": [
+    "height-lineup",
+    "adjacent-hands",
+    "pigeonhole-bucket-rack"
+  ],
+  "signature": {
+    "tempo": {
+      "bpm": 120,
+      "unit": "quarter"
+    },
+    "meter": "4/4",
+    "bars": 4,
+    "tonality": {
+      "tonic": "G",
+      "mode": "ionian"
+    },
+    "motif": {
+      "notation": "scale-degree",
+      "degrees": [
+        "4",
+        "1",
+        "6",
+        "2",
+        "7",
+        "3",
+        "5",
+        "8"
+      ],
+      "durations": [
+        "s",
+        "s",
+        "s",
+        "s",
+        "e",
+        "e",
+        "q",
+        "q"
+      ]
+    },
+    "leadTimbre": "xylophone and brushed snare",
+    "arrangement": "Foreground xylophone and a light brushed snare sit over a restrained bass pulse and one clean harmonic support, with no more than four layers.",
+    "semanticMapping": "bar 1 is scrambled; bars 2-4 order the same pitches into a clean scale"
+  },
+  "generation": {
+    "promptFile": "prompt.md",
+    "negativePrompt": "No vocals, speech, lyrics, named artists, song or franchise imitation, recognizable existing melody, copyrighted samples, harsh retro-game beeps, alarms, trailer drums, cinematic risers, sudden impacts, dense ambience, long reverb, tempo drift, key change, fade-in, fade-out, silence pad, or audible loop seam."
+  },
+  "render": {
+    "seamlessLoop": true,
+    "sampleRateHz": 48000,
+    "bitDepth": 24,
+    "integratedLufs": -18,
+    "truePeakDbtp": -1,
+    "formats": [
+      "wav",
+      "ogg",
+      "mp3"
+    ],
+    "reservedFiles": {
+      "motifMidi": "motif.mid",
+      "master": "loop-master.wav",
+      "web": "loop.ogg",
+      "fallback": "loop.mp3"
+    }
+  },
+  "bindings": {
+    "problemIds": []
+  },
+  "status": "designed"
+}

@@ -1,0 +1,508 @@
+[
+ {
+  "id": "imp-0-01-bfs-shortest-reach",
+  "title": "BFS Shortest Reach",
+  "difficulty": "Medium",
+  "course": "Graphs",
+  "topic": "Reference problems",
+  "tags": [
+   "graph",
+   "bfs"
+  ],
+  "pattern": "BFS from start node",
+  "summary": "Standard BFS from start; distance = level × 6; initialize all distances to -1",
+  "brief": {
+   "statements": [
+    "Given n nodes numbered 1..n, undirected edges [u, v] and a start node, return the shortest distance from start to every other node in node order — each edge counts 6, −1 if unreachable — leaving start itself out (all −1 if start is not in 1..n). The examples show the graph as 0-indexed adjacency lists with a 0-indexed start; the judge passes n = len(adj), 1-indexed edge pairs and start + 1.",
+    "Standard BFS from start; distance = level × 6; initialize all distances to -1."
+   ],
+   "recipe": "BFS from start node; Standard BFS from start; distance = level × 6; initialize all distances to -1",
+   "equation": null
+  },
+  "timeComplexity": "O(V+E)",
+  "spaceComplexity": "O(V+E)",
+  "echoes": [
+   "guard-empty",
+   "dequeue",
+   "enqueue",
+   "neighbor-relax"
+  ],
+  "similar": [
+   "imp-0-03-find-shortest-path-with-bfs",
+   "imp-10-word-ladder",
+   "imp-3-remove-invalid-parentheses",
+   "imp-0-05-has-path-from-source-to-destination",
+   "imp-0-07-shortest-distance-from-all-buildings"
+  ],
+  "legacyRoom": "graphs/imp-0-01-bfs-shortest-reach",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func bfs(n int, edges [][]int, start int) []int {\n\tif start < 1 || start > n {\n\t\tres := make([]int, n-1)\n\t\tfor i := range res {\n\t\t\tres[i] = -1\n\t\t}\n\t\treturn res\n\t}\n\tadj := make([][]int, n+1)\n\tfor _, e := range edges {\n\t\tadj[e[0]] = append(adj[e[0]], e[1])\n\t\tadj[e[1]] = append(adj[e[1]], e[0])\n\t}\n\tdist := make([]int, n+1)\n\tfor i := range dist {\n\t\tdist[i] = -1\n\t}\n\tdist[start] = 0\n\tq := []int{start}\n\tfor len(q) > 0 {\n\t\tcur := q[0]\n\t\tq = q[1:]\n\t\tfor _, nb := range adj[cur] {\n\t\t\tif dist[nb] == -1 {\n\t\t\t\tdist[nb] = dist[cur] + 6\n\t\t\t\tq = append(q, nb)\n\t\t\t}\n\t\t}\n\t}\n\tres := make([]int, 0, n-1)\n\tfor i := 1; i <= n; i++ {\n\t\tif i != start {\n\t\t\tres = append(res, dist[i])\n\t\t}\n\t}\n\treturn res\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from collections import deque\n\ndef bfs(n, edges, start):\n    if start < 1 or start > n:\n        return [-1] * (n - 1)\n    adj = [[] for _ in range(n + 1)]\n    for a, b in edges:\n        adj[a].append(b)\n        adj[b].append(a)\n    dist = [-1] * (n + 1)\n    dist[start] = 0\n    q = deque([start])\n    while q:\n        cur = q.popleft()\n        for nb in adj[cur]:\n            if dist[nb] == -1:\n                dist[nb] = dist[cur] + 6\n                q.append(nb)\n    return [dist[i] for i in range(1, n + 1) if i != start]\n"
+  }
+ },
+ {
+  "id": "imp-0-02-clone-graph",
+  "title": "Clone Graph",
+  "difficulty": "Medium",
+  "course": "Graphs",
+  "topic": "Reference problems",
+  "tags": [
+   "graph",
+   "dfs",
+   "hash-table"
+  ],
+  "pattern": "DFS clone with hash map",
+  "summary": "Map original→copy; memo the copy before recursing into neighbors",
+  "brief": {
+   "statements": [
+    "Given node 0 of an undirected graph built from adjacency lists adj (node i has label i and neighbors adj[i] in that order), return a deep copy of every node reachable from it with the same labels and neighbor order, sharing no node with the original; return null when the graph is empty.",
+    "Map original→copy; memo the copy before recursing into neighbors."
+   ],
+   "recipe": "DFS clone with hash map; Map original→copy; memo the copy before recursing into neighbors",
+   "equation": null
+  },
+  "timeComplexity": "O(V+E)",
+  "spaceComplexity": "O(V)",
+  "echoes": [
+   "guard-empty",
+   "dequeue",
+   "enqueue",
+   "node-struct",
+   "memo-hit"
+  ],
+  "similar": [
+   "imp-17-maximal-network-rank",
+   "imp-68-longest-string-chain",
+   "imp-13-robot-room-cleaner",
+   "imp-0-04-graph-traversal",
+   "imp-23-detect-cycle"
+  ],
+  "legacyRoom": "graphs/imp-0-02-clone-graph",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type GraphNode struct {\n\tLabel     int\n\tNeighbors []*GraphNode\n}\n\nfunc cloneGraph(src *GraphNode) *GraphNode {\n\tif src == nil {\n\t\treturn nil\n\t}\n\tmemo := make(map[*GraphNode]*GraphNode)\n\treturn btCloneGraph(src, memo)\n}\n\nfunc btCloneGraph(n *GraphNode, memo map[*GraphNode]*GraphNode) *GraphNode {\n\tif c, ok := memo[n]; ok {\n\t\treturn c\n\t}\n\tcopy := &GraphNode{Label: n.Label}\n\tmemo[n] = copy\n\tfor _, nb := range n.Neighbors {\n\t\tcopy.Neighbors = append(copy.Neighbors, btCloneGraph(nb, memo))\n\t}\n\treturn copy\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import Optional, Dict, List\n\nclass GraphNode:\n    def __init__(self, label: int):\n        self.label = label\n        self.neighbors: List[\"GraphNode\"] = []\n\ndef clone_graph(src: Optional[GraphNode]) -> Optional[GraphNode]:\n    if src is None:\n        return None\n    memo: Dict[GraphNode, GraphNode] = {}\n    return _bt_clone_graph(src, memo)\n\ndef _bt_clone_graph(n: GraphNode, memo: Dict[GraphNode, GraphNode]) -> GraphNode:\n    if n in memo:\n        return memo[n]\n    copy = GraphNode(n.label)\n    memo[n] = copy\n    for nb in n.neighbors:\n        copy.neighbors.append(_bt_clone_graph(nb, memo))\n    return copy"
+  }
+ },
+ {
+  "id": "imp-0-03-find-shortest-path-with-bfs",
+  "title": "Find Shortest Path with BFS",
+  "difficulty": "Medium",
+  "course": "Graphs",
+  "topic": "Reference problems",
+  "tags": [
+   "graph",
+   "bfs"
+  ],
+  "pattern": "BFS shortest path unweighted",
+  "summary": "BFS fills dist[] and pred[]; rebuild the path from dest backwards",
+  "brief": {
+   "statements": [
+    "Given an unweighted, undirected graph as adjacency lists adj and two nodes src and dst, return the nodes of a shortest path from src to dst in order (src first, dst last), or null if dst cannot be reached.",
+    "BFS fills dist[] and pred[]; rebuild the path from dest backwards."
+   ],
+   "recipe": "BFS shortest path unweighted; BFS fills dist[] and pred[]; rebuild the path from dest backwards",
+   "equation": null
+  },
+  "timeComplexity": "O(V+E)",
+  "spaceComplexity": "O(V)",
+  "echoes": [
+   "dequeue",
+   "enqueue",
+   "hashmap-count",
+   "neighbor-relax"
+  ],
+  "similar": [
+   "imp-0-01-bfs-shortest-reach",
+   "imp-0-05-has-path-from-source-to-destination",
+   "imp-10-word-ladder",
+   "imp-3-remove-invalid-parentheses",
+   "imp-0-04-graph-traversal"
+  ],
+  "legacyRoom": "graphs/imp-0-03-find-shortest-path-with-bfs",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func findShortestPathWithBfs(adj [][]int, src, dest int) []int {\n\tn := len(adj)\n\tdist := make([]int, n)\n\tpred := make([]int, n)\n\tfor i := range dist {\n\t\tdist[i] = -1\n\t\tpred[i] = -1\n\t}\n\tq := []int{src}\n\tdist[src] = 0\n\tfor len(q) > 0 {\n\t\tv := q[0]\n\t\tq = q[1:]\n\t\tif v == dest {\n\t\t\tbreak\n\t\t}\n\t\tfor _, nb := range adj[v] {\n\t\t\tif dist[nb] == -1 {\n\t\t\t\tdist[nb] = dist[v] + 1\n\t\t\t\tpred[nb] = v\n\t\t\t\tq = append(q, nb)\n\t\t\t}\n\t\t}\n\t}\n\tif dist[dest] == -1 {\n\t\treturn nil\n\t}\n\tvar path []int\n\tfor at := dest; at != -1; at = pred[at] {\n\t\tpath = append(path, at)\n\t}\n\tfor i, j := 0, len(path)-1; i < j; i, j = i+1, j-1 {\n\t\tpath[i], path[j] = path[j], path[i]\n\t}\n\treturn path\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from collections import deque\n\ndef find_shortest_path_with_bfs(adj, src, dest):\n    n = len(adj)\n    dist = [-1] * n\n    pred = [-1] * n\n    q = deque([src])\n    dist[src] = 0\n    while q:\n        v = q.popleft()\n        if v == dest:\n            break\n        for nb in adj[v]:\n            if dist[nb] == -1:\n                dist[nb] = dist[v] + 1\n                pred[nb] = v\n                q.append(nb)\n    if dist[dest] == -1:\n        return None\n    path = []\n    at = dest\n    while at != -1:\n        path.append(at)\n        at = pred[at]\n    path.reverse()\n    return path\n"
+  }
+ },
+ {
+  "id": "imp-0-04-graph-traversal",
+  "title": "Graph Traversal",
+  "difficulty": "Hard",
+  "course": "Graphs",
+  "topic": "Reference problems",
+  "tags": [
+   "graph",
+   "dfs",
+   "bfs"
+  ],
+  "pattern": "DFS and BFS traversal",
+  "summary": "Visited set guards both; DFS recurses, BFS drains a queue",
+  "brief": {
+   "statements": [
+    "Given node 0 of an undirected graph built from adjacency lists adj, return the labels of all nodes reachable from it in visit order: graphTraversalDFS in recursive depth-first order and graphTraversalBFS in breadth-first order, each taking neighbors in list order.",
+    "Visited set guards both; DFS recurses, BFS drains a queue."
+   ],
+   "recipe": "DFS and BFS traversal; Visited set guards both; DFS recurses, BFS drains a queue",
+   "equation": null
+  },
+  "timeComplexity": "O(V+E)",
+  "spaceComplexity": "O(V)",
+  "echoes": [
+   "guard-empty",
+   "dequeue",
+   "enqueue",
+   "node-struct",
+   "visited-mark"
+  ],
+  "similar": [
+   "imp-10-word-ladder",
+   "imp-13-robot-room-cleaner",
+   "imp-3-remove-invalid-parentheses",
+   "imp-0-03-find-shortest-path-with-bfs",
+   "imp-0-05-has-path-from-source-to-destination"
+  ],
+  "legacyRoom": "graphs/imp-0-04-graph-traversal",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type GraphNode struct {\n\tLabel     int\n\tNeighbors []*GraphNode\n}\n\nfunc graphTraversalDFS(src *GraphNode) []int {\n\tvisited := make(map[*GraphNode]bool)\n\tvar order []int\n\tbtGraphDfs(src, visited, &order)\n\treturn order\n}\n\nfunc graphTraversalBFS(src *GraphNode) []int {\n\tif src == nil {\n\t\treturn nil\n\t}\n\tvisited := map[*GraphNode]bool{src: true}\n\tq := []*GraphNode{src}\n\tvar order []int\n\tfor len(q) > 0 {\n\t\tv := q[0]\n\t\tq = q[1:]\n\t\torder = append(order, v.Label)\n\t\tfor _, nb := range v.Neighbors {\n\t\t\tif !visited[nb] {\n\t\t\t\tvisited[nb] = true\n\t\t\t\tq = append(q, nb)\n\t\t\t}\n\t\t}\n\t}\n\treturn order\n}\n\nfunc btGraphDfs(n *GraphNode, visited map[*GraphNode]bool, order *[]int) {\n\tif n == nil || visited[n] {\n\t\treturn\n\t}\n\tvisited[n] = true\n\t*order = append(*order, n.Label)\n\tfor _, nb := range n.Neighbors {\n\t\tbtGraphDfs(nb, visited, order)\n\t}\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from collections import deque\n\nclass GraphNode:\n    def __init__(self, label):\n        self.label = label\n        self.neighbors = []\n\ndef graph_traversal_dfs(src):\n    visited = set()\n    order = []\n\n    def dfs(node):\n        if node is None or id(node) in visited:\n            return\n        visited.add(id(node))\n        order.append(node.label)\n        for nb in node.neighbors:\n            dfs(nb)\n    dfs(src)\n    return order\n\ndef graph_traversal_bfs(src):\n    if src is None:\n        return []\n    visited = {id(src)}\n    q = deque([src])\n    order = []\n    while q:\n        v = q.popleft()\n        order.append(v.label)\n        for nb in v.neighbors:\n            if id(nb) not in visited:\n                visited.add(id(nb))\n                q.append(nb)\n    return order\n"
+  }
+ },
+ {
+  "id": "imp-0-05-has-path-from-source-to-destination",
+  "title": "Has Path from Source to Destination",
+  "difficulty": "Easy",
+  "course": "Graphs",
+  "topic": "Reference problems",
+  "tags": [
+   "graph",
+   "bfs"
+  ],
+  "pattern": "BFS reachability",
+  "summary": "BFS out from src; true the moment dest is reached",
+  "brief": {
+   "statements": [
+    "Given a graph as adjacency lists adj and two nodes src and dst, return true if dst can be reached from src by following edges (always true when src equals dst), otherwise false.",
+    "BFS out from src; true the moment dest is reached."
+   ],
+   "recipe": "BFS reachability; BFS out from src; true the moment dest is reached",
+   "equation": null
+  },
+  "timeComplexity": "O(V+E)",
+  "spaceComplexity": "O(V)",
+  "echoes": [
+   "guard-empty",
+   "dequeue",
+   "enqueue",
+   "visited-mark"
+  ],
+  "similar": [
+   "imp-0-03-find-shortest-path-with-bfs",
+   "imp-0-01-bfs-shortest-reach",
+   "imp-10-word-ladder",
+   "imp-3-remove-invalid-parentheses",
+   "imp-0-07-shortest-distance-from-all-buildings"
+  ],
+  "legacyRoom": "graphs/imp-0-05-has-path-from-source-to-destination",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func hasPathFromSourceToDestina(adj [][]int, src, dest int) bool {\n\tif src == dest {\n\t\treturn true\n\t}\n\tvisited := make([]bool, len(adj))\n\tq := []int{src}\n\tvisited[src] = true\n\tfor len(q) > 0 {\n\t\tv := q[0]\n\t\tq = q[1:]\n\t\tfor _, nb := range adj[v] {\n\t\t\tif nb == dest {\n\t\t\t\treturn true\n\t\t\t}\n\t\t\tif !visited[nb] {\n\t\t\t\tvisited[nb] = true\n\t\t\t\tq = append(q, nb)\n\t\t\t}\n\t\t}\n\t}\n\treturn false\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from collections import deque\n\ndef has_path(adj, src, dest):\n    if src == dest:\n        return True\n    visited = [False] * len(adj)\n    q = deque([src])\n    visited[src] = True\n    while q:\n        v = q.popleft()\n        for nb in adj[v]:\n            if nb == dest:\n                return True\n            if not visited[nb]:\n                visited[nb] = True\n                q.append(nb)\n    return False\n"
+  }
+ },
+ {
+  "id": "imp-0-06-print-all-paths-from-source-to-destination",
+  "title": "Print All Paths from Source to Destination",
+  "difficulty": "Medium",
+  "course": "Graphs",
+  "topic": "Reference problems",
+  "tags": [
+   "graph",
+   "dfs",
+   "backtracking"
+  ],
+  "pattern": "DFS path backtracking",
+  "summary": "DFS pushes onto path, snapshots at dest, then backtracks",
+  "brief": {
+   "statements": [
+    "Given a directed graph as adjacency lists adj and two nodes src and dest, return every path from src to dest that visits no node twice, each as the list of its nodes, in any order ([[src]] when src equals dest).",
+    "DFS pushes onto path, snapshots at dest, then backtracks."
+   ],
+   "recipe": "DFS path backtracking; DFS pushes onto path, snapshots at dest, then backtracks",
+   "equation": null
+  },
+  "timeComplexity": "O(V!)",
+  "spaceComplexity": "O(V)",
+  "echoes": [
+   "dequeue",
+   "enqueue",
+   "visited-mark",
+   "backtrack-undo",
+   "path-snapshot"
+  ],
+  "similar": [
+   "imp-13-robot-room-cleaner",
+   "prep-trees-print-all-root-to-leaf-paths",
+   "imp-16-detonate-the-maximum-bombs",
+   "imp-23-detect-cycle",
+   "imp-0-08-topological-sort-with-dfs"
+  ],
+  "legacyRoom": "graphs/imp-0-06-print-all-paths-from-source-to-destination",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func printAllPathsFromSourceToDestin(adj [][]int, src, dest int) [][]int {\n\tres := [][]int{}\n\tpath := []int{src}\n\tvisited := make([]bool, len(adj))\n\tvisited[src] = true\n\tbtPrintPaths(adj, src, dest, visited, &path, &res)\n\treturn res\n}\n\nfunc btPrintPaths(adj [][]int, v, dest int, visited []bool, path *[]int, res *[][]int) {\n\tif v == dest {\n\t\tcp := append([]int(nil), *path...)\n\t\t*res = append(*res, cp)\n\t\treturn\n\t}\n\tfor _, nb := range adj[v] {\n\t\tif !visited[nb] {\n\t\t\tvisited[nb] = true\n\t\t\t*path = append(*path, nb)\n\t\t\tbtPrintPaths(adj, nb, dest, visited, path, res)\n\t\t\t*path = (*path)[:len(*path)-1]\n\t\t\tvisited[nb] = false\n\t\t}\n\t}\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\ndef print_all_paths_from_source_to_destin(adj: List[List[int]], src: int, dest: int) -> List[List[int]]:\n    res: List[List[int]] = []\n    path: List[int] = [src]\n    visited = [False] * len(adj)\n    visited[src] = True\n    _bt_print_paths(adj, src, dest, visited, path, res)\n    return res\n\ndef _bt_print_paths(adj, v, dest, visited, path, res):\n    if v == dest:\n        res.append(path[:])\n        return\n    for nb in adj[v]:\n        if not visited[nb]:\n            visited[nb] = True\n            path.append(nb)\n            _bt_print_paths(adj, nb, dest, visited, path, res)\n            path.pop()\n            visited[nb] = False"
+  }
+ },
+ {
+  "id": "imp-0-07-shortest-distance-from-all-buildings",
+  "title": "Shortest Distance from All Buildings",
+  "difficulty": "Hard",
+  "course": "Graphs",
+  "topic": "Reference problems",
+  "tags": [
+   "graph",
+   "bfs",
+   "grid"
+  ],
+  "pattern": "BFS from each building",
+  "summary": "BFS from each building outward, accumulating distances to empty cells",
+  "brief": {
+   "statements": [
+    "Given an m × n grid where 0 is empty land, 1 is a building and 2 is an obstacle, return the smallest total number of 4-directional steps through empty land from one empty cell to every building, or −1 if no empty cell can reach all buildings.",
+    "BFS from each building outward, accumulating distances to empty cells."
+   ],
+   "recipe": "BFS from each building; BFS from each building outward, accumulating distances to empty cells",
+   "equation": null
+  },
+  "timeComplexity": "O(B·m·n)",
+  "spaceComplexity": "O(m·n)",
+  "echoes": [
+   "dequeue",
+   "enqueue",
+   "grid-dims",
+   "in-bounds",
+   "grid-dirs"
+  ],
+  "similar": [
+   "imp-12-shortest-path-in-binary-matrix",
+   "imp-11-shortest-path-in-a-grid-with-obstacles-eliminati",
+   "imp-0-01-bfs-shortest-reach",
+   "imp-24-number-of-islands",
+   "imp-0-05-has-path-from-source-to-destination"
+  ],
+  "legacyRoom": "graphs/imp-0-07-shortest-distance-from-all-buildings",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func shortestDistance(grid [][]int) int {\n\tm, n := len(grid), len(grid[0])\n\ttotalDist := make([][]int, m)\n\treach := make([][]int, m)\n\tfor i := range totalDist {\n\t\ttotalDist[i] = make([]int, n)\n\t\treach[i] = make([]int, n)\n\t}\n\tbuildings := 0\n\tdirs := [4][2]int{{0, 1}, {0, -1}, {1, 0}, {-1, 0}}\n\tfor r := 0; r < m; r++ {\n\t\tfor c := 0; c < n; c++ {\n\t\t\tif grid[r][c] == 1 {\n\t\t\t\tbuildings++\n\t\t\t\tvis := make([][]bool, m)\n\t\t\t\tfor k := range vis {\n\t\t\t\t\tvis[k] = make([]bool, n)\n\t\t\t\t}\n\t\t\t\tq := [][2]int{{r, c}}\n\t\t\t\tvis[r][c] = true\n\t\t\t\tdist := 0\n\t\t\t\tfor len(q) > 0 {\n\t\t\t\t\tdist++\n\t\t\t\t\tsz := len(q)\n\t\t\t\t\tfor s := 0; s < sz; s++ {\n\t\t\t\t\t\tcur := q[0]\n\t\t\t\t\t\tq = q[1:]\n\t\t\t\t\t\tfor _, d := range dirs {\n\t\t\t\t\t\t\tnr, nc := cur[0]+d[0], cur[1]+d[1]\n\t\t\t\t\t\t\tif nr >= 0 && nr < m && nc >= 0 && nc < n && !vis[nr][nc] && grid[nr][nc] == 0 {\n\t\t\t\t\t\t\t\tvis[nr][nc] = true\n\t\t\t\t\t\t\t\ttotalDist[nr][nc] += dist\n\t\t\t\t\t\t\t\treach[nr][nc]++\n\t\t\t\t\t\t\t\tq = append(q, [2]int{nr, nc})\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t}\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n\tres := 1 << 30\n\tfor r := 0; r < m; r++ {\n\t\tfor c := 0; c < n; c++ {\n\t\t\tif grid[r][c] == 0 && reach[r][c] == buildings && totalDist[r][c] < res {\n\t\t\t\tres = totalDist[r][c]\n\t\t\t}\n\t\t}\n\t}\n\tif res == 1<<30 {\n\t\treturn -1\n\t}\n\treturn res\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from collections import deque\nfrom typing import List\n\ndef shortestDistance(grid: List[List[int]]) -> int:\n    m, n = len(grid), len(grid[0])\n    total_dist = [[0] * n for _ in range(m)]\n    reach = [[0] * n for _ in range(m)]\n    buildings = 0\n    dirs = ((0, 1), (0, -1), (1, 0), (-1, 0))\n    for r in range(m):\n        for c in range(n):\n            if grid[r][c] == 1:\n                buildings += 1\n                vis = [[False] * n for _ in range(m)]\n                q = deque()\n                q.append((r, c))\n                vis[r][c] = True\n                dist = 0\n                while q:\n                    dist += 1\n                    sz = len(q)\n                    for _ in range(sz):\n                        cr, cc = q.popleft()\n                        for dr, dc in dirs:\n                            nr, nc = cr + dr, cc + dc\n                            if 0 <= nr < m and 0 <= nc < n and not vis[nr][nc] and grid[nr][nc] == 0:\n                                vis[nr][nc] = True\n                                total_dist[nr][nc] += dist\n                                reach[nr][nc] += 1\n                                q.append((nr, nc))\n    res = 1 << 30\n    for r in range(m):\n        for c in range(n):\n            if grid[r][c] == 0 and reach[r][c] == buildings and total_dist[r][c] < res:\n                res = total_dist[r][c]\n    if res == 1 << 30:\n        return -1\n    return res"
+  }
+ },
+ {
+  "id": "imp-1-subset-component",
+  "title": "Subset Component",
+  "difficulty": "Hard",
+  "course": "Graphs",
+  "topic": "Reference problems",
+  "tags": [
+   "graph",
+   "union-find",
+   "bit-manipulation"
+  ],
+  "pattern": "Subset DFS + 64-bit DSU",
+  "summary": "For each subset, use a DSU on 64 bits; each number's set bits are unioned together",
+  "brief": {
+   "statements": [
+    "Given an array d of n non-negative 64-bit integers, consider, for each of its 2ⁿ subsets, the graph on the 64 bit positions in which every chosen number connects all of its own set bits; return the sum of the connected-component counts of all these graphs.",
+    "For each subset, use a DSU on 64 bits; each number's set bits are unioned together."
+   ],
+   "recipe": "Subset DFS + 64-bit DSU; For each subset, use a DSU on 64 bits; each number's set bits are unioned together",
+   "equation": null
+  },
+  "timeComplexity": "O(2ⁿ · 64²)",
+  "spaceComplexity": "O(64 · n)",
+  "echoes": [
+   "prefix-sum"
+  ],
+  "similar": [
+   "imp-14-the-earliest-moment-when-everyone-become-friends",
+   "imp-8-merging-communities",
+   "imp-18-number-of-good-paths",
+   "imp-9-similar-string-groups",
+   "union-find"
+  ],
+  "legacyRoom": "graphs/imp-1-subset-component",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "import (\n\t\"math/bits\"\n)\n\ntype bitDSU [64]uint8\n\nfunc findConnectedComponents(d []uint64) int64 {\n\tvar active []uint64\n\tfor _, v := range d {\n\t\tif bits.OnesCount64(v) >= 2 {\n\t\t\tactive = append(active, v)\n\t\t}\n\t}\n\tinactive := len(d) - len(active)\n\n\tvar baseDSU bitDSU\n\tfor i := 0; i < 64; i++ {\n\t\tbaseDSU[i] = uint8(i)\n\t}\n\n\tvar total int64\n\tsubsetComponentDfs(active, 0, baseDSU, 64, &total)\n\treturn total << inactive\n}\n\nfunc bitDSUFind(dsu *bitDSU, x uint8) uint8 {\n\tfor dsu[x] != x {\n\t\tx = dsu[x]\n\t}\n\treturn x\n}\n\nfunc subsetComponentDfs(active []uint64, idx int, dsu bitDSU, cnt int, total *int64) {\n\tif idx == len(active) {\n\t\t*total += int64(cnt)\n\t\treturn\n\t}\n\tsubsetComponentDfs(active, idx+1, dsu, cnt, total)\n\n\tnext := dsu\n\tnc := cnt\n\tv := active[idx]\n\tfirst := -1\n\tfor v > 0 {\n\t\tb := bits.TrailingZeros64(v)\n\t\tif first == -1 {\n\t\t\tfirst = b\n\t\t} else {\n\t\t\tra, rb := bitDSUFind(&next, uint8(first)), bitDSUFind(&next, uint8(b))\n\t\t\tif ra != rb {\n\t\t\t\tnext[ra] = rb\n\t\t\t\tnc--\n\t\t\t}\n\t\t}\n\t\tv &= v - 1\n\t}\n\tsubsetComponentDfs(active, idx+1, next, nc, total)\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def find_connected_components(values: list[int]) -> int:\n    active = [value for value in values if value.bit_count() >= 2]\n\n    def visit(index: int, parent: list[int], count: int) -> int:\n        if index == len(active):\n            return count\n        total = visit(index + 1, parent, count)\n        next_parent = parent.copy()\n\n        def find(x: int) -> int:\n            while next_parent[x] != x:\n                x = next_parent[x]\n            return x\n        bits = [bit for bit in range(64) if active[index] >> bit & 1]\n        next_count = count\n        for bit in bits[1:]:\n            a, b = find(bits[0]), find(bit)\n            if a != b:\n                next_parent[a] = b\n                next_count -= 1\n        return total + visit(index + 1, next_parent, next_count)\n    return visit(0, list(range(64)), 64) << (len(values) - len(active))"
+  }
+ },
+ {
+  "id": "imp-10-word-ladder",
+  "title": "Word Ladder",
+  "difficulty": "Hard",
+  "course": "Graphs",
+  "topic": "Reference problems",
+  "tags": [
+   "graph",
+   "bfs",
+   "string"
+  ],
+  "pattern": "BFS level-by-level",
+  "summary": "BFS level by level; at each word try changing each position to a-z",
+  "brief": {
+   "statements": [
+    "Given beginWord, endWord and a list of words of the same length, return the number of words in the shortest sequence from beginWord to endWord in which consecutive words differ in exactly one letter and every word after beginWord is in the list, or 0 if no such sequence exists.",
+    "BFS level by level; at each word try changing each position to a-z."
+   ],
+   "recipe": "BFS level-by-level; BFS level by level; at each word try changing each position to a-z",
+   "equation": null
+  },
+  "timeComplexity": "O(n·L²·26)",
+  "spaceComplexity": "O(n·L)",
+  "echoes": [
+   "guard-empty",
+   "dequeue",
+   "enqueue"
+  ],
+  "similar": [
+   "imp-3-remove-invalid-parentheses",
+   "imp-0-01-bfs-shortest-reach",
+   "imp-0-03-find-shortest-path-with-bfs",
+   "imp-0-05-has-path-from-source-to-destination",
+   "imp-0-04-graph-traversal"
+  ],
+  "legacyRoom": "graphs/imp-10-word-ladder",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func ladderLength(beginWord string, endWord string, wordList []string) int {\n\twordSet := map[string]bool{}\n\tfor _, w := range wordList {\n\t\twordSet[w] = true\n\t}\n\tif !wordSet[endWord] {\n\t\treturn 0\n\t}\n\tq := []string{beginWord}\n\tsteps := 0\n\tfor len(q) > 0 {\n\t\tsteps++\n\t\tsz := len(q)\n\t\tfor i := 0; i < sz; i++ {\n\t\t\tcur := q[0]\n\t\t\tq = q[1:]\n\t\t\tif cur == endWord {\n\t\t\t\treturn steps\n\t\t\t}\n\t\t\tbuf := []byte(cur)\n\t\t\tfor j := 0; j < len(buf); j++ {\n\t\t\t\torig := buf[j]\n\t\t\t\tfor c := byte('a'); c <= 'z'; c++ {\n\t\t\t\t\tif c == orig {\n\t\t\t\t\t\tcontinue\n\t\t\t\t\t}\n\t\t\t\t\tbuf[j] = c\n\t\t\t\t\tw := string(buf)\n\t\t\t\t\tif wordSet[w] {\n\t\t\t\t\t\tq = append(q, w)\n\t\t\t\t\t\tdelete(wordSet, w)\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t\tbuf[j] = orig\n\t\t\t}\n\t\t}\n\t}\n\treturn 0\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from collections import deque\nfrom typing import List\n\ndef ladder_length(begin_word: str, end_word: str, word_list: List[str]) -> int:\n    word_set = set(word_list)\n    if end_word not in word_set:\n        return 0\n    q = deque([begin_word])\n    steps = 0\n    while q:\n        steps += 1\n        for _ in range(len(q)):\n            cur = q.popleft()\n            if cur == end_word:\n                return steps\n            buf = list(cur)\n            for j in range(len(buf)):\n                orig = buf[j]\n                for c in range(ord('a'), ord('z') + 1):\n                    ch = chr(c)\n                    if ch == orig:\n                        continue\n                    buf[j] = ch\n                    w = ''.join(buf)\n                    if w in word_set:\n                        q.append(w)\n                        word_set.discard(w)\n                buf[j] = orig\n    return 0"
+  }
+ },
+ {
+  "id": "imp-11-shortest-path-in-a-grid-with-obstacles-eliminati",
+  "title": "Shortest Path in a Grid with Obstacles Elimination",
+  "difficulty": "Hard",
+  "course": "Graphs",
+  "topic": "Reference problems",
+  "tags": [
+   "graph",
+   "bfs",
+   "grid"
+  ],
+  "pattern": "BFS with (r,c,remaining) state",
+  "summary": "BFS with state (row, col, remainingEliminations); visit each state only once",
+  "brief": {
+   "statements": [
+    "Given an m × n grid where 0 is an empty cell and 1 is an obstacle, and an integer k, return the minimum number of up/down/left/right moves from the top-left cell to the bottom-right cell when you may eliminate at most k obstacles, or −1 if no such walk exists.",
+    "BFS with state (row, col, remainingEliminations); visit each state only once."
+   ],
+   "recipe": "BFS with (r,c,remaining) state; BFS with state (row, col, remainingEliminations); visit each state only once",
+   "equation": null
+  },
+  "timeComplexity": "O(m·n·k)",
+  "spaceComplexity": "O(m·n·k)",
+  "echoes": [
+   "dequeue",
+   "enqueue",
+   "grid-dims",
+   "in-bounds",
+   "grid-dirs"
+  ],
+  "similar": [
+   "imp-12-shortest-path-in-binary-matrix",
+   "imp-0-07-shortest-distance-from-all-buildings",
+   "imp-24-number-of-islands",
+   "imp-10-word-ladder",
+   "imp-0-01-bfs-shortest-reach"
+  ],
+  "legacyRoom": "graphs/imp-11-shortest-path-in-a-grid-with-obstacles-eliminati",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func shortestPath(grid [][]int, k int) int {\n\tm, n := len(grid), len(grid[0])\n\tif m == 1 && n == 1 {\n\t\treturn 0\n\t}\n\tif k >= m+n-3 {\n\t\treturn m + n - 2\n\t}\n\tvis := make([][][]bool, m)\n\tfor i := range vis {\n\t\tvis[i] = make([][]bool, n)\n\t\tfor j := range vis[i] {\n\t\t\tvis[i][j] = make([]bool, k+1)\n\t\t}\n\t}\n\tq := [][3]int{{0, 0, k}}\n\tvis[0][0][k] = true\n\tdirs := [4][2]int{{0, 1}, {0, -1}, {1, 0}, {-1, 0}}\n\tsteps := 0\n\tfor len(q) > 0 {\n\t\tsteps++\n\t\tsz := len(q)\n\t\tfor i := 0; i < sz; i++ {\n\t\t\tcur := q[0]\n\t\t\tq = q[1:]\n\t\t\tr, c, rem := cur[0], cur[1], cur[2]\n\t\t\tfor _, d := range dirs {\n\t\t\t\tnr, nc := r+d[0], c+d[1]\n\t\t\t\tif nr < 0 || nr >= m || nc < 0 || nc >= n {\n\t\t\t\t\tcontinue\n\t\t\t\t}\n\t\t\t\tnextRem := rem - grid[nr][nc]\n\t\t\t\tif nextRem < 0 || vis[nr][nc][nextRem] {\n\t\t\t\t\tcontinue\n\t\t\t\t}\n\t\t\t\tif nr == m-1 && nc == n-1 {\n\t\t\t\t\treturn steps\n\t\t\t\t}\n\t\t\t\tvis[nr][nc][nextRem] = true\n\t\t\t\tq = append(q, [3]int{nr, nc, nextRem})\n\t\t\t}\n\t\t}\n\t}\n\treturn -1\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from collections import deque\nfrom typing import List\n\ndef shortest_path(grid: List[List[int]], k: int) -> int:\n    m, n = len(grid), len(grid[0])\n    if m == 1 and n == 1:\n        return 0\n    if k >= m + n - 3:\n        return m + n - 2\n    vis = [[[False] * (k + 1) for _ in range(n)] for _ in range(m)]\n    q = deque([(0, 0, k)])\n    vis[0][0][k] = True\n    dirs = [(0, 1), (0, -1), (1, 0), (-1, 0)]\n    steps = 0\n    while q:\n        steps += 1\n        for _ in range(len(q)):\n            r, c, rem = q.popleft()\n            for dr, dc in dirs:\n                nr, nc = r + dr, c + dc\n                if nr < 0 or nr >= m or nc < 0 or nc >= n:\n                    continue\n                next_rem = rem - grid[nr][nc]\n                if next_rem < 0 or vis[nr][nc][next_rem]:\n                    continue\n                if nr == m - 1 and nc == n - 1:\n                    return steps\n                vis[nr][nc][next_rem] = True\n                q.append((nr, nc, next_rem))\n    return -1"
+  }
+ },
+ {
+  "id": "imp-12-shortest-path-in-binary-matrix",
+  "title": "Shortest Path in Binary Matrix",
+  "difficulty": "Hard",
+  "course": "Graphs",
+  "topic": "Reference problems",
+  "tags": [
+   "graph",
+   "bfs",
+   "grid"
+  ],
+  "pattern": "BFS 8-directional",
+  "summary": "Standard BFS with 8-directional movement; mark visited by setting cell to 1",
+  "brief": {
+   "statements": [
+    "Given an n × n binary matrix grid, return the length of the shortest clear path from the top-left cell to the bottom-right cell, counted in cells, where a clear path uses only 0-cells and moves between cells that share an edge or a corner. Return −1 if no clear path exists.",
+    "Standard BFS with 8-directional movement; mark visited by setting cell to 1."
+   ],
+   "recipe": "BFS 8-directional; Standard BFS with 8-directional movement; mark visited by setting cell to 1",
+   "equation": null
+  },
+  "timeComplexity": "O(n²)",
+  "spaceComplexity": "O(n²)",
+  "echoes": [
+   "dequeue",
+   "enqueue",
+   "node-struct",
+   "swap",
+   "in-bounds",
+   "grid-dirs"
+  ],
+  "similar": [
+   "imp-11-shortest-path-in-a-grid-with-obstacles-eliminati",
+   "imp-0-07-shortest-distance-from-all-buildings",
+   "imp-24-number-of-islands",
+   "imp-0-01-bfs-shortest-reach",
+   "imp-10-word-ladder"
+  ],
+  "legacyRoom": "graphs/imp-12-shortest-path-in-binary-matrix",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func shortestPathBinaryMatrix(grid [][]int) int {\n\tn := len(grid)\n\tif grid[0][0] != 0 || grid[n-1][n-1] != 0 {\n\t\treturn -1\n\t}\n\tdirs := [8][2]int{{-1, -1}, {-1, 0}, {-1, 1}, {0, -1}, {0, 1}, {1, -1}, {1, 0}, {1, 1}}\n\tq := [][2]int{{0, 0}}\n\tgrid[0][0] = 1\n\tsteps := 1\n\tfor len(q) > 0 {\n\t\tsz := len(q)\n\t\tfor i := 0; i < sz; i++ {\n\t\t\tcur := q[0]\n\t\t\tq = q[1:]\n\t\t\tr, c := cur[0], cur[1]\n\t\t\tif r == n-1 && c == n-1 {\n\t\t\t\treturn steps\n\t\t\t}\n\t\t\tfor _, d := range dirs {\n\t\t\t\tnr, nc := r+d[0], c+d[1]\n\t\t\t\tif nr >= 0 && nr < n && nc >= 0 && nc < n && grid[nr][nc] == 0 {\n\t\t\t\t\tgrid[nr][nc] = 1\n\t\t\t\t\tq = append(q, [2]int{nr, nc})\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\tsteps++\n\t}\n\treturn -1\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from collections import deque\nfrom typing import List\n\ndef shortestPathBinaryMatrix(grid: List[List[int]]) -> int:\n    n = len(grid)\n    if grid[0][0] != 0 or grid[n - 1][n - 1] != 0:\n        return -1\n    dirs = [(-1, -1), (-1, 0), (-1, 1), (0, -1), (0, 1), (1, -1), (1, 0), (1, 1)]\n    q = deque([(0, 0)])\n    grid[0][0] = 1\n    steps = 1\n    while q:\n        for _ in range(len(q)):\n            r, c = q.popleft()\n            if r == n - 1 and c == n - 1:\n                return steps\n            for dr, dc in dirs:\n                nr, nc = r + dr, c + dc\n                if 0 <= nr < n and 0 <= nc < n and grid[nr][nc] == 0:\n                    grid[nr][nc] = 1\n                    q.append((nr, nc))\n        steps += 1\n    return -1"
+  }
+ }
+]

@@ -1,0 +1,539 @@
+[
+ {
+  "id": "prep-trees-populate-next-pointers-to-right",
+  "title": "Populate next pointers to right",
+  "difficulty": "Medium",
+  "course": "Trees",
+  "topic": "Trees",
+  "tags": [
+   "tree"
+  ],
+  "pattern": "Level order connect",
+  "summary": "Use the next-links of the current level to wire the children below",
+  "brief": {
+   "statements": [
+    "Given the root of a perfect binary tree (every internal node has two children and all leaves are on the same level), set each node's next pointer to the node immediately to its right on the same level, or to null for the last node of each level, and return the root.",
+    "Use the next-links of the current level to wire the children below."
+   ],
+   "recipe": "left.Next=right; right.Next=cur.Next.Left; drop to leftmost",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "guard-empty",
+   "dequeue",
+   "enqueue",
+   "node-struct",
+   "list-advance"
+  ],
+  "similar": [
+   "prep-trees-print-leaves",
+   "prep-trees-path-sum-to-k"
+  ],
+  "legacyRoom": "trees/prep-trees-populate-next-pointers-to-right",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type TreeNode struct {\n\tVal         int\n\tLeft, Right *TreeNode\n\tNext        *TreeNode\n}\n\nfunc populateNextPointersToRight(root *TreeNode) *TreeNode {\n\tif root == nil {\n\t\treturn nil\n\t}\n\tleftmost := root\n\tfor leftmost.Left != nil {\n\t\tcur := leftmost\n\t\tvar nextLeft *TreeNode\n\t\tfor cur != nil {\n\t\t\tif cur.Left != nil {\n\t\t\t\tcur.Left.Next = cur.Right\n\t\t\t\tif cur.Next != nil {\n\t\t\t\t\tcur.Right.Next = cur.Next.Left\n\t\t\t\t}\n\t\t\t\tif nextLeft == nil {\n\t\t\t\t\tnextLeft = cur.Left\n\t\t\t\t}\n\t\t\t}\n\t\t\tcur = cur.Next\n\t\t}\n\t\tleftmost = nextLeft\n\t}\n\treturn root\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import Optional\n\nclass TreeNode:\n    def __init__(self, val: int = 0, left: \"Optional[TreeNode]\" = None,\n                 right: \"Optional[TreeNode]\" = None, next: \"Optional[TreeNode]\" = None):\n        self.val = val\n        self.left = left\n        self.right = right\n        self.next = next\n\ndef populate_next_pointers_to_right(root: \"Optional[TreeNode]\") -> \"Optional[TreeNode]\":\n    if root is None:\n        return None\n    leftmost = root\n    while leftmost.left is not None:\n        cur = leftmost\n        next_left = None\n        while cur is not None:\n            if cur.left is not None:\n                cur.left.next = cur.right\n                if cur.next is not None:\n                    cur.right.next = cur.next.left\n                if next_left is None:\n                    next_left = cur.left\n            cur = cur.next\n        leftmost = next_left\n    return root"
+  }
+ },
+ {
+  "id": "prep-trees-print-all-root-to-leaf-paths",
+  "title": "Print all root to leaf paths",
+  "difficulty": "Medium",
+  "course": "Trees",
+  "topic": "Trees",
+  "tags": [
+   "tree",
+   "dfs"
+  ],
+  "pattern": "DFS path",
+  "summary": "Push value on entry, snapshot a copy at each leaf, pop on exit",
+  "brief": {
+   "statements": [
+    "Given the root of a binary tree, return every root-to-leaf path as a list of node values, with the paths ordered by their leaves from left to right (a leaf is a node with no children; an empty tree has no paths).",
+    "Push value on entry, snapshot a copy at each leaf, pop on exit."
+   ],
+   "recipe": "leaf -> copy path into out; always pop on return",
+   "equation": null
+  },
+  "timeComplexity": "O(n^2)",
+  "spaceComplexity": "O(h)",
+  "echoes": [
+   "guard-empty",
+   "dequeue",
+   "enqueue",
+   "node-struct",
+   "path-snapshot"
+  ],
+  "similar": [
+   "prep-trees-lowest-common-ancestor-of-a-binary-tree",
+   "prep-trees-find-leaves-of-binary-tree",
+   "prep-trees-binary-tree-right-side-view",
+   "prep-trees-count-good-nodes-in-binary-tree",
+   "prep-trees-convert-binary-search-tree-to-sorted-doubly-linked-list"
+  ],
+  "legacyRoom": "trees/prep-trees-print-all-root-to-leaf-paths",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type TreeNode struct {\n\tVal         int\n\tLeft, Right *TreeNode\n}\n\nfunc printAllRootToLeafPaths(root *TreeNode) [][]int {\n\tout := [][]int{}\n\tpath := []int{}\n\tvar dfs func(*TreeNode)\n\tdfs = func(node *TreeNode) {\n\t\tif node == nil {\n\t\t\treturn\n\t\t}\n\t\tpath = append(path, node.Val)\n\t\tif node.Left == nil && node.Right == nil {\n\t\t\tcp := append([]int(nil), path...)\n\t\t\tout = append(out, cp)\n\t\t} else {\n\t\t\tdfs(node.Left)\n\t\t\tdfs(node.Right)\n\t\t}\n\t\tpath = path[:len(path)-1]\n\t}\n\tdfs(root)\n\treturn out\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "class TreeNode:\n    def __init__(self, val: int = 0, left=None, right=None):\n        self.val, self.left, self.right = val, left, right\n\ndef print_all_root_to_leaf_paths(root) -> list[list[int]]:\n    result, path = [], []\n\n    def visit(node) -> None:\n        if node is None:\n            return\n        path.append(node.val)\n        if node.left is None and node.right is None:\n            result.append(path.copy())\n        else:\n            visit(node.left)\n            visit(node.right)\n        path.pop()\n    visit(root)\n    return result"
+  }
+ },
+ {
+  "id": "prep-trees-print-leaves",
+  "title": "Print leaves",
+  "difficulty": "Medium",
+  "course": "Trees",
+  "topic": "Trees",
+  "tags": [
+   "tree"
+  ],
+  "pattern": "Post-order leaves",
+  "summary": "Collect every node that has no children",
+  "brief": {
+   "statements": [
+    "Given the root of a binary tree, return the values of its leaves (nodes with no children) in left-to-right order; an empty tree has no leaves.",
+    "Collect every node that has no children."
+   ],
+   "recipe": "both children nil -> append val",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(h)",
+  "echoes": [
+   "guard-empty",
+   "dequeue",
+   "enqueue",
+   "node-struct"
+  ],
+  "similar": [
+   "prep-trees-populate-next-pointers-to-right"
+  ],
+  "legacyRoom": "trees/prep-trees-print-leaves",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type TreeNode struct {\n\tVal         int\n\tLeft, Right *TreeNode\n}\n\nfunc printLeaves(root *TreeNode) []int {\n\tout := []int{}\n\tvar dfs func(*TreeNode)\n\tdfs = func(node *TreeNode) {\n\t\tif node == nil {\n\t\t\treturn\n\t\t}\n\t\tif node.Left == nil && node.Right == nil {\n\t\t\tout = append(out, node.Val)\n\t\t\treturn\n\t\t}\n\t\tdfs(node.Left)\n\t\tdfs(node.Right)\n\t}\n\tdfs(root)\n\treturn out\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List, Optional\n\nclass TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n\ndef printLeaves(root: Optional[TreeNode]) -> List[int]:\n    out: List[int] = []\n\n    def dfs(node: Optional[TreeNode]) -> None:\n        if node is None:\n            return\n        if node.left is None and node.right is None:\n            out.append(node.val)\n            return\n        dfs(node.left)\n        dfs(node.right)\n    dfs(root)\n    return out"
+  }
+ },
+ {
+  "id": "prep-trees-print-side-view",
+  "title": "Print side view",
+  "difficulty": "Medium",
+  "course": "Trees",
+  "topic": "Trees",
+  "tags": [
+   "tree",
+   "bfs"
+  ],
+  "pattern": "BFS rightmost",
+  "summary": "Take the last node seen on each BFS level",
+  "brief": {
+   "statements": [
+    "Given the root of a binary tree, return the values of the nodes you can see standing on its right side, ordered from top to bottom (the rightmost node of each level).",
+    "Take the last node seen on each BFS level."
+   ],
+   "recipe": "i==sz-1 -> append node.Val",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "guard-empty",
+   "dequeue",
+   "enqueue",
+   "node-struct"
+  ],
+  "similar": [
+   "prep-trees-print-vertical",
+   "prep-trees-level-order",
+   "prep-trees-nary-tree-distance-of-two-nodes",
+   "prep-trees-binary-tree-zigzag-level-order-traversal",
+   "prep-trees-nary-tree-level-order"
+  ],
+  "legacyRoom": "trees/prep-trees-print-side-view",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type TreeNode struct {\n\tVal         int\n\tLeft, Right *TreeNode\n}\n\nfunc printSideView(root *TreeNode) []int {\n\tif root == nil {\n\t\treturn nil\n\t}\n\tout := []int{}\n\tq := []*TreeNode{root}\n\tfor len(q) > 0 {\n\t\tsz := len(q)\n\t\tfor i := 0; i < sz; i++ {\n\t\t\tnode := q[0]\n\t\t\tq = q[1:]\n\t\t\tif i == sz-1 {\n\t\t\t\tout = append(out, node.Val)\n\t\t\t}\n\t\t\tif node.Left != nil {\n\t\t\t\tq = append(q, node.Left)\n\t\t\t}\n\t\t\tif node.Right != nil {\n\t\t\t\tq = append(q, node.Right)\n\t\t\t}\n\t\t}\n\t}\n\treturn out\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from collections import deque\nfrom typing import List, Optional\n\nclass TreeNode:\n    def __init__(self, val: int = 0, left: \"Optional[TreeNode]\" = None, right: \"Optional[TreeNode]\" = None):\n        self.val = val\n        self.left = left\n        self.right = right\n\ndef printSideView(root: Optional[TreeNode]) -> Optional[List[int]]:\n    if root is None:\n        return None\n    out: List[int] = []\n    q: deque = deque([root])\n    while q:\n        sz = len(q)\n        for i in range(sz):\n            node = q.popleft()\n            if i == sz - 1:\n                out.append(node.val)\n            if node.left is not None:\n                q.append(node.left)\n            if node.right is not None:\n                q.append(node.right)\n    return out"
+  }
+ },
+ {
+  "id": "prep-trees-print-vertical",
+  "title": "Print vertical",
+  "difficulty": "Medium",
+  "course": "Trees",
+  "topic": "Trees",
+  "tags": [
+   "tree",
+   "bfs"
+  ],
+  "pattern": "Column map BFS",
+  "summary": "Track a column offset: root=0, left is -1, right is +1",
+  "brief": {
+   "statements": [
+    "Given the root of a binary tree, return its node values grouped by vertical column, from the leftmost column to the rightmost. The root is in column 0, and a left or right child is one column to the left or right of its parent. Within a column, list values from top to bottom, and list values in the same row from left to right.",
+    "Track a column offset: root=0, left is -1, right is +1."
+   ],
+   "recipe": "BFS carrying col; map col->vals; emit min..max columns",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "guard-empty",
+   "dequeue",
+   "enqueue",
+   "node-struct",
+   "sort-call"
+  ],
+  "similar": [
+   "prep-trees-binary-tree-vertical-order-traversal",
+   "prep-trees-vertical-order-traversal-of-a-binary-tree",
+   "prep-trees-print-side-view",
+   "prep-trees-serialize-and-deserialize",
+   "prep-trees-binary-tree-zigzag-level-order-traversal"
+  ],
+  "legacyRoom": "trees/prep-trees-print-vertical",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type TreeNode struct {\n\tVal         int\n\tLeft, Right *TreeNode\n}\n\nfunc printVertical(root *TreeNode) [][]int {\n\tif root == nil {\n\t\treturn nil\n\t}\n\ttype pair struct {\n\t\tnode *TreeNode\n\t\tcol  int\n\t}\n\tcols := map[int][]int{}\n\tminC, maxC := 0, 0\n\tq := []pair{{root, 0}}\n\tfor len(q) > 0 {\n\t\tp := q[0]\n\t\tq = q[1:]\n\t\tcols[p.col] = append(cols[p.col], p.node.Val)\n\t\tif p.col < minC {\n\t\t\tminC = p.col\n\t\t}\n\t\tif p.col > maxC {\n\t\t\tmaxC = p.col\n\t\t}\n\t\tif p.node.Left != nil {\n\t\t\tq = append(q, pair{p.node.Left, p.col - 1})\n\t\t}\n\t\tif p.node.Right != nil {\n\t\t\tq = append(q, pair{p.node.Right, p.col + 1})\n\t\t}\n\t}\n\tout := [][]int{}\n\tfor c := minC; c <= maxC; c++ {\n\t\tif v, ok := cols[c]; ok {\n\t\t\tout = append(out, v)\n\t\t}\n\t}\n\treturn out\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from collections import deque\nfrom typing import List, Optional\n\nclass TreeNode:\n    def __init__(self, val: int = 0, left: 'Optional[TreeNode]' = None, right: 'Optional[TreeNode]' = None):\n        self.val = val\n        self.left = left\n        self.right = right\n\ndef printVertical(root: Optional[TreeNode]) -> Optional[List[List[int]]]:\n    if root is None:\n        return None\n    cols = {}\n    minC, maxC = 0, 0\n    q = deque()\n    q.append((root, 0))\n    while q:\n        node, col = q.popleft()\n        cols.setdefault(col, []).append(node.val)\n        if col < minC:\n            minC = col\n        if col > maxC:\n            maxC = col\n        if node.left is not None:\n            q.append((node.left, col - 1))\n        if node.right is not None:\n            q.append((node.right, col + 1))\n    out = []\n    for c in range(minC, maxC + 1):\n        if c in cols:\n            out.append(cols[c])\n    return out"
+  }
+ },
+ {
+  "id": "prep-trees-recover-binary-search-tree",
+  "title": "Recover Binary Search Tree",
+  "difficulty": "Medium",
+  "course": "Trees",
+  "topic": "Trees",
+  "tags": [
+   "tree",
+   "dfs"
+  ],
+  "pattern": "Inorder DFS (find two inversions)",
+  "summary": "In-order traversal of a valid BST is sorted. Two swapped nodes create inversions.",
+  "brief": {
+   "statements": [
+    "Given the root of a binary search tree with distinct values in which the values of exactly two nodes were swapped by mistake, restore the tree in place so that it is a valid binary search tree again, without changing its structure.",
+    "In-order traversal of a valid BST is sorted. Two swapped nodes create inversions."
+   ],
+   "recipe": "In-order traversal of a valid BST is sorted. Track `prev`; at the first inversion save `prev` as `first`, at every inversion set `second` to the current node, then swap their values.",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(h)",
+  "echoes": [
+   "guard-empty",
+   "node-struct",
+   "window-slide"
+  ],
+  "similar": [
+   "prep-trees-convert-binary-search-tree-to-sorted-doubly-linked-list",
+   "prep-trees-serialize-and-deserialize-binary-tree",
+   "prep-trees-sum-of-nodes",
+   "prep-trees-count-good-nodes-in-binary-tree",
+   "prep-trees-binary-tree-maximum-path-sum"
+  ],
+  "legacyRoom": "trees/prep-trees-recover-binary-search-tree",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type TreeNode struct {\n\tVal   int\n\tLeft  *TreeNode\n\tRight *TreeNode\n}\n\nfunc recoverTree(root *TreeNode) {\n\tvar first, second, prev *TreeNode\n\tvar inorder func(node *TreeNode)\n\tinorder = func(node *TreeNode) {\n\t\tif node == nil {\n\t\t\treturn\n\t\t}\n\t\tinorder(node.Left)\n\t\tif prev != nil && prev.Val > node.Val {\n\t\t\tif first == nil {\n\t\t\t\tfirst = prev\n\t\t\t}\n\t\t\tsecond = node\n\t\t}\n\t\tprev = node\n\t\tinorder(node.Right)\n\t}\n\tinorder(root)\n\tfirst.Val, second.Val = second.Val, first.Val\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import Optional\n\nclass TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n\nclass Solution:\n    def recoverTree(self, root: Optional[TreeNode]) -> None:\n        first = second = prev = None\n\n        def inorder(node: Optional[TreeNode]) -> None:\n            nonlocal first, second, prev\n            if node is None:\n                return\n            inorder(node.left)\n            if prev is not None and prev.val > node.val:\n                if first is None:\n                    first = prev\n                second = node\n            prev = node\n            inorder(node.right)\n        inorder(root)\n        first.val, second.val = second.val, first.val"
+  }
+ },
+ {
+  "id": "prep-trees-serialize-and-deserialize",
+  "title": "Serialize and deserialize",
+  "difficulty": "Hard",
+  "course": "Trees",
+  "topic": "Trees",
+  "tags": [
+   "tree",
+   "bfs"
+  ],
+  "pattern": "BFS serialize",
+  "summary": "Encode the tree level by level with # placeholders for nil children; rebuild it level by level by assigning each queued parent its next two tokens.",
+  "brief": {
+   "statements": [
+    "Given the root of a binary tree, encode the tree as a string and decode that string back into a tree. Return both the string and the rebuilt tree, which must have exactly the same shape and values as the original. The reference writes the tree in level order, with # for every missing child and commas between tokens; an empty tree becomes the empty string.",
+    "Encode the tree level by level with # placeholders for nil children; rebuild it level by level by assigning each queued parent its next two tokens."
+   ],
+   "recipe": "BFS serialization emits every value and # placeholder; BFS deserialization queues non-nil parents and consumes two child tokens for each parent.",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "guard-empty",
+   "dequeue",
+   "enqueue",
+   "node-struct",
+   "swap",
+   "two-pointer-move"
+  ],
+  "similar": [
+   "prep-trees-print-vertical",
+   "prep-trees-nary-tree-level-order",
+   "prep-trees-level-order",
+   "prep-trees-nary-tree-distance-of-two-nodes",
+   "prep-trees-print-side-view"
+  ],
+  "legacyRoom": "trees/prep-trees-serialize-and-deserialize",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type TreeNode struct {\n\tVal         int\n\tLeft, Right *TreeNode\n}\n\nfunc serializeAndDeserialize(root *TreeNode) (string, *TreeNode) {\n\tif root == nil {\n\t\treturn \"\", nil\n\t}\n\tvar parts []string\n\tq := []*TreeNode{root}\n\tfor len(q) > 0 {\n\t\tnode := q[0]\n\t\tq = q[1:]\n\t\tif node == nil {\n\t\t\tparts = append(parts, \"#\")\n\t\t\tcontinue\n\t\t}\n\t\tparts = append(parts, itoa(node.Val))\n\t\tq = append(q, node.Left, node.Right)\n\t}\n\tdata := joinComma(parts)\n\treturn data, deserializeTree(data)\n}\n\nfunc itoa(n int) string {\n\tif n == 0 {\n\t\treturn \"0\"\n\t}\n\tneg := n < 0\n\tvar magnitude uint\n\tif neg {\n\t\tmagnitude = uint(-(n + 1))\n\t\tmagnitude++\n\t} else {\n\t\tmagnitude = uint(n)\n\t}\n\tvar d []byte\n\tfor magnitude > 0 {\n\t\td = append(d, byte('0'+magnitude%10))\n\t\tmagnitude /= 10\n\t}\n\tif neg {\n\t\td = append(d, '-')\n\t}\n\tfor i, j := 0, len(d)-1; i < j; i, j = i+1, j-1 {\n\t\td[i], d[j] = d[j], d[i]\n\t}\n\treturn string(d)\n}\n\nfunc joinComma(parts []string) string {\n\tif len(parts) == 0 {\n\t\treturn \"\"\n\t}\n\tsize := len(parts) - 1\n\tfor _, part := range parts {\n\t\tsize += len(part)\n\t}\n\tbuf := make([]byte, 0, size)\n\tfor i, part := range parts {\n\t\tif i > 0 {\n\t\t\tbuf = append(buf, 44)\n\t\t}\n\t\tbuf = append(buf, part...)\n\t}\n\treturn string(buf)\n}\n\nfunc splitComma(s string) []string {\n\tout := []string{}\n\tstart := 0\n\tfor i := 0; i <= len(s); i++ {\n\t\tif i == len(s) || s[i] == ',' {\n\t\t\tout = append(out, s[start:i])\n\t\t\tstart = i + 1\n\t\t}\n\t}\n\treturn out\n}\n\nfunc atoi(s string) int {\n\tif s == \"#\" || s == \"\" {\n\t\treturn 0\n\t}\n\tneg := false\n\ti := 0\n\tif s[0] == '-' {\n\t\tneg = true\n\t\ti = 1\n\t}\n\tn := 0\n\tfor ; i < len(s); i++ {\n\t\tdigit := int(s[i] - '0')\n\t\tif neg {\n\t\t\tn = n*10 - digit\n\t\t} else {\n\t\t\tn = n*10 + digit\n\t\t}\n\t}\n\treturn n\n}\n\nfunc deserializeTree(data string) *TreeNode {\n\tif data == \"\" {\n\t\treturn nil\n\t}\n\tvals := splitComma(data)\n\tif len(vals) == 0 || vals[0] == \"#\" {\n\t\treturn nil\n\t}\n\troot := &TreeNode{Val: atoi(vals[0])}\n\tq := []*TreeNode{root}\n\tidx := 1\n\tfor head := 0; head < len(q) && idx < len(vals); head++ {\n\t\tparent := q[head]\n\t\tif vals[idx] != \"#\" {\n\t\t\tparent.Left = &TreeNode{Val: atoi(vals[idx])}\n\t\t\tq = append(q, parent.Left)\n\t\t}\n\t\tidx++\n\t\tif idx < len(vals) && vals[idx] != \"#\" {\n\t\t\tparent.Right = &TreeNode{Val: atoi(vals[idx])}\n\t\t\tq = append(q, parent.Right)\n\t\t}\n\t\tidx++\n\t}\n\treturn root\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List, Optional, Tuple\n\nclass TreeNode:\n    def __init__(self, val: int = 0, left: \"Optional[TreeNode]\" = None, right: \"Optional[TreeNode]\" = None):\n        self.val = val\n        self.left = left\n        self.right = right\n\ndef serializeAndDeserialize(root: Optional[TreeNode]) -> Tuple[str, Optional[TreeNode]]:\n    if root is None:\n        return \"\", None\n    parts: List[str] = []\n    q: List[Optional[TreeNode]] = [root]\n    head = 0\n    while head < len(q):\n        node = q[head]\n        head += 1\n        if node is None:\n            parts.append(\"#\")\n            continue\n        parts.append(_itoa(node.val))\n        q.append(node.left)\n        q.append(node.right)\n    data = _join_comma(parts)\n    return data, _deserialize_tree(data)\n\ndef _itoa(n: int) -> str:\n    if n == 0:\n        return \"0\"\n    neg = False\n    if n < 0:\n        neg = True\n        n = -n\n    d: List[int] = []\n    while n > 0:\n        d.append(ord('0') + n % 10)\n        n //= 10\n    if neg:\n        d.append(ord('-'))\n    d.reverse()\n    return bytes(d).decode('ascii')\n\ndef _join_comma(parts: List[str]) -> str:\n    return \",\".join(parts)\n\ndef _split_comma(s: str) -> List[str]:\n    b = s.encode('utf-8')\n    out: List[str] = []\n    start = 0\n    for i in range(len(b) + 1):\n        if i == len(b) or b[i] == ord(','):\n            out.append(b[start:i].decode('utf-8'))\n            start = i + 1\n    return out\n\ndef _atoi(s: str) -> int:\n    if s == \"#\" or s == \"\":\n        return 0\n    b = s.encode('utf-8')\n    neg = False\n    i = 0\n    if b[0] == ord('-'):\n        neg = True\n        i = 1\n    n = 0\n    while i < len(b):\n        n = n * 10 + (b[i] - ord('0'))\n        i += 1\n    if neg:\n        return -n\n    return n\n\ndef _deserialize_tree(data: str) -> Optional[TreeNode]:\n    if data == \"\":\n        return None\n    vals = _split_comma(data)\n    if len(vals) == 0 or vals[0] == \"#\":\n        return None\n    root = TreeNode(_atoi(vals[0]))\n    q: List[TreeNode] = [root]\n    head = 0\n    idx = 1\n    while head < len(q) and idx < len(vals):\n        parent = q[head]\n        head += 1\n        if vals[idx] != \"#\":\n            parent.left = TreeNode(_atoi(vals[idx]))\n            q.append(parent.left)\n        idx += 1\n        if idx < len(vals) and vals[idx] != \"#\":\n            parent.right = TreeNode(_atoi(vals[idx]))\n            q.append(parent.right)\n        idx += 1\n    return root"
+  }
+ },
+ {
+  "id": "prep-trees-serialize-and-deserialize-binary-tree",
+  "title": "Serialize and Deserialize Binary Tree",
+  "difficulty": "Medium",
+  "course": "Trees",
+  "topic": "Trees",
+  "tags": [
+   "tree",
+   "dfs"
+  ],
+  "pattern": "Preorder DFS",
+  "summary": "**Serialize**: preorder DFS, write `val,` or `null,` for nil nodes",
+  "brief": {
+   "statements": [
+    "Design a Codec for binary trees. serialize(root) turns a tree into a string, and deserialize(data) rebuilds a tree from such a string, so that deserialize(serialize(root)) has exactly the same shape and values as root. Any string format is allowed; the reference writes a preorder walk with \"null\" for every missing child.",
+    "**Serialize**: preorder DFS, write `val,` or `null,` for nil nodes."
+   ],
+   "recipe": "**Serialize**: preorder DFS, write `val,` or `null,` for nil nodes; **Deserialize**: split by `,`, preorder DFS with a shared index counter",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "guard-empty",
+   "dequeue",
+   "enqueue",
+   "node-struct"
+  ],
+  "similar": [
+   "prep-trees-sum-of-nodes",
+   "prep-trees-recover-binary-search-tree",
+   "prep-trees-convert-binary-search-tree-to-sorted-doubly-linked-list",
+   "prep-trees-lowest-common-ancestor-of-a-binary-tree",
+   "prep-trees-count-good-nodes-in-binary-tree"
+  ],
+  "legacyRoom": "trees/prep-trees-serialize-and-deserialize-binary-tree",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "import (\n\t\"strconv\"\n\t\"strings\"\n)\n\ntype TreeNode struct {\n\tVal   int\n\tLeft  *TreeNode\n\tRight *TreeNode\n}\n\ntype Codec struct{}\n\nfunc Constructor() Codec { return Codec{} }\n\nfunc (c *Codec) serialize(root *TreeNode) string {\n\tvar sb strings.Builder\n\tvar dfs func(node *TreeNode)\n\tdfs = func(node *TreeNode) {\n\t\tif node == nil {\n\t\t\tsb.WriteString(\"null,\")\n\t\t\treturn\n\t\t}\n\t\tsb.WriteString(strconv.Itoa(node.Val) + \",\")\n\t\tdfs(node.Left)\n\t\tdfs(node.Right)\n\t}\n\tdfs(root)\n\treturn sb.String()\n}\n\nfunc (c *Codec) deserialize(data string) *TreeNode {\n\ttokens := strings.Split(data, \",\")\n\tidx := 0\n\tvar dfs func() *TreeNode\n\tdfs = func() *TreeNode {\n\t\tif idx >= len(tokens) || tokens[idx] == \"\" || tokens[idx] == \"null\" {\n\t\t\tidx++\n\t\t\treturn nil\n\t\t}\n\t\tval, _ := strconv.Atoi(tokens[idx])\n\t\tidx++\n\t\treturn &TreeNode{Val: val, Left: dfs(), Right: dfs()}\n\t}\n\treturn dfs()\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "import sys\nsys.setrecursionlimit(100000)\n\nclass TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n\nclass Codec:\n    def serialize(self, root):\n        parts = []\n\n        def dfs(node):\n            if node is None:\n                parts.append(\"null,\")\n                return\n            parts.append(str(node.val) + \",\")\n            dfs(node.left)\n            dfs(node.right)\n        dfs(root)\n        return \"\".join(parts)\n\n    def deserialize(self, data):\n        tokens = data.split(\",\")\n        self._idx = 0\n\n        def dfs():\n            if self._idx >= len(tokens) or tokens[self._idx] == \"\" or tokens[self._idx] == \"null\":\n                self._idx += 1\n                return None\n            val = int(tokens[self._idx])\n            self._idx += 1\n            node = TreeNode(val)\n            node.left = dfs()\n            node.right = dfs()\n            return node\n        return dfs()"
+  }
+ },
+ {
+  "id": "prep-trees-step-by-step-directions-from-a-binary-tree-node-to-another",
+  "title": "Step-By-Step Directions From a Binary Tree Node to Another",
+  "difficulty": "Medium",
+  "course": "Trees",
+  "topic": "Trees",
+  "tags": [
+   "tree"
+  ],
+  "pattern": "Two Paths + LCA via Common Prefix",
+  "summary": "Find root-to-start path and root-to-dest path (as sequences of 'L'/'R')",
+  "brief": {
+   "statements": [
+    "Given the root of a binary tree whose n nodes have the distinct values 1 to n, and two different values startValue and destValue, return the shortest route from the start node to the destination node. Write the route as a string of 'L' (move to the left child), 'R' (move to the right child) and 'U' (move to the parent).",
+    "Find root-to-start path and root-to-dest path (as sequences of 'L'/'R')."
+   ],
+   "recipe": "find root-to-start and root-to-destination paths; remove their common prefix; emit U for the remaining start path, then append the destination suffix",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "guard-empty",
+   "dequeue",
+   "enqueue",
+   "node-struct"
+  ],
+  "similar": [
+   "prep-trees-serialize-and-deserialize-binary-tree"
+  ],
+  "legacyRoom": "trees/prep-trees-step-by-step-directions-from-a-binary-tree-node-to-another",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "import \"strings\"\n\ntype TreeNode struct {\n\tVal   int\n\tLeft  *TreeNode\n\tRight *TreeNode\n}\n\nfunc getDirections(root *TreeNode, startValue int, destValue int) string {\n\tvar findPath func(node *TreeNode, val int, path *[]byte) bool\n\tfindPath = func(node *TreeNode, val int, path *[]byte) bool {\n\t\tif node == nil {\n\t\t\treturn false\n\t\t}\n\t\tif node.Val == val {\n\t\t\treturn true\n\t\t}\n\t\t*path = append(*path, 'L')\n\t\tif findPath(node.Left, val, path) {\n\t\t\treturn true\n\t\t}\n\t\t(*path)[len(*path)-1] = 'R'\n\t\tif findPath(node.Right, val, path) {\n\t\t\treturn true\n\t\t}\n\t\t*path = (*path)[:len(*path)-1]\n\t\treturn false\n\t}\n\tvar sp, dp []byte\n\tfindPath(root, startValue, &sp)\n\tfindPath(root, destValue, &dp)\n\ti := 0\n\tfor i < len(sp) && i < len(dp) && sp[i] == dp[i] {\n\t\ti++\n\t}\n\tvar sb strings.Builder\n\tfor k := i; k < len(sp); k++ {\n\t\tsb.WriteByte('U')\n\t}\n\tsb.Write(dp[i:])\n\treturn sb.String()\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "class TreeNode:\n    def __init__(self, val: int = 0, left=None, right=None):\n        self.val, self.left, self.right = val, left, right\n\ndef get_directions(root, start: int, destination: int) -> str:\n    def path(node, target: int, out: list[str]) -> bool:\n        if node is None:\n            return False\n        if node.val == target:\n            return True\n        out.append(\"L\")\n        if path(node.left, target, out):\n            return True\n        out[-1] = \"R\"\n        if path(node.right, target, out):\n            return True\n        out.pop()\n        return False\n    first, second = [], []\n    path(root, start, first)\n    path(root, destination, second)\n    common = 0\n    while common < min(len(first), len(second)) and first[common] == second[common]:\n        common += 1\n    return \"U\" * (len(first) - common) + \"\".join(second[common:])"
+  }
+ },
+ {
+  "id": "prep-trees-sum-of-nodes",
+  "title": "Sum of nodes",
+  "difficulty": "Easy",
+  "course": "Trees",
+  "topic": "Trees",
+  "tags": [
+   "tree",
+   "dfs"
+  ],
+  "pattern": "DFS sum",
+  "summary": "Total = value + left total + right total",
+  "brief": {
+   "statements": [
+    "Given the root of a binary tree, return the sum of all its node values, or 0 if the tree is empty.",
+    "Total = value + left total + right total."
+   ],
+   "recipe": "nil->0; val+sum(L)+sum(R)",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(h)",
+  "echoes": [
+   "guard-empty",
+   "dequeue",
+   "enqueue",
+   "node-struct",
+   "prefix-sum"
+  ],
+  "similar": [
+   "prep-trees-serialize-and-deserialize-binary-tree",
+   "prep-trees-convert-binary-search-tree-to-sorted-doubly-linked-list",
+   "prep-trees-recover-binary-search-tree",
+   "prep-trees-binary-tree-maximum-path-sum",
+   "prep-trees-binary-tree-right-side-view"
+  ],
+  "legacyRoom": "trees/prep-trees-sum-of-nodes",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type TreeNode struct {\n\tVal         int\n\tLeft, Right *TreeNode\n}\n\nfunc sumOfNodes(root *TreeNode) int {\n\tif root == nil {\n\t\treturn 0\n\t}\n\treturn root.Val + sumOfNodes(root.Left) + sumOfNodes(root.Right)\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "class TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n\ndef _wrap64(x):\n    # Emulate Go's 64-bit signed int wraparound (Go's `int` is 64-bit).\n    x &= (1 << 64) - 1\n    if x >= (1 << 63):\n        x -= 1 << 64\n    return x\n\ndef sum_of_nodes(root):\n    if root is None:\n        return 0\n    return _wrap64(root.val + sum_of_nodes(root.left) + sum_of_nodes(root.right))"
+  }
+ },
+ {
+  "id": "prep-trees-vertical-order-traversal-of-a-binary-tree",
+  "title": "Vertical Order Traversal of a Binary Tree",
+  "difficulty": "Hard",
+  "course": "Trees",
+  "topic": "Trees",
+  "tags": [
+   "tree",
+   "bfs",
+   "sorting"
+  ],
+  "pattern": "BFS + Sort per column",
+  "summary": "BFS tracking `(row, col)` for each node. Group by column.",
+  "brief": {
+   "statements": [
+    "Given the root of a binary tree, return its vertical order traversal. The root is at row 0, column 0; a left child is at (row + 1, column − 1) and a right child at (row + 1, column + 1). List the columns from leftmost to rightmost. Within a column, order the values by row from top to bottom, and put the smaller value first when two nodes share the same row and column.",
+    "BFS tracking `(row, col)` for each node. Group by column."
+   ],
+   "recipe": "Use BFS with `(row, col)` coordinates, group nodes by column, then sort each column by `(row, value)`.",
+   "equation": null
+  },
+  "timeComplexity": "O(n log n)",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "guard-empty",
+   "dequeue",
+   "enqueue",
+   "node-struct",
+   "sort-call",
+   "running-best"
+  ],
+  "similar": [
+   "prep-trees-binary-tree-vertical-order-traversal",
+   "prep-trees-print-vertical",
+   "prep-trees-binary-tree-zigzag-level-order-traversal",
+   "prep-trees-level-order",
+   "prep-trees-nary-tree-level-order"
+  ],
+  "legacyRoom": "trees/prep-trees-vertical-order-traversal-of-a-binary-tree",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "import \"sort\"\n\ntype TreeNode struct {\n\tVal   int\n\tLeft  *TreeNode\n\tRight *TreeNode\n}\n\ntype pt struct{ row, val int }\n\nfunc verticalTraversal(root *TreeNode) [][]int {\n\tif root == nil {\n\t\treturn nil\n\t}\n\tcols := map[int][]pt{}\n\tminC, maxC := 0, 0\n\ttype item struct {\n\t\tnode *TreeNode\n\t\tr, c int\n\t}\n\tq := []item{{root, 0, 0}}\n\tfor len(q) > 0 {\n\t\tcur := q[0]\n\t\tq = q[1:]\n\t\tcols[cur.c] = append(cols[cur.c], pt{cur.r, cur.node.Val})\n\t\tif cur.c < minC {\n\t\t\tminC = cur.c\n\t\t}\n\t\tif cur.c > maxC {\n\t\t\tmaxC = cur.c\n\t\t}\n\t\tif cur.node.Left != nil {\n\t\t\tq = append(q, item{cur.node.Left, cur.r + 1, cur.c - 1})\n\t\t}\n\t\tif cur.node.Right != nil {\n\t\t\tq = append(q, item{cur.node.Right, cur.r + 1, cur.c + 1})\n\t\t}\n\t}\n\tvar res [][]int\n\tfor c := minC; c <= maxC; c++ {\n\t\tpts := cols[c]\n\t\tsort.Slice(pts, func(i, j int) bool {\n\t\t\tif pts[i].row == pts[j].row {\n\t\t\t\treturn pts[i].val < pts[j].val\n\t\t\t}\n\t\t\treturn pts[i].row < pts[j].row\n\t\t})\n\t\tvals := make([]int, len(pts))\n\t\tfor i, p := range pts {\n\t\t\tvals[i] = p.val\n\t\t}\n\t\tres = append(res, vals)\n\t}\n\treturn res\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from collections import deque\nfrom typing import Optional, List\n\nclass TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n\ndef verticalTraversal(root: Optional[TreeNode]) -> Optional[List[List[int]]]:\n    if root is None:\n        return None\n    cols = {}\n    minC, maxC = 0, 0\n    q = deque([(root, 0, 0)])  # (node, r, c)\n    while q:\n        node, r, c = q.popleft()\n        cols.setdefault(c, []).append((r, node.val))\n        if c < minC:\n            minC = c\n        if c > maxC:\n            maxC = c\n        if node.left is not None:\n            q.append((node.left, r + 1, c - 1))\n        if node.right is not None:\n            q.append((node.right, r + 1, c + 1))\n    res = []\n    for c in range(minC, maxC + 1):\n        pts = cols.get(c, [])\n        # sort by row, then by value (matches Go sort.Slice comparator)\n        pts.sort(key=lambda p: (p[0], p[1]))\n        res.append([val for (_, val) in pts])\n    return res"
+  }
+ },
+ {
+  "id": "tree-traversals",
+  "title": "Tree traversals",
+  "difficulty": "Easy",
+  "course": "Trees",
+  "topic": "Traversal",
+  "tags": [
+   "tree",
+   "dfs",
+   "bfs"
+  ],
+  "pattern": "Depth-first and breadth-first tree traversal",
+  "summary": "Given a binary tree and an order name, return its values in preorder, inorder, postorder or level order, building the visit sequence step by step.",
+  "brief": {
+   "statements": [
+    "Given a binary tree (a level-order array with null for missing children) and an order name — \"preorder\", \"inorder\", \"postorder\" or \"levelorder\" — return the list of node values in that visiting order; an empty tree returns [].",
+    "Depth-first order is defined by when a node is visited relative to its children, while breadth-first order follows queue levels."
+   ],
+   "recipe": "choose the visit order; recurse with a base case or drain a queue level by level",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "guard-empty",
+   "dequeue",
+   "enqueue",
+   "node-struct",
+   "swap",
+   "binary-search-init"
+  ],
+  "similar": [
+   "imp-0-04-graph-traversal",
+   "prep-trees-binary-tree-zigzag-level-order-traversal",
+   "prep-trees-binary-tree-vertical-order-traversal",
+   "prep-trees-convert-binary-search-tree-to-sorted-doubly-linked-list",
+   "prep-trees-level-order"
+  ],
+  "legacyRoom": "trees/tree-traversals",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type Node struct {\n\tVal         int\n\tLeft, Right *Node\n}\n\nfunc preorder(n *Node, out *[]int) {\n\tif n == nil {\n\t\treturn\n\t}\n\t*out = append(*out, n.Val)\n\tpreorder(n.Left, out)\n\tpreorder(n.Right, out)\n}\n\nfunc inorder(n *Node, out *[]int) {\n\tif n == nil {\n\t\treturn\n\t}\n\tinorder(n.Left, out)\n\t*out = append(*out, n.Val)\n\tinorder(n.Right, out)\n}\n\nfunc postorder(n *Node, out *[]int) {\n\tif n == nil {\n\t\treturn\n\t}\n\tpostorder(n.Left, out)\n\tpostorder(n.Right, out)\n\t*out = append(*out, n.Val)\n}\n\nfunc levelOrder(root *Node) []int {\n\tout := []int{}\n\tif root == nil {\n\t\treturn out\n\t}\n\tq := []*Node{root}\n\tfor len(q) > 0 {\n\t\tn := q[0]\n\t\tq = q[1:]\n\t\tout = append(out, n.Val)\n\t\tif n.Left != nil {\n\t\t\tq = append(q, n.Left)\n\t\t}\n\t\tif n.Right != nil {\n\t\t\tq = append(q, n.Right)\n\t\t}\n\t}\n\treturn out\n}\n\nfunc treeTraversals(root *Node, order string) []int {\n\tout := []int{}\n\tswitch order {\n\tcase \"preorder\":\n\t\tpreorder(root, &out)\n\tcase \"inorder\":\n\t\tinorder(root, &out)\n\tcase \"postorder\":\n\t\tpostorder(root, &out)\n\tcase \"levelorder\":\n\t\tout = levelOrder(root)\n\t}\n\treturn out\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from collections import deque\n\nclass Node:\n    def __init__(self, value: int, left=None, right=None):\n        self.value, self.left, self.right = value, left, right\n\ndef preorder(node: Node | None, out: list[int]) -> None:\n    if node is None:\n        return\n    out.append(node.value)\n    preorder(node.left, out)\n    preorder(node.right, out)\n\ndef inorder(node: Node | None, out: list[int]) -> None:\n    if node is None:\n        return\n    inorder(node.left, out)\n    out.append(node.value)\n    inorder(node.right, out)\n\ndef postorder(node: Node | None, out: list[int]) -> None:\n    if node is None:\n        return\n    postorder(node.left, out)\n    postorder(node.right, out)\n    out.append(node.value)\n\ndef level_order(root: Node | None) -> list[int]:\n    if root is None:\n        return []\n    out, queue = [], deque([root])\n    while queue:\n        node = queue.popleft()\n        out.append(node.value)\n        if node.left:\n            queue.append(node.left)\n        if node.right:\n            queue.append(node.right)\n    return out\n\ndef tree_traversals(root: Node | None, order: str) -> list[int]:\n    if order == \"levelorder\":\n        return level_order(root)\n    walks = {\"preorder\": preorder, \"inorder\": inorder, \"postorder\": postorder}\n    out: list[int] = []\n    if order in walks:\n        walks[order](root, out)\n    return out"
+  }
+ }
+]

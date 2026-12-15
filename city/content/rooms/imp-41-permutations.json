@@ -1,0 +1,66 @@
+{
+  "id": "imp-41-permutations",
+  "setting": "pantry-run",
+  "kit": "badger",
+  "settingLine": "A shoe-cubby wall of identical open cubbies, its floor opening into a branching tunnel beneath.",
+  "anchor": {
+    "owner": "badger",
+    "beacon": null,
+    "performer": null,
+    "action": "Mid-tunnel in the still-open branch, pickaxe mid-swing; each finished fork behind him ends in a basket of jars sitting unheld on the floor.",
+    "face": "Determination — brows down and in, lids narrowed, lower lip over a set jaw, head low, weight on the front paw, pickaxe mid-swing."
+  },
+  "support": [],
+  "cast": [
+    "ben"
+  ],
+  "witness": {
+    "human": "ben",
+    "doing": "one pace in on the side wall beside the cubbies, donut in one hand",
+    "face": "Wide-eyed surprise — brows shot up, round eyes, mouth open, head and chest snapped toward the swapping jars, grip loosened."
+  },
+  "null_marker": null,
+  "data": "Input [1,2,3]. Six outputs: [1,2,3], [1,3,2], [2,1,3], [2,3,1], [3,1,2], [3,2,1].",
+  "modifiers": [],
+  "props": [],
+  "turn": "swap in, recurse, swap back",
+  "oddity": "Every jar Badger's tunnel passes trades cubbies with its neighbour, then slides straight back the moment his tail clears the fork.",
+  "tone": {
+    "register": "comic chaos",
+    "intensity": "theatrical",
+    "light": "Bright even wash across the cubby wall, one warm shaft down the open tunnel mouth, kicked-up dust.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n * n!)"
+  },
+  "trap": "Generate every length-n sequence over the numbers and throw away the ones that repeat a value.",
+  "probe": {
+    "room": "the shoe-cubby wall whose floor opens into a forking tunnel",
+    "who": "a miner badger tunneling a branching tunnel, baskets sitting at every finished end",
+    "impossible": "jars trading cubbies and sliding straight back as his tail clears each fork",
+    "means": "swap each candidate into the current position, recurse on the rest, swap it back"
+  },
+  "images": [
+    {
+      "role": "parent",
+      "roomId": "problem",
+      "sourcePath": "art/rooms/problems/pantry-run/badger/imp-41-permutations/room.png",
+      "sha256": "12d6b2d8789b20ee472bc9bfe383c026d70a21e61c708b3ada5ffb6ee3708176",
+      "bytes": 1614645,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/backtracking/permutations.889d132dfaef.webp",
+      "optimizedSha256": "889d132dfaefa1e0cedaa8e243aa4a4b83d9e3a0dc0c73074f7b5476ddb4354c"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/pantry-run/badger/imp-41-permutations/variants/room-extended.png",
+      "sha256": "b99009134bf2e92a7df76e8877648e046fed26065bf83cff1a7594d0175bacd5",
+      "bytes": 1695687,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/backtracking/permutations/extended.0a38b7c24483.webp",
+      "optimizedSha256": "0a38b7c2448339ed83b4c06814d5b584649572b6b73f8c38e2a2a818c5a0abd6"
+    }
+  ]
+}

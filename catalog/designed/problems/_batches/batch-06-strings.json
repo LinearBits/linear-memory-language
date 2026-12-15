@@ -1,0 +1,506 @@
+[
+ {
+  "id": "prep-strings-rotate-string",
+  "title": "Rotate string",
+  "difficulty": "Medium",
+  "course": "Strings",
+  "topic": "Strings",
+  "tags": [
+   "string"
+  ],
+  "pattern": "Double string trick",
+  "summary": "goal is a window hiding inside s+s",
+  "brief": {
+   "statements": [
+    "Given two strings s and goal, return true if goal can be obtained from s by some number of rotations (each moves the first character of s to the end), otherwise false.",
+    "goal is a window hiding inside s+s."
+   ],
+   "recipe": "len equal AND goal is substring of s+s",
+   "equation": null
+  },
+  "timeComplexity": "O(n²)",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "guard-empty"
+  ],
+  "similar": [
+   "prep-strings-reverse-words",
+   "prep-strings-reverse-words-in-a-string",
+   "prep-strings-run-length-encoding"
+  ],
+  "legacyRoom": "strings/rotate-string",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func rotateString(s, goal string) bool {\n\tif len(s) != len(goal) {\n\t\treturn false\n\t}\n\tdouble := s + s\n\treturn containsSubstr(double, goal)\n}\n\nfunc containsSubstr(s, sub string) bool {\n\tif len(sub) == 0 {\n\t\treturn true\n\t}\n\tfor i := 0; i+len(sub) <= len(s); i++ {\n\t\tif s[i:i+len(sub)] == sub {\n\t\t\treturn true\n\t\t}\n\t}\n\treturn false\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def rotate_string(s: str, goal: str) -> bool:\n    sb = s.encode('utf-8')\n    gb = goal.encode('utf-8')\n    if len(sb) != len(gb):\n        return False\n    double = sb + sb\n    return _contains_substr(double, gb)\n\ndef _contains_substr(s: bytes, sub: bytes) -> bool:\n    if len(sub) == 0:\n        return True\n    i = 0\n    while i + len(sub) <= len(s):\n        if s[i:i + len(sub)] == sub:\n            return True\n        i += 1\n    return False"
+  }
+ },
+ {
+  "id": "prep-strings-run-length-encoding",
+  "title": "Run length encoding",
+  "difficulty": "Medium",
+  "course": "Strings",
+  "topic": "Strings",
+  "tags": [
+   "string"
+  ],
+  "pattern": "Run-length",
+  "summary": "Squash each equal run into char+count",
+  "brief": {
+   "statements": [
+    "Given a string s, return its run-length encoding: each maximal run of equal adjacent characters becomes that character followed by the run's length in decimal (\"aaabbc\" → \"a3b2c1\"); an empty s returns \"\".",
+    "Squash each equal run into char+count."
+   ],
+   "recipe": "same -> run++; else flush char,run and reset",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "guard-empty",
+   "window-slide",
+   "prefix-sum"
+  ],
+  "similar": [
+   "prep-strings-reverse-words-in-a-string",
+   "prep-strings-rotate-string"
+  ],
+  "legacyRoom": "strings/run-length-encoding",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "import \"strconv\"\n\nfunc runLengthEncoding(s string) string {\n\tif len(s) == 0 {\n\t\treturn \"\"\n\t}\n\tvar b []byte\n\trun, c := 1, s[0]\n\tfor i := 1; i < len(s); i++ {\n\t\tif s[i] == c {\n\t\t\trun++\n\t\t} else {\n\t\t\tb = append(b, c)\n\t\t\tb = strconv.AppendInt(b, int64(run), 10)\n\t\t\tc = s[i]\n\t\t\trun = 1\n\t\t}\n\t}\n\tb = append(b, c)\n\tb = strconv.AppendInt(b, int64(run), 10)\n\treturn string(b)\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def run_length_encoding(s: str) -> str:\n    data = s.encode('utf-8')\n    if len(data) == 0:\n        return \"\"\n    b = bytearray()\n    run = 1\n    c = data[0]\n    for i in range(1, len(data)):\n        if data[i] == c:\n            run += 1\n        else:\n            b.append(c)\n            b += str(run).encode('ascii')\n            c = data[i]\n            run = 1\n    b.append(c)\n    b += str(run).encode('ascii')\n    # Go returns string(b): the raw bytes reinterpreted as a string. Decoding as\n    # latin-1 maps every byte 1:1 to a code point, so the byte sequence is kept.\n    return b.decode('latin-1')"
+  }
+ },
+ {
+  "id": "prep-strings-shortest-subarray-contains-all",
+  "title": "Shortest subarray with sum at least target",
+  "difficulty": "Medium",
+  "course": "Strings",
+  "topic": "Strings",
+  "tags": [
+   "string"
+  ],
+  "pattern": "Sliding window",
+  "summary": "Grow right, shrink left while the running sum still reaches target",
+  "brief": {
+   "statements": [
+    "Given an array of positive integers nums and a positive integer target, return the length of the shortest contiguous subarray whose sum is at least target, or 0 if no such subarray exists.",
+    "Grow right, shrink left while the running sum still reaches target."
+   ],
+   "recipe": "sum>=target -> record r-l+1, sum-=nums[l], l++",
+   "equation": "sum -= nums[l]"
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "dequeue",
+   "running-best",
+   "window-slide",
+   "prefix-sum",
+   "mono-stack"
+  ],
+  "similar": [
+   "prep-strings-min-window-substring",
+   "prep-arrays-max-sum-of-subarray-size-k",
+   "prep-strings-longest-substring-with-unique"
+  ],
+  "legacyRoom": "strings/shortest-subarray-contains-all",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func shortestSubarrayContainsAll(nums []int, target int) int {\n\tsum, l, best := 0, 0, int(^uint(0)>>1)\n\tfor r := 0; r < len(nums); r++ {\n\t\tsum += nums[r]\n\t\tfor sum >= target {\n\t\t\tif r-l+1 < best {\n\t\t\t\tbest = r - l + 1\n\t\t\t}\n\t\t\tsum -= nums[l]\n\t\t\tl++\n\t\t}\n\t}\n\tif best == int(^uint(0)>>1) {\n\t\treturn 0\n\t}\n\treturn best\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def shortest_subarray_contains_all(nums, target):\n    INT_MAX = (1 << 63) - 1\n    total, l, best = 0, 0, INT_MAX\n    for r in range(len(nums)):\n        total += nums[r]\n        while total >= target:\n            if r - l + 1 < best:\n                best = r - l + 1\n            total -= nums[l]\n            l += 1\n    if best == INT_MAX:\n        return 0\n    return best"
+  }
+ },
+ {
+  "id": "prep-strings-shortest-way-to-form-string",
+  "title": "Shortest Way to Form String",
+  "difficulty": "Medium",
+  "course": "Strings",
+  "topic": "Strings",
+  "tags": [
+   "string",
+   "greedy"
+  ],
+  "pattern": "Two Pointers Greedy",
+  "summary": "Repeatedly sweep source left to right to consume the longest possible prefix of the remaining target; zero progress means the target is impossible.",
+  "brief": {
+   "statements": [
+    "Given strings source and target, return the minimum number of subsequences of source whose concatenation equals target, or -1 if target cannot be formed.",
+    "Repeatedly sweep source left to right to consume the longest possible prefix of the remaining target; zero progress means the target is impossible."
+   ],
+   "recipe": "repeatedly sweep source to consume the longest remaining target prefix; if a sweep makes no progress, return -1",
+   "equation": null
+  },
+  "timeComplexity": "O(|source| · |target|) worst",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "guard-empty"
+  ],
+  "similar": [],
+  "legacyRoom": "strings/shortest-way-to-form-string",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func shortestWay(source string, target string) int {\n\tres, j := 0, 0\n\tfor j < len(target) {\n\t\tprev := j\n\t\tfor i := 0; i < len(source) && j < len(target); i++ {\n\t\t\tif source[i] == target[j] {\n\t\t\t\tj++\n\t\t\t}\n\t\t}\n\t\tif j == prev {\n\t\t\treturn -1\n\t\t}\n\t\tres++\n\t}\n\treturn res\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def shortestWay(source: str, target: str) -> int:\n    src = source.encode('utf-8')\n    tgt = target.encode('utf-8')\n    res, j = 0, 0\n    while j < len(tgt):\n        prev = j\n        i = 0\n        while i < len(src) and j < len(tgt):\n            if src[i] == tgt[j]:\n                j += 1\n            i += 1\n        if j == prev:\n            return -1\n        res += 1\n    return res"
+  }
+ },
+ {
+  "id": "prep-strings-strings-differ-by-one-character",
+  "title": "Strings Differ by One Character",
+  "difficulty": "Medium",
+  "course": "Strings",
+  "topic": "Strings",
+  "tags": [
+   "string",
+   "hash-map"
+  ],
+  "pattern": "Wildcard Hash Set",
+  "summary": "For each character position, replace that position with a wildcard; a repeated wildcard signature identifies two words differing at that position.",
+  "brief": {
+   "statements": [
+    "Given a list dict of distinct strings that all have the same length, return true if some two of them differ in exactly one position (the same index in both), otherwise false.",
+    "For each character position, replace that position with a wildcard; a repeated wildcard signature identifies two words differing at that position."
+   ],
+   "recipe": "replace each position with a wildcard and detect a repeated signature at the same position",
+   "equation": null
+  },
+  "timeComplexity": "O(n·L²)",
+  "spaceComplexity": "O(n·L)",
+  "echoes": [
+   "guard-empty",
+   "visited-mark"
+  ],
+  "similar": [
+   "prep-strings-group-anagrams",
+   "prep-strings-find-repeated-substrings-size-k",
+   "prep-strings-group-shifted-strings",
+   "prep-strings-count-words-obtained-after-adding-a-letter",
+   "prep-strings-find-first-unique-character"
+  ],
+  "legacyRoom": "strings/strings-differ-by-one-character",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func differByOne(dict []string) bool {\n\tif len(dict) == 0 {\n\t\treturn false\n\t}\n\tL := len(dict[0])\n\tfor i := 0; i < L; i++ {\n\t\tseen := map[string]bool{}\n\t\tfor _, w := range dict {\n\t\t\tp := w[:i] + \"*\" + w[i+1:]\n\t\t\tif seen[p] {\n\t\t\t\treturn true\n\t\t\t}\n\t\t\tseen[p] = true\n\t\t}\n\t}\n\treturn false\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def differByOne(dict_):\n    if len(dict_) == 0:\n        return False\n    words = [w.encode('utf-8') for w in dict_]\n    L = len(words[0])\n    for i in range(L):\n        seen = set()\n        for w in words:\n            # Faithful to Go's byte slicing w[:i] + \"*\" + w[i+1:], which\n            # panics (slice bounds out of range) when i+1 > len(w).\n            if i + 1 > len(w):\n                raise IndexError(\"slice bounds out of range [{}:{}]\".format(i + 1, len(w)))\n            p = w[:i] + b\"*\" + w[i + 1:]\n            if p in seen:\n                return True\n            seen.add(p)\n    return False"
+  }
+ },
+ {
+  "id": "prep-strings-sum-of-prefix-scores-of-strings",
+  "title": "Sum of Prefix Scores of Strings",
+  "difficulty": "Medium",
+  "course": "Strings",
+  "topic": "Strings",
+  "tags": [
+   "string",
+   "trie"
+  ],
+  "pattern": "Trie (count at each node)",
+  "summary": "Build a trie whose nodes count words sharing each prefix; a word's score is the sum of the counts along its path.",
+  "brief": {
+   "statements": [
+    "Given an array words of n non-empty lowercase strings, return an array answer of length n where answer[i] is the sum, over every non-empty prefix p of words[i], of the number of words that start with p (a word counts as a prefix of itself).",
+    "Build a trie whose nodes count words sharing each prefix; a word's score is the sum of the counts along its path."
+   ],
+   "recipe": "insert every word, adding 1 to each trie node it enters; then walk each word again and sum the counts on its path",
+   "equation": null
+  },
+  "timeComplexity": "O(n·L)",
+  "spaceComplexity": "O(n·L)",
+  "echoes": [
+   "node-struct",
+   "hashmap-count"
+  ],
+  "similar": [],
+  "legacyRoom": "strings/sum-of-prefix-scores-of-strings",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func sumPrefixScores(words []string) []int {\n\ttype node struct {\n\t\tch    [26]*node\n\t\tcount int\n\t}\n\troot := &node{}\n\tfor _, w := range words {\n\t\tcur := root\n\t\tfor i := 0; i < len(w); i++ {\n\t\t\tc := w[i] - 'a'\n\t\t\tif cur.ch[c] == nil {\n\t\t\t\tcur.ch[c] = &node{}\n\t\t\t}\n\t\t\tcur = cur.ch[c]\n\t\t\tcur.count++\n\t\t}\n\t}\n\tres := make([]int, len(words))\n\tfor i, w := range words {\n\t\tcur := root\n\t\tfor j := 0; j < len(w); j++ {\n\t\t\tcur = cur.ch[w[j]-'a']\n\t\t\tres[i] += cur.count\n\t\t}\n\t}\n\treturn res\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\ndef sumPrefixScores(words: List[str]) -> List[int]:\n    root = {\"ch\": [None] * 26, \"count\": 0}\n    for w in words:\n        cur = root\n        b = w.encode(\"utf-8\")\n        for i in range(len(b)):\n            c = b[i] - ord(\"a\")\n            if cur[\"ch\"][c] is None:\n                cur[\"ch\"][c] = {\"ch\": [None] * 26, \"count\": 0}\n            cur = cur[\"ch\"][c]\n            cur[\"count\"] += 1\n    res = [0] * len(words)\n    for i, w in enumerate(words):\n        cur = root\n        b = w.encode(\"utf-8\")\n        for j in range(len(b)):\n            cur = cur[\"ch\"][b[j] - ord(\"a\")]\n            res[i] += cur[\"count\"]\n    return res"
+  }
+ },
+ {
+  "id": "prep-strings-swap-adjacent-in-lr-string",
+  "title": "Swap Adjacent in LR String",
+  "difficulty": "Medium",
+  "course": "Strings",
+  "topic": "Strings",
+  "tags": [
+   "string"
+  ],
+  "pattern": "Two Pointers",
+  "summary": "Skip X gaps with two cursors, require the remaining L/R order to match, forbid L from moving right, and forbid R from moving left.",
+  "brief": {
+   "statements": [
+    "Given two equal-length strings start and target made of 'L', 'R' and 'X', where one move replaces an occurrence of \"XL\" with \"LX\" or of \"RX\" with \"XR\", return true if some sequence of moves turns start into target, otherwise false.",
+    "Skip X gaps with two cursors, require the remaining L/R order to match, forbid L from moving right, and forbid R from moving left."
+   ],
+   "recipe": "skip X with two pointers; preserve L/R order, forbid L moving right, and forbid R moving left",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "echoes": [],
+  "similar": [
+   "prep-strings-is-palindrome",
+   "prep-strings-swap-even-odd",
+   "prep-arrays-find-intersection-of-two-sorted",
+   "prep-arrays-move-all-zeros-to-end",
+   "prep-arrays-remove-duplicates-in-place"
+  ],
+  "legacyRoom": "strings/swap-adjacent-in-lr-string",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func canTransform(start string, target string) bool {\n\tn := len(start)\n\ti, j := 0, 0\n\tfor i < n || j < n {\n\t\tfor i < n && start[i] == 'X' {\n\t\t\ti++\n\t\t}\n\t\tfor j < n && target[j] == 'X' {\n\t\t\tj++\n\t\t}\n\t\tif (i == n) != (j == n) {\n\t\t\treturn false\n\t\t}\n\t\tif i == n {\n\t\t\tbreak\n\t\t}\n\t\tif start[i] != target[j] {\n\t\t\treturn false\n\t\t}\n\t\tif start[i] == 'L' && i < j {\n\t\t\treturn false\n\t\t}\n\t\tif start[i] == 'R' && i > j {\n\t\t\treturn false\n\t\t}\n\t\ti++\n\t\tj++\n\t}\n\treturn true\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def can_transform(start: str, target: str) -> bool:\n    sb = start.encode('utf-8')\n    tb = target.encode('utf-8')\n    n = len(sb)\n    i, j = 0, 0\n    X = ord('X')\n    L = ord('L')\n    R = ord('R')\n    while i < n or j < n:\n        while i < n and sb[i] == X:\n            i += 1\n        while j < n and tb[j] == X:\n            j += 1\n        if (i == n) != (j == n):\n            return False\n        if i == n:\n            break\n        if sb[i] != tb[j]:\n            return False\n        if sb[i] == L and i < j:\n            return False\n        if sb[i] == R and i > j:\n            return False\n        i += 1\n        j += 1\n    return True"
+  }
+ },
+ {
+  "id": "prep-strings-swap-even-odd",
+  "title": "Swap even odd",
+  "difficulty": "Easy",
+  "course": "Strings",
+  "topic": "Strings",
+  "tags": [
+   "string"
+  ],
+  "pattern": "Adjacent swap",
+  "summary": "Swap neighbors two at a time",
+  "brief": {
+   "statements": [
+    "Given a string s, swap the characters at indices 0 and 1, 2 and 3, and so on (each even index with the index after it), leave a final unpaired character in place, and return the resulting string.",
+    "Swap neighbors two at a time."
+   ],
+   "recipe": "i+=2: swap b[i],b[i+1]",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "swap"
+  ],
+  "similar": [
+   "prep-strings-swap-adjacent-in-lr-string",
+   "prep-strings-number-of-steps-to-reduce-a-number-in-binary-representation",
+   "prep-strings-valid-number"
+  ],
+  "legacyRoom": "strings/swap-even-odd",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func swapEvenOdd(s string) string {\n\tb := []byte(s)\n\tfor i := 0; i+1 < len(b); i += 2 {\n\t\tb[i], b[i+1] = b[i+1], b[i]\n\t}\n\treturn string(b)\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def swap_even_odd(s: str) -> str:\n    b = list(s)\n    i = 0\n    while i + 1 < len(b):\n        b[i], b[i + 1] = b[i + 1], b[i]\n        i += 2\n    return \"\".join(b)"
+  }
+ },
+ {
+  "id": "prep-strings-text-justification",
+  "title": "Text Justification",
+  "difficulty": "Hard",
+  "course": "Strings",
+  "topic": "Strings",
+  "tags": [
+   "string",
+   "greedy"
+  ],
+  "pattern": "Greedy Line Packing",
+  "summary": "Greedily pack each line, distribute spaces evenly with extra spaces assigned from the left, and left-align the last or single-word line.",
+  "brief": {
+   "statements": [
+    "Given an array of words and a width maxWidth, return the text as lines of exactly maxWidth characters: put as many words on each line as fit with at least one space between them, spread each line's spaces as evenly as possible with the extra spaces in the leftmost gaps, and left-justify the last line and any one-word line by padding spaces on the right.",
+    "Greedily pack each line, distribute spaces evenly with extra spaces assigned from the left, and left-align the last or single-word line."
+   ],
+   "recipe": "greedily pack each line, divide spaces across its gaps with left-biased extras, and left-align the last line",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "window-slide"
+  ],
+  "similar": [
+   "prep-strings-find-and-replace-in-string",
+   "prep-math-convert-integer-to-roman-numeral"
+  ],
+  "legacyRoom": "strings/text-justification",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "import \"strings\"\n\nfunc fullJustify(words []string, maxWidth int) []string {\n\tvar res []string\n\ti := 0\n\tfor i < len(words) {\n\t\tlineLen := len(words[i])\n\t\tj := i + 1\n\t\tfor j < len(words) && lineLen+1+len(words[j]) <= maxWidth {\n\t\t\tlineLen += 1 + len(words[j])\n\t\t\tj++\n\t\t}\n\t\tnumWords := j - i\n\t\tvar sb strings.Builder\n\t\tif j == len(words) || numWords == 1 {\n\t\t\tsb.WriteString(words[i])\n\t\t\tfor k := i + 1; k < j; k++ {\n\t\t\t\tsb.WriteByte(' ')\n\t\t\t\tsb.WriteString(words[k])\n\t\t\t}\n\t\t\tfor sb.Len() < maxWidth {\n\t\t\t\tsb.WriteByte(' ')\n\t\t\t}\n\t\t} else {\n\t\t\ttotalSpaces := maxWidth - (lineLen - (numWords - 1))\n\t\t\tperGap := totalSpaces / (numWords - 1)\n\t\t\textra := totalSpaces % (numWords - 1)\n\t\t\tfor k := i; k < j; k++ {\n\t\t\t\tsb.WriteString(words[k])\n\t\t\t\tif k < j-1 {\n\t\t\t\t\tgaps := perGap\n\t\t\t\t\tif k-i < extra {\n\t\t\t\t\t\tgaps++\n\t\t\t\t\t}\n\t\t\t\t\tfor g := 0; g < gaps; g++ {\n\t\t\t\t\t\tsb.WriteByte(' ')\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\tres = append(res, sb.String())\n\t\ti = j\n\t}\n\treturn res\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\ndef fullJustify(words: List[str], maxWidth: int) -> List[str]:\n    # Go indexes strings by BYTE (len(), WriteString/WriteByte are byte-based).\n    # Operate on UTF-8 bytes to match Go faithfully for non-ASCII input.\n    bwords = [w.encode(\"utf-8\") for w in words]\n    res: List[bytes] = []\n    i = 0\n    n = len(bwords)\n    while i < n:\n        line_len = len(bwords[i])\n        j = i + 1\n        while j < n and line_len + 1 + len(bwords[j]) <= maxWidth:\n            line_len += 1 + len(bwords[j])\n            j += 1\n        num_words = j - i\n        sb = bytearray()\n        if j == n or num_words == 1:\n            sb += bwords[i]\n            for k in range(i + 1, j):\n                sb += b\" \"\n                sb += bwords[k]\n            while len(sb) < maxWidth:\n                sb += b\" \"\n        else:\n            total_spaces = maxWidth - (line_len - (num_words - 1))\n            per_gap = total_spaces // (num_words - 1)\n            extra = total_spaces % (num_words - 1)\n            for k in range(i, j):\n                sb += bwords[k]\n                if k < j - 1:\n                    gaps = per_gap\n                    if k - i < extra:\n                        gaps += 1\n                    for _ in range(gaps):\n                        sb += b\" \"\n        res.append(bytes(sb))\n        i = j\n    return [line.decode(\"utf-8\") for line in res]"
+  }
+ },
+ {
+  "id": "prep-strings-valid-number",
+  "title": "Valid Number",
+  "difficulty": "Medium",
+  "course": "Strings",
+  "topic": "Strings",
+  "tags": [
+   "string"
+  ],
+  "pattern": "Single Pass Flags",
+  "summary": "Scan once with digit, decimal-point, and exponent flags; signs are legal only initially or after an exponent, which must have digits on both sides.",
+  "brief": {
+   "statements": [
+    "Given a string s, return true if it is a valid number — an optionally signed integer or decimal (such as \"7\", \"7.\", \".5\" or \"-3.25\"), optionally followed by 'e' or 'E' and an optionally signed integer — and false otherwise; no spaces or other characters are allowed.",
+    "Scan once with digit, decimal-point, and exponent flags; signs are legal only initially or after an exponent, which must have digits on both sides."
+   ],
+   "recipe": "scan digits with decimal and exponent flags; allow signs only at the start or just after e, with digits around the exponent",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "guard-empty"
+  ],
+  "similar": [
+   "prep-strings-swap-even-odd",
+   "prep-strings-word-break"
+  ],
+  "legacyRoom": "strings/valid-number",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func isNumber(s string) bool {\n\tseenDigit, seenDot, seenExp := false, false, false\n\tfor i := 0; i < len(s); i++ {\n\t\tc := s[i]\n\t\tif c >= '0' && c <= '9' {\n\t\t\tseenDigit = true\n\t\t} else if c == '+' || c == '-' {\n\t\t\tif i > 0 && s[i-1] != 'e' && s[i-1] != 'E' {\n\t\t\t\treturn false\n\t\t\t}\n\t\t} else if c == 'e' || c == 'E' {\n\t\t\tif seenExp || !seenDigit {\n\t\t\t\treturn false\n\t\t\t}\n\t\t\tseenExp = true\n\t\t\tseenDigit = false\n\t\t} else if c == '.' {\n\t\t\tif seenDot || seenExp {\n\t\t\t\treturn false\n\t\t\t}\n\t\t\tseenDot = true\n\t\t} else {\n\t\t\treturn false\n\t\t}\n\t}\n\treturn seenDigit\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def is_number(s: str) -> bool:\n    b = s.encode('utf-8')\n    seen_digit = seen_dot = seen_exp = False\n    for i in range(len(b)):\n        c = b[i]\n        if 0x30 <= c <= 0x39:  # '0'..'9'\n            seen_digit = True\n        elif c == 0x2B or c == 0x2D:  # '+' or '-'\n            if i > 0 and b[i - 1] != 0x65 and b[i - 1] != 0x45:  # prev not 'e'/'E'\n                return False\n        elif c == 0x65 or c == 0x45:  # 'e' or 'E'\n            if seen_exp or not seen_digit:\n                return False\n            seen_exp = True\n            seen_digit = False\n        elif c == 0x2E:  # '.'\n            if seen_dot or seen_exp:\n                return False\n            seen_dot = True\n        else:\n            return False\n    return seen_digit"
+  }
+ },
+ {
+  "id": "prep-strings-word-break",
+  "title": "Word break",
+  "difficulty": "Medium",
+  "course": "Strings",
+  "topic": "Strings",
+  "tags": [
+   "string"
+  ],
+  "pattern": "DP reachability",
+  "summary": "dp[i] true if some cut j leaves dp[j] reachable and s[j:i] is a word",
+  "brief": {
+   "statements": [
+    "Given a string s and a list of dictionary words wordDict, return true if s can be split into a sequence of one or more dictionary words (a word may be used more than once), otherwise false.",
+    "dp[i] true if some cut j leaves dp[j] reachable and s[j:i] is a word."
+   ],
+   "recipe": "dp[0]=true; dp[i]|=dp[j] && dict[s[j:i]]",
+   "equation": null
+  },
+  "timeComplexity": "O(n³)",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "window-slide",
+   "visited-mark",
+   "memo-hit"
+  ],
+  "similar": [
+   "imp-10-word-ladder",
+   "prep-strings-find-all-subset-words",
+   "prep-strings-number-of-matching-subsequences",
+   "prep-strings-find-first-unique-character",
+   "prep-strings-is-anagram"
+  ],
+  "legacyRoom": "strings/word-break",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func wordBreak(s string, wordDict []string) bool {\n\twords := map[string]bool{}\n\tfor _, w := range wordDict {\n\t\twords[w] = true\n\t}\n\tn := len(s)\n\tdp := make([]bool, n+1)\n\tdp[0] = true\n\tfor i := 1; i <= n; i++ {\n\t\tfor j := 0; j < i; j++ {\n\t\t\tif dp[j] && words[s[j:i]] {\n\t\t\t\tdp[i] = true\n\t\t\t\tbreak\n\t\t\t}\n\t\t}\n\t}\n\treturn dp[n]\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def word_break(s, word_dict):\n    b = s.encode('utf-8')\n    words = set(w.encode('utf-8') for w in word_dict)\n    n = len(b)\n    dp = [False] * (n + 1)\n    dp[0] = True\n    for i in range(1, n + 1):\n        for j in range(0, i):\n            if dp[j] and b[j:i] in words:\n                dp[i] = True\n                break\n    return dp[n]"
+  }
+ },
+ {
+  "id": "prep-strings-word-wrap",
+  "title": "Word wrap",
+  "difficulty": "Hard",
+  "course": "Strings",
+  "topic": "Strings",
+  "tags": [
+   "string",
+   "dynamic-programming"
+  ],
+  "pattern": "Dynamic Programming over Line Breaks",
+  "summary": "DP packs words per line, paying slack^2 for each line except the last",
+  "brief": {
+   "statements": [
+    "Given an array of words and a width maxWidth, split the words, in order, into lines (words on a line joined by single spaces, each line at most maxWidth long) that minimize the sum of (maxWidth − line length)² over every line except the last, and return the lines; return null if any word is longer than maxWidth.",
+    "DP packs words per line, paying slack^2 for each line except the last."
+   ],
+   "recipe": "dp[i]=min over j of (rem^2 + dp[j+1]), 0 when j is the last word; next[i] records the cut",
+   "equation": null
+  },
+  "timeComplexity": "O(n^2)",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "guard-empty",
+   "dp-transition",
+   "running-best"
+  ],
+  "similar": [],
+  "legacyRoom": "strings/word-wrap",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func wordWrap(words []string, maxWidth int) []string {\n\tn := len(words)\n\tif n == 0 {\n\t\treturn nil\n\t}\n\tfor _, word := range words {\n\t\tif len(word) > maxWidth {\n\t\t\treturn nil\n\t\t}\n\t}\n\tdp := make([]int, n+1)\n\tnext := make([]int, n)\n\tfor i := n - 1; i >= 0; i-- {\n\t\tdp[i] = int(^uint(0) >> 1)\n\t\tlength := 0\n\t\tfor j := i; j < n; j++ {\n\t\t\tif j > i {\n\t\t\t\tlength++\n\t\t\t}\n\t\t\tlength += len(words[j])\n\t\t\tif length > maxWidth {\n\t\t\t\tbreak\n\t\t\t}\n\t\t\tcost := 0\n\t\t\tif j < n-1 {\n\t\t\t\trem := maxWidth - length\n\t\t\t\tcost = rem*rem + dp[j+1]\n\t\t\t}\n\t\t\tif cost < dp[i] {\n\t\t\t\tdp[i] = cost\n\t\t\t\tnext[i] = j + 1\n\t\t\t}\n\t\t}\n\t}\n\tout := []string{}\n\ti := 0\n\tfor i < n {\n\t\tif next[i] <= i {\n\t\t\treturn nil\n\t\t}\n\t\tj := next[i] - 1\n\t\tline := joinWords(words[i : j+1])\n\t\tout = append(out, line)\n\t\ti = next[i]\n\t}\n\treturn out\n}\n\nfunc joinWords(words []string) string {\n\tif len(words) == 0 {\n\t\treturn \"\"\n\t}\n\tout := words[0]\n\tfor i := 1; i < len(words); i++ {\n\t\tout += \" \" + words[i]\n\t}\n\treturn out\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def word_wrap(words, max_width):\n    n = len(words)\n    if n == 0:\n        return None\n    # Go indexes strings by BYTE; len(word) in Go = UTF-8 byte length.\n    blen = [len(w.encode('utf-8')) for w in words]\n    if any(length > max_width for length in blen):\n        return None\n    INT_MAX = (1 << 63) - 1\n    dp = [0] * (n + 1)\n    nxt = [0] * n\n    for i in range(n - 1, -1, -1):\n        dp[i] = INT_MAX\n        length = 0\n        for j in range(i, n):\n            if j > i:\n                length += 1\n            length += blen[j]\n            if length > max_width:\n                break\n            cost = 0\n            if j < n - 1:\n                rem = max_width - length\n                cost = rem * rem + dp[j + 1]\n            if cost < dp[i]:\n                dp[i] = cost\n                nxt[i] = j + 1\n    out = []\n    i = 0\n    while i < n:\n        if nxt[i] <= i:\n            return None\n        j = nxt[i] - 1\n        line = join_words(words[i:j + 1])\n        out.append(line)\n        i = nxt[i]\n    return out\n\ndef join_words(words):\n    if len(words) == 0:\n        return \"\"\n    out = words[0]\n    for i in range(1, len(words)):\n        out += \" \" + words[i]\n    return out"
+  }
+ },
+ {
+  "id": "valid-palindrome-core",
+  "title": "Valid palindrome",
+  "difficulty": "Medium",
+  "course": "Strings",
+  "topic": "Foundation",
+  "tags": [
+   "string"
+  ],
+  "pattern": "Two pointers",
+  "summary": "l and r march inward, skipping junk, comparing lowercased",
+  "brief": {
+   "statements": [
+    "Given a string s, return true if it reads the same forward and backward after every non-alphanumeric character is removed and every uppercase letter is lowercased, and false otherwise.",
+    "l and r march inward, skipping junk, comparing lowercased."
+   ],
+   "recipe": "skip non-alnum both ends; toLower compare; l++ r--",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "echoes": [],
+  "similar": [],
+  "legacyRoom": "strings/valid-palindrome",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func isPalindrome(s string) bool {\n\tl, r := 0, len(s)-1\n\tfor l < r {\n\t\tfor l < r && !isAlnum(s[l]) {\n\t\t\tl++\n\t\t}\n\t\tfor l < r && !isAlnum(s[r]) {\n\t\t\tr--\n\t\t}\n\t\tif toLower(s[l]) != toLower(s[r]) {\n\t\t\treturn false\n\t\t}\n\t\tl++\n\t\tr--\n\t}\n\treturn true\n}\n\nfunc isAlnum(b byte) bool {\n\treturn (b >= 'a' && b <= 'z') || (b >= 'A' && b <= 'Z') || (b >= '0' && b <= '9')\n}\n\nfunc toLower(b byte) byte {\n\tif b >= 'A' && b <= 'Z' {\n\t\treturn b - 'A' + 'a'\n\t}\n\treturn b\n}\n"
+  },
+  "portSolution": null
+ }
+]

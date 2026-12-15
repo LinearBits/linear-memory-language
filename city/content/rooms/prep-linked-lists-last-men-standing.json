@@ -1,0 +1,62 @@
+{
+  "id": "prep-linked-lists-last-men-standing",
+  "setting": "chain-workshop",
+  "kit": "re-link",
+  "settingLine": "Chain workshop with five numbered links forming one circular elimination ring.",
+  "anchor": {
+    "owner": null,
+    "beacon": "re-link",
+    "performer": "bruno",
+    "action": "Bruno marks every second live link for removal as the elimination ledger reads 2,4,1,5.",
+    "face": "live-link calm: brows level, lids relaxed, closed-mouth smile, steady hands on the live link, unhurried shoulders, weight even on wide feet"
+  },
+  "support": [],
+  "cast": [
+    "bruno",
+    "tya"
+  ],
+  "witness": {
+    "human": "tya",
+    "doing": "mid-depth beside the dropped link, up on her toes, body twisted toward the hookless ring turning overhead",
+    "face": "shock: O-mouth, round eyes, whole body twisted toward the hookless turning ring, hands half-raised"
+  },
+  "null_marker": null,
+  "data": "n=5, k=2. Start 1→2→3→4→5→1; eliminate 2, then 4, then 1, then 5; return surviving node 3.",
+  "modifiers": [],
+  "props": [
+    {
+      "id": "list-link-size-sorted",
+      "where": "link size is the seat number, one to four around the ring"
+    }
+  ],
+  "turn": "the count wraps the ring",
+  "oddity": "the ring hangs from no hook at all, turning level in midair by itself so the next link to count swings round into his hands",
+  "tone": {
+    "register": "comic chaos",
+    "intensity": "theatrical",
+    "light": "warm wash raking in from beside the door, dust kicked up off the planks, tin walls bouncing light, one startled witness",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n*k)"
+  },
+  "trap": "simulate in an array and pop the kth each round — every pop shifts the rest and the wraparound index math goes wrong.",
+  "probe": {
+    "room": "workshop with a five-seat circle and an elimination ledger",
+    "who": "Bruno removing every second live link",
+    "impossible": "the ring reconnecting after each deletion until only 3 remains",
+    "means": "circular list: advance k-1, cur.next = cur.next.next, repeat around the ring until one link remains"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/chain-workshop/re-link/prep-linked-lists-last-men-standing/variants/room-extended.png",
+      "sha256": "0e94978e51a498a7be2740536d1d324269bd77ef7cd49fd2f777a28a1a98f5c0",
+      "bytes": 2608042,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/linked-lists/last-men-standing/extended.0e0980d7bfd4.webp",
+      "optimizedSha256": "0e0980d7bfd458a37ae01b725b1cdd42caab42a7ba7c7d45b6ce5d2a0728acb9"
+    }
+  ]
+}

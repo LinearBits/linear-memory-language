@@ -1,0 +1,64 @@
+{
+  "id": "prep-streams-io-check-palindrome-in-stream",
+  "setting": "compositor-bench",
+  "kit": "buffer",
+  "settingLine": "Brick compositor room with a six-tile buffer, paired mirror arches, and a true result lamp.",
+  "anchor": {
+    "owner": "buffer",
+    "beacon": null,
+    "performer": null,
+    "action": "Two Buffers compare a-to-a, b-to-b, and c-to-c from the ends inward while Ben sees the true lamp.",
+    "face": "Focused on the active worked-example state, with hands and gaze directed toward the next verified step."
+  },
+  "support": [
+    {
+      "owner": "buffer",
+      "beacon": null,
+      "performer": null,
+      "doing": "at the far rail end, lifting his tile toward his twin — the second half of one shared comparison",
+      "face": "Unbothered serenity — half-lidded, tiny smile, hands deliberate, the tile held perfectly level"
+    }
+  ],
+  "cast": [
+    "ben"
+  ],
+  "witness": {
+    "human": "ben",
+    "doing": "Two Buffers compare a-to-a, b-to-b, and c-to-c from the ends inward while Ben sees the true lamp.",
+    "face": "Attentive reaction directed toward the checked output."
+  },
+  "null_marker": null,
+  "data": "Six buffered letters a,b,c,c,b,a form exactly three matching mirrored pairs.",
+  "modifiers": [],
+  "props": [],
+  "turn": "Every mirrored pair must match.",
+  "oddity": "Three nested mirror arches connect only equal letters and light the true result after the inner c pair matches.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "medium",
+    "light": "Warm room light with the input, active state, and output legible at thumbnail scale.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n) total"
+  },
+  "trap": "Re-check the whole buffer after every arriving letter — quadratic work for one yes-or-no answer.",
+  "probe": {
+    "room": "Brick compositor room with a six-tile buffer, paired mirror arches, and a true result lamp.",
+    "who": "Two Buffers compare a-to-a, b-to-b, and c-to-c from the ends inward while Ben sees the true lamp.",
+    "impossible": "Three nested mirror arches connect only equal letters and light the true result after the inner c pair matches.",
+    "means": "buffer the stream, compare mirrored positions inward, and return true after all three pairs match"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/compositor-bench/buffer/prep-streams-io-check-palindrome-in-stream/variants/room-extended.png",
+      "sha256": "63ca1a2fa0addc670ec73c07631d05fe37798fe472f6a1c0f5ecb68280459d20",
+      "bytes": 2555975,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/streams-io/stream-palindrome/extended.c93cba11440d.webp",
+      "optimizedSha256": "c93cba11440dfd020481e012e1773a4813d10ad4d7ebb683031e0ad861a1640d"
+    }
+  ]
+}

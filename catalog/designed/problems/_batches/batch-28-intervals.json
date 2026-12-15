@@ -1,0 +1,415 @@
+[
+ {
+  "id": "merge-intervals-core",
+  "title": "Merge intervals",
+  "difficulty": "Medium",
+  "course": "Intervals",
+  "topic": "Foundation",
+  "tags": [
+   "intervals",
+   "sorting",
+   "greedy"
+  ],
+  "pattern": "Sort-by-Start Interval Sweep + Merge",
+  "summary": "Sort by start time, then greedily merge: if `curr[0] <= last[1]`, extend `last[1] = max(last[1], curr[1])`",
+  "brief": {
+   "statements": [
+    "Given an array of closed intervals [start, end] in any order, merge every group of overlapping intervals (intervals that merely touch, like [1,4] and [4,5], overlap) and return the resulting disjoint intervals sorted by start.",
+    "Sort by start time, then greedily merge: if `curr[0] <= last[1]`, extend `last[1] = max(last[1], curr[1])`."
+   ],
+   "recipe": "Sort by start time, then greedily merge: if `curr[0] <= last[1]`, extend `last[1] = max(last[1], curr[1])`; Otherwise, start a new interval",
+   "equation": "last[1] = max(last[1], curr[1])"
+  },
+  "timeComplexity": "O(n log n)",
+  "spaceComplexity": "O(n)",
+  "echoes": [],
+  "similar": [],
+  "legacyRoom": "intervals/merge-intervals",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "import \"sort\"\n\nfunc merge(intervals [][]int) [][]int {\n\tsort.Slice(intervals, func(i, j int) bool {\n\t\treturn intervals[i][0] < intervals[j][0]\n\t})\n\tres := [][]int{intervals[0]}\n\tfor i := 1; i < len(intervals); i++ {\n\t\tlast := res[len(res)-1]\n\t\tcur := intervals[i]\n\t\tif cur[0] <= last[1] {\n\t\t\tif cur[1] > last[1] {\n\t\t\t\tlast[1] = cur[1]\n\t\t\t}\n\t\t} else {\n\t\t\tres = append(res, cur)\n\t\t}\n\t}\n\treturn res\n}\n"
+  },
+  "portSolution": null
+ },
+ {
+  "id": "prep-intervals-count-intervals-range",
+  "title": "Count intervals range",
+  "difficulty": "Medium",
+  "course": "Intervals",
+  "topic": "Intervals",
+  "tags": [
+   "intervals",
+   "sorting"
+  ],
+  "pattern": "Sort + merge coverage",
+  "summary": "Merge touching intervals; sum each merged group's span",
+  "brief": {
+   "statements": [
+    "Given a list of inclusive integer intervals [start, end] in any order, return the number of distinct integers covered by at least one interval.",
+    "Merge touching intervals; sum each merged group's span."
+   ],
+   "recipe": "sort by start; extend while start<=end+1; add end-start+1",
+   "equation": null
+  },
+  "timeComplexity": "O(n log n)",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "guard-empty",
+   "sort-call",
+   "window-slide"
+  ],
+  "similar": [
+   "prep-intervals-meeting-rooms-ii",
+   "prep-intervals-schedule-meetings",
+   "prep-intervals-weighted-job-scheduler",
+   "prep-intervals-draw-skyline",
+   "prep-intervals-merge-intervals"
+  ],
+  "legacyRoom": "intervals/count-intervals-range",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "import (\n\t\"sort\"\n)\n\ntype Interval struct {\n\tStart, End int\n}\n\nfunc countRange(ins []Interval) int {\n\tif len(ins) == 0 {\n\t\treturn 0\n\t}\n\tsorted := make([]Interval, len(ins))\n\tcopy(sorted, ins)\n\tsort.Slice(sorted, func(i, j int) bool {\n\t\treturn sorted[i].Start < sorted[j].Start\n\t})\n\trangeSum := 0\n\ti := 0\n\tfor i < len(sorted) {\n\t\tstart := sorted[i].Start\n\t\tend := sorted[i].End\n\t\tj := i + 1\n\t\tfor j < len(sorted) && sorted[j].Start <= end+1 {\n\t\t\tif sorted[j].End > end {\n\t\t\t\tend = sorted[j].End\n\t\t\t}\n\t\t\tj++\n\t\t}\n\t\trangeSum += end - start + 1\n\t\ti = j\n\t}\n\treturn rangeSum\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List, Tuple\n\ndef count_range(ins: List[Tuple[int, int]]) -> int:\n    \"\"\"Merge overlapping/adjacent intervals (a gap of 1 still touches) and\n    return the total number of distinct integers covered.\n    Each interval is an inclusive (start, end) pair. Matches the reference Go\n    countRange: sort by start, sweep, extend the running end while the next\n    interval's start is <= end + 1, and accumulate (end - start + 1) per group.\n    \"\"\"\n    if len(ins) == 0:\n        return 0\n    sorted_ins = sorted(ins, key=lambda iv: iv[0])\n    range_sum = 0\n    i = 0\n    n = len(sorted_ins)\n    while i < n:\n        start = sorted_ins[i][0]\n        end = sorted_ins[i][1]\n        j = i + 1\n        while j < n and sorted_ins[j][0] <= end + 1:\n            if sorted_ins[j][1] > end:\n                end = sorted_ins[j][1]\n            j += 1\n        range_sum += end - start + 1\n        i = j\n    return range_sum"
+  }
+ },
+ {
+  "id": "prep-intervals-distance-of-nearest-stores",
+  "title": "Distance of nearest stores",
+  "difficulty": "Medium",
+  "course": "Intervals",
+  "topic": "Intervals",
+  "tags": [
+   "intervals"
+  ],
+  "pattern": "Brute-force nearest store by distance",
+  "summary": "For each customer, scan every store and keep the minimum squared Euclidean distance.",
+  "brief": {
+   "statements": [
+    "Given a non-empty list of store points and a list of customer points (x, y), return an array whose i-th entry is the squared Euclidean distance from customer i to its nearest store.",
+    "For each customer, scan every store and keep the minimum squared Euclidean distance."
+   ],
+   "recipe": "for each customer, scan all stores; keep min(dx*dx + dy*dy)",
+   "equation": null
+  },
+  "timeComplexity": "O(s * c)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "running-best"
+  ],
+  "similar": [
+   "prep-intervals-is-square"
+  ],
+  "legacyRoom": "intervals/distance-of-nearest-stores",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type Point struct {\n\tX, Y int\n}\n\ntype GeoPoint struct {\n\tX    float64\n\tY    float64\n\tDist float64\n}\n\nfunc distED(p1, p2 GeoPoint) float64 {\n\tdx := p1.X - p2.X\n\tdy := p1.Y - p2.Y\n\treturn dx*dx + dy*dy\n}\n\nfunc distanceOfNearestStores(stores, customers []GeoPoint) []float64 {\n\tres := make([]float64, len(customers))\n\tfor i, cust := range customers {\n\t\tbest := -1.0\n\t\tfor _, store := range stores {\n\t\t\td := distED(cust, store)\n\t\t\tif best < 0 || d < best {\n\t\t\t\tbest = d\n\t\t\t}\n\t\t}\n\t\tres[i] = best\n\t}\n\treturn res\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\nclass GeoPoint:\n    def __init__(self, x: float, y: float, dist: float = 0.0):\n        self.x = x\n        self.y = y\n        self.dist = dist\n\ndef dist_ed(p1: GeoPoint, p2: GeoPoint) -> float:\n    dx = p1.x - p2.x\n    dy = p1.y - p2.y\n    return dx * dx + dy * dy\n\ndef distance_of_nearest_stores(stores: List[GeoPoint], customers: List[GeoPoint]) -> List[float]:\n    res = [0.0] * len(customers)\n    for i, cust in enumerate(customers):\n        best = -1.0\n        for store in stores:\n            d = dist_ed(cust, store)\n            if best < 0 or d < best:\n                best = d\n        res[i] = best\n    return res\n"
+  }
+ },
+ {
+  "id": "prep-intervals-draw-skyline",
+  "title": "Draw skyline",
+  "difficulty": "Hard",
+  "course": "Intervals",
+  "topic": "Intervals",
+  "tags": [
+   "intervals"
+  ],
+  "pattern": "Sweep line with height events",
+  "summary": "Sweep x events; keep a multiset of active heights; emit when the max changes",
+  "brief": {
+   "statements": [
+    "Given buildings as [left, right, height] triples (left < right, height > 0), return the skyline's key points [x, height] in increasing x: each point is where the outline's height changes, consecutive points have different heights, and the last one drops to 0.",
+    "Sweep x events; keep a multiset of active heights; emit when the max changes."
+   ],
+   "recipe": "start=-h, end=+h; sort by (x,height); track height counts; record max changes",
+   "equation": "start = -h"
+  },
+  "timeComplexity": "O(n^2)",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "dequeue",
+   "enqueue",
+   "sort-call",
+   "swap",
+   "hashmap-count"
+  ],
+  "similar": [
+   "prep-intervals-meeting-rooms-ii",
+   "prep-intervals-weighted-job-scheduler",
+   "prep-intervals-count-intervals-range",
+   "prep-intervals-schedule-meetings",
+   "prep-intervals-is-square"
+  ],
+  "legacyRoom": "intervals/draw-skyline",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "import (\n\t\"sort\"\n)\n\ntype SkyEvent struct {\n\tX      int\n\tHeight int\n}\n\nfunc drawSkyline(buildings [][]int) [][]int {\n\tevents := make([]SkyEvent, 0, len(buildings)*2)\n\tfor _, b := range buildings {\n\t\tevents = append(events, SkyEvent{X: b[0], Height: -b[2]})\n\t\tevents = append(events, SkyEvent{X: b[1], Height: b[2]})\n\t}\n\tsort.Slice(events, func(i, j int) bool {\n\t\tif events[i].X != events[j].X {\n\t\t\treturn events[i].X < events[j].X\n\t\t}\n\t\treturn events[i].Height < events[j].Height\n\t})\n\theights := map[int]int{0: 1}\n\tcurrMax := 0\n\tres := make([][]int, 0)\n\tfor _, ev := range events {\n\t\tif ev.Height < 0 {\n\t\t\theights[-ev.Height]++\n\t\t} else {\n\t\t\theights[ev.Height]--\n\t\t\tif heights[ev.Height] == 0 {\n\t\t\t\tdelete(heights, ev.Height)\n\t\t\t}\n\t\t}\n\t\tnewMax := 0\n\t\tfor h := range heights {\n\t\t\tif h > newMax {\n\t\t\t\tnewMax = h\n\t\t\t}\n\t\t}\n\t\tif newMax != currMax {\n\t\t\tres = append(res, []int{ev.X, newMax})\n\t\t\tcurrMax = newMax\n\t\t}\n\t}\n\treturn res\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\nclass SkyPoint:\n    __slots__ = (\"x\", \"height\")\n\n    def __init__(self, x: int, height: int):\n        self.x = x\n        self.height = height\n\ndef draw_skyline(buildings: List[List[int]]) -> List[List[int]]:\n    events: List[SkyPoint] = []\n    for b in buildings:\n        events.append(SkyPoint(b[0], -b[2]))\n        events.append(SkyPoint(b[1], b[2]))\n    # Faithful to Go's sort.Slice comparator:\n    # primary X ascending, then Height ascending.\n    events.sort(key=lambda e: (e.x, e.height))\n    heights = {0: 1}\n    curr_max = 0\n    res: List[List[int]] = []\n    for ev in events:\n        if ev.height < 0:\n            heights[-ev.height] = heights.get(-ev.height, 0) + 1\n        else:\n            heights[ev.height] -= 1\n            if heights[ev.height] == 0:\n                del heights[ev.height]\n        new_max = 0\n        for h in heights:\n            if h > new_max:\n                new_max = h\n        if new_max != curr_max:\n            res.append([ev.x, new_max])\n            curr_max = new_max\n    return res"
+  }
+ },
+ {
+  "id": "prep-intervals-insert-interval",
+  "title": "Insert interval",
+  "difficulty": "Medium",
+  "course": "Intervals",
+  "topic": "Intervals",
+  "tags": [
+   "intervals"
+  ],
+  "pattern": "Three-segment interval insert",
+  "summary": "Before / overlap-merge / after segments around the new interval",
+  "brief": {
+   "statements": [
+    "Given a list of closed intervals sorted by start and pairwise non-overlapping, and a new interval x, insert x and merge it with every interval it overlaps (touching endpoints count), returning the list still sorted and non-overlapping.",
+    "Before / overlap-merge / after segments around the new interval."
+   ],
+   "recipe": "copy before; absorb overlaps into x; copy the rest",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "sort-call",
+   "running-best"
+  ],
+  "similar": [
+   "prep-intervals-is-overlapped",
+   "prep-intervals-draw-skyline",
+   "prep-intervals-is-square"
+  ],
+  "legacyRoom": "intervals/insert-interval",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func insertInterval(ins [][]int, x []int) [][]int {\n\tres := make([][]int, 0, len(ins)+1)\n\ti := 0\n\tfor i < len(ins) && ins[i][1] < x[0] {\n\t\tres = append(res, ins[i])\n\t\ti++\n\t}\n\tstart, end := x[0], x[1]\n\tfor i < len(ins) && ins[i][0] <= end {\n\t\tif ins[i][0] < start {\n\t\t\tstart = ins[i][0]\n\t\t}\n\t\tif ins[i][1] > end {\n\t\t\tend = ins[i][1]\n\t\t}\n\t\ti++\n\t}\n\tres = append(res, []int{start, end})\n\tfor i < len(ins) {\n\t\tres = append(res, ins[i])\n\t\ti++\n\t}\n\treturn res\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def insert_interval(intervals: list[list[int]], new_interval: list[int]) -> list[list[int]]:\n    result, index = [], 0\n    while index < len(intervals) and intervals[index][1] < new_interval[0]:\n        result.append(intervals[index])\n        index += 1\n    while index < len(intervals) and intervals[index][0] <= new_interval[1]:\n        new_interval[0] = min(new_interval[0], intervals[index][0])\n        new_interval[1] = max(new_interval[1], intervals[index][1])\n        index += 1\n    return result + [new_interval] + intervals[index:]"
+  }
+ },
+ {
+  "id": "prep-intervals-is-overlapped",
+  "title": "Is overlapped",
+  "difficulty": "Easy",
+  "course": "Intervals",
+  "topic": "Intervals",
+  "tags": [
+   "intervals"
+  ],
+  "pattern": "Axis-separated rectangle overlap",
+  "summary": "Overlap iff the x-ranges and the y-ranges both intersect with positive length",
+  "brief": {
+   "statements": [
+    "Given two axis-aligned rectangles with positive width and height, A with bottom-left corner p1 and top-right corner p2 and B with bottom-left corner q1 and top-right corner q2, return true if they share a region of positive area and false otherwise; rectangles that only touch along an edge or at a corner do not overlap.",
+    "Overlap iff the x-ranges and the y-ranges both intersect with positive length."
+   ],
+   "recipe": "min(rights) > max(lefts) on both X and Y",
+   "equation": null
+  },
+  "timeComplexity": "O(1)",
+  "spaceComplexity": "O(1)",
+  "echoes": [],
+  "similar": [
+   "prep-intervals-insert-interval",
+   "prep-intervals-draw-skyline",
+   "prep-intervals-is-square"
+  ],
+  "legacyRoom": "intervals/is-overlapped",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type Point struct {\n\tX int\n\tY int\n}\n\nfunc isOverlapped(p1, p2, q1, q2 Point) bool {\n\treturn min(p2.X, q2.X) > max(p1.X, q1.X) &&\n\t\tmin(p2.Y, q2.Y) > max(p1.Y, q1.Y)\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from dataclasses import dataclass\n\n@dataclass\nclass Point:\n    x: int\n    y: int\n\ndef is_overlapped(p1: Point, p2: Point, q1: Point, q2: Point) -> bool:\n    return min(p2.x, q2.x) > max(p1.x, q1.x) and \\\n        min(p2.y, q2.y) > max(p1.y, q1.y)\n"
+  }
+ },
+ {
+  "id": "prep-intervals-is-square",
+  "title": "Is square",
+  "difficulty": "Easy",
+  "course": "Intervals",
+  "topic": "Intervals",
+  "tags": [
+   "intervals"
+  ],
+  "pattern": "Compare six pairwise distances",
+  "summary": "A square has 4 equal sides, 2 equal diagonals, and side != diagonal",
+  "brief": {
+   "statements": [
+    "Given an array points of exactly four points with integer coordinates, listed in any order, return true if they are the four corners of a square with positive side length (the square may be rotated) and false otherwise.",
+    "A square has 4 equal sides, 2 equal diagonals, and side != diagonal."
+   ],
+   "recipe": "6 pairwise dists; counts[side]==4 && counts[diag]==2 && side!=diag",
+   "equation": null
+  },
+  "timeComplexity": "O(1)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "guard-empty",
+   "sort-call",
+   "hashmap-count"
+  ],
+  "similar": [
+   "prep-intervals-distance-of-nearest-stores",
+   "prep-intervals-draw-skyline",
+   "prep-intervals-insert-interval",
+   "prep-intervals-is-overlapped"
+  ],
+  "legacyRoom": "intervals/is-square",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type Point struct {\n\tX, Y int\n}\n\nfunc distPoint(p1, p2 Point) int {\n\tdx := p1.X - p2.X\n\tdy := p1.Y - p2.Y\n\treturn dx*dx + dy*dy\n}\n\nfunc isSquare(p1, p2, p3, p4 Point) bool {\n\td1 := distPoint(p1, p2)\n\td2 := distPoint(p1, p3)\n\td3 := distPoint(p1, p4)\n\t// p1 ends two sides and one diagonal, whatever order the points arrive in.\n\tside := min(d1, d2, d3)\n\tdiag := max(d1, d2, d3)\n\tif side == 0 {\n\t\treturn false\n\t}\n\td4 := distPoint(p2, p3)\n\td5 := distPoint(p2, p4)\n\td6 := distPoint(p3, p4)\n\tpairs := []int{d1, d2, d3, d4, d5, d6}\n\tcounts := make(map[int]int)\n\tfor _, d := range pairs {\n\t\tcounts[d]++\n\t}\n\treturn counts[side] == 4 && counts[diag] == 2 && side != diag\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import Tuple\n\nPoint = Tuple[int, int]\n\ndef dist_point(p1: Point, p2: Point) -> int:\n    dx = p1[0] - p2[0]\n    dy = p1[1] - p2[1]\n    return dx * dx + dy * dy\n\ndef is_square(p1: Point, p2: Point, p3: Point, p4: Point) -> bool:\n    d1 = dist_point(p1, p2)\n    d2 = dist_point(p1, p3)\n    d3 = dist_point(p1, p4)\n    # p1 ends two sides and one diagonal, whatever order the points arrive in.\n    side = min(d1, d2, d3)\n    diag = max(d1, d2, d3)\n    if side == 0:\n        return False\n    d4 = dist_point(p2, p3)\n    d5 = dist_point(p2, p4)\n    d6 = dist_point(p3, p4)\n    pairs = [d1, d2, d3, d4, d5, d6]\n    counts = {}\n    for d in pairs:\n        counts[d] = counts.get(d, 0) + 1\n    return counts[side] == 4 and counts[diag] == 2 and side != diag"
+  }
+ },
+ {
+  "id": "prep-intervals-meeting-rooms-ii",
+  "title": "Meeting Rooms II",
+  "difficulty": "Medium",
+  "course": "Intervals",
+  "topic": "Intervals",
+  "tags": [
+   "intervals",
+   "sorting"
+  ],
+  "pattern": "Sort Starts/Ends + Sweep",
+  "summary": "Separate starts and ends, sort each independently",
+  "brief": {
+   "statements": [
+    "Given an array intervals of meetings [start, end] (start < end) in any order, where a meeting occupies its room during [start, end) so a room freed at time t can host a meeting starting at t, return the minimum number of rooms needed to hold all the meetings.",
+    "Separate starts and ends, sort each independently."
+   ],
+   "recipe": "Separate starts and ends, sort each independently; Sweep through starts: if `starts[i] < ends[endIdx]`, a new room is needed; else reuse a room (`endIdx++`)",
+   "equation": null
+  },
+  "timeComplexity": "O(n log n)",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "guard-empty",
+   "dequeue",
+   "enqueue",
+   "sort-call",
+   "swap"
+  ],
+  "similar": [
+   "prep-intervals-weighted-job-scheduler",
+   "prep-intervals-draw-skyline",
+   "prep-intervals-schedule-meetings",
+   "prep-intervals-count-intervals-range"
+  ],
+  "legacyRoom": "intervals/meeting-rooms-ii",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "import \"sort\"\n\nfunc minMeetingRooms(intervals [][]int) int {\n\tn := len(intervals)\n\tstarts := make([]int, n)\n\tends := make([]int, n)\n\tfor i, v := range intervals {\n\t\tstarts[i] = v[0]\n\t\tends[i] = v[1]\n\t}\n\tsort.Ints(starts)\n\tsort.Ints(ends)\n\trooms, endIdx := 0, 0\n\tfor i := 0; i < n; i++ {\n\t\tif starts[i] < ends[endIdx] {\n\t\t\trooms++\n\t\t} else {\n\t\t\tendIdx++\n\t\t}\n\t}\n\treturn rooms\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def minMeetingRooms(intervals):\n    n = len(intervals)\n    starts = [v[0] for v in intervals]\n    ends = [v[1] for v in intervals]\n    starts.sort()\n    ends.sort()\n    rooms = 0\n    end_idx = 0\n    for i in range(n):\n        if starts[i] < ends[end_idx]:\n            rooms += 1\n        else:\n            end_idx += 1\n    return rooms"
+  }
+ },
+ {
+  "id": "prep-intervals-schedule-meetings",
+  "title": "Schedule meetings",
+  "difficulty": "Medium",
+  "course": "Intervals",
+  "topic": "Intervals",
+  "tags": [
+   "intervals",
+   "sorting"
+  ],
+  "pattern": "Sort by start + adjacency check",
+  "summary": "Sort by start; any meeting starting before the previous end conflicts",
+  "brief": {
+   "statements": [
+    "Given an array intervals of meetings {start, end} (start < end) in any order, return true if one person can attend all of them, meaning no two meetings overlap (a meeting may start exactly when another ends), and false otherwise.",
+    "Sort by start; any meeting starting before the previous end conflicts."
+   ],
+   "recipe": "sort by start; sorted[i].Start < sorted[i-1].End -> false",
+   "equation": null
+  },
+  "timeComplexity": "O(n log n)",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "sort-call"
+  ],
+  "similar": [
+   "prep-intervals-meeting-rooms-ii",
+   "prep-intervals-weighted-job-scheduler",
+   "prep-intervals-count-intervals-range",
+   "prep-intervals-draw-skyline"
+  ],
+  "legacyRoom": "intervals/schedule-meetings",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "import (\n\t\"sort\"\n)\n\ntype Interval struct {\n\tStart, End int\n}\n\nfunc canAttendAll(ins []Interval) bool {\n\tif len(ins) <= 1 {\n\t\treturn true\n\t}\n\tsorted := make([]Interval, len(ins))\n\tcopy(sorted, ins)\n\tsort.Slice(sorted, func(i, j int) bool {\n\t\treturn sorted[i].Start < sorted[j].Start\n\t})\n\tfor i := 1; i < len(sorted); i++ {\n\t\tif sorted[i].Start < sorted[i-1].End {\n\t\t\treturn false\n\t\t}\n\t}\n\treturn true\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def can_attend_all(intervals: list[tuple[int, int]]) -> bool:\n    intervals.sort()\n    return all(intervals[index - 1][1] <= intervals[index][0] for index in range(1, len(intervals)))"
+  }
+ },
+ {
+  "id": "prep-intervals-weighted-job-scheduler",
+  "title": "Weighted job scheduler",
+  "difficulty": "Hard",
+  "course": "Intervals",
+  "topic": "Intervals",
+  "tags": [
+   "intervals",
+   "sorting"
+  ],
+  "pattern": "Sort by end + DP + binary search",
+  "summary": "Sort by end; dp = max(skip, take + best earlier non-overlapping job)",
+  "brief": {
+   "statements": [
+    "Given an array jobs of {start, end, profit} (start < end) in any order, return the maximum total profit of a set of jobs no two of which overlap in time, where a job may start exactly when another ends.",
+    "Sort by end; dp = max(skip, take + best earlier non-overlapping job)."
+   ],
+   "recipe": "sort by end; dp[i]=max(dp[i-1], profit+dp[lastNonOverlap])",
+   "equation": "dp[i] = max(dp[i - 1], profit + dp[lastNonOverlap])"
+  },
+  "timeComplexity": "O(n log n)",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "guard-empty",
+   "dequeue",
+   "enqueue",
+   "sort-call",
+   "running-best",
+   "window-slide",
+   "swap",
+   "binary-search-mid",
+   "dp-transition",
+   "binary-search-bound"
+  ],
+  "similar": [
+   "prep-intervals-meeting-rooms-ii",
+   "prep-intervals-draw-skyline",
+   "prep-intervals-schedule-meetings",
+   "prep-intervals-count-intervals-range"
+  ],
+  "legacyRoom": "intervals/weighted-job-scheduler",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "import (\n\t\"sort\"\n)\n\ntype Job struct {\n\tStart  int\n\tEnd    int\n\tProfit int\n}\n\nfunc lastNotOverlapJob(jobs []Job, idx int) int {\n\tlo, hi := 0, idx-1\n\tres := -1\n\tfor lo <= hi {\n\t\tmid := lo + (hi-lo)/2\n\t\tif jobs[mid].End <= jobs[idx].Start {\n\t\t\tres = mid\n\t\t\tlo = mid + 1\n\t\t} else {\n\t\t\thi = mid - 1\n\t\t}\n\t}\n\treturn res\n}\n\nfunc maxProfit(jobs []Job) int {\n\tif len(jobs) == 0 {\n\t\treturn 0\n\t}\n\tsorted := make([]Job, len(jobs))\n\tcopy(sorted, jobs)\n\tsort.Slice(sorted, func(i, j int) bool {\n\t\treturn sorted[i].End < sorted[j].End\n\t})\n\tn := len(sorted)\n\tdp := make([]int, n)\n\tdp[0] = sorted[0].Profit\n\tfor i := 1; i < n; i++ {\n\t\tprofit := sorted[i].Profit\n\t\tprev := lastNotOverlapJob(sorted, i)\n\t\tif prev != -1 {\n\t\t\tprofit += dp[prev]\n\t\t}\n\t\tif dp[i-1] > profit {\n\t\t\tdp[i] = dp[i-1]\n\t\t} else {\n\t\t\tdp[i] = profit\n\t\t}\n\t}\n\treturn dp[n-1]\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List, Tuple\n\ndef last_not_overlap_job(jobs: List[Tuple[int, int, int]], idx: int) -> int:\n    lo, hi = 0, idx - 1\n    res = -1\n    while lo <= hi:\n        mid = lo + (hi - lo) // 2\n        if jobs[mid][1] <= jobs[idx][0]:\n            res = mid\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return res\n\ndef max_profit(jobs: List[Tuple[int, int, int]]) -> int:\n    \"\"\"Weighted job scheduler. Each job is a (start, end, profit) tuple.\n    Returns the maximum total profit from a subset of non-overlapping jobs.\n    \"\"\"\n    if len(jobs) == 0:\n        return 0\n    sorted_jobs = sorted(jobs, key=lambda j: j[1])\n    n = len(sorted_jobs)\n    dp = [0] * n\n    dp[0] = sorted_jobs[0][2]\n    for i in range(1, n):\n        profit = sorted_jobs[i][2]\n        prev = last_not_overlap_job(sorted_jobs, i)\n        if prev != -1:\n            profit += dp[prev]\n        if dp[i - 1] > profit:\n            dp[i] = dp[i - 1]\n        else:\n            dp[i] = profit\n    return dp[n - 1]"
+  }
+ }
+]

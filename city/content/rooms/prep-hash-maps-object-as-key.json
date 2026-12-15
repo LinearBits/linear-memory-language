@@ -1,0 +1,65 @@
+{
+  "id": "prep-hash-maps-object-as-key",
+  "setting": "key-cabinet",
+  "kit": "magnifying-glass",
+  "settingLine": "Schoolhouse entry hall: pegboard of two-part tags with pouches beneath, one hook bare, a result tray on a side desk.",
+  "anchor": {
+    "owner": null,
+    "beacon": "magnifying-glass",
+    "performer": "link",
+    "action": "Link looks up each complete ID-and-name tag; (1,Ben) does not match (1,Ana), (3,Cleo) is absent, and only Ana and Ben earn output rows.",
+    "face": "Wince: shoulders up, teeth showing, head turned to the splitting tag, flinching lean-back, lens still held up."
+  },
+  "support": [],
+  "cast": [
+    "link"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "Students in order (1,Ana),(2,Ben),(3,Cleo),(1,Ben). Grade map has (1,Ana)→95,(2,Ben)→80,(4,Dan)→70. Whole (ID,Name) keys match only the first two students, output (1,Ana)→95,(2,Ben)→80.",
+  "modifiers": [],
+  "props": [
+    {
+      "id": "map-bare-tag-vs-keyed-tag",
+      "where": "MAP: each two-part tag with a small pouch of pebbles beneath on a short cord"
+    },
+    {
+      "id": "bare-hook",
+      "where": "the hook beside the lens bare — 3C has no grade, the lookup misses"
+    },
+    {
+      "id": "output-bench",
+      "where": "a result tray on a side desk holding copied tag-and-pouch pairs in arrival order"
+    }
+  ],
+  "turn": "Whole pair is one key",
+  "oddity": "The paired ID-and-name tag locks as one key under Link’s lens; a same-ID different-name tag slides past the hook without attaching.",
+  "tone": {
+    "register": "hushed wonder",
+    "intensity": "medium",
+    "light": "Cool dim hall, the lens's glass the single bright focus under one low lamp, motes still.",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(n), O(1) per lookup"
+  },
+  "trap": "Join the fields into a string key instead of hashing the whole value.",
+  "probe": {
+    "room": "the schoolhouse hall with two-part tags on a pegboard",
+    "who": "a goggled boy in a green jacket with a lens on one tag, a bare hook beside it",
+    "impossible": "a tag splitting into plate and tile and only hanging when whole",
+    "means": "the whole tuple is the key; if s in grades: result[s] = grades[s]"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/key-cabinet/magnifying-glass/prep-hash-maps-object-as-key/variants/room-extended.png",
+      "sha256": "e20d401c8e9d2759d1fb7d4b12514d810c0a811dc3a203d4d299d59a39d3378a",
+      "bytes": 2712111,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/hash-maps/object-as-key/extended.e7aab239f432.webp",
+      "optimizedSha256": "e7aab239f432ee205df408ebe371c149acae14c309512021f58e2bba5fe195f6"
+    }
+  ]
+}

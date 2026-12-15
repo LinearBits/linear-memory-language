@@ -1,0 +1,132 @@
+/*
+ * Shared Memory House tokens.
+ *
+ * `--ink` / `--panel` live in the deferred `theme.css`, and a memory surface
+ * can paint before that chunk lands, so every colour here resolves from a base
+ * theme token with a literal fallback. Nothing is a fixed hex except the two
+ * "fixed pair" values that sit on the photograph itself — a memory-room plate
+ * is dark in every theme, so ink resolved from `--text` would put dark type on
+ * a dark painting the moment the light theme is chosen.
+ *
+ * `--accent` is a FILL, not an ink. Mixing it half-and-half with `--text`
+ * keeps the hue while borrowing the theme's own contrast. Use
+ * `--mroom-accent-ink` for accent-coloured TEXT and icons; use
+ * `--mroom-accent` only for fills and borders.
+ *
+ * No `@layer`: the codebase has none, and a layered rule loses to every
+ * unlayered one. Containment is by these host selectors only.
+ *
+ * Portaled jump / blitz overlays keep their own dark literals — they paint
+ * outside these hosts and must not inherit a light surface.
+ */
+
+.memory-rooms-page,
+.mroom-foyer,
+[data-memory-room-study],
+.mroom-plate,
+.mroom-rail,
+.mroom-rail-sheet,
+.mroom-code-pane,
+.mroom-tools,
+.mroom-immersive,
+.mroom-help,
+.mroom-chrome,
+.psim {
+  --mroom-ink: var(--text, #e8eaec);
+  --mroom-ink-2: var(--text-2, #a9b1b8);
+  --mroom-ink-3: var(--text-3, #8b949c);
+  --mroom-surface: var(--surface, #14181c);
+  --mroom-surface-2: var(--surface-2, #1b2126);
+  --mroom-edge: color-mix(in srgb, var(--border, #2b3339) 78%, transparent);
+  --mroom-edge-strong: color-mix(in srgb, var(--border, #2b3339) 72%, var(--text, #e8eaec));
+  --mroom-accent: var(--accent, #5ee09a);
+  --mroom-accent-soft: color-mix(in srgb, var(--accent, #5ee09a) 14%, transparent);
+  --mroom-accent-ink: color-mix(in oklab, var(--accent, #5ee09a) 50%, var(--text, #e8eaec));
+  /* Ink for type sitting ON an accent fill (a filled button, an SVG number
+     plate). The theme's own --accent-contrast is paired with its --accent;
+     before it paints, the fallback darkens toward the plate ground rather
+     than resolving from --text, which would put light type on a light fill
+     the moment the light theme is chosen. */
+  --mroom-on-accent: var(
+    --accent-contrast,
+    color-mix(in oklab, var(--accent, #5ee09a) 18%, #04150d)
+  );
+  --mroom-warn: var(--warn, #fec84b);
+  --mroom-warn-ink: color-mix(in oklab, var(--warn, #fec84b) 50%, var(--text, #e8eaec));
+  --mroom-pin: #f79009;
+  --mroom-on-plate: #ffffff;
+  --mroom-plate-ground: #0a0d10;
+  --mroom-glass: rgb(7 11 14 / 0.88);
+  --mroom-ground: var(--bg, #0f1215);
+  --mroom-radius: 0.9rem;
+  --mroom-rail-w: 22rem;
+  --mroom-mono: var(--font-mono, var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace));
+  --mroom-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --mroom-glass-panel: color-mix(in srgb, var(--surface, #14181c) 72%, transparent);
+  --mroom-glass-elevated: color-mix(in srgb, var(--surface-2, #1b2126) 88%, transparent);
+  --mroom-glass-border: color-mix(in srgb, var(--border, #2b3339) 55%, rgba(255, 255, 255, 0.18));
+  --mroom-glass-highlight:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 0 24px rgba(255, 255, 255, 0.03);
+  --mroom-glow-accent: color-mix(in srgb, var(--accent, #5ee09a) 40%, transparent);
+  --mroom-glow-pin: rgba(247, 144, 9, 0.42);
+  --mroom-shadow-plate:
+    0 0 0 1px rgba(255, 255, 255, 0.11), 0 28px 72px -16px rgba(0, 0, 0, 0.9),
+    0 0 60px -10px color-mix(in srgb, var(--accent, #5ee09a) 18%, transparent);
+  --mroom-shadow-card: 0 14px 36px -8px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.09);
+  --mroom-role-anchor: #5ee09a;
+  --mroom-role-examiner: #a855f7;
+  --mroom-role-prop: #f79009;
+  --mroom-role-witness: #38bdf8;
+
+  /* Sign lanes: one hue per grammar lane, shared by the dots, the sign
+     ribbon, the decode lens and the code gutter. Hues carry grammar only;
+     `-ink` is for text on theme surfaces, `-soft` for fills and washes.
+     `-ink` stays at 45% hue: the badges set it on its own `-soft` over
+     surface-2, and on the light theme 55% left Act and Turn under 4.5:1. */
+  --mroom-lane-door: #2dd4bf;
+  --mroom-lane-act: var(--mroom-role-anchor);
+  --mroom-lane-data: var(--mroom-role-prop);
+  --mroom-lane-twist: var(--mroom-role-examiner);
+  --mroom-lane-room: #94a3b8;
+  --mroom-lane-trap: color-mix(in oklab, var(--bad, #f04438) 82%, #f05252);
+  --mroom-lane-witness: var(--mroom-role-witness);
+  --mroom-lane-turn: var(--mroom-accent);
+  --mroom-lane-door-ink: color-mix(in oklab, var(--mroom-lane-door) 45%, var(--mroom-ink));
+  --mroom-lane-door-soft: color-mix(in srgb, var(--mroom-lane-door) 16%, transparent);
+  --mroom-lane-act-ink: color-mix(in oklab, var(--mroom-lane-act) 45%, var(--mroom-ink));
+  --mroom-lane-act-soft: color-mix(in srgb, var(--mroom-lane-act) 16%, transparent);
+  --mroom-lane-data-ink: color-mix(in oklab, var(--mroom-lane-data) 45%, var(--mroom-ink));
+  --mroom-lane-data-soft: color-mix(in srgb, var(--mroom-lane-data) 16%, transparent);
+  --mroom-lane-twist-ink: color-mix(in oklab, var(--mroom-lane-twist) 45%, var(--mroom-ink));
+  --mroom-lane-twist-soft: color-mix(in srgb, var(--mroom-lane-twist) 16%, transparent);
+  --mroom-lane-room-ink: color-mix(in oklab, var(--mroom-lane-room) 45%, var(--mroom-ink));
+  --mroom-lane-room-soft: color-mix(in srgb, var(--mroom-lane-room) 16%, transparent);
+  --mroom-lane-trap-ink: color-mix(in oklab, var(--mroom-lane-trap) 45%, var(--mroom-ink));
+  --mroom-lane-trap-soft: color-mix(in srgb, var(--mroom-lane-trap) 16%, transparent);
+  --mroom-lane-witness-ink: color-mix(in oklab, var(--mroom-lane-witness) 45%, var(--mroom-ink));
+  --mroom-lane-witness-soft: color-mix(in srgb, var(--mroom-lane-witness) 16%, transparent);
+  --mroom-lane-turn-ink: color-mix(in oklab, var(--mroom-lane-turn) 45%, var(--mroom-ink));
+  --mroom-lane-turn-soft: color-mix(in srgb, var(--mroom-lane-turn) 16%, transparent);
+
+  /* The pinned dot's ring: --mroom-pin is the Data lane's amber. */
+  --mroom-pin-ring: #fff;
+
+  /* Holo-instrument glass: theme-following frost around the dark plate. */
+  --mroom-holo: color-mix(in srgb, var(--surface-glass, var(--mroom-surface)) 88%, transparent);
+  --mroom-holo-blur: var(--blur-glass-md, 12px);
+  --mroom-holo-rim: var(--elev-rim, inset 0 0 0 1px var(--mroom-edge));
+  --mroom-hud-line: color-mix(
+    in srgb,
+    var(--accent, var(--mroom-accent)) 32%,
+    var(--border, var(--mroom-edge))
+  );
+  --mroom-hud-h: 2.75rem;
+  --mroom-beam-w: 2px;
+  --mroom-dur-fast: 120ms;
+  --mroom-dur: 220ms;
+  --mroom-fs-micro: var(--fs-2xs, 0.625rem);
+  --mroom-fs-meta: var(--fs-xs, 0.75rem);
+  --mroom-fs-body: var(--fs-sm, 0.8125rem);
+  --mroom-fs-lead: var(--fs, 0.875rem);
+  --mroom-fs-title: var(--fs-lg, 1rem);
+}

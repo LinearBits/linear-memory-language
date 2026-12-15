@@ -1,0 +1,80 @@
+{
+  "id": "topological-sort",
+  "setting": "bike-stand",
+  "kit": "badger",
+  "settingLine": "Far bay of the bike shop: unlabelled bicycle frames beneath a board showing the staged five-node DAG.",
+  "anchor": {
+    "owner": "badger",
+    "beacon": null,
+    "performer": null,
+    "action": "Climbing back from the DFS branch with the finished-node stack complete, ready to reverse it into a valid order.",
+    "face": "Determination: brows down and in, lids narrowed, lower lip pushed over a set jaw, head low, pickaxe mid-swing, headlamp steady."
+  },
+  "support": [],
+  "cast": [
+    "link"
+  ],
+  "witness": {
+    "human": "link",
+    "doing": "one pace in on the side bay wall, a truing spanner held in both hands",
+    "face": "Wince — shoulders up, teeth showing, head turned to the row of parts turning itself about, flinching lean-back"
+  },
+  "null_marker": null,
+  "data": "Room data: exactly five nodes 0..4 and directed edges 0→1, 0→3, 3→1, 1→2; node 4 is isolated. DFS finish stack [2,1,3,0,4] reverses to the valid topological order [4,0,3,1,2].",
+  "modifiers": [
+    {
+      "name": "Reversal",
+      "where": "a tray shows DFS finish stack [2,1,3,0,4] and an arrow reverses it to ORDER [4,0,3,1,2]"
+    },
+    {
+      "name": "Visited or seen",
+      "where": "all five nodes are finished, including isolated node 4 reached by the outer DFS loop"
+    }
+  ],
+  "props": [
+    {
+      "id": "edge-list-on-the-desk",
+      "where": "a small edge list names exactly 0→1, 0→3, 3→1, 1→2"
+    }
+  ],
+  "turn": "Mount only after children finish",
+  "oddity": "The finished-node stack flips itself over, placing isolated node 4 first and node 3 before node 1.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "medium",
+    "light": "Warm even wash from the high bay window, tool shadows soft, faint metal dust in the air.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(V+E)"
+  },
+  "trap": "Emit nodes on DFS entry and obtain [0,1,2,3,4], which breaks the required edge 3→1 and may omit isolated node 4.",
+  "probe": {
+    "room": "the far bike-shop bay beneath a five-node DAG board",
+    "who": "Badger climbs back from DFS while Link watches the finished stack reverse",
+    "impossible": "the finished-node stack flips itself into [4,0,3,1,2]",
+    "means": "DFS all nodes including isolated 4; push after outgoing neighbors finish, then reverse [2,1,3,0,4]"
+  },
+  "images": [
+    {
+      "role": "parent",
+      "roomId": "problem",
+      "sourcePath": "art/rooms/problems/bike-stand/badger/topological-sort/room.png",
+      "sha256": "87a1e862660665b20805546575dbba821a214346fe72cdec3c70e855958ec17e",
+      "bytes": 1510508,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/graphs/topological-sort.675ee3683eb1.webp",
+      "optimizedSha256": "675ee3683eb180409f708b6780e0d90aa610d6e31ea7742af892549cea9b212a"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/bike-stand/badger/topological-sort/variants/room-extended.png",
+      "sha256": "5ca62fd2848ea8e2093a65ed013c9250982252654a326c2b63146735ac49e999",
+      "bytes": 1617699,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/graphs/topological-sort/extended.19fab3f2b69b.webp",
+      "optimizedSha256": "19fab3f2b69bd9f1f2152cb404723740dd7f0200e08a179c5d3f8f3ff686ceee"
+    }
+  ]
+}

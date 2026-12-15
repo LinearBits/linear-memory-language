@@ -1,0 +1,258 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-10-28",
+  "grammarVersion": "v2.19+v3.1",
+  "summary": {
+    "immediatePriorityAssets": 8,
+    "characterAssets": 16,
+    "legacyMultiPanelBeacons": 22,
+    "palaceWings": 10,
+    "weirdAppliances": 12,
+    "paradigmParadoxes": 8,
+    "legacyMultiPanelProps": 40,
+    "legacyMultiPanelStates": 10,
+    "totalTrackedAssets": 126
+  },
+  "houseStyleBlocks": {
+    "v2_19_cipher_and_room": "[STYLE] Handcrafted 1:12 miniature diorama stop-motion still — soft rounded forms, expressive faces, cinematic key light from beside and above the doorway raking across the room at 45°, deep focus (near rug to far wall sharp, no bokeh) — chibi \"Big O City\" character canon, realistic human-scale interior, single primary light source, eye-level camera from the doorway. No captions, signage, or readable text except numerals, single letter tiles, arithmetic symbols, small arrowheads, and canonical costume text.",
+    "v3_1_tactile_diorama": "[STYLE] Handcrafted 1:12 miniature stop-motion diorama photograph — Laika / Wes Anderson / Aardman physical set aesthetic, tactile natural materials (kiln-fired brick, raw basswood, brushed brass, felted wool, hand-blown glass, matte ceramic, stitched linen), practical miniature tungsten and daylight lighting from the doorway at 45°, deep focus across the entire miniature stage. No generic glossy CGI plastic, no floating HUDs, no text captions except physical engraved numerals, single letter tiles, arithmetic symbols, and canonical costume markings."
+  },
+  "codePillarsEmbeddingLaw": {
+    "principle": "Never illustrate the original problem statement's cover story (e.g., stock ticker charts, abstract histogram bars, course catalog tables, or raw array equations) and never paste code on a wall. Instead, replace the problem's surface wrapper with a warm, everyday physical inference that embeds the Three Main Pillars of the Code across the room's depth.",
+    "pillars": {
+      "pillar1_majorDataStructure": "Foreground Container & Appliance — The physical furniture in the room IS the primary data structure allocated on line 1 (e.g. brass key cabinet = HashMap, ordered wooden rod rack with two brass jaws = sorted Two Pointers, 3-cubby wooden tray = fixed Sliding Window, trophy shelf / quicksilver vat = Min-Heap).",
+      "pillar2_coreImplementationIdea": "Midground Active Scene Inference — A natural physical cause-and-effect makes the loop state transition self-evident without memorizing code text (e.g. an overlong right measuring rod visibly overhangs the 9-unit channel even with the shortest left rod, forcing `if sum > target { r-- }`; incoming token 7 stays in Ness's hand while stored hook 2 lifts on a tensioned cord before 7 is hung, forcing `if j, ok := seen[target-v]; ok`).",
+      "pillar3_boundaryGuardAndReturn": "Background Stop Latch & Output Plate — The physical stop peg, quiet-pass latch, Mr. Null doorway, or output plate encodes when the loop terminates and the exact return format/indexing convention (e.g. 1-based brass slot plates 1 and 2 under matching rods -> `return []int{l+1, r+1}`)."
+    }
+  },
+  "immediatePriority": [
+    {
+      "id": "beacon/big-head-bottom-up",
+      "category": "beacon-variation",
+      "priority": "P0",
+      "currentSource": "catalog/designed/assets/beacons/big-head/sheet-v2.5.png",
+      "targetSource": "catalog/designed/assets/beacons/big-head/sheet-bottom-up-v2.5.png",
+      "targetDimensions": "1376x768",
+      "issue": "Grammar §3 mandates two distinct DP silhouettes: 3:1 giant head for top-down memoization and 3:1 waist-down lower body for bottom-up tabulation. Currently only the giant-head sheet exists.",
+      "references": [
+        "catalog/designed/memory-language/characters/bruno/sheet.png",
+        "catalog/designed/assets/beacons/big-head/sheet-v2.5.png"
+      ],
+      "prompt": "[STYLE] Handcrafted 1:12 miniature stop-motion diorama photograph — tactile felted wool, stitched denim, raw timber, warm tungsten key light at 45°, deep focus, 16:9.\n[REFERENCE] Bruno (stocky construction foreman, yellow hard hat, orange safety vest, tool belt).\n[SUBJECT] Single-scene illustration in the Staircase Workshop. Bruno stands at the base of a wooden step-frame with his waist-down lower body, legs, and heavy leather work boots scaled to 3× his torso and head height (the canonical Bottom-Up Tabulation silhouette). He plants one massive boot onto step 2 while sliding a solid oak riser block into step 3, building upward from already-completed steps 0, 1, and 2.\n[GUARD] Single cohesive room scene (no multi-panel grid, no turnaround callouts). Normal-sized head and torso; 3:1 waist-down lower body proportion.\n[NEGATIVE] No oversized head, no floating thought bubbles, no multi-panel sheet dividers, no text captions."
+    },
+    {
+      "id": "beacon/tabulation-ledger",
+      "category": "beacon-variation",
+      "priority": "P0",
+      "currentSource": "catalog/designed/assets/beacons/rolled-sheet/sheet-v2.5.png",
+      "targetSource": "catalog/designed/assets/beacons/tabulation-ledger/sheet-v2.5.png",
+      "targetDimensions": "1376x768",
+      "issue": "beacon/rolled-sheet depicts space-optimized O(1)/O(k) rolling DP where old rows roll into a brass cylinder, leaving full-table O(n·m) bottom-up DP without a dedicated open-grid beacon.",
+      "references": [
+        "catalog/designed/memory-language/characters/bruno/sheet.png",
+        "catalog/designed/assets/beacons/rolled-sheet/sheet-v2.5.png"
+      ],
+      "prompt": "[STYLE] Handcrafted 1:12 miniature stop-motion diorama photograph — tactile basswood, brass, slate tiles, warm key light at 45°, deep focus, 16:9.\n[REFERENCE] Bruno (yellow hard hat, orange safety vest, 3:1 waist-down lower body proportion).\n[SUBJECT] Single-scene illustration in the Ledger Draftshop. A flat, fully unrolled wooden grid ledger lies across the central drafting table with every prior row and column cell visibly populated by carved number tiles (1, 1, 2, 3, 5). Bruno (with 3:1 waist-down lower body) stamps tile 8 into the current cell while brass arrow-clasps point directly from the two immediately preceding cells.\n[GUARD] All rows remain flat and visible on the table (not rolled into a cylinder). Single cohesive scene.\n[NEGATIVE] No spring-loaded rolling cylinder hiding earlier rows, no multi-panel grid, no text labels."
+    },
+    {
+      "id": "state/remembering-cache-hit",
+      "category": "state-deduplication",
+      "priority": "P0",
+      "currentSource": "catalog/designed/assets/beacons/big-head/sheet-v2.5.png",
+      "targetSource": "catalog/designed/assets/states/remembering-cache-hit/sheet-v2.5.png",
+      "targetDimensions": "1376x768",
+      "cipherCropUpdate": {
+        "key": "state/remembering-cache-hit",
+        "source": "assets/states/remembering-cache-hit/sheet-v2.5.png",
+        "crop": [200, 0, 1024, 768]
+      },
+      "issue": "cipherArtCrops.json currently maps state/remembering-cache-hit to the exact same source file and crop [200, 0, 1024, 768] as beacon/big-head, producing byte-identical WebP files.",
+      "references": [
+        "catalog/designed/memory-language/characters/leo/sheet.png",
+        "catalog/designed/assets/props/wall-scroll/sheet.png"
+      ],
+      "prompt": "[STYLE] Handcrafted 1:12 miniature stop-motion diorama photograph — warm amber library light, carved oak, parchment scroll, deep focus, 16:9.\n[REFERENCE] Leo (young scholar, tousled brown hair, round brass spectacles, teal knit sweater, khaki trousers, 3:1 oversized head).\n[SUBJECT] Single-scene close interaction: Leo (with 3:1 oversized head for top-down memoization) reaches toward a hanging parchment wall-scroll where row `3 → 5` is already stamped in bright gold wax. His eyes light up in instant recognition as he plucks a pre-stamped `5` tile directly from the scroll tray instead of opening the dark descending staircase behind him.\n[GUARD] Single cohesive scene, distinct from the wide staircase composition of beacon/big-head. Focus on the joyful cache-hit moment at the wall scroll.\n[NEGATIVE] No multi-panel layout, no English text labels, no duplicate composition of beacon/big-head."
+    },
+    {
+      "id": "state/building-from-solved-states",
+      "category": "state-deduplication",
+      "priority": "P0",
+      "currentSource": "catalog/designed/assets/beacons/rolled-sheet/sheet-v2.5.png",
+      "targetSource": "catalog/designed/assets/states/building-from-solved-states/sheet-v2.5.png",
+      "targetDimensions": "1376x768",
+      "cipherCropUpdate": {
+        "key": "state/building-from-solved-states",
+        "source": "assets/states/building-from-solved-states/sheet-v2.5.png",
+        "crop": [200, 0, 1024, 768]
+      },
+      "issue": "cipherArtCrops.json currently maps state/building-from-solved-states to the exact same source file and crop [200, 0, 1024, 768] as beacon/rolled-sheet, producing byte-identical WebP files.",
+      "references": [
+        "catalog/designed/memory-language/characters/tya/sheet.png"
+      ],
+      "prompt": "[STYLE] Handcrafted 1:12 miniature stop-motion diorama photograph — warm workshop lighting, brass calipers, interlocking wooden blocks, deep focus, 16:9.\n[REFERENCE] Tya (nimble acrobat-artisan, twin braided buns, coral tunic, 3:1 waist-down lower body proportion).\n[SUBJECT] Single-scene illustration: Tya (with 3:1 waist-down lower body for bottom-up tabulation) stands beside a stepped wooden workbench where solved blocks `1`, `2`, and `3` are locked into place with glowing brass pins. She bridges two brass calipers across blocks `2` and `3` to seat block `5` firmly onto the next step.\n[GUARD] Single cohesive scene, distinct from Leo's rolled-sheet table.\n[NEGATIVE] No multi-panel contact sheet, no text captions, no duplicate composition of beacon/rolled-sheet."
+    },
+    {
+      "id": "setting/bike-stand",
+      "category": "setting-single-scene",
+      "priority": "P0",
+      "currentSource": "catalog/designed/assets/settings/bike-stand/sheet.png",
+      "targetSource": "catalog/designed/assets/settings/bike-stand/sheet-v2.5.png",
+      "targetDimensions": "1376x768",
+      "cipherCropUpdate": {
+        "key": "setting/bike-stand",
+        "source": "assets/settings/bike-stand/sheet-v2.5.png",
+        "crop": [176, 0, 1024, 768]
+      },
+      "issue": "setting/bike-stand is the only setting in cipherArtCrops.json without a crop or v2.5 single-scene illustration; it currently displays a raw 4-panel orthographic blueprint turnaround sheet.",
+      "references": [
+        "catalog/designed/memory-language/characters/badger/sheet.png",
+        "catalog/designed/assets/settings/bike-stand/sheet.png"
+      ],
+      "prompt": "[STYLE] Handcrafted 1:12 miniature stop-motion diorama photograph — warm cycle-workshop tungsten light at 45°, oiled timber floor, steel clamp stand, pegboard wall, deep focus, 16:9.\n[REFERENCE] Badger (stocky badger-eared mechanic in blue denim overalls with a clean brass front buckle and no text on bib, leather tool belt).\n[SUBJECT] Single-scene eye-level view of the Bike-Build Stand workshop. At center stands a heavy cast-iron bicycle assembly clamp holding an unpainted tubular steel frame (`0`). On the pegboard wall behind it, bicycle parts hang on numbered hooks (`1` fork, `2` wheels, `3` chain+pedals) connected by taut brass prerequisite wires with arrowheads showing assembly order (`0 → 1 → 2 → 3`). Badger stands beside the clamp holding the front fork (`1`), ready to mount it now that frame `0` is locked.\n[GUARD] Single cohesive 16:9 interior room scene (not a 4-panel orthographic sheet). Only numbers 0, 1, 2, 3 and arrowheads.\n[NEGATIVE] No multi-panel layout, no English captions, no 'DIGGER' text on Badger's overalls."
+    },
+    {
+      "id": "setting/compositor-bench",
+      "category": "setting-single-scene",
+      "priority": "P0",
+      "currentSource": "catalog/designed/problems/compositor-bench/sliding-window/longest-substring/variants/room-extended.png",
+      "targetSource": "catalog/designed/assets/settings/compositor-bench/sheet-v2.5.png",
+      "targetDimensions": "1376x768",
+      "cipherCropUpdate": {
+        "key": "setting/compositor-bench",
+        "source": "assets/settings/compositor-bench/sheet-v2.5.png",
+        "crop": [176, 0, 1024, 768]
+      },
+      "issue": "setting/compositor-bench currently crops a problem room (longest-substring/variants/room-extended.png) because assets/settings/compositor-bench/sheet.png is a multi-panel text-labeled turnaround sheet. Quiz questions require letter blocks c, b, a, e, b on the rail.",
+      "references": [
+        "catalog/designed/assets/settings/compositor-bench/sheet.png"
+      ],
+      "prompt": "[STYLE] Handcrafted 1:12 miniature stop-motion diorama photograph — letterpress printshop interior, oiled walnut composing bench, brushed brass composing stick, warm key light at 45°, deep focus, 16:9.\n[REFERENCE] Canonical Compositor's Bench setting architecture.\n[SUBJECT] Single-scene eye-level view of the Compositor's Bench in a letterpress workshop. Across the long grooved wooden rail sit five carved wooden movable-type blocks stamped `c`, `b`, `a`, `e`, `b` in left-to-right order. A polished brass sliding window frame encloses the contiguous unique run `c`, `b`, `a`, `e` (length `4`), with compartmentalized type drawers beneath the bench and a small slate tally plaque showing `4`.\n[GUARD] Single cohesive room scene with no characters cut off at the edges. Must clearly show movable type blocks `c`, `b`, `a`, `e`, `b` in order so quiz questions remain 100% accurate.\n[NEGATIVE] No multi-panel turnaround sheet, no colour swatches, no English callout text."
+    },
+    {
+      "id": "setting/gear-machine",
+      "category": "setting-single-scene",
+      "priority": "P0",
+      "currentSource": "catalog/designed/problems/gear-machine/gear-nest/prep-recursion-factorial/variants/room-extended.png",
+      "targetSource": "catalog/designed/assets/settings/gear-machine/sheet-v2.5.png",
+      "targetDimensions": "1376x768",
+      "cipherCropUpdate": {
+        "key": "setting/gear-machine",
+        "source": "assets/settings/gear-machine/sheet-v2.5.png",
+        "crop": [176, 0, 1024, 768]
+      },
+      "issue": "setting/gear-machine currently crops a problem room (prep-recursion-factorial/variants/room-extended.png) because assets/settings/gear-machine/sheet.png is a multi-panel text-labeled turnaround sheet. Quiz questions require nested gear boxes 10, 5, 1.",
+      "references": [
+        "catalog/designed/assets/settings/gear-machine/sheet.png"
+      ],
+      "prompt": "[STYLE] Handcrafted 1:12 miniature stop-motion diorama photograph — clockwork recursion workshop, riveted brass and oak housings, warm key light at 45°, deep focus, 16:9.\n[REFERENCE] Canonical Gear Machine setting architecture.\n[SUBJECT] Single-scene eye-level view of the Gear Machine workshop. Three open-fronted brass-and-oak gear housings are nested concentrically from outer to inner, stamped with brass numeral plaques `10` (outer housing), `5` (middle housing), and `1` (innermost base-case housing). Inside the innermost `1` housing, a glowing amber base-case peg locks the smallest gear so torque cascades back outward through `5` to `10`.\n[GUARD] Single cohesive room scene with no partial characters at the frame edges. Must clearly display nested gear housings `10`, `5`, `1` for quiz compatibility.\n[NEGATIVE] No multi-panel orthographic turnaround, no colour swatches, no English callout labels."
+    },
+    {
+      "id": "guide/topological-sort-v2",
+      "category": "guide-illustration",
+      "priority": "P0",
+      "currentSource": "web/public/assets/memory-language/guide/topological-sort-v2.webp",
+      "targetSource": "web/public/assets/memory-language/guide/topological-sort-v2.webp",
+      "targetDimensions": "1024x1024",
+      "issue": "guide/topological-sort-v2.webp currently depicts a corkboard with sticky notes and a red 'LOCKED' stamp, violating Grammar §5a which mandates Bicycle Frame Assembly at bike-stand with Badger for Topological Sort.",
+      "references": [
+        "catalog/designed/memory-language/characters/badger/sheet.png",
+        "catalog/designed/assets/settings/bike-stand/sheet.png"
+      ],
+      "prompt": "[STYLE] Handcrafted 1:12 miniature stop-motion diorama photograph — warm cycle-workshop lighting, steel clamp, timber pegboard, deep focus, 1:1 square.\n[REFERENCE] Badger (stocky badger-eared mechanic in clean denim overalls without bib text, work gloves, tool belt).\n[SUBJECT] Badger in the Bike-Build Stand workshop assembling a bicycle in strict dependency order: the steel frame (`0`) is clamped in the stand with its in-degree peg at `0`; Badger attaches the front wheel (`1`) while a taut brass prerequisite wire releases the chain (`2`) and pedals (`3`) on the pegboard rack.\n[GUARD] Must use the canonical Bike-Build Stand bicycle assembly analogy per Grammar §5a.\n[NEGATIVE] No corkboard, no paper sticky notes, no English 'LOCKED' stamps."
+    }
+  ],
+  "characterAssets": [
+    {
+      "id": "characters/badger/portrait",
+      "priority": "P0",
+      "currentSource": "catalog/designed/memory-language/characters/badger/portrait.png",
+      "targetSource": "catalog/designed/memory-language/characters/badger/portrait.png",
+      "derivedOutputs": [
+        "web/public/assets/city-cast/badger-512.webp",
+        "web/public/assets/city-cast/badger-128.webp",
+        "web/public/assets/memory-language/cipher/owner/badger.webp",
+        "web/public/assets/memory-language/cipher/owner/badger@2x.webp"
+      ],
+      "issue": "badger/portrait.png has the retired v1.2 name 'DIGGER' stitched on his denim overall bib patch, conflicting with his canonical name Badger.",
+      "prompt": "[STYLE] Handcrafted 1:12 miniature stop-motion character portrait — tactile felted badger fur, stitched indigo denim overalls, brushed brass buckle, warm studio rim light, 1:1 square.\n[REFERENCE] catalog/designed/memory-language/characters/badger/sheet.png\n[SUBJECT] Bust portrait of Badger, the sturdy graph-and-heap mechanic of Big O City, wearing his blue denim overalls with a clean brass buckle and plain stitched pocket on the chest bib (no text on bib), plaid flannel shirt sleeves rolled up, friendly determined expression.\n[GUARD] Chest bib must have NO text ('DIGGER' removed). Match canonical Badger facial features and proportions.\n[NEGATIVE] No 'DIGGER' text on bib, no floating 3D title letters, no watermark."
+    }
+  ],
+  "tactileCastSheets": [
+    { "id": "prof-quest", "targetSource": "catalog/designed/memory-language/characters/prof-quest/sheet-v3.1-tactile.png", "role": "Owner — Hashing & Key Cabinet", "materials": "Boiled wool tweed coat, real brass magnifying loupe, stitched leather satchel, carved boxwood head with wire-rim glass spectacles" },
+    { "id": "dex", "targetSource": "catalog/designed/memory-language/characters/dex/sheet-v3.1-tactile.png", "role": "Owner — Bitboard Switchyard", "materials": "Heavy-gauge copper wire, vulcanized black rubber insulation boots, brushed steel toggle chest-plate, amber glass indicator eyes" },
+    { "id": "ness", "targetSource": "catalog/designed/memory-language/characters/ness/sheet-v3.1-tactile.png", "role": "Owner — Stack, Queue & Sliding Window", "materials": "Glazed porcelain apron, woven rattan tray-carrier, dyed cotton tunic, articulated ball-jointed beechwood limbs" },
+    { "id": "leo", "targetSource": "catalog/designed/memory-language/characters/leo/sheet-v3.1-tactile.png", "role": "Owner — Recursion & DP", "materials": "Cable-knit merino teal sweater, soldered brass round spectacles, parchment scroll tube, matte bisque resin head" },
+    { "id": "tya", "targetSource": "catalog/designed/memory-language/characters/tya/sheet-v3.1-tactile.png", "role": "Owner — Two Pointers & Pair Coordination", "materials": "Hand-dyed coral linen tunic, braided silk hair buns with brass pins, suede split-sole boots, twin brass caliper ribbons" },
+    { "id": "badger", "targetSource": "catalog/designed/memory-language/characters/badger/sheet-v3.1-tactile.png", "role": "Owner — Heaps, Graphs & Union-Find", "materials": "Flocked charcoal-and-cream badger fur, raw selvedge indigo denim overalls (clean bib, no text), oiled leather tool belt, miniature cast-iron wrench" },
+    { "id": "gigabyte", "targetSource": "catalog/designed/memory-language/characters/gigabyte/sheet-v3.1-tactile.png", "role": "Owner — Greedy Choice", "materials": "Anodized emerald aluminum chassis plates, brass claw-grasper hands,faceted glass visor, clockwork spring-drive backpack" },
+    { "id": "buffer", "targetSource": "catalog/designed/memory-language/characters/buffer/sheet-v3.1-tactile.png", "role": "Owner — Prefix / Running Accumulator", "materials": "Quilted ochre canvas coat, brass abacus chest-frame with sliding bone beads, leather ledger belt, felt beret" },
+    { "id": "destiny", "targetSource": "catalog/designed/memory-language/characters/destiny/sheet-v3.1-tactile.png", "role": "Owner — Binary Search & Boundary Oracle", "materials": "Midnight-blue velvet cloak with gold-thread constellations, balanced brass astrolabe staff, carved ivory mask-visage" },
+    { "id": "bruno", "targetSource": "catalog/designed/memory-language/characters/bruno/sheet-v3.1-tactile.png", "role": "Free Human — Heavy Array & DP Builder", "materials": "Stamped yellow tinplate hard hat, hi-vis orange woven vest, heavy distressed nubuck work boots, oak mallet" },
+    { "id": "null", "targetSource": "catalog/designed/memory-language/characters/null/sheet-v3.1-tactile.png", "role": "Free Cast — Mr. Null (Absent Target / Null Sentinel)", "materials": "Translucentfrosted smoked-acrylic silhouette, hollow wire-frame bowler hat, empty brass zero-ring torso aperture" },
+    { "id": "lumen", "targetSource": "catalog/designed/memory-language/characters/lumen/sheet-v3.1-tactile.png", "role": "Free Human — Tree Depth & Ray Tracer", "materials": "Hand-blown warm filament lantern head-piece, waxed canvas surveyor coat, brass plumb-bob line" },
+    { "id": "ben", "targetSource": "catalog/designed/memory-language/characters/ben/sheet-v3.1-tactile.png", "role": "Free Human — Interval & Reach Runner", "materials": "Striped cotton athletic jersey, stopwatch lanyard, articulated spring-steel running shoes, numbered baton" },
+    { "id": "link", "targetSource": "catalog/designed/memory-language/characters/link/sheet-v3.1-tactile.png", "role": "Free Human — Pointer & Node Coupler", "materials": "Riveted leathersmith apron, forged iron carabiner hooks, braided hemp rope coils, brass coupling tongs" },
+    { "id": "h", "targetSource": "catalog/designed/memory-language/characters/h/sheet-v3.1-tactile.png", "role": "Free Human — Heuristic & Hash Probe Scout", "materials": "Plaid wool cape, twin brass divining rods, stamped leather index-tab bandolier, magnifying monocle" }
+  ],
+  "legacyMultiPanelBeacons": [
+    { "id": "beacon/gear-nest", "currentSource": "catalog/designed/assets/beacons/gear-nest/sheet.png", "targetSource": "catalog/designed/assets/beacons/gear-nest/sheet-v2.5.png", "performer": "leo", "setting": "gear-machine" },
+    { "id": "beacon/minions", "currentSource": "catalog/designed/assets/beacons/minions/sheet.png", "targetSource": "catalog/designed/assets/beacons/minions/sheet-v2.5.png", "performer": "leo", "setting": "pantry-run" },
+    { "id": "beacon/greedy-grab", "currentSource": "catalog/designed/assets/beacons/greedy-grab/sheet.png", "targetSource": "catalog/designed/assets/beacons/greedy-grab/sheet-v2.5.png", "performer": "gigabyte", "setting": "pantry-run" },
+    { "id": "beacon/sad-return", "currentSource": "catalog/designed/assets/beacons/sad-return/sheet.png", "targetSource": "catalog/designed/assets/beacons/sad-return/sheet-v2.5.png", "performer": "leo", "setting": "branching-hallway" },
+    { "id": "beacon/too-hot-too-cold", "currentSource": "catalog/designed/assets/beacons/too-hot-too-cold/sheet.png", "targetSource": "catalog/designed/assets/beacons/too-hot-too-cold/sheet-v2.5.png", "performer": "destiny", "setting": "pantry-run" },
+    { "id": "beacon/split-staircase", "currentSource": "catalog/designed/assets/beacons/split-staircase/sheet.png", "targetSource": "catalog/designed/assets/beacons/split-staircase/sheet-v2.5.png", "performer": "destiny", "setting": "staircase-workshop" },
+    { "id": "beacon/two-windows", "currentSource": "catalog/designed/assets/beacons/two-windows/sheet.png", "targetSource": "catalog/designed/assets/beacons/two-windows/sheet-v2.5.png", "performer": "ness", "setting": "pantry-run" },
+    { "id": "beacon/sliding-window", "currentSource": "catalog/designed/assets/beacons/sliding-window/sheet.png", "targetSource": "catalog/designed/assets/beacons/sliding-window/sheet-v2.5.png", "performer": "ness", "setting": "compositor-bench" },
+    { "id": "beacon/two-walkers", "currentSource": "catalog/designed/assets/beacons/two-walkers/sheet.png", "targetSource": "catalog/designed/assets/beacons/two-walkers/sheet-v2.5.png", "performer": "tya", "setting": "chain-workshop" },
+    { "id": "beacon/looping-footprints", "currentSource": "catalog/designed/assets/beacons/looping-footprints/sheet.png", "targetSource": "catalog/designed/assets/beacons/looping-footprints/sheet-v2.5.png", "performer": "tya", "setting": "garden-maze" },
+    { "id": "beacon/taller-arrival", "currentSource": "catalog/designed/assets/beacons/taller-arrival/sheet.png", "targetSource": "catalog/designed/assets/beacons/taller-arrival/sheet-v2.5.png", "performer": "ness", "setting": "pantry-run" },
+    { "id": "beacon/lamp-carrier", "currentSource": "catalog/designed/assets/beacons/lamp-carrier/sheet.png", "targetSource": "catalog/designed/assets/beacons/lamp-carrier/sheet-v2.5.png", "performer": "badger", "setting": "garden-maze" },
+    { "id": "beacon/shortest-rope", "currentSource": "catalog/designed/assets/beacons/shortest-rope/sheet.png", "targetSource": "catalog/designed/assets/beacons/shortest-rope/sheet-v2.5.png", "performer": "badger", "setting": "rope-bridge-canyon" },
+    { "id": "beacon/long-arms", "currentSource": "catalog/designed/assets/beacons/long-arms/sheet.png", "targetSource": "catalog/designed/assets/beacons/long-arms/sheet-v2.5.png", "performer": "tya", "setting": "pantry-run" },
+    { "id": "beacon/shuffled-deck", "currentSource": "catalog/designed/assets/beacons/shuffled-deck/sheet.png", "targetSource": "catalog/designed/assets/beacons/shuffled-deck/sheet-v2.5.png", "performer": "leo", "setting": "branching-hallway" },
+    { "id": "beacon/null-doorway", "currentSource": "catalog/designed/assets/beacons/null-doorway/sheet.png", "targetSource": "catalog/designed/assets/beacons/null-doorway/sheet-v2.5.png", "performer": "null", "setting": "tree-courtyard" },
+    { "id": "beacon/booking-board", "currentSource": "catalog/designed/assets/beacons/booking-board/sheet.png", "targetSource": "catalog/designed/assets/beacons/booking-board/sheet-v2.5.png", "performer": "ben", "setting": "hotel-booking-board" },
+    { "id": "beacon/tile-march", "currentSource": "catalog/designed/assets/beacons/tile-march/sheet.png", "targetSource": "catalog/designed/assets/beacons/tile-march/sheet-v2.5.png", "performer": "bruno", "setting": "tiled-mosaic-floor" },
+    { "id": "beacon/barrier", "currentSource": "catalog/designed/assets/beacons/barrier/sheet.png", "targetSource": "catalog/designed/assets/beacons/barrier/sheet-v2.5.png", "performer": "bruno", "setting": "tiled-mosaic-floor" },
+    { "id": "beacon/family-table", "currentSource": "catalog/designed/assets/beacons/family-table/sheet.png", "targetSource": "catalog/designed/assets/beacons/family-table/sheet-v2.5.png", "performer": "badger", "setting": "banquet-hall" },
+    { "id": "beacon/re-link", "currentSource": "catalog/designed/assets/beacons/re-link/sheet.png", "targetSource": "catalog/designed/assets/beacons/re-link/sheet-v2.5.png", "performer": "link", "setting": "chain-workshop" },
+    { "id": "beacon/open-machine", "currentSource": "catalog/designed/assets/beacons/open-machine/sheet.png", "targetSource": "catalog/designed/assets/beacons/open-machine/sheet-v2.5.png", "performer": "prof-quest", "setting": "blueprint-draftshop" }
+  ],
+  "v3_1_palaceWings": [
+    { "id": "wing-01-linear-pantry", "name": "The Linear Pantry & Apothecary", "targetSource": "catalog/designed/assets/wings/wing-01-linear-pantry/sheet-v3.1.png", "domain": "Arrays, Sliding Windows, Two Pointers, Prefix Sums" },
+    { "id": "wing-02-key-hall", "name": "The Timber Key Hall & Registry", "targetSource": "catalog/designed/assets/wings/wing-02-key-hall/sheet-v3.1.png", "domain": "Hash Maps, Sets, Frequency Counting, Caching" },
+    { "id": "wing-03-chain-foundry", "name": "The Chain Foundry & Coupling Yard", "targetSource": "catalog/designed/assets/wings/wing-03-chain-foundry/sheet-v3.1.png", "domain": "Linked Lists, Fast/Slow Pointers, In-Place Reversal" },
+    { "id": "wing-04-spring-well", "name": "The Spring-Well & Monotonic Silo", "targetSource": "catalog/designed/assets/wings/wing-04-spring-well/sheet-v3.1.png", "domain": "Stacks, Queues, Deques, Monotonic Structures" },
+    { "id": "wing-05-arboretum-atrium", "name": "The Glass Arboretum & Canopy Atrium", "targetSource": "catalog/designed/assets/wings/wing-05-arboretum-atrium/sheet-v3.1.png", "domain": "Binary Trees, BSTs, Tries, Segment & Fenwick Trees" },
+    { "id": "wing-06-canyon-cartography", "name": "The Suspension Canyon & Signal Works", "targetSource": "catalog/designed/assets/wings/wing-06-canyon-cartography/sheet-v3.1.png", "domain": "Graphs, BFS/DFS, Shortest Paths, Topological Sort, Union-Find" },
+    { "id": "wing-07-clockwork-conservatory", "name": "The Clockwork Conservatory & Stair Hall", "targetSource": "catalog/designed/assets/wings/wing-07-clockwork-conservatory/sheet-v3.1.png", "domain": "Recursion, Backtracking, Dynamic Programming" },
+    { "id": "wing-08-astrolabe-observatory", "name": "The Astrolabe Observatory & Split Vault", "targetSource": "catalog/designed/assets/wings/wing-08-astrolabe-observatory/sheet-v3.1.png", "domain": "Binary Search, Divide & Conquer, Geometry, Math" },
+    { "id": "wing-09-copper-switchyard", "name": "The High-Voltage Copper Switchyard", "targetSource": "catalog/designed/assets/wings/wing-09-copper-switchyard/sheet-v3.1.png", "domain": "Bit Manipulation, Concurrency, Systems & Low-Level State" },
+    { "id": "wing-10-amber-scriptorium", "name": "The Amber Scriptorium & Bell-Jar Lab", "targetSource": "catalog/designed/assets/wings/wing-10-amber-scriptorium/sheet-v3.1.png", "domain": "Functional Programming, Immutability, Type Systems, Lazy Streams" }
+  ],
+  "v3_1_weirdAppliances": [
+    { "id": "appliance-01-spring-loaded-plate-well", "name": "Spring-Loaded Plate Well (LIFO Stack)", "targetSource": "catalog/designed/assets/appliances/appliance-01-spring-loaded-plate-well/sheet-v3.1.png" },
+    { "id": "appliance-02-one-way-glass-chute", "name": "One-Way Acrylic Chute (FIFO Queue)", "targetSource": "catalog/designed/assets/appliances/appliance-02-one-way-glass-chute/sheet-v3.1.png" },
+    { "id": "appliance-03-guillotine-caliper-rack", "name": "Guillotine Caliper Rack (Monotonic Stack)", "targetSource": "catalog/designed/assets/appliances/appliance-03-guillotine-caliper-rack/sheet-v3.1.png" },
+    { "id": "appliance-04-buoyancy-cascade-tank", "name": "Buoyancy Cascade Tank (Binary Heap)", "targetSource": "catalog/designed/assets/appliances/appliance-04-buoyancy-cascade-tank/sheet-v3.1.png" },
+    { "id": "appliance-05-pneumatic-signpost-tree", "name": "Pneumatic Signpost Tree (Prefix Trie)", "targetSource": "catalog/designed/assets/appliances/appliance-05-pneumatic-signpost-tree/sheet-v3.1.png" },
+    { "id": "appliance-06-whippletree-balance-beam", "name": "Whippletree Balance Beam (Segment Tree)", "targetSource": "catalog/designed/assets/appliances/appliance-06-whippletree-balance-beam/sheet-v3.1.png" },
+    { "id": "appliance-07-power-of-two-cascade-troughs", "name": "Power-of-Two Cascade Troughs (Fenwick / BIT)", "targetSource": "catalog/designed/assets/appliances/appliance-07-power-of-two-cascade-troughs/sheet-v3.1.png" },
+    { "id": "appliance-08-magnetic-collar-chandelier", "name": "Magnetic Collar Chandelier (Disjoint Set / Union-Find)", "targetSource": "catalog/designed/assets/appliances/appliance-08-magnetic-collar-chandelier/sheet-v3.1.png" },
+    { "id": "appliance-09-spring-return-conveyor-rail", "name": "Spring-Return Conveyor Rail (LRU Cache)", "targetSource": "catalog/designed/assets/appliances/appliance-09-spring-return-conveyor-rail/sheet-v3.1.png" },
+    { "id": "appliance-10-multi-film-stencil-lantern", "name": "Multi-Film Stencil Lantern (Bloom Filter)", "targetSource": "catalog/designed/assets/appliances/appliance-10-multi-film-stencil-lantern/sheet-v3.1.png" },
+    { "id": "appliance-11-express-catwalk-scaffold", "name": "Express Catwalk Scaffold (Skip List)", "targetSource": "catalog/designed/assets/appliances/appliance-11-express-catwalk-scaffold/sheet-v3.1.png" },
+    { "id": "appliance-12-wrap-around-carousel-drum", "name": "Wrap-Around Carousel Drum (Circular Ring Buffer)", "targetSource": "catalog/designed/assets/appliances/appliance-12-wrap-around-carousel-drum/sheet-v3.1.png" }
+  ],
+  "v3_1_paradigmParadoxes": [
+    { "id": "paradigm-01-race-condition-split-stencil", "name": "Concurrency — Unsynchronized Race Condition (Split Stencil Collision)", "targetSource": "catalog/designed/assets/paradigms/paradigm-01-race-condition-split-stencil/sheet-v3.1.png" },
+    { "id": "paradigm-02-promise-future-hollow-resin-mold", "name": "Async — Promises & Futures (Hollow Resin Mold & Brass Voucher)", "targetSource": "catalog/designed/assets/paradigms/paradigm-02-promise-future-hollow-resin-mold/sheet-v3.1.png" },
+    { "id": "paradigm-03-reactive-backpressure-float-valve", "name": "Reactive Streams — Backpressure Float-Valve Lock", "targetSource": "catalog/designed/assets/paradigms/paradigm-03-reactive-backpressure-float-valve/sheet-v3.1.png" },
+    { "id": "paradigm-04-deadlock-crossed-socket-wrenches", "name": "Concurrency — Circular Wait Deadlock (Crossed Socket Wrenches)", "targetSource": "catalog/designed/assets/paradigms/paradigm-04-deadlock-crossed-socket-wrenches/sheet-v3.1.png" },
+    { "id": "paradigm-05-immutability-amber-tree-grafting", "name": "Functional — Persistent Structural Sharing (Amber Tree Grafting)", "targetSource": "catalog/designed/assets/paradigms/paradigm-05-immutability-amber-tree-grafting/sheet-v3.1.png" },
+    { "id": "paradigm-06-pure-function-sealed-bell-jar", "name": "Functional — Referential Transparency (Sealed Glass Bell-Jar Pantograph)", "targetSource": "catalog/designed/assets/paradigms/paradigm-06-pure-function-sealed-bell-jar/sheet-v3.1.png" },
+    { "id": "paradigm-07-lazy-evaluation-counterweight-drawbridge", "name": "Functional — Lazy Thunk Evaluation (Counterweight Footstep Drawbridge)", "targetSource": "catalog/designed/assets/paradigms/paradigm-07-lazy-evaluation-counterweight-drawbridge/sheet-v3.1.png" },
+    { "id": "paradigm-08-monadic-bind-railway-shunt-tube", "name": "Type Systems — Monadic Bind / Result Railway (Two-Track Pneumatic Shunt)", "targetSource": "catalog/designed/assets/paradigms/paradigm-08-monadic-bind-railway-shunt-tube/sheet-v3.1.png" }
+  ]
+}
+

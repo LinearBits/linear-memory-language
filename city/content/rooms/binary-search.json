@@ -1,0 +1,67 @@
+{
+  "id": "binary-search",
+  "setting": "pantry-run",
+  "kit": "too-hot-too-cold",
+  "settingLine": "A pantry bin run of glass jars in a corridor whose two side walls are sliding partitions.",
+  "anchor": {
+    "owner": null,
+    "beacon": "too-hot-too-cold",
+    "performer": "ben",
+    "action": "Ben points directly at the glowing sixth jar 9 while Ness holds the target 9 card; an index 5 arrow identifies the final successful probe.",
+    "face": "Too hot: head jerked back, brows up, mouth open, shoulders up, bare palm still ON the steaming middle jar."
+  },
+  "support": [],
+  "cast": [
+    "ben",
+    "ness"
+  ],
+  "witness": {
+    "human": "ness",
+    "doing": "one pace inside on the side wall, a jar lid in her hand, body turned down at the floor grooves",
+    "face": "Doubting lean: chin tucked, one eye narrowed to a slit, mouth pulled to one side, head down at the self-cutting grooves, weight back on the far hip."
+  },
+  "null_marker": null,
+  "data": "Exactly nine sorted jars on one shelf: 1, 3, 4, 6, 8, 9, 11, 14, 17. Target 9 is the sixth jar, at zero-based index 5.",
+  "modifiers": [
+    {
+      "name": "sorting",
+      "where": "The one shelf reads the sorted values 1,3,4,6,8,9,11,14,17 explicitly."
+    }
+  ],
+  "props": [
+    {
+      "id": "lidded-run-ahead",
+      "where": "one bin lid ahead of his hip already flipped open — the run ends the moment a jar matches"
+    }
+  ],
+  "turn": "Test middle; discard impossible half.",
+  "oddity": "Parallel grooves where earlier partitions stood scar the floor, each pair half as far apart as the last, the newest still cutting itself toward his boots.",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "medium",
+    "light": "One pool of light down the narrowing run, both discarded halves dim beyond the partitions, dust hanging still.",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(log n)"
+  },
+  "trap": "Walk the jars one by one from the door — sortedness lets you throw away half of what is left at every step.",
+  "probe": {
+    "room": "the narrowing pantry run of glass jars between sliding partitions",
+    "who": "a big kid recoiling from the steaming middle jar, pushing a partition away",
+    "impossible": "grooves in the floor halving themselves, the newest pair still cutting toward his boots",
+    "means": "keep lo and hi; test mid; move the bound past mid on the wrong side"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-alternate-visual-cue-v2-6",
+      "sourcePath": "art/rooms/problems/pantry-run/too-hot-too-cold/binary-search/variants/room-visual-cue-v2.6.png",
+      "sha256": "d2cf8cbe15a05fb98e38a3d61287abf6e2b330c3fbe1db629167caf3b76b22ea",
+      "bytes": 1991625,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/binary-search/binary-search/alternate/visual-cue-v2.6.c185d903044f.webp",
+      "optimizedSha256": "c185d903044fccaec607b859d7b7b115d1d114b91238f54617cd41abc336be0e"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "id": "prep-prefix-sum-continuous-subarray-sum",
+  "setting": "key-cabinet",
+  "kit": "chalk-pair",
+  "settingLine": "Sunlit shared key-cabinet hall with five grocery sacks, a first-seen remainder map, and a six-position modulo wheel.",
+  "anchor": {
+    "owner": null,
+    "beacon": null,
+    "performer": "dex",
+    "action": "Dex points to remainder 5 on the wheel while holding later tag 5:2 beside the unchanged earliest 5:0 pouch.",
+    "face": "Delighted recognition that the repeated remainder encloses two adjacent sacks."
+  },
+  "support": [
+    {
+      "owner": null,
+      "beacon": "magnifying-glass",
+      "performer": "prof-quest",
+      "doing": "Quest watches the two-sack true ribbon beside the modulo wheel.",
+      "face": "Quiet recognition through his lens."
+    }
+  ],
+  "cast": [
+    "dex",
+    "prof-quest"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "Five grocery sacks [23,2,4,6,7], k=6; seed remainder 0:-1 and earliest 5:0 hang in the cabinet, Dex holds repeated 5:2, and only [2,4] is ribboned true.",
+  "modifiers": [
+    {
+      "name": "running total or prefix accumulation",
+      "where": "The modulo wheel tracks the running prefix remainder while first-seen index pouches remain on their hooks."
+    }
+  ],
+  "props": [
+    {
+      "id": "map-bare-tag-vs-keyed-tag",
+      "where": "The first-seen remainder map keeps the earliest index for each remainder."
+    }
+  ],
+  "turn": "The repeated five proves a two-sack multiple of six.",
+  "oddity": "Remainder 5 returns to the wheel at index 2, and the untouched 5:0 pouch seals only the intervening [2,4] sacks as true.",
+  "tone": {
+    "register": "hushed wonder",
+    "intensity": "medium",
+    "light": "Warm amber lamps light the shared hall, modulo wheel, cabinet, and grocery sacks.",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "Sum every subarray and test divisibility — the remainder map removes the inner loop entirely.",
+  "probe": {
+    "room": "the sunlit timber hall with a first-seen cabinet and six-position modulo wheel",
+    "who": "Dex holding later remainder 5 while Quest studies the two-sack ribbon",
+    "impossible": "Matching remainder five appears at two boundaries while only the sacks between them receive a true seal",
+    "means": "Keep the earliest index for each prefix remainder; a repeated remainder at least two indices later proves a length-two-or-longer subarray divisible by k."
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/key-cabinet/chalk-pair/prep-prefix-sum-continuous-subarray-sum/variants/room-extended.png",
+      "sha256": "cc2b2c85ffeebc4624ff9925ea79145003833ad009476bafd0e0be5f7b6862c4",
+      "bytes": 2487192,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/prefix-sum/continuous-subarray-sum/extended.12f04456a667.webp",
+      "optimizedSha256": "12f04456a667b11f0ccb65fe0c1d3c52a6193ed269d9236573151af8c19ea533"
+    }
+  ]
+}

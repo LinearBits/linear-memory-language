@@ -1,0 +1,70 @@
+{
+  "id": "prep-strings-custom-sort-string",
+  "setting": "compositor-bench",
+  "kit": "buffer",
+  "settingLine": "Sunlit print-shop bench with three complete order, input, and output trays beside a type case.",
+  "anchor": {
+    "owner": "buffer",
+    "beacon": null,
+    "performer": null,
+    "action": "Buffer checks the completed C B A D output against ORDER C B A and INPUT A B C D.",
+    "face": "Unbothered serenity: half-lidded, tiny smile, deliberate hands, head level over the type case."
+  },
+  "support": [],
+  "cast": [
+    "bruno"
+  ],
+  "witness": {
+    "human": "bruno",
+    "doing": "one pace in on the side wall, a bundle of blank tiles against his hip, chest turned to the tray's far end",
+    "face": "Protective frown: brows down, mouth pressed tight, stance widened, weight dropped, chest turned to the d tile waiting alone at the tray's end."
+  },
+  "null_marker": null,
+  "data": "order=\"cba\", s=\"abcd\". Emit c, b, a by the order, then unordered d, producing exact output \"cbad\".",
+  "modifiers": [
+    {
+      "name": "frequency counting",
+      "where": "the piles in the type case compartments, one tile each here, most compartments empty"
+    }
+  ],
+  "props": [
+    {
+      "id": "string-type-case",
+      "where": "the type case behind the labeled ORDER, INPUT, and OUTPUT trays"
+    },
+    {
+      "id": "output-bench",
+      "where": "the finished four-tile output tray C B A D"
+    }
+  ],
+  "turn": "Ordered letters first, leftovers after",
+  "oddity": "The unordered D settles after the specified C B A sequence on the completed tray.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "subtle",
+    "light": "warm even wash from a high window, sleeves-rolled afternoon, dust motes over the type case",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "Sort s with a comparator keyed on each letter's position in order — n log n where one count and two emits do it in n.",
+  "probe": {
+    "room": "the sunlit print-shop bench with three labeled trays",
+    "who": "Buffer inspecting the complete output while Bruno watches",
+    "impossible": "the leftover D tile finding the only trailing slot after CBA",
+    "means": "count s into 26 slots; emit order's letters by their counts, then sweep the remaining slots a to z"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/compositor-bench/buffer/prep-strings-custom-sort-string/variants/room-extended.png",
+      "sha256": "faee9b18b50d5a271863635bba3d4a0741c9d6c414561b59d2199812ecf12cba",
+      "bytes": 2414881,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/strings/custom-sort-string/extended.21b765aa6a42.webp",
+      "optimizedSha256": "21b765aa6a428d2b7a0f9ef05bab0138b579ba615cdd88539b5a1dbb8aeb0b72"
+    }
+  ]
+}

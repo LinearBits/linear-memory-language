@@ -1,0 +1,75 @@
+{
+  "id": "prep-trees-binary-tree-right-side-view",
+  "setting": "stairwell-landing",
+  "kit": "badger",
+  "settingLine": "Sunlit stairwell with a five-node tree board and right-facing side-view answer.",
+  "anchor": {
+    "owner": "badger",
+    "beacon": null,
+    "performer": null,
+    "action": "Badger walks right-first while the visible profile highlights nodes 1,3,4.",
+    "face": "Determination — brows down and in, lids narrowed, lower lip over a set jaw, head low, weight on the front paw."
+  },
+  "support": [
+    {
+      "owner": null,
+      "beacon": null,
+      "performer": "prof-quest",
+      "doing": "the depth-scale body on the lowest landing — full height, boot on the first step, palm on the rail, a flight above his head and one under his feet",
+      "face": "Measuring stillness — chin lifted, gaze running up the well, palm flat on the rail, pack straps still, feet square"
+    }
+  ],
+  "cast": [
+    "prof-quest",
+    "ben"
+  ],
+  "witness": {
+    "human": "ben",
+    "doing": "one pace in on the side wall by the open window, donut in one hand",
+    "face": "Wide-eyed surprise — brows shot up, mouth open, chin snapped toward the flying tiles, grip loosened on the donut"
+  },
+  "null_marker": null,
+  "data": "Tree [1,2,3,null,5,null,4]; right side view [1,3,4].",
+  "modifiers": [],
+  "props": [],
+  "turn": "First seen at each depth.",
+  "oddity": "As Badger's boot lands on each landing, its right-hand niche tile flies out the window and pins itself to the outside brick, in depth order.",
+  "tone": {
+    "register": "comic chaos",
+    "intensity": "theatrical",
+    "light": "hard mid-crash daylight through the tall window, dust kicked up over the treads",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "Follow only right children down — a node with no right child still shows its left descendant from the street.",
+  "probe": {
+    "room": "sunlit stairwell with 1 / 2,3 / 5 under 2 and 4 under 3",
+    "who": "a miner badger swinging into the right-hand flight first at every landing",
+    "impossible": "the right-facing silhouette selecting 1,3,4 while 2 and 5 stay hidden",
+    "means": "DFS right child before left; the first node reached at a new depth is that depth's answer"
+  },
+  "images": [
+    {
+      "role": "parent",
+      "roomId": "problem",
+      "sourcePath": "art/rooms/problems/stairwell-landing/badger/prep-trees-binary-tree-right-side-view/room.png",
+      "sha256": "41a5f4d99f0580affe950b477cee1f91b6429d3e7470778a056d6026bbdfebfe",
+      "bytes": 2558225,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/trees/prep-trees-binary-tree-right-side-view.fcf4285ece35.webp",
+      "optimizedSha256": "fcf4285ece35f338b1e85bcf92ca8bf6708e0b2f6a5156d62461108d312d522b"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/stairwell-landing/badger/prep-trees-binary-tree-right-side-view/variants/room-extended.png",
+      "sha256": "884ddaf2365bd9dd08c0ccb256e9f5d3e2ed40a8268cf6589366a64ac67377c0",
+      "bytes": 2677339,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/trees/prep-trees-binary-tree-right-side-view/extended.90b128747e06.webp",
+      "optimizedSha256": "90b128747e0613f8e4e079d7e7ad6071f3bb750d212281b658fd515e4e708768"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "prep-design-amount-of-new-area-painted-each-day",
+  "setting": "workshop-bench",
+  "kit": "open-machine",
+  "settingLine": "A deep, walkable design workshop holds a paint machine with numbered boards and jump links inside one open bench machine.",
+  "anchor": {
+    "owner": null,
+    "beacon": "open-machine",
+    "performer": "bruno",
+    "action": "Bruno, in his canonical black UNO shirt, works both forearms inside the open panel on fixed valves beside the fresh amber stream; the numbered boards and jump links remain miniature internals.",
+    "face": "Bruno watches the fresh amber paint after the jump skips old coverage."
+  },
+  "support": [],
+  "cast": [
+    "bruno"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "staged input: [[1,4],[2,5]]; output: [3, 1].",
+  "modifiers": [],
+  "props": [],
+  "turn": "Jump links skip already-painted cells",
+  "oddity": "The machine's small jump links advance across previously painted positions in order (2 → 3 → 4) before the fresh position is counted. A direct leap from 2 to 5 would miss position 4.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "theatrical",
+    "light": "One task lamp lights the actor and changing miniature state across a deep, walkable workshop.",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O((n + C) log C)"
+  },
+  "trap": "Paint cell by cell for every day — the repeated walk over already-painted ground the jump pointers erase.",
+  "probe": {
+    "room": "the deep design workshop with its paint machine with numbered boards and jump links",
+    "who": "Bruno, in his canonical black UNO shirt, works both forearms inside the open panel on fixed valves beside the fresh amber stream; the numbered boards and jump links remain miniature internals.",
+    "impossible": "The machine's small jump links advance across previously painted positions in order (2 → 3 → 4) before the fresh position is counted. A direct leap from 2 to 5 would miss position 4.",
+    "means": "a next-unpainted map; find(position) with path compression so a painted run is skipped in one hop; count only the cells actually painted"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-visual-cue",
+      "sourcePath": "art/rooms/problems/workshop-bench/open-machine/prep-design-amount-of-new-area-painted-each-day/variants/room-grammar-v2-15-review.png",
+      "sha256": "320da959e0ae7e18637015e5e4715daa4fc527cb1be3f030ad5ffbf97475adc9",
+      "bytes": 2271737,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/design/amount-of-new-area-painted-each-day/visual-cue.836b4d2e1d5f.webp",
+      "optimizedSha256": "836b4d2e1d5fa23e6b72031a97828d6ac2002db59fef97bb452790869d030b2d"
+    }
+  ]
+}

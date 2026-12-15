@@ -1,0 +1,74 @@
+{
+  "id": "prep-strings-min-window-substring",
+  "setting": "compositor-bench",
+  "kit": "sliding-window",
+  "settingLine": "Long stone-floored hall: the tile rail running its length, a free-standing pegboard of three hooks at the anchor's elbow.",
+  "anchor": {
+    "owner": null,
+    "beacon": "sliding-window",
+    "performer": "bruno",
+    "action": "Bruno, a hand flat on each upright of a glassless frame over the tiles b a n c near the rail's end, his left hand pressing the frame inward.",
+    "face": "Protective frown: brows down, mouth pressed tight, stance widened, weight dropped, chest turned to the three tiles bracing his frame."
+  },
+  "support": [
+    {
+      "owner": "buffer",
+      "beacon": null,
+      "performer": null,
+      "doing": "laying the next tile beyond the frame's right upright, tile footprints trailing back down the long rail",
+      "face": "serene: half-lidded, tiny smile, deliberate hand"
+    }
+  ],
+  "cast": [
+    "bruno"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "the frame's four tiles b a n c at the end of the long rail; hooks a b c on the pegboard, one identical tag on each; the peg low on the post",
+  "modifiers": [
+    {
+      "name": "frequency counting",
+      "where": "identical tags stacked per hook on the pegboard — the count of each letter t still needs"
+    }
+  ],
+  "props": [
+    {
+      "id": "map-bare-tag-vs-keyed-tag",
+      "where": "COUNTER — identical tags stacked on one hook per needed letter"
+    },
+    {
+      "id": "high-water-peg",
+      "where": "a sliding peg riding low on the bench post, the shortest covering window so far"
+    }
+  ],
+  "turn": "grow until covered, then shrink",
+  "oddity": "The three needed tiles inside the frame have risen off the rail and brace the uprights apart while Bruno's left hand presses inward.",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "medium",
+    "light": "one pool of lamplight over the frame at the rail's end, the long hall behind falling to shadow, held breath",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "check every substring of s against t — the window with a need counter does it in one pass",
+  "probe": {
+    "room": "a long stone hall with a tile rail down its length and a small pegboard of three hooks",
+    "who": "a bald bearded strongman holding a window frame over four tiles, a tortoise laying the next tile",
+    "impossible": "the needed tiles lifting off the rail to brace the frame open as his hand squeezes it",
+    "means": "expand r until every needed count is met; then shrink l while it stays met, recording the shortest"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/compositor-bench/sliding-window/prep-strings-min-window-substring/variants/room-extended.png",
+      "sha256": "9b967c224009796b5981c832990c9d19110f847267aaede912421b07b1e21607",
+      "bytes": 1514908,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/strings/min-window-substring/extended.da3c821deb0a.webp",
+      "optimizedSha256": "da3c821deb0a2633c8c216af25830318bff500ef7b38f1c9825b5ac3dfd707e1"
+    }
+  ]
+}

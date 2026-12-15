@@ -1,0 +1,52 @@
+{
+  "id": "prep-design-guess-the-word",
+  "setting": "workshop-bench",
+  "kit": "open-machine",
+  "settingLine": "A deep, walkable design workshop holds a six-letter candidate cartridges and exact-match bulbs inside one open bench machine.",
+  "anchor": {
+    "owner": null,
+    "beacon": "open-machine",
+    "performer": "dex",
+    "action": "Dex, the purple-haired wizard in a rune-covered coat, works fixed controls inside the open cabinet and reacts with wonder to all six green bulbs.",
+    "face": "Dex reacts with wonder to all six exact-match bulbs."
+  },
+  "support": [],
+  "cast": [
+    "dex"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "staged input: {   \"secret\": \"acckzz\",   \"words\": [\"acckzz\", \"ccbazz\", \"eiowzz\", \"abcczz\"] }; output: {   \"word\": \"acckzz\",   \"guesses\": 1 }.",
+  "modifiers": [],
+  "props": [],
+  "turn": "Six matching bulbs reveal secret",
+  "oddity": "Against the selected candidate, the other three cartridges score 3, 2, and 4 exact-position matches respectively. Each sits in its own small feedback bucket, illustrating a good split before filtering.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "medium",
+    "light": "One task lamp lights the actor and changing miniature state across a deep, walkable workshop.",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(G · n² · L), G ≤ 10"
+  },
+  "trap": "Guess a random surviving word each round and hope ten tries is enough.",
+  "probe": {
+    "room": "the deep design workshop with its six-letter candidate cartridges and exact-match bulbs",
+    "who": "Dex, the purple-haired wizard in a rune-covered coat, works fixed controls inside the open cabinet and reacts with wonder to all six green bulbs.",
+    "impossible": "Against the selected candidate, the other three cartridges score 3, 2, and 4 exact-position matches respectively. Each sits in its own small feedback bucket, illustrating a good split before filtering.",
+    "means": "guess, take the match count, keep only the candidates that score the same against that guess"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-visual-cue",
+      "sourcePath": "art/rooms/problems/workshop-bench/open-machine/prep-design-guess-the-word/variants/room-grammar-v2-15-review.png",
+      "sha256": "ba9cbf33a1f6fb3c40a21bf95fcc50c2f3d0cbefc9903875eaab58c3626183b1",
+      "bytes": 2364325,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/design/guess-the-word/visual-cue.64a61fe2b575.webp",
+      "optimizedSha256": "64a61fe2b575c91b4abf515aa2b8430ea4a17c1d42f283e05c5f720077cae609"
+    }
+  ]
+}

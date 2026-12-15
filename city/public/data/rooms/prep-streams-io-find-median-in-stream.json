@@ -1,0 +1,57 @@
+{
+  "id": "prep-streams-io-find-median-in-stream",
+  "setting": "trophy-shelf",
+  "kit": "shelf-rank",
+  "settingLine": "Trophy room with a low/high seesaw and five sorted-prefix median panels.",
+  "anchor": {
+    "owner": null,
+    "beacon": "shelf-rank",
+    "performer": "bruno",
+    "action": "Bruno balances low and high trophy baskets while Leo checks the highlighted middle of each prefix.",
+    "face": "Focused on the active worked-example state, with hands and gaze directed toward the next verified step."
+  },
+  "support": [],
+  "cast": [
+    "bruno",
+    "leo"
+  ],
+  "witness": {
+    "human": "leo",
+    "doing": "Bruno balances low and high trophy baskets while Leo checks the highlighted middle of each prefix.",
+    "face": "Attentive reaction directed toward the checked output."
+  },
+  "null_marker": null,
+  "data": "The stream 1,2,3,4,5 yields median 1; then 1.5; then 2; then 2.5; then 3.",
+  "modifiers": [],
+  "props": [],
+  "turn": "Balanced halves; the tops answer.",
+  "oddity": "Five successive middle highlights step through one or two center values and produce exactly 1,1.5,2,2.5,3.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "medium",
+    "light": "Warm room light with the input, active state, and output legible at thumbnail scale.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(log n) per add"
+  },
+  "trap": "Keep every value in one sorted list and index the middle — re-sorting the whole stream on every add.",
+  "probe": {
+    "room": "Trophy room with a low/high seesaw and five sorted-prefix median panels.",
+    "who": "Bruno balances low and high trophy baskets while Leo checks the highlighted middle of each prefix.",
+    "impossible": "Five successive middle highlights step through one or two center values and produce exactly 1,1.5,2,2.5,3.",
+    "means": "rebalance max-heap low and min-heap high; odd prefixes use one top, even prefixes average the two tops"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/trophy-shelf/shelf-rank/prep-streams-io-find-median-in-stream/variants/room-extended.png",
+      "sha256": "326a0d4aa8b04f69d00a4ca4e8ce29c6c5a392efa4ba26babf0c93e778b9cc32",
+      "bytes": 2507910,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/streams-io/median-stream/extended.894e0baf1dd3.webp",
+      "optimizedSha256": "894e0baf1dd389e66847d050636f30a66c8c4163463f7ec33eece716139f743e"
+    }
+  ]
+}

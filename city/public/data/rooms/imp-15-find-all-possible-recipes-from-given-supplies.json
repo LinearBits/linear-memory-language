@@ -1,0 +1,66 @@
+{
+  "id": "imp-15-find-all-possible-recipes-from-given-supplies",
+  "setting": "bike-stand",
+  "kit": "gigabyte",
+  "settingLine": "Kitchen-yard workshop: a half-built bicycle in its stand behind a bench of yeast, flour, meat, bread, and sandwich.",
+  "anchor": {
+    "owner": "gigabyte",
+    "beacon": null,
+    "performer": null,
+    "action": "Just landed beside the stand; his first ring assembles bread from yeast and flour, and the next lifts sandwich from bread and meat.",
+    "face": "Hunger-joy — mouth wide open in a grin, eyes crescent, belly forward, claws spread at the landing, rings spreading."
+  },
+  "support": [],
+  "cast": [
+    "tya"
+  ],
+  "witness": {
+    "human": "tya",
+    "doing": "beside the ingredient bench, a spanner held forgotten at her hip",
+    "face": "Shock — O-mouth, round eyes, whole body twisted toward the newly assembled sandwich, up on her toes."
+  },
+  "null_marker": null,
+  "data": "staged example: supplies yeast, flour, meat; bread needs yeast and flour, then sandwich needs bread and meat. Both recipes are made in that order.",
+  "modifiers": [],
+  "props": [],
+  "turn": "Zero strings pulling means buildable.",
+  "oddity": "Gigabyte's first ring assembles bread from yeast and flour; his next ring treats that finished bread as a fresh supply for sandwich with meat.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "medium",
+    "light": "Warm even door-side wash through the open yard door, sawdust hanging in the air, shadows short.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(V+E)"
+  },
+  "trap": "Loop over every recipe again and again until a full pass adds nothing new.",
+  "probe": {
+    "room": "the bike stand behind a kitchen bench of ingredients and two recipes",
+    "who": "a lizard whose ground ripples make bread first and sandwich second",
+    "impossible": "finished bread immediately becomes a supply for the next recipe",
+    "means": "queue the supplies, decrement each recipe's ingredient count, and take a recipe the moment its count hits zero."
+  },
+  "images": [
+    {
+      "role": "parent",
+      "roomId": "problem",
+      "sourcePath": "art/rooms/problems/bike-stand/gigabyte/imp-15-find-all-possible-recipes-from-given-supplies/room.png",
+      "sha256": "a23dc0b995432d928d4b8fb8c7704f130ddbeed7d604daab47ab6390c97a2f45",
+      "bytes": 1619050,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/graphs/imp-15-find-all-possible-recipes-from-given-supplies.94094e15078a.webp",
+      "optimizedSha256": "94094e15078ad8835436af3ace6b76127f41742ba80b81564dbf58565834a299"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/bike-stand/gigabyte/imp-15-find-all-possible-recipes-from-given-supplies/variants/room-extended.png",
+      "sha256": "67085c646298e603b884c0701191a2d56c30dade807a06dc995470ea6c647872",
+      "bytes": 1794117,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/graphs/imp-15-find-all-possible-recipes-from-given-supplies/extended.6e87b4f54eb3.webp",
+      "optimizedSha256": "6e87b4f54eb33f0418f685564644b4815861a204d08025b6c256275da53bdaf1"
+    }
+  ]
+}

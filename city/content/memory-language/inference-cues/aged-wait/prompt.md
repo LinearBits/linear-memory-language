@@ -1,0 +1,62 @@
+# Aged wait — `aged-wait`
+
+> Derived from `content/memory-language/grammar.md` §3.7 (v2.16). Keep this brief, its machine spec, and the grammar aligned when editing.
+
+## Meaning and inference
+
+- **One stable meaning:** a large elapsed interval during the pictured work or wait
+- **Visible evidence:** A silver-curled detective rests her chin on her hand beside an unfinished wooden toy horse with two legs attached and the remaining legs on the bench. One large unframed print shows the same detective with younger dark curls, the same black jacket and gold badge, the same pose and the same unfinished horse.
+- **Inference (2 hops):** the photograph and person are the same worker at two moments; a long interval has passed while this task remains unfinished.
+- **Code idea:** Read an elapsed-work or waiting interval from the reference trace; elapsed = finished_at - started_at only when those measurements are supplied.
+- **Use when:** Elapsed work or waiting is part of the explanation and the reference scenario supplies a start and later state; use the age gap as qualitative exaggeration. Authoring limits: Age alone encodes nothing. Match the same person and task at both moments; never infer seconds, biological age, difficulty, space use, or a Big-O class. The room danger remains the sole asymptotic channel. The photograph is unframed and unstrung, never a graph node, cameo, minion or second live copy.
+- **Collision guard:** Match the same person, pose and unfinished task at both ages; an unframed photo proves elapsed time, never Big-O.
+- **Scene budget:** One existing human plus one photograph element; the unfinished task uses the existing DATA group. The comparison cannot replace the room danger or expand the seven-element cap.
+
+## Canonical references
+
+- [ness character sheet](../../../memory-language/characters/ness/sheet.png)
+
+Use the referenced face, hair, costume, materials, and palette. Changes expressly required by the cue preserve that identity; a person in a photograph is the same character. A carrier animal has no ownership of an algorithm: the visible carrying, key match, and retained answer carry the meaning.
+
+## RENDER PROMPT — reference sheet
+
+```text
+[STYLE] Handcrafted 1:12 miniature diorama stop-motion still — soft rounded forms, expressive faces, cinematic
+one primary key light placed according to [TONE] and §3b, deep focus
+(near rug to far wall sharp, no bokeh) — chibi "Big O City" character canon, realistic
+human-scale interior, single primary light source (temperature set by [TONE]), eye-level
+camera from the doorway, 4:3; traversable foreground, middle ground, and far-room depth.
+No captions, signage, or readable text except numerals,
+single letter tiles, arithmetic symbols, small arrowheads, and canonical costume text.
+
+[REFERENCE] Use the supplied canonical sheets: memory-language/characters/ness/sheet.png. Preserve character identity exactly.
+[SUBJECT] Handcrafted 1:12 miniature diorama stop-motion still, 4:3, deep focus, warm human-scale workshop, one soft light. Ness the teen detective has long dark curls, a black jacket and a gold lapel badge. Show one visibly older version of that same Ness with silver curls, wrinkles and the identical recognizable face, hairstyle silhouette and costume. She rests her chin on her hand with an amused patient closed smile beside an unfinished wooden toy horse: two legs attached, the remaining legs on the bench. One large unframed upright photo shows younger dark-haired Ness in the SAME pose with the SAME unfinished horse. The absurdly unchanged work makes the long delay funny. No text, numerals, clocks, diagrams, extra live characters or extra pictures.
+[READABILITY] One dominant scene, frozen mid-action. Every clue needed for the inference stays visible together at 200 px and in grayscale. Silhouette, contact, and visible before/after evidence carry the meaning. Do not add explanatory labels or repeated panels.
+[GUARD] Match the same person, pose and unfinished task at both ages; an unframed photo proves elapsed time, never Big-O.
+[BUDGET] One existing human plus one photograph element; the unfinished task uses the existing DATA group. The comparison cannot replace the room danger or expand the seven-element cap.
+[NEGATIVE] No captions, titles, legends, filenames, arrows added as explanation, glow, anonymous replacement characters, or decorative props. Only canonical costume text and explicitly permitted intrinsic glyphs may appear.
+```
+
+## RENDER PROMPT — in-situ plate
+
+For a new 16:9 v2.16 problem room, keep its setting, anchor, DATA, difficulty rug stripes and runtime danger. Author one `inferences` entry with this id, visible `evidence`, its `consequence`, and explicitly counted `participants`. The room assembler quotes only that evidence, consequence, any new participant's canonical look, and the following guard within 80 words; it never pastes the standalone 4:3 study-card scene into a room. Give each participant one context-supported face and a body posture aimed at the physical evidence; the face never substitutes for the relationship.
+
+```text
+[INFERENCE:aged-wait] <room-specific visible evidence and its consequence> Match the same person, pose and unfinished task at both ages; an unframed photo proves elapsed time, never Big-O.
+```
+
+Room placement: Elapsed work or waiting is part of the explanation and the reference scenario supplies a start and later state; use the age gap as qualitative exaggeration. Authoring limits: Age alone encodes nothing. Match the same person and task at both moments; never infer seconds, biological age, difficulty, space use, or a Big-O class. The room danger remains the sole asymptotic channel. The photograph is unframed and unstrung, never a graph node, cameo, minion or second live copy.
+
+Room budget: One existing human plus one photograph element; the unfinished task uses the existing DATA group. The comparison cannot replace the room danger or expand the seven-element cap.
+
+## Retrieval check
+
+- **Question:** What does the matching younger photograph add to the unfinished scene?
+- **Hint:** Match the face, curls, badge and task in both places, then compare what changed.
+- **Answer:** a large elapsed interval during the pictured work or wait
+- **Near miss:** The algorithm's Big-O complexity
+- **The near miss would require:** evidence of how work grows across different input sizes; one person's before-and-after interval contains no such comparison
+
+## Asset contract
+
+Save the approved scene as `sheet.png` in this directory. Its corresponding `spec.json` records this complete rule, references, and authored-art key. Add a crop and accurate alternative text under `inference/aged-wait` in Learn's `cipherArtCrops.json`, then run `build-memory-language-cipher-art`. A complete check requires the original PNG and the generated card/full-sheet WebP pair; generation alone does not approve the scene's meaning.

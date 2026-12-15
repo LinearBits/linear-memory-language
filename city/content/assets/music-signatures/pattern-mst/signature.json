@@ -1,0 +1,43 @@
+{
+  "$schema": "../signature.schema.json",
+  "schemaVersion": 1,
+  "patternId": "pattern-mst",
+  "displayName": "Minimum Spanning Tree",
+  "scope": "course",
+  "source": {
+    "collection": "pattern-memory-scenes",
+    "memorySceneId": "minimum-spanning-tree",
+    "palace": "algorithms-house",
+    "semanticCue": "Lightest safe links enter until one consonant network spans all voices without a cycle flourish."
+  },
+  "sceneAssetIds": ["shortest-rope"],
+  "signature": {
+    "tempo": {"bpm": 100, "unit": "quarter"},
+    "meter": "5/4",
+    "bars": 4,
+    "tonality": {"tonic": "C", "mode": "mixolydian"},
+    "motif": {
+      "notation": "scale-degree",
+      "degrees": ["1", "2", "3", "5", "4", "6", "7", "8"],
+      "durations": ["q", "q", "e", "e", "e", "e", "e", "e"]
+    },
+    "leadTimbre": "prepared piano and soft string harmonics",
+    "arrangement": "Bar 1 states the hook clearly; bar 2 repeats it; bar 3 performs the semantic variation; bar 4 resolves to the tonic and loops seamlessly into bar 1.",
+    "semanticMapping": "Lightest safe links enter until one consonant network spans all voices without a cycle flourish."
+  },
+  "generation": {
+    "promptFile": "prompt.md",
+    "negativePrompt": "No vocals, speech, lyrics, named artists, song or franchise imitation, recognizable existing melody, copyrighted samples, harsh retro-game beeps, alarms, trailer drums, cinematic risers, sudden impacts, dense ambience, long reverb, tempo drift, key change, fade-in, fade-out, silence pad, or audible loop seam."
+  },
+  "render": {
+    "seamlessLoop": true,
+    "sampleRateHz": 48000,
+    "bitDepth": 24,
+    "integratedLufs": -18,
+    "truePeakDbtp": -1,
+    "formats": ["wav", "ogg", "mp3"],
+    "reservedFiles": {"motifMidi": "motif.mid", "master": "loop-master.wav", "web": "loop.ogg", "fallback": "loop.mp3"}
+  },
+  "bindings": {"problemIds": []},
+  "status": "designed"
+}

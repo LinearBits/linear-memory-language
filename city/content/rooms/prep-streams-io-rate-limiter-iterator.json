@@ -1,0 +1,57 @@
+{
+  "id": "prep-streams-io-rate-limiter-iterator",
+  "setting": "workshop-bench",
+  "kit": "open-machine",
+  "settingLine": "Machine workshop with a two-token bucket, a source crate, a permit gate, and a timed output conveyor.",
+  "anchor": {
+    "owner": null,
+    "beacon": "open-machine",
+    "performer": "prof-quest",
+    "action": "Quest monitors the refill gate while Ben feeds source items at half-second request steps.",
+    "face": "Focused on the active worked-example state, with hands and gaze directed toward the next verified step."
+  },
+  "support": [],
+  "cast": [
+    "prof-quest",
+    "ben"
+  ],
+  "witness": {
+    "human": "ben",
+    "doing": "Quest monitors the refill gate while Ben feeds source items at half-second request steps.",
+    "face": "Attentive reaction directed toward the checked output."
+  },
+  "null_marker": null,
+  "data": "Five source items 1,2,3,4,5 are released at t=0s,0.5s,1s,2s,3s respectively.",
+  "modifiers": [],
+  "props": [],
+  "turn": "Time refills tokens; spend one.",
+  "oddity": "The initial two tokens support the burst, then later items wait until one full token refills; the output timeline skips 1.5s and 2.5s.",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "subtle",
+    "light": "Warm room light with the input, active state, and output legible at thumbnail scale.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(1) per item"
+  },
+  "trap": "Sleep a fixed gap between items — bursts are thrown away and the true rate drifts.",
+  "probe": {
+    "room": "Machine workshop with a two-token bucket, a source crate, a permit gate, and a timed output conveyor.",
+    "who": "Quest monitors the refill gate while Ben feeds source items at half-second request steps.",
+    "impossible": "The initial two tokens support the burst, then later items wait until one full token refills; the output timeline skips 1.5s and 2.5s.",
+    "means": "tokens=min(2,tokens+elapsed*1); wait for >=1 token, spend one, release the next item at 0,0.5,1,2,3 seconds"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/workshop-bench/open-machine/prep-streams-io-rate-limiter-iterator/variants/room-extended.png",
+      "sha256": "69e50fae1b8d6284436d07891fd6ac8eb46960546b0f1aa312b2fda32f1c4794",
+      "bytes": 2634138,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/streams-io/rate-limiter-iterator/extended.1314282daf97.webp",
+      "optimizedSha256": "1314282daf973a9f4358a8f9f4c3fb6eabe7ad7ca618aecbe71c3eabaf5a52bd"
+    }
+  ]
+}

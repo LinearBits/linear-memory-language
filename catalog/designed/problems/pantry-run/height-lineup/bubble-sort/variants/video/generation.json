@@ -1,0 +1,41 @@
+{
+  "problemId": "bubble-sort",
+  "roomId": "problem-alternate-visual-cue-v2-6",
+  "selectedLogicalPath": "memory-scenes/problems/sorting/bubble-sort/alternate/visual-cue-v2.6.webp",
+  "videoLogicalPath": "memory-scenes/problems/sorting/bubble-sort/alternate/visual-cue-v2.6.mp4",
+  "model": "veo-3.1-fast-generate-001",
+  "provider": "Google Vertex AI Veo",
+  "project": "linearpad-196120",
+  "createdAt": "2026-10-20T10:30:03.762381+00:00",
+  "reference": "reference.png",
+  "referenceSha256": "3e51717e945bc6853dd6a344861779f931e4a61cd00d2a18c888c568e7861c04",
+  "prompt": "prompt.md",
+  "promptSha256": "a7995312c24e114fb7e156c573a409b171b0dbdd6354893df3551b9224c33c65",
+  "firstAndLastFrameAreTheSameImage": true,
+  "durationSeconds": 6,
+  "aspectRatio": "16:9",
+  "resolution": "720p",
+  "publication": "published optional motion for this published Memory Room",
+  "status": "generated",
+  "operation": "projects/linearpad-196120/locations/global/publishers/google/models/veo-3.1-fast-generate-001/operations/eeeffc06-3190-4ad6-9db0-6dbab4614fb3",
+  "attempt": 2,
+  "video": "result.mp4",
+  "videoSha256": "fabe94819a7258b007383bc852fac46ca1b919c2e00a877ecd39d330a4ce4c36",
+  "videoBytes": 1277107,
+  "catalogAssetKey": "memory-scenes/problems/sorting/bubble-sort/alternate/visual-cue-v2.6.fabe94819a72.mp4",
+  "r2OriginVerified": true,
+  "previousAttempts": [
+    {
+      "attempt": 1,
+      "operation": "projects/linearpad-196120/locations/global/publishers/google/models/veo-3.1-fast-generate-001/operations/d60cb17d-ef32-416f-83dd-da752d86f4ef",
+      "prompt": "prompt-v1.md",
+      "promptSha256": "21ff9f99031a958458e34b159fe22d064b20161c21e57f32683a645e2cd691e2",
+      "video": "result-v1.mp4",
+      "videoSha256": "34d5fda49969a1b7fd63014a826e95b7b7d0023c8a5b9bd77d7d60d49a02bacb",
+      "catalogAssetKey": "memory-scenes/problems/sorting/bubble-sort/alternate/visual-cue-v2.6.34d5fda49969.mp4",
+      "publishedAt": "2026-10-20T08:24:34.314287+00:00",
+      "r2OriginVerified": true
+    }
+  ],
+  "publishedAt": "2026-10-20T10:45:13.840659+00:00"
+}

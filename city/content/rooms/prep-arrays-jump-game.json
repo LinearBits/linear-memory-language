@@ -1,0 +1,71 @@
+{
+  "id": "prep-arrays-jump-game",
+  "setting": "pantry-run",
+  "kit": "high-water-peg",
+  "settingLine": "A deep gym locker pantry: five narrow lockers run along one wall from the entry toward a light hallway, with a plain reach post beside the last locker.",
+  "anchor": {
+    "owner": null,
+    "beacon": null,
+    "performer": "ben",
+    "action": "Ben scans the second locker of [2,3,1,1,4]. Its jump length 3 extends a measuring rope from index 1 exactly to final index 4; the handless reach peg rises from prior reach 2 to reach 4, proving the last locker is reachable.",
+    "face": "Confident forward scan: brows raised, open grin, eyes on the rope tip at the last locker, weight toward the next position; one hand rests on the current locker and the other holds his pink donut."
+  },
+  "support": [],
+  "cast": [
+    "ben",
+    "ness"
+  ],
+  "witness": {
+    "human": "ness",
+    "doing": "Ness stands beside the last lockers, one hand on the plain side of the post well below its peg, watching the rope reach the final locker.",
+    "face": "doubting lean: chin tucked, one eye narrowed, mouth pulled to one side, weight on the far hip, head turned toward the rising peg"
+  },
+  "null_marker": null,
+  "data": "Five fixed locker fronts read [2,3,1,1,4] left to right. At index 0, reach becomes 2. At current index 1, candidate reach is 1+3=4, so reach=max(2,4)=4: exactly the last index, and the answer is true. First processed locker and current second locker stay open and full; the three ahead remain shut.",
+  "modifiers": [
+    {
+      "name": "running-best",
+      "where": "one forward scan tracks reach=max(reach,i+nums[i]); the scan may continue only while i<=reach, and this running maximum is the whole solution"
+    }
+  ],
+  "props": [
+    {
+      "id": "high-water-peg",
+      "where": "one walnut peg in the pale-oak post beside the final locker at reach 4, no numeral, cord or hand attached; it has risen from prior reach 2"
+    },
+    {
+      "id": "open-lids-behind",
+      "where": "first processed locker and current second locker open and still full; three future locker doors shut; one boundary at Ben's hip"
+    }
+  ],
+  "turn": "reach only ever stretches forward",
+  "oddity": "The measuring rope unspools itself from the full current locker across three locker spaces to the final locker; the separate handless peg rises with that same reach update, never down.",
+  "tone": {
+    "register": "warm triumph",
+    "intensity": "medium",
+    "light": "Golden late-afternoon light crosses the amber foreground rug and middle locker run; the far hall recedes in soft focus, while the single doorway recess stays dim.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "One human-height boarded wall door ajar near the entry, tiny Destiny behind its leaf and a dim maze of branching jump paths inside: exhaustive DFS revisits many paths instead of maintaining one farthest-reach value. No floor hatch.",
+  "probe": {
+    "room": "the deep gym locker pantry with five numbered lockers, a reach post and an amber two-stripe rug",
+    "who": "Ben at the second locker with his pink donut, hand on the current door; Ness doubts the rising peg by the far end",
+    "impossible": "the current locker's measuring rope unspools itself across three spaces to the last locker while the separate untouched reach peg rises",
+    "means": "scan only while i<=reach, update reach=max(reach,i+nums[i]); here reach goes 0→2 at index 0, then 2→4 at index 1, exactly covering final index 4, so true"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-alternate-visual-cue-draft",
+      "sourcePath": "art/rooms/problems/pantry-run/high-water-peg/prep-arrays-jump-game/variants/room-audit-scene-texture-v1.png",
+      "sha256": "703d286135091c2ff5b6d1390a8dea8de3336522b46419e85b088d948269e48f",
+      "bytes": 2032063,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/arrays/jump-game/alternate/visual-cue-draft.99286145c130.webp",
+      "optimizedSha256": "99286145c130b44f96cf617e1c464a5279187516b1c1c14ceb18560ee38bd0a6"
+    }
+  ]
+}

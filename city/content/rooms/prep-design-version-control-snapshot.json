@@ -1,0 +1,52 @@
+{
+  "id": "prep-design-version-control-snapshot",
+  "setting": "workshop-bench",
+  "kit": "open-machine",
+  "settingLine": "A deep, walkable design workshop holds a binder machine holding immutable version pages inside one open bench machine.",
+  "anchor": {
+    "owner": null,
+    "beacon": "open-machine",
+    "performer": "bruno",
+    "action": "Bruno, bald and bearded in his canonical black UNO shirt and dark overalls, works an anchored brass control with both hands inside the binder machine.",
+    "face": "Bruno studies the older immutable page while a new copy changes."
+  },
+  "support": [],
+  "cast": [
+    "bruno"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "staged input: {   \"ops\": [     {\"kind\": \"set\", \"key\": \"a\", \"value\": 1},     {\"kind\": \"set\", \"key\": \"b\", \"value\": 2},     {\"kind\": \"get\", \"key\": \"a\", \"version\": 0},     {\"kind\": \"get\", \"key\": \"b\", \"version\": 1}   ] }; output: [[0, false], [0, false]].",
+  "modifiers": [],
+  "props": [],
+  "turn": "New copy preserves prior version page",
+  "oddity": "Three separate binder pages remain immutable. Every set copies the previous full page, then changes the new copy.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "medium",
+    "light": "One task lamp lights the actor and changing miniature state across a deep, walkable workshop.",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(k) set · O(1) average get"
+  },
+  "trap": "Keep one map and undo writes to answer old versions — the earlier value is gone the moment it is overwritten.",
+  "probe": {
+    "room": "the deep design workshop with its binder machine holding immutable version pages",
+    "who": "Bruno, bald and bearded in his canonical black UNO shirt and dark overalls, works an anchored brass control with both hands inside the binder machine.",
+    "impossible": "Three separate binder pages remain immutable. Every set copies the previous full page, then changes the new copy.",
+    "means": "every write copies the latest board, adds the key, and appends it; a read indexes the board for that version and reports whether the hook was hung"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-visual-cue",
+      "sourcePath": "art/rooms/problems/workshop-bench/open-machine/prep-design-version-control-snapshot/variants/room-grammar-v2-15-review.png",
+      "sha256": "82f846c5539a52d255413157f5ddf05427711679da3d49f367958a53c1e38909",
+      "bytes": 2734642,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/design/version-control-snapshot/visual-cue.a699bef55ba5.webp",
+      "optimizedSha256": "a699bef55ba57fec79fa4ff9e492b0f5c5c1e5838574defae7da566073fbf149"
+    }
+  ]
+}

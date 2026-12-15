@@ -1,0 +1,72 @@
+{
+  "id": "climbing-stairs",
+  "setting": "pantry-run",
+  "kit": "big-head",
+  "settingLine": "A tall larder: one run of identical bins climbing a stepped shelf wall, flour sacks at the end.",
+  "anchor": {
+    "owner": null,
+    "beacon": "big-head",
+    "performer": "leo",
+    "action": "Bottom-up body — face/head and chest about 50% canonical scale, waist-to-sole lower body exactly three times waist-to-crown upper part and visibly dominant; At the current bin, fingertips of one hand spanning the two earlier jars' lids, the other steadying the empty jar just set in the current bin.",
+    "face": "Calm upward build: brows level, mouth closed, gaze on the next state; weight grounded through one foot at the base or earlier state."
+  },
+  "support": [],
+  "cast": [
+    "leo",
+    "bruno"
+  ],
+  "witness": {
+    "human": "bruno",
+    "doing": "One pace in on the side wall, a flour sack on his shoulder, feet planted wide",
+    "face": "Protective frown — brows down, mouth pressed tight, stance widened, weight dropped, chest turned to the flying pebbles"
+  },
+  "null_marker": null,
+  "data": "The last three stair bins are labeled 4, 5 and 6; their answer jars hold 5, 8 and 13 pebbles, so n = 6 has 13 ways.",
+  "modifiers": [],
+  "props": [
+    {
+      "id": "cross-empty-slot",
+      "where": "the bare empty jar in the current bin — the answer's slot before anything is placed in it"
+    }
+  ],
+  "turn": "Each stair sums two below",
+  "oddity": "The two earlier jars tip forward on their own and pour their pebbles through the air into the empty jar in the current bin.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "medium",
+    "light": "Warm even wash raking in from beside and above the doorway, flour dust hanging over the bins",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "Recurse on n-1 and n-2 with no memo — the same stair recounted exponentially many times.",
+  "probe": {
+    "room": "the tall larder with a run of bins up a stepped shelf wall",
+    "who": "the bottom-up performer with a 50%-scale face/chest over a visibly dominant 3:1 waist-down body; a big-headed small boy with fingertips spanning two earlier jar lids, a big man with a flour sack",
+    "impossible": "the two earlier jars tipping themselves and pouring pebbles through the air into the empty jar",
+    "means": "dp[i] = dp[i-1] + dp[i-2]; each step is reached from one below or two below"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-visual-cue",
+      "sourcePath": "art/rooms/problems/pantry-run/big-head/climbing-stairs/variants/room-visual-cue-example-fixed.png",
+      "sha256": "74ae39778d7430bd0ad4100706ffac4e72129173bccb743efa2a87297f082f6a",
+      "bytes": 2369856,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/dynamic-programming/climbing-stairs/visual-cue.2f8ba093b20f.webp",
+      "optimizedSha256": "2f8ba093b20fbc8281bdb7adb869f1f501627c8fdf3ab78525b90c0913d0a1fe"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-alternate-visual-cue-v2-6",
+      "sourcePath": "art/rooms/problems/pantry-run/big-head/climbing-stairs/variants/room-visual-cue-v2.6.png",
+      "sha256": "3a7c48a30f78ea0f9241b17b63b71565496bd4a372b782439db67c63a32cda5a",
+      "bytes": 2456208,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/dynamic-programming/climbing-stairs/alternate/visual-cue-v2.6.42f59572d87c.webp",
+      "optimizedSha256": "42f59572d87c64da23ee57e8d5d7508a79f8a25753a3ef9835113f21857b8b28"
+    }
+  ]
+}

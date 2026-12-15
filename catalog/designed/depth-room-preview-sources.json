@@ -1,0 +1,3482 @@
+{
+  "schemaVersion": 1,
+  "selectedAt": "2026-11-01",
+  "assets": [
+    {
+      "sourcePath": "assets/memory-scene-previews/alien-dictionary-prefix-trap-buffer-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/alien-dictionary-prefix-trap-buffer-v5-rug-2026-10-29.png",
+      "sha256": "a867fd34d0f0abd21e0722c8b8b3cc8ec9204584965499c384fcf70c4ea97636",
+      "itemIds": [
+        "imp-2-alien-dictionary"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/anagram-indices-everyday-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/anagram-indices-everyday-v5-rug-2026-10-29.png",
+      "sha256": "df04c0a474029377283e77322381998cf20900a6097ad41485bd9b00a0ffafec",
+      "itemIds": [
+        "prep-strings-find-anagram-substring-indices"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/array-manipulation-everyday-v4-2026-10-29.png",
+      "logicalPath": "memory-room-previews/array-manipulation-everyday-v4-2026-10-29.png",
+      "sha256": "d9dd7e007321aeb0ca6a1ff6139bfe089087ee0f7b73e89f1e5aa4e519f7ae38",
+      "itemIds": [
+        "prep-prefix-sum-array-manipulation"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/arrays-bubble-sort-depth-v7-2026-10-28.png",
+      "logicalPath": "memory-room-previews/arrays-bubble-sort-depth-v7-2026-10-28.png",
+      "sha256": "6a634b5d6dcf5d5e6eecf576c1092dddbcf83c3bed3e27dbf5ee39f0993e4bf8",
+      "itemIds": [
+        "bubble-sort"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/arrays-bubble-sort-solution-2-v5-2026-10-28.png",
+      "logicalPath": "memory-room-previews/arrays-bubble-sort-solution-2-v5-2026-10-28.png",
+      "sha256": "dfe551d40180fcfac10f8b2cbc9914d48932e44d46efcdc26edcb4f6729697ea",
+      "itemIds": [
+        "bubble-sort"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/arrays-find-duplicate-and-missing-depth-v8-rug-2026-11-04.png",
+      "logicalPath": "memory-room-previews/arrays-find-duplicate-and-missing-depth-v8-rug-2026-11-04.png",
+      "sha256": "6eb8217dd5cb2af7defd689701e761364d0e01ea6f6d6f717a1ed2111f881978",
+      "itemIds": [
+        "prep-arrays-find-duplicate-and-missing"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/arrays-find-duplicate-and-missing-solution-2-v4-2026-10-28.png",
+      "logicalPath": "memory-room-previews/arrays-find-duplicate-and-missing-solution-2-v4-2026-10-28.png",
+      "sha256": "d193056bf1842172052ef93f014de5dca4a4a0aca7433e9e389e536e4e4b4951",
+      "itemIds": [
+        "prep-arrays-find-duplicate-and-missing"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/arrays-find-duplicate-number-depth-v4-2026-10-28.png",
+      "logicalPath": "memory-room-previews/arrays-find-duplicate-number-depth-v4-2026-10-28.png",
+      "sha256": "ff10e569e0476085d860bc2a5daaa673a5b57be520fd70897b08c75dcb27bdd9",
+      "itemIds": [
+        "prep-arrays-find-duplicate-number"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/arrays-find-duplicate-number-solution-2-v2-2026-10-28.png",
+      "logicalPath": "memory-room-previews/arrays-find-duplicate-number-solution-2-v2-2026-10-28.png",
+      "sha256": "9d208f0544fe7f919f293429d62c92f64937326e3bf749c30bfb9d8235d96064",
+      "itemIds": [
+        "prep-arrays-find-duplicate-number"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/arrays-find-intersection-of-two-sorted-depth-v4-2026-10-28.png",
+      "logicalPath": "memory-room-previews/arrays-find-intersection-of-two-sorted-depth-v4-2026-10-28.png",
+      "sha256": "a821004915fd59847edce3fa2881e074e15e0ac27c1846c2702a0bfcc3e0ae0d",
+      "itemIds": [
+        "prep-arrays-find-intersection-of-two-sorted"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/arrays-find-intersection-of-two-sorted-solution-2-v4-2026-10-28.png",
+      "logicalPath": "memory-room-previews/arrays-find-intersection-of-two-sorted-solution-2-v4-2026-10-28.png",
+      "sha256": "9ddad04796139325ae6804afb81c104f52a8a54dbe2cfcaab52d344055f5760c",
+      "itemIds": [
+        "prep-arrays-find-intersection-of-two-sorted"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/arrays-find-majority-element-depth-v4-2026-10-28.png",
+      "logicalPath": "memory-room-previews/arrays-find-majority-element-depth-v4-2026-10-28.png",
+      "sha256": "4dcbdf2c27b2f0d6376447d867ff9462c0d016eb139e5d37221e57bfb9e0e4a6",
+      "itemIds": [
+        "prep-arrays-find-majority-element"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/arrays-find-majority-element-solution-2-v4-2026-10-28.png",
+      "logicalPath": "memory-room-previews/arrays-find-majority-element-solution-2-v4-2026-10-28.png",
+      "sha256": "633ef857e5694c70c7994616081b67d93ce856145f7553aea2ae4c8d6e3baabc",
+      "itemIds": [
+        "prep-arrays-find-majority-element"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/arrays-heap-sort-depth-v5-2026-10-28.png",
+      "logicalPath": "memory-room-previews/arrays-heap-sort-depth-v5-2026-10-28.png",
+      "sha256": "b731fee77bed3c0e9873b8041d5f721e985d2a9071918f04c362a474e8aa6a26",
+      "itemIds": [
+        "heap-sort"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/arrays-heap-sort-solution-2-v3-2026-10-28.png",
+      "logicalPath": "memory-room-previews/arrays-heap-sort-solution-2-v3-2026-10-28.png",
+      "sha256": "bbff3d8e9e92bce3f17029428cdd3edd666d0847deb2f01b856e858e0e2e2e63",
+      "itemIds": [
+        "heap-sort"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/arrays-insertion-sort-depth-v6-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/arrays-insertion-sort-depth-v6-rug-2026-10-29.png",
+      "sha256": "daae6bf5628afe5ed609e86da56939b2c39fd8384cb6fc1832250502e10a63dc",
+      "itemIds": [
+        "insertion-sort"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/arrays-insertion-sort-solution-2-v3-2026-10-28.png",
+      "logicalPath": "memory-room-previews/arrays-insertion-sort-solution-2-v3-2026-10-28.png",
+      "sha256": "247e0e694c80ab64446bef311333666d3e6ff49abcf8d64a8e10df045fb96bae",
+      "itemIds": [
+        "insertion-sort"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/arrays-jump-game-depth-v6-2026-10-28.png",
+      "logicalPath": "memory-room-previews/arrays-jump-game-depth-v6-2026-10-28.png",
+      "sha256": "4bbe976c6a5d8fbffa669afe4af442e45cea013861f17f078b9e2889704984c4",
+      "itemIds": [
+        "prep-arrays-jump-game"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/arrays-jump-game-solution-2-v3-2026-10-28.png",
+      "logicalPath": "memory-room-previews/arrays-jump-game-solution-2-v3-2026-10-28.png",
+      "sha256": "e68cfd0c3c41957891b343b4faa7c5a910d42307fe70b07fd4b33af2bf22f407",
+      "itemIds": [
+        "prep-arrays-jump-game"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/arrays-longest-substring-solution-2-v2-2026-10-28.png",
+      "logicalPath": "memory-room-previews/arrays-longest-substring-solution-2-v2-2026-10-28.png",
+      "sha256": "801d6434cea5329db35eeeed02941d366c887e6aaeb69323e86c63dfc47b2a67",
+      "itemIds": [
+        "longest-substring"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/arrays-max-product-of-subarray-depth-v5-2026-10-28.png",
+      "logicalPath": "memory-room-previews/arrays-max-product-of-subarray-depth-v5-2026-10-28.png",
+      "sha256": "72d2364103e0da3047cc876326ce0c27b85cce8d9e55e1934fd10ec44b7ff980",
+      "itemIds": [
+        "prep-arrays-max-product-of-subarray"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/arrays-max-product-of-subarray-solution-2-v2-2026-10-28.png",
+      "logicalPath": "memory-room-previews/arrays-max-product-of-subarray-solution-2-v2-2026-10-28.png",
+      "sha256": "4b6a7bf6beb04d2101557b7ba05885ca6878060ca047e7e17fa1c6d75faf72f5",
+      "itemIds": [
+        "prep-arrays-max-product-of-subarray"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/arrays-max-profit-selling-stocks-depth-v6-2026-10-28.png",
+      "logicalPath": "memory-room-previews/arrays-max-profit-selling-stocks-depth-v6-2026-10-28.png",
+      "sha256": "b58750f3adb18cdef6bc6cc00859607ed0c1628e5505f3cd89816791e56f7fbf",
+      "itemIds": [
+        "prep-arrays-max-profit-selling-stocks"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/arrays-max-profit-selling-stocks-solution-2-v2-2026-10-28.png",
+      "logicalPath": "memory-room-previews/arrays-max-profit-selling-stocks-solution-2-v2-2026-10-28.png",
+      "sha256": "1c77820179886f1bad761d610edacfa5d6a5fd1bbee65503b7bb945f7de2992b",
+      "itemIds": [
+        "prep-arrays-max-profit-selling-stocks"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/arrays-max-rectangle-in-histogram-solution-2-v4-2026-10-28.png",
+      "logicalPath": "memory-room-previews/arrays-max-rectangle-in-histogram-solution-2-v4-2026-10-28.png",
+      "sha256": "4033cecc13f18dd36bc2b22aacf909bfd84ad3a94249a1ef86303f31f7a65f0a",
+      "itemIds": [
+        "prep-arrays-max-rectangle-in-histogram"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/arrays-max-subarray-sum-k-depth-v5-2026-10-28.png",
+      "logicalPath": "memory-room-previews/arrays-max-subarray-sum-k-depth-v5-2026-10-28.png",
+      "sha256": "7a6eb86e6771170207e2515a9b5eb502721b31ebc0ccf1ff380adafeed603bd6",
+      "itemIds": [
+        "max-subarray-sum-k"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/arrays-max-subarray-sum-k-solution-2-v4-2026-10-28.png",
+      "logicalPath": "memory-room-previews/arrays-max-subarray-sum-k-solution-2-v4-2026-10-28.png",
+      "sha256": "72430ef35d97d8e6073b3ca126a3a2e34acbc83b674dd6b88169f3834b1f8add",
+      "itemIds": [
+        "max-subarray-sum-k"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/arrays-max-sum-of-subarray-size-k-depth-v6-2026-10-28.png",
+      "logicalPath": "memory-room-previews/arrays-max-sum-of-subarray-size-k-depth-v6-2026-10-28.png",
+      "sha256": "f929547112d2678c565d5f60188218f6ea1be818312c9dbb7255879f817ec20b",
+      "itemIds": [
+        "prep-arrays-max-sum-of-subarray-size-k"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/arrays-max-sum-of-subarray-size-k-solution-2-v4-2026-10-28.png",
+      "logicalPath": "memory-room-previews/arrays-max-sum-of-subarray-size-k-solution-2-v4-2026-10-28.png",
+      "sha256": "e3a5722ba7df0092e7f1fe53528dc00424491e49c021e2829f9f97258c44f070",
+      "itemIds": [
+        "prep-arrays-max-sum-of-subarray-size-k"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/arrays-merge-sort-depth-v6-2026-10-28.png",
+      "logicalPath": "memory-room-previews/arrays-merge-sort-depth-v6-2026-10-28.png",
+      "sha256": "875a50b4a64e95a4019dd4be02af0c8f315558576d8facc5b15a28345dcb61cd",
+      "itemIds": [
+        "merge-sort"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/arrays-merge-sort-solution-2-v4-2026-10-28.png",
+      "logicalPath": "memory-room-previews/arrays-merge-sort-solution-2-v4-2026-10-28.png",
+      "sha256": "742d16e4be7495d2c77163651794f35cdea6fc1c005068c880acab13c3953866",
+      "itemIds": [
+        "merge-sort"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/arrays-merge-two-sorted-arrays-depth-v5-2026-10-28.png",
+      "logicalPath": "memory-room-previews/arrays-merge-two-sorted-arrays-depth-v5-2026-10-28.png",
+      "sha256": "060fc548989875b57ad79a523fdc4c1940cd7ba4eada66778a62bd3d2b80789e",
+      "itemIds": [
+        "prep-arrays-merge-two-sorted-arrays"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/arrays-merge-two-sorted-arrays-solution-2-v3-2026-10-28.png",
+      "logicalPath": "memory-room-previews/arrays-merge-two-sorted-arrays-solution-2-v3-2026-10-28.png",
+      "sha256": "a2e66381727a8649527dffa5707661a65ca68bb4c0ebe7729e63ecfa5fe06c19",
+      "itemIds": [
+        "prep-arrays-merge-two-sorted-arrays"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/arrays-move-all-zeros-to-end-depth-v4-2026-10-28.png",
+      "logicalPath": "memory-room-previews/arrays-move-all-zeros-to-end-depth-v4-2026-10-28.png",
+      "sha256": "f29df601c08306b88b7b8cc476340114482d24465056203f9cb8fcc5a2613f5b",
+      "itemIds": [
+        "prep-arrays-move-all-zeros-to-end"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/arrays-move-all-zeros-to-end-solution-2-v2-2026-10-28.png",
+      "logicalPath": "memory-room-previews/arrays-move-all-zeros-to-end-solution-2-v2-2026-10-28.png",
+      "sha256": "5b2cbcd7f1f6dcff0df77af917c84ad923ff32b67ef48bf138714976144e88d0",
+      "itemIds": [
+        "prep-arrays-move-all-zeros-to-end"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/arrays-next-permutation-depth-v4-2026-10-28.png",
+      "logicalPath": "memory-room-previews/arrays-next-permutation-depth-v4-2026-10-28.png",
+      "sha256": "7f117ae7f1508de6b2b9ebe8686f9351c34633e6dfaa6f3a3483c9ff87dad4a1",
+      "itemIds": [
+        "prep-arrays-next-permutation"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/arrays-next-permutation-solution-2-v2-2026-10-28.png",
+      "logicalPath": "memory-room-previews/arrays-next-permutation-solution-2-v2-2026-10-28.png",
+      "sha256": "26291a833630095f9908ed1b8956d8d5beae40e6f606d82c5f8abf810c94ab44",
+      "itemIds": [
+        "prep-arrays-next-permutation"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/arrays-quick-sort-depth-v5-2026-10-28.png",
+      "logicalPath": "memory-room-previews/arrays-quick-sort-depth-v5-2026-10-28.png",
+      "sha256": "a1af334169b6aca03bf0b95367e532d61d396ae665b8a1b51d9f5b653e39eeeb",
+      "itemIds": [
+        "quick-sort"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/arrays-quick-sort-solution-2-v3-2026-10-28.png",
+      "logicalPath": "memory-room-previews/arrays-quick-sort-solution-2-v3-2026-10-28.png",
+      "sha256": "f3f53b85c770c2f561c1e742711246b6b3a60c900e41751b1411ece57502c8ac",
+      "itemIds": [
+        "quick-sort"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/arrays-remove-duplicates-in-place-depth-v5-2026-10-28.png",
+      "logicalPath": "memory-room-previews/arrays-remove-duplicates-in-place-depth-v5-2026-10-28.png",
+      "sha256": "fc4382a656c93c4377f0ec573494d594905f55e3e6f3e1a0c57e94ca7d1b6242",
+      "itemIds": [
+        "prep-arrays-remove-duplicates-in-place"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/arrays-remove-duplicates-in-place-solution-2-v2-2026-10-28.png",
+      "logicalPath": "memory-room-previews/arrays-remove-duplicates-in-place-solution-2-v2-2026-10-28.png",
+      "sha256": "4117c957d212029e441ef97a3bff1aa5f47617ec9fa602fa8166e57184087341",
+      "itemIds": [
+        "prep-arrays-remove-duplicates-in-place"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/arrays-reverse-array-depth-v4-2026-10-28.png",
+      "logicalPath": "memory-room-previews/arrays-reverse-array-depth-v4-2026-10-28.png",
+      "sha256": "c8ab32ba948481f84501e77e30bacd09809b10b1c80c098eaae9fb9312bfe523",
+      "itemIds": [
+        "prep-arrays-reverse-array"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/arrays-reverse-array-solution-2-v2-2026-10-28.png",
+      "logicalPath": "memory-room-previews/arrays-reverse-array-solution-2-v2-2026-10-28.png",
+      "sha256": "f4c9157279cb92997de162041fbf7c39fc544fdc25396b88652bd5ab53cd5d19",
+      "itemIds": [
+        "prep-arrays-reverse-array"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/arrays-rotate-array-depth-v7-rug-2026-11-04.png",
+      "logicalPath": "memory-room-previews/arrays-rotate-array-depth-v7-rug-2026-11-04.png",
+      "sha256": "74f5815ef85f555d9e94003079d751639264428f82753a959093a54e0ad32fec",
+      "itemIds": [
+        "prep-arrays-rotate-array"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/arrays-rotate-array-solution-2-v2-2026-10-28.png",
+      "logicalPath": "memory-room-previews/arrays-rotate-array-solution-2-v2-2026-10-28.png",
+      "sha256": "950003c394fd7a8bc3d8f69a34ea6475c9cfeb93519cc46420914a481dd362e7",
+      "itemIds": [
+        "prep-arrays-rotate-array"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/arrays-selection-sort-depth-v7-2026-10-28.png",
+      "logicalPath": "memory-room-previews/arrays-selection-sort-depth-v7-2026-10-28.png",
+      "sha256": "8f4f24ae4ba70196bae341751732c441217717a1d65cc157406bea819be7ae3d",
+      "itemIds": [
+        "selection-sort"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/arrays-selection-sort-solution-2-v2-2026-10-28.png",
+      "logicalPath": "memory-room-previews/arrays-selection-sort-solution-2-v2-2026-10-28.png",
+      "sha256": "cc68d3bffb3fa0bf4d4b319457bbf042f01360689d47895e03e207b0bcd639f7",
+      "itemIds": [
+        "selection-sort"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/arrays-self-exclude-product-depth-v6-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/arrays-self-exclude-product-depth-v6-rug-2026-10-29.png",
+      "sha256": "0e2bc94dc61c71be841ae14815a02937e833d0e0d491dce2adf29e418ae75101",
+      "itemIds": [
+        "prep-arrays-self-exclude-product"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/arrays-task-scheduler-depth-v6-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/arrays-task-scheduler-depth-v6-rug-2026-10-29.png",
+      "sha256": "b09333994616d967f40fee1903e9e793932e69455a21126b8a897139c70b856d",
+      "itemIds": [
+        "prep-arrays-task-scheduler"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/arrays-task-scheduler-solution-2-v2-2026-10-28.png",
+      "logicalPath": "memory-room-previews/arrays-task-scheduler-solution-2-v2-2026-10-28.png",
+      "sha256": "0e3566b564105e6faf99d3746d272f26aa9a2360ebde4f5cdf51bf57b7ffe55a",
+      "itemIds": [
+        "prep-arrays-task-scheduler"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/arrays-trap-most-water-depth-v4-2026-10-28.png",
+      "logicalPath": "memory-room-previews/arrays-trap-most-water-depth-v4-2026-10-28.png",
+      "sha256": "27683d6afaca9e892f37eeb98deac84a720d07d1faa06a1b043ce99871ad43d6",
+      "itemIds": [
+        "prep-arrays-trap-most-water"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/arrays-trap-most-water-solution-2-v3-2026-10-28.png",
+      "logicalPath": "memory-room-previews/arrays-trap-most-water-solution-2-v3-2026-10-28.png",
+      "sha256": "64935cc9176ede964f837f8634040a9e79c2fce15b8e24b6d132c9cdd30a744c",
+      "itemIds": [
+        "prep-arrays-trap-most-water"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/arrays-trap-rain-water-depth-v4-2026-10-28.png",
+      "logicalPath": "memory-room-previews/arrays-trap-rain-water-depth-v4-2026-10-28.png",
+      "sha256": "5401da33f6701e8897176a6dadf184a1bf87036ae48c5100047ccf189ea2cfea",
+      "itemIds": [
+        "prep-arrays-trap-rain-water"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/arrays-trap-rain-water-solution-2-v3-2026-10-28.png",
+      "logicalPath": "memory-room-previews/arrays-trap-rain-water-solution-2-v3-2026-10-28.png",
+      "sha256": "7cb6c027965562b79dfdf48eec114b8a43f0e761dcb863d48051316cff6653b9",
+      "itemIds": [
+        "prep-arrays-trap-rain-water"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/arrays-two-sum-depth-v5-2026-10-28.png",
+      "logicalPath": "memory-room-previews/arrays-two-sum-depth-v5-2026-10-28.png",
+      "sha256": "e0a145bb45ae85738c16bb806df0bb76a749f3ee5e936caa84f2a591304fe015",
+      "itemIds": [
+        "prep-arrays-two-sum"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/arrays-two-sum-sorted-depth-v8-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/arrays-two-sum-sorted-depth-v8-rug-2026-10-29.png",
+      "sha256": "2ead7e45736b402e872b20a28fe6ee678e6d192fe20326bd414d9ab67536ea36",
+      "itemIds": [
+        "two-sum-sorted"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/arrays-two-sum-sorted-solution-2-v3-2026-10-28.png",
+      "logicalPath": "memory-room-previews/arrays-two-sum-sorted-solution-2-v3-2026-10-28.png",
+      "sha256": "91f7164e31cf209a4aa59b7f71a24b76ceb9a299995434d8cc3b54ade598eee2",
+      "itemIds": [
+        "two-sum-sorted"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/arrays-two-sum-sorted-solution-2-v4-2026-11-01.png",
+      "logicalPath": "memory-room-previews/arrays-two-sum-sorted-solution-2-v4-2026-11-01.png",
+      "sha256": "59ca6ef98a247d8735d7c19f4f78ccf8c9746087c1c8075d4aed8ac011e7262d",
+      "itemIds": [
+        "two-sum-sorted"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/arrays-two-sum-sorted-solution-2-v5-2026-11-01.png",
+      "logicalPath": "memory-room-previews/arrays-two-sum-sorted-solution-2-v5-2026-11-01.png",
+      "sha256": "6707f6810dd2648fd009431847f01d25b25de93ad6fab749821421046c8a252f",
+      "itemIds": [
+        "two-sum-sorted"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/backtracking-cartesian-product-multiple-arrays-depth-v5-2026-10-29.png",
+      "logicalPath": "memory-room-previews/backtracking-cartesian-product-multiple-arrays-depth-v5-2026-10-29.png",
+      "sha256": "978ae164f1f3630e2d77b653680e4c9d7cacdd3da700bebc255ddc3876e3605f",
+      "itemIds": [
+        "imp-42-cartesian-product-of-multiple-arrays"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/backtracking-combination-of-subset-strings-buffer-v6-2026-10-29.png",
+      "logicalPath": "memory-room-previews/backtracking-combination-of-subset-strings-buffer-v6-2026-10-29.png",
+      "sha256": "9f3837a7d3506837deb9db059880160ce7db161c0b7cfd955e0564776a8f29c3",
+      "itemIds": [
+        "imp-28-combination-of-subset-strings"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/backtracking-combination-sum-ii-depth-v6-2026-10-29.png",
+      "logicalPath": "memory-room-previews/backtracking-combination-sum-ii-depth-v6-2026-10-29.png",
+      "sha256": "ec37f63028fa34739ef98edbda23ff8327a0b6d3af4ca65c89bb73d6251cac00",
+      "itemIds": [
+        "imp-29-combination-sum-ii"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/backtracking-combinations-depth-v6-2026-10-29.png",
+      "logicalPath": "memory-room-previews/backtracking-combinations-depth-v6-2026-10-29.png",
+      "sha256": "b37fbc75ec0444f38760e4238f7c117d85cbf8f58b7af6a5833ea6ce92b26450",
+      "itemIds": [
+        "imp-27-combinations"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/backtracking-decode-numbers-buffer-v6-2026-10-29.png",
+      "logicalPath": "memory-room-previews/backtracking-decode-numbers-buffer-v6-2026-10-29.png",
+      "sha256": "10c58f662eb646a7af67e85c9c58c2a8755a0b9e9ef624364cbae0fbe45cc1c2",
+      "itemIds": [
+        "imp-30-decode-numbers"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/backtracking-different-ways-add-parentheses-buffer-v8-2026-10-29.png",
+      "logicalPath": "memory-room-previews/backtracking-different-ways-add-parentheses-buffer-v8-2026-10-29.png",
+      "sha256": "776fd13133915c7f5ed430025d36aeb797182dfd97359c6af11b027e653c28f0",
+      "itemIds": [
+        "imp-39-different-ways-to-add-parentheses"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/backtracking-expression-add-operators-buffer-v6-2026-10-29.png",
+      "logicalPath": "memory-room-previews/backtracking-expression-add-operators-buffer-v6-2026-10-29.png",
+      "sha256": "d0de6d4c2798534dd7e186149102b947267eaa76f7e13f904a2e63aa77b23664",
+      "itemIds": [
+        "imp-31-expression-add-operators"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/backtracking-generate-binary-strings-buffer-v6-2026-10-29.png",
+      "logicalPath": "memory-room-previews/backtracking-generate-binary-strings-buffer-v6-2026-10-29.png",
+      "sha256": "32492593832cfd8dafae1e9cf96458deeda893acc0cadc15cdd41fd9add94615",
+      "itemIds": [
+        "imp-32-generate-binary-strings"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/backtracking-generate-parentheses-buffer-v6-2026-10-29.png",
+      "logicalPath": "memory-room-previews/backtracking-generate-parentheses-buffer-v6-2026-10-29.png",
+      "sha256": "8b02c0bbc53d8f81657fb758b8cd48f4180f311d29b58d6085b2d0b518d43ab2",
+      "itemIds": [
+        "imp-34-generate-parentheses"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/backtracking-integer-permutations-depth-v5-2026-10-29.png",
+      "logicalPath": "memory-room-previews/backtracking-integer-permutations-depth-v5-2026-10-29.png",
+      "sha256": "cabcb0eaf88c9e845e9f8e41627f4137f66ce19ddc948ded614ab7d6f3e779f0",
+      "itemIds": [
+        "imp-41-permutations"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/backtracking-maximum-unique-concatenation-buffer-v6-2026-10-29.png",
+      "logicalPath": "memory-room-previews/backtracking-maximum-unique-concatenation-buffer-v6-2026-10-29.png",
+      "sha256": "adf2a8715ca6f0c6490d7d6a484dcfb45e88b78f8b4e14049831bf09918d4d87",
+      "itemIds": [
+        "imp-37-maximum-length-of-a-concatenated-string-with-uni"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/backtracking-n-queens-depth-v5-2026-10-29.png",
+      "logicalPath": "memory-room-previews/backtracking-n-queens-depth-v5-2026-10-29.png",
+      "sha256": "27539ef92b65e878d42429854aaaf768525fb63baa81a3fbb30e4da0dbbced1f",
+      "itemIds": [
+        "n-queens"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/backtracking-nested-list-weight-sum-depth-v5-2026-10-29.png",
+      "logicalPath": "memory-room-previews/backtracking-nested-list-weight-sum-depth-v5-2026-10-29.png",
+      "sha256": "e97f20b6adc0990a802c58694f80d7c1247c977668dc1fc7313a3cb4b4f7e12d",
+      "itemIds": [
+        "imp-38-nested-list-weight-sum"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/backtracking-phone-letter-combinations-buffer-v6-2026-10-29.png",
+      "logicalPath": "memory-room-previews/backtracking-phone-letter-combinations-buffer-v6-2026-10-29.png",
+      "sha256": "ed7fe0fdfe9b1b0a6181afd3244dc2dd3bfc9ef962b6bbf0471a2652312ee908",
+      "itemIds": [
+        "imp-36-letter-combinations-of-a-phone-number"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/backtracking-restore-ip-addresses-buffer-v6-2026-10-29.png",
+      "logicalPath": "memory-room-previews/backtracking-restore-ip-addresses-buffer-v6-2026-10-29.png",
+      "sha256": "6b02a38274d724a0cfe1b03cddef056cec9ab1d3b78e4bfb6f1e69b471eceecc",
+      "itemIds": [
+        "imp-40-restore-ip-addresses"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/backtracking-string-permutations-buffer-v5-2026-10-29.png",
+      "logicalPath": "memory-room-previews/backtracking-string-permutations-buffer-v5-2026-10-29.png",
+      "sha256": "7c4ac6cff142d20d65db81e32e6b450f7df67df29358bf6b44a7cb0500821bd9",
+      "itemIds": [
+        "imp-43-permutations"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/backtracking-strobogrammatic-number-ii-buffer-v6-2026-10-29.png",
+      "logicalPath": "memory-room-previews/backtracking-strobogrammatic-number-ii-buffer-v6-2026-10-29.png",
+      "sha256": "678afdbed02e256f4f3f2d3d00bcfbc84eec281827367d56bc7f194930057f21",
+      "itemIds": [
+        "imp-33-strobogrammatic-number-ii"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/backtracking-word-search-depth-v5-2026-10-29.png",
+      "logicalPath": "memory-room-previews/backtracking-word-search-depth-v5-2026-10-29.png",
+      "sha256": "8b0381f56a7f6cf23188b6d8d0f54f1ee78d189248b24544723e914bdc29c2f3",
+      "itemIds": [
+        "imp-44-word-search"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/binary-search-recursive-depth-v6-2026-10-29.png",
+      "logicalPath": "memory-room-previews/binary-search-recursive-depth-v6-2026-10-29.png",
+      "sha256": "31d3ec031bfb8d284dd49e9f75737970d8f378daa76e968f7bcac68140890470",
+      "itemIds": [
+        "binary-search-recursive"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/binary-tree-maximum-path-sum-everyday-v4-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/binary-tree-maximum-path-sum-everyday-v4-rug-2026-10-29.png",
+      "sha256": "f27f7f067748fb7ddc3a0c2cfa4ebe230511eb03de289df4f81b0d8f3651cb63",
+      "itemIds": [
+        "prep-trees-binary-tree-maximum-path-sum"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/busiest-servers-everyday-v4-2026-10-29.png",
+      "logicalPath": "memory-room-previews/busiest-servers-everyday-v4-2026-10-29.png",
+      "sha256": "0d40e5e50d0b54e186ccf14c73cbfede8f8b885060766bb7a7e205f8d0643085",
+      "itemIds": [
+        "prep-design-find-servers-that-handled-most-number-of-requests"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/clone-graph-everyday-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/clone-graph-everyday-v5-rug-2026-10-29.png",
+      "sha256": "5acba44f903673b8b23771151fc3317dba0a97ae80d3452b1b4bc0987017e872",
+      "itemIds": [
+        "imp-0-02-clone-graph"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/coin-change-everyday-v7-2026-10-29.png",
+      "logicalPath": "memory-room-previews/coin-change-everyday-v7-2026-10-29.png",
+      "sha256": "25bbb630a1369f25f56bdb45c7e42f65ad7f4cc408bdfc0bfcfccf4752fa7413",
+      "itemIds": [
+        "imp-59-coin-change"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/continuous-subarray-sum-eligible-set-second-solution-v1.png",
+      "logicalPath": "memory-room-previews/continuous-subarray-sum-eligible-set-second-solution-v1.png",
+      "sha256": "8d52f15978cdcba6be84a2cba0f299db21ac1f2d577185a626ad34796149bff3",
+      "itemIds": [
+        "prep-prefix-sum-continuous-subarray-sum"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/continuous-subarray-sum-everyday-v6-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/continuous-subarray-sum-everyday-v6-rug-2026-10-29.png",
+      "sha256": "4a24967a67cbb222dde31c30aecb70adfd439eb21ab89a2012273531a7ee805d",
+      "itemIds": [
+        "prep-prefix-sum-continuous-subarray-sum"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/continuous-subarray-sum-shared-cabinet-v1.png",
+      "logicalPath": "memory-room-previews/continuous-subarray-sum-shared-cabinet-v1.png",
+      "sha256": "cc2b2c85ffeebc4624ff9925ea79145003833ad009476bafd0e0be5f7b6862c4",
+      "itemIds": [
+        "prep-prefix-sum-continuous-subarray-sum"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/count-of-range-sum-everyday-depth-v4-2026-10-28.png",
+      "logicalPath": "memory-room-previews/count-of-range-sum-everyday-depth-v4-2026-10-28.png",
+      "sha256": "7b836cea13627014408f0312976058f802fee8a2d005781399c7ee0701d3f9e4",
+      "itemIds": [
+        "lc-327-count-of-range-sum"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/course-schedule-everyday-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/course-schedule-everyday-v5-rug-2026-10-29.png",
+      "sha256": "9c0e89ae98b46c9bd97f8561800522c09b5b77ba0b61c4c2eccfca74e9fbf4c9",
+      "itemIds": [
+        "course-schedule",
+        "imp-20-course-schedule"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/critical-connections-everyday-v4-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/critical-connections-everyday-v4-rug-2026-10-29.png",
+      "sha256": "eff8371cf993b50f4f6cafa7908cdb71d90b096710ba5a39012a41f1ffce9cbb",
+      "itemIds": [
+        "imp-25-critical-connections-in-a-network"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/database-customer-order-counts-depth-v4-2026-10-28.png",
+      "logicalPath": "memory-room-previews/database-customer-order-counts-depth-v4-2026-10-28.png",
+      "sha256": "4bc933b491c2fefee71c0250685d83e45140687959a1ea95845d94f473869224",
+      "itemIds": [
+        "prep-database-customer-order-counts"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/database-customers-above-average-spend-depth-v4-2026-10-28.png",
+      "logicalPath": "memory-room-previews/database-customers-above-average-spend-depth-v4-2026-10-28.png",
+      "sha256": "cf561dd544a721123175d6e00538a76c6d640d4f8f2388ffb751401b49b46ca4",
+      "itemIds": [
+        "prep-database-customers-above-average-spend"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/database-customers-without-orders-depth-v4-2026-10-28.png",
+      "logicalPath": "memory-room-previews/database-customers-without-orders-depth-v4-2026-10-28.png",
+      "sha256": "c7beebda2eb67fb7bbed662b940cb8ba487eda2f082a6bb143e93be9e54372ba",
+      "itemIds": [
+        "prep-database-customers-without-orders"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/database-duplicate-active-emails-depth-v4-2026-10-28.png",
+      "logicalPath": "memory-room-previews/database-duplicate-active-emails-depth-v4-2026-10-28.png",
+      "sha256": "7a604e3835bc53513cafa6c6cb2b8837d88160beead2919a0026ed344b176bfe",
+      "itemIds": [
+        "prep-database-duplicate-active-emails"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/database-employee-department-roster-depth-v4-2026-10-28.png",
+      "logicalPath": "memory-room-previews/database-employee-department-roster-depth-v4-2026-10-28.png",
+      "sha256": "336f567ff9e95642ded3d61e351670250b7331066b360ef2035f0e26bb128a03",
+      "itemIds": [
+        "prep-database-employee-department-roster"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/database-latest-order-per-customer-depth-v4-2026-10-28.png",
+      "logicalPath": "memory-room-previews/database-latest-order-per-customer-depth-v4-2026-10-28.png",
+      "sha256": "039d57f0be3303ea2d6721fc0013fc1d0550f8ae768646e47c852321f5b6a202",
+      "itemIds": [
+        "prep-database-latest-order-per-customer"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/database-managers-with-two-reports-depth-v4-2026-10-28.png",
+      "logicalPath": "memory-room-previews/database-managers-with-two-reports-depth-v4-2026-10-28.png",
+      "sha256": "cec9ff5fc1dfeb701411f76a2f0e79b07505926a408b7fa250ea313d5f4cf50b",
+      "itemIds": [
+        "prep-database-managers-with-two-reports"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/database-monthly-payment-totals-depth-v4-2026-10-28.png",
+      "logicalPath": "memory-room-previews/database-monthly-payment-totals-depth-v4-2026-10-28.png",
+      "sha256": "0dcd2ca87de3001fb214807673743ced6806d42ce4e2011b8f6854b0f0623fde",
+      "itemIds": [
+        "prep-database-monthly-payment-totals"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/database-reporting-hierarchy-depth-v4-2026-10-28.png",
+      "logicalPath": "memory-room-previews/database-reporting-hierarchy-depth-v4-2026-10-28.png",
+      "sha256": "58f7fc8041b28e806169f2067fe18745b689f85fa99ea745632360b1f86dc9f8",
+      "itemIds": [
+        "prep-database-reporting-hierarchy-depth"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/database-second-highest-distinct-salary-depth-v4-2026-10-28.png",
+      "logicalPath": "memory-room-previews/database-second-highest-distinct-salary-depth-v4-2026-10-28.png",
+      "sha256": "281bde4e7153b6758c3a475c240034fb5f4835dfa0e8a99ed9ca77b73fb9dbae",
+      "itemIds": [
+        "prep-database-second-highest-distinct-salary"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/design-amount-new-area-painted-depth-v4-2026-10-29.png",
+      "logicalPath": "memory-room-previews/design-amount-new-area-painted-depth-v4-2026-10-29.png",
+      "sha256": "1dae28342611842f857bf128365c9109260c849ad6498eaffa5e5e829630ac1e",
+      "itemIds": [
+        "prep-design-amount-of-new-area-painted-each-day"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/design-detect-squares-depth-v4-wide-2026-10-29.png",
+      "logicalPath": "memory-room-previews/design-detect-squares-depth-v4-wide-2026-10-29.png",
+      "sha256": "fdb2fa5620464ebadacef71e4cd2e2eb74fe5779df9ebb03327b6ffacf7f1ac5",
+      "itemIds": [
+        "prep-design-detect-squares"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/design-dictionary-spell-depth-v6-2026-10-29.png",
+      "logicalPath": "memory-room-previews/design-dictionary-spell-depth-v6-2026-10-29.png",
+      "sha256": "54dc5de8c90fefb3cd245647cadfdf18d96b0d5029cacb65e241628fc48b0d85",
+      "itemIds": [
+        "prep-design-dictionary-and-spell"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/design-exclusive-time-depth-v5-2026-10-29.png",
+      "logicalPath": "memory-room-previews/design-exclusive-time-depth-v5-2026-10-29.png",
+      "sha256": "2473293be159a107c9ddc21ae8e9d217e7f5d149a0ef401c7b333e155a36dac7",
+      "itemIds": [
+        "prep-design-exclusive-time-of-functions"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/design-expression-tree-depth-v5-2026-10-29.png",
+      "logicalPath": "memory-room-previews/design-expression-tree-depth-v5-2026-10-29.png",
+      "sha256": "95ea392b35faf0fecc0f9aa649449c2d8af6fa4cc49ed54655b35e24b8ae4e40",
+      "itemIds": [
+        "prep-design-design-an-expression-tree-with-evaluate-function"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/design-guess-the-word-depth-v5-2026-10-29.png",
+      "logicalPath": "memory-room-previews/design-guess-the-word-depth-v5-2026-10-29.png",
+      "sha256": "27e791cfa960c9c8e490d47534597f23c4a3c01920c7fe5a4bb8e064e956fd0d",
+      "itemIds": [
+        "prep-design-guess-the-word"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/design-in-memory-file-system-depth-v7-2026-10-29.png",
+      "logicalPath": "memory-room-previews/design-in-memory-file-system-depth-v7-2026-10-29.png",
+      "sha256": "0b22122d3bfc750cb53951184cb5e443e5b4b599e92f4bf27cf53061da3419b2",
+      "itemIds": [
+        "prep-design-design-in-memory-file-system"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/design-insert-delete-getrandom-o1-depth-v5-2026-10-29.png",
+      "logicalPath": "memory-room-previews/design-insert-delete-getrandom-o1-depth-v5-2026-10-29.png",
+      "sha256": "019e421130fdc5d8c755990d84ae477d5953c3e5770d77ac9b14e40c1d1b40b9",
+      "itemIds": [
+        "prep-design-insert-delete-getrandom-o1"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/design-load-balancer-depth-v5-2026-10-29.png",
+      "logicalPath": "memory-room-previews/design-load-balancer-depth-v5-2026-10-29.png",
+      "sha256": "f3e0d67c2c3c478134a270bce606883aade878b4029acce24b0170bb05309049",
+      "itemIds": [
+        "prep-design-load-balancer"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/design-log-analyzer-depth-v5-2026-10-29.png",
+      "logicalPath": "memory-room-previews/design-log-analyzer-depth-v5-2026-10-29.png",
+      "sha256": "3f68521bb2ea24b0af8238f8aa85e6062e2c5d619d7b43aeed1a24faa9b646e7",
+      "itemIds": [
+        "prep-design-log-analyzer"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/design-logger-rate-limiter-depth-v5-2026-10-29.png",
+      "logicalPath": "memory-room-previews/design-logger-rate-limiter-depth-v5-2026-10-29.png",
+      "sha256": "08e93687aa830a0ea914b009da3e2898a1efb5d87ca513ed512013edb55bc179",
+      "itemIds": [
+        "prep-design-logger-rate-limiter"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/design-lru-cache-depth-v6-2026-10-29.png",
+      "logicalPath": "memory-room-previews/design-lru-cache-depth-v6-2026-10-29.png",
+      "sha256": "18a02724a84582cc58cae231d371aca026dc50d2d8e6e6bff2fb14243459b78a",
+      "itemIds": [
+        "lru-cache-core",
+        "prep-design-lru-cache"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/design-my-calendar-i-depth-v5-2026-10-29.png",
+      "logicalPath": "memory-room-previews/design-my-calendar-i-depth-v5-2026-10-29.png",
+      "sha256": "b7d5010d9e0f16e56f92eba49e751553055de2f05acb1148a4b694de7592b283",
+      "itemIds": [
+        "prep-design-my-calendar-i"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/design-parking-system-depth-v5-2026-10-29.png",
+      "logicalPath": "memory-room-previews/design-parking-system-depth-v5-2026-10-29.png",
+      "sha256": "7477f126dc9af414ccad756e3de794dd6e2de0c1f8144b397b17121be1b03b9b",
+      "itemIds": [
+        "prep-design-design-parking-system"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/design-phone-directory-depth-v6-2026-10-29.png",
+      "logicalPath": "memory-room-previews/design-phone-directory-depth-v6-2026-10-29.png",
+      "sha256": "727063f3429ed94cd190af3e99c50a51599d2abd69e2f087ca153e5fd87c262e",
+      "itemIds": [
+        "prep-design-phone-directory"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/design-random-pick-index-depth-v6-2026-10-29.png",
+      "logicalPath": "memory-room-previews/design-random-pick-index-depth-v6-2026-10-29.png",
+      "sha256": "f9354ec1b52dcab38478e04776688de55ff5585160bf4cc671765e3338bee9a4",
+      "itemIds": [
+        "prep-design-random-pick-index"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/design-random-pick-with-weight-depth-v4-2026-10-29.png",
+      "logicalPath": "memory-room-previews/design-random-pick-with-weight-depth-v4-2026-10-29.png",
+      "sha256": "db272528568911ccfd64c16c170d4afc2c4d4c25f686de864768d248237d66f1",
+      "itemIds": [
+        "prep-design-random-pick-with-weight"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/design-range-module-depth-v4-2026-10-29.png",
+      "logicalPath": "memory-room-previews/design-range-module-depth-v4-2026-10-29.png",
+      "sha256": "8d0e3e09f07b9acbb421e6f7309af2bb5e49d1745ce3dd31025a73a5f2554016",
+      "itemIds": [
+        "prep-design-range-module"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/design-read4-ii-depth-v5-2026-10-29.png",
+      "logicalPath": "memory-room-previews/design-read4-ii-depth-v5-2026-10-29.png",
+      "sha256": "07475805b95abbaa6a606f333ffe43f9cf532a6db12739d42f7508ee7c940622",
+      "itemIds": [
+        "prep-design-read-n-characters-given-read4-ii-call-multiple-times"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/design-rle-iterator-depth-v5-2026-10-29.png",
+      "logicalPath": "memory-room-previews/design-rle-iterator-depth-v5-2026-10-29.png",
+      "sha256": "7fd035373d8a50db8320e6ac896713518c031acc52291621ea1e9204bfdfde93",
+      "itemIds": [
+        "prep-design-rle-iterator"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/design-snapshot-array-depth-v4-2026-10-29.png",
+      "logicalPath": "memory-room-previews/design-snapshot-array-depth-v4-2026-10-29.png",
+      "sha256": "a3493046f50e9ee30c172b8d5dfc281abaa1191d68ce43e989029eb906467cd9",
+      "itemIds": [
+        "prep-design-snapshot-array"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/design-sparse-dot-product-depth-v4-2026-10-29.png",
+      "logicalPath": "memory-room-previews/design-sparse-dot-product-depth-v4-2026-10-29.png",
+      "sha256": "2e2d1c64250a01ec1747f3cd7e2c7112bf0720d46f1d2df5a575dd020ff82024",
+      "itemIds": [
+        "prep-design-dot-product-of-two-sparse-vectors"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/design-stock-price-fluctuation-depth-v4-2026-10-29.png",
+      "logicalPath": "memory-room-previews/design-stock-price-fluctuation-depth-v4-2026-10-29.png",
+      "sha256": "244e27b232a4bc4c291918b4cc033160cc82f3a208ea5fc441354473116430ee",
+      "itemIds": [
+        "prep-design-stock-price-fluctuation"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/design-tic-tac-toe-depth-v5-2026-10-29.png",
+      "logicalPath": "memory-room-previews/design-tic-tac-toe-depth-v5-2026-10-29.png",
+      "sha256": "e70963a4aef419ff1b8785133a82578d9478e3c9104daa46734705c8a7ef023e",
+      "itemIds": [
+        "prep-design-design-tic-tac-toe"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/design-tiny-url-depth-v5-2026-10-29.png",
+      "logicalPath": "memory-room-previews/design-tiny-url-depth-v5-2026-10-29.png",
+      "sha256": "c429dec9dbddcf707adc53bf45f97bacf53d111255fac4ba7aa7b886c045d7de",
+      "itemIds": [
+        "prep-design-tiny-url"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/design-version-control-snapshot-depth-v6-2026-10-29.png",
+      "logicalPath": "memory-room-previews/design-version-control-snapshot-depth-v6-2026-10-29.png",
+      "sha256": "3f3631758a754e1821180fe20944e090451fa1c553ca88cc48cfabb02ca9207a",
+      "itemIds": [
+        "prep-design-version-control-snapshot"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/dijkstra-everyday-v4-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/dijkstra-everyday-v4-rug-2026-10-29.png",
+      "sha256": "5d85b673f282af5b16ec1a5f3b486420b4729ffe06ffa2f3ae154d91c8763ca9",
+      "itemIds": [
+        "dijkstra",
+        "imp-6-find-shortest-path-with-dijkstra-s"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/distinct-subsequences-buffer-v6-2026-10-29.png",
+      "logicalPath": "memory-room-previews/distinct-subsequences-buffer-v6-2026-10-29.png",
+      "sha256": "bd5d7c8d62e302f4e0ba66c890c0d9f32a3520e32daca7494d91697d047de6fc",
+      "itemIds": [
+        "imp-76-distinct-subsequences"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/dp-attendance-record-ii-depth-v6-2026-10-29.png",
+      "logicalPath": "memory-room-previews/dp-attendance-record-ii-depth-v6-2026-10-29.png",
+      "sha256": "6618f0267bab94a6adf476af6321460f02b86b8e3fd73fb6a9b8c5b2e8baf04a",
+      "itemIds": [
+        "imp-84-student-attendance-record-ii"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/dp-balanced-string-deletions-depth-v6-buffer-2026-10-29.png",
+      "logicalPath": "memory-room-previews/dp-balanced-string-deletions-depth-v6-buffer-2026-10-29.png",
+      "sha256": "086b177e967c4dc063430512bd498174282c431dc549484b99d05bebce7994a0",
+      "itemIds": [
+        "imp-75-minimum-deletions-to-make-string-balanced"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/dp-bookcase-shelves-depth-v5-2026-10-29.png",
+      "logicalPath": "memory-room-previews/dp-bookcase-shelves-depth-v5-2026-10-29.png",
+      "sha256": "08e33830a834af67644472fe635ce745a670ada65fafcf3177a6ddac32c2b7bb",
+      "itemIds": [
+        "imp-62-filling-bookcase-shelves"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/dp-climbing-stairs-depth-v6-2026-10-29.png",
+      "logicalPath": "memory-room-previews/dp-climbing-stairs-depth-v6-2026-10-29.png",
+      "sha256": "d7092d4d459c1ae77e7025d01fb14a0f36b62f5b7763e658301858ab222ee73c",
+      "itemIds": [
+        "climbing-stairs",
+        "imp-58-climbing-stairs"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/dp-coin-change-ii-depth-v5-2026-10-29.png",
+      "logicalPath": "memory-room-previews/dp-coin-change-ii-depth-v5-2026-10-29.png",
+      "sha256": "aa2556018382d744fa0737fde70c910e29bd915406cc285b9a548239f3c35d99",
+      "itemIds": [
+        "imp-60-coin-change-ii"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/dp-decode-ways-buffer-destiny-v7-2026-10-29.png",
+      "logicalPath": "memory-room-previews/dp-decode-ways-buffer-destiny-v7-2026-10-29.png",
+      "sha256": "587787e843982a3a7c5641e93a887dcbed9dd9375e3d6a1590fa1eadc1af664b",
+      "itemIds": [
+        "imp-78-decode-ways"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/dp-encoded-strings-buffer-v7-2026-10-29.png",
+      "logicalPath": "memory-room-previews/dp-encoded-strings-buffer-v7-2026-10-29.png",
+      "sha256": "54cd49b50170021d326c608beb1e1db742909011d598da59d6699009a09427da",
+      "itemIds": [
+        "imp-57-check-if-an-original-string-exists-given-two-enc"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/dp-knapsack-depth-v5-2026-10-29.png",
+      "logicalPath": "memory-room-previews/dp-knapsack-depth-v5-2026-10-29.png",
+      "sha256": "f773c7cc1f36628ef200aec2ef882f2f13af91028b0cef45a0ba035e3c1914c6",
+      "itemIds": [
+        "imp-63-0-1-knapsack"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/dp-longest-common-subsequence-depth-v7-2026-10-29.png",
+      "logicalPath": "memory-room-previews/dp-longest-common-subsequence-depth-v7-2026-10-29.png",
+      "sha256": "76245361d49ded74ca12b9b4cd333c63b8b67af341d401500b132b341cd6d3bb",
+      "itemIds": [
+        "imp-65-longest-common-subsequence"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/dp-longest-increasing-subsequence-depth-v5-2026-10-29.png",
+      "logicalPath": "memory-room-previews/dp-longest-increasing-subsequence-depth-v5-2026-10-29.png",
+      "sha256": "a863685a15b29bc715ff697c0977bf354d2995a74ce75763d5c57358bbc2a9c8",
+      "itemIds": [
+        "imp-66-longest-increasing-subsequence"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/dp-longest-palindromic-subsequence-depth-v5-2026-10-29.png",
+      "logicalPath": "memory-room-previews/dp-longest-palindromic-subsequence-depth-v5-2026-10-29.png",
+      "sha256": "079cd0613e033c9c69351ab4f816ca1c4dfca9b631f08ac653ec92d1984eefdc",
+      "itemIds": [
+        "imp-67-longest-palindromic-subsequence"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/dp-longest-string-chain-depth-v6-buffer-2026-10-29.png",
+      "logicalPath": "memory-room-previews/dp-longest-string-chain-depth-v6-buffer-2026-10-29.png",
+      "sha256": "c70e65f4dc3defc869a984d2f1cd373afee36bd2a2ab99d0404b223d616a4c02",
+      "itemIds": [
+        "imp-68-longest-string-chain"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/dp-longest-valid-parentheses-buffer-v6-2026-10-29.png",
+      "logicalPath": "memory-room-previews/dp-longest-valid-parentheses-buffer-v6-2026-10-29.png",
+      "sha256": "dfae82447acd2323de7095f7f8738a57945f4e30b96a558569f86b0bd32cb6e0",
+      "itemIds": [
+        "imp-69-longest-valid-parentheses"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/dp-maximal-square-depth-v5-2026-10-29.png",
+      "logicalPath": "memory-room-previews/dp-maximal-square-depth-v5-2026-10-29.png",
+      "sha256": "3838f7d0cbbe1059ac5c0fd2bd8dab160d1a6371bd5fbb2d175ce43a74c5818d",
+      "itemIds": [
+        "imp-71-maximal-square"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/dp-maximum-and-sum-depth-v6-2026-10-29.png",
+      "logicalPath": "memory-room-previews/dp-maximum-and-sum-depth-v6-2026-10-29.png",
+      "sha256": "41a7874f0bca5208d556075a00aecb74d81982c2018dc8c507820beaff80e8b5",
+      "itemIds": [
+        "imp-72-maximum-and-sum-of-array"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/dp-maximum-points-cost-depth-v5-2026-10-29.png",
+      "logicalPath": "memory-room-previews/dp-maximum-points-cost-depth-v5-2026-10-29.png",
+      "sha256": "f58b09f0284f1ed1f435fad9c2ebf2b17db0adea5ee247331a91a9f5613030cf",
+      "itemIds": [
+        "imp-73-maximum-number-of-points-with-cost"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/dp-minimum-path-sum-depth-v5-2026-10-29.png",
+      "logicalPath": "memory-room-previews/dp-minimum-path-sum-depth-v5-2026-10-29.png",
+      "sha256": "1b8f0188697d8e07db949953ecbc3236417c0a220c85c74848ac402945ec5999",
+      "itemIds": [
+        "imp-74-minimum-path-sum"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/dp-perfect-squares-depth-v6-2026-10-29.png",
+      "logicalPath": "memory-room-previews/dp-perfect-squares-depth-v6-2026-10-29.png",
+      "sha256": "4cbd7c94ed96a6831e9f8a183c331ba0fba2089c6e1c37903a24aaddfee379f7",
+      "itemIds": [
+        "imp-64-perfect-squares"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/dp-race-car-depth-v7-2026-10-29.png",
+      "logicalPath": "memory-room-previews/dp-race-car-depth-v7-2026-10-29.png",
+      "sha256": "238daf9f5468904ee365594fe74a6f6af8692ce94cc0c901445081bbd5fed091",
+      "itemIds": [
+        "imp-80-race-car"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/dp-range-sum-2d-depth-v4-2026-10-29.png",
+      "logicalPath": "memory-room-previews/dp-range-sum-2d-depth-v4-2026-10-29.png",
+      "sha256": "5359b29d8bed56e2e7c02bc400b8ddef031192b254278a132b62aa0372e0ca17",
+      "itemIds": [
+        "imp-81-range-sum-query-2d-immutable"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/dp-sentence-screen-fitting-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/dp-sentence-screen-fitting-depth-v5-rug-2026-10-29.png",
+      "sha256": "8c47658d313f247ab2b43113238137523d3a8760b031f01fb1e89a4c460064f9",
+      "itemIds": [
+        "imp-83-sentence-screen-fitting"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/dp-unique-paths-depth-v5-2026-10-29.png",
+      "logicalPath": "memory-room-previews/dp-unique-paths-depth-v5-2026-10-29.png",
+      "sha256": "f28320da926fbbfcddcf4100bfd319669dcb5a905c9fe3b860b5fac78cfff812",
+      "itemIds": [
+        "imp-77-unique-paths"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/draw-skyline-everyday-v4-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/draw-skyline-everyday-v4-rug-2026-10-29.png",
+      "sha256": "d7538a7cbad19f5a91c5df7dc32374469a27ebddc8e54abf681d1b974e3e5d3e",
+      "itemIds": [
+        "prep-intervals-draw-skyline"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/earliest-moment-friends-everyday-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/earliest-moment-friends-everyday-v5-rug-2026-10-29.png",
+      "sha256": "d874d9616016d11d3643d22b05cf73e212f9b58b121a580d56943045c44b1c08",
+      "itemIds": [
+        "imp-14-the-earliest-moment-when-everyone-become-friends"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/edit-distance-everyday-v6-buffer-2026-10-29.png",
+      "logicalPath": "memory-room-previews/edit-distance-everyday-v6-buffer-2026-10-29.png",
+      "sha256": "770111ade4c1f8445363b5310e4fe5f591ebf8d4c0f6363ce352f185bd54e80e",
+      "itemIds": [
+        "edit-distance",
+        "imp-61-edit-distance"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/free-binary-search-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/free-binary-search-depth-v5-rug-2026-10-29.png",
+      "sha256": "f22c5c1bcfaafea35ca48ee2568de45a4ae91b90a813e505d316c00ddd0e03ab",
+      "itemIds": [
+        "binary-search"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/free-department-salaries-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/free-department-salaries-depth-v5-rug-2026-10-29.png",
+      "sha256": "f4ee3d96432547493e4a7ad3a7f650408395a8baa199a2927ddee8bd7ad1d23a",
+      "itemIds": [
+        "department-salaries-core",
+        "prep-database-department-top-three-salaries"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/free-file-line-iterator-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/free-file-line-iterator-depth-v5-rug-2026-10-29.png",
+      "sha256": "760bc3a09ffaeec0fabd250683dd31109c9acac0ac07a4557004867bc47ee4b3",
+      "itemIds": [
+        "file-line-iterator-core",
+        "prep-streams-io-file-line-iterator"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/free-frequency-counts-depth-v4-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/free-frequency-counts-depth-v4-rug-2026-10-29.png",
+      "sha256": "f08a5a59f6228cd185a5c8b5dd597ddd603b2634e00015a8b373fcc428411c86",
+      "itemIds": [
+        "frequency-counts-core",
+        "prep-hash-maps-get-all-element-counts"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/free-heap-operations-depth-v4-2026-10-29.png",
+      "logicalPath": "memory-room-previews/free-heap-operations-depth-v4-2026-10-29.png",
+      "sha256": "e3977c39431b5d1a1287d91c4543847a68113c2e4bda74bc2e0fd569967eedf0",
+      "itemIds": [
+        "heap-operations"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/free-interval-scheduling-depth-v5-2026-10-29.png",
+      "logicalPath": "memory-room-previews/free-interval-scheduling-depth-v5-2026-10-29.png",
+      "sha256": "240ff64e1a617e12583f4979f663e5ee4ea689a2698ddbd01f8c45e4138bf644",
+      "itemIds": [
+        "interval-scheduling"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/free-merge-intervals-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/free-merge-intervals-depth-v5-rug-2026-10-29.png",
+      "sha256": "bb4f8f1e284511837ecfc8267d3b063be7e4c3d1ed53c0ec119cbc7a86fb4a5d",
+      "itemIds": [
+        "merge-intervals-core",
+        "prep-intervals-merge-intervals"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/free-number-of-islands-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/free-number-of-islands-depth-v5-rug-2026-10-29.png",
+      "sha256": "e2fd7f5db7f47b33eb971bf3e4b1f008ce14f15dcd687ec79c69bd3071cf7bee",
+      "itemIds": [
+        "imp-24-number-of-islands",
+        "number-of-islands"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/free-powx-n-depth-v4-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/free-powx-n-depth-v4-rug-2026-10-29.png",
+      "sha256": "be60634c2b02a359ebe96cbe6bda9ea6e0acb0c78c4f2571c47d8c7375f93430",
+      "itemIds": [
+        "powx-n-core",
+        "prep-math-powx-n"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/free-reverse-linked-list-depth-v4-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/free-reverse-linked-list-depth-v4-rug-2026-10-29.png",
+      "sha256": "ea1f2914025c5d6340880c56cbba8bd4cae92c5ac32bdc4882a01281f5935fd0",
+      "itemIds": [
+        "prep-linked-lists-reverse-linked-list",
+        "reverse-linked-list"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/free-sorted-matrix-search-leo-v7-rug-2026-11-04.png",
+      "logicalPath": "memory-room-previews/free-sorted-matrix-search-leo-v7-rug-2026-11-04.png",
+      "sha256": "1041c3bf5c15e23ff1d023bfb2e0918a3426652e48deb4db70bc5ddbc22fdef4",
+      "itemIds": [
+        "prep-matrices-search-in-sorted-matrix",
+        "sorted-matrix-search-core"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/free-subsets-depth-v4-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/free-subsets-depth-v4-rug-2026-10-29.png",
+      "sha256": "8924026d0f6b034cd905bb9e9f61ffa87d1ff6d43d7bd894555f0d7d599fe77a",
+      "itemIds": [
+        "imp-26-subsets",
+        "subsets"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/free-three-sum-depth-v6-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/free-three-sum-depth-v6-rug-2026-10-29.png",
+      "sha256": "f88c5cb45f1b409e9b06127546158af4dd7be8f3ac0e81cf95ea30faa51b80e5",
+      "itemIds": [
+        "prep-sorting-3sum",
+        "three-sum-core"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/free-three-sum-solution-2-v1-2026-11-01.png",
+      "logicalPath": "memory-room-previews/free-three-sum-solution-2-v1-2026-11-01.png",
+      "sha256": "10e143a46f5a0ecede5035610dc4ceca9bd22643f84ba5a819c375523d7ba6ec",
+      "itemIds": [
+        "prep-sorting-3sum",
+        "three-sum-core"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/free-tree-traversals-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/free-tree-traversals-depth-v5-rug-2026-10-29.png",
+      "sha256": "077c25c6e545739b23dbb5f25d5d4e050a5a0a86385d5944d21debf82137e6a5",
+      "itemIds": [
+        "tree-traversals"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/free-trie-methods-depth-v4-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/free-trie-methods-depth-v4-rug-2026-10-29.png",
+      "sha256": "78a8c02cb9daf2772b4e2bd403abef9e3385e39b04a8bd20a12ca07db5b5f223",
+      "itemIds": [
+        "prep-tries-implement-trie-methods",
+        "trie",
+        "trie-methods-core"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/free-valid-palindrome-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/free-valid-palindrome-depth-v5-rug-2026-10-29.png",
+      "sha256": "e9520c921127b5e556beb214f869e630c299f3ff8684cf02e1269f322fa14fa6",
+      "itemIds": [
+        "prep-strings-is-palindrome",
+        "valid-palindrome-core"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/free-validate-parentheses-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/free-validate-parentheses-depth-v5-rug-2026-10-29.png",
+      "sha256": "679ea1f8a0a1761b3aa9440e88496315cadb9f01ac6797a2a5ac403e93ae5c6e",
+      "itemIds": [
+        "prep-stacks-queues-validate-parentheses",
+        "validate-parentheses-core"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/frequency-table-shared-cabinet-v1.png",
+      "logicalPath": "memory-room-previews/frequency-table-shared-cabinet-v1.png",
+      "sha256": "0f28c86c10031f87a4bba577036cb5f64b28ffe2156e4458e36b26f9c0d53e47",
+      "itemIds": [
+        "frequency-counts-core",
+        "prep-hash-maps-get-all-element-counts"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/frequency-table-sorted-run-second-solution-v1.png",
+      "logicalPath": "memory-room-previews/frequency-table-sorted-run-second-solution-v1.png",
+      "sha256": "90d7a14c3418357566d104f1b69e972d6d64d0d693025bb19cedd4a978d4b05d",
+      "itemIds": [
+        "frequency-counts-core",
+        "prep-hash-maps-get-all-element-counts"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/graph-bfs-shortest-reach-depth-v4-2026-10-28.png",
+      "logicalPath": "memory-room-previews/graph-bfs-shortest-reach-depth-v4-2026-10-28.png",
+      "sha256": "bd37866b15a26339fccdc00c8272236fb06fa2a4136c66efd7c78190c4d24b53",
+      "itemIds": [
+        "imp-0-01-bfs-shortest-reach"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/graph-detect-cycle-depth-v6-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/graph-detect-cycle-depth-v6-rug-2026-10-29.png",
+      "sha256": "e96dfa784b46841c54087c1055697058ee8069a594906e58e54e7ee250717a9f",
+      "itemIds": [
+        "imp-23-detect-cycle"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/graph-detonate-bombs-depth-v4-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/graph-detonate-bombs-depth-v4-rug-2026-10-29.png",
+      "sha256": "28e33a2d7da163a061907d453908ea2277d75ace8ccd65b7a186cd6c34512d74",
+      "itemIds": [
+        "imp-16-detonate-the-maximum-bombs"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/graph-find-degree-of-vertex-depth-v4-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/graph-find-degree-of-vertex-depth-v4-rug-2026-10-29.png",
+      "sha256": "fee05acef7498495967c21020659dea2ad448f2703a0e71b8fcf6a4db8b80cc7",
+      "itemIds": [
+        "imp-22-find-degree-of-vertex"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/graph-find-shortest-path-with-bfs-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/graph-find-shortest-path-with-bfs-depth-v5-rug-2026-10-29.png",
+      "sha256": "366b6ae2a733c7d7770aa2bc3615dd883b1d6cdfd19eeb139c728e8d94461ea4",
+      "itemIds": [
+        "imp-0-03-find-shortest-path-with-bfs"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/graph-floyd-city-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/graph-floyd-city-depth-v5-rug-2026-10-29.png",
+      "sha256": "39c68e96ebcbca0f3de165503608682918a72147702efa5ef69237385c1d10e6",
+      "itemIds": [
+        "imp-4-floyd-city-of-blinding-lights"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/graph-has-path-from-source-to-destination-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/graph-has-path-from-source-to-destination-depth-v5-rug-2026-10-29.png",
+      "sha256": "ae2522296e3ef753abb490a51b913c8fd505e3879a0954efa60f8e0d9e667d2b",
+      "itemIds": [
+        "imp-0-05-has-path-from-source-to-destination"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/graph-maximal-network-rank-depth-v4-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/graph-maximal-network-rank-depth-v4-rug-2026-10-29.png",
+      "sha256": "3db1ed6fa12b167d93549331ba57d6abae71bf7c14406655a35d2b43a891d59a",
+      "itemIds": [
+        "imp-17-maximal-network-rank"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/graph-maximum-score-node-sequence-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/graph-maximum-score-node-sequence-depth-v5-rug-2026-10-29.png",
+      "sha256": "9ba28607984cff0c32577b5cbce74033897011624fceec4f8a08ae8bfa37ae9b",
+      "itemIds": [
+        "imp-19-maximum-score-of-a-node-sequence"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/graph-merging-communities-depth-v4-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/graph-merging-communities-depth-v4-rug-2026-10-29.png",
+      "sha256": "7c387a4cb2cf85558aba9defb317759c4b2d12a4710066bc5f8f9c3f930e1e92",
+      "itemIds": [
+        "imp-8-merging-communities"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/graph-print-all-paths-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/graph-print-all-paths-depth-v5-rug-2026-10-29.png",
+      "sha256": "ffe88e4ab3074e45e488ab2a08e838cf168f51651dd1a6aa399045f149c41cdb",
+      "itemIds": [
+        "imp-0-06-print-all-paths-from-source-to-destination"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/graph-remove-duplicate-contacts-depth-v4-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/graph-remove-duplicate-contacts-depth-v4-rug-2026-10-29.png",
+      "sha256": "0ef90d768a686b76d60ae13c8a2000aab21f1cf763a72e64444969971bdd9ca7",
+      "itemIds": [
+        "prep-hash-maps-remove-duplicate-contacts"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/graph-remove-invalid-parentheses-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/graph-remove-invalid-parentheses-depth-v5-rug-2026-10-29.png",
+      "sha256": "598f6b2ebdf54ad28e19c9673e781c04f9a9f01495e7df8ec3616111adf24c93",
+      "itemIds": [
+        "imp-3-remove-invalid-parentheses"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/graph-subset-component-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/graph-subset-component-depth-v5-rug-2026-10-29.png",
+      "sha256": "fa71e93667cee42f4fbf3ca21c0af9729c7294516687902e5c98ce06e18487e2",
+      "itemIds": [
+        "imp-1-subset-component"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/graph-traversal-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/graph-traversal-depth-v5-rug-2026-10-29.png",
+      "sha256": "966ac2a418e61c773ebbd81882e51c667c8042b88c852bd98e95248fe00ac03d",
+      "itemIds": [
+        "imp-0-04-graph-traversal"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/hash-maps-cap-sum-x-depth-v6-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/hash-maps-cap-sum-x-depth-v6-rug-2026-10-29.png",
+      "sha256": "3c7d6e3d48a7c671bfff34affef6354b786e93c20610d865e2bb4a31dd94335a",
+      "itemIds": [
+        "prep-hash-maps-find-x-to-make-array-sum-to-k"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/hash-maps-k-closest-center-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/hash-maps-k-closest-center-depth-v5-rug-2026-10-29.png",
+      "sha256": "a7e0c811b938b290311c7cc41eea3c09efef7adcb33f8609c3a5f19b7cc50903",
+      "itemIds": [
+        "prep-hash-maps-find-k-closest-to-center"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/hash-maps-kth-largest-last-pivot-depth-v1-2026-10-29.png",
+      "logicalPath": "memory-room-previews/hash-maps-kth-largest-last-pivot-depth-v1-2026-10-29.png",
+      "sha256": "174bc494400e1b4e945a3780a4bdfd5a74005e2b7126b348cc29dc83300909b0",
+      "itemIds": [
+        "prep-hash-maps-find-kth-largest"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/hash-maps-object-as-key-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/hash-maps-object-as-key-depth-v5-rug-2026-10-29.png",
+      "sha256": "c97799281a318fc15308fb1392687a68a481053f9f363785eb6f53c413ba3ef7",
+      "itemIds": [
+        "prep-hash-maps-object-as-key"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/hash-maps-peak-population-year-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/hash-maps-peak-population-year-depth-v5-rug-2026-10-29.png",
+      "sha256": "ba35281e156b2367779dc63c50b922a0039b3e0298c66ed97c3220c1c7919765",
+      "itemIds": [
+        "prep-hash-maps-find-year-with-most-population"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/hash-maps-popular-cost-books-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/hash-maps-popular-cost-books-depth-v5-rug-2026-10-29.png",
+      "sha256": "05ddccc6a8657ebb79549205b3fbeac5dbe16aecfad8fe71e23c4389c783007d",
+      "itemIds": [
+        "prep-hash-maps-find-most-popular-cost-books"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/hash-maps-sort-pairs-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/hash-maps-sort-pairs-depth-v5-rug-2026-10-29.png",
+      "sha256": "4968ab7fd1a4677e436465c86e21eaaa0247c3508549e061102d3cb99f73464e",
+      "itemIds": [
+        "prep-hash-maps-sort-pairs"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/hash-maps-top-k-frequent-depth-v6-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/hash-maps-top-k-frequent-depth-v6-rug-2026-10-29.png",
+      "sha256": "f7033dd35ed58414479f99fefc81bf2d968f83b821cdcd0a9db2993e85a27a64",
+      "itemIds": [
+        "prep-hash-maps-find-top-k-frequent-elements",
+        "prep-sorting-top-k-frequent-elements"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/hash-maps-top-k-tweet-window-depth-v6-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/hash-maps-top-k-tweet-window-depth-v6-rug-2026-10-29.png",
+      "sha256": "7c12a1c1adff02d7fad1174d4acb5b18a174b47c9b4b8dd312418b2ce9082891",
+      "itemIds": [
+        "prep-hash-maps-find-top-k-tweet-words-in-last"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/histogram-max-rectangle-everyday-v7-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/histogram-max-rectangle-everyday-v7-rug-2026-10-29.png",
+      "sha256": "180eb80b9eb8380b4a21d577a62138b3d175d0de1cf2dafd5a2e341431f71181",
+      "itemIds": [
+        "prep-arrays-max-rectangle-in-histogram"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/imp-find-peak-element-depth-v4-2026-10-29.png",
+      "logicalPath": "memory-room-previews/imp-find-peak-element-depth-v4-2026-10-29.png",
+      "sha256": "6024b7d82ccfce1df694c5ba811182290957f10641478b19e837d8dbd72da8ff",
+      "itemIds": [
+        "imp-54-find-peak-element"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/imp-find-right-interval-depth-v4-2026-10-29.png",
+      "logicalPath": "memory-room-previews/imp-find-right-interval-depth-v4-2026-10-29.png",
+      "sha256": "87bfef6bb9292a68b57ec7561b8da12d5e0c515858ff65f1b7b887944e14bc47",
+      "itemIds": [
+        "imp-50-find-right-interval"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/imp-first-last-position-depth-v5-2026-10-29.png",
+      "logicalPath": "memory-room-previews/imp-first-last-position-depth-v5-2026-10-29.png",
+      "sha256": "219e9787d395b03388500a1636d8b3fcca5e726ff0ec1383fd192bb2bc766b46",
+      "itemIds": [
+        "imp-53-find-first-and-last-position-of-element-in-sorte"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/imp-is-graph-bipartite-depth-v4-2026-10-28.png",
+      "logicalPath": "memory-room-previews/imp-is-graph-bipartite-depth-v4-2026-10-28.png",
+      "sha256": "facf5dc2c8209271835b7d6c285e5eaa41c2ecfc428fc82bf76c12e5a7c02bb1",
+      "itemIds": [
+        "imp-7-is-graph-bipartite"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/imp-kth-largest-quickselect-depth-v5-2026-10-29.png",
+      "logicalPath": "memory-room-previews/imp-kth-largest-quickselect-depth-v5-2026-10-29.png",
+      "sha256": "ac4942922b652d2b3839aadeca47cebe5a1b41201ec66dc1788a62d413d46040",
+      "itemIds": [
+        "imp-49-kth-largest-element-in-an-array"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/imp-leftmost-column-with-one-depth-v4-2026-10-29.png",
+      "logicalPath": "memory-room-previews/imp-leftmost-column-with-one-depth-v4-2026-10-29.png",
+      "sha256": "6f854fb31bb17a4fee10fb40073a9fdc5430b92c77908dfd6aeee4f8a78ec4f0",
+      "itemIds": [
+        "imp-55-leftmost-column-with-at-least-a-one"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/imp-missing-arithmetic-progression-depth-v4-2026-10-29.png",
+      "logicalPath": "memory-room-previews/imp-missing-arithmetic-progression-depth-v4-2026-10-29.png",
+      "sha256": "30a5e0887467385559dde6b4fb4474541877aa5d8bdc5c57d36d6ee4eeb6a0b8",
+      "itemIds": [
+        "imp-51-missing-number-in-arithmetic-progression"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/imp-missing-number-leo-v5-2026-10-29.png",
+      "logicalPath": "memory-room-previews/imp-missing-number-leo-v5-2026-10-29.png",
+      "sha256": "8c7310cabed4800af4d1d769a2c77f7783eced3f42fec014477c5a4abcfbeb06",
+      "itemIds": [
+        "imp-52-missing-number"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/imp-next-greater-letter-buffer-v5-2026-10-29.png",
+      "logicalPath": "memory-room-previews/imp-next-greater-letter-buffer-v5-2026-10-29.png",
+      "sha256": "408614b146f399cdcd9177f766c2eaceeede4d68465049c9283779776ec0ab71",
+      "itemIds": [
+        "imp-48-find-smallest-letter-greater-than-target"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/imp-squares-sorted-array-depth-v4-2026-10-29.png",
+      "logicalPath": "memory-room-previews/imp-squares-sorted-array-depth-v4-2026-10-29.png",
+      "sha256": "b4a4f55131d98e6c8b48350d48762e2e2e684757437e99e25f5bc70137f49a46",
+      "itemIds": [
+        "imp-56-squares-of-a-sorted-array"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/imp-topological-sort-dfs-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/imp-topological-sort-dfs-depth-v5-rug-2026-10-29.png",
+      "sha256": "c5bc99a70f93604ace6cc884ab7917eb034b03681199bba25ddaa0f12c19de3f",
+      "itemIds": [
+        "imp-0-08-topological-sort-with-dfs"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/intervals-count-covered-range-depth-v6-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/intervals-count-covered-range-depth-v6-rug-2026-10-29.png",
+      "sha256": "0c8a74c1995875b74165cb6421b20c71a8166378e2cb37a15c8e7f6f4edc317f",
+      "itemIds": [
+        "prep-intervals-count-intervals-range"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/intervals-insert-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/intervals-insert-depth-v5-rug-2026-10-29.png",
+      "sha256": "1672fbc14e0a574544fbe275465ae92f4eadb520b8ffe6480d98b9fe9d30a209",
+      "itemIds": [
+        "prep-intervals-insert-interval"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/intervals-nearest-stores-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/intervals-nearest-stores-depth-v5-rug-2026-10-29.png",
+      "sha256": "761aaadef09fb8450a2a07910d02a679ad5d68264f16c80aa205489ef971e9c8",
+      "itemIds": [
+        "prep-intervals-distance-of-nearest-stores"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/intervals-positive-overlap-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/intervals-positive-overlap-depth-v5-rug-2026-10-29.png",
+      "sha256": "15e2a05a938844c47413b6810f724d16c7ff8859266563f471f71093825b5050",
+      "itemIds": [
+        "prep-intervals-is-overlapped"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/intervals-schedule-meetings-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/intervals-schedule-meetings-depth-v5-rug-2026-10-29.png",
+      "sha256": "b03a922b66c3c62f590c8065cc16ca28a585bd318fc25ad54132260675d69e78",
+      "itemIds": [
+        "prep-intervals-schedule-meetings"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/intervals-valid-square-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/intervals-valid-square-depth-v5-rug-2026-10-29.png",
+      "sha256": "c6c09ecaaadfbf69301c1260c0d7418e2754a26f0ba45b3a365f2dcc70a12165",
+      "itemIds": [
+        "prep-intervals-is-square"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/legacy-insertion-sort-lineup-v4-2026-10-28.png",
+      "logicalPath": "memory-room-previews/legacy-insertion-sort-lineup-v4-2026-10-28.png",
+      "sha256": "f9cf62b433d429182bb96bed01539bfb25029bee928ebb71c699c41e973d58d0",
+      "itemIds": [
+        "insertion-sort"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/legacy-selection-sort-lineup-v4-2026-10-28.png",
+      "logicalPath": "memory-room-previews/legacy-selection-sort-lineup-v4-2026-10-28.png",
+      "sha256": "1ff943863a0320ac5bced9bd43c0b96fc901b9b2788baff8bc1a875adea987a8",
+      "itemIds": [
+        "selection-sort"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/linked-list-cycle-link-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/linked-list-cycle-link-v5-rug-2026-10-29.png",
+      "sha256": "38aa04e3564d7de7509eea1b07c779f7dd20c731f86424b729b0d971e4bd9519",
+      "itemIds": [
+        "linked-list-cycle"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/linked-lists-add-two-numbers-depth-v4-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/linked-lists-add-two-numbers-depth-v4-rug-2026-10-29.png",
+      "sha256": "a3e7ce5876f4e38859cf164f21594f09629c483bf7707356c066c3d73dca8f54",
+      "itemIds": [
+        "prep-linked-lists-add-two-numbers"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/linked-lists-copy-random-pointer-depth-v4-2026-10-29.png",
+      "logicalPath": "memory-room-previews/linked-lists-copy-random-pointer-depth-v4-2026-10-29.png",
+      "sha256": "11f39e73717696be3d28807ce1e2f78cd3a860b09ed6934f33533de3f408b07e",
+      "itemIds": [
+        "prep-linked-lists-copy-list-with-random-pointer",
+        "prep-linked-lists-deep-copy-random-pointers"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/linked-lists-delete-every-kth-dll-depth-v4-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/linked-lists-delete-every-kth-dll-depth-v4-rug-2026-10-29.png",
+      "sha256": "c6bcf35717d5196a5e03370018c6f8295b0732540613c0641bef867f32fa767e",
+      "itemIds": [
+        "prep-linked-lists-delete-every-kth-node-in-dll"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/linked-lists-delete-node-depth-v4-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/linked-lists-delete-node-depth-v4-rug-2026-10-29.png",
+      "sha256": "fbc5f6aa85afbf9f82b6c24d6c281d585a0aa202da9a3161cf9baefa08847ac5",
+      "itemIds": [
+        "prep-linked-lists-delete-node"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/linked-lists-detect-loop-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/linked-lists-detect-loop-depth-v5-rug-2026-10-29.png",
+      "sha256": "1cd3f1b571c9ebb14f387df52e762c44bd93d21baef92be5e2a6473ef97226e8",
+      "itemIds": [
+        "prep-linked-lists-detect-loop"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/linked-lists-find-intersection-depth-v5-rug-2026-11-04.png",
+      "logicalPath": "memory-room-previews/linked-lists-find-intersection-depth-v5-rug-2026-11-04.png",
+      "sha256": "34590e596f938fdecdc55ad67990e40266d7352375fb41cf347e07ce64518058",
+      "itemIds": [
+        "prep-linked-lists-find-intersection-of-two-lists"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/linked-lists-find-node-depth-v4-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/linked-lists-find-node-depth-v4-rug-2026-10-29.png",
+      "sha256": "b2ea7865319e9a58941e8f30e91ffcf225c82be37dae5d16ff1d20db35904bb9",
+      "itemIds": [
+        "prep-linked-lists-find-node"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/linked-lists-flatten-doubly-depth-v4-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/linked-lists-flatten-doubly-depth-v4-rug-2026-10-29.png",
+      "sha256": "43416964839abf132d7cf0654f0cc8fe7a151fa06a6d7da1b33ea5dc9e83c899",
+      "itemIds": [
+        "prep-linked-lists-flatten-doubly-linked-list"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/linked-lists-insert-sorted-circular-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/linked-lists-insert-sorted-circular-depth-v5-rug-2026-10-29.png",
+      "sha256": "101d6c1f8a0f4d1676dd46fa46b54d0973a8c85ed8fbcdc43cf3a0d0e5069656",
+      "itemIds": [
+        "prep-linked-lists-insert-into-a-sorted-circular-linked-list"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/linked-lists-last-men-standing-depth-v4-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/linked-lists-last-men-standing-depth-v4-rug-2026-10-29.png",
+      "sha256": "0326ca7fcaef51b52375f9b6bf60b5379c7ec195a75d347f79957c0e118ab1f6",
+      "itemIds": [
+        "prep-linked-lists-last-men-standing"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/linked-lists-merge-two-sorted-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/linked-lists-merge-two-sorted-depth-v5-rug-2026-10-29.png",
+      "sha256": "201e59913fb8fa11b9f0eb1962de68e9f25a3abb37d2db4e17b4409c50a352ae",
+      "itemIds": [
+        "prep-linked-lists-merge-two-sorted-lists"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/linked-lists-print-from-end-depth-v4-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/linked-lists-print-from-end-depth-v4-rug-2026-10-29.png",
+      "sha256": "4c27edac3e005af1968c3423c3da7ad44b79d4abf04d25349b3b4781202e6dd6",
+      "itemIds": [
+        "prep-linked-lists-print-from-end"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/linked-lists-reverse-k-group-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/linked-lists-reverse-k-group-depth-v5-rug-2026-10-29.png",
+      "sha256": "644560e0b5c929875d040aa21f50a07dcf3963570d5e71942c5409569bfc8917",
+      "itemIds": [
+        "prep-linked-lists-reverse-nodes-in-k-group"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/linked-lists-sort-list-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/linked-lists-sort-list-depth-v5-rug-2026-10-29.png",
+      "sha256": "c5385889173ceec950bbffaa6144bb24bbd92081590ee6ceafd5541cebced5a9",
+      "itemIds": [
+        "prep-linked-lists-sort-linked-list"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/longest-increasing-path-implementation-depth-v6-2026-10-29.png",
+      "logicalPath": "memory-room-previews/longest-increasing-path-implementation-depth-v6-2026-10-29.png",
+      "sha256": "70c304f480c3acb109242915e7f5edffcfb203086c271723fceadd0074b25e2b",
+      "itemIds": [
+        "prep-matrices-longest-increasing-path-in-a-matrix"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/longest-unique-substring-implementation-depth-v5-2026-10-28.png",
+      "logicalPath": "memory-room-previews/longest-unique-substring-implementation-depth-v5-2026-10-28.png",
+      "sha256": "c0b0baada3f763f2ed663d47c4718687972e802216c9ee1229ab5b86ce5c0685",
+      "itemIds": [
+        "longest-substring"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/math-add-binary-leo-v6-2026-10-29.png",
+      "logicalPath": "memory-room-previews/math-add-binary-leo-v6-2026-10-29.png",
+      "sha256": "b7966ef7abae5081440fc025f43f322feae3d14ab85b40f0bfc7bac9e0e6d0f2",
+      "itemIds": [
+        "prep-math-add-binary"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/math-add-two-big-string-numbers-depth-v5-2026-10-29.png",
+      "logicalPath": "memory-room-previews/math-add-two-big-string-numbers-depth-v5-2026-10-29.png",
+      "sha256": "5079d9bd0a58425d34dd0c27e489e7364ede94d14b0d7e88d10c146475f40d9b",
+      "itemIds": [
+        "prep-math-add-two-big-string-numbers"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/math-base-26-encoding-depth-v6-2026-10-29.png",
+      "logicalPath": "memory-room-previews/math-base-26-encoding-depth-v6-2026-10-29.png",
+      "sha256": "296059c2d77e0acb1f597f08a978d8b1e3deafc86c3b687dfa80a2196157d4ac",
+      "itemIds": [
+        "prep-math-base-26-encoding"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/math-basic-calculator-ii-depth-v5-2026-10-29.png",
+      "logicalPath": "memory-room-previews/math-basic-calculator-ii-depth-v5-2026-10-29.png",
+      "sha256": "4b639b9551b3acac9b9660ae693fff86314587158648ced4b6fb08ae883ee9e8",
+      "itemIds": [
+        "prep-math-basic-calculator-ii"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/math-cinema-seat-allocation-depth-v4-2026-10-29.png",
+      "logicalPath": "memory-room-previews/math-cinema-seat-allocation-depth-v4-2026-10-29.png",
+      "sha256": "be1defcb93742ff0a0272c000a16a2c2736979a231a072c5a04bfb5bca2c591f",
+      "itemIds": [
+        "prep-math-cinema-seat-allocation"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/math-convert-decimal-to-base-n-leo-v6-2026-10-29.png",
+      "logicalPath": "memory-room-previews/math-convert-decimal-to-base-n-leo-v6-2026-10-29.png",
+      "sha256": "8da3c8bde92d032be8075a88e72adb9c734dc74fcd4dae79927b404f7559370d",
+      "itemIds": [
+        "prep-math-convert-decimal-to-base-n"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/math-convert-integer-to-roman-numeral-depth-v8-2026-10-29.png",
+      "logicalPath": "memory-room-previews/math-convert-integer-to-roman-numeral-depth-v8-2026-10-29.png",
+      "sha256": "5984809d33efc27ce4768bcf7c3e66e51ee6ce86156e632ee2a0ff6aa0acd33a",
+      "itemIds": [
+        "prep-math-convert-integer-to-roman-numeral"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/math-convert-string-to-integer-depth-v6-2026-10-29.png",
+      "logicalPath": "memory-room-previews/math-convert-string-to-integer-depth-v6-2026-10-29.png",
+      "sha256": "7eb507fd3815d2eb4538e1332d7985d2ea3cba673632d58e31a9d242965d60a9",
+      "itemIds": [
+        "prep-math-convert-string-to-integer"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/math-count-set-bits-leo-v5-2026-10-29.png",
+      "logicalPath": "memory-room-previews/math-count-set-bits-leo-v5-2026-10-29.png",
+      "sha256": "48a044dde24dc945ca22d41dc50d582b4cb6809e1bd3f7bc358586ab96fd9dbf",
+      "itemIds": [
+        "prep-math-count-set-bits-in-number"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/math-factorial-number-depth-v4-2026-10-29.png",
+      "logicalPath": "memory-room-previews/math-factorial-number-depth-v4-2026-10-29.png",
+      "sha256": "33f6a9b499f7f67e11f7fad81340c93b24df4514b94626404664b50987fad02e",
+      "itemIds": [
+        "prep-math-factorial-number"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/math-fibonacci-number-depth-v6-2026-10-29.png",
+      "logicalPath": "memory-room-previews/math-fibonacci-number-depth-v6-2026-10-29.png",
+      "sha256": "f2624d9ca75fb035def36821d1a395febba280206e3c7353b65fc85cce58d9a4",
+      "itemIds": [
+        "prep-math-fibonacci-number"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/math-find-missing-number-depth-v5-2026-10-29.png",
+      "logicalPath": "memory-room-previews/math-find-missing-number-depth-v5-2026-10-29.png",
+      "sha256": "4bfa10152663ea40d4a759e07a30fc164763b41cf6725eda7d6f8a237cc757b6",
+      "itemIds": [
+        "prep-math-find-missing-number"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/math-find-single-number-depth-v5-2026-10-29.png",
+      "logicalPath": "memory-room-previews/math-find-single-number-depth-v5-2026-10-29.png",
+      "sha256": "e7b838e6ce18b02765cf69cafd3c0a8b30d938a7ad81206971dbaa8240a6470f",
+      "itemIds": [
+        "prep-math-find-single-number"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/math-fizzbuzz-depth-v4-2026-10-29.png",
+      "logicalPath": "memory-room-previews/math-fizzbuzz-depth-v4-2026-10-29.png",
+      "sha256": "33869c2924a5f4f948d9cec1b39ed66037eeac5024fcb3bb4417c27664c6e65b",
+      "itemIds": [
+        "prep-math-fizzbuzz"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/math-hamming-distance-leo-v5-2026-10-29.png",
+      "logicalPath": "memory-room-previews/math-hamming-distance-leo-v5-2026-10-29.png",
+      "sha256": "bf603cda5636b738b4a21fdc76ead7c0dc4c8432c4f0b6a3834b3f1347b8391a",
+      "itemIds": [
+        "prep-math-hamming-distance"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/math-integer-to-english-words-depth-v7-rug-2026-11-04.png",
+      "logicalPath": "memory-room-previews/math-integer-to-english-words-depth-v7-rug-2026-11-04.png",
+      "sha256": "de4a775c2bfe050d39c73f8875bb315fafe9c24103fc58e947cad22422adc1e7",
+      "itemIds": [
+        "prep-math-integer-to-english-words"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/math-is-binary-depth-v4-2026-10-29.png",
+      "logicalPath": "memory-room-previews/math-is-binary-depth-v4-2026-10-29.png",
+      "sha256": "04b696e207d78fa3855ce9dded65a776b77ca671ee41ff0a14f91d8ee470636b",
+      "itemIds": [
+        "prep-math-is-binary",
+        "prep-math-power-two"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/math-is-odd-number-depth-v5-2026-10-29.png",
+      "logicalPath": "memory-room-previews/math-is-odd-number-depth-v5-2026-10-29.png",
+      "sha256": "5afd35a1d0ed332ccdaae79efe2d3fed806ca003f9dabe7694c12d5b0ce618d1",
+      "itemIds": [
+        "prep-math-is-odd-number"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/math-is-palindromic-number-leo-v6-2026-10-29.png",
+      "logicalPath": "memory-room-previews/math-is-palindromic-number-leo-v6-2026-10-29.png",
+      "sha256": "d98bdc6ebcabbd2d8daeeceb7409c8b5c418ba40b6e20548a3dadcfdecd8e0e0",
+      "itemIds": [
+        "prep-math-is-palindromic-number"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/math-is-strobogrammatic-number-depth-v6-2026-10-29.png",
+      "logicalPath": "memory-room-previews/math-is-strobogrammatic-number-depth-v6-2026-10-29.png",
+      "sha256": "53297cd0d1be412509b11843389ebe90d14b1daaff0bfbfe21c5d853e1cf1b1d",
+      "itemIds": [
+        "prep-math-is-strobogrammatic-number"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/math-k-closest-points-to-origin-depth-v5-2026-10-29.png",
+      "logicalPath": "memory-room-previews/math-k-closest-points-to-origin-depth-v5-2026-10-29.png",
+      "sha256": "876e7fd8ed1240c24c8dd4ec3ffbfbcaab57868c8fb109cf0cfba21b27903789",
+      "itemIds": [
+        "prep-math-k-closest-points-to-origin"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/math-log-two-depth-v6-2026-10-29.png",
+      "logicalPath": "memory-room-previews/math-log-two-depth-v6-2026-10-29.png",
+      "sha256": "ca928be125fd81a214731a615a992d7d0f1d44fc01db3af326ee8f057420780b",
+      "itemIds": [
+        "prep-math-log-two"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/math-maximum-split-of-positive-even-integers-depth-v5-2026-10-29.png",
+      "logicalPath": "memory-room-previews/math-maximum-split-of-positive-even-integers-depth-v5-2026-10-29.png",
+      "sha256": "a9437265b1d54f6f8cd8d797ba9a20b582900b8d184a1d1fe627ef37745efb81",
+      "itemIds": [
+        "prep-math-maximum-split-of-positive-even-integers"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/math-maximum-swap-depth-v6-2026-10-29.png",
+      "logicalPath": "memory-room-previews/math-maximum-swap-depth-v6-2026-10-29.png",
+      "sha256": "97acb301ee645b331625979fe973f4f268de729d1f913b8c2534f37c22c6eec8",
+      "itemIds": [
+        "prep-math-maximum-swap"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/math-minimum-cost-to-set-cooking-time-depth-v5-2026-10-29.png",
+      "logicalPath": "memory-room-previews/math-minimum-cost-to-set-cooking-time-depth-v5-2026-10-29.png",
+      "sha256": "ebbc1e584907d1f394881873a03a3cb9eb0d7adc0991e0e95ed2776865b1cabb",
+      "itemIds": [
+        "prep-math-minimum-cost-to-set-cooking-time"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/math-minimum-moves-to-equal-array-elements-depth-v4-2026-10-29.png",
+      "logicalPath": "memory-room-previews/math-minimum-moves-to-equal-array-elements-depth-v4-2026-10-29.png",
+      "sha256": "082667f19d1184694f46b5d6c5530428be5d1f444cd76a6e5800c95b18c0dad2",
+      "itemIds": [
+        "prep-math-minimum-moves-to-equal-array-elements"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/math-multiply-string-numbers-depth-v6-2026-10-29.png",
+      "logicalPath": "memory-room-previews/math-multiply-string-numbers-depth-v6-2026-10-29.png",
+      "sha256": "e610620708232bfc3f878b3d9fa0aa89431378829bde1e21618203e4a0804c4c",
+      "itemIds": [
+        "prep-math-multiply-string-numbers",
+        "prep-math-multiply-strings"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/math-next-greater-element-iii-leo-v7-2026-10-29.png",
+      "logicalPath": "memory-room-previews/math-next-greater-element-iii-leo-v7-2026-10-29.png",
+      "sha256": "43014a6d8578ba72d20a5fdd402afe8c1a8ed0765aef5e6d51585b473ecf0f3e",
+      "itemIds": [
+        "prep-math-next-greater-element-iii"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/math-power-x-of-y-depth-v6-2026-10-29.png",
+      "logicalPath": "memory-room-previews/math-power-x-of-y-depth-v6-2026-10-29.png",
+      "sha256": "16d3d437f7268d7317c0d68eba1e13ff1bcfe52b698024d0edd5cb53e8a761f8",
+      "itemIds": [
+        "prep-math-power-x-of-y"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/math-prime-number-depth-v5-2026-10-29.png",
+      "logicalPath": "memory-room-previews/math-prime-number-depth-v5-2026-10-29.png",
+      "sha256": "2a2c111c44ba263198ba1304653f28d4f420f284ed774b75757c094b0ec35e4a",
+      "itemIds": [
+        "prep-math-prime-number"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/math-random-number-depth-v4-2026-10-29.png",
+      "logicalPath": "memory-room-previews/math-random-number-depth-v4-2026-10-29.png",
+      "sha256": "6fbcf4bfc2ab67a929c4d83922d32a98052b1e985a24ddd62ad54db1f4b5ad36",
+      "itemIds": [
+        "prep-math-random-number"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/math-random-number-not-in-array-leo-v6-2026-10-29.png",
+      "logicalPath": "memory-room-previews/math-random-number-not-in-array-leo-v6-2026-10-29.png",
+      "sha256": "8b77aedc2835f9c2feea733990cd1f9dec63a8fcdfc1d7c64b7f0427f4e68959",
+      "itemIds": [
+        "prep-math-random-number-not-in-array"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/math-reverse-number-depth-v4-2026-10-29.png",
+      "logicalPath": "memory-room-previews/math-reverse-number-depth-v4-2026-10-29.png",
+      "sha256": "9b7a9cc4b47d9ce7dadb4a02204c29af2013a14704b22e429f321c8e49271414",
+      "itemIds": [
+        "prep-math-reverse-number"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/math-square-root-depth-v6-2026-10-29.png",
+      "logicalPath": "memory-room-previews/math-square-root-depth-v6-2026-10-29.png",
+      "sha256": "c072e43fa186e0a1e6f3d0adb8d31301a83214b697983413c667fdfd02cfa920",
+      "itemIds": [
+        "prep-math-square-root"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/math-sum-of-digits-depth-v5-2026-10-29.png",
+      "logicalPath": "memory-room-previews/math-sum-of-digits-depth-v5-2026-10-29.png",
+      "sha256": "7b400569b66f44207fc3c09443e38c5b6b67e44a76b0ec7f0a2fc7812917937c",
+      "itemIds": [
+        "prep-math-sum-of-digits"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/matrices-battleships-depth-v5-2026-10-29.png",
+      "logicalPath": "memory-room-previews/matrices-battleships-depth-v5-2026-10-29.png",
+      "sha256": "6ea68332b71f2fdfc1d8941687f2205f3e6682d10ab3a9127410b97f6be4e509",
+      "itemIds": [
+        "prep-matrices-battleships-in-a-board"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/matrices-crossword-fit-depth-v5-2026-10-29.png",
+      "logicalPath": "memory-room-previews/matrices-crossword-fit-depth-v5-2026-10-29.png",
+      "sha256": "be0ef4aeba2194b52e3320f7d5924c1fad781484cfef8e02b634ffc038360142",
+      "itemIds": [
+        "prep-matrices-check-if-word-can-be-placed-in-crossword"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/matrices-diagonal-traverse-leo-v5-2026-10-29.png",
+      "logicalPath": "memory-room-previews/matrices-diagonal-traverse-leo-v5-2026-10-29.png",
+      "sha256": "24e386a6671974f3104d3b490eff23f8dac8a8b0e25aa5e45d0c55125e9e8db0",
+      "itemIds": [
+        "prep-matrices-diagonal-traverse"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/matrices-fill-rows-columns-depth-v4-2026-10-29.png",
+      "logicalPath": "memory-room-previews/matrices-fill-rows-columns-depth-v4-2026-10-29.png",
+      "sha256": "d02336bc457a000d6c8fee1c3bdbe3dffdb978f713870d6af5a40fa627afc966",
+      "itemIds": [
+        "prep-matrices-fill-rows-and-columns-with-1s"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/matrices-find-path-cells-depth-v6-2026-10-29.png",
+      "logicalPath": "memory-room-previews/matrices-find-path-cells-depth-v6-2026-10-29.png",
+      "sha256": "25c3a04d911b5d8cb9a45f00a88e8ceee985a9377a0307bcfce792169d8ea28c",
+      "itemIds": [
+        "prep-matrices-find-path-between-cells"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/matrices-flip-all-ones-leo-v6-2026-10-29.png",
+      "logicalPath": "memory-room-previews/matrices-flip-all-ones-leo-v6-2026-10-29.png",
+      "sha256": "64f6afd3a79ba1ad8ba6a7fe85bcde7737f5c9ea5395397d530bda15a98a23e4",
+      "itemIds": [
+        "prep-matrices-remove-all-ones-with-row-and-column-flips"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/matrices-longest-increasing-path-depth-v7-2026-10-29.png",
+      "logicalPath": "memory-room-previews/matrices-longest-increasing-path-depth-v7-2026-10-29.png",
+      "sha256": "38b1c4b7fea70dd48444061370791b54d0bf5c187357d5ca88cd93fb8ee24270",
+      "itemIds": [
+        "prep-matrices-longest-increasing-path"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/matrices-longest-line-ones-depth-v5-2026-10-29.png",
+      "logicalPath": "memory-room-previews/matrices-longest-line-ones-depth-v5-2026-10-29.png",
+      "sha256": "93216e64f7ea21d11386d6fe3610c3188a195d269bfe6c7b2b182ea7c7bdc37c",
+      "itemIds": [
+        "prep-matrices-longest-line-of-consecutive-one-in-matrix"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/matrices-max-region-depth-v6-2026-10-29.png",
+      "logicalPath": "memory-room-previews/matrices-max-region-depth-v6-2026-10-29.png",
+      "sha256": "4d7a0017ff01bbe5586f0bc59c45b8608dfbb0f9f73947da5272bd31e82349f3",
+      "itemIds": [
+        "prep-matrices-max-region"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/matrices-nearest-bikes-depth-v4-2026-10-29.png",
+      "logicalPath": "memory-room-previews/matrices-nearest-bikes-depth-v4-2026-10-29.png",
+      "sha256": "5e035c49b20c65753ff1dd5f692d2eaabd435cc0a1d7e1675d7d38452c6e7cbf",
+      "itemIds": [
+        "prep-matrices-nearest-bikes"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/matrices-rotate-90-depth-v4-2026-10-29.png",
+      "logicalPath": "memory-room-previews/matrices-rotate-90-depth-v4-2026-10-29.png",
+      "sha256": "671536f512b29be8e458d285dacffb33cc39a7a69f89e10d3e7f6bf3ddbb5ae6",
+      "itemIds": [
+        "prep-matrices-rotate-matrix-by-90-degrees"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/matrices-search-2d-ii-depth-v5-2026-10-29.png",
+      "logicalPath": "memory-room-previews/matrices-search-2d-ii-depth-v5-2026-10-29.png",
+      "sha256": "8a58b361779653668846e596e2d5ecc606611f8df975dcfaa3cbcf89f5470e41",
+      "itemIds": [
+        "prep-matrices-search-a-2d-matrix-ii"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/matrices-spiral-clockwise-depth-v4-2026-10-29.png",
+      "logicalPath": "memory-room-previews/matrices-spiral-clockwise-depth-v4-2026-10-29.png",
+      "sha256": "cc6cdc2e4ff84b29b19f77ecc8e548bd9020055c2cff9088a55c2a7acfe942e3",
+      "itemIds": [
+        "prep-matrices-print-matrix-in-spiral-order",
+        "prep-matrices-spiral-matrix"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/matrices-word-search-depth-v6-2026-10-29.png",
+      "logicalPath": "memory-room-previews/matrices-word-search-depth-v6-2026-10-29.png",
+      "sha256": "68f82901c9dd664377ec859fa22b2fb4b0b48426aa9a0735b8b53d1317a74e46",
+      "itemIds": [
+        "prep-matrices-word-search-on-board"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/max-chunks-sorted-ii-implementation-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/max-chunks-sorted-ii-implementation-depth-v5-rug-2026-10-29.png",
+      "sha256": "5e40781e442694e0618c6c3c2912d79152fcde80c5f30d2efe0c2e3f43ca55d9",
+      "itemIds": [
+        "prep-sorting-max-chunks-to-make-sorted-ii"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/maximal-rectangle-implementation-depth-v4-2026-10-29.png",
+      "logicalPath": "memory-room-previews/maximal-rectangle-implementation-depth-v4-2026-10-29.png",
+      "sha256": "547752316ec1ccb592ef3d2e97e93bfc94e295cf7f2dffcc3c28524f10f5eb1b",
+      "itemIds": [
+        "imp-70-maximal-rectangle"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/median-data-stream-four-parcels-canonical-v4-2026-10-29.png",
+      "logicalPath": "memory-room-previews/median-data-stream-four-parcels-canonical-v4-2026-10-29.png",
+      "sha256": "d65deaf8ac299242837da4cb2ea044bd4e063cc696de7f9d1c3bdb7af832726a",
+      "itemIds": [
+        "prep-design-find-median-from-data-stream"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/median-stream-implementation-depth-v4-daily-life-2026-10-29.png",
+      "logicalPath": "memory-room-previews/median-stream-implementation-depth-v4-daily-life-2026-10-29.png",
+      "sha256": "ed9e0674e15392cda653fd0fe483d7c00e00eebfe07a3663283ee44c59b8d2d5",
+      "itemIds": [
+        "prep-streams-io-find-median-in-stream"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/median-two-sorted-arrays-everyday-depth-v5-2026-10-28.png",
+      "logicalPath": "memory-room-previews/median-two-sorted-arrays-everyday-depth-v5-2026-10-28.png",
+      "sha256": "73549a7d745cf3abed0806901bd7b5c13b58e23a3476870046087aa70f55f409",
+      "itemIds": [
+        "lc-4-median-of-two-sorted-arrays"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/meeting-point-implementation-depth-canonical-v5-2026-10-29.png",
+      "logicalPath": "memory-room-previews/meeting-point-implementation-depth-canonical-v5-2026-10-29.png",
+      "sha256": "855d33edb7c6226212b599d23c1739dc535c6e6eb076d0a0de5df5f40f3e356d",
+      "itemIds": [
+        "prep-matrices-min-distance-of-meeting-point"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/meeting-rooms-ii-everyday-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/meeting-rooms-ii-everyday-depth-v5-rug-2026-10-29.png",
+      "sha256": "9ee6b07f6bcdee7060ea7d3d4bfb95e3d75d072d75e6d20236b84514574d8f39",
+      "itemIds": [
+        "prep-intervals-meeting-rooms-ii"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/meeting-rooms-iii-implementation-depth-v4-daily-life-2026-10-29.png",
+      "logicalPath": "memory-room-previews/meeting-rooms-iii-implementation-depth-v4-daily-life-2026-10-29.png",
+      "sha256": "db159e008fcf3e4568885b38ce47dc2d28964c4eaf2ec369741f873d6eb265b6",
+      "itemIds": [
+        "prep-design-meeting-rooms-iii"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/merge-k-sorted-lists-everyday-depth-exact-v6-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/merge-k-sorted-lists-everyday-depth-exact-v6-rug-2026-10-29.png",
+      "sha256": "a8397efc74dbb3f423f7401ad2363dbd2bb1ec2c551695eb1386de9a732e6095",
+      "itemIds": [
+        "prep-linked-lists-merge-k-sorted-lists"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/merge-k-streams-implementation-depth-v4-daily-life-2026-10-29.png",
+      "logicalPath": "memory-room-previews/merge-k-streams-implementation-depth-v4-daily-life-2026-10-29.png",
+      "sha256": "b35fd7a2d3a8408d0a162298dab498d5503b3e843fbbcdf342e256d2cb26d796",
+      "itemIds": [
+        "prep-streams-io-merge-k-sorted-streams-in-one"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/minimum-window-implementation-depth-v6-buffer-destiny-2026-10-29.png",
+      "logicalPath": "memory-room-previews/minimum-window-implementation-depth-v6-buffer-destiny-2026-10-29.png",
+      "sha256": "f4417c7008aee5c99ccc18693f7a484894df36d8b2d870f8c00ca55b51482919",
+      "itemIds": [
+        "minimum-window-substring-core",
+        "prep-sliding-window-minimum-window-substring",
+        "prep-strings-min-window-substring"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/number-of-good-paths-bruno-v6-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/number-of-good-paths-bruno-v6-rug-2026-10-29.png",
+      "sha256": "ea4d2f034be1cd511e76427d996caba04f80b158e85876c65dfa363042c6d154",
+      "itemIds": [
+        "imp-18-number-of-good-paths"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/partition-minimum-difference-implementation-depth-v5-2026-10-29.png",
+      "logicalPath": "memory-room-previews/partition-minimum-difference-implementation-depth-v5-2026-10-29.png",
+      "sha256": "70c9fc9d210ce9c244f9e29f7dc425533ca4864d1ac9a655fad417d30b3f2385",
+      "itemIds": [
+        "imp-79-partition-array-into-two-arrays-to-minimize-sum-"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/path-sum-all-downward-recursion-second-solution-v1.png",
+      "logicalPath": "memory-room-previews/path-sum-all-downward-recursion-second-solution-v1.png",
+      "sha256": "da3fe7076b61ef149ddb5c11bfcc8103a04bd0540d03d3d7b6bf563ce7c4741e",
+      "itemIds": [
+        "prep-trees-path-sum-to-k"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/path-sum-k-shared-cabinet-v1.png",
+      "logicalPath": "memory-room-previews/path-sum-k-shared-cabinet-v1.png",
+      "sha256": "18ee1663ae05435c23645ed46b1884bcc99732fa5a4e9fdf10c20ed302ad8f32",
+      "itemIds": [
+        "prep-trees-path-sum-to-k"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/prep-stacks-queues-basic-calculator-leo-v5-2026-10-29.png",
+      "logicalPath": "memory-room-previews/prep-stacks-queues-basic-calculator-leo-v5-2026-10-29.png",
+      "sha256": "7af2483446b32b5cc580af5a3cf591805e827162225ff1e23b328037c4d5659d",
+      "itemIds": [
+        "prep-stacks-queues-basic-calculator"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/prep-stacks-queues-buildings-ocean-view-depth-v6-rug-2026-11-04.png",
+      "logicalPath": "memory-room-previews/prep-stacks-queues-buildings-ocean-view-depth-v6-rug-2026-11-04.png",
+      "sha256": "96b422d97f5608741c60c3847b5ed3ced9766ce7e0a2d0cdb54d27cd5b375073",
+      "itemIds": [
+        "prep-stacks-queues-buildings-with-an-ocean-view"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/prep-stacks-queues-calculate-infix-buffer-v6-2026-10-29.png",
+      "logicalPath": "memory-room-previews/prep-stacks-queues-calculate-infix-buffer-v6-2026-10-29.png",
+      "sha256": "909f73bafdf12ae8e560d452ab2fbfc77ee02573e85a8d035cce2d78b0553596",
+      "itemIds": [
+        "prep-stacks-queues-calculate-infix"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/prep-stacks-queues-calculate-postfix-leo-v5-2026-10-29.png",
+      "logicalPath": "memory-room-previews/prep-stacks-queues-calculate-postfix-leo-v5-2026-10-29.png",
+      "sha256": "66ae982d1767cce72b735af4b09b217901106ceeb5a3137c773a945ce9c301fb",
+      "itemIds": [
+        "prep-stacks-queues-calculate-postfix"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/prep-stacks-queues-decode-string-depth-v4-2026-10-29.png",
+      "logicalPath": "memory-room-previews/prep-stacks-queues-decode-string-depth-v4-2026-10-29.png",
+      "sha256": "14755e772f6918781c3d45c0553ed6af4d8bc557dc002f8a06bb21b36208fcbb",
+      "itemIds": [
+        "prep-stacks-queues-decode-string"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/prep-stacks-queues-infix-to-postfix-buffer-v6-2026-10-29.png",
+      "logicalPath": "memory-room-previews/prep-stacks-queues-infix-to-postfix-buffer-v6-2026-10-29.png",
+      "sha256": "fcf9caceaef1716572d91703b47c468a5e0322106c60de023bc2e4ca11aa0b3a",
+      "itemIds": [
+        "prep-stacks-queues-infix-to-postfix"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/prep-stacks-queues-moving-average-sliding-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/prep-stacks-queues-moving-average-sliding-depth-v5-rug-2026-10-29.png",
+      "sha256": "4e84cdc4503e69e13ca06dd5e5cbea620459e1a24d083d41886ab1049e1ddd11",
+      "itemIds": [
+        "prep-stacks-queues-find-moving-average-in-sliding"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/prep-stacks-queues-prefix-to-postfix-buffer-v6-2026-10-29.png",
+      "logicalPath": "memory-room-previews/prep-stacks-queues-prefix-to-postfix-buffer-v6-2026-10-29.png",
+      "sha256": "40f9e31f27c828206630da1c767d42eb8217b7dcde044b0f6e949190d719a669",
+      "itemIds": [
+        "prep-stacks-queues-prefix-to-postfix"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/prep-stacks-queues-queue-with-max-depth-v4-2026-10-29.png",
+      "logicalPath": "memory-room-previews/prep-stacks-queues-queue-with-max-depth-v4-2026-10-29.png",
+      "sha256": "e7108dc18c9c5a0e76b2712839935bb13be5eb796195b661066349c3a3cd1b54",
+      "itemIds": [
+        "prep-stacks-queues-implement-queue-with-max"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/prep-stacks-queues-simplify-path-depth-v4-2026-10-29.png",
+      "logicalPath": "memory-room-previews/prep-stacks-queues-simplify-path-depth-v4-2026-10-29.png",
+      "sha256": "44f09ddba1eaa6840beb0e789b3297f5a75a13b58f66fe2c8f8d6d3fa66f1942",
+      "itemIds": [
+        "prep-stacks-queues-simplify-path"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/prep-stacks-queues-stack-with-min-depth-v4-2026-10-29.png",
+      "logicalPath": "memory-room-previews/prep-stacks-queues-stack-with-min-depth-v4-2026-10-29.png",
+      "sha256": "932238690b02f6d1561bc21826b7fbc417b9b2d3189ea3cf3e78af5b74dbae0d",
+      "itemIds": [
+        "prep-stacks-queues-implement-stack-with-min"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/prep-streams-io-binary-tree-inorder-iterator-depth-v5-link-2026-10-29.png",
+      "logicalPath": "memory-room-previews/prep-streams-io-binary-tree-inorder-iterator-depth-v5-link-2026-10-29.png",
+      "sha256": "db70227e6096bcc78951167ac8c8790fff28e966163d9d797f2d72d995167c84",
+      "itemIds": [
+        "prep-streams-io-binary-tree-in-order-iterator"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/prep-streams-io-clean-directories-recursively-depth-v4-2026-10-29.png",
+      "logicalPath": "memory-room-previews/prep-streams-io-clean-directories-recursively-depth-v4-2026-10-29.png",
+      "sha256": "bc738455156752ecf10aa93c8a4c4643f4647b7903c7504928de9eb15fadcf17",
+      "itemIds": [
+        "prep-streams-io-clean-directories-recursively"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/prep-streams-io-count-words-in-file-depth-v5-2026-10-29.png",
+      "logicalPath": "memory-room-previews/prep-streams-io-count-words-in-file-depth-v5-2026-10-29.png",
+      "sha256": "4b080f0ea6eaed015a5007a8721cf6624d8e950b2358e1a8f25c38cb0b36375d",
+      "itemIds": [
+        "prep-streams-io-count-words-in-file"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/prep-streams-io-files-larger-than-5m-depth-v4-2026-10-29.png",
+      "logicalPath": "memory-room-previews/prep-streams-io-files-larger-than-5m-depth-v4-2026-10-29.png",
+      "sha256": "d961a27f212705fd979e2a55f1c569fff5b8c455b06afb22ab883ce82a36ad5e",
+      "itemIds": [
+        "prep-streams-io-find-files-size-larger-than-5m"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/prep-streams-io-kth-largest-stream-depth-v4-2026-10-29.png",
+      "logicalPath": "memory-room-previews/prep-streams-io-kth-largest-stream-depth-v4-2026-10-29.png",
+      "sha256": "b6f51e9c02b392821c29e3be02238a97aacc552343034cf7e858cbc375d97616",
+      "itemIds": [
+        "prep-streams-io-find-kth-largest-in-stream"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/prep-streams-io-palindrome-in-stream-depth-v5-2026-10-29.png",
+      "logicalPath": "memory-room-previews/prep-streams-io-palindrome-in-stream-depth-v5-2026-10-29.png",
+      "sha256": "6b86ab51183b07b78aff312f8097a5755f433bc3fea972dcb21e52d7d2adb6f4",
+      "itemIds": [
+        "prep-streams-io-check-palindrome-in-stream"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/prep-streams-io-rate-limiter-iterator-depth-v5-tya-2026-10-29.png",
+      "logicalPath": "memory-room-previews/prep-streams-io-rate-limiter-iterator-depth-v5-tya-2026-10-29.png",
+      "sha256": "facc8cddb0d288cef7a8404d4365f6d1ceca30c6a4cc44b31749f28eb4e99040",
+      "itemIds": [
+        "prep-streams-io-rate-limiter-iterator"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/prep-streams-io-reverse-file-in-place-depth-v4-2026-10-29.png",
+      "logicalPath": "memory-room-previews/prep-streams-io-reverse-file-in-place-depth-v4-2026-10-29.png",
+      "sha256": "a5285f980e6da4fa558bc7b8ee0d13b6401abd8a47963cb4e5e0f93d3767b8c7",
+      "itemIds": [
+        "prep-streams-io-reverse-content-of-file-in-place"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/prep-streams-io-spaces-around-parentheses-depth-v4-2026-10-29.png",
+      "logicalPath": "memory-room-previews/prep-streams-io-spaces-around-parentheses-depth-v4-2026-10-29.png",
+      "sha256": "70d36c0919f85d8b39a3af5be1e02595ce7750afc20bb6a631fa0212887b03bf",
+      "itemIds": [
+        "prep-streams-io-add-spaces-around-parentheses-in"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/prep-tries-distinct-palindromic-substrings-depth-v4-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/prep-tries-distinct-palindromic-substrings-depth-v4-rug-2026-10-29.png",
+      "sha256": "43859364b4eeec9ea3329786484a804aea1819c55dcf60d6df5a39848c8c1bba",
+      "itemIds": [
+        "prep-tries-find-distinct-palindromic-sub"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/prep-tries-longest-repeated-substring-depth-v4-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/prep-tries-longest-repeated-substring-depth-v4-rug-2026-10-29.png",
+      "sha256": "4e757bef4924c07ceab0a183a673e8315039f58aa8898029b5743de68434af5e",
+      "itemIds": [
+        "prep-tries-longest-repeated-substring"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/recipes-given-supplies-implementation-depth-v4-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/recipes-given-supplies-implementation-depth-v4-rug-2026-10-29.png",
+      "sha256": "b74d6ed29a498d56f53f87444480451138c584bc6dc56fb8f1cdafff92ebf792",
+      "itemIds": [
+        "imp-15-find-all-possible-recipes-from-given-supplies"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/regex-matching-buffer-destiny-v6-2026-10-29.png",
+      "logicalPath": "memory-room-previews/regex-matching-buffer-destiny-v6-2026-10-29.png",
+      "sha256": "db1e1099e2c05c2796f50827ea4200bf83bb73ea9b37928aa18abc02d99b627d",
+      "itemIds": [
+        "imp-82-regular-expression-matching"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/ribbon-cut-implementation-depth-v4-2026-10-29.png",
+      "logicalPath": "memory-room-previews/ribbon-cut-implementation-depth-v4-2026-10-29.png",
+      "sha256": "e25b0b04141455fd5d2594327d70b5ffddbcba2861e83dca240fb110d1402aff",
+      "itemIds": [
+        "imp-47-maximum-length-of-ribbon-cut"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/robot-room-cleaner-implementation-depth-v4-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/robot-room-cleaner-implementation-depth-v4-rug-2026-10-29.png",
+      "sha256": "7c00bb2f26ec94b513a237874b193989c3d670c8b182fa1aa15e443dc1a41302",
+      "itemIds": [
+        "imp-13-robot-room-cleaner"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/rotated-array-search-implementation-depth-v6-2026-10-29.png",
+      "logicalPath": "memory-room-previews/rotated-array-search-implementation-depth-v6-2026-10-29.png",
+      "sha256": "f5483f362ad06e9a964bbd5260f409c636b8ecfcba36f323885762ebbb7b5c9f",
+      "itemIds": [
+        "imp-46-search-in-rotated-sorted-array"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/serialize-binary-tree-everyday-v4-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/serialize-binary-tree-everyday-v4-rug-2026-10-29.png",
+      "sha256": "cb4c84c8375f155f3f3e38d983c7a73fe867291067748f76fb7124814f69bb80",
+      "itemIds": [
+        "prep-trees-serialize-and-deserialize-binary-tree"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/shortest-distance-all-buildings-everyday-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/shortest-distance-all-buildings-everyday-v5-rug-2026-10-29.png",
+      "sha256": "9d51d17e8837000aa03a72f968852f17b389fc05a6e7077bcb387e64204bb11d",
+      "itemIds": [
+        "imp-0-07-shortest-distance-from-all-buildings"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/shortest-path-binary-matrix-everyday-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/shortest-path-binary-matrix-everyday-v5-rug-2026-10-29.png",
+      "sha256": "3409c279395a854f32ab0790981352f054309ef69f3e6c85775080934d1fec5a",
+      "itemIds": [
+        "imp-12-shortest-path-in-binary-matrix"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/shortest-path-obstacle-elimination-everyday-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/shortest-path-obstacle-elimination-everyday-v5-rug-2026-10-29.png",
+      "sha256": "9e885577e21b378b9a4748e1c08e0fc8cb1711b0f1493fd7bae99602b2e9e4f6",
+      "itemIds": [
+        "imp-11-shortest-path-in-a-grid-with-obstacles-eliminati"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/shortest-subarray-at-least-k-everyday-depth-canonical-v4-2026-10-28.png",
+      "logicalPath": "memory-room-previews/shortest-subarray-at-least-k-everyday-depth-canonical-v4-2026-10-28.png",
+      "sha256": "7a1a8b93937ee3daea1104b56ae7fbff21f06122309185bbaa9786348a21e78c",
+      "itemIds": [
+        "lc-862-shortest-subarray-with-sum-at-least-k"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/shortest-target-subarray-everyday-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/shortest-target-subarray-everyday-v5-rug-2026-10-29.png",
+      "sha256": "cdcfda1525fb6f203895fd4ea87cf01a707dd6ddce4be0180b638536add9300c",
+      "itemIds": [
+        "prep-strings-shortest-subarray-contains-all"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/similar-string-groups-bruno-buffer-v6-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/similar-string-groups-bruno-buffer-v6-rug-2026-10-29.png",
+      "sha256": "8ec242d7bff899fe408d47e31c187d397de88559bca45c361e6a60fc2edbaac1",
+      "itemIds": [
+        "imp-9-similar-string-groups"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/sliding-window-max-implementation-depth-v4-daily-life-2026-10-29.png",
+      "logicalPath": "memory-room-previews/sliding-window-max-implementation-depth-v4-daily-life-2026-10-29.png",
+      "sha256": "a05c74a9565079f89d29047f70ff7329dc321ddda37f43ad3b743f632d69002d",
+      "itemIds": [
+        "prep-stacks-queues-find-max-in-sliding-window"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/sor-tracker-two-heaps-depth-v5-2026-10-29.png",
+      "logicalPath": "memory-room-previews/sor-tracker-two-heaps-depth-v5-2026-10-29.png",
+      "sha256": "d4bfd55664a9ac36ecb08aa13abf60ee5e1d772be75171e9ae831bf4c666eb5d",
+      "itemIds": [
+        "prep-design-sequentially-ordinal-rank-tracker"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/sorting-collatz-power-depth-v6-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/sorting-collatz-power-depth-v6-rug-2026-10-29.png",
+      "sha256": "64c1346541585d210e3db1c52b888968637e45734d513e93b594eb0ffe9aeb12",
+      "itemIds": [
+        "prep-sorting-sort-integers-by-the-power-value"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/sorting-equal-sum-dice-depth-v7-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/sorting-equal-sum-dice-depth-v7-rug-2026-10-29.png",
+      "sha256": "f0ae11273e43bd705437ffefcf3510fc3f19f40c84e3fcdef29d163e627c834d",
+      "itemIds": [
+        "prep-sorting-equal-sum-arrays-with-minimum-number-of-operations"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/sorting-unique-frequencies-buffer-v7-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/sorting-unique-frequencies-buffer-v7-rug-2026-10-29.png",
+      "sha256": "b71dfa0ab74c0b8ef7ed0d7e162872db1a85ad6ba826906a1d6d53444387e0fb",
+      "itemIds": [
+        "prep-sorting-minimum-deletions-to-make-character-frequencies-unique"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/sorting-weak-characters-depth-v6-height-lineup-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/sorting-weak-characters-depth-v6-height-lineup-rug-2026-10-29.png",
+      "sha256": "d3d7687299bd71444d372f64d8ae24d60ee2090bf1bebd60d74c33be692bda65",
+      "itemIds": [
+        "prep-sorting-the-number-of-weak-characters-in-the-game"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/split-array-largest-sum-everyday-depth-canonical-v3-2026-10-26.png",
+      "logicalPath": "memory-room-previews/split-array-largest-sum-everyday-depth-canonical-v3-2026-10-26.png",
+      "sha256": "3b9c6e444c1f4ec96031f28418394fcd0f294dee5447624b7cf77a0a817067ef",
+      "itemIds": [
+        "lc-410-split-array-largest-sum"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/strings-binary-reduction-steps-depth-v5-rug-2026-11-04.png",
+      "logicalPath": "memory-room-previews/strings-binary-reduction-steps-depth-v5-rug-2026-11-04.png",
+      "sha256": "3e4a00694101d8cd0bd8f8859ff29834ae124c8a5398c86a8ca414f733d30402",
+      "itemIds": [
+        "prep-strings-number-of-steps-to-reduce-a-number-in-binary-representation"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/strings-count-words-added-letter-depth-v4-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/strings-count-words-added-letter-depth-v4-rug-2026-10-29.png",
+      "sha256": "3097dba25e33647977df281ccd4e2f2e7fd55bf734fdb2d016bcdd0ab2c4c2f5",
+      "itemIds": [
+        "prep-strings-count-words-obtained-after-adding-a-letter"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/strings-custom-sort-string-depth-v5-rug-2026-11-04.png",
+      "logicalPath": "memory-room-previews/strings-custom-sort-string-depth-v5-rug-2026-11-04.png",
+      "sha256": "cb71feb587ef215120961ee16b5c45bd111eee53a2701c91a95d3a93c0412f00",
+      "itemIds": [
+        "prep-strings-custom-sort-string"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/strings-differ-one-character-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/strings-differ-one-character-depth-v5-rug-2026-10-29.png",
+      "sha256": "6387b907cffbf8e019d7896781dbb85a7fe8215dddb4709ef57918ed8cf55618",
+      "itemIds": [
+        "prep-strings-strings-differ-by-one-character"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/strings-find-all-subset-words-depth-v4-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/strings-find-all-subset-words-depth-v4-rug-2026-10-29.png",
+      "sha256": "cc6b880fa4d5c899c9b65140d0da387f92526815cc9a14d4b90e06e03e69a02d",
+      "itemIds": [
+        "prep-strings-find-all-subset-words"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/strings-find-and-replace-depth-v4-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/strings-find-and-replace-depth-v4-rug-2026-10-29.png",
+      "sha256": "847b6bc247ebbb48529f0379a6294766ab270273b129d078fd1dc05b6835fc09",
+      "itemIds": [
+        "prep-strings-find-and-replace-in-string"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/strings-first-unique-character-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/strings-first-unique-character-depth-v5-rug-2026-10-29.png",
+      "sha256": "7044e1871072dc1663ba5f767f00517c71135a210109451cd9847047e21b0fe0",
+      "itemIds": [
+        "prep-strings-find-first-unique-character"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/strings-group-anagrams-depth-v4-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/strings-group-anagrams-depth-v4-rug-2026-10-29.png",
+      "sha256": "9062bf4b38c539e5097e2a7a551a817bd39e57084b8db98e21d08a7c8c034d13",
+      "itemIds": [
+        "prep-strings-group-anagrams"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/strings-group-shifted-strings-depth-v4-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/strings-group-shifted-strings-depth-v4-rug-2026-10-29.png",
+      "sha256": "7a35e0ad40db36c3d5cbc0d6a8ebfd46eb11d5766f56d88e8fb00959d3e7ab52",
+      "itemIds": [
+        "prep-strings-group-shifted-strings"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/strings-is-anagram-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/strings-is-anagram-depth-v5-rug-2026-10-29.png",
+      "sha256": "5be8ee0d6de3594c690836a8cf74fd7b71e1029fe42ec38b3492b434975b8bc0",
+      "itemIds": [
+        "prep-strings-is-anagram"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/strings-is-isomorphic-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/strings-is-isomorphic-depth-v5-rug-2026-10-29.png",
+      "sha256": "5bf7bbc35c077cb80d1ca945a90031e7235b72f8b515d47fed707315103ad5b7",
+      "itemIds": [
+        "prep-strings-is-isomorphic"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/strings-longest-common-prefix-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/strings-longest-common-prefix-depth-v5-rug-2026-10-29.png",
+      "sha256": "9ee125def342c117c2e6450c485bb15a97687c167ed639f7dd4a8bee5524f40d",
+      "itemIds": [
+        "prep-strings-longest-common-prefix"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/strings-longest-happy-string-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/strings-longest-happy-string-depth-v5-rug-2026-10-29.png",
+      "sha256": "b8ba0545d881856f506744622a64d321103c29f8ea46fb1015dfda4a479f94e8",
+      "itemIds": [
+        "prep-strings-longest-happy-string"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/strings-longest-palindromic-substring-depth-v4-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/strings-longest-palindromic-substring-depth-v4-rug-2026-10-29.png",
+      "sha256": "36ab0661e6f15e2ed958a03b0e8e95fcd4a685c8ebe18a094da9c8fad06d3ced",
+      "itemIds": [
+        "prep-strings-longest-palindromic-substring"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/strings-longest-substring-unique-depth-v4-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/strings-longest-substring-unique-depth-v4-rug-2026-10-29.png",
+      "sha256": "b37b6824ed6af6a7c26a7660f37721131391c53236638f91f8a7fb194c3abfd1",
+      "itemIds": [
+        "prep-strings-longest-substring-with-unique"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/strings-matching-subsequences-depth-v4-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/strings-matching-subsequences-depth-v4-rug-2026-10-29.png",
+      "sha256": "07e6ee8681921a80b695860feda0e097c410b9a1bb15d7c35c9ce176ae6300bc",
+      "itemIds": [
+        "prep-strings-number-of-matching-subsequences"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/strings-min-insertions-palindrome-depth-v8-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/strings-min-insertions-palindrome-depth-v8-rug-2026-10-29.png",
+      "sha256": "b5dbe5d3398d7516a6172e29172d4c90cc8e2b3bd2a3931c2503029b13507f90",
+      "itemIds": [
+        "prep-strings-min-insertions-to-form-palin"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/strings-minimum-add-parentheses-depth-v5-rug-2026-11-04.png",
+      "logicalPath": "memory-room-previews/strings-minimum-add-parentheses-depth-v5-rug-2026-11-04.png",
+      "sha256": "549162b51f1b481b113e1411d323ddf19f4ad511dd412b1e3859990a7bb6fafa",
+      "itemIds": [
+        "prep-strings-minimum-add-to-make-parentheses-valid"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/strings-minimum-remove-parentheses-depth-v4-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/strings-minimum-remove-parentheses-depth-v4-rug-2026-10-29.png",
+      "sha256": "d798b4cd148566ec7d67dddd38014884811e673e04065a942b7ec5669a5123e0",
+      "itemIds": [
+        "prep-strings-minimum-remove-to-make-valid-parentheses"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/strings-minimum-time-difference-depth-v4-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/strings-minimum-time-difference-depth-v4-rug-2026-10-29.png",
+      "sha256": "7a617a83a29f74179e772ae915f81b516a61d81d3ce7680b6cbe405941065fc0",
+      "itemIds": [
+        "prep-strings-minimum-time-difference"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/strings-minimum-time-rope-colorful-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/strings-minimum-time-rope-colorful-depth-v5-rug-2026-10-29.png",
+      "sha256": "ad087f66fce6516173064420e81124095dd8fc24d6a7d385f346c23e27a42a58",
+      "itemIds": [
+        "prep-strings-minimum-time-to-make-rope-colorful"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/strings-ransom-note-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/strings-ransom-note-depth-v5-rug-2026-10-29.png",
+      "sha256": "499b95ef7b02c050c493fa0408b3779aebc761507f44e60c897e25d1dc188968",
+      "itemIds": [
+        "prep-strings-ransom-note"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/strings-repeated-substrings-size-k-depth-v4-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/strings-repeated-substrings-size-k-depth-v4-rug-2026-10-29.png",
+      "sha256": "8dc968dc7a1fe1a93a8cbdee15d256cd80e42784273d7230354e06737c66418f",
+      "itemIds": [
+        "prep-strings-find-repeated-substrings-size-k"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/strings-reverse-words-preserve-gaps-depth-v4-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/strings-reverse-words-preserve-gaps-depth-v4-rug-2026-10-29.png",
+      "sha256": "3380bdec28d176177e1b1bb9dfaa632ff2240eb80e6637e2c46f20272a1d746c",
+      "itemIds": [
+        "prep-strings-reverse-words"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/strings-reverse-words-single-spaces-depth-v5-rug-2026-11-04.png",
+      "logicalPath": "memory-room-previews/strings-reverse-words-single-spaces-depth-v5-rug-2026-11-04.png",
+      "sha256": "043eb1dfd66e5c393c2cca13eb616eea9c3a01864e9310b7163583e149929802",
+      "itemIds": [
+        "prep-strings-reverse-words-in-a-string"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/strings-rotate-string-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/strings-rotate-string-depth-v5-rug-2026-10-29.png",
+      "sha256": "59c4352142199b66530eceb77f05ef53fedd31b2e58b30c8f54d48f05e0de6a4",
+      "itemIds": [
+        "prep-strings-rotate-string"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/strings-run-length-encoding-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/strings-run-length-encoding-depth-v5-rug-2026-10-29.png",
+      "sha256": "311c75138aec69d1e4317916562b63a4d561f453ecb5032e49cc827161b01153",
+      "itemIds": [
+        "prep-strings-run-length-encoding"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/strings-shortest-way-form-string-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/strings-shortest-way-form-string-depth-v5-rug-2026-10-29.png",
+      "sha256": "88727a3d116e0c3fd97116b72e85f0a13f05cece66cf2b018d8c83f5bc72a48e",
+      "itemIds": [
+        "prep-strings-shortest-way-to-form-string"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/strings-sum-prefix-scores-depth-v5-rug-2026-11-04.png",
+      "logicalPath": "memory-room-previews/strings-sum-prefix-scores-depth-v5-rug-2026-11-04.png",
+      "sha256": "3f10aecb632bd69993e7a281594bc487cf26adef690b30f8e70996ec789d0325",
+      "itemIds": [
+        "prep-strings-sum-of-prefix-scores-of-strings"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/strings-swap-adjacent-lr-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/strings-swap-adjacent-lr-depth-v5-rug-2026-10-29.png",
+      "sha256": "de08c58c7d31c86ac0d86423bf6f54ce0b7f32bc181bcb2cb6f8ef7453680df4",
+      "itemIds": [
+        "prep-strings-swap-adjacent-in-lr-string"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/strings-swap-even-odd-depth-v4-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/strings-swap-even-odd-depth-v4-rug-2026-10-29.png",
+      "sha256": "193c643a6a4d014fd370cdfd8e3807be93927d9e5208dd5a0268b5acb445d6bd",
+      "itemIds": [
+        "prep-strings-swap-even-odd"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/strings-text-justification-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/strings-text-justification-depth-v5-rug-2026-10-29.png",
+      "sha256": "e5341666cb7afe385424458a9bceb050cf9708d883c1fd2e4f1ff034fa393bfa",
+      "itemIds": [
+        "prep-strings-text-justification"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/strings-valid-number-depth-v6-rug-2026-11-04.png",
+      "logicalPath": "memory-room-previews/strings-valid-number-depth-v6-rug-2026-11-04.png",
+      "sha256": "edae9904e7c4232938385438c5610f6e720a08a9680f082d64754198e824cb10",
+      "itemIds": [
+        "prep-strings-valid-number"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/strings-word-break-depth-v8-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/strings-word-break-depth-v8-rug-2026-10-29.png",
+      "sha256": "0614e5ca7f23040ac0876c01a494ec4322f858624ada09051089069845962d36",
+      "itemIds": [
+        "prep-strings-word-break"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/strings-word-wrap-depth-v6-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/strings-word-wrap-depth-v6-rug-2026-10-29.png",
+      "sha256": "63843d0343ba3abec1adc3c547584666d122876ec3ce023962d3ed724f7f4d3a",
+      "itemIds": [
+        "prep-strings-word-wrap"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/subarray-sum-k-everyday-v4-2026-10-29.png",
+      "logicalPath": "memory-room-previews/subarray-sum-k-everyday-v4-2026-10-29.png",
+      "sha256": "747205f99f1ac48a2704e3d2c900892d6c3babb64de73ea50dcad84d39f76af0",
+      "itemIds": [
+        "prep-prefix-sum-subarray-sum-equals-k",
+        "subarray-sum-k-core"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/subarray-sum-k-shared-cabinet-v1.png",
+      "logicalPath": "memory-room-previews/subarray-sum-k-shared-cabinet-v1.png",
+      "sha256": "b8a1ed25cad0d9a2a3df966ed43197b231c0c179cbf852ffa7c3ecba348ec216",
+      "itemIds": [
+        "subarray-sum-k-core",
+        "prep-prefix-sum-subarray-sum-equals-k"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/subarray-sum-prefix-pair-second-solution-v1.png",
+      "logicalPath": "memory-room-previews/subarray-sum-prefix-pair-second-solution-v1.png",
+      "sha256": "28a00a4c5a3249674e5f7fcb0928108168eb5cf29c50f419712abfa724be1849",
+      "itemIds": [
+        "subarray-sum-k-core",
+        "prep-prefix-sum-subarray-sum-equals-k"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/swim-rising-water-everyday-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/swim-rising-water-everyday-v5-rug-2026-10-29.png",
+      "sha256": "d1173d7d5c89302c957e61e9eb1042217c023800c09e621d1464cc0ad2ddd51e",
+      "itemIds": [
+        "imp-5-swim-in-rising-water"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/top-k-frequent-min-heap-second-solution-v1.png",
+      "logicalPath": "memory-room-previews/top-k-frequent-min-heap-second-solution-v1.png",
+      "sha256": "3d0044409b75fa237a809877760cf7341538e2b6f45a589dd88a9e55a49a70ba",
+      "itemIds": [
+        "prep-hash-maps-find-top-k-frequent-elements",
+        "prep-sorting-top-k-frequent-elements"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/top-k-frequent-shared-cabinet-v1.png",
+      "logicalPath": "memory-room-previews/top-k-frequent-shared-cabinet-v1.png",
+      "sha256": "cd1fe5144750415ca8fe9dd66f3a0ce1636662d5618795ac98c9c589e473589c",
+      "itemIds": [
+        "prep-hash-maps-find-top-k-frequent-elements",
+        "prep-sorting-top-k-frequent-elements"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/topological-sort-everyday-v4-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/topological-sort-everyday-v4-rug-2026-10-29.png",
+      "sha256": "0b1f32660e5d49b85c59615b1943e3da6447bd9abfaf4c03e9343abb82d28873",
+      "itemIds": [
+        "topological-sort"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/trapping-rain-water-everyday-v4-2026-10-29.png",
+      "logicalPath": "memory-room-previews/trapping-rain-water-everyday-v4-2026-10-29.png",
+      "sha256": "417a205cb7b4d096ade33231742c7c6b79f7f2d82b8f0e6012206b5e3adcbc05",
+      "itemIds": [
+        "prep-stacks-queues-trapping-rain-water"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/trees-binary-lca-depth-v4-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/trees-binary-lca-depth-v4-rug-2026-10-29.png",
+      "sha256": "d16656d7d5826202bff6cf890f81a51778fc30f4cd0338a8c729c6a352387a5b",
+      "itemIds": [
+        "prep-trees-lowest-common-ancestor-of-a-binary-tree"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/trees-binary-lca-parent-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/trees-binary-lca-parent-depth-v5-rug-2026-10-29.png",
+      "sha256": "193b5fc97c6f2a7d19aeb2eecf83b41e8ffca4f17db8eca2bc102b74e4545f60",
+      "itemIds": [
+        "prep-trees-lowest-common-ancestor-of-a-binary-tree-iii"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/trees-binary-tree-right-side-view-depth-v6-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/trees-binary-tree-right-side-view-depth-v6-rug-2026-10-29.png",
+      "sha256": "94b9a88d62b62395be7c2669253aec1c620bb268accb60836b80349464418312",
+      "itemIds": [
+        "prep-trees-binary-tree-right-side-view",
+        "prep-trees-print-side-view"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/trees-binary-tree-to-doubly-depth-v4-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/trees-binary-tree-to-doubly-depth-v4-rug-2026-10-29.png",
+      "sha256": "27c6fb367cfc8d647e635b548a989315e3a15688957a81c1e31e3688a881dc8c",
+      "itemIds": [
+        "prep-trees-convert-binary-tree-to-doubly"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/trees-binary-tree-vertical-order-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/trees-binary-tree-vertical-order-depth-v5-rug-2026-10-29.png",
+      "sha256": "cdd6522636dcd12c09159d9b62df29f90f8b642321dbdbbc34db7c6d4322962e",
+      "itemIds": [
+        "prep-trees-binary-tree-vertical-order-traversal",
+        "prep-trees-print-vertical"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/trees-binary-tree-zigzag-level-order-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/trees-binary-tree-zigzag-level-order-depth-v5-rug-2026-10-29.png",
+      "sha256": "d545f79bdbd94ee374af087a7e17c91b235397e2390243686548df485571211a",
+      "itemIds": [
+        "prep-trees-binary-tree-zigzag-level-order-traversal"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/trees-bst-iterator-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/trees-bst-iterator-depth-v5-rug-2026-10-29.png",
+      "sha256": "5d10ff6551dd86366da137f5210b311c589f20c9906127976f5627ccdb4fbbf7",
+      "itemIds": [
+        "prep-trees-binary-search-tree-iterator"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/trees-bst-to-sorted-doubly-list-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/trees-bst-to-sorted-doubly-list-depth-v5-rug-2026-10-29.png",
+      "sha256": "a6799c7647a853f474379d497399ce9ec5f33191e95cad43c473dd34a6c9e2b7",
+      "itemIds": [
+        "prep-trees-convert-binary-search-tree-to-sorted-doubly-linked-list"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/trees-count-good-nodes-depth-v6-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/trees-count-good-nodes-depth-v6-rug-2026-10-29.png",
+      "sha256": "55bf8f6e4e035999d891b76b1d20686c4d135852b603b9aea24cc353c8e4304c",
+      "itemIds": [
+        "prep-trees-count-good-nodes-in-binary-tree"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/trees-distance-two-nodes-depth-v4-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/trees-distance-two-nodes-depth-v4-rug-2026-10-29.png",
+      "sha256": "c9fee2f4a36b7415ad330511a10d3db1b0f95c8186a20bc858d59680d4bb61ad",
+      "itemIds": [
+        "prep-trees-find-distance-of-two-nodes"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/trees-find-leaves-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/trees-find-leaves-depth-v5-rug-2026-10-29.png",
+      "sha256": "9957b49f9d7f30f5d8df642baff911f02e37e2916dbcb186c8ae3425d046d6ea",
+      "itemIds": [
+        "prep-trees-find-leaves-of-binary-tree"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/trees-flip-tree-depth-v4-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/trees-flip-tree-depth-v4-rug-2026-10-29.png",
+      "sha256": "5ce8a81127964d891bd8cd665737bc4f1ecfdabf1dd47844617ab59b5036c541",
+      "itemIds": [
+        "prep-trees-flip-tree"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/trees-get-diameter-depth-v5-rug-2026-11-04.png",
+      "logicalPath": "memory-room-previews/trees-get-diameter-depth-v5-rug-2026-11-04.png",
+      "sha256": "4ec894239557dc89256e5b0c528ae0eb96c1f39b13ddc6c676d458d1639d9d24",
+      "itemIds": [
+        "prep-trees-get-diameter"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/trees-get-height-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/trees-get-height-depth-v5-rug-2026-10-29.png",
+      "sha256": "ebdb432b234ae89cdb1c5f8aa82403ffc6c3fcb63587e786edb15431b3f9be83",
+      "itemIds": [
+        "prep-trees-get-height"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/trees-inorder-successor-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/trees-inorder-successor-depth-v5-rug-2026-10-29.png",
+      "sha256": "fb54064a0652543bac56107ff29141c67a926b942a9ca15969a6fd9123370a16",
+      "itemIds": [
+        "prep-trees-inorder-successor-in-bst"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/trees-is-balanced-depth-v5-2026-10-28.png",
+      "logicalPath": "memory-room-previews/trees-is-balanced-depth-v5-2026-10-28.png",
+      "sha256": "55edb4484a8906e7c61f6008ff491a63072a2f89da40a9b8deae4cef3af8e4fe",
+      "itemIds": [
+        "prep-trees-is-balanced"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/trees-is-bst-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/trees-is-bst-depth-v5-rug-2026-10-29.png",
+      "sha256": "561c5e350f08e73f2c6920cbe91fc754e6c132a53159743a7cfa40824ac9c09f",
+      "itemIds": [
+        "prep-trees-is-bst"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/trees-is-complete-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/trees-is-complete-depth-v5-rug-2026-10-29.png",
+      "sha256": "734501ac99de746a343255323f8152bbe7f358e8cad5c76ba7a3dbebc6fcb9c7",
+      "itemIds": [
+        "prep-trees-is-complete"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/trees-is-subtree-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/trees-is-subtree-depth-v5-rug-2026-10-29.png",
+      "sha256": "0cabc94a1af27c08d80be02a6ff5a18892598a2d1e1763a330c847f19e871b43",
+      "itemIds": [
+        "prep-trees-is-subtree"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/trees-is-symmetric-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/trees-is-symmetric-depth-v5-rug-2026-10-29.png",
+      "sha256": "b23b23660fa635dd03d9cb635f637d4b0fbca73cbbdd67b5e4eba94c5018e901",
+      "itemIds": [
+        "prep-trees-is-symmetric"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/trees-iterative-inorder-traversal-depth-v4-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/trees-iterative-inorder-traversal-depth-v4-rug-2026-10-29.png",
+      "sha256": "fbd9a62276d0810bd79a2c54c945d3d422661f7b246ffb4c57c19fe64c99eb2a",
+      "itemIds": [
+        "prep-trees-binary-tree-traversal-iteratively"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/trees-kth-largest-bst-depth-v6-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/trees-kth-largest-bst-depth-v6-rug-2026-10-29.png",
+      "sha256": "cb7547d5c311165bd3dd254e757301c38bf53ebc299e0fd6e39999c8fee9e80c",
+      "itemIds": [
+        "prep-trees-find-kth-largest-in-bst"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/trees-level-order-depth-v6-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/trees-level-order-depth-v6-rug-2026-10-29.png",
+      "sha256": "b1d6d65a058de3af93f0b539b9396f9d4d66a6bce8ce208ed6f95a849735c9bb",
+      "itemIds": [
+        "prep-trees-level-order"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/trees-longest-different-path-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/trees-longest-different-path-depth-v5-rug-2026-10-29.png",
+      "sha256": "97d47eb93b9ee13455e7834fb3e120f7ee94c4476af6d1a16201d71324a85743",
+      "itemIds": [
+        "prep-trees-longest-path-with-different-adjacent-characters"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/trees-monarchy-succession-depth-v4-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/trees-monarchy-succession-depth-v4-rug-2026-10-29.png",
+      "sha256": "8af9f0b5d561683545a6749ceb462484f48cde245eb7962e0ed32577f10634d9",
+      "itemIds": [
+        "prep-trees-nary-tree-monarchy-succession"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/trees-nary-diameter-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/trees-nary-diameter-depth-v5-rug-2026-10-29.png",
+      "sha256": "ca4668f6ad45733ee3209440fa0e8e6856fefcc8a1bad380956f7cf1a87c8271",
+      "itemIds": [
+        "prep-trees-nary-tree-diameter"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/trees-nary-distance-depth-v4-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/trees-nary-distance-depth-v4-rug-2026-10-29.png",
+      "sha256": "f5c9824e91edf09c7ac2d4e90010c142b550fe6c22d833061d03e7e59c194a5e",
+      "itemIds": [
+        "prep-trees-nary-tree-distance-of-two-nodes"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/trees-nary-height-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/trees-nary-height-depth-v5-rug-2026-10-29.png",
+      "sha256": "d9fda83de08ebeb1b0d9d951a399224e37bb33240d28d11318cbed484aa4392d",
+      "itemIds": [
+        "prep-trees-nary-tree-height"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/trees-nary-iterative-traversal-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/trees-nary-iterative-traversal-depth-v5-rug-2026-10-29.png",
+      "sha256": "1553bd4794f9531d17d77850572fcad7c3b73da95311a2656c252c2c5968befe",
+      "itemIds": [
+        "prep-trees-nary-tree-traversal-iteratively"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/trees-nary-lca-depth-v6-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/trees-nary-lca-depth-v6-rug-2026-10-29.png",
+      "sha256": "60d041f00290fea565137f2dd47649ed0ddcc9e3a4c8794e165efb32c44fbf05",
+      "itemIds": [
+        "prep-trees-nary-tree-lowest-common-ancestor"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/trees-nary-level-order-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/trees-nary-level-order-depth-v5-rug-2026-10-29.png",
+      "sha256": "c96761b56bf20414d2acb5614b2c2bf414e139603064903b9473b081405af6f4",
+      "itemIds": [
+        "prep-trees-nary-tree-level-order"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/trees-path-sum-k-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/trees-path-sum-k-depth-v5-rug-2026-10-29.png",
+      "sha256": "c6b59e7fb081322d105ae4a151890403a5625e57f02754bc689463447fb51d27",
+      "itemIds": [
+        "prep-trees-path-sum-to-k"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/trees-populate-next-pointers-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/trees-populate-next-pointers-depth-v5-rug-2026-10-29.png",
+      "sha256": "9630ed05bb833f83654dff1ca5c502bae15cb3adc79c0f4552602103168d5fc2",
+      "itemIds": [
+        "prep-trees-populate-next-pointers-to-right"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/trees-print-leaves-depth-v6-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/trees-print-leaves-depth-v6-rug-2026-10-29.png",
+      "sha256": "5908d9c30cc65872e0d3de1fdb671e237f6697227f379c856bc40a247390bbfa",
+      "itemIds": [
+        "prep-trees-print-leaves"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/trees-recover-bst-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/trees-recover-bst-depth-v5-rug-2026-10-29.png",
+      "sha256": "a480357294d1e22625e335414440647830e88c366af20a1b6d804ce5c3997d9b",
+      "itemIds": [
+        "prep-trees-recover-binary-search-tree"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/trees-root-to-leaf-paths-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/trees-root-to-leaf-paths-depth-v5-rug-2026-10-29.png",
+      "sha256": "d1a90e2480b0e8f926bf8f36d33a45e349ab9d59d65491be975334ecbc7e1890",
+      "itemIds": [
+        "prep-trees-print-all-root-to-leaf-paths"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/trees-serialize-bfs-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/trees-serialize-bfs-depth-v5-rug-2026-10-29.png",
+      "sha256": "733c9bdc4118fd9ce2bb92c77729c3fb86db35a3accfb38ce34aaa8f3e23315a",
+      "itemIds": [
+        "prep-trees-serialize-and-deserialize"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/trees-sorted-array-to-bst-depth-v4-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/trees-sorted-array-to-bst-depth-v4-rug-2026-10-29.png",
+      "sha256": "c358e63b9359854e66b1180758e74fdcade6cc8e57bccfbaf428234577de6bb8",
+      "itemIds": [
+        "prep-trees-convert-sorted-array-to-bst"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/trees-sorted-list-to-bst-depth-v4-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/trees-sorted-list-to-bst-depth-v4-rug-2026-10-29.png",
+      "sha256": "6bb232dfb7580ea41004d2f8dabfb00017f9f71534be85da067bf1d72cf0c0ed",
+      "itemIds": [
+        "prep-trees-convert-sorted-linked-list-to-bst"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/trees-sum-nodes-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/trees-sum-nodes-depth-v5-rug-2026-10-29.png",
+      "sha256": "9fd6b91473a8534aef443e73a4abfb9f5856cd0f62dfbe312980372715e2e066",
+      "itemIds": [
+        "prep-trees-sum-of-nodes"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/trees-tree-directions-depth-v6-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/trees-tree-directions-depth-v6-rug-2026-10-29.png",
+      "sha256": "f5e96daa764fd2d8644befcf77b152220fad8f73929d316f1402d70812d77b62",
+      "itemIds": [
+        "prep-trees-step-by-step-directions-from-a-binary-tree-node-to-another"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/trees-vertical-tie-sort-depth-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/trees-vertical-tie-sort-depth-v5-rug-2026-10-29.png",
+      "sha256": "d04067518773f92eaf1c0227836bae5cb9fcbdb29ac03606b90255e6de5ea0ae",
+      "itemIds": [
+        "prep-trees-vertical-order-traversal-of-a-binary-tree"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/two-sum-brute-force-second-solution-v1.png",
+      "logicalPath": "memory-room-previews/two-sum-brute-force-second-solution-v1.png",
+      "sha256": "af2ca8716b237757af3cb256fc1f886a97951f63d548297d856468a2e00fe2e3",
+      "itemIds": [
+        "prep-arrays-two-sum"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/two-sum-shared-cabinet-refined-v1.png",
+      "logicalPath": "memory-room-previews/two-sum-shared-cabinet-refined-v1.png",
+      "sha256": "9ff93a9fda09420272eeb8f6550e51c0fd90bcc02234bf19e01ab4f31f6e8a0c",
+      "itemIds": [
+        "prep-arrays-two-sum"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/union-find-kruskal-bruno-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/union-find-kruskal-bruno-v5-rug-2026-10-29.png",
+      "sha256": "92b72b50246486ec346e6606e6542065b9f17ab9b9f20e7f20130c17749f0c68",
+      "itemIds": [
+        "union-find"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/valid-palindrome-iii-everyday-v6-buffer-2026-10-29.png",
+      "logicalPath": "memory-room-previews/valid-palindrome-iii-everyday-v6-buffer-2026-10-29.png",
+      "sha256": "7e7289d55791ca13b6b18c54b456ac4fe35d160f8abd63ed79eb09fbe3152ce8",
+      "itemIds": [
+        "imp-85-valid-palindrome-iii"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/visible-points-everyday-v5-2026-10-29.png",
+      "logicalPath": "memory-room-previews/visible-points-everyday-v5-2026-10-29.png",
+      "sha256": "8079f824cce0c40be621bc6cb3e41405c8b43b9e899cec22e0a5083ede1c14ae",
+      "itemIds": [
+        "prep-math-maximum-number-of-visible-points"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/weighted-job-scheduler-everyday-v5-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/weighted-job-scheduler-everyday-v5-rug-2026-10-29.png",
+      "sha256": "d491704d2dd1a8a1d83a0beb88ba50d5787e18beb4368424dbd193027d7db605",
+      "itemIds": [
+        "prep-intervals-weighted-job-scheduler"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/word-ladder-buffer-v6-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/word-ladder-buffer-v6-rug-2026-10-29.png",
+      "sha256": "694ddd7c8c44445af6044bb5ce73ba6285c9ca2b72c87915c1e00efe1173053d",
+      "itemIds": [
+        "imp-10-word-ladder"
+      ]
+    },
+    {
+      "sourcePath": "assets/memory-scene-previews/word-search-ii-everyday-v4-rug-2026-10-29.png",
+      "logicalPath": "memory-room-previews/word-search-ii-everyday-v4-rug-2026-10-29.png",
+      "sha256": "c98df4f8a87996dd95f97547c7dcf0a03549e69f570a0b1a6fe3e97bd0b25ffe",
+      "itemIds": [
+        "imp-45-word-search-ii"
+      ]
+    }
+  ]
+}

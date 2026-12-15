@@ -1,0 +1,41 @@
+{
+  "problemId": "selection-sort",
+  "roomId": "problem-extended",
+  "selectedLogicalPath": "memory-scenes/problems/sorting/selection-sort/extended.webp",
+  "videoLogicalPath": "memory-scenes/problems/sorting/selection-sort/extended.mp4",
+  "model": "veo-3.1-fast-generate-001",
+  "provider": "Google Vertex AI Veo",
+  "project": "linearpad-196120",
+  "createdAt": "2026-10-20T10:30:03.769732+00:00",
+  "reference": "reference.png",
+  "referenceSha256": "3103aee03f8e70f6cf865bdf4def4ce97a57555467350f22138deec5d10f32ff",
+  "prompt": "prompt.md",
+  "promptSha256": "81bcdb419291768c304812f62815dd0b8c63fce229376c52443aa47e7bbed5a9",
+  "firstAndLastFrameAreTheSameImage": true,
+  "durationSeconds": 6,
+  "aspectRatio": "16:9",
+  "resolution": "720p",
+  "publication": "published optional motion for this published Memory Room",
+  "status": "generated",
+  "operation": "projects/linearpad-196120/locations/global/publishers/google/models/veo-3.1-fast-generate-001/operations/079c0097-7645-45ef-8246-9a2a2e347b35",
+  "attempt": 2,
+  "video": "result.mp4",
+  "videoSha256": "684b9f051be8bd008a445f7e623cf43f51b055b2e7dbb9feb47a9ae89971386f",
+  "videoBytes": 1048454,
+  "catalogAssetKey": "memory-scenes/problems/sorting/selection-sort/extended.684b9f051be8.mp4",
+  "r2OriginVerified": true,
+  "previousAttempts": [
+    {
+      "attempt": 1,
+      "operation": "projects/linearpad-196120/locations/global/publishers/google/models/veo-3.1-fast-generate-001/operations/2a89646c-2ebc-4005-826b-22bc2990d5a1",
+      "prompt": "prompt-v1.md",
+      "promptSha256": "0984ee92be87658d6c9b720d67c75e60c819b316e5e62f5f1c8107af2d88cffc",
+      "video": "result-v1.mp4",
+      "videoSha256": "7de24d5e931a52b04657c39f0e3650e7204894dc2cf80d5df2b7ec4ec4b860f4",
+      "catalogAssetKey": "memory-scenes/problems/sorting/selection-sort/extended.7de24d5e931a.mp4",
+      "publishedAt": "2026-10-20T08:24:34.314287+00:00",
+      "r2OriginVerified": true
+    }
+  ],
+  "publishedAt": "2026-10-20T10:45:13.842688+00:00"
+}

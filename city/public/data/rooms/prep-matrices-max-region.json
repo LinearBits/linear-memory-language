@@ -1,0 +1,52 @@
+{
+  "id": "prep-matrices-max-region",
+  "setting": "partition-maze",
+  "kit": "badger",
+  "settingLine": "Partition maze with a six-cell eight-connected green region.",
+  "anchor": {
+    "owner": "badger",
+    "beacon": null,
+    "performer": null,
+    "action": "Flood all eight neighboring directions to size each region.",
+    "face": "Focused on the active worked-example state, with hands and gaze directed toward the next verified step."
+  },
+  "support": [],
+  "cast": [
+    "h"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "Rows are 1100 / 0110 / 0010 / 1001. Six connected ones occupy (0,0),(0,1),(1,1),(1,2),(2,2),(3,3); (3,0) is isolated.",
+  "modifiers": [],
+  "props": [],
+  "turn": "Diagonal corners join one region.",
+  "oddity": "The diagonal connection from (2,2) to (3,3) makes the large region size six.",
+  "tone": {
+    "register": "hushed wonder",
+    "intensity": "theatrical",
+    "light": "Warm room light with the input, active state, and output legible at thumbnail scale.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(m·n)"
+  },
+  "trap": "Count only the four side neighbours — the diagonal corner tiles belong to the same region.",
+  "probe": {
+    "room": "Partition maze with a six-cell eight-connected green region.",
+    "who": "Flood all eight neighboring directions to size each region.",
+    "impossible": "The diagonal connection from (2,2) to (3,3) makes the large region size six.",
+    "means": "mark every visited one through eight-neighbor DFS and take the largest component size"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-alternate-v2",
+      "sourcePath": "art/rooms/problems/partition-maze/badger/prep-matrices-max-region/variants/room-v2.png",
+      "sha256": "12b4bddfe2bae0c516e4185551686590bf455bcd89c218ebd5d8b528c9d22d69",
+      "bytes": 1492454,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/matrices/max-region/alternate/v2.245d80e6620d.webp",
+      "optimizedSha256": "245d80e6620d231d1302e849664b44cdfd07e854916d88034f339214981dc5fe"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "prep-design-snapshot-array",
+  "setting": "workshop-bench",
+  "kit": "open-machine",
+  "settingLine": "A deep, walkable design workshop holds a array history drawers and a snapshot search control inside one open bench machine.",
+  "anchor": {
+    "owner": null,
+    "beacon": "open-machine",
+    "performer": "ness",
+    "action": "Ness, dark-curled in a black jacket with gold badge, works fixed history-search controls inside the open machine and studies the old value.",
+    "face": "Ness studies the old value returned from snapshot zero."
+  },
+  "support": [],
+  "cast": [
+    "ness"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "staged input: {   \"length\": 3,   \"ops\": [     {\"kind\": \"set\", \"index\": 0, \"val\": 5},     {\"kind\": \"snap\"},     {\"kind\": \"set\", \"index\": 0, \"val\": 6},     {\"kind\": \"get\", \"index\": 0, \"snapId\": 0}   ] }; output: [0, 5].",
+  "modifiers": [],
+  "props": [],
+  "turn": "History search recovers older value",
+  "oddity": "The query control selects index 0 at snapshot 0 and lands on the last history pair whose stamp is ≤ 0, yielding old value 5 even while current value is 6.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "theatrical",
+    "light": "One task lamp lights the actor and changing miniature state across a deep, walkable workshop.",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(1) set/snap · O(log u) get"
+  },
+  "trap": "Copy the whole array at every snap — memory explodes long before the snapshots run out.",
+  "probe": {
+    "room": "the deep design workshop with its array history drawers and a snapshot search control",
+    "who": "Ness, dark-curled in a black jacket with gold badge, works fixed history-search controls inside the open machine and studies the old value.",
+    "impossible": "The query control selects index 0 at snapshot 0 and lands on the last history pair whose stamp is ≤ 0, yielding old value 5 even while current value is 6.",
+    "means": "append a snapshot-and-value jar per index only when the value changes, then binary-search that index's jars for the last snapshot at or before the query"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-visual-cue",
+      "sourcePath": "art/rooms/problems/workshop-bench/open-machine/prep-design-snapshot-array/variants/room-grammar-v2-15-review.png",
+      "sha256": "facb493fcffe2d3a7455eddeff17c08d452b7b9547a6f32c8d05aee1fc6afe84",
+      "bytes": 2551550,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/design/snapshot-array/visual-cue.73598a10446e.webp",
+      "optimizedSha256": "73598a10446ebdade1e4d21b075dcc785829f6487f1d42a71114c80fe678a3d5"
+    }
+  ]
+}

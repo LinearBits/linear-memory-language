@@ -1,0 +1,57 @@
+{
+  "id": "prep-linked-lists-insert-into-a-sorted-circular-linked-list",
+  "setting": "chain-workshop",
+  "kit": "re-link",
+  "settingLine": "Chain workshop with an exact three-node circular input and a four-node result ring.",
+  "anchor": {
+    "owner": null,
+    "beacon": "re-link",
+    "performer": "ness",
+    "action": "Ness clips the green new node 2 between nodes 1 and 3, completing the circular 3→4→1→2→3 result.",
+    "face": "doubting lean: chin tucked, head turned to the yawning seam, one eye slit with cheek pushed up, mouth pulled aside, weight back on the far hip"
+  },
+  "support": [],
+  "cast": [
+    "ness"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "Circular list head 3, values [3,4,1]; insert 2 after 1. From head 3 the result is [3,4,1,2], returning to 3.",
+  "modifiers": [],
+  "props": [
+    {
+      "id": "list-link-size-sorted",
+      "where": "the ring graded small to large around its loop, link size the value; the largest link hanging directly before the smallest at the seam"
+    }
+  ],
+  "turn": "the big-to-small seam still fits",
+  "oddity": "under her left hand the ring's largest and smallest links are pulling apart on their own, the seam yawning open to receive her new link",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "medium",
+    "light": "one cool pool of lamplight from a lamp hung deep over the ring, long shadows down the brick, still dusty air",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "search only for a normal gap where prev is at most the value at most cur — the max-to-min seam and the all-equal full lap never get a case.",
+  "probe": {
+    "room": "workshop with an input 3→4→1 ring and a result 3→4→1→2 ring",
+    "who": "Ness clipping a green new node 2 between 1 and 3",
+    "impossible": "the closed ring opening and reclosing at the insertion gap",
+    "means": "walk prev and cur around the ring; insert in a normal gap, or at the max-to-min seam, or anywhere after a full lap"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-alternate-v2",
+      "sourcePath": "art/rooms/problems/chain-workshop/re-link/prep-linked-lists-insert-into-a-sorted-circular-linked-list/variants/room-v2.png",
+      "sha256": "7ab3ee37ce7fdbf206fb140522da9dbf72f1b83534f587a1c991406c8953dd2f",
+      "bytes": 1487072,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/linked-lists/insert-into-a-sorted-circular-linked-list/alternate/v2.74e9bde471d0.webp",
+      "optimizedSha256": "74e9bde471d056a783f0f3be9ede55f96006cd5067959965b35aeb97b6ef2032"
+    }
+  ]
+}

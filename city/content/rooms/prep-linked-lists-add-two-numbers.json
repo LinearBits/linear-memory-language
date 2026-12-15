@@ -1,0 +1,62 @@
+{
+  "id": "prep-linked-lists-add-two-numbers",
+  "setting": "chain-workshop",
+  "kit": "re-link",
+  "settingLine": "Chain workshop with two complete three-digit source chains and a complete three-digit result chain.",
+  "anchor": {
+    "owner": null,
+    "beacon": "re-link",
+    "performer": "dex",
+    "action": "Dex points to the finished 7→0→8 result beneath 2→4→3 and 5→6→4.",
+    "face": "live-link calm: brows level, lids relaxed, closed-mouth smile, steady hands on the new link, unhurried shoulders, weight even."
+  },
+  "support": [],
+  "cast": [
+    "dex",
+    "tya"
+  ],
+  "witness": {
+    "human": "tya",
+    "doing": "mid-depth beside the source chains, up on her toes, body twisted toward the spare ring waiting ahead on the empty clip",
+    "face": "shock: O-mouth, round eyes, whole body twisted toward the spare ring hanging on the next empty clip"
+  },
+  "null_marker": null,
+  "data": "l1=[2,4,3] represents 342, l2=[5,6,4] represents 465; sum 807 is stored as [7,0,8].",
+  "modifiers": [],
+  "props": [
+    {
+      "id": "dummy-ring",
+      "where": "a blank oversized starter ring of dull metal between the ceiling hook and the growing chain's first link, carrying nothing"
+    }
+  ],
+  "turn": "Sum past ten carries forward",
+  "oddity": "a spare ring shed by the link in his hands has crawled ahead on its own and waits on the chain's next empty clip.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "subtle",
+    "light": "warm even workshop wash, sleeves rolled, faint forge-dust in the air, no single pool",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(max(n,m))"
+  },
+  "trap": "read both lists into integers, add, rebuild — it overflows and throws away the one-link-at-a-time walk.",
+  "probe": {
+    "room": "the workshop with L1, L2, and RESULT chain rows",
+    "who": "Dex checking 807 while Tya admires the full result",
+    "impossible": "three result links hanging in exact reverse-order sum positions",
+    "means": "sum = carry + l1 + l2; clip a link of sum mod ten; carry = sum div ten; loop while either list or the carry remains"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/chain-workshop/re-link/prep-linked-lists-add-two-numbers/variants/room-extended.png",
+      "sha256": "99f90e34f2738268605c1eeb113279128ff2f319bc3928fd55a43a6453b23c73",
+      "bytes": 2535385,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/linked-lists/add-two-numbers/extended.899f4ea966f5.webp",
+      "optimizedSha256": "899f4ea966f5146b5562df6a26c905d0e87a910f3ef806e982c3322f353e6313"
+    }
+  ]
+}

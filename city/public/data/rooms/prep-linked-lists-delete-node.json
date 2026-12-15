@@ -1,0 +1,52 @@
+{
+  "id": "prep-linked-lists-delete-node",
+  "setting": "chain-workshop",
+  "kit": "re-link",
+  "settingLine": "Warm chain workshop with exact INPUT and RESULT linked-list rows beside Leo on a stool.",
+  "anchor": {
+    "owner": null,
+    "beacon": "re-link",
+    "performer": "leo",
+    "action": "Leo points at the successor value 1 copied into the marked node 5 before bypassing the successor.",
+    "face": "caught thinking: brows up, mouth flattened, head and shoulders tipped toward the swelling link under his hands, weight rocked back on the stool."
+  },
+  "support": [],
+  "cast": [
+    "leo"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "INPUT [4,5,1,9], target index 1 (value 5). Copy successor value 1 and bypass that successor; RESULT [4,1,9].",
+  "modifiers": [],
+  "props": [],
+  "turn": "Become your successor, skip it",
+  "oddity": "the link under his hands swells to the size of the link beneath it, which fades to a hollow outline as his clip reaches past.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "medium",
+    "light": "warm even wash, sleeves rolled, a brighter patch on the stool, calm still air",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(1)"
+  },
+  "trap": "walk from the head to find the previous link — you were never handed the head.",
+  "probe": {
+    "room": "the workshop with exact input 4→5→1→9 and result 4→1→9",
+    "who": "Leo on a stool pointing at the copied successor value",
+    "impossible": "the held link swelling to its successor's size as the successor fades hollow",
+    "means": "node.val = node.next.val; node.next = node.next.next — O(1), no head needed"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-alternate-v2",
+      "sourcePath": "art/rooms/problems/chain-workshop/re-link/prep-linked-lists-delete-node/variants/room-v2.png",
+      "sha256": "302cc95bb4b5c82e02a5bf4f61164e48e710e751609b79df214f445462fc75fb",
+      "bytes": 1423687,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/linked-lists/delete-node/alternate/v2.12c1fefdda85.webp",
+      "optimizedSha256": "12c1fefdda85db401b3a28967a9e8614cc9180f66c4c8c537c9c7d21e35d6343"
+    }
+  ]
+}

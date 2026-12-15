@@ -1,0 +1,71 @@
+{
+  "id": "n-queens",
+  "setting": "tiled-floor",
+  "kit": "sad-return",
+  "settingLine": "A four-by-four tiled board room, a tray of crowned figurines standing at the board's edge.",
+  "anchor": {
+    "owner": null,
+    "beacon": "sad-return",
+    "performer": "dex",
+    "action": "Holding a trial queen withdrawn from a failed diagonal as the four safe queens now stand in rows zero through three; the final columns are [1,3,0,2].",
+    "face": "Empty-handed return — brows drawn in and up at the centre, lids heavy, mouth flat, head down, shoulders dropped, palms out, walking."
+  },
+  "support": [
+    {
+      "owner": null,
+      "beacon": "null-doorway",
+      "performer": "leo",
+      "doing": "at the row-three candidate tile in the near third of the plate, the figurine withdrawn against his chest",
+      "face": "Invalidity recoil — brows up, lids wide, mouth pulled tight, head pulled back, weight back and away from the doorway."
+    }
+  ],
+  "cast": [
+    "dex",
+    "leo"
+  ],
+  "witness": null,
+  "null_marker": "Mr. Null standing in a free-standing built diagonal doorway in the far third, on the line of drained tiles running away from Leo's candidate tile",
+  "data": "A four-by-four board with exactly one queen per row, at zero-based columns [1,3,0,2] from top to bottom. No two queens attack one another.",
+  "modifiers": [],
+  "props": [],
+  "turn": "one queen per row, undo",
+  "oddity": "The row-two figurine's diagonal shadow is still crawling against the light, across Leo's tile and out through the doorway, stopping dead at the threshold.",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "medium",
+    "light": "One pool of lamplight deep over the board; the attack shadows fall against it, air dust-still.",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(n!)"
+  },
+  "trap": "Place all n queens anywhere and check the whole board for attacks only at the end.",
+  "probe": {
+    "room": "the tiled board room with shadows running down the attack lines",
+    "who": "a wizard boy trudging back empty-handed from an exhausted row, a small boy recoiling from a tile with a static figure framed in a diagonal doorway beyond it",
+    "impossible": "a diagonal shadow crawling against the light and stopping dead at the doorway threshold",
+    "means": "place one queen per row, skip any column the doorway frames, and pop the row when nothing is left"
+  },
+  "images": [
+    {
+      "role": "parent",
+      "roomId": "problem",
+      "sourcePath": "art/rooms/problems/tiled-floor/sad-return/n-queens/room.png",
+      "sha256": "2c4743493f23c6ccfd68460b54b20e28203fc8fabeb86e37476a49f84ba0e74d",
+      "bytes": 1397369,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/backtracking/n-queens.4710ae092ee7.webp",
+      "optimizedSha256": "4710ae092ee70ef7928f23b9b6b05aa5aa0f3af8079fe9f1889d6f7bc8e76e7c"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/tiled-floor/sad-return/n-queens/variants/room-extended.png",
+      "sha256": "34f5c2c439573a0d2a00ad9bf1f7cd4b5b1630a6c62a59ee9fac1d85d0f7d292",
+      "bytes": 1502819,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/backtracking/n-queens/extended.29879ed3e614.webp",
+      "optimizedSha256": "29879ed3e61441451a9b6f6d60cbefa985cbff6cefbec024f1884e1cb7627dac"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "id": "prep-intervals-schedule-meetings",
+  "setting": "hotel-booking-board",
+  "kit": "booking-board",
+  "settingLine": "Village hall caretaker's cupboard office: one short ledge board of grooves, mop and pail, a bare bulb.",
+  "anchor": {
+    "owner": null,
+    "beacon": "booking-board",
+    "performer": "dex",
+    "action": "Dex points at [5,10] starting before [0,30] ends while Link reacts to the second conflict [15,20].",
+    "face": "Counting focus: eyes on the [5,10] bar inside [0,30] and the red conflict arrow."
+  },
+  "support": [],
+  "cast": [
+    "dex",
+    "link"
+  ],
+  "witness": {
+    "human": "link",
+    "doing": "beside the board reacting to the second conflict at [15,20]",
+    "face": "Alarm at two shorter meetings overlapping the long one."
+  },
+  "null_marker": null,
+  "data": "Three meeting slats [0,30], [5,10], [15,20]; each shorter one lies inside [0,30], creating conflicts.",
+  "modifiers": [
+    {
+      "name": "sorting",
+      "where": "slats already laid in start order along the ledge, the door-side tray emptied behind"
+    }
+  ],
+  "props": [],
+  "turn": "One overlap and everything fails.",
+  "oddity": "Two red overlap arrows strike the [0,30] slat where the shorter meetings conflict with it.",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "medium",
+    "light": "Bare-bulb light keeps the three meeting bars and two red conflict arrows legible.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n log n)"
+  },
+  "trap": "Compare every pair of meetings for a conflict instead of sorting and checking neighbours.",
+  "probe": {
+    "room": "the village hall caretaker's cupboard office with its short ledge board",
+    "who": "Dex points at [5,10] starting before [0,30] ends while Link reacts to the second conflict [15,20].",
+    "impossible": "Two red overlap arrows strike the [0,30] slat where the shorter meetings conflict with it.",
+    "means": "sort by start and compare each start with the prior end; 5 < 30, so the schedule is impossible and returns false"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/hotel-booking-board/booking-board/prep-intervals-schedule-meetings/variants/room-extended.png",
+      "sha256": "9ea86668e0f35b2529aa5cfa6ee28e347f73ffc88098fcb670d6c8e93ce61cf9",
+      "bytes": 2675528,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/intervals/schedule-meetings/extended.9d5764f5b7e6.webp",
+      "optimizedSha256": "9d5764f5b7e6d2162f4f0fdf82ed49571feacecf0f9021f662564e6602a4ecee"
+    }
+  ]
+}

@@ -1,0 +1,1833 @@
+{
+  "version": "v2.0",
+  "settings": [
+    {
+      "id": "pantry-run",
+      "name": "Pantry / locker wall / shoe-cubby wall",
+      "structure": "Array / list",
+      "room": "Pantry / locker wall / shoe-cubby wall",
+      "detail": "one long run of identical bins. Bins are unnumbered — position IS the index; paint index numerals only when index arithmetic is itself the idea. When the _values_ are what the solution compares, a **height lineup of canonical people-as-data** (§6) may stand in for the bins. Bins may carry hinged lids (the visited staging, §3.3): open behind the performer = done, lidded ahead = not yet — the early-return and `continue` stagings ride on it; an empty bin with its lid open and nothing taken is None (§6 emptiness law); a sliding peg on the wall post (best-so-far), a run used as buckets, a turntable of bins, a shelf of one jar per bin — implementation props below"
+    },
+    {
+      "id": "compositor-bench",
+      "name": "Compositor's bench",
+      "structure": "String",
+      "room": "Compositor's bench",
+      "detail": "a long tile rail holding single-letter tiles in one row (Buffer's home turf — he owns strings, §3.1); word ends are blank, slightly lower spacer tiles he steps over; a character-indexed count is a flat wooden type case of fixed compartments lying on the bench (§3.3 frequency); output is a flat tray of set tiles — any shorter second rail is Buffer's pattern rail, never output"
+    },
+    {
+      "id": "key-cabinet",
+      "name": "Entry-hall key cabinet",
+      "structure": "Hash map / set",
+      "room": "Entry-hall key cabinet",
+      "detail": "a **free-standing pegboard grid of many identical hooks hung with numbered tags**, no board behind it, no bars — each key has exactly one hook, found instantly; a free-standing pegboard always means the key cabinet, and it never appears in an intervals room (the booking board's keys hang from its own row ends, §3.2). Setting only; a zero-rule room here anchors on the magnifying glass (§4.3). **Set vs map vs counter** (one per room, stated in the spec): a SET hangs the numbered tag alone; a MAP hangs a small pouch or fob beneath the tag on a short cord (knots or pebbles ≤4 = the value — never a brass key, the booking board's); a COUNTER stacks identical tags on one hook (the pile is the count). A bare hook among hung ones is a miss — `if k not in d` (§6 emptiness law)"
+    },
+    {
+      "id": "plate-tower",
+      "name": "Plain tower of stacked plates",
+      "structure": "Stack",
+      "room": "A plain tower of stacked plates or trays",
+      "detail": "only the top one is liftable — the pile teeters, the top plate sits proud and ready, lifted a hand's width by nothing (no ordering among plates, no bin, no output row). An empty stack is the bare trivet or table-top the tower stood on (§6 emptiness law); matched pairs are lids that seat only on the top plate (`plate-and-lid`, below). **The lift belongs to the stack-as-setting alone:** a plate tower nested as furniture in another room (Badger's explicit stack, the two-tower queue) keeps its top plate seated — one impossibility per room (§8). Zero-rule: the magnifying glass on the top plate (§4.3); **no human lifts plates** — a human's hand re-ranking a shelf is the heap's `shelf-rank` (§3.2). A **monotonic stack is NOT the tower**: it is the height lineup of canonical people-as-data with the `taller-arrival` beacon (§3.2) — the shorter canonical lineup members at the exposed end stepping aside"
+    },
+    {
+      "id": "ticket-hallway",
+      "name": "Ticket hallway",
+      "structure": "Queue",
+      "room": "Ticket hallway",
+      "detail": "rope-line from door to counter, first in line served first; 2–3 distinct canonical people-as-data in line retain exact face, hair, costume and palette while carrying only the waiting posture (§8a). A **deque** is the same rope-line with a serving counter at BOTH ends and the rope open at both ends, canonical lineup members facing whichever counter serves — only when the deque itself is the held structure (`queue-two-counters-deque`); a sliding-window maximum stays the height lineup (Stack row)"
+    },
+    {
+      "id": "chain-workshop",
+      "name": "Chain workshop",
+      "structure": "Linked list",
+      "room": "Chain workshop",
+      "detail": "chains across the ceiling, each link clipped to the _next_ only — **both ways only when the spec declares a doubly linked list** (two clips per link, one up and one down: `node.prev` exists, O(1) unlink from the middle; full-size workshop chains only); the `re-link` beacon (any human) welds or reverses; list reversal may also use the reversal modifier (§3.3). Link SIZE is the value (a sorted list is a chain graded down its length; merge = two heads held side by side, the smaller clipped on); the null end is the last clip hanging open (§6 emptiness law); ordinary chains hang straight from plain ceiling hooks — a **dummy head** is a blank oversized starter ring of a different dull metal between the hook and the first real link, carrying nothing (`dummy-ring`); a snap-hook on a wrist cord clipped to the link ahead of the live link is the saved `next` (`carabiner-saved-next`). Chains hang here and nowhere else — never across a branch mouth, never in a hand outside this room; the one carve-out is the **miniature chain inside the design machine** (Design row), never full-size, never in a hand"
+    },
+    {
+      "id": "stairwell-landing",
+      "name": "Stairwell landing (split staircase)",
+      "structure": "Tree",
+      "room": "Stairwell landing",
+      "detail": "a **split staircase** that divides in two at every landing, at most three landings visible. BST lookup is the `split-staircase` beacon (a comparison rejects one flight, continues down the other). **Depth-scale staging rule:** every tree room stages one human body as the unit of measure — **standing full-height on a landing, boot on the first step of one flight, palm on that landing's rail, facing up the well; at least one full flight rises above his head and one descends below his feet**, so depth reads as a count of him. Any adult-frame human (H, Bruno, Quest, Ness); H is the fastest read, and the default only where no neighbor stars him (§3.4); the body counts as starring (§5b). In a `split-staircase` room the performer at full height on the landing _is_ the depth-scale body (facing down, §3.2) — the upward-gaze pose is for non-BST tree rooms. A **null child** is the handrail ending in a rounded cap on a short newel post with plain floor beyond — same wood, same light, no flight (a leaf is capped on both sides); never dark, roped or folded (that is the discarded flight), never boarded (trap door), never striped (barrier) — `if not node: return` (`rail-end-cap`, §6 emptiness law). `node.val` sits in a chest-height wall niche on the landing — ≤4 pebbles, or one numeral tile when values must be read (`landing-niche-value`)"
+    },
+    {
+      "id": "detective-corkboard",
+      "name": "Detective case room",
+      "structure": "Graph",
+      "room": "Detective case room",
+      "detail": "corkboard of photos joined by taut string; direction shown by small paper arrowheads threaded onto the string (arrowheads live on strings only — never on a tile, the floor or a lintel). Visited = photos turned face-to-the-board on their pins, backs out, strings attached (`corkboard-photo-flip`); components = two or three separate clusters with bare cork between (`graph-clusters-components`); the edge list = a loose stack of clipped photo pairs on the desk below, some already pinned up, no hand on them (`edge-list-on-the-desk`). When an owner _walks_ it, the graph may render as the partition maze (next row)"
+    },
+    {
+      "id": "partition-maze",
+      "name": "Partition maze",
+      "structure": "Maze",
+      "room": "Partition maze",
+      "detail": "waist-high hedges or panels laid over a grid or graph plan, low enough that the doorway camera reads the whole plan, dead ends visible, one entrance. **Badger + maze = DFS with recursive backtracking** — Badger digs a hand-deep trench along the tiles he has walked, pickaxe mid-swing into the floor of the next open cell, dead-end trenches ending at a chalk X on the panel (§3.1); **Gigabyte + maze = BFS** (§3.5). Never a maze without an owner in it. Badger's _decision tree_ (enumeration with no failing branch, §4.2) is a branching tunnel, not this maze"
+    },
+    {
+      "id": "tiled-floor",
+      "name": "Tiled floor room",
+      "structure": "Grid / matrix",
+      "room": "Tiled floor room",
+      "detail": "bold checkerboard floor — the floor _is_ the input. Simulation = the `tile-march` beacon (tiles behind the walker flipped to the opposite checker shade, a crisp boundary at the trailing heel); traversal = partitions rising from the tiles into the maze above; placements = the tiles, with Mr. Null's doorway on the attack line. The checkerboard stops a hand's width short of every wall behind a plain wooden skirting strip — the bounds check (`skirting-bounds`); blocked cells are the maze's own panels or hedges rising from those tiles — never a missing or drained tile (Mr. Null's sightline), never a crate; copy-based simulation lays a fresh tile OVER each processed tile instead of flipping it (`laid-over-tiles`); a stored cell is a palm-sized chip in the floor's own checker pattern (`checker-chip-state`)"
+    },
+    {
+      "id": "trophy-shelf",
+      "name": "Trophy shelf",
+      "structure": "Heap",
+      "room": "Trophy shelf",
+      "detail": "slots in a visible size order, the _watched_ item in the top slot — best OR worst, whichever the solution tracks; a size-bounded heap is a shelf with exactly k slots, overflow ejected into a bin below; an unbounded one has an output row beside it. No owner; a push/pop loop over it is the `shelf-rank` re-ranking beacon, any human. Two balanced heaps (a running median) = two shelves back to back, top slots side by side at the centre (`two-mirrored-shelves-median`); a tuple entry = two unlike objects lashed with one short slack cord (`lashed-pair`)"
+    },
+    {
+      "id": "nesting-drawers",
+      "name": "Wall of tiny nesting drawers",
+      "structure": "Trie",
+      "room": "Wall of tiny nesting drawers",
+      "detail": ", floor to ceiling: opening a drawer reveals smaller drawers inside, branching; shared prefixes are shared outer drawers — the nesting, not the labels, carries the idea. Buffer's tiles go into the drawers when words are the data; the depth-scale human (Tree row) stands at it, one hand on a drawer, **the wall rising at least one body-height above his raised hand**. **End of word** = one small plain closed box on the open drawer's floor beside its inner drawers; a drawer with inner drawers and no box is a prefix only; a drawer opening onto bare wood is the branch's end (`trie-closed-box-end-of-word`, §6 emptiness law)"
+    },
+    {
+      "id": "hotel-booking-board",
+      "name": "Hotel booking board",
+      "structure": "Intervals / ranges",
+      "room": "Hotel booking board",
+      "detail": "(the `booking-board` beacon, §3.2 — it replaces the calendar wall): a plain wooden board of ledges (rooms or resources) and shallow vertical grooves (days); bookings are smooth coloured slats lying along a ledge, overlapping in a row's timeline; cast portraits ride the slats as small pinned cards; each row ends in its own key hook at the board's edge (never a pegboard); a vertical brass rod — the current-day divider — slides in the grooves; no writing anywhere. Merging = two overlapping slats fused into one longer slat. The unsorted input = a shallow tray of jumbled slats at the door-side depth station, no hand on it, the board beyond already holding its slats in order — `sort` first (`board-loose-slat-tray`)"
+    },
+    {
+      "id": "conveyor-slot",
+      "name": "Conveyor — the parcel slot",
+      "structure": "Stream",
+      "room": "Conveyor — the parcel slot",
+      "detail": "parcels arriving endlessly through a wall slot (usually nested — the kept structure is the setting). Say _parcel slot_ in copy, never _window_ — that word is the `sliding-window` frame's. A fixed window of k over the stream = a flat troughed belt section with exactly k depressions, the newest parcel just dropped in, the oldest tipping off down a floor chute, no upright frame (`stream-k-trough`); `peek` = the slot's flap propped by the anchor's fingertips, the next parcel visible but still beyond the threshold (`peek-flap`)"
+    },
+    {
+      "id": "gear-machine",
+      "name": "Gears inside a real functioning machine",
+      "structure": "Recursion / call stack",
+      "room": "Gears inside a real functioning machine",
+      "detail": "a clock tower's works, a lift's winding drum, a press: exposed meshing cogs, each wheel driving one or two visibly smaller ones (the count is the number of recursive calls, §3a), the innermost solid and stamped `1`; never on a bench, never touched. Use as the room only when the recursion _is_ the structure (pure recursive problems, the call stack itself); otherwise it nests as gear furniture inside the data structure's room, unmanned. Top-down memoization sets the memo jars on the machine's housing ledge, one per gear level, the big head's finger on the full jar of the level being asked (`memo-jars-on-the-works`, §6)"
+    },
+    {
+      "id": "lantern-corridors",
+      "name": "Lantern corridor junction",
+      "structure": "Weighted graph / shortest path",
+      "room": "Lantern corridor junction",
+      "detail": "a landing where several corridors of visibly different **lengths** open off one hub, each with its own lamp, brightness falling with distance so the nearest room is the brightest. Light bindings in §3b; owner-free — any human may carry the lamp (`lamp-carrier`). An unweighted graph stays the detective case room or the maze. One-way corridors are not drawn at the junction — light alone speaks here (§3b), no arrowheads; direction rides in the spec notes"
+    },
+    {
+      "id": "breaker-panel",
+      "name": "Breaker panel",
+      "structure": "Range query / segment tree",
+      "room": "Breaker panel",
+      "detail": "a hinged metal panel of tiered switches in three sizes, each upper switch visibly governing the whole span of switches beneath it, one flip changing a range at once; mounted with its top above head height — **never a single flat row of eight** (that is `byte-switches`, §3.2). Open slot (§14): structure-star under the magnifying glass, with the depth-scale human in frame because it is a tree. Lazy propagation = one large upper switch thrown while the smaller switches beneath it still hold their old positions, the lens or hand on a lower switch elsewhere, never on the thrown one (`lazy-switch`)"
+    },
+    {
+      "id": "workshop-bench",
+      "name": "Workshop bench (design)",
+      "structure": "Design / system",
+      "room": "Workshop bench",
+      "detail": "the machine being designed sits on the bench, panel open, **a human's hands inside it** (`open-machine`, any human, Quest the default) — its internals are miniature data-structure furniture (hooks, a plate tower, a rope-line, bins — and, for a cache's list, a **miniature chain**: each hook's tag tied by a short cord to one link, the near-end link being re-clipped at the far end, the far link hanging over a small bin; the one chain outside the workshop, never full-size, never in a hand), **never gears**; the machine's front carries one control per public method — a feed slot, one lever or crank, a delivery lip — at most three of unlike shape, with a visibly fixed hook or slot count when the design has a capacity (`bench-slot-lever-lip`); a queue from two stacks = two plate towers side by side inside the panel (`two-plate-towers-queue`). It anchors every design-course problem (§4.4). Reserved for design problems only"
+    },
+    {
+      "id": "bike-stand",
+      "name": "The bike assembly stand (topological sort)",
+      "structure": "Topological sort (mandated analogy)",
+      "room": "The bike assembly stand",
+      "detail": "Mandated analogy — see §5a: a half-built bicycle clamped in a repair stand; loose parts strung to the parts they cannot be built without."
+    }
+  ],
+  "beacons": [
+    {
+      "id": "big-head",
+      "name": "DP direction proportions",
+      "family": "Paradigm",
+      "meaning": "Dynamic-programming direction: enlarged mind/head means top-down memoization; enlarged waist-down lower body means bottom-up construction",
+      "description": "Choose exactly one silhouette. **Top-down memoization:** mind/head to full chin-to-sole body is exactly 3:1; the head occupies about 75% of the figure above a body reduced about 50% and pencil-thin. **Bottom-up construction:** face/head and chest are about 50% canonical scale while waist-to-sole lower body to waist-to-crown upper part is exactly 3:1; the lower body occupies about 75% of the figure and is visibly dominant. Hands, feet, identity, costume and all non-performers stay canonical",
+      "infers": "top-down checks `memo[state]` before recursing; bottom-up initializes the base state and builds a retained table or rolled state from completed lower or earlier answers",
+      "face": "Top-down: calm already-known lookup, one finger on the cached answer. Bottom-up: calm upward build, one foot at the base, one hand indicating a completed lower or earlier entry and the other placing the next answer",
+      "guard": "Choose exactly one exact 3:1 distortion; never combine them. Top-down never elongates the lower body. Bottom-up never enlarges the head or chest and keeps both at about 50% canonical scale. Normal, 1:1 or 2:1 proportions are invalid. `tile-march` handles generic in-place matrix simulation; `rolled-sheet` uses the same bottom-up body with a no-table clipboard cue",
+      "paste": "choose one: top-down — head three times chin-to-sole body over a 50%-reduced pencil-thin body; or bottom-up — face/head and chest 50% scale with waist-to-sole lower body three times waist-to-crown; never combine; canon identity, hands and feet"
+    },
+    {
+      "id": "rolled-sheet",
+      "name": "Rolled sheet",
+      "family": "Paradigm",
+      "meaning": "Rolled-state DP: the running best-so-far in `O(1)` space",
+      "description": "**no-table bottom-up sub-cue of `big-head`:** face/head and chest are about 50% canonical scale above an exact 3:1 waist-down lower body; the performer holds one loose sheet on a clipboard sized to the compact upper torso, with every earlier page torn out and dropped in a bin at the boot; the sheet carries only two marks and no retained table appears",
+      "infers": "keep `prev` and `curr` only (Kadane, one-pass stock walks); the table is thrown away as it is built",
+      "face": "Calm upward build, clipboard tilted toward the work, one foot grounded at the earlier state, the free hand dropping a torn page into the bin **without looking**; the compact head never turns to the bin",
+      "guard": "→ `big-head` with a retained table: the same bottom-up 3:1 lower body applies, but no table, grid, or row of answers appears here — the bin of torn pages is the tell",
+      "paste": "bottom-up face/head and chest at 50% scale, waist-to-sole lower body three times waist-to-crown; compact-upper-sized clipboard with one sheet and two small marks; torn blank pages in a bin at the boot; no retained table"
+    },
+    {
+      "id": "greedy-grab",
+      "name": "Greedy grab",
+      "family": "Paradigm",
+      "meaning": "Greedy choice: the locally best pick every step, never revisited",
+      "description": "a person taking the best visible item _now_ from a graded **row of objects** (largest, or frontmost), that item already in hand, a gap left where it stood, the rest untouched — the gradient visible by size or position (or a sorted collection from §3.3)",
+      "infers": "order by the key (size, position, a sorted collection from §3.3), take the best, move on — no lookback",
+      "face": "Decisive grab: brows high and relaxed, eyes on the item in hand (not the row), open grin, chest out, weight rocked onto the front foot, the grabbing hand closed, the other hand already reaching for the next",
+      "guard": "→ the sorting modifier: the grab leaves a visible gap in the graded row; a sorted run alone has no gap and no hand on it. → `shelf-rank`: greedy is a horizontal row of objects with a gap and no bin; the heap is a vertical shelf with a bin or output row and no gap (the slot refills). → `minion-basket`: one closed hand on one item; the basket is held out in both hands",
+      "paste": "a graded horizontal row of objects (size or front position), one item already in one closed hand, a visible gap where it stood, the rest untouched"
+    },
+    {
+      "id": "minions",
+      "name": "Minions",
+      "family": "Paradigm",
+      "meaning": "Divide and conquer: subproblems return partial results",
+      "description": "a main human with smaller matching copies of themselves — **at most 3 visible smaller copies of the same human**, one generation, same costume colours, same hair, same beard or glasses, **each minion the main human shrunk uniformly, the top of its head at the main human's waist**, standing on the floor, never overlapping the main human's silhouette, each busy on its own part of the same job; **only one minion at a time shows its face** — a working minion is seen from behind or head down",
+      "infers": "split the input, recurse on the halves, combine on the way back (merge sort, quick sort, D&C maxima)",
+      "face": "Main human — receiving combiner: brows lifted, lips parted, chin level, **arms out at waist height, palms up, ready to combine**, weight centred; at the merge instant (two fronts in hand) the _two-fronts comparison_ (§8a vocabulary) is the working face instead — spec notes \"appraisal instant\". Minions: heads down, brows level, lips pressed, eyes on their own half, hands busy — the main human's _features_ at small scale, never the main human's expression",
+      "guard": "→ `big-head`: minions keep canon head-to-body proportion at half height; a minion never wears a big head, long arms, or any other body beacon. → `family-table`: the D&C table is one continuous table; the family table is two visibly different tables butted with a seam. → the cast: a minion is never a second cast member — the main human shrunk, nothing else",
+      "paste": "the main human full-size, arms out at waist height palms up; at most three uniformly shrunk copies (same costume, hair), head-tops at the main human's waist, on the floor, not overlapping"
+    },
+    {
+      "id": "minion-basket",
+      "name": "Laughing minion with a basket",
+      "family": "Paradigm",
+      "meaning": "A subproblem has succeeded and is returning a value for combination",
+      "description": "a matching minion returning laughing with a basket or concrete result, **the basket held out in both hands at arm's length**",
+      "infers": "`return combine(left, right)` — the recursive call came back holding something",
+      "face": "Success: brows up, eyes crescent, mouth open wide in a laugh, chin up, basket held out at arm's length in both hands, weight forward on the front foot",
+      "guard": "→ `greedy-grab`: two hands on a held-out basket versus one closed hand and a gap in a row. → the accumulation vessel (§3.3): a basket in frame is always a result that came back or was collected (held out here; on the floor at Badger's finished tunnel ends, §3.1) — never a running total",
+      "paste": "a shrunk copy of the main human, a basket held out in both hands at arm's length, chin up, mid-stride toward the main human"
+    },
+    {
+      "id": "sad-return",
+      "name": "Sad empty-handed return",
+      "family": "Paradigm",
+      "meaning": "A failed recursive branch: undo the latest choice and backtrack",
+      "description": "a character returning sadly, empty-handed, from a road or branch, walking back along their own footprints — a straight out-and-back pair of tracks, the body coming back",
+      "infers": "the call returned false — `path.pop()` / restore the state, try the next candidate",
+      "face": "Failure: brows drawn in and up at the centre, lids heavy, mouth flat, head down, shoulders dropped, both palms turned out and empty, weight back on the heels, walking, facing back the way they came — never a half-turn, never standing still",
+      "guard": "→ `looping-footprints` / `two-walkers`: a straight out-and-back pair of tracks with a body coming back; looping is a closed ring of prints with a body stopped on it. → the visited modifier: visited prints have no body walking them back. → the reversal modifier: one figure walking back is the sad return; a reversed row is a whole row turned about, standing still, no footprints. → `null-doorway`: the returner never stands at the candidate tile — when both appear, a second human at the candidate carries the recoil (§3.5)",
+      "paste": "a single figure walking back along a straight out-and-back pair of footprints, both palms turned out and empty, head down"
+    },
+    {
+      "id": "barrier",
+      "name": "Barrier before the walk",
+      "family": "Paradigm",
+      "meaning": "Pruning / branch-and-bound: cut the branch before descending",
+      "description": "a road or branch closed with a physical barrier — a **striped bar or sawhorse** across its mouth at floor level (never a chain: chains are lists; never boards: boards are the trap door, §8b) — before anyone has walked it; always at a fork with at least one open sibling branch beside it, inside the structure, never on the entry wall; the ground beyond unmarked and dark",
+      "infers": "`if bound >= best: continue` — the test runs _before_ the recursive call; the subtree is never visited",
+      "face": "Firm refusal (cut before entering): brows level, mouth closed and firm, chin down, **one hand lowering the bar while the body already turns away**, gaze past the barrier to the next open branch; no footprints beyond the bar",
+      "guard": "→ the trap door (§8b): a striped bar or sawhorse at floor level across a branch mouth, never door-sized, never boarded; the trap door is boarded, dust-coloured, on the flanking entry wall. → `null-doorway`: Mr. Null stands in an _open_ doorway on the attack line; nothing bars it. → `re-link`: no chain anywhere near a barrier",
+      "paste": "a striped bar or sawhorse across one branch mouth at floor level at a fork, an open sibling branch beside it, dark unmarked ground beyond"
+    },
+    {
+      "id": "gear-nest",
+      "name": "Gear nest",
+      "family": "Paradigm",
+      "meaning": "Pure recursion: smaller gears repeat the same job and the smallest gear is the base case",
+      "description": "mechanical gears visible inside a real functioning clock, lift, press, or machine, each wheel driving one or two visibly smaller identical ones — the count is the number of recursive calls per frame (§3a) — the smallest stamped `1`; the works are never on a bench, never touched, and host no other furniture inside",
+      "infers": "`f(n)` calls `f(n-1)` … down to the base case, then unwinds",
+      "face": "Unmanned by default. **A human at the works is a watcher, never the drive** — hushed wonder: lids wide, mouth parted, brows high, hands still, leaning toward the open works, head craned toward the smallest gear",
+      "guard": "→ `open-machine`: gears are exposed, meshed, unmanned and untouched, never on a bench; the design machine sits on a bench with hands inside it, shows miniature structure furniture (hooks, plates, a rope-line, bins, a miniature chain) and never a gear",
+      "paste": "inside a real working clock, lift, or press with its panel off: meshed exposed gears, each driving one or two visibly smaller identical ones, the smallest solid and stamped 1; untouched, not on a bench"
+    },
+    {
+      "id": "family-table",
+      "name": "Family table",
+      "family": "Structure-transform",
+      "meaning": "Union-find: join two sets; the root is the family head",
+      "description": "two groups' tables pushed together into one family table, a visible seam where they meet; each table carries a cluster of one kind of object (mugs on one, plates on the other), distinct from the other table's, **no people seated**; the root is a single larger chair at the head of the joined table; `find` = chairs dragged up toward the head chair; union by size = short straight drag scuffs under the smaller table's legs ending at the seam, the larger table undisturbed with its head chair, scuffs nowhere else (`drag-scuffs`, §5); the performer's hands one per table",
+      "infers": "`union(a, b)` attaches one root under the other; `find` walks to the head chair (path compression: chairs dragged up the table)",
+      "face": "Joining joy: brows soft, eyes open, closed-mouth smile, chin up, arms wide over the joined tables, one hand flat on each, weight centred",
+      "guard": "→ `minions`' table: the family table is two visibly different tables butted with a seam; the D&C table is one continuous table. → `shortest-rope`: its tables stand apart, tied by rope, never butted",
+      "paste": "two visibly different tables butted with a seam, one cluster of objects per table, a single larger chair at the head, no one seated; one hand flat on each table"
+    },
+    {
+      "id": "shortest-rope",
+      "name": "Shortest rope first",
+      "family": "Structure-transform",
+      "meaning": "Minimum spanning tree (Kruskal): cheapest edge first; skip any edge that closes a loop",
+      "description": "the two nearest tables tied with the shortest rope on the floor; ropes of visibly different lengths laid out; one slack rope dropped because both its ends already sit at one table",
+      "infers": "sort edges by weight; `if find(u) != find(v): union and take` else skip",
+      "face": "Appraising: one knee down, one eye narrowed to a slit with the cheek pushed up, head tilted toward the ropes, lips pressed, fingers pinching two ropes to compare, the dropped rope behind the heel",
+      "guard": "→ `family-table`: tables apart and tied, never butted; the dropped slack rope is the tell. → `re-link`: ropes lie on the floor between tables, never hang from a ceiling",
+      "paste": "separate tables, ropes of visibly different lengths on the floor between them, the shortest tied taut, one slack rope dropped; one knee down, fingers pinching two ropes"
+    },
+    {
+      "id": "re-link",
+      "name": "Re-link",
+      "family": "Structure-transform",
+      "meaning": "Linked-list surgery: pointer rewiring",
+      "description": "welding two chains into one, or reversing a chain link by link, each link clipped to its next only — both ways only when the spec declares a doubly linked list (§5) — under the chain-workshop ceiling",
+      "infers": "`prev, curr, nxt` — re-point one link at a time; merge by taking the smaller head",
+      "face": "Live-link calm: brows level, lids relaxed, closed-mouth smile, steady hands on the live link, unhurried shoulders, weight even; at the merge instant (two chain heads held side by side, the smaller chosen) the _two-fronts comparison_ (§8a vocabulary) is the working face — spec notes \"appraisal instant\"",
+      "guard": "→ the reversal modifier: the modifier turns the data row about; `re-link` is the hands on the live link re-clipping it (a reversed list shows both: clips pointing the other way behind the hands). → `barrier`: a chain never crosses a branch mouth — chains hang from the workshop ceiling only",
+      "paste": "chains across the ceiling, each link clipped to its next (both ways only when the spec says doubly); both hands on one live link under them"
+    },
+    {
+      "id": "booking-board",
+      "name": "Hotel booking board",
+      "family": "Structure-transform",
+      "meaning": "Sweep line, active intervals, overlap counting, room allocation; merging = overlapping bookings fused into one longer slat",
+      "description": "a plain wooden wall board of horizontal ledges (rows = rooms) with shallow vertical grooves (columns = days); bookings are smooth coloured wooden slats lying along a ledge, overlapping where they overlap; a vertical brass rod (the current-day divider) slides in the grooves; **each row ends in its own key hook at the board's edge — part of the board, one real brass key with a round blank tag per row, never a separate pegboard**; cast portraits ride the slats as small round pinned cards (§3.4 rule 5); **no writing, no numbers, no header anywhere on the board**",
+      "infers": "sort by start; sweep a line across; count what crosses it (keys out = rooms in use); merge when `start <= current_end`",
+      "face": "Counting focus: brows level, lips slightly pursed, head tilted, eyes on the slats under the hands. **Sweep instant:** one finger on the divider, the other hand holding a key. **Merge instant:** both thumbs pressing two overlapping slats into one longer slat, the divider parked at the merged slat's start",
+      "guard": "→ the key cabinet (§5 hash map): the board's keys hang from its own row ends; the entry-hall pegboard never appears in an intervals room. → `shuffled-deck`: portraits are face-up cards pinned to slats; the deck is face-down and in hand",
+      "paste": "a plain wooden wall board of ledges and shallow vertical grooves, smooth coloured slats along the ledges, a vertical brass rod in the grooves, one brass key with a round blank tag on a hook at each row's end; no writing anywhere"
+    },
+    {
+      "id": "tile-march",
+      "name": "Tile march",
+      "family": "Traversal",
+      "meaning": "Matrix simulation: the same rule applied cell by cell, in place — each tile changes by the board's _current_ state alone (neighbours' present values, a fixed rule)",
+      "description": "a person marching tile by tile across the tiled floor applying the same rule — tiles behind flipped to the opposite checker shade (or turned face-down if the tiles carry marks), the boundary a crisp line at the trailing heel, tiles ahead untouched",
+      "infers": "nested loops over rows and columns; mutate in place (or into a copy); past and future visible — if a tile's new value is built from earlier solved cells in a retained solution table, use the bottom-up `big-head` state on the tiled floor, not the march",
+      "face": "Metronome determination: brows level, jaw set, eyes on the next tile only, mouth closed, arms swinging evenly, weight mid-stride",
+      "guard": "→ bottom-up `big-head` on a grid: no waist-down 3:1 silhouette, no hand indicating an earlier solved tile, no retained table — only the flipped/unflipped boundary at the heel. → the visited modifier: the flipped tiles are the march's own trail; no footprints",
+      "paste": "a bold checkerboard floor; tiles behind the walker flipped to the opposite shade with a crisp boundary at the trailing heel, tiles ahead untouched; mid-stride"
+    },
+    {
+      "id": "looping-footprints",
+      "name": "Looping footprints",
+      "family": "Traversal",
+      "meaning": "Cycle detection by a visited set: you have been here before",
+      "description": "one walker's own footprints looping back under their feet — a closed ring of prints, **the fresh print landing inside an older one** (visited-modifier family, §3.3)",
+      "infers": "`if node in seen: return True`; `seen.add(node)`",
+      "face": "Been here before: stopped mid-stride, head down at the old print under the boot, brows up, mouth slightly open, weight caught on the back foot",
+      "guard": "→ `two-walkers`: one walker, one stride length. → `sad-return`: a closed ring, not out-and-back. → the visited modifier: a body is stopped _on_ the ring",
+      "paste": "a closed ring of one walker's footprints on the floor, the walker stopped on it, the fresh print landing inside an older one"
+    },
+    {
+      "id": "two-walkers",
+      "name": "Two walkers",
+      "family": "Traversal",
+      "meaning": "Cycle detection by fast and slow pointers (Floyd)",
+      "description": "two walkers on one looping path, the rear one taking strides twice as long (one print of his for every two of the other), about to land in the slow walker's print; performed by two humans (`performer:` names both, slow walker first); Buffer is never either walker (§3.5)",
+      "infers": "`slow = slow.next; fast = fast.next.next; if slow is fast: cycle`",
+      "face": "Fast walker: long stride, eyes on the slow walker's back, arms pumping, mouth closed, weight on the front foot. Slow walker: the been-here-before recipe — stopped mid-stride, head down at the print about to be landed in, brows up, mouth slightly open, weight caught on the back foot",
+      "guard": "→ `looping-footprints`: two walkers, two stride lengths, one ring. → `long-arms`: walkers on a path, never a figure spanning a row with stretched arms",
+      "paste": "two walkers on one looping path, the rear one's prints twice as far apart as the front one's, about to land in the front walker's print"
+    },
+    {
+      "id": "lamp-carrier",
+      "name": "Lamp at the junction",
+      "family": "Traversal",
+      "meaning": "Shortest path on a weighted graph (Dijkstra family): settle the nearest unsettled node next",
+      "description": "a human carrying a lamp at the lantern corridor junction (§5), the lamp raised to shoulder height against negative space, stepping toward the next-brightest doorway (§3b bindings)",
+      "infers": "a priority queue by distance; pop the nearest; relax its neighbours",
+      "face": "Held-breath focus: brows level, lids wide, mouth closed, head turned to the next-brightest doorway, lamp raised to shoulder height, weight on the toes",
+      "guard": "→ `too-hot-too-cold`'s heat lamp: the carried lamp is in hand at the junction; the heat lamp is wall-mounted and never held. → the visited modifier's reached lamps: those are the junction's fixtures, never carried",
+      "paste": "a lamp held up at shoulder height against open space at a junction of corridors of different lengths, each with its own lamp"
+    },
+    {
+      "id": "sliding-window",
+      "name": "One real sliding window",
+      "family": "Search & order",
+      "meaning": "Sliding-window technique",
+      "description": "one **glassless rectangular wooden frame**, as tall as a letter tile and spanning 3–5 tiles, standing upright on the rail so the tiles inside it are fully visible; one hand flat on each upright; never a glazed or wall-mounted window",
+      "infers": "two indices; expand the right edge, shrink the left while the window is invalid",
+      "face": "Leading-edge focus: brows level, eyes locked on the frame's leading edge, small closed-mouth smile, leaning in, a hand on each upright, weight forward",
+      "guard": "→ `two-windows`: the one real window spans several tiles and always has a hand on each upright; two windows are two one-tile frames on parallel rails with no hand on either. → `long-arms`: a frame is furniture, arms are body — a long-arms room has no frame anywhere",
+      "paste": "a glassless rectangular wooden frame as tall as a letter tile, spanning three to five tiles, standing upright on the tile rail; one hand flat on each upright"
+    },
+    {
+      "id": "two-windows",
+      "name": "Two real sliding windows",
+      "family": "Search & order",
+      "meaning": "Two-pointer technique — two independent indices over two sequences (selector below)",
+      "description": "two glassless frames, **each exactly one tile wide — a point, not a range — one on each of two parallel rails**, untouched tiles around them; static cue only, no visible motion required; a furniture beacon, `performer: none`",
+      "infers": "`i` on one sequence, `j` on the other, each stepping forward on its own rule (merge two sorted arrays, compare version strings, interleave)",
+      "face": "Furniture — no performer face. Any human in frame is a support performer of another fired beacon or the room's `witness:` (reaction aimed at the oddity); no human stands idle between the frames",
+      "guard": "→ `sliding-window`: two one-tile frames with no hand on either; the one real window spans several tiles, a hand on each upright. → `long-arms`: windows are furniture, arms are body — never both in one room",
+      "paste": "two glassless one-tile-wide wooden frames, one standing on each of two parallel tile rails, untouched tiles around them, no hand on either"
+    },
+    {
+      "id": "long-arms",
+      "name": "Long reaching arms",
+      "family": "Search & order",
+      "meaning": "Two pointers spanning a sequence or interval",
+      "description": "a human whose arms stretch to span a sequence or interval, one hand on each end. **Proportion spec:** arms at least three times canon length, straight (elbows locked), held horizontal at shoulder height, sleeves stretched to match; each hand flat on its end object; torso and legs canon; the span wider than the figure is tall",
+      "infers": "`l, r` on one sequence, moving one each step — converging from the ends, or the write hand trailing the read hand (selector below)",
+      "face": "Stretched concentration: brows raised, lips pressed, head and eyes turned to the hand about to move (the shorter side), the other hand still anchored, weight square",
+      "guard": "→ `two-windows`: arms are body, never furniture; a long-arms room has no window frame anywhere. → the chibi canon: only the performer has stretched arms — the prompt carries the limb contrast line (§12). → two Buffers (§3.5): on strings the tortoises span; long arms never do",
+      "paste": "arms at least three times canon length, elbows locked, horizontal at shoulder height, sleeves stretched to match, one hand flat on each end object; torso and legs canon; span wider than the figure is tall"
+    },
+    {
+      "id": "too-hot-too-cold",
+      "name": "Too hot, too cold",
+      "family": "Search & order",
+      "meaning": "Binary search: test the midpoint and discard the impossible half",
+      "description": "a hot-and-cold shower, coffee, oven, lamp, or thermostat inside a narrowing place; the performer tests the midpoint. **Hosts, tightened:** the lamp is always a wall-mounted heat lamp, never held or carried; the thermostat a plain dial without numerals; on a bin run the host is a row of identical vessels (jars, mugs, bowls), odd in count (5 or 7), graded from frost-rimed at one end to steaming at the other. **Temperature tells are steam (thin rising wisps) and frost (white rime), never glow.** The tested thing sits at the **exact middle of what remains open**, and the closed-off part is **visibly half** of what was open (sliding partitions, stacked grooves)",
+      "infers": "`lo, hi, mid`; compare at `mid`; move `lo` or `hi` past it",
+      "face": "Comparison: testing hand ON the midpoint; head jerked back, brows up, mouth open (too hot) OR leaning in, brows knotted, lips pursed (too cold); the other hand already pushing the discarded half away (a partition, a lid); weight shifted off the rejected side",
+      "guard": "→ `lamp-carrier`: no lamp is ever in hand here. → `split-staircase`: partitions and vessels on one run, never flights. → `null-doorway`: the midpoint hand stays ON the tested thing, mouth open, steam or frost on it; invalidity withdraws the hand holding the piece, mouth tight",
+      "paste": "a narrowing place (sliding partitions or stacked grooves closing off visibly half); at the exact middle of what remains, the tested thing with steam or frost on it; one bare hand on it"
+    },
+    {
+      "id": "split-staircase",
+      "name": "Split staircase",
+      "family": "Search & order",
+      "meaning": "Binary-search-tree lookup: compare at the node, discard one subtree, descend into the other",
+      "description": "a staircase that splits at every landing (at most three landings visible — §3a's ≤3-deep rule, mirrored); a comparison at the landing rejects one flight and continues down the other — **the rejected flight visibly discarded: dark, roped, or folded**; the target value rides on a tag at the performer's chest or on the open palm, never in a third hand",
+      "infers": "`if target < node.val: go left else go right`, one landing per level",
+      "face": "Squint-and-choose: one eye narrowed to a slit with the cheek pushed up, chin tucked, head tilted from the landing's value to the chosen flight, **the performer at full height on the landing facing DOWN the well, one boot already on the chosen flight, the free hand a flat palm held toward the discarded flight**",
+      "guard": "→ the depth-scale body (§5 Tree): the depth-scale body stands still on a landing facing UP the well, palm on that landing's rail, a flight above and below; the BST performer faces DOWN, one boot on the chosen flight, palm to the discarded one — and in a split-staircase room the performer at full height on the landing _is_ the depth-scale body. → the `O(2ⁿ)` climb (§7a): the frame shows open landscape, no rails, no landings",
+      "paste": "a stairwell whose staircase splits in two at each landing, at most three landings visible; at a landing, one boot on one flight, the other flight dark, roped, or folded flat; a flat palm toward it"
+    },
+    {
+      "id": "taller-arrival",
+      "name": "Taller arrival",
+      "family": "Search & order",
+      "meaning": "Monotonic stack: pop until order is restored",
+      "description": "a canonical human arriving at the exposed end of a height-ordered canonical lineup causes each shorter lineup member there to step aside. **The performer's height is the arriving value:** choose distinct canonical humans whose established frames make the required comparison legible; Tya, Dex and Ness are the default lineup and H the default arrival when all exposed values pop. The lineup recedes in depth from its exposed near end; yielding members step a half-pace sideways out of line so the gap reads at thumbnail; no identity repeats and every face, hair, costume and palette remains canonical",
+      "infers": "`while stack and stack[-1] < x: stack.pop()`, then push `x`; each popped one is answered by the arrival",
+      "face": "Arrival — brows up, mouth closed with the corners up, chin up, chest forward, mid-stride. The yielding figures — resigned step-aside: brows soft, lids down, mouth flat, shoulders down, a half-turn away, weight on the outside foot",
+      "guard": "→ `shelf-rank`: the monotonic stack is people on the floor; the heap is objects on a shelf — never people on a shelf, never objects stepping aside. → `height-lineup` alone: a lineup without an arrival has no cast human within arm's reach of its exposed end and no figure mid-step-aside",
+      "paste": "canonical Tya, Dex and Ness in a receding height-ordered row, exact face, hair, costume and palette; canonical H strides in at the near end while shorter lineup members step a half-pace aside; no generic figure or repeated identity"
+    },
+    {
+      "id": "shorter-arrival",
+      "name": "Shorter arrival",
+      "family": "Search & order",
+      "meaning": "Monotonic increasing histogram stack: a shorter height pops taller bars",
+      "description": "a shorter canonical human arrives at the exposed right end of one grounded height-ordered lineup; taller people to the left yield a half-step while the newcomer stays grounded. Preserve every canonical face, hair, costume and palette, and keep the rightmost-shortest screen direction",
+      "infers": "`while stack and height[stack[-1]] > x: stack.pop()`, then push the current index; each popped bar gets its right boundary",
+      "face": "Arrival — brows up, mouth closed, chin up, one foot entering. Yielding taller people — brows soft, lids down, mouth flat, shoulders down, resigned half-turn, hands down",
+      "guard": "Only use when a shorter arrival actually pops greater heights, especially in a histogram rectangle scan. `taller-arrival` is the inverse less-than pop; never swap the two. Use canonical people on the floor, not shelf objects or anonymous figures",
+      "paste": "canonical H and Ness form a grounded height-ordered lineup, H taller at left; canonical shorter Dex enters at the exposed right end while the taller people yield a half-step, all faces and costumes recognizable"
+    },
+    {
+      "id": "shelf-rank",
+      "name": "Shelf rank",
+      "family": "Search & order",
+      "meaning": "Heap push/pop loop (size-k heap, k-th largest, top-k, merge-k, a priority queue popped in order)",
+      "description": "the trophy shelf (§5) whose slots are a visible size order with the watched extreme in the top slot; the performer's one instant is a **re-ranking** — bounded (exactly k slots): the newcomer lifted into its graded slot, the loser tipping into the bin below; unbounded: the top trophy lifted off onto the output row while the next-best slides up one slot",
+      "infers": "`heappush` / `heappop`; `if len(heap) > k: heappop`; `while heap: pop the best`",
+      "face": "Gatekeeper's appraisal (keeping only the top): brows drawn down, chin tucked, lips pursed, eyes on the watched top slot only, **one hand lifting the newcomer to its slot, the other already nudging the loser over the edge — or lifting the top trophy off onto the output row** — push and pop in one body, weight on the back foot",
+      "guard": "→ `greedy-grab`: a vertical shelf in size order with a bin or output row and no gap (the slot refills); greedy is a horizontal row with a gap and no bin. → the plain stack (§5): a heap shows size order and a re-ranking; a stack shows a plain tower and no order, and no human lifts its plates. → `taller-arrival`: objects on a shelf, never people",
+      "paste": "a trophy shelf in visible size order, the watched extreme in the top slot, a bin below (or an output row beside it); one hand lifting a trophy into or off the shelf, the other nudging the next"
+    },
+    {
+      "id": "shuffled-deck",
+      "name": "Shuffled deck",
+      "family": "Search & order",
+      "meaning": "Random choice or randomized selection (a quickselect pivot, a reservoir keep, a shuffle)",
+      "description": "a shuffled face-down deck of cards, **as big as a loaf of bread and fanned in an arc so every back shows** (§9 scale-up); one card drawn blind and held high. **Three frozen instants:** _pivot_ — the drawn card standing at a partition divider; _reservoir_ — the deck growing one card per item passed, the drawn card held high; _shuffle_ — the drawn card being swapped into the bin the walker stands at, bins already passed turned face-down (the visited modifier), **no divider**",
+      "infers": "`random.randrange`; a random pivot; keep the k-th with probability `1/k`",
+      "face": "Blind draw: head turned fully away from the deck, eyes shut, brows high, mouth a small round \"o\", the drawn card held high at full arm's length, the deck fanned in the other hand, weight back",
+      "guard": "→ `booking-board` portraits: the deck is face-down and in hand; portraits are face-up cards pinned to slats. → the partitioning modifier: the divider stands only in the pivot instant; a shuffle room has none",
+      "paste": "a face-down deck as big as a loaf of bread, fanned in an arc so every back shows, in one hand; one card held high at full arm's length, head turned fully away"
+    },
+    {
+      "id": "height-lineup",
+      "name": "Height lineup",
+      "family": "Data cue",
+      "meaning": "Greater value — a data cue, not a technique: it stages comparisons",
+      "description": "a height-ordered lineup of 2–3 distinct canonical humans chosen from Tya, Dex, Ness and H, exact face, hair, costume and palette, one grounded row; the rightmost person is shortest and every person is taller moving left so right-to-left reads small to large without numerals; no anonymous stand-ins, grey mannequins, duplicate identities or invented characters",
+      "infers": "the values themselves; heights are the array",
+      "face": "Unyielded figures hold the waiting-in-order posture (brows level, hands at the sides, weight even); the figures at the exposed end hold the step-aside (§8a); nothing else — faces simple, uniform, legible at thumbnail",
+      "guard": "→ sorting direction: never mirror or reverse it; rightmost is shortest and leftmost tallest. → the trophy shelf: people on the floor, never objects on a shelf. → the frequency piles: piles are goods, never people",
+      "paste": "2–3 distinct canonical humans chosen from Tya, Dex, Ness and H, exact face, hair, costume and palette, in one grounded row; rightmost shortest, each figure taller moving left, leftmost tallest; posture state only; no numerals, anonymous stand-ins, grey mannequins, duplicate identities or invented characters"
+    },
+    {
+      "id": "prefix-suffix-pass",
+      "name": "Prefix and suffix pass",
+      "family": "Natural modifier anchor",
+      "meaning": "Prefix and suffix accumulation when the two passes are the whole solution",
+      "description": "the running-total vessel appears twice: one identical graduated vessel standing full at the far end of the run for the finished prefix pass and one in the performer's free hand filling from this end for the current suffix pass, their fills mirrored; this cue is performed like a beacon only when the two-pass accumulation is the whole solution, and remains subordinate implementation furniture under any other anchor",
+      "infers": "`prefix[i]` built left to right and a running suffix built right to left, combined per index",
+      "face": "Two-pass concentration: vessel held level in the free hand, eyes on the current bin, stance square to the run; the second vessel remains untouched at the far end",
+      "guard": "→ a plain running total: exactly two matched vessels at opposite ends, never one. → `minion-basket`: transparent graduated vessels, never a basket. → support use: under another anchor this same cue is a prop, never a second beacon",
+      "paste": "two identical transparent graduated vessels with mirrored fills: one standing full at the far end of the run and one held level in the performer's free hand filling from this end; never a basket or second data group",
+      "assetFamily": "props",
+      "assetId": "two-end-vessels"
+    },
+    {
+      "id": "chalk-pair",
+      "name": "Chalk pair",
+      "family": "Substrate & structure-star",
+      "meaning": "Math / cipher: a closed-form mapping",
+      "description": "a chalked transformation pair on a board at chest height: object A, chalk arrow, visibly changed object A′ (3 coins → 9 coins), the objects and the arrow spanning a table top (§9 scale-up); the chalk arrow is math's alone — the chalk X is Badger's dead end only, and there are no chalk ticks (§3.3)",
+      "infers": "the formula or mapping applied directly — no search, no table",
+      "face": "Transformation wonder: eyes and mouth round, brows high, arms lifted, chalk mid-air, weight on the toes",
+      "guard": "→ Badger's chalk X: the pair is A, arrow, A′ on a board at chest height; the X sits at a tunnel mouth only",
+      "paste": "a chest-high board: object A, a chalk arrow, the visibly transformed A′, spanning a table top; chalk in a raised hand"
+    },
+    {
+      "id": "byte-switches",
+      "name": "Byte switches",
+      "family": "Substrate & structure-star",
+      "meaning": "Bit manipulation",
+      "description": "**exactly eight identical toggles in one horizontal row** at shoulder height on a plain wall — hand-sized levers on a board as wide as the performer's arm span (§9 scale-up), never tiered or stacked, no panel door, no hierarchy — some on, some off, one being flipped",
+      "infers": "masks, AND, OR, XOR, shifts — the answer lives in the bits",
+      "face": "Methodical: brows level, lips pressed, index finger on one switch, the arm along the row, eyes on that switch, head still",
+      "guard": "→ the breaker panel (§5 segment tree): a hinged metal panel of tiered switches in three sizes, each upper switch visibly spanning the ones beneath, mounted with its top above head height — never a single flat row of eight",
+      "paste": "exactly eight identical hand-sized toggle levers in one horizontal row at shoulder height on a plain wall, some up, some down; one finger on one"
+    },
+    {
+      "id": "magnifying-glass",
+      "name": "Magnifying glass",
+      "family": "Substrate & structure-star",
+      "meaning": "The data structure itself is the idea (structure-star rooms, §4.3)",
+      "description": "a **dinner-plate-sized** magnifying glass held over the furniture's telling detail, brush in the other hand; **the telling detail under the lens is always the structure's operation frozen** — a tag hanging on the one hook that matches it, the top plate alone lifted, the front of the rope-line being served — never an idle piece of furniture",
+      "infers": "pick the structure: a hash map's `O(1)` hook, a stack's top-only plate, a queue's rope-line",
+      "face": "Detail fascination: leaning in past comfort, lens an inch from the detail, head craned over it, lids wide, mouth slightly open, brush paused, weight over the toes",
+      "guard": "→ `shelf-rank` / the plain stack: under the glass the top plate is lifted a hand's width by no human — a human lifting from a shelf is the heap. → every performed beacon: the glass never appears beside another beacon's props (structure-star rooms only)",
+      "paste": "a dinner-plate-sized magnifying glass an inch from one structure detail mid-operation (a tag on its one hook, the top plate lifted), a brush in the other hand"
+    },
+    {
+      "id": "open-machine",
+      "name": "Open machine",
+      "family": "Substrate & structure-star",
+      "meaning": "Designing the object: its API is the room, its internals are the structures",
+      "description": "both hands inside the open-panel machine on the workshop bench (§5; the design course, §4.4); the machine's internals are **miniature data-structure furniture (hooks, a plate tower, a rope-line, bins, a miniature chain for a cache's list) — never gears**; its front carries one control per public method — a feed slot, one lever or crank, a delivery lip — at most three (§5 implementation props)",
+      "infers": "the class and the structures it holds (the LRU's map + list, the rate limiter's queue)",
+      "face": "Absorbed: lids lowered, mouth slightly open, head tilted as if listening to the mechanism, wrists deep in the panel, weight on the elbows",
+      "guard": "→ `gear-nest`: the design machine sits on a bench, has hands inside it and no gear; the gear nest is never on a bench, never touched, hosts no other furniture",
+      "paste": "a workshop bench with a machine on it, panel off, miniature hooks, a plate tower, a rope-line, bins, or a miniature chain inside; both wrists deep in the opening; no gears"
+    },
+    {
+      "id": "null-doorway",
+      "name": "Mr. Null through a doorway",
+      "family": "Validity marker",
+      "meaning": "That placement or choice is invalid",
+      "description": "Mr. Null visible through a row, column, or diagonal doorway from the candidate placement (§3.1)",
+      "infers": "the constraint check fails here — `if not valid(choice): continue`",
+      "face": "Mr. Null: none — blank white eyes, no mouth, perfectly still. The human at the candidate (a support performer of `null-doorway` when the anchor is the sad return, §3.5): **invalidity recoil — brows up, lids wide, mouth pulled tight, head pulled back, the piece held back against the chest in the withdrawn hand, weight back and away from the doorway**",
+      "guard": "→ `barrier` / the trap door: Mr. Null stands in an _open_ doorway on the attack line, never barred, never boarded. → `sad-return`: the recoil body stands at the candidate; the returner walks a different row back — one body never does both (§3.5). → `too-hot-too-cold`: the recoiling hand here is withdrawn holding the piece, mouth tight; the midpoint hand stays on the tested thing, mouth open",
+      "paste": "an open door frame standing on one straight line of drained, patternless tiles from the candidate tile; Mr. Null (block (a)) filling it; no other static anywhere"
+    }
+  ],
+  "props": [
+    {
+      "id": "map-bare-tag-vs-keyed-tag",
+      "group": "Per-setting internals",
+      "rooms": "Entry-hall key cabinet (hash map / set), under the setting — read by `magnifying-glass` or by the anchor hanging a tag",
+      "idea": "set vs map vs counter — which structure to declare",
+      "staging": "On the pegboard: a **SET** hangs the cabinet's numbered tag alone on its hook, nothing under it; a **MAP** hangs a small cloth pouch or fob beneath the tag on a short cord (knots or pebbles ≤4 = the value); a **COUNTER** stacks identical tags on one hook (2–4, the hook may bow — the pile is the count). One of the three per room, stated in the spec. Never a brass key or a round blank tag (both the booking board's); stacked tags live on the map furniture — twins (duplicate detection, §3.3) live in the DATA group",
+      "infers": "`seen.add(k)` / `d[k] = v` / `cnt[k] += 1`",
+      "density": "free (the cabinet's own tags)"
+    },
+    {
+      "id": "bare-hook",
+      "group": "Per-setting internals",
+      "rooms": "Entry-hall key cabinet",
+      "idea": "a map miss / a failed membership test",
+      "staging": "The performer's hand on one EMPTY hook among hung ones, a tag in the other hand poised to hang (miss, then insert) — or an open palm over the bare hook with nothing to hang (pure lookup miss) — under `magnifying-glass`, the lens an inch from the bare hook; hooks around it hung as normal; no static, no doorway — emptiness is the bare hook (§6)",
+      "infers": "`if x not in d: d[x] = …` — check, then insert; the seen-set's first sighting",
+      "density": "free"
+    },
+    {
+      "id": "queue-two-counters-deque",
+      "group": "Per-setting internals",
+      "rooms": "Ticket hallway (queue)",
+      "idea": "a deque — serve or add at either end",
+      "staging": "The same rope-line with a serving counter at BOTH ends and the rope open at both ends, 2–3 distinct canonical lineup members facing whichever counter serves them; a plain queue keeps one counter and one open tail rope. Only when the deque itself is the held structure (circular deque, hit counter); a monotonic deque / sliding-window maximum stays the height lineup + `taller-arrival` (Stack row)",
+      "infers": "`collections.deque`: `popleft` / `appendleft`, `pop` / `append`, all O(1)",
+      "density": "free (setting variant)"
+    },
+    {
+      "id": "dummy-ring",
+      "group": "Per-setting internals",
+      "rooms": "Chain workshop (linked list), under `re-link`",
+      "idea": "a dummy head node",
+      "staging": "Ordinary chains hang straight from plain ceiling hooks; a dummy head is a blank starter ring — oversized, plain, unmarked, of a different dull metal — between the hook and the first real link, carrying nothing (never a tag, tile or value); the performer's hands stay on the live link below it; in a merge the growing chain is clipped link by link onto an empty starter ring",
+      "infers": "`dummy = Node(); dummy.next = head; … return dummy.next` — no special case at the front",
+      "density": "free (chain furniture)"
+    },
+    {
+      "id": "carabiner-saved-next",
+      "group": "Per-setting internals",
+      "rooms": "Chain workshop, under `re-link` (reversal)",
+      "idea": "save `next` before rewiring",
+      "staging": "A plain snap-hook on a short wrist cord clipped to the link just AHEAD of the live link, so the rest of the chain hangs from the performer's wrist when the live link is unclipped; the wrist cord is the tell — dull metal, no colour call-out, one clip; never in a doubly-clipped chain room, never on a board, never across a branch mouth",
+      "infers": "`nxt = curr.next; curr.next = prev` — hold `next` in a temporary or lose the rest of the list",
+      "density": "free (in the performer's hand)"
+    },
+    {
+      "id": "list-link-size-sorted",
+      "group": "Per-setting internals",
+      "rooms": "Chain workshop",
+      "idea": "list values; sorted lists; merge by the smaller head",
+      "staging": "Links differ in SIZE (bigger link = greater value); a sorted list is a chain graded small-to-large down its length; at the merge instant two chain heads are held side by side and the smaller is being clipped on (`re-link`'s appraisal instant)",
+      "infers": "`if a.val < b.val: take a` — compare heads, clip the smaller, advance that pointer",
+      "density": "free (the DATA group, §6)"
+    },
+    {
+      "id": "rail-end-cap",
+      "group": "Per-setting internals",
+      "rooms": "Stairwell landing (tree), under the depth-scale body or `split-staircase`",
+      "idea": "null child / base case",
+      "staging": "At a landing with no child on one side the handrail ends in a rounded cap on a short newel post with plain floor beyond — no flight, same wood, plainly lit; a leaf is a landing capped on both sides; never dark, roped or folded (the discarded flight), never boarded (trap door), never striped (barrier)",
+      "infers": "`if not node: return 0 / False / None` — the recursion's bottom",
+      "density": "free (part of the staircase)"
+    },
+    {
+      "id": "landing-niche-value",
+      "group": "Per-setting internals",
+      "rooms": "Stairwell landing",
+      "idea": "`node.val` — the value compared at the node",
+      "staging": "Each landing has a small wall niche or sill at chest height holding one countable group (≤4 pebbles, or one numeral tile when values must be read); the `split-staircase` performer's head tilts from the niche to the chosen flight; the target rides on the chest tag or open palm (§3.2)",
+      "infers": "`if target < node.val: go left else go right`",
+      "density": "free (it is the DATA group)"
+    },
+    {
+      "id": "graph-clusters-components",
+      "group": "Per-setting internals",
+      "rooms": "Detective case room (graph)",
+      "idea": "connected components — the outer loop over unvisited nodes",
+      "staging": "Photos strung in two or three separate clusters with bare cork between them; the owner or performer works one cluster, the others untouched (their photos face out, `corkboard-photo-flip`)",
+      "infers": "`for node in nodes: if node not in seen: count += 1; dfs(node)` — restart the walk per component",
+      "density": "free"
+    },
+    {
+      "id": "corkboard-photo-flip",
+      "group": "Per-setting internals",
+      "rooms": "Detective case room",
+      "idea": "visited set over graph nodes",
+      "staging": "Photos already reached are turned face-to-the-board on their pins, blank grey backs out, strings still attached; unreached photos face out; the one being visited is half-turned under the hand; no chalk, no glow; on a tiled floor the equivalent stays the flipped tile",
+      "infers": "`if v in seen: continue; seen.add(v)`",
+      "density": "free (the §3.3 visited modifier's corkboard staging)"
+    },
+    {
+      "id": "edge-list-on-the-desk",
+      "group": "Per-setting internals",
+      "rooms": "Detective case room",
+      "idea": "build the adjacency list from the edge list before traversing",
+      "staging": "On the desk below the corkboard a loose stack of photo pairs, two photos clipped together = one edge (the input); some pairs already pinned up as photos joined by string; no hand on them — the board's strung photos are the hand-off (§2 depth stations)",
+      "infers": "`adj = defaultdict(list); for u, v in edges: adj[u].append(v); adj[v].append(u)`",
+      "density": "free (the staged DATA)"
+    },
+    {
+      "id": "skirting-bounds",
+      "group": "Per-setting internals",
+      "rooms": "Tiled floor room (grid); the maze over it",
+      "idea": "bounds check",
+      "staging": "The checkerboard stops one hand's width short of every wall; a plain continuous wooden skirting strip runs round the room at floor level; the walker's (or Badger's) next step toward a wall lands on the skirting and the foot is held back. Pantry / bench variant: the run ends flush at the wall — the wall is the bound, no gesture",
+      "infers": "`0 <= r < R and 0 <= c < C` — the neighbour check fails off-board",
+      "density": "free (part of the floor)"
+    },
+    {
+      "id": "laid-over-tiles",
+      "group": "Per-setting internals",
+      "rooms": "Tiled floor room, under `tile-march`",
+      "idea": "simulate into a copy vs in place",
+      "staging": "Copy-based simulation: the marcher carries a short stack of fresh tiles on the hip and lays one OVER each processed tile — laid tiles sit a tile's thickness proud with the old tile's edge showing beneath; in-place rooms flip instead; the same crisp boundary at the heel",
+      "infers": "`new = [row[:] for row in grid]` — read the original board while writing a fresh one (Game of Life), or mutate in place",
+      "density": "free (part of the march)"
+    },
+    {
+      "id": "checker-chip-state",
+      "group": "Per-setting internals",
+      "rooms": "Tiled floor / maze, with any nested container",
+      "idea": "a grid position stored as a value",
+      "staging": "Whenever a grid cell must be stored it appears as a palm-sized blank square chip patterned like the floor's own checker (in a rope-line hand, on a plate, hung as a tag, in a jar), so the eye matches chip to tile; the chip is patterned like the floor, never cut out of it (no drained tiles — Mr. Null's)",
+      "infers": "`queue.append((r, c))` / `seen.add((r, c))` / `memo[(r, c)] = …`",
+      "density": "free (part of the DATA group)"
+    },
+    {
+      "id": "trie-closed-box-end-of-word",
+      "group": "Per-setting internals",
+      "rooms": "Wall of nesting drawers (trie)",
+      "idea": "end-of-word flag",
+      "staging": "Inside an open drawer, beside its smaller inner drawers, one small plain closed box sits on the drawer floor; a drawer may hold the box AND inner drawers (a word that is a prefix of another); a drawer with inner drawers and no box is a prefix only; a drawer opening onto bare wood with no smaller drawers is the branch's end (§6 emptiness law); no markings on the box, never a basket, no ribbons",
+      "infers": "`node.is_end = True` on insert; `search` returns `node.is_end`, `startsWith` ignores it",
+      "density": "free"
+    },
+    {
+      "id": "board-loose-slat-tray",
+      "group": "Per-setting internals",
+      "rooms": "Hotel booking board (intervals)",
+      "idea": "the unsorted input and `intervals.sort(key=start)` before the sweep",
+      "staging": "A shallow tray of jumbled coloured slats at the door-side depth station, no hand on it; the board beyond already holds its slats laid in order along the ledges — the hand-off is the empty place on the tray matching the last slat laid",
+      "infers": "`intervals.sort()` first; then the sweep or merge on the sorted run",
+      "density": "free (the slats are the DATA group)"
+    },
+    {
+      "id": "stream-k-trough",
+      "group": "Per-setting internals",
+      "rooms": "Conveyor — the parcel slot (stream)",
+      "idea": "a fixed-size window over a stream",
+      "staging": "The belt runs through a flat troughed section with exactly k parcel-sized depressions (k ≤ 4); the newest parcel has just dropped into the near depression and the oldest is tipping off the far end down a floor chute; flat, no upright frame (frames are `sliding-window`), no size order, no bin (a bin below a shelf is the heap's). The same idea in the pantry is the turntable (`lazy-susan-ring-buffer`) — the setting decides",
+      "infers": "`q.append(x); if len(q) > k: q.popleft()` — keep the last k; the running sum adjusts by the one that fell off",
+      "density": "free (part of the conveyor)"
+    },
+    {
+      "id": "peek-flap",
+      "group": "Per-setting internals",
+      "rooms": "Conveyor — the parcel slot",
+      "idea": "`peek()` vs `next()` / `hasNext()`",
+      "staging": "The slot's rubber flap propped up by the anchor's own fingertips so the next parcel is fully visible in the opening but still beyond the threshold; the parcel just taken in the near hand; an empty opening under the propped flap = `hasNext()` false",
+      "infers": "the iterator exposes the upcoming element without advancing",
+      "density": "free (the slot already exists)"
+    },
+    {
+      "id": "string-type-case",
+      "group": "Per-setting internals",
+      "rooms": "Compositor's bench (string)",
+      "idea": "a fixed-size frequency array indexed by character, vs a hash map",
+      "staging": "A flat wooden type case — a shallow tray of many identical small compartments in a fixed grid — lying on the bench; identical tiles stacked in some compartments (taller stack = more), most compartments visibly empty, every compartment present whether filled or not; Buffer takes or drops tiles from it; never free-standing, no hooks, no tags, no nesting, no levers. The same idea in the pantry is `pigeonhole-bucket-rack` — the setting decides",
+      "infers": "`cnt[ord(c) - 97] += 1` — every slot pre-allocated, indexed by the letter",
+      "density": "free when it hosts the frequency piles (§3.3); +1 otherwise"
+    },
+    {
+      "id": "spacer-blanks",
+      "group": "Per-setting internals",
+      "rooms": "Compositor's bench",
+      "idea": "delimiters",
+      "staging": "Blank, slightly lower spacer tiles sit in the rail wherever a word ends; Buffer steps over them without touching them (Valid Palindrome's flat punctuation tiles are this form)",
+      "infers": "`s.split(' ')` / `if not c.isalnum(): continue`",
+      "density": "free (part of the tile rail)"
+    },
+    {
+      "id": "lazy-switch",
+      "group": "Per-setting internals",
+      "rooms": "Breaker panel (segment tree) — structure-star under `magnifying-glass`",
+      "idea": "lazy propagation",
+      "staging": "One large upper switch on the tiered panel stands thrown while the smaller switches it governs beneath it still hold their old positions — visibly disagreeing with their parent; the lens or hand is NOT on that upper switch but on a lower switch elsewhere being read, so the inconsistency is a standing state, not a flip mid-motion; a non-lazy panel shows every span consistent",
+      "infers": "store the pending update at the node; push it down only when a child is next visited",
+      "density": "free (part of the panel)"
+    },
+    {
+      "id": "drag-scuffs",
+      "group": "Per-setting internals",
+      "rooms": "Union-find — the `family-table` (§3.2)",
+      "idea": "union by size / rank",
+      "staging": "The two butted tables visibly unequal; short straight drag scuffs from the smaller table's legs end at the seam, the larger sits undisturbed with its head chair; the performer's hand flat on each; scuffs only under the small table, nowhere else on the floor",
+      "infers": "`if size[a] < size[b]: swap` — the small set's root points at the big one; the tree stays shallow",
+      "density": "free (part of the table staging)"
+    },
+    {
+      "id": "plate-and-lid",
+      "group": "Per-setting internals",
+      "rooms": "Stack — the plain plate tower (§5)",
+      "idea": "matching pairs on a stack",
+      "staging": "Openers arrive as plates and are stacked (push); closers arrive as lids sized to one plate: a lid that fits the top plate seats on it and both go together onto a finished tray (pop); a lid that does not fit the top plate is held back against the chest (the §8a invalidity recoil — no Mr. Null, not positional); the bare trivet or table-top shows when the stack empties; no size order across the plates, no hand lifting plates; the finished tray is never a basket",
+      "infers": "`if stack and match(stack[-1], c): stack.pop() else: stack.append(c)`; answer = stack empty at the end",
+      "density": "free (part of the DATA group)"
+    },
+    {
+      "id": "bench-slot-lever-lip",
+      "group": "Per-setting internals",
+      "rooms": "Workshop bench (design), under `open-machine`",
+      "idea": "the public API as the machine's few controls; internals as structures",
+      "staging": "The machine's front carries one control per public method — a feed slot or hopper (put / add), one plain lever or crank (get / pop), a delivery lip where the returned piece rests (the return value) — at most three, each a different shape, no dials; the open panel beside them shows the miniature hooks / plate tower / rope-line / chain that serve them, with a visibly fixed number of hooks or slots when the design has a capacity",
+      "infers": "the class skeleton — `put()`, `get()`; `capacity` = the fixed hook count (`if len(d) > cap: evict`)",
+      "density": "free (part of the open-machine kit)"
+    },
+    {
+      "id": "cross-empty-slot",
+      "group": "Cross-setting code-structure props",
+      "rooms": "Every slot-bearing setting",
+      "idea": "None / a missing value — the slot exists but holds nothing",
+      "staging": "**The emptiness law (§6):** emptiness is always the slot's own bare shape, lit and textured like its neighbours — an empty bin (lid open, no hand near it, no matching item anywhere in the room — never the greedy gap), a bare hook, a chain's last clip hanging open, a landing whose rail runs on capped, a drawer opening onto bare wood, the stack's bare trivet or table-top; never static (Mr. Null), never darkened / roped / folded (the rejected flight), never boarded (trap door), never a glow change",
+      "infers": "`if x is None` / `if k not in d` / `if not node` — a guard on the empty slot before touching it",
+      "density": "free (a state of existing furniture)"
+    },
+    {
+      "id": "high-water-peg",
+      "group": "Cross-setting code-structure props",
+      "rooms": "Pantry / locker wall; height lineup; any room with a run of compared values",
+      "idea": "best-so-far / running max or min, updated inside the loop",
+      "staging": "**Numeric best:** a plain wall post or door-jamb beside the run with ONE sliding peg at the height of the best value already passed (riding low for a running minimum; at the floor before the first item = `-inf`); no hand on it, no notches beyond 4, no tag, no numerals; never in a booking-board room (its brass rod is the sweep), never a rod on a pedestal under the magnifying glass. **Object best** (the longest tile run, the heaviest parcel): a plain low stool or saucer at the performer's free side holding exactly ONE item of the data kind, set down, never in hand, no second slot, no bin beneath (a one-slot ledge with a bin is the k = 1 trophy shelf), no size-ordered row anywhere in the room (a gap in a graded row plus an item set aside is `greedy-grab`'s silhouette); never in a `rolled-sheet` room (its clipboard is the best-so-far), never a basket or vessel",
+      "infers": "`best = -inf; for x in run: best = max(best, x)`; `return best`",
+      "density": "free (furniture at the edge of the data run); the stool +1 only if it must sit apart"
+    },
+    {
+      "id": "under-arm-temp",
+      "group": "Cross-setting code-structure props",
+      "rooms": "Pantry / locker wall; compositor's bench; tiled floor",
+      "idea": "the temp variable of an in-place swap",
+      "staging": "One item from the run tucked under the performer's arm (hands free of it) while the hands slide the other item into the first item's vacated slot — two bins disturbed, one empty, one mid-fill; no graded row; no item in a closed hand (one gap plus one held item is `greedy-grab`)",
+      "infers": "`tmp = a[i]; a[i] = a[j]; a[j] = tmp` — in place, no second array",
+      "density": "free (the data group and the performer's body)"
+    },
+    {
+      "id": "output-bench",
+      "group": "Cross-setting code-structure props",
+      "rooms": "Pantry; compositor's bench; trophy shelf (its output row); conveyor",
+      "idea": "a result collection built up, vs in-place editing",
+      "staging": "A plain second surface at the deep / light end holding finished items in ARRIVAL order (visibly ungraded), the newest being the one in the anchor's working hand — no second hand setting down, no hand-off prop, no separate station (it is the answer assembling, not a second phase, §2); in-place rooms have no second surface — changed things stay in their bins or tiles. On the compositor's bench the output is a flat tray of set tiles — never a second rail (any shorter second rail is Buffer's pattern rail); a single piece on the design machine's delivery lip is a returned value, not a collection; never a basket",
+      "infers": "`res = []; … res.append(x); return res` — versus `a[i] = …` in place when no bench exists",
+      "density": "+1 when a new table is added; free where the setting already has a surface"
+    },
+    {
+      "id": "open-lids-behind",
+      "group": "Cross-setting code-structure props",
+      "rooms": "Pantry / locker wall (lidded bins)",
+      "idea": "the processed prefix of the array",
+      "staging": "Bins behind the performer have their hinged lids flipped up and resting against the wall; bins ahead are lidded; the boundary sits at the performer's hip; lids stay full (no greedy gap), no footprints — the §3.3 visited modifier's pantry staging, and the base the three lid props below ride on",
+      "infers": "indices `< i` are done, `>= i` untouched — the loop has a past and a future in frame (§9 freeze rule)",
+      "density": "free (part of the bin run)"
+    },
+    {
+      "id": "lidded-run-ahead",
+      "group": "Cross-setting code-structure props",
+      "rooms": "Pantry / locker wall; trie drawer wall (shut drawers)",
+      "idea": "early return / `break` once found",
+      "staging": "The performer has stepped off the run line toward the room's light with the found item raised in one hand (success face, §8a), its bin open and empty behind; everything behind carries the visited mark (lids open / drawers open), everything ahead is untouched — the run visibly unfinished; head up, the other hand not reaching for anything, no footprints, no extra bag; never turned toward the entry wall (the camera, §9)",
+      "infers": "`for x in run: if ok(x): return x` — the loop exits at the first hit; the rest is never examined",
+      "density": "free (lids belong to the bins)"
+    },
+    {
+      "id": "skipped-lid",
+      "group": "Cross-setting code-structure props",
+      "rooms": "Pantry / locker wall; trie drawer wall",
+      "idea": "`continue` / a conditional skip inside the loop",
+      "staging": "Exactly one bin left lidded (or one drawer left shut) between opened ones BEHIND the performer — walked past, never opened — the performer already at a later bin; never the door-end head of the run (it would read as a sentinel), never on the tiled floor (tile-march needs a crisp boundary), never on the pegboard",
+      "infers": "`for x in run: if not cond(x): continue; …`",
+      "density": "free"
+    },
+    {
+      "id": "adjacent-hands",
+      "group": "Cross-setting code-structure props",
+      "rooms": "Pantry; height lineup; compositor's bench",
+      "idea": "adjacent-pair comparison",
+      "staging": "The performer with canon arms, one hand on each of two TOUCHING bins or tiles (or standing beside two neighbouring canonical lineup members), eyes on the pair; bins behind already handled (lids open), bins ahead closed; spec notes state \"adjacent pair, not two pointers\" — never `long-arms` (a span), never a frame",
+      "infers": "`for i in range(n - 1): if a[i] > a[i + 1]: …` — a sliding pair, not a span",
+      "density": "free"
+    },
+    {
+      "id": "armful-batch",
+      "group": "Cross-setting code-structure props",
+      "rooms": "Conveyor; ticket hallway; workshop bench",
+      "idea": "batch / chunk processing vs one at a time",
+      "staging": "The performer lifting an ARMFUL of parcels or items off the slot or counter at once, the next armful massed behind with a visible gap between groups; one-at-a-time rooms show a single item in hand and the rest still in line; for chunked processing in stream, queue and design rooms only — a BFS level is always Gigabyte's ring, never an armful",
+      "infers": "`while q: for _ in range(len(q)): …` — a chunk consumed per outer iteration",
+      "density": "free (performer + data)"
+    },
+    {
+      "id": "lashed-pair",
+      "group": "Cross-setting code-structure props",
+      "rooms": "Trophy shelf (heap entries); pantry; conveyor; ticket hallway objects",
+      "idea": "a pair / tuple carried as one value",
+      "staging": "Two visibly DIFFERENT objects lashed together with one short slack knotted loop of cord (shorter than a hand) and handled as one unit — on a shelf slot, in a hand, on a bench; the graded member sets the order; never taut, never on the floor, never on a board; never tag-to-tag (Two Sum's knotted tags stay that room's oddity, §11) and never on a hook (a tag with a pouch on a hook is the map entry — location decides); for a heap of (count, key) the trophy wears a duplicate of its cabinet tag lashed on while the tag on its hook stays hung",
+      "infers": "`heap.push((key, payload))` — the structure stores a tuple and compares on one member",
+      "density": "free (part of the staged data)"
+    },
+    {
+      "id": "two-end-vessels",
+      "group": "Cross-setting code-structure props",
+      "rooms": "Pantry / array run",
+      "idea": "two accumulating passes from opposite ends",
+      "staging": "The running-total vessel appears twice: one identical graduated vessel standing full at the far end of the run (the finished pass) and one in the performer's free hand filling from this end (the current pass), their fills mirrored; rides with the accumulation modifier (§3.3), never a basket, never a second DATA group",
+      "infers": "`prefix[i]` built left → right and `suffix[i]` right → left, combined per index (product-except-self)",
+      "density": "free (the modifier's own prop)"
+    },
+    {
+      "id": "next-cells-plate-tower",
+      "group": "Auxiliary & compound structures",
+      "rooms": "Partition maze over a grid or graph, with Badger",
+      "idea": "an explicit stack for iterative DFS",
+      "staging": "A plain plate tower (≤4 plates, no size order, no bin, no hand on it) on the floor at the mouth of Badger's current tunnel; each plate carries one palm-sized checker chip (`checker-chip-state`) taken from an untouched branch mouth; the top plate's chip matches the next open cell ahead of his pickaxe and sits proud — seated, never lifted (the §5 lift is the stack-as-setting's alone; this room already has its oddity, §8); chips of trenched cells lie discarded beside the tower; Badger's hands stay on the pickaxe (the §14 open slot)",
+      "infers": "`stack = [start]; while stack: cell = stack.pop(); mark; for nb in neighbours(cell): if nb not in seen: stack.append(nb)`",
+      "density": "+1 (nested structure furniture)"
+    },
+    {
+      "id": "two-plate-towers-queue",
+      "group": "Auxiliary & compound structures",
+      "rooms": "Workshop bench (Implement Queue using Stacks) — miniature inside the open machine; or the plain stack room",
+      "idea": "a queue built from two stacks with the amortized pour",
+      "staging": "Two plain plate towers side by side inside the open panel, plates rimmed with 1–4 countable dots; the in-tower receives on top; one plate mid-air moving from the in-tower's top to the out-tower's top so the out-tower's dot order reads reversed; the out-tower's base bare except the landing plate (it refills only when empty) and its top plate the one being served; no size order, no lift",
+      "infers": "`push: inn.append(x)`; `pop: if not out: while inn: out.append(inn.pop()); return out.pop()`",
+      "density": "free (machine internals); +1 staged beside the stack room's tower"
+    },
+    {
+      "id": "lazy-susan-ring-buffer",
+      "group": "Auxiliary & compound structures",
+      "rooms": "Pantry (array)",
+      "idea": "circular buffer / modulo indexing",
+      "staging": "A round wooden turntable of identical bins on the pantry table, smooth toothless rim (teeth are gears); one fixed wooden stop on the table edge marks the head (a second stop in a different wood marks the tail for a circular queue); frozen mid-turn with one bin under the head stop — the bin being read; only for circular-buffer / modulo rooms — rotated-array search keeps the straight run and its corner-wrap oddity (§8): a room uses the turntable or the wrap, never both",
+      "infers": "`idx = (head + i) % n`; `tail = (tail + 1) % cap`; full when `(tail + 1) % cap == head`",
+      "density": "free when it replaces the straight bin run as the setting's furniture; +1 nested beside one"
+    },
+    {
+      "id": "pigeonhole-bucket-rack",
+      "group": "Auxiliary & compound structures",
+      "rooms": "Pantry (array) — counting / bucket arrays",
+      "idea": "index-by-value: bucket sort, counting sort, top-k by frequency buckets",
+      "staging": "The bin run itself used as buckets: items dropped into the bin whose POSITION is their value or count, so some bins hold piles and others stand empty; beside it the `output-bench` onto which bins are being emptied in order, the emptied bins' items already lined up on it; no hooks, no tags, no nesting, no size order on the run itself (the same idea on the compositor's bench is `string-type-case` — the setting decides)",
+      "infers": "`buckets[key].append(x)`; `for b in buckets: out.extend(b)` (or reversed)",
+      "density": "free when it replaces the straight run; +1 nested beside one"
+    },
+    {
+      "id": "prefix-vessel-row",
+      "group": "Auxiliary & compound structures",
+      "rooms": "Pantry (array)",
+      "idea": "a stored prefix-sum array (vs the single running vessel); range sum by difference",
+      "staging": "A shelf above the bin run carrying one transparent jar per bin, fills climbing door → light like a staircase (no steam, no frost — those are `too-hot-too-cold`'s; no hand pouring); a range query = two jars lifted side by side, their level difference the answer; no DP-direction performer in frame (a solved grid within that performer's reach is the DP table, §6); never a basket; the third staging of the vessel family (§3.3 running total)",
+      "infers": "`pre[i] = pre[i-1] + a[i]`; `sum(l..r) = pre[r] - pre[l-1]`",
+      "density": "free — a second DATA group under §6's values-are-the-insight clause"
+    },
+    {
+      "id": "memo-jars-on-the-works",
+      "group": "Auxiliary & compound structures",
+      "rooms": "Recursion — gear nest nested as furniture, with the top-down `big-head` state",
+      "idea": "memo lookup before the recursive call; the table keyed by the call's argument",
+      "staging": "The memo jars stand on the machine's housing ledge, one per gear level; the top-down performer's enlarged head and finger on the full jar mark the cached level while the gears continue untouched. Bottom-up construction has no gears: identical jars fill from the base of a run or grid while the performer uses face/head and chest at about 50% canonical scale over the exact waist-down 3:1 state",
+      "infers": "`if n in memo: return memo[n]; memo[n] = f(n-1) + f(n-2); return memo[n]`",
+      "density": "gear nest +1 (nested furniture); the jars are the DATA group"
+    },
+    {
+      "id": "drawer-depth-matches-trench",
+      "group": "Auxiliary & compound structures",
+      "rooms": "Partition maze (tiled floor) with the trie drawer wall nested on a side wall — Badger anchors",
+      "idea": "DFS carrying a trie node; prune when the child is missing",
+      "staging": "A stack of nested drawers pulled open to exactly the depth of Badger's trench — one open drawer per trenched tile, the innermost open drawer holding the tile that matches his next cell; a corridor whose matching drawer opens onto a bare bottom with no smaller drawers ends at his chalk X (the empty drawer is `cross-empty-slot`, never a barrier)",
+      "infers": "`dfs(r, c, node): nxt = node.children.get(board[r][c]); if not nxt: return; …`",
+      "density": "+1 (nested structure furniture)"
+    },
+    {
+      "id": "two-mirrored-shelves-median",
+      "group": "Auxiliary & compound structures",
+      "rooms": "Trophy shelf (heap)",
+      "idea": "two heaps (max-heap lower half, min-heap upper half) kept balanced",
+      "staging": "Two trophy shelves back to back, their top slots at the same height side by side at the centre; the left shelf's trophies grow toward its top slot, the right shelf's shrink toward its top slot; both hold the same count (or one more); the `shelf-rank` instant is lifting the top trophy off the fuller shelf onto the other's top slot",
+      "infers": "`heappush(low, -x); heappush(high, -heappop(low)); if len(high) > len(low): heappush(low, -heappop(high))`; median = `-low[0]` or the mean of the two tops",
+      "density": "free as one double-sided unit (the setting); +1 as a second separate shelf"
+    }
+  ],
+  "musicSignatures": [
+    {
+      "id": "pattern-two-pointers",
+      "name": "Two Pointers",
+      "sourceMemorySceneId": "two-pointers",
+      "scope": "course",
+      "path": "music-signatures/pattern-two-pointers/signature.json"
+    },
+    {
+      "id": "pattern-sliding-window",
+      "name": "Sliding Window",
+      "sourceMemorySceneId": "sliding-window",
+      "scope": "course",
+      "path": "music-signatures/pattern-sliding-window/signature.json"
+    },
+    {
+      "id": "pattern-prefix-sum",
+      "name": "Prefix Sum",
+      "sourceMemorySceneId": "prefix-sum",
+      "scope": "course",
+      "path": "music-signatures/pattern-prefix-sum/signature.json"
+    },
+    {
+      "id": "pattern-hash-map",
+      "name": "Hash Map",
+      "sourceMemorySceneId": "hash-map",
+      "scope": "course",
+      "path": "music-signatures/pattern-hash-map/signature.json"
+    },
+    {
+      "id": "pattern-sorting",
+      "name": "Sort, Then Solve",
+      "sourceMemorySceneId": "sort-then-solve",
+      "scope": "course",
+      "path": "music-signatures/pattern-sorting/signature.json"
+    },
+    {
+      "id": "pattern-binary-search",
+      "name": "Binary Search",
+      "sourceMemorySceneId": "binary-search",
+      "scope": "course",
+      "path": "music-signatures/pattern-binary-search/signature.json"
+    },
+    {
+      "id": "pattern-monotonic-stack",
+      "name": "Monotonic Stack",
+      "sourceMemorySceneId": "monotonic-stack",
+      "scope": "course",
+      "path": "music-signatures/pattern-monotonic-stack/signature.json"
+    },
+    {
+      "id": "pattern-intervals",
+      "name": "Merge Intervals",
+      "sourceMemorySceneId": "merge-intervals",
+      "scope": "course",
+      "path": "music-signatures/pattern-intervals/signature.json"
+    },
+    {
+      "id": "pattern-heap-top-k",
+      "name": "Top K",
+      "sourceMemorySceneId": "top-k",
+      "scope": "course",
+      "path": "music-signatures/pattern-heap-top-k/signature.json"
+    },
+    {
+      "id": "pattern-cycle-detection",
+      "name": "Fast & Slow Pointers",
+      "sourceMemorySceneId": "fast-slow-pointers",
+      "scope": "course",
+      "path": "music-signatures/pattern-cycle-detection/signature.json"
+    },
+    {
+      "id": "pattern-linked-list-reversal",
+      "name": "Reverse a Linked List",
+      "sourceMemorySceneId": "reverse-linked-list",
+      "scope": "course",
+      "path": "music-signatures/pattern-linked-list-reversal/signature.json"
+    },
+    {
+      "id": "pattern-trie",
+      "name": "Trie",
+      "sourceMemorySceneId": "trie",
+      "scope": "course",
+      "path": "music-signatures/pattern-trie/signature.json"
+    },
+    {
+      "id": "pattern-bit-manipulation",
+      "name": "Bit Manipulation",
+      "sourceMemorySceneId": "bit-manipulation",
+      "scope": "course",
+      "path": "music-signatures/pattern-bit-manipulation/signature.json"
+    },
+    {
+      "id": "pattern-bfs",
+      "name": "Breadth-First Search",
+      "sourceMemorySceneId": "breadth-first-search",
+      "scope": "course",
+      "path": "music-signatures/pattern-bfs/signature.json"
+    },
+    {
+      "id": "pattern-dfs",
+      "name": "Depth-First Search",
+      "sourceMemorySceneId": "depth-first-search",
+      "scope": "course",
+      "path": "music-signatures/pattern-dfs/signature.json"
+    },
+    {
+      "id": "pattern-2-coloring",
+      "name": "Graph Coloring",
+      "sourceMemorySceneId": "graph-coloring",
+      "scope": "course",
+      "path": "music-signatures/pattern-2-coloring/signature.json"
+    },
+    {
+      "id": "pattern-topological-sort",
+      "name": "Topological Sort",
+      "sourceMemorySceneId": "topological-sort",
+      "scope": "course",
+      "path": "music-signatures/pattern-topological-sort/signature.json"
+    },
+    {
+      "id": "pattern-union-find",
+      "name": "Union–Find",
+      "sourceMemorySceneId": "union-find",
+      "scope": "course",
+      "path": "music-signatures/pattern-union-find/signature.json"
+    },
+    {
+      "id": "pattern-mst",
+      "name": "Minimum Spanning Tree",
+      "sourceMemorySceneId": "minimum-spanning-tree",
+      "scope": "course",
+      "path": "music-signatures/pattern-mst/signature.json"
+    },
+    {
+      "id": "pattern-dijkstra",
+      "name": "Dijkstra",
+      "sourceMemorySceneId": "dijkstra",
+      "scope": "course",
+      "path": "music-signatures/pattern-dijkstra/signature.json"
+    },
+    {
+      "id": "pattern-greedy",
+      "name": "Greedy Choice",
+      "sourceMemorySceneId": "greedy-choice",
+      "scope": "course",
+      "path": "music-signatures/pattern-greedy/signature.json"
+    },
+    {
+      "id": "pattern-backtracking",
+      "name": "Backtracking",
+      "sourceMemorySceneId": "backtracking",
+      "scope": "course",
+      "path": "music-signatures/pattern-backtracking/signature.json"
+    },
+    {
+      "id": "pattern-dp",
+      "name": "Dynamic Programming",
+      "sourceMemorySceneId": "dynamic-programming",
+      "scope": "course",
+      "path": "music-signatures/pattern-dp/signature.json"
+    },
+    {
+      "id": "pattern-divide-and-conquer",
+      "name": "Divide & Conquer",
+      "sourceMemorySceneId": "divide-and-conquer",
+      "scope": "course",
+      "path": "music-signatures/pattern-divide-and-conquer/signature.json"
+    },
+    {
+      "id": "pattern-directed-cycle-detection",
+      "name": "Directed Graph Cycle Detection",
+      "sourceMemorySceneId": "directed-cycle-detection",
+      "scope": "supplemental",
+      "path": "music-signatures/pattern-directed-cycle-detection/signature.json"
+    }
+  ],
+  "channels": [
+    {
+      "id": "difficulty-rug",
+      "name": "The rug — difficulty tint (3 variants: easy/medium/hard)"
+    },
+    {
+      "id": "climb-picture",
+      "name": "The climb picture — complexity on the wall (7 variants)"
+    },
+    {
+      "id": "trap-door",
+      "name": "The trap door — the boarded wrong turn with Destiny"
+    }
+  ],
+  "characters": [
+    {
+      "id": "badger",
+      "name": "Badger",
+      "kind": "owner"
+    },
+    {
+      "id": "gigabyte",
+      "name": "Gigabyte",
+      "kind": "owner"
+    },
+    {
+      "id": "buffer",
+      "name": "Buffer",
+      "kind": "owner"
+    },
+    {
+      "id": "mr-null",
+      "name": "Mr. Null",
+      "kind": "owner"
+    },
+    {
+      "id": "prof-quest",
+      "name": "Prof. Quest",
+      "kind": "human"
+    },
+    {
+      "id": "h",
+      "name": "H",
+      "kind": "human"
+    },
+    {
+      "id": "ness",
+      "name": "Ness",
+      "kind": "human"
+    },
+    {
+      "id": "tya",
+      "name": "Tya",
+      "kind": "human"
+    },
+    {
+      "id": "leo",
+      "name": "Leo",
+      "kind": "human"
+    },
+    {
+      "id": "ben",
+      "name": "Ben",
+      "kind": "human"
+    },
+    {
+      "id": "link",
+      "name": "Link",
+      "kind": "human"
+    },
+    {
+      "id": "bruno",
+      "name": "Bruno",
+      "kind": "human"
+    },
+    {
+      "id": "dex",
+      "name": "Dex",
+      "kind": "human"
+    },
+    {
+      "id": "destiny",
+      "name": "Destiny",
+      "kind": "channel-companion"
+    }
+  ],
+  "inferenceCues": [
+    {
+      "id": "aged-wait",
+      "name": "Aged wait",
+      "meaning": "a large elapsed interval during the pictured work or wait",
+      "observation": "A silver-curled detective rests her chin on her hand beside an unfinished wooden toy horse with two legs attached and the remaining legs on the bench. One large unframed print shows the same detective with younger dark curls, the same black jacket and gold badge, the same pose and the same unfinished horse.",
+      "inference": "the photograph and person are the same worker at two moments; a long interval has passed while this task remains unfinished.",
+      "hops": 2,
+      "code": "Read an elapsed-work or waiting interval from the reference trace; elapsed = finished_at - started_at only when those measurements are supplied.",
+      "when": "Elapsed work or waiting is part of the explanation and the reference scenario supplies a start and later state; use the age gap as qualitative exaggeration. Authoring limits: Age alone encodes nothing. Match the same person and task at both moments; never infer seconds, biological age, difficulty, space use, or a Big-O class. The room danger remains the sole asymptotic channel. The photograph is unframed and unstrung, never a graph node, cameo, minion or second live copy.",
+      "guard": "Match the same person, pose and unfinished task at both ages; an unframed photo proves elapsed time, never Big-O.",
+      "budget": "One existing human plus one photograph element; the unfinished task uses the existing DATA group. The comparison cannot replace the room danger or expand the seven-element cap.",
+      "prompt": "Handcrafted 1:12 miniature diorama stop-motion still, 4:3, deep focus, warm human-scale workshop, one soft light. Ness the teen detective has long dark curls, a black jacket and a gold lapel badge. Show one visibly older version of that same Ness with silver curls, wrinkles and the identical recognizable face, hairstyle silhouette and costume. She rests her chin on her hand with an amused patient closed smile beside an unfinished wooden toy horse: two legs attached, the remaining legs on the bench. One large unframed upright photo shows younger dark-haired Ness in the SAME pose with the SAME unfinished horse. The absurdly unchanged work makes the long delay funny. No text, numerals, clocks, diagrams, extra live characters or extra pictures.",
+      "question": "What does the matching younger photograph add to the unfinished scene?",
+      "hint": "Match the face, curls, badge and task in both places, then compare what changed.",
+      "nearMiss": "The algorithm's Big-O complexity",
+      "nearMissRequires": "evidence of how work grows across different input sizes; one person's before-and-after interval contains no such comparison",
+      "family": "inference",
+      "path": "memory-language/inference-cues/aged-wait",
+      "spec": "memory-language/inference-cues/aged-wait/spec.json",
+      "promptPath": "memory-language/inference-cues/aged-wait/prompt.md",
+      "sheet": "memory-language/inference-cues/aged-wait/sheet.png",
+      "artKey": "inference/aged-wait",
+      "characterReferences": [
+        "memory-language/characters/ness/sheet.png"
+      ]
+    },
+    {
+      "id": "cache-carrier",
+      "name": "Cache carrier",
+      "meaning": "retrieval of a completed saved answer for the same request instead of computing it again",
+      "observation": "An uncostumed floppy-eared golden dog carries a shallow fitted tray with several completed clay pieces in differently shaped recesses. Ness holds an empty scalloped mold toward it; the dog's nose is already under the one finished scalloped piece that fits, while the unused lump and shaping tool stay untouched beside her.",
+      "inference": "this exact request matches a finished answer already carried; retrieve that answer and skip the work.",
+      "hops": 2,
+      "code": "if key in cache: return cache[key]; otherwise compute, save cache[key] = result, then return result.",
+      "when": "The reference solution reuses a completed result keyed by the same input or state. Top-down DP still requires its big-head beacon; general caching does not become DP. Authoring limits: Show the matching request, completed answer and untouched recomputation together. Carrying arbitrary goods proves transport only. No basket, graduated vessel, owner costume, human minion or unfinished job; the fitted tray is not a DP table by itself. Cache expiry, eviction and cache-miss behavior require their own evidence.",
+      "guard": "Show an exact matching request, a finished saved answer and untouched recomputation; a generic load proves only transport.",
+      "budget": "The helper dog costs one character and one element including its fitted tray; its completed answers cost one DATA element, total two before the requester. Reuse an existing requester; a separate request group counts if not part of the existing work.",
+      "prompt": "Handcrafted 1:12 miniature diorama stop-motion still, 4:3, deep focus, warm workshop, one soft light. Canonical Ness, teen detective with long dark curls, black jacket and gold lapel badge, holds an empty scalloped clay mold in one hand. An uncostumed floppy-eared golden dog presents a shallow fitted back tray with three finished clay shapes in separate matching recesses. Its nose nudges the exact scalloped piece toward her matching mold. Untouched clay and an unused shaping tool sit beside her. Her knowing closed smile and the dog's eager whole-body lean make the ready answer funny. No basket, jars, labels, text, numbers, arrows, extra animals or extra pictures.",
+      "question": "Why can the detective leave the clay and tool untouched?",
+      "hint": "Compare her empty shape with the finished pieces already on the dog's tray.",
+      "nearMiss": "Transport of unrelated objects",
+      "nearMissRequires": "a load unrelated to the request; here the exact request-to-answer match and untouched recomputation show why this particular saved piece is returned",
+      "family": "inference",
+      "path": "memory-language/inference-cues/cache-carrier",
+      "spec": "memory-language/inference-cues/cache-carrier/spec.json",
+      "promptPath": "memory-language/inference-cues/cache-carrier/prompt.md",
+      "sheet": "memory-language/inference-cues/cache-carrier/sheet.png",
+      "artKey": "inference/cache-carrier",
+      "characterReferences": [
+        "memory-language/characters/ness/sheet.png"
+      ]
+    },
+    {
+      "id": "shared-result",
+      "name": "Shared result",
+      "meaning": "coalescing matching simultaneous requests into one in-progress computation",
+      "observation": "Tya and Ben offer two identical empty scalloped molds at the same bench. Both molds point toward one half-shaped scalloped clay piece beneath one lowered press. A second unused press position is completely bare; both people lean expectantly toward the same unfinished piece, and Ben's other hand still holds his donut.",
+      "inference": "two matching requests are waiting on one unfinished job; they share its eventual result instead of starting the job twice.",
+      "hops": 2,
+      "code": "if key in pending: await pending[key]; otherwise register exactly one task with the reference's concurrency-safe mechanism, let matching callers await it, and remove that same entry in guaranteed cleanup after success or failure.",
+      "when": "The reference design deduplicates overlapping work by key, such as an in-flight request or promise registry. Authoring limits: Both matching requests and exactly one visibly unfinished job must be present. A finished stored answer is cache-carrier; two people touching one object is shared-handle. No claim of result copying, caching after completion, cancellation safety or cross-process coordination without reference-code evidence.",
+      "guard": "Two matching requests converge on exactly one unfinished job; a completed spare answer would mean cache retrieval instead.",
+      "budget": "Two canonical human participants count as two characters and elements; the molds and their one matching workpiece form one DATA group. The bench or press must belong to the existing setting.",
+      "prompt": "Handcrafted 1:12 miniature diorama stop-motion still, 4:3, deep focus, friendly clay workshop, one soft light. Canonical Tya, small girl with high ponytail and pink hoodie over a T tee, and canonical Ben, broad kid in navy hoodie with badge and pink donut always in one hand, each offer one identical empty scalloped mold. Both molds converge on ONE half-shaped scalloped clay piece beneath ONE plain press, visibly unfinished. An adjacent unused work position is bare. Their eager forward leans and nearly touching noses make the shared anticipation funny; Ben keeps his donut in his other hand. No completed spare answer, duplicate job, gears, arrows, labels or readable text beyond canonical costume text.",
+      "question": "Why are both people watching the same unfinished piece?",
+      "hint": "Count the matching molds first, then count the jobs actually underway.",
+      "nearMiss": "Retrieval of an already completed cached answer",
+      "nearMissRequires": "a finished saved answer already available; this piece is still visibly unfinished and both callers are waiting",
+      "family": "inference",
+      "path": "memory-language/inference-cues/shared-result",
+      "spec": "memory-language/inference-cues/shared-result/spec.json",
+      "promptPath": "memory-language/inference-cues/shared-result/prompt.md",
+      "sheet": "memory-language/inference-cues/shared-result/sheet.png",
+      "artKey": "inference/shared-result",
+      "characterReferences": [
+        "memory-language/characters/tya/sheet.png",
+        "memory-language/characters/ben/sheet.png"
+      ]
+    },
+    {
+      "id": "lazy-work",
+      "name": "Lazy work",
+      "meaning": "computation begun only when its value is first requested",
+      "observation": "Ben rests at a clean clay bench with untouched lumps and unused molds. Tya's outstretched hand brings one empty star-shaped mold into his free hand; only the matching lump beneath that hand is newly pressed, while every unrequested lump remains smooth. His other hand still holds his donut.",
+      "inference": "the arriving request is what starts this work; the unrequested work has not been done.",
+      "hops": 1,
+      "code": "Store a thunk or uninitialized slot; on first demand, evaluate the requested value. Retain it only if the reference also specifies caching.",
+      "when": "The reference uses lazy evaluation, a generator's next demand, or initialization on first use. Authoring limits: The request must physically initiate the first operation beside untouched work. Sleepiness or a person waiting alone proves nothing. This is not automatic memoization, a queued job already underway, or segment-tree lazy propagation; that existing technique keeps lazy-switch.",
+      "guard": "The arriving request initiates the first physical change beside untouched work; waiting alone or an already-running job cannot prove this.",
+      "budget": "Ben and the requester count as two characters and elements; request mold and untouched work are one DATA group. Reuse an existing bench and tool; no separate waiting tableau.",
+      "prompt": "Handcrafted 1:12 miniature diorama stop-motion still, 4:3, deep focus, warm clay workshop, one soft light. Canonical Ben, broad kid in navy hoodie with badge, keeps a pink donut in one hand at a clean bench of untouched smooth clay lumps. Canonical Tya, high ponytail, pink hoodie over T tee, has just placed one empty star mold into his free hand. Freeze the contact that starts the FIRST press into the one matching lump; every other lump remains smooth and every unused tool pristine. Ben's relaxed half-lidded closed smile and Tya's eager forward lean make his last-moment start funny. No finished stock, sleeping worker, gears, clocks, labels or text beyond canonical costume text.",
+      "question": "What finally starts the work on this one piece?",
+      "hint": "Follow the arriving hand to the first changed lump and compare the untouched neighbors.",
+      "nearMiss": "A job already running before anyone asked",
+      "nearMissRequires": "progress predating the request; here the request makes the first contact with an otherwise untouched setup",
+      "family": "inference",
+      "path": "memory-language/inference-cues/lazy-work",
+      "spec": "memory-language/inference-cues/lazy-work/spec.json",
+      "promptPath": "memory-language/inference-cues/lazy-work/prompt.md",
+      "sheet": "memory-language/inference-cues/lazy-work/sheet.png",
+      "artKey": "inference/lazy-work",
+      "characterReferences": [
+        "memory-language/characters/tya/sheet.png",
+        "memory-language/characters/ben/sheet.png"
+      ]
+    },
+    {
+      "id": "shared-handle",
+      "name": "Shared handle",
+      "meaning": "two references aliasing one mutable object, so a mutation is visible through both",
+      "observation": "Tya and Ben each grip a different broad handle molded into one continuous squishy clay ring. Tya's pull stretches the same ring all the way to Ben's handle; the unbroken material and one distinctive scalloped dent are visible between them. Ben keeps his donut safely in his other hand and leans back from the stretch.",
+      "inference": "both handles belong to the same object; changing it through one handle changes what the other holder sees.",
+      "hops": 2,
+      "code": "b = a; mutate a; b observes the same mutation because a and b refer to one object.",
+      "when": "Object identity, references, shared mutable state or a shallow-copy pitfall is part of the reference explanation. Authoring limits: Show one continuous object with two attachment points, not two lookalike copies or a cord tying different objects. Handles are physical grips, never pointer arrows. No claim about threads, locks, ownership transfer, returned promises or deep-copy semantics beyond the shared object actually shown.",
+      "guard": "Both handles belong to one continuous mutable body; two separate lookalikes or a connecting rope do not prove aliasing.",
+      "budget": "Two existing human participants cost two characters and elements; the single object and its integral handles are one DATA group. No duplicate bodies or additional prop vocabulary.",
+      "prompt": "Handcrafted 1:12 miniature diorama stop-motion still, 4:3, deep focus, bright human-scale workshop, one soft light. Canonical Tya with high ponytail and pink hoodie over T tee grips one broad handle of ONE continuous squishy clay ring. Canonical Ben, broad kid in navy hoodie with badge, grips its other integral handle with his free hand and keeps his pink donut in the other. Tya's one pull comically stretches the same visible unbroken ring into Ben's grip; one scalloped dent stays visible on the shared material. Tya looks intent; Ben leans back, mouth open toward the stretching ring. No second ring, ropes, arrows, gears, labels or text beyond canonical costume text.",
+      "question": "Why does the pull reach the other person's grip immediately?",
+      "hint": "Trace the material between the two handles without lifting your eyes from it.",
+      "nearMiss": "Two independent copies",
+      "nearMissRequires": "two separate objects with no shared material; this scene shows a single continuous body joining both grips",
+      "family": "inference",
+      "path": "memory-language/inference-cues/shared-handle",
+      "spec": "memory-language/inference-cues/shared-handle/spec.json",
+      "promptPath": "memory-language/inference-cues/shared-handle/prompt.md",
+      "sheet": "memory-language/inference-cues/shared-handle/sheet.png",
+      "artKey": "inference/shared-handle",
+      "characterReferences": [
+        "memory-language/characters/tya/sheet.png",
+        "memory-language/characters/ben/sheet.png"
+      ]
+    },
+    {
+      "id": "undo-checkpoint",
+      "name": "Undo checkpoint",
+      "meaning": "restoration of the recorded state that existed before a trial change",
+      "observation": "Ness presses one bent clay star back into a retained fitted mold with a matching scalloped point. A broad thumb-sized dent identifies the same altered star. A discarded bending jig beside it follows the star's trial bend; the reseated part has recovered its earlier contour, and the remaining bent point is next.",
+      "inference": "the fitted mold preserves the earlier state; reseating the same altered piece restores that checkpoint after the trial.",
+      "hops": 2,
+      "code": "before = snapshot(state); try the change; on rollback restore state from before, including every field the trial changed.",
+      "when": "The reference saves and restores state around an attempted change, such as rollback or a backtracking checkpoint. Authoring limits: The unchanged mold must visibly preserve the distinctive prior shape and the same altered piece must return to it. General repair or a new lookalike piece is not rollback. Existing sad-return still names a failed branch; this cue adds the recorded state needed to restore it, never another set of footprints. Do not imply that returning an object to its location restores hidden data.",
+      "guard": "The same distinctive altered piece re-enters its unchanged prior-state mold; a new replacement or merely returning to a location fails.",
+      "budget": "One existing human plus the altered piece as DATA; a separate retained mold costs one element if not already part of the setting. The trial jig belongs to the same staged DATA group.",
+      "prompt": "Handcrafted 1:12 miniature diorama stop-motion still, 4:3, deep focus, warm clay workshop, one soft light. Canonical Ness, teen detective with long dark curls, black jacket and gold lapel badge, presses ONE bent soft clay star back into its unchanged fitted mold. Show a large scalloped point matching the mold's contour and a broad thumb-sized dent identifying the same altered star. One reseated side has regained the mold's original contour; the final bent point is still outside. A discarded bending jig beside them visibly matches the attempted bend. Ness holds a closed relieved smile, shoulders relaxing as the stubborn point comically resists. No second star, new replacement, footprints, gears, labels, text or arrows.",
+      "question": "What lets the detective recover the shape from before the bend?",
+      "hint": "Compare the unchanged recess, its distinctive scalloped point, and the part being reseated.",
+      "nearMiss": "Replacement with a newly made lookalike",
+      "nearMissRequires": "a second newly made piece while the altered original stays separate; here the same distinctive bent piece is reseated in its unchanged prior-state mold",
+      "family": "inference",
+      "path": "memory-language/inference-cues/undo-checkpoint",
+      "spec": "memory-language/inference-cues/undo-checkpoint/spec.json",
+      "promptPath": "memory-language/inference-cues/undo-checkpoint/prompt.md",
+      "sheet": "memory-language/inference-cues/undo-checkpoint/sheet.png",
+      "artKey": "inference/undo-checkpoint",
+      "characterReferences": [
+        "memory-language/characters/ness/sheet.png"
+      ]
+    },
+    {
+      "id": "stale-answer",
+      "name": "Stale answer",
+      "meaning": "a previously saved answer invalidated by a changed dependency or request state",
+      "observation": "Ness holds a finished clay star above a now-widened hinged mold. The removed inner collar still fits that star exactly; its open catches and the larger exposed recess show the mold's change. The saved star leaves a broad visible gap in the new recess.",
+      "inference": "the saved star fitted the previous mold; after the mold changed, that answer no longer satisfies the current request.",
+      "hops": 2,
+      "code": "Associate the cached result with its dependency revision; reuse it only when that revision still matches, otherwise invalidate it and recompute for the current state.",
+      "when": "The reference changes data on which a cached result depends, or explicitly versions a request whose earlier answer is no longer valid. Authoring limits: Show former compatibility and present mismatch together. A random wrong piece is not a stale answer; age or dust alone is not expiry. Unlike cache-carrier the stored result cannot satisfy this request. A changed dependency invalidates only the results that depend on it; do not imply that every edit clears every cache.",
+      "guard": "Show the saved piece fitting the removed old contour but mismatching the changed request; age alone proves no invalidation.",
+      "budget": "One existing human; the changed mold, removed fitted collar and saved star form one relationship DATA group. The bench is existing setting furniture. No second live copy or photograph.",
+      "prompt": "Handcrafted 1:12 miniature diorama stop-motion still, 4:3, deep focus, warm human-scale clay workshop, one soft light. Canonical Ness, teen detective with long dark curls, black jacket and gold lapel badge, holds a finished clay star over a much larger star recess in a hinged mold. A removed inner collar beside it fits the small saved star EXACTLY; its open catches and the exposed outer recess make the expansion unmistakable. A broad empty gap surrounds the old star above the new mold. Ness has raised brows, a flattened closed mouth, shoulders drawn back and weight on her rear foot, staring at the absurdly undersized answer. Keep all three contours large and unobscured. No text, numerals, arrows, clocks, extra people or diagrams.",
+      "question": "Why can this saved star no longer answer the current request?",
+      "hint": "Compare the star first with the removed inner collar, then with the expanded recess.",
+      "nearMiss": "A valid cached answer ready to reuse",
+      "nearMissRequires": "a stored result that still fits the current request; this star fits only the removed earlier contour",
+      "family": "inference",
+      "path": "memory-language/inference-cues/stale-answer",
+      "spec": "memory-language/inference-cues/stale-answer/spec.json",
+      "promptPath": "memory-language/inference-cues/stale-answer/prompt.md",
+      "sheet": "memory-language/inference-cues/stale-answer/sheet.png",
+      "artKey": "inference/stale-answer",
+      "characterReferences": [
+        "memory-language/characters/ness/sheet.png"
+      ]
+    },
+    {
+      "id": "circular-wait",
+      "name": "Circular wait",
+      "meaning": "deadlock caused by each blocked worker holding a resource that the other needs",
+      "observation": "Ness grips the only wooden mallet while her cloth-cutting task needs Bruno's shears. Bruno grips those shears while his raised peg needs Ness's mallet. Each free hand reaches for the other's still-clenched tool; both unfinished tasks remain within reach on their shared bench.",
+      "inference": "each worker keeps the resource needed by the other and waits for the other's resource; neither task can advance while both keep holding.",
+      "hops": 2,
+      "code": "Worker A holds resource X and waits for Y while worker B holds Y and waits for X; with exclusive resources and no release or preemption, both remain blocked.",
+      "when": "The reference trace actually contains exclusive resource ownership and a closed wait cycle, rather than ordinary contention or a merely slow task. Authoring limits: Both held resources, both pending needs and both refused releases must be visible. One busy tool with one waiter is exclusive-access, not deadlock. This cue identifies a blocking cycle; it does not choose an unshown remedy, prove general deadlock freedom, or encode Floyd cycle detection. No circular footprints, chains or pointer arrows.",
+      "guard": "Show both exclusive tools held, both opposite tools needed, both tasks unfinished, and neither grip releasing; one holder plus a waiter is insufficient.",
+      "budget": "Exactly two necessary human participants cost two characters and elements; their two tools and visibly unfinished tasks form one relationship DATA group on existing furniture. A third existing participant is permitted only with a defined evidence role.",
+      "prompt": "Handcrafted 1:12 miniature diorama stop-motion still, 4:3, deep focus, warm workshop, one soft light. Canonical Ness, dark curls, black jacket, gold badge, firmly grips the ONLY wooden mallet; directly before her is cloth with one broad unfinished cut. Canonical Bruno, bald muscular man with beard and black UNO tee, firmly grips the ONLY blunt shears; directly before him is a wooden peg visibly protruding from its hole. Ness's free open hand reaches toward his shears while Bruno's free open hand reaches toward her mallet. Both tool-holding fists stay stubbornly closed and far apart, neither tool touches a task. Both lean forward with pinched brows and closed flat mouths, eyes on the unavailable tool. Show both tasks clearly. No chains, clocks, footprints, arrows, extra tools or text beyond canonical costume text.",
+      "question": "Why can neither worker finish even though both necessary tools are here?",
+      "hint": "Follow what each fist holds, then what that person's other hand is waiting for.",
+      "nearMiss": "Ordinary waiting for one shared tool",
+      "nearMissRequires": "one holder able to finish and release the resource; here each holder also waits on the other, completing the blocking cycle",
+      "family": "inference",
+      "path": "memory-language/inference-cues/circular-wait",
+      "spec": "memory-language/inference-cues/circular-wait/spec.json",
+      "promptPath": "memory-language/inference-cues/circular-wait/prompt.md",
+      "sheet": "memory-language/inference-cues/circular-wait/sheet.png",
+      "artKey": "inference/circular-wait",
+      "characterReferences": [
+        "memory-language/characters/ness/sheet.png",
+        "memory-language/characters/bruno/sheet.png"
+      ]
+    },
+    {
+      "id": "producer-backpressure",
+      "name": "Producer backpressure",
+      "meaning": "a producer pauses when bounded capacity is full until a consumer frees space",
+      "observation": "Tya braces with one parcel held outside a shallow rack whose three fitted delivery spaces are all occupied. Bruno grips an existing parcel to remove it, but it still occupies its space; no parcel lies discarded and no extra space is available.",
+      "inference": "there is no room to accept the next parcel; the producer must wait for the consumer to free capacity.",
+      "hops": 2,
+      "code": "When the bounded buffer is full, await available capacity before accepting the next item; resume after a consumer removes one.",
+      "when": "The reference uses a bounded queue, stream demand or another explicit flow-control mechanism that slows production when downstream capacity is exhausted. Authoring limits: Show full finite capacity, the retained next item and a consumer able to release a slot. Mere slowness is aged-wait, mutual waiting is circular-wait, and overflowing or discarding items is a different policy. This cue does not assert FIFO, fairness, durability or zero total upstream allocation. No barred branch mouth or boarded door.",
+      "guard": "All finite slots remain occupied, the next item stays held, and a consumer can free a slot; no discarding or mutual wait.",
+      "budget": "Two existing humans are required; the parcels are one DATA group and the shallow rack must reuse the room's existing capacity-bearing furniture or cost one added element.",
+      "prompt": "Handcrafted 1:12 miniature diorama stop-motion still, 4:3, deep focus, small warm parcel workshop, one soft light. Canonical Tya, high ponytail and pink hoodie over T tee, holds the NEXT plain parcel firmly outside a shallow wooden rack with exactly three snug spaces, ALL three occupied. Canonical Bruno, bald bearded muscular man in black UNO tee, grips one occupied parcel from the other side to remove it; freeze before it clears its space. Tya leans backward under her held parcel, brows pinched and mouth closed, eyes on the full rack; Bruno plants his feet and looks at the parcel he is pulling with level brows and closed lips. All four parcels remain supported, no spills or discarded parcels. Make finite capacity obvious. No arrows, timers, gears or readable text beyond canonical costume text.",
+      "question": "What must happen before the waiting parcel can be accepted?",
+      "hint": "Count the usable spaces and see whether any of them is actually empty.",
+      "nearMiss": "Dropping excess work when the buffer fills",
+      "nearMissRequires": "an item being rejected or discarded; the producer instead retains the next parcel and waits for a consumer to free space",
+      "family": "inference",
+      "path": "memory-language/inference-cues/producer-backpressure",
+      "spec": "memory-language/inference-cues/producer-backpressure/spec.json",
+      "promptPath": "memory-language/inference-cues/producer-backpressure/prompt.md",
+      "sheet": "memory-language/inference-cues/producer-backpressure/sheet.png",
+      "artKey": "inference/producer-backpressure",
+      "characterReferences": [
+        "memory-language/characters/tya/sheet.png",
+        "memory-language/characters/bruno/sheet.png"
+      ]
+    },
+    {
+      "id": "idempotent-press",
+      "name": "Idempotent press",
+      "meaning": "repeating the same operation leaves the state unchanged after its first successful application",
+      "observation": "Bruno presses a broad star stamp back into its already complete hardened star impression. The stamp fits the visible finished contour exactly and its flat shoulders rest against the slab; the slab neither gains another mark nor moves deeper.",
+      "inference": "the requested shape is already fully established; applying the same press again preserves that result.",
+      "hops": 2,
+      "code": "For the same operation and relevant state, applying f twice has the same effect as applying it once: f(f(state)) = f(state).",
+      "when": "The reference specifies a state-setting operation or deduplicated request whose repetition has the same observable effect under its stated conditions. Authoring limits: Show an already complete matching result, a repeated operation and no accumulating change. Do not equate idempotence with purity, exactly-once execution, an unchanged return value, or immunity to different requests and external side effects. A fixed capacity limit alone is saturated-bound; here the completed result matches this exact operation.",
+      "guard": "The same stamp fits one already-complete impression without deepening or adding marks; a generic hard limit alone is insufficient.",
+      "budget": "One existing human and one DATA group containing the stamped slab and its matching stamp; no duplicate person or before-and-after picture.",
+      "prompt": "Handcrafted 1:12 miniature diorama stop-motion still, 4:3, deep focus, warm craft workshop, one soft light. Canonical Bruno, bald muscular man, beard, black UNO tee, comically leans his weight onto a plain hand stamp whose broad star die is seated in an ALREADY complete hardened star impression. Show the finished star contour all around the matching die, perfectly aligned, with the stamp's wide flat shoulders resting on the slab so the die cannot deepen it. The slab stays whole with exactly one crisp star impression and no new mark, crack or loose material. Bruno has level brows, half-lowered lids, a small closed smile and shoulders settled over both hands, gaze on the unchanged fit. No second impression, extra people, gears, arrows or text beyond canonical costume text.",
+      "question": "What does pressing this exact finished impression again change?",
+      "hint": "Look for any new mark, extra depth or changed contour after the same stamp fits again.",
+      "nearMiss": "An operation that accumulates a new change on every repeat",
+      "nearMissRequires": "another mark or additional deformation after the repeat; the same completed impression and fixed seating leave the result unchanged",
+      "family": "inference",
+      "path": "memory-language/inference-cues/idempotent-press",
+      "spec": "memory-language/inference-cues/idempotent-press/spec.json",
+      "promptPath": "memory-language/inference-cues/idempotent-press/prompt.md",
+      "sheet": "memory-language/inference-cues/idempotent-press/sheet.png",
+      "artKey": "inference/idempotent-press",
+      "characterReferences": [
+        "memory-language/characters/bruno/sheet.png"
+      ]
+    },
+    {
+      "id": "independent-copy",
+      "name": "Independent copy",
+      "meaning": "changing one independently stored object leaves its separate copy unchanged",
+      "observation": "Tya stretches one soft clay star by a point while a separate matching star stands intact beside it. A wide clear gap separates their material, and the untouched star retains the same distinctive scalloped point as the original shape.",
+      "inference": "these are separate objects; the visible mutation affects only the one being held.",
+      "hops": 2,
+      "code": "Make a separate copy of the state shown; mutating the original does not mutate that copied state.",
+      "when": "The reference contrasts separate object storage with aliasing, or deliberately copies the pictured mutable value before changing it. Authoring limits: The air gap, matching starting form and unchanged copy must be visible. shared-handle has one continuous mutable object. This scene proves independence only for the displayed state; it cannot prove that a shallow copy's nested references are independent or that every possible descendant was deeply copied.",
+      "guard": "Show two separate matching objects with a clear air gap; only the held object changes, unlike one continuous shared body.",
+      "budget": "One existing human; both clay objects form one comparison DATA group. Their separation must remain visible without another workstation or participant.",
+      "prompt": "Handcrafted 1:12 miniature diorama stop-motion still, 4:3, deep focus, warm clay workshop, one soft light. Canonical Tya, small girl with high ponytail and pink hoodie over T tee, uses both hands to stretch ONE soft clay star by its scalloped point. Beside it, a SECOND matching clay star with the same distinctive scalloped point remains perfectly intact on the bench. Keep a wide, plainly visible air gap between the two objects; no material or handles join them. Tya's brows lift, her closed mouth curves slightly, head tilts toward the stubbornly unchanged second star, shoulders rotate toward it while hands hold only the first. The stretched and untouched silhouettes must read immediately. No cords, minions, third star, arrows or text beyond canonical costume text.",
+      "question": "Why does the neighboring star keep its shape when the first is stretched?",
+      "hint": "Trace whether any shared material connects the changed object to its neighbor.",
+      "nearMiss": "Two references to the same mutable object",
+      "nearMissRequires": "one shared body connecting both views or grips; here two distinct objects remain separated by open air",
+      "family": "inference",
+      "path": "memory-language/inference-cues/independent-copy",
+      "spec": "memory-language/inference-cues/independent-copy/spec.json",
+      "promptPath": "memory-language/inference-cues/independent-copy/prompt.md",
+      "sheet": "memory-language/inference-cues/independent-copy/sheet.png",
+      "artKey": "inference/independent-copy",
+      "characterReferences": [
+        "memory-language/characters/tya/sheet.png"
+      ]
+    },
+    {
+      "id": "consumed-token",
+      "name": "Consumed token",
+      "meaning": "a permission that becomes unusable after one successful redemption",
+      "observation": "Ness holds the two matching torn halves of a stiff wooden admission tab at a whole-tab-shaped entrance slot. The delivered clay prize already rests in the outlet below; neither separate half spans the slot's two widely spaced contact catches.",
+      "inference": "the completed redemption consumed the tab's usable whole form; its remnants cannot authorize another redemption.",
+      "hops": 2,
+      "code": "Accept a token only while it is unspent, then consume it as part of successful redemption; later attempts with that token fail the unspent check. Use the reference's atomic mechanism when concurrent redemption is possible.",
+      "when": "The reference implements a one-use capability, redemption code, nonce or permission whose spent state is checked on every attempt. Authoring limits: Show completed redemption, matching spent remnants and the unmet whole-token requirement. An ordinary reusable key or merely broken object is insufficient. This depicts the one-use contract, not the atomic mechanism, authentication strength, expiry or resistance to copied physical credentials. The tab is no hash-map numbered tag or booking-board brass key.",
+      "guard": "Show a completed redemption, matching spent halves and a whole-token slot neither half can satisfy; an ordinary reusable key is insufficient.",
+      "budget": "One existing human; the two token halves and delivered result form one relationship DATA group. The whole-tab slot and outlet belong to existing setting furniture or cost one mechanism element.",
+      "prompt": "Handcrafted 1:12 miniature diorama stop-motion still, 4:3, deep focus, warm human-scale workshop, one soft light. Canonical Ness, long dark curls, black jacket, gold lapel badge, holds two visibly matching jagged halves of ONE thick plain wooden tab, one half in each hand. In front of her, a whole-tab-shaped admission slot has two broad catches at opposite ends; neither separated half can bridge them. One completed clay prize already rests in the outlet below, showing the tab was redeemed. Ness's brows lift, mouth stays flat and closed, shoulders sink and gaze follows the useless halves toward the too-wide slot. Show the break and required whole shape large. No printed ticket, numbers, keys, arrows, coins, extra people or text.",
+      "question": "Why can these pieces no longer authorize another prize?",
+      "hint": "Match the torn edges, then compare either piece with the whole shape required by the slot.",
+      "nearMiss": "A reusable permission that stays valid after use",
+      "nearMissRequires": "an intact credential still satisfying the acceptance condition after redemption; these spent halves no longer meet it",
+      "family": "inference",
+      "path": "memory-language/inference-cues/consumed-token",
+      "spec": "memory-language/inference-cues/consumed-token/spec.json",
+      "promptPath": "memory-language/inference-cues/consumed-token/prompt.md",
+      "sheet": "memory-language/inference-cues/consumed-token/sheet.png",
+      "artKey": "inference/consumed-token",
+      "characterReferences": [
+        "memory-language/characters/ness/sheet.png"
+      ]
+    },
+    {
+      "id": "pigeonhole-overflow",
+      "name": "Pigeonhole overflow",
+      "meaning": "more items than exclusive slots make a one-item-per-slot placement impossible",
+      "observation": "Ness and Bruno each fill one of exactly two narrow single-person chairs. Tya hovers in a half-squat between them, trying to sit, but there is no third chair or spare seat width. All three people and both occupied seats remain visible.",
+      "inference": "three people need three exclusive seats but only two exist; at least one must remain unseated or share a slot.",
+      "hops": 2,
+      "code": "With n items and m slots, n > m rules out an injective assignment. If all n items are assigned anyway, at least one slot contains more than one item.",
+      "when": "The reference uses a counting argument about finite slots, duplicate values, collisions or impossibility of distinct placement. Authoring limits: Count every item and every usable slot. This does not identify which pair collides or claim failure when sharing is allowed. The chairs are slots and these are three ordinary cast participants, not a height-sorted people-as-data lineup. No impossible fourth human may be added to accommodate an anchor or witness.",
+      "guard": "Exactly three people face two occupied single-person chairs; every item and exclusive slot must be visible, with no hidden spare capacity.",
+      "budget": "Exactly three distinct canonical humans use all three character slots and three elements; the two chairs are one capacity DATA group. This cue normally belongs on its standalone card; omit it from any room requiring another character.",
+      "prompt": "Handcrafted 1:12 miniature diorama stop-motion still, 4:3, deep focus, warm small sitting room, one soft light. Exactly THREE canonical humans and exactly TWO narrow single-person wooden chairs. Ness with dark curls, black jacket and gold badge completely occupies one chair; Bruno, bald bearded muscular man in black UNO tee, completely occupies the other. Tya, high ponytail and pink hoodie over T tee, hovers in an awkward half-squat in the small gap between the chairs, feet planted, arms braced outward without touching either person. Tya has raised brows and a small open mouth aimed at the absent seat; Ness and Bruno hold level brows and closed mouths, gazes on their fully occupied seats. Keep both chair silhouettes and every body unobscured. No extra seats, bench, height lineup, numerals, arrows or text beyond canonical costume text.",
+      "question": "Can all three people each have their own seat here?",
+      "hint": "Count people and count single-person seats, including whether either seat has spare capacity.",
+      "nearMiss": "A distinct slot available for every item",
+      "nearMissRequires": "at least three usable single-person slots or fewer people; this scene has three people and only two exclusive seats",
+      "family": "inference",
+      "path": "memory-language/inference-cues/pigeonhole-overflow",
+      "spec": "memory-language/inference-cues/pigeonhole-overflow/spec.json",
+      "promptPath": "memory-language/inference-cues/pigeonhole-overflow/prompt.md",
+      "sheet": "memory-language/inference-cues/pigeonhole-overflow/sheet.png",
+      "artKey": "inference/pigeonhole-overflow",
+      "characterReferences": [
+        "memory-language/characters/ness/sheet.png",
+        "memory-language/characters/tya/sheet.png",
+        "memory-language/characters/bruno/sheet.png"
+      ]
+    },
+    {
+      "id": "signature-collision",
+      "name": "Signature collision",
+      "meaning": "equal lookup signatures do not establish equality of the underlying keys",
+      "observation": "Leo opens two parcels with identical thick wrapping and the same large pressed scallop seal. One contains a banana and the other a small dumbbell; both same-looking exteriors remain unfolded beside their visibly different contents.",
+      "inference": "the outside signatures match while the underlying objects differ; matching signatures alone cannot prove equality.",
+      "hops": 2,
+      "code": "When hash(a) = hash(b), still compare the actual keys with the reference equality rule before treating a and b as the same key.",
+      "when": "The reference handles hash collisions or uses a non-unique fingerprint as a filter before exact equality checking. Authoring limits: Both identical signatures and genuinely different underlying keys must be visible. Different values stored under the same legitimate key are not a hash collision; here the revealed objects represent the keys being compared. No claim about cryptographic security, randomness or collision probability follows from this example. Duplicate twins alone encode the duplicate modifier, not this failed equivalence.",
+      "guard": "Equal outer signatures reveal different underlying keys; unlike duplicate twins, the actual objects differ despite their matching wrappers.",
+      "budget": "One existing human and one comparison DATA group containing the two wrappers and their revealed contents; no independent signature board or label.",
+      "prompt": "Handcrafted 1:12 miniature diorama stop-motion still, 4:3, deep focus, warm worktable, one soft light. Canonical Leo, eight-year-old with huge round glasses, olive jacket and oversized boots, has opened two plainly identical thick paper parcels. Each wrapper carries the SAME large embossed scalloped seal and stays spread around its contents. One reveals a banana and the other a small dumbbell, unmistakably different shapes; both wrappers and seals remain visible together. Leo holds one wrapper edge in each hand, head tilted between the mismatched contents, brows high, mouth flattened closed, shoulders pulled back and weight on his heels. Make the identical exteriors and unlike interiors equally prominent. No written addresses, numbers, arrows, extra parcels or people.",
+      "question": "Why do these matching outer signatures still need a closer comparison?",
+      "hint": "Compare the two seals, then compare the objects hidden beneath them.",
+      "nearMiss": "Matching signatures guarantee equal keys",
+      "nearMissRequires": "equality of the underlying keys under the actual comparison rule; their matching outer marks hide visibly different objects",
+      "family": "inference",
+      "path": "memory-language/inference-cues/signature-collision",
+      "spec": "memory-language/inference-cues/signature-collision/spec.json",
+      "promptPath": "memory-language/inference-cues/signature-collision/prompt.md",
+      "sheet": "memory-language/inference-cues/signature-collision/sheet.png",
+      "artKey": "inference/signature-collision",
+      "characterReferences": [
+        "memory-language/characters/leo/sheet.png"
+      ]
+    },
+    {
+      "id": "local-recompute",
+      "name": "Local recompute",
+      "meaning": "recomputing the affected part while preserving unaffected valid results",
+      "observation": "Ness replaces one charred muffin in a shallow serving tray with one fresh muffin. The removed burnt muffin sits directly beside its uniquely empty recess, while the other finished muffins remain untouched in their fitted places.",
+      "inference": "only this result became unusable; replacing its affected part preserves the still-valid neighboring results.",
+      "hops": 2,
+      "code": "Mark the affected result and its dependency closure dirty, recompute those results, and retain unaffected results whose dependencies remain valid.",
+      "when": "The reference explicitly tracks dependencies, patches a changed subresult, or performs incremental recomputation with known unaffected work. Authoring limits: Show one damaged result, its exact replacement site and preserved good results. A generic choice from a row is greedy-grab, and a total rebuild is not local recomputation. The picture does not prove that arbitrary neighbors are independent: the reference must justify the affected dependency closure. Never promise every update touches only one cell.",
+      "guard": "One damaged result and its exact replacement site appear beside untouched valid neighbors; replacing everything or simply choosing a best item fails.",
+      "budget": "One existing human and one DATA group containing the tray's results and the removed/replacement pair; the tray is not a retained DP table unless the DP owner/beacon independently fires.",
+      "prompt": "Handcrafted 1:12 miniature diorama stop-motion still, 4:3, deep focus, warm kitchen workbench, one soft light. Canonical Ness, long dark curls, black jacket, gold badge, lowers ONE fresh muffin into the only empty fitted recess of a shallow plain serving tray. Its one charred collapsed predecessor lies immediately beside that recess; three intact finished muffins remain untouched in their snug places. Her other hand stays clear of the good muffins. Ness has level brows, a small closed smile, shoulders relaxing, head and gaze lowered to the one precise replacement, weight leaning gently into that action. The blackened predecessor and fresh replacement make a comic pair. No oven glow, whole new batch, discarded good food, arrows, numbers or text.",
+      "question": "Why are the good muffins left in place while just this one is replaced?",
+      "hint": "Find the damaged result, its empty site, and the neighboring results that remain usable.",
+      "nearMiss": "Rebuilding every result after any local change",
+      "nearMissRequires": "valid neighboring results also being discarded or remade; these remain intact and untouched while only the affected site changes",
+      "family": "inference",
+      "path": "memory-language/inference-cues/local-recompute",
+      "spec": "memory-language/inference-cues/local-recompute/spec.json",
+      "promptPath": "memory-language/inference-cues/local-recompute/prompt.md",
+      "sheet": "memory-language/inference-cues/local-recompute/sheet.png",
+      "artKey": "inference/local-recompute",
+      "characterReferences": [
+        "memory-language/characters/ness/sheet.png"
+      ]
+    },
+    {
+      "id": "dangling-handle",
+      "name": "Dangling handle",
+      "meaning": "a surviving reference no longer identifies a live usable target",
+      "observation": "H raises a detached suitcase handle whose broken mounting stubs match the torn holes in a collapsed suitcase below. His lifting hand holds only the handle while the ruined case and its contents remain on the floor.",
+      "inference": "the handle survived the loss of its usable target; trying to use that handle cannot access the original intact object.",
+      "hops": 2,
+      "code": "After the referent's lifetime ends, do not dereference the retained handle; validate its lifetime or generation, clear it, or obtain a fresh valid reference as the reference design requires.",
+      "when": "The reference explicitly discusses freed objects, expired resource handles or lifetime validation. Authoring limits: The detached handle and destroyed target connection must both be visible. A still-live but outdated result is stale-answer. Do not generalize manual-memory dangling pointers to strong references in garbage-collected systems, or claim every stale handle causes a crash. Broken transport alone is not an algorithm until its lifetime relation is supplied.",
+      "guard": "The raised handle's broken attachments match the destroyed target below; a live but merely outdated result is a different relationship.",
+      "budget": "One existing human; the detached handle, collapsed case and its contents are one relationship DATA group. No second character or replacement case.",
+      "prompt": "Handcrafted 1:12 miniature diorama stop-motion still, 4:3, deep focus, warm human-scale entry room, one soft light. Canonical H, the tallest dad in the cast, navy shirt and gold star badge on a chain, has confidently lifted only a detached suitcase handle. Its two broken mounting stubs visibly match torn openings in the collapsed unusable suitcase lying below; the case and its contents remain fully on the floor. Keep a broad air gap between the raised handle and ruined case. H's brows are raised, mouth closed and flat, head and chest turned down toward the fallen target, one hand paused high and weight shifted onto his heels. The useless handle is the whole joke. No intact second suitcase, magical floating contents, pointer arrows, labels or text.",
+      "question": "Why does lifting this surviving handle no longer lift the intended object?",
+      "hint": "Trace the handle's broken attachment points to the target that used to support them.",
+      "nearMiss": "A valid reference to an intact usable object",
+      "nearMissRequires": "a live target still connected through a valid attachment; this handle remains while that target's usable connection is gone",
+      "family": "inference",
+      "path": "memory-language/inference-cues/dangling-handle",
+      "spec": "memory-language/inference-cues/dangling-handle/spec.json",
+      "promptPath": "memory-language/inference-cues/dangling-handle/prompt.md",
+      "sheet": "memory-language/inference-cues/dangling-handle/sheet.png",
+      "artKey": "inference/dangling-handle",
+      "characterReferences": [
+        "memory-language/characters/h/sheet.png"
+      ]
+    },
+    {
+      "id": "saturated-bound",
+      "name": "Saturated bound",
+      "meaning": "a result stays at a defined bound when further input would exceed it",
+      "observation": "Bruno pushes a flat dough press onto two solid spacer blocks. Both edges of the plate already rest on the spacers, leaving a fixed visible thickness of dough below; his extra force cannot move the plate past them.",
+      "inference": "the physical stop has been reached; further pressure leaves the output at that limit.",
+      "hops": 2,
+      "code": "Clamp a value with result = min(upper, max(lower, value)); once value is beyond a bound, further movement in that direction leaves result at that bound.",
+      "when": "The reference explicitly clamps, saturates, caps or floors a computed value under fixed bounds. Authoring limits: Both a reached bound and attempted further change must be visible. This is not overflow wraparound, rejection, input truncation or a proof that every repeated operation is idempotent. Unlike idempotent-press, the limit constrains a range of increasing inputs rather than matching one completed shape. No gears or numbered ruler.",
+      "guard": "Both plate edges already touch solid stops while further force is applied; the output stays at the bound instead of wrapping around.",
+      "budget": "One existing human; dough, press plate and its integral stop blocks form one setting mechanism plus one DATA group. Charge a new mechanism as an element if it is not existing furniture.",
+      "prompt": "Handcrafted 1:12 miniature diorama stop-motion still, 4:3, deep focus, warm baking workshop, one soft light. Canonical Bruno, bald muscular man with beard and black UNO tee, pushes both palms hard on a simple flat hand-press plate above dough. Two thick solid wooden spacer blocks flank the dough; BOTH plate edges already sit flush on those blocks, visibly fixing the remaining dough thickness. No gap exists between plate and stops and no plate part can pass them. Bruno's brows pinch, lips press closed, shoulders rise and knees bend under exaggerated useless effort, gaze fixed on the stopped plate. The solid stops stay straight and unbroken. No cracks, gears, scale markings, arrows, extra people or text beyond canonical costume text.",
+      "question": "Why does more pressure stop making the dough any thinner?",
+      "hint": "Follow the plate's edges to the solid surfaces that now support them.",
+      "nearMiss": "Arithmetic wrapping around after exceeding a limit",
+      "nearMissRequires": "a value reappearing at the other end of its range; this output remains fixed at the same reached bound",
+      "family": "inference",
+      "path": "memory-language/inference-cues/saturated-bound",
+      "spec": "memory-language/inference-cues/saturated-bound/spec.json",
+      "promptPath": "memory-language/inference-cues/saturated-bound/prompt.md",
+      "sheet": "memory-language/inference-cues/saturated-bound/sheet.png",
+      "artKey": "inference/saturated-bound",
+      "characterReferences": [
+        "memory-language/characters/bruno/sheet.png"
+      ]
+    },
+    {
+      "id": "partial-batch",
+      "name": "Partial batch",
+      "meaning": "a nonempty remainder needs one additional capacity-limited group",
+      "observation": "Tya packs three cupcakes into two identical boxes, each with exactly two fitted cupcake wells. One box is full with two cupcakes; the third cupcake occupies one well of the second box while its other well remains empty.",
+      "inference": "one full box cannot hold the remaining cupcake; the partial remainder still consumes a second box.",
+      "hops": 2,
+      "code": "For n >= 0 items and integer capacity c > 0, groups = n // c + (1 if n % c != 0 else 0), equivalently ceil(n / c). Empty input needs zero groups.",
+      "when": "The reference groups non-divisible work into pages, chunks, packages or fixed-size batches and counts the final partial group. Authoring limits: Every capacity well and all items must be countable. The unused final space proves rounding up, not wasted input or an off-by-one error. Do not use floor division for a positive remainder or add an extra group when n is exactly divisible. The boxes are data containers, never BFS baskets.",
+      "guard": "All three items and both two-slot boxes remain countable; the last box has one occupied well and one empty well.",
+      "budget": "One existing human; three items and the two visibly capacity-limited boxes form one DATA group on existing furniture.",
+      "prompt": "Handcrafted 1:12 miniature diorama stop-motion still, 4:3, deep focus, warm kitchen table, one soft light. Canonical Tya, high ponytail and pink hoodie over T tee, packs exactly THREE cupcakes into exactly TWO identical shallow boxes. Each box has exactly TWO large fitted circular wells. The first box is full with two cupcakes; Tya places the third cupcake into one well of the second box, whose other well is clearly empty. Keep every well visible from a three-quarter view; no lid hides capacity. Tya has lifted brows, a small closed smile, head tilted at the comically lonely last cupcake, shoulders relaxed and weight forward over the placement. No spare cupcakes, baskets, numeric labels, arrows or text beyond canonical costume text.",
+      "question": "How many boxes are needed even though the last one is only half full?",
+      "hint": "Count each box's capacity, then find the item left after the first full group.",
+      "nearMiss": "Discarding the remainder and counting only full groups",
+      "nearMissRequires": "permission to omit the leftover item; this third cupcake must be packed and therefore needs the partial second box",
+      "family": "inference",
+      "path": "memory-language/inference-cues/partial-batch",
+      "spec": "memory-language/inference-cues/partial-batch/spec.json",
+      "promptPath": "memory-language/inference-cues/partial-batch/prompt.md",
+      "sheet": "memory-language/inference-cues/partial-batch/sheet.png",
+      "artKey": "inference/partial-batch",
+      "characterReferences": [
+        "memory-language/characters/tya/sheet.png"
+      ]
+    },
+    {
+      "id": "overlap-correction",
+      "name": "Overlap correction",
+      "meaning": "subtracting the shared intersection once when combining two totals",
+      "observation": "Leo lifts one edge of each of two translucent cloth rectangles over a plain tabletop. Their offset overlap forms a clearly doubled central patch, while each cloth has a separate single-layer end and all four outer edges remain visible.",
+      "inference": "the shared middle belongs to both coverings and would enter both totals; remove one count of that overlap to count the union once.",
+      "hops": 2,
+      "code": "count(A union B) = count(A) + count(B) - count(A intersection B), for finite sets or a compatible additive measure.",
+      "when": "The reference uses two-set inclusion-exclusion or removes double-counted overlap from compatible quantities. Authoring limits: The two separate extents and their shared part must be visible through real layered material, not color alone. This is not geometric area unless the reference counts area, nor the complete formula for three or more sets. Do not replace the booking-board interval beacon when that independently fires; this cue supports its arithmetic only when the actual code subtracts overlap.",
+      "guard": "Both cloths' separate extents and crossing edges reveal a shared double-layer patch; two disjoint coverings require no correction.",
+      "budget": "One existing human; the two overlapping cloths form one comparison DATA group on existing furniture. No separate Venn diagram, labels or counting board.",
+      "prompt": "Handcrafted 1:12 miniature diorama stop-motion still, 4:3, deep focus, warm worktable, one soft light. Canonical Leo, huge round glasses, olive jacket and oversized boots, holds up a near corner of each of TWO translucent woven cloth rectangles lying offset across one plain table. Show a broad central DOUBLE-LAYER patch with both physical fabric edges crossing it, plus a broad SINGLE-LAYER end on each side. Mesh and thickness make the overlap clear even without color; all outer boundaries stay visible. Leo bends toward the doubled patch, brows lifted, lips closed in a slight smile, shoulders forward, one cloth corner in each hand. No printed sets, diagram circles, numbers, arrows, extra cloths or people.",
+      "question": "Which part would be counted twice if you simply added both cloth totals?",
+      "hint": "Follow each separate cloth through the middle and compare the number of layers there.",
+      "nearMiss": "Adding two disjoint groups without adjustment",
+      "nearMissRequires": "no shared members or covered region; the central patch visibly belongs to both cloth extents",
+      "family": "inference",
+      "path": "memory-language/inference-cues/overlap-correction",
+      "spec": "memory-language/inference-cues/overlap-correction/spec.json",
+      "promptPath": "memory-language/inference-cues/overlap-correction/prompt.md",
+      "sheet": "memory-language/inference-cues/overlap-correction/sheet.png",
+      "artKey": "inference/overlap-correction",
+      "characterReferences": [
+        "memory-language/characters/leo/sheet.png"
+      ]
+    },
+    {
+      "id": "conserved-transfer",
+      "name": "Conserved transfer",
+      "meaning": "a transfer redistributes a quantity while preserving its total",
+      "observation": "Tya moves one solid piece of clay from the belly of one simple clay figure into the other figure's belly. The donor's fresh cavity matches the transferred piece exactly, and every visible scrap stays on the closed work tray.",
+      "inference": "the receiver gains the same clay the donor loses; distribution changes while the combined amount stays constant.",
+      "hops": 2,
+      "code": "Transfer delta with a' = a - delta and b' = b + delta, so a' + b' = a + b, under the reference's domain and no-loss assumptions.",
+      "when": "The reference relies on a conserved sum, balanced exchange or redistribution within a closed modeled system. Authoring limits: Show equal loss and gain as the same transferred material, without hidden sources or discarded scraps. Do not infer that each individual value stays constant, or that floating-point arithmetic, real-world transfers and external fees conserve exactly without assumptions. These plain clay figurines are objects, never extra cast humans or minions.",
+      "guard": "The donor's missing cavity exactly matches the single piece entering the receiver; no extra material or discarded scraps appear.",
+      "budget": "One existing human; the two clay figures, matching cavity and transferred piece form one DATA group. A shallow work tray contains the transfer but is not an accumulation vessel.",
+      "prompt": "Handcrafted 1:12 miniature diorama stop-motion still, 4:3, deep focus, warm clay workshop, one soft light. Canonical Tya, high ponytail and pink hoodie over T tee, moves ONE chunky clay piece from the belly of one simple featureless clay figurine into the belly of another. The donor has a large fresh scalloped cavity that EXACTLY matches the piece still visible between Tya's hands and the receiver's new belly. Both figurines stand on the same shallow plain work tray; no scraps or outside clay exist. Tya's brows lift, eyes follow the transferred lump, lips form a small closed smile, shoulders turn with her hands and weight shifts toward the receiver. The paired hollow and bulge carry the joke. No scales, measuring marks, extra people, arrows or text beyond canonical costume text.",
+      "question": "What stays unchanged while one belly shrinks and the other grows?",
+      "hint": "Match the missing material to the very same piece entering the other figure.",
+      "nearMiss": "Increasing the total amount by creating new material",
+      "nearMissRequires": "a new external source or material appearing without a matching loss; this receiver gains the same piece missing from the donor",
+      "family": "inference",
+      "path": "memory-language/inference-cues/conserved-transfer",
+      "spec": "memory-language/inference-cues/conserved-transfer/spec.json",
+      "promptPath": "memory-language/inference-cues/conserved-transfer/prompt.md",
+      "sheet": "memory-language/inference-cues/conserved-transfer/sheet.png",
+      "artKey": "inference/conserved-transfer",
+      "characterReferences": [
+        "memory-language/characters/tya/sheet.png"
+      ]
+    },
+    {
+      "id": "all-results-join",
+      "name": "All-results join",
+      "meaning": "waiting for every required distinct task before consuming their combined results",
+      "observation": "Ness steadies a serving tray with three distinctly shaped recesses: a bread plate and a fruit bowl fill two, while the third soup-bowl recess is empty. The matching soup bowl is visibly only half filled under a still-pouring pot beside the tray; the completed two dishes remain held back with the tray.",
+      "inference": "the combined meal requires three different results; the two completed dishes must wait for the remaining soup task.",
+      "hops": 2,
+      "code": "Start the required distinct jobs, await all required completions, then build or consume their combined result. Failure and cancellation follow the reference API's explicit policy.",
+      "when": "The reference uses a join, barrier or aggregate await across distinct required tasks whose results are needed together. Authoring limits: Show distinct outputs, the complete required set and one visibly unfinished member. shared-result has matching requests for one job; this has different jobs for one combined use. Do not infer atomic side effects, simultaneous start, all-or-nothing transactions, or that every await-all API waits after a failure. No second serving trip begins early.",
+      "guard": "Two distinct finished dishes wait beside the missing third place and its still-unfinished dish; matching callers sharing one job is different.",
+      "budget": "One existing human; the three result sites and outputs form one DATA group, with the unfinished vessel belonging to existing kitchen/workshop furniture or charged as one additional element.",
+      "prompt": "Handcrafted 1:12 miniature diorama stop-motion still, 4:3, deep focus, warm kitchen workbench, one soft light. Canonical Ness, dark curls, black jacket, gold badge, holds a serving tray with THREE distinct fitted recesses. A finished bread plate fills one and a fruit bowl fills another; the clearly bowl-shaped third recess is empty. Directly beside it, the matching soup bowl is only HALF filled under a tilted pot whose thick stream is still pouring; the pot rests on a simple fixed cradle, no unseen hand. Ness waits with the whole tray, brows gently pinched, closed mouth, shoulders braced and gaze on the unfinished bowl. Keep bread, fruit and missing soup visibly different. No extra diners, duplicated dishes, moving finished food, gears, arrows or text.",
+      "question": "Why is the ready bread and fruit still waiting on the tray?",
+      "hint": "Compare the tray's complete set of places with the one distinct dish still being finished.",
+      "nearMiss": "Matching callers sharing one unfinished computation",
+      "nearMissRequires": "identical requests converging on the same output; this tray requires three different results and is missing one of them",
+      "family": "inference",
+      "path": "memory-language/inference-cues/all-results-join",
+      "spec": "memory-language/inference-cues/all-results-join/spec.json",
+      "promptPath": "memory-language/inference-cues/all-results-join/prompt.md",
+      "sheet": "memory-language/inference-cues/all-results-join/sheet.png",
+      "artKey": "inference/all-results-join",
+      "characterReferences": [
+        "memory-language/characters/ness/sheet.png"
+      ]
+    },
+    {
+      "id": "exclusive-access",
+      "name": "Exclusive access",
+      "meaning": "only one participant may use a protected shared resource at a time",
+      "observation": "Ness operates the only work surface inside a small open-front workshop booth whose side entrance is latched from inside. Bruno waits outside with an unfinished piece that needs that same surface, while Ness remains free to finish her work and release the latch.",
+      "inference": "the shared workspace is already in use by one holder; another participant must wait until that holder releases access.",
+      "hops": 2,
+      "code": "Acquire the mutex before the critical section and release it in guaranteed cleanup; only its holder may access the protected operation while it is locked.",
+      "when": "The reference explicitly protects shared state with mutual exclusion or grants one exclusive resource lease at a time. Authoring limits: Show one actual holder working, the same needed resource and another blocked entrant. circular-wait additionally requires a closed resource dependency cycle, absent here. No fairness, FIFO admission, deadlock freedom, reentrancy or cross-process guarantee follows from a lone lock. The latch is not a striped pruning barrier, trap door or map key.",
+      "guard": "One holder freely works inside the latched shared workspace while another waits outside; the holder needs no resource from that waiter.",
+      "budget": "Two existing humans plus their work as one DATA group; the booth must be the room's existing structure furniture or cost one element. Its small latch is integral, not a second signature prop.",
+      "prompt": "Handcrafted 1:12 miniature diorama stop-motion still, 4:3, deep focus, warm human-scale workshop, one soft light. A small open-front wooden workshop booth clearly reveals its ONE work surface. Canonical Ness, dark curls, black jacket and gold badge, is inside actively shaping one clay piece; the booth's side entrance is latched from inside by a plain short bolt. Canonical Bruno, bald bearded muscular man in black UNO tee, stands outside that side entrance holding an unfinished clay piece that needs the occupied surface. Ness has level brows, closed lips and shoulders forward over her free-moving hands; Bruno's lips are flat, brows lifted, shoulders lowered and gaze on the working holder. She needs no object from him to finish. No padlock keys, chains, boards, striped bars, second workstation or text beyond canonical costume text.",
+      "question": "What must the waiting worker obtain before using this same workspace?",
+      "hint": "Identify the current holder, the occupied resource, and who can release its entrance.",
+      "nearMiss": "Deadlock between workers holding each other's needed resources",
+      "nearMissRequires": "the current holder also waiting for a resource held by the outside worker; she can finish and release access without him",
+      "family": "inference",
+      "path": "memory-language/inference-cues/exclusive-access",
+      "spec": "memory-language/inference-cues/exclusive-access/spec.json",
+      "promptPath": "memory-language/inference-cues/exclusive-access/prompt.md",
+      "sheet": "memory-language/inference-cues/exclusive-access/sheet.png",
+      "artKey": "inference/exclusive-access",
+      "characterReferences": [
+        "memory-language/characters/ness/sheet.png",
+        "memory-language/characters/bruno/sheet.png"
+      ]
+    },
+    {
+      "id": "order-matters",
+      "name": "Order matters",
+      "meaning": "exchanging the order of two operations can change the result",
+      "observation": "Tya compares two matching cupcakes with matching candles. On one, icing has flowed around and over the already-inserted candle; on the other, a clean candle passes through a fresh puncture in an already-set smooth icing cap.",
+      "inference": "icing after inserting the candle coats it, while inserting after icing leaves it clean; the reversed operation order gives different outcomes.",
+      "hops": 2,
+      "code": "For the pictured input, f(g(x)) != g(f(x)); preserve the reference's required operation order instead of assuming the operations commute.",
+      "when": "The reference depends on sequencing two transformations, validates before mutating, or demonstrates noncommuting operations with an actual counterexample. Authoring limits: Both operation orders must leave visible physical evidence on otherwise matching inputs. Mere different outputs do not prove the order changed; input differences, tools and materials must be controlled. Do not infer which order is correct without the stated task. No left-to-right arrows: the evidence must survive mirroring. Candles remain unlit.",
+      "guard": "Otherwise identical inputs show icing over one candle and a clean candle puncturing set icing; the physical traces must establish reversed order.",
+      "budget": "One existing human; the two controlled outcomes form one comparison DATA group on existing furniture. No duplicated person, comic panels or temporal arrows.",
+      "prompt": "Handcrafted 1:12 miniature diorama stop-motion still, 4:3, deep focus, warm baking table, one soft light. Canonical Tya, high ponytail and pink hoodie over T tee, compares TWO otherwise identical cupcakes with identical UNLIT plain candles. On one cupcake, a thick poured icing layer visibly continues UP and OVER its already-inserted candle, coating the candle's sides. On the other, a clean candle has just been pushed through a crisp puncture in an already-set smooth icing cap; lifted crumbs of icing ring its clean shaft. Show both causal textures large. Tya's hands hover separately over the two results, brows raised, closed smile, head tilted between them and shoulders open. No flames, unequal ingredients, third cupcake, arrows, sequence numbers or text beyond canonical costume text.",
+      "question": "Why did the same two ingredients produce different candle surfaces?",
+      "hint": "Decide which operation must have happened last from the icing's physical edges.",
+      "nearMiss": "Two operations whose order never changes the result",
+      "nearMissRequires": "equal results for both orders on the same input; these controlled examples leave different final surfaces",
+      "family": "inference",
+      "path": "memory-language/inference-cues/order-matters",
+      "spec": "memory-language/inference-cues/order-matters/spec.json",
+      "promptPath": "memory-language/inference-cues/order-matters/prompt.md",
+      "sheet": "memory-language/inference-cues/order-matters/sheet.png",
+      "artKey": "inference/order-matters",
+      "characterReferences": [
+        "memory-language/characters/tya/sheet.png"
+      ]
+    },
+    {
+      "id": "fallback-tool",
+      "name": "Fallback tool",
+      "meaning": "switching to an available alternative when the preferred operation fails",
+      "observation": "Leo finishes mixing batter with a fork while a visibly broken whisk lies beside the same bowl. The whisk's detached wires cannot stir, while the fork is immersed in the batter and leaves the active mixing furrow.",
+      "inference": "the preferred tool cannot complete the job; the working alternative continues the same required task.",
+      "hops": 2,
+      "code": "Attempt the primary operation; on the documented recoverable failure, run the compatible fallback. Propagate failures outside that fallback contract.",
+      "when": "The reference explicitly provides an alternate implementation, resource or recovery path that still satisfies the task after a defined primary failure. Authoring limits: Show a failed primary and a functioning substitute on the same job. A retry uses the original operation; an unrelated second task is not fallback. No promise of equal speed, quality or side-effect safety follows unless the reference provides it; account for partial primary effects before retrying or switching.",
+      "guard": "A visibly broken primary tool lies unused while a different working tool continues the same task; another attempt with the broken tool fails.",
+      "budget": "One existing human; failed and active tools plus the bowl are one relationship DATA group on existing furniture. No extra helper human.",
+      "prompt": "Handcrafted 1:12 miniature diorama stop-motion still, 4:3, deep focus, warm kitchen workshop, one soft light. Canonical Leo, eight-year-old with huge round glasses, olive jacket and oversized boots, uses an ordinary fork to stir thick batter in one bowl. A broken whisk lies immediately beside the SAME bowl: its detached bent wire head sits visibly separate from its useless handle. The working fork is immersed, pulling one clear mixing furrow through the batter. Leo has level brows, relaxed lids, a small closed smile, head lowered to the useful fork, shoulders unbunched and weight leaning steadily into the substitute tool. The tiny successful fork beside the grand failed whisk makes the joke. No second bowl, working replacement whisk, arrows, labels or extra people.",
+      "question": "How can the job continue after the whisk breaks?",
+      "hint": "Find the failed preferred tool and the different tool now doing its actual work.",
+      "nearMiss": "Retrying the same failed primary operation unchanged",
+      "nearMissRequires": "another attempt with the original tool; the broken whisk remains unused while a different functioning tool takes over",
+      "family": "inference",
+      "path": "memory-language/inference-cues/fallback-tool",
+      "spec": "memory-language/inference-cues/fallback-tool/spec.json",
+      "promptPath": "memory-language/inference-cues/fallback-tool/prompt.md",
+      "sheet": "memory-language/inference-cues/fallback-tool/sheet.png",
+      "artKey": "inference/fallback-tool",
+      "characterReferences": [
+        "memory-language/characters/leo/sheet.png"
+      ]
+    },
+    {
+      "id": "deadline-stop",
+      "name": "Deadline stop",
+      "meaning": "unfinished work stops when its allotted deadline is reached",
+      "observation": "Beside Bruno's unfinished clay press, a fixed hourglass-shaped sand reservoir has emptied into a separate lower receiving cup. That cup visibly weighs down a broad lever whose opposite end has stopped the press handle; a half-shaped piece remains under the arrested plate.",
+      "inference": "the available interval has expired and triggers the physical stop; the remaining work is cancelled before completion.",
+      "hops": 2,
+      "code": "Set a deadline, detect its expiry, and have cooperative work or a cancellation-aware operation stop when that deadline is reached. Merely timing out the caller does not prove the underlying work stopped.",
+      "when": "The reference both observes a timeout or deadline and actually cancels or halts the unfinished operation; a caller giving up alone is insufficient. Authoring limits: Show elapsed timer, causal stop and unfinished work together. aged-wait proves elapsed delay without cancellation; normal completion leaves no unfinished task. This cue does not imply instant interruption, rollback, reclaimed side effects or cancellation of every child task. The timer has no recursion gears or numeric duration. Its upper reservoir is fixed and its lower receiving cup moves independently: a sealed hourglass has constant total weight and cannot trigger this lever merely by redistributing its sand.",
+      "guard": "An emptied fixed reservoir fills an independent cup that trips a visible stop against unfinished work; elapsed time without stopping is insufficient.",
+      "budget": "One existing human and unfinished DATA group; the sand timer with independently supported receiving cup and directly linked stop costs one mechanism element unless already part of the setting. It never substitutes for environmental Big-O danger.",
+      "prompt": "Handcrafted 1:12 miniature diorama stop-motion still, 4:3, deep focus, warm clay workshop, one soft light. Canonical Bruno, bald bearded muscular man in black UNO tee, holds a plain lever press arrested above a visibly HALF-shaped clay star. Beside the handle, an hourglass-shaped timer has a fixed EMPTY upper sand reservoir with an open narrow neck, clearly separated from an independent lower receiving cup now FULL of sand. The cup sits on one end of a broad pivoted wooden lever; its gained sand weight lowers that end and raises the opposite stop into solid contact with the press handle. Show the fixed reservoir, air gap, independent cup and short linkage clearly, no hidden gearwork. Bruno has raised brows, closed flat mouth, shoulders pulled back, feet braced and eyes on the blocked handle while unfinished clay stays untouched. No clock numerals, fire, arrows, extra people or text beyond canonical costume text.",
+      "question": "Why has the press stopped while the clay piece is still unfinished?",
+      "hint": "Trace the emptied fixed reservoir, separate filled cup, and lever touching the stopped handle.",
+      "nearMiss": "A long wait during which the task remains able to continue",
+      "nearMissRequires": "ongoing work without a deadline-triggered stop; here the elapsed timer has physically arrested the unfinished operation",
+      "family": "inference",
+      "path": "memory-language/inference-cues/deadline-stop",
+      "spec": "memory-language/inference-cues/deadline-stop/spec.json",
+      "promptPath": "memory-language/inference-cues/deadline-stop/prompt.md",
+      "sheet": "memory-language/inference-cues/deadline-stop/sheet.png",
+      "artKey": "inference/deadline-stop",
+      "characterReferences": [
+        "memory-language/characters/bruno/sheet.png"
+      ]
+    },
+    {
+      "id": "propagation-lag",
+      "name": "Propagation lag",
+      "meaning": "asynchronous update delivery temporarily leaves another replica on an older state",
+      "observation": "Ness's nearer workstation has a newly fitted star-shaped insert, while Tya's farther matching workstation still uses an old round insert. A second matching star insert travels between them on one plain transport tray, with the old removed round insert beside Ness's updated station.",
+      "inference": "the new state has reached one station but its update is still in transit to the other; the other station temporarily exposes the old state.",
+      "hops": 2,
+      "code": "After one replica accepts revision r+1, another may still serve revision r until that update is delivered and applied; eventual convergence requires the reference's delivery and conflict-resolution assumptions.",
+      "when": "The reference permits asynchronous replication, delayed synchronization or temporarily stale reads while an update propagates. Authoring limits: Show matched stations, the former state, one applied change and the same change in transit. Different unrelated tasks prove no lag. lazy-switch stores a deliberate deferred tree update, whereas this is delivery delay between replicas. Do not promise a time bound, read-your-writes, automatic conflict resolution or guaranteed convergence without its assumptions. No phantom message labels or invisible network links.",
+      "guard": "Matched stations show one applied star update, one older round state and the same star update still in transit; unrelated jobs are insufficient.",
+      "budget": "Two existing humans and one comparative DATA group; the two matched workstations must reuse the room's structure furniture. If their connection and update cannot remain legible within seven elements, keep this as a standalone study card.",
+      "prompt": "Handcrafted 1:12 miniature diorama stop-motion still, 4:3, deep focus, warm human-scale workshop with two matching workstations in near-to-far depth, one soft light. Canonical Ness, dark curls, black jacket and gold badge, works at the nearer station with its newly installed STAR-shaped insert; the removed old ROUND insert lies right beside it. Canonical Tya, high ponytail and pink hoodie over T tee, still uses the identical ROUND insert at the farther matching station. A second STAR insert, exactly matching Ness's installed one, sits visibly midway between them on a single plain delivery tray sliding along their connecting bench. Ness keeps level brows, closed smile and hands at her updated station; Tya keeps level brows, closed lips and hands at the old station, gaze on her current work. No messenger, arrows, letters, clocks, third station or text beyond canonical costume text.",
+      "question": "Why does the farther station still expose the old shape?",
+      "hint": "Compare both current inserts, then find where the matching update has reached.",
+      "nearMiss": "An update already applied everywhere at once",
+      "nearMissRequires": "every replica displaying the new state; one station still uses the old round insert while its new star insert remains in transit",
+      "family": "inference",
+      "path": "memory-language/inference-cues/propagation-lag",
+      "spec": "memory-language/inference-cues/propagation-lag/spec.json",
+      "promptPath": "memory-language/inference-cues/propagation-lag/prompt.md",
+      "sheet": "memory-language/inference-cues/propagation-lag/sheet.png",
+      "artKey": "inference/propagation-lag",
+      "characterReferences": [
+        "memory-language/characters/ness/sheet.png",
+        "memory-language/characters/tya/sheet.png"
+      ]
+    }
+  ]
+}

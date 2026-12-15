@@ -1,0 +1,50 @@
+{
+  "id": "prep-streams-io-clean-directories-recursively",
+  "setting": "nesting-drawers",
+  "kit": "badger",
+  "settingLine": "Archive drawer wall with root, nested empty a/b drawers, and a separate keep drawer containing data.txt.",
+  "anchor": {
+    "owner": "badger",
+    "beacon": null,
+    "performer": null,
+    "action": "Badger removes empty b first, then newly empty a, leaving the keep/data.txt drawer untouched.",
+    "face": "Focused on the active worked-example state, with hands and gaze directed toward the next verified step."
+  },
+  "support": [],
+  "cast": [],
+  "witness": null,
+  "null_marker": null,
+  "data": "Before: root/a/b is empty and root/keep/data.txt is nonempty. After: b and a are gone; root/keep/ and root/keep/data.txt remain.",
+  "modifiers": [],
+  "props": [],
+  "turn": "Children first, then the parent.",
+  "oddity": "The nested b drawer vanishes before its parent a, while the nonempty keep branch persists.",
+  "tone": {
+    "register": "comic chaos",
+    "intensity": "theatrical",
+    "light": "Warm room light with the input, active state, and output legible at thumbnail scale.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(entries)"
+  },
+  "trap": "Test each directory for emptiness on the way down — a parent is never empty until its children go first.",
+  "probe": {
+    "room": "Archive drawer wall with root, nested empty a/b drawers, and a separate keep drawer containing data.txt.",
+    "who": "Badger removes empty b first, then newly empty a, leaving the keep/data.txt drawer untouched.",
+    "impossible": "The nested b drawer vanishes before its parent a, while the nonempty keep branch persists.",
+    "means": "postorder recurse into children, delete a directory only once it has no remaining entries, preserve every file-bearing branch"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/nesting-drawers/badger/prep-streams-io-clean-directories-recursively/variants/room-extended.png",
+      "sha256": "7fb5f855c00782b8a126ecb45e523c400b98eea49f4fac946fabd375ea6e6703",
+      "bytes": 2677912,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/streams-io/clean-directories/extended.cb3758319963.webp",
+      "optimizedSha256": "cb375831996319e58268f4ef7eac423ad40908cb2d947f05d615c25e1230128d"
+    }
+  ]
+}

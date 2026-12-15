@@ -1,0 +1,487 @@
+[
+ {
+  "id": "imp-13-robot-room-cleaner",
+  "title": "Robot Room Cleaner",
+  "difficulty": "Hard",
+  "course": "Graphs",
+  "topic": "Reference problems",
+  "tags": [
+   "graph",
+   "dfs",
+   "backtracking"
+  ],
+  "pattern": "DFS with relative coordinates",
+  "summary": "DFS with backtracking; track visited cells with a set using relative coordinates",
+  "brief": {
+   "statements": [
+    "Given a robot that faces up on an open cell of a hidden room grid (1 = open, 0 = wall) and can be controlled only through move(), turnLeft(), turnRight() and clean(), clean every open cell reachable from its start. move() returns false and leaves the robot in place when a wall or the room edge is ahead. The function returns nothing; the judge prints the room with each cleaned cell set to 2.",
+    "DFS with backtracking; track visited cells with a set using relative coordinates."
+   ],
+   "recipe": "DFS with relative coordinates; DFS with backtracking; track visited cells with a set using relative coordinates",
+   "equation": null
+  },
+  "timeComplexity": "O(cells)",
+  "spaceComplexity": "O(cells)",
+  "echoes": [
+   "guard-empty",
+   "dequeue",
+   "enqueue",
+   "visited-mark",
+   "grid-dirs"
+  ],
+  "similar": [
+   "imp-0-06-print-all-paths-from-source-to-destination",
+   "imp-23-detect-cycle",
+   "imp-16-detonate-the-maximum-bombs",
+   "imp-0-04-graph-traversal",
+   "imp-38-nested-list-weight-sum"
+  ],
+  "legacyRoom": "graphs/imp-13-robot-room-cleaner",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type Robot interface {\n\tMove() bool\n\tTurnLeft()\n\tTurnRight()\n\tClean()\n}\n\nfunc cleanRoom(robot Robot) {\n\tdirs := [4][2]int{{-1, 0}, {0, 1}, {1, 0}, {0, -1}}\n\tvis := map[[2]int]bool{}\n\tbtCleanRoom(robot, dirs, vis, 0, 0, 0)\n}\n\nfunc btCleanRoom(robot Robot, dirs [4][2]int, vis map[[2]int]bool, r, c, d int) {\n\tvis[[2]int{r, c}] = true\n\trobot.Clean()\n\tfor i := 0; i < 4; i++ {\n\t\tnd := (d + i) % 4\n\t\tnr, nc := r+dirs[nd][0], c+dirs[nd][1]\n\t\tif !vis[[2]int{nr, nc}] && robot.Move() {\n\t\t\tbtCleanRoom(robot, dirs, vis, nr, nc, nd)\n\t\t\trobot.TurnRight()\n\t\t\trobot.TurnRight()\n\t\t\trobot.Move()\n\t\t\trobot.TurnRight()\n\t\t\trobot.TurnRight()\n\t\t}\n\t\trobot.TurnRight()\n\t}\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import Protocol\n\nclass Robot(Protocol):\n    def move(self) -> bool: ...\n    def turnLeft(self) -> None: ...\n    def turnRight(self) -> None: ...\n    def clean(self) -> None: ...\n\ndef cleanRoom(robot: \"Robot\") -> None:\n    dirs = [(-1, 0), (0, 1), (1, 0), (0, -1)]\n    vis: set[tuple[int, int]] = set()\n    _bt_clean_room(robot, dirs, vis, 0, 0, 0)\n\ndef _bt_clean_room(robot, dirs, vis, r, c, d):\n    vis.add((r, c))\n    robot.clean()\n    for i in range(4):\n        nd = (d + i) % 4\n        nr, nc = r + dirs[nd][0], c + dirs[nd][1]\n        if (nr, nc) not in vis and robot.move():\n            _bt_clean_room(robot, dirs, vis, nr, nc, nd)\n            robot.turnRight()\n            robot.turnRight()\n            robot.move()\n            robot.turnRight()\n            robot.turnRight()\n        robot.turnRight()"
+  }
+ },
+ {
+  "id": "imp-14-the-earliest-moment-when-everyone-become-friends",
+  "title": "The Earliest Moment When Everyone Become Friends",
+  "difficulty": "Hard",
+  "course": "Graphs",
+  "topic": "Reference problems",
+  "tags": [
+   "graph",
+   "union-find",
+   "sorting"
+  ],
+  "pattern": "Sort + Union-Find",
+  "summary": "Sort logs by timestamp; union x and y; return timestamp when component count reaches 1",
+  "brief": {
+   "statements": [
+    "Given n people labeled 0 to n − 1 and logs where logs[i] = [timestamp, x, y] means x and y became friends at that time (friendship is mutual, and a friend of a friend counts as acquainted), return the earliest timestamp at which every person is acquainted with every other person, or −1 if that never happens.",
+    "Sort logs by timestamp; union x and y; return timestamp when component count reaches 1."
+   ],
+   "recipe": "Sort + Union-Find; Sort logs by timestamp; union x and y; return timestamp when component count reaches 1",
+   "equation": null
+  },
+  "timeComplexity": "O(m log m)",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "guard-empty",
+   "sort-call",
+   "window-slide",
+   "binary-search-init",
+   "binary-search-mid",
+   "union-find"
+  ],
+  "similar": [
+   "imp-18-number-of-good-paths",
+   "imp-8-merging-communities",
+   "imp-9-similar-string-groups",
+   "imp-1-subset-component",
+   "union-find"
+  ],
+  "legacyRoom": "graphs/imp-14-the-earliest-moment-when-everyone-become-friends",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "import \"sort\"\n\ntype logsByTimestamp struct {\n\tlogs [][]int\n}\n\nfunc (l logsByTimestamp) Len() int { return len(l.logs) }\nfunc (l logsByTimestamp) Less(i, j int) bool {\n\treturn l.logs[i][0] < l.logs[j][0]\n}\nfunc (l logsByTimestamp) Swap(i, j int) { l.logs[i], l.logs[j] = l.logs[j], l.logs[i] }\n\nfunc earliestAcq(logs [][]int, n int) int {\n\tsort.Sort(logsByTimestamp{logs: logs})\n\tparent := make([]int, n)\n\tsize := make([]int, n)\n\tfor i := range parent {\n\t\tparent[i] = i\n\t\tsize[i] = 1\n\t}\n\tgroups := n\n\tfor _, l := range logs {\n\t\tearliestAcqUnion(parent, size, &groups, l[1], l[2])\n\t\tif groups == 1 {\n\t\t\treturn l[0]\n\t\t}\n\t}\n\treturn -1\n}\n\nfunc earliestAcqFind(parent []int, x int) int {\n\tif parent[x] != x {\n\t\tparent[x] = earliestAcqFind(parent, parent[x])\n\t}\n\treturn parent[x]\n}\n\nfunc earliestAcqUnion(parent, size []int, groups *int, x, y int) {\n\trx, ry := earliestAcqFind(parent, x), earliestAcqFind(parent, y)\n\tif rx == ry {\n\t\treturn\n\t}\n\tif size[rx] < size[ry] {\n\t\trx, ry = ry, rx\n\t}\n\tparent[ry] = rx\n\tsize[rx] += size[ry]\n\t*groups--\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\ndef earliest_acq(logs: List[List[int]], n: int) -> int:\n    logs = sorted(logs, key=lambda l: l[0])\n    parent = list(range(n))\n    size = [1] * n\n    groups = n\n\n    def find(x: int) -> int:\n        if parent[x] != x:\n            parent[x] = find(parent[x])\n        return parent[x]\n\n    def union(x: int, y: int) -> None:\n        nonlocal groups\n        rx, ry = find(x), find(y)\n        if rx == ry:\n            return\n        if size[rx] < size[ry]:\n            rx, ry = ry, rx\n        parent[ry] = rx\n        size[rx] += size[ry]\n        groups -= 1\n    for l in logs:\n        union(l[1], l[2])\n        if groups == 1:\n            return l[0]\n    return -1"
+  }
+ },
+ {
+  "id": "imp-15-find-all-possible-recipes-from-given-supplies",
+  "title": "Find All Possible Recipes from Given Supplies",
+  "difficulty": "Hard",
+  "course": "Graphs",
+  "topic": "Reference problems",
+  "tags": [
+   "graph",
+   "topological-sort",
+   "bfs"
+  ],
+  "pattern": "Topological sort (Kahn's)",
+  "summary": "Point each ingredient at the recipes that need it; peel recipes whose in-degree hits zero, so recipes caught in a cycle are never made",
+  "brief": {
+   "statements": [
+    "Given n recipe names, where ingredients[i] lists everything recipes[i] needs, and a list of supplies available in unlimited amounts, return every recipe you can create, in any order. A recipe's ingredients may include other recipes, which become available once you have made them.",
+    "Point each ingredient at the recipes that need it; peel recipes whose in-degree hits zero, so recipes caught in a cycle are never made."
+   ],
+   "recipe": "Topological sort (Kahn's); Point each ingredient at the recipes that need it; peel recipes whose in-degree hits zero, so recipes caught in a cycle are never made",
+   "equation": null
+  },
+  "timeComplexity": "O(V+E)",
+  "spaceComplexity": "O(V+E)",
+  "echoes": [
+   "guard-empty",
+   "dequeue",
+   "enqueue"
+  ],
+  "similar": [
+   "imp-2-alien-dictionary",
+   "imp-20-course-schedule",
+   "imp-0-05-has-path-from-source-to-destination",
+   "imp-10-word-ladder",
+   "imp-3-remove-invalid-parentheses"
+  ],
+  "legacyRoom": "graphs/imp-15-find-all-possible-recipes-from-given-supplies",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func findAllRecipes(recipes []string, ingredients [][]string, supplies []string) []string {\n\tinDeg := map[string]int{}\n\tadj := map[string][]string{}\n\tfor i, r := range recipes {\n\t\tinDeg[r] = len(ingredients[i])\n\t\tfor _, ing := range ingredients[i] {\n\t\t\tadj[ing] = append(adj[ing], r)\n\t\t}\n\t}\n\tq := make([]string, len(supplies))\n\tcopy(q, supplies)\n\tres := []string{}\n\tfor len(q) > 0 {\n\t\tcur := q[0]\n\t\tq = q[1:]\n\t\tfor _, nb := range adj[cur] {\n\t\t\tinDeg[nb]--\n\t\t\tif inDeg[nb] == 0 {\n\t\t\t\tq = append(q, nb)\n\t\t\t\tres = append(res, nb)\n\t\t\t}\n\t\t}\n\t}\n\treturn res\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from collections import defaultdict, deque\nfrom typing import List\n\ndef find_all_recipes(recipes: List[str], ingredients: List[List[str]], supplies: List[str]) -> List[str]:\n    in_deg = {}\n    adj = defaultdict(list)\n    for i, r in enumerate(recipes):\n        in_deg[r] = len(ingredients[i])\n        for ing in ingredients[i]:\n            adj[ing].append(r)\n    q = deque(supplies)\n    res = []\n    while q:\n        cur = q.popleft()\n        for nb in adj[cur]:\n            in_deg[nb] -= 1\n            if in_deg[nb] == 0:\n                q.append(nb)\n                res.append(nb)\n    return res"
+  }
+ },
+ {
+  "id": "imp-16-detonate-the-maximum-bombs",
+  "title": "Detonate the Maximum Bombs",
+  "difficulty": "Hard",
+  "course": "Graphs",
+  "topic": "Reference problems",
+  "tags": [
+   "graph",
+   "dfs"
+  ],
+  "pattern": "Directed graph + DFS from each node",
+  "summary": "Edge i→j if distance(i,j) ≤ r_i; use squared distances to avoid floats",
+  "brief": {
+   "statements": [
+    "Given bombs where bombs[i] = [xi, yi, ri] is a bomb centered at (xi, yi) with blast radius ri, return the maximum number of bombs you can detonate by setting off exactly one of them. Detonating a bomb also detonates every bomb whose center lies within its radius, and those bombs detonate others in turn.",
+    "Edge i→j if distance(i,j) ≤ r_i; use squared distances to avoid floats."
+   ],
+   "recipe": "Directed graph + DFS from each node; Edge i→j if distance(i,j) ≤ r_i; use squared distances to avoid floats",
+   "equation": null
+  },
+  "timeComplexity": "O(n³)",
+  "spaceComplexity": "O(n²)",
+  "echoes": [
+   "guard-empty",
+   "dequeue",
+   "enqueue",
+   "running-best",
+   "visited-mark"
+  ],
+  "similar": [
+   "imp-23-detect-cycle",
+   "imp-0-06-print-all-paths-from-source-to-destination",
+   "imp-13-robot-room-cleaner",
+   "imp-0-08-topological-sort-with-dfs",
+   "imp-25-critical-connections-in-a-network"
+  ],
+  "legacyRoom": "graphs/imp-16-detonate-the-maximum-bombs",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func maximumDetonation(bombs [][]int) int {\n\tn := len(bombs)\n\tadj := make([][]int, n)\n\tfor i := 0; i < n; i++ {\n\t\tfor j := 0; j < n; j++ {\n\t\t\tif i == j {\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\tdx := int64(bombs[i][0] - bombs[j][0])\n\t\t\tdy := int64(bombs[i][1] - bombs[j][1])\n\t\t\tr := int64(bombs[i][2])\n\t\t\tif dx*dx+dy*dy <= r*r {\n\t\t\t\tadj[i] = append(adj[i], j)\n\t\t\t}\n\t\t}\n\t}\n\tres := 0\n\tfor i := 0; i < n; i++ {\n\t\tvis := make([]bool, n)\n\t\tcnt := btDetonate(adj, vis, i)\n\t\tif cnt > res {\n\t\t\tres = cnt\n\t\t}\n\t}\n\treturn res\n}\n\nfunc btDetonate(adj [][]int, vis []bool, u int) int {\n\tvis[u] = true\n\tcnt := 1\n\tfor _, v := range adj[u] {\n\t\tif !vis[v] {\n\t\t\tcnt += btDetonate(adj, vis, v)\n\t\t}\n\t}\n\treturn cnt\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\ndef maximum_detonation(bombs: List[List[int]]) -> int:\n    n = len(bombs)\n    adj: List[List[int]] = [[] for _ in range(n)]\n    for i in range(n):\n        for j in range(n):\n            if i == j:\n                continue\n            dx = bombs[i][0] - bombs[j][0]\n            dy = bombs[i][1] - bombs[j][1]\n            r = bombs[i][2]\n            if dx * dx + dy * dy <= r * r:\n                adj[i].append(j)\n    res = 0\n    for i in range(n):\n        vis = [False] * n\n        cnt = _bt_detonate(adj, vis, i)\n        if cnt > res:\n            res = cnt\n    return res\n\ndef _bt_detonate(adj: List[List[int]], vis: List[bool], u: int) -> int:\n    vis[u] = True\n    cnt = 1\n    for v in adj[u]:\n        if not vis[v]:\n            cnt += _bt_detonate(adj, vis, v)\n    return cnt"
+  }
+ },
+ {
+  "id": "imp-17-maximal-network-rank",
+  "title": "Maximal Network Rank",
+  "difficulty": "Hard",
+  "course": "Graphs",
+  "topic": "Reference problems",
+  "tags": [
+   "graph",
+   "greedy"
+  ],
+  "pattern": "Degree counting + edge set",
+  "summary": "For each pair (i,j): rank = deg[i] + deg[j] - (1 if edge(i,j) exists else 0)",
+  "brief": {
+   "statements": [
+    "Given n cities labeled 0 to n − 1 and roads where roads[i] = [ai, bi] is a two-way road between ai and bi, return the maximal network rank: over all pairs of different cities, the largest number of roads connected to either city, where a road joining the two cities is counted once.",
+    "For each pair (i,j): rank = deg[i] + deg[j] - (1 if edge(i,j) exists else 0)."
+   ],
+   "recipe": "Degree counting + edge set; For each pair (i,j): rank = deg[i] + deg[j] - (1 if edge(i,j) exists else 0)",
+   "equation": null
+  },
+  "timeComplexity": "O(n²)",
+  "spaceComplexity": "O(n+E)",
+  "echoes": [
+   "running-best",
+   "window-slide"
+  ],
+  "similar": [
+   "imp-0-02-clone-graph",
+   "imp-68-longest-string-chain"
+  ],
+  "legacyRoom": "graphs/imp-17-maximal-network-rank",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func maximalNetworkRank(n int, roads [][]int) int {\n\tdeg := make([]int, n)\n\tedges := map[[2]int]bool{}\n\tfor _, r := range roads {\n\t\tu, v := r[0], r[1]\n\t\tdeg[u]++\n\t\tdeg[v]++\n\t\tif u > v {\n\t\t\tu, v = v, u\n\t\t}\n\t\tedges[[2]int{u, v}] = true\n\t}\n\tres := 0\n\tfor i := 0; i < n; i++ {\n\t\tfor j := i + 1; j < n; j++ {\n\t\t\trank := deg[i] + deg[j]\n\t\t\tif edges[[2]int{i, j}] {\n\t\t\t\trank--\n\t\t\t}\n\t\t\tif rank > res {\n\t\t\t\tres = rank\n\t\t\t}\n\t\t}\n\t}\n\treturn res\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\ndef maximal_network_rank(n: int, roads: List[List[int]]) -> int:\n    deg = [0] * n\n    edges = set()\n    for u, v in roads:\n        deg[u] += 1\n        deg[v] += 1\n        a, b = (u, v) if u <= v else (v, u)\n        edges.add((a, b))\n    res = 0\n    for i in range(n):\n        for j in range(i + 1, n):\n            rank = deg[i] + deg[j]\n            if (i, j) in edges:\n                rank -= 1\n            if rank > res:\n                res = rank\n    return res"
+  }
+ },
+ {
+  "id": "imp-18-number-of-good-paths",
+  "title": "Number of Good Paths",
+  "difficulty": "Hard",
+  "course": "Graphs",
+  "topic": "Reference problems",
+  "tags": [
+   "graph",
+   "union-find",
+   "sorting"
+  ],
+  "pattern": "Union-Find + sort by value",
+  "summary": "Sort nodes by value; process in ascending order using Union-Find",
+  "brief": {
+   "statements": [
+    "Given a tree of n nodes with values vals[i] and its n − 1 undirected edges, return the number of distinct good paths: simple paths whose two endpoints hold the same value and that contain no node with a larger value. Each single node counts, and a path and its reverse count once.",
+    "Sort nodes by value; process in ascending order using Union-Find."
+   ],
+   "recipe": "Union-Find + sort by value; Sort nodes by value; process in ascending order using Union-Find",
+   "equation": null
+  },
+  "timeComplexity": "O(n log n)",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "sort-call",
+   "window-slide",
+   "hashmap-count",
+   "union-find"
+  ],
+  "similar": [
+   "imp-14-the-earliest-moment-when-everyone-become-friends",
+   "imp-8-merging-communities",
+   "imp-9-similar-string-groups",
+   "union-find",
+   "imp-1-subset-component"
+  ],
+  "legacyRoom": "graphs/imp-18-number-of-good-paths",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "import \"sort\"\n\ntype idsByVal struct {\n\tvals []int\n\tids  []int\n}\n\nfunc (b idsByVal) Len() int { return len(b.ids) }\nfunc (b idsByVal) Less(i, j int) bool {\n\treturn b.vals[b.ids[i]] < b.vals[b.ids[j]]\n}\nfunc (b idsByVal) Swap(i, j int) { b.ids[i], b.ids[j] = b.ids[j], b.ids[i] }\n\nfunc numberOfGoodPaths(vals []int, edges [][]int) int {\n\tn := len(vals)\n\tparent := make([]int, n)\n\tfor i := range parent {\n\t\tparent[i] = i\n\t}\n\tadj := make([][]int, n)\n\tfor _, e := range edges {\n\t\tadj[e[0]] = append(adj[e[0]], e[1])\n\t\tadj[e[1]] = append(adj[e[1]], e[0])\n\t}\n\tids := make([]int, n)\n\tfor i := range ids {\n\t\tids[i] = i\n\t}\n\tsort.Sort(idsByVal{vals: vals, ids: ids})\n\tres := n\n\ti := 0\n\tfor i < n {\n\t\tj := i\n\t\tfor j < n && vals[ids[j]] == vals[ids[i]] {\n\t\t\tj++\n\t\t}\n\t\tfor k := i; k < j; k++ {\n\t\t\tu := ids[k]\n\t\t\tfor _, v := range adj[u] {\n\t\t\t\tif vals[v] <= vals[u] {\n\t\t\t\t\tgoodPathsUnion(parent, vals, u, v)\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\tcnt := map[int]int{}\n\t\tfor k := i; k < j; k++ {\n\t\t\tcnt[goodPathsFind(parent, ids[k])]++\n\t\t}\n\t\tfor _, c := range cnt {\n\t\t\tres += c * (c - 1) / 2\n\t\t}\n\t\ti = j\n\t}\n\treturn res\n}\n\nfunc goodPathsFind(parent []int, x int) int {\n\tif parent[x] != x {\n\t\tparent[x] = goodPathsFind(parent, parent[x])\n\t}\n\treturn parent[x]\n}\n\nfunc goodPathsUnion(parent, vals []int, x, y int) {\n\trx, ry := goodPathsFind(parent, x), goodPathsFind(parent, y)\n\tif rx != ry {\n\t\tif vals[rx] < vals[ry] {\n\t\t\tparent[rx] = ry\n\t\t} else {\n\t\t\tparent[ry] = rx\n\t\t}\n\t}\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\ndef number_of_good_paths(vals: List[int], edges: List[List[int]]) -> int:\n    n = len(vals)\n    parent = list(range(n))\n    adj: List[List[int]] = [[] for _ in range(n)]\n    for e in edges:\n        adj[e[0]].append(e[1])\n        adj[e[1]].append(e[0])\n    ids = sorted(range(n), key=lambda i: vals[i])\n    res = n\n    i = 0\n    while i < n:\n        j = i\n        while j < n and vals[ids[j]] == vals[ids[i]]:\n            j += 1\n        for k in range(i, j):\n            u = ids[k]\n            for v in adj[u]:\n                if vals[v] <= vals[u]:\n                    _union(parent, vals, u, v)\n        cnt = {}\n        for k in range(i, j):\n            r = _find(parent, ids[k])\n            cnt[r] = cnt.get(r, 0) + 1\n        for c in cnt.values():\n            res += c * (c - 1) // 2\n        i = j\n    return res\n\ndef _find(parent: List[int], x: int) -> int:\n    if parent[x] != x:\n        parent[x] = _find(parent, parent[x])\n    return parent[x]\n\ndef _union(parent: List[int], vals: List[int], x: int, y: int) -> None:\n    rx, ry = _find(parent, x), _find(parent, y)\n    if rx != ry:\n        if vals[rx] < vals[ry]:\n            parent[rx] = ry\n        else:\n            parent[ry] = rx"
+  }
+ },
+ {
+  "id": "imp-19-maximum-score-of-a-node-sequence",
+  "title": "Maximum Score of a Node Sequence",
+  "difficulty": "Hard",
+  "course": "Graphs",
+  "topic": "Reference problems",
+  "tags": [
+   "graph",
+   "greedy"
+  ],
+  "pattern": "Top-3 neighbors + edge enumeration",
+  "summary": "For each edge (u,v), extend with a neighbor of u and a neighbor of v (all distinct)",
+  "brief": {
+   "statements": [
+    "Given an undirected graph with node scores scores[i] and an edge list, return the maximum total score of a sequence of four distinct nodes in which every two consecutive nodes are joined by an edge, or −1 if no such sequence exists.",
+    "For each edge (u,v), extend with a neighbor of u and a neighbor of v (all distinct)."
+   ],
+   "recipe": "Top-3 neighbors + edge enumeration; For each edge (u,v), extend with a neighbor of u and a neighbor of v (all distinct)",
+   "equation": null
+  },
+  "timeComplexity": "O(V + E)",
+  "spaceComplexity": "O(V)",
+  "echoes": [
+   "dequeue",
+   "running-best",
+   "swap"
+  ],
+  "similar": [],
+  "legacyRoom": "graphs/imp-19-maximum-score-of-a-node-sequence",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func maximumScore(scores []int, edges [][]int) int {\n\tn := len(scores)\n\ttop3 := make([][]int, n)\n\tfor _, e := range edges {\n\t\tu, v := e[0], e[1]\n\t\ttop3[u] = insertTop3(top3[u], v, scores)\n\t\ttop3[v] = insertTop3(top3[v], u, scores)\n\t}\n\tres := -1\n\tfor _, e := range edges {\n\t\tu, v := e[0], e[1]\n\t\tfor _, a := range top3[u] {\n\t\t\tif a == v {\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\tfor _, b := range top3[v] {\n\t\t\t\tif b == u || b == a {\n\t\t\t\t\tcontinue\n\t\t\t\t}\n\t\t\t\ts := scores[a] + scores[u] + scores[v] + scores[b]\n\t\t\t\tif s > res {\n\t\t\t\t\tres = s\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n\treturn res\n}\n\nfunc insertTop3(top []int, node int, scores []int) []int {\n\ttop = append(top, node)\n\tfor i := len(top) - 1; i > 0; i-- {\n\t\tif scores[top[i]] > scores[top[i-1]] {\n\t\t\ttop[i], top[i-1] = top[i-1], top[i]\n\t\t}\n\t}\n\tif len(top) > 3 {\n\t\ttop = top[:3]\n\t}\n\treturn top\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\ndef maximum_score(scores: List[int], edges: List[List[int]]) -> int:\n    n = len(scores)\n    top3 = [[] for _ in range(n)]\n    for e in edges:\n        u, v = e[0], e[1]\n        top3[u] = _insert_top3(top3[u], v, scores)\n        top3[v] = _insert_top3(top3[v], u, scores)\n    res = -1\n    for e in edges:\n        u, v = e[0], e[1]\n        for a in top3[u]:\n            if a == v:\n                continue\n            for b in top3[v]:\n                if b == u or b == a:\n                    continue\n                s = scores[a] + scores[u] + scores[v] + scores[b]\n                if s > res:\n                    res = s\n    return res\n\ndef _insert_top3(top: List[int], node: int, scores: List[int]) -> List[int]:\n    top.append(node)\n    for i in range(len(top) - 1, 0, -1):\n        if scores[top[i]] > scores[top[i - 1]]:\n            top[i], top[i - 1] = top[i - 1], top[i]\n    if len(top) > 3:\n        top = top[:3]\n    return top"
+  }
+ },
+ {
+  "id": "imp-2-alien-dictionary",
+  "title": "Alien Dictionary",
+  "difficulty": "Hard",
+  "course": "Graphs",
+  "topic": "Reference problems",
+  "tags": [
+   "graph",
+   "topological-sort",
+   "bfs"
+  ],
+  "pattern": "BFS topological sort (Kahn's)",
+  "summary": "Compare adjacent words to find ordering edges; first differing char a→b means a comes before b",
+  "brief": {
+   "statements": [
+    "Given a list of words claimed to be sorted in an alien alphabet's lexicographic order, return a string of the distinct letters that appear in the words, ordered so that the list is sorted under that order (any valid order is accepted), or \"\" if no letter order sorts the list.",
+    "Compare adjacent words to find ordering edges; first differing char a→b means a comes before b."
+   ],
+   "recipe": "BFS topological sort (Kahn's); Compare adjacent words to find ordering edges; first differing char a→b means a comes before b",
+   "equation": null
+  },
+  "timeComplexity": "O(C)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "guard-empty",
+   "dequeue",
+   "enqueue",
+   "sort-call",
+   "swap",
+   "binary-search-init"
+  ],
+  "similar": [
+   "imp-15-find-all-possible-recipes-from-given-supplies",
+   "imp-20-course-schedule",
+   "imp-3-remove-invalid-parentheses",
+   "imp-10-word-ladder",
+   "imp-0-04-graph-traversal"
+  ],
+  "legacyRoom": "graphs/imp-2-alien-dictionary",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func alienOrder(words []string) string {\n\tadj := map[byte]map[byte]bool{}\n\tinDeg := map[byte]int{}\n\tfor _, w := range words {\n\t\tfor i := 0; i < len(w); i++ {\n\t\t\tif adj[w[i]] == nil {\n\t\t\t\tadj[w[i]] = map[byte]bool{}\n\t\t\t}\n\t\t\tinDeg[w[i]] += 0\n\t\t}\n\t}\n\tfor i := 0; i < len(words)-1; i++ {\n\t\tw1, w2 := words[i], words[i+1]\n\t\tif len(w1) > len(w2) && w1[:len(w2)] == w2 {\n\t\t\treturn \"\"\n\t\t}\n\t\tfor j := 0; j < len(w1) && j < len(w2); j++ {\n\t\t\tif w1[j] != w2[j] {\n\t\t\t\tif !adj[w1[j]][w2[j]] {\n\t\t\t\t\tadj[w1[j]][w2[j]] = true\n\t\t\t\t\tinDeg[w2[j]]++\n\t\t\t\t}\n\t\t\t\tbreak\n\t\t\t}\n\t\t}\n\t}\n\tvar q []byte\n\tfor ch := range inDeg {\n\t\tif inDeg[ch] == 0 {\n\t\t\tq = append(q, ch)\n\t\t}\n\t}\n\tvar res []byte\n\tfor len(q) > 0 {\n\t\tch := q[0]\n\t\tq = q[1:]\n\t\tres = append(res, ch)\n\t\tfor nb := range adj[ch] {\n\t\t\tinDeg[nb]--\n\t\t\tif inDeg[nb] == 0 {\n\t\t\t\tq = append(q, nb)\n\t\t\t}\n\t\t}\n\t}\n\tif len(res) != len(inDeg) {\n\t\treturn \"\"\n\t}\n\treturn string(res)\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from collections import deque\n\ndef alien_order(words):\n    adj = {}\n    in_deg = {}\n    for w in words:\n        for ch in w:\n            if ch not in adj:\n                adj[ch] = set()\n            in_deg.setdefault(ch, 0)\n    for i in range(len(words) - 1):\n        w1, w2 = words[i], words[i + 1]\n        if len(w1) > len(w2) and w1[:len(w2)] == w2:\n            return \"\"\n        for j in range(min(len(w1), len(w2))):\n            if w1[j] != w2[j]:\n                if w2[j] not in adj[w1[j]]:\n                    adj[w1[j]].add(w2[j])\n                    in_deg[w2[j]] += 1\n                break\n    q = deque(ch for ch in in_deg if in_deg[ch] == 0)\n    res = []\n    while q:\n        ch = q.popleft()\n        res.append(ch)\n        for nb in adj[ch]:\n            in_deg[nb] -= 1\n            if in_deg[nb] == 0:\n                q.append(nb)\n    if len(res) != len(in_deg):\n        return \"\"\n    return \"\".join(res)"
+  }
+ },
+ {
+  "id": "imp-22-find-degree-of-vertex",
+  "title": "Find Degree of Vertex",
+  "difficulty": "Easy",
+  "course": "Graphs",
+  "topic": "Reference problems",
+  "tags": [
+   "graph"
+  ],
+  "pattern": "Degree count from adjacency",
+  "summary": "Undirected degree = neighbor count; directed = in + out",
+  "brief": {
+   "statements": [
+    "Given an undirected graph as adjacency lists adj (each edge appears in both endpoints' rows) and a vertex v, return the degree of v, the number of edges touching it. For a directed graph given as in- and out-adjacency lists, return in-degree + out-degree.",
+    "Undirected degree = neighbor count; directed = in + out."
+   ],
+   "recipe": "Degree count from adjacency; Undirected degree = neighbor count; directed = in + out",
+   "equation": "directed = in + out"
+  },
+  "timeComplexity": "O(1)",
+  "spaceComplexity": "O(1)",
+  "echoes": [],
+  "similar": [
+   "imp-23-detect-cycle"
+  ],
+  "legacyRoom": "graphs/imp-22-find-degree-of-vertex",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func findDegreeOfVertexUndirected(adj [][]int, v int) int {\n\treturn len(adj[v])\n}\n\nfunc findDegreeOfVertexDirected(in, out [][]int, v int) int {\n\treturn len(in[v]) + len(out[v])\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\ndef find_degree_of_vertex_undirected(adj: List[List[int]], v: int) -> int:\n    return len(adj[v])\n\ndef find_degree_of_vertex_directed(\n    in_adj: List[List[int]], out_adj: List[List[int]], v: int\n) -> int:\n    return len(in_adj[v]) + len(out_adj[v])"
+  }
+ },
+ {
+  "id": "imp-23-detect-cycle",
+  "title": "Detect Cycle",
+  "difficulty": "Hard",
+  "course": "Graphs",
+  "topic": "Reference problems",
+  "tags": [
+   "graph",
+   "dfs"
+  ],
+  "pattern": "Cycle detection DFS",
+  "summary": "Undirected: a visited non-parent neighbor; directed: an edge into a node still being visited",
+  "brief": {
+   "statements": [
+    "Given a directed graph as adjacency lists adj (adj[u] lists every v with an edge u → v), return true if it contains a directed cycle and false otherwise. The undirected version, where each edge is listed in both endpoints' rows, asks the same about an undirected cycle.",
+    "Undirected: a visited non-parent neighbor; directed: an edge into a node still being visited."
+   ],
+   "recipe": "Cycle detection DFS; Undirected: a visited non-parent neighbor; directed: an edge into a node still being visited",
+   "equation": null
+  },
+  "timeComplexity": "O(V+E)",
+  "spaceComplexity": "O(V)",
+  "echoes": [
+   "guard-empty",
+   "dequeue",
+   "enqueue",
+   "visited-mark",
+   "union-find"
+  ],
+  "similar": [
+   "imp-0-08-topological-sort-with-dfs",
+   "imp-16-detonate-the-maximum-bombs",
+   "imp-13-robot-room-cleaner",
+   "imp-0-06-print-all-paths-from-source-to-destination",
+   "imp-25-critical-connections-in-a-network"
+  ],
+  "legacyRoom": "graphs/imp-23-detect-cycle",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func detectCycleUndirected(adj [][]int) bool {\n\tvisited := make([]bool, len(adj))\n\tfor i := range adj {\n\t\tif !visited[i] && btDetectCycleUndirectedDfs(adj, visited, i, -1) {\n\t\t\treturn true\n\t\t}\n\t}\n\treturn false\n}\n\nfunc detectCycleDirected(adj [][]int) bool {\n\tstate := make([]int, len(adj))\n\tfor i := range adj {\n\t\tif state[i] == 0 && btDetectCycleDirectedDfs(adj, state, i) {\n\t\t\treturn true\n\t\t}\n\t}\n\treturn false\n}\n\nfunc btDetectCycleUndirectedDfs(adj [][]int, visited []bool, v, parent int) bool {\n\tvisited[v] = true\n\tfor _, nb := range adj[v] {\n\t\tif !visited[nb] {\n\t\t\tif btDetectCycleUndirectedDfs(adj, visited, nb, v) {\n\t\t\t\treturn true\n\t\t\t}\n\t\t} else if nb != parent {\n\t\t\treturn true\n\t\t}\n\t}\n\treturn false\n}\n\nfunc btDetectCycleDirectedDfs(adj [][]int, state []int, v int) bool {\n\tstate[v] = 1\n\tfor _, nb := range adj[v] {\n\t\tif state[nb] == 1 {\n\t\t\treturn true\n\t\t}\n\t\tif state[nb] == 0 && btDetectCycleDirectedDfs(adj, state, nb) {\n\t\t\treturn true\n\t\t}\n\t}\n\tstate[v] = 2\n\treturn false\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\ndef detect_cycle_undirected(adj: List[List[int]]) -> bool:\n    visited = [False] * len(adj)\n    for i in range(len(adj)):\n        if not visited[i] and _undirected_dfs(adj, visited, i, -1):\n            return True\n    return False\n\ndef detect_cycle_directed(adj: List[List[int]]) -> bool:\n    state = [0] * len(adj)\n    for i in range(len(adj)):\n        if state[i] == 0 and _directed_dfs(adj, state, i):\n            return True\n    return False\n\ndef _undirected_dfs(adj: List[List[int]], visited: List[bool], v: int, parent: int) -> bool:\n    visited[v] = True\n    for nb in adj[v]:\n        if not visited[nb]:\n            if _undirected_dfs(adj, visited, nb, v):\n                return True\n        elif nb != parent:\n            return True\n    return False\n\ndef _directed_dfs(adj: List[List[int]], state: List[int], v: int) -> bool:\n    state[v] = 1\n    for nb in adj[v]:\n        if state[nb] == 1:\n            return True\n        if state[nb] == 0 and _directed_dfs(adj, state, nb):\n            return True\n    state[v] = 2\n    return False"
+  }
+ },
+ {
+  "id": "imp-25-critical-connections-in-a-network",
+  "title": "Critical Connections in a Network",
+  "difficulty": "Hard",
+  "course": "Graphs",
+  "topic": "Reference problems",
+  "tags": [
+   "graph",
+   "dfs",
+   "tarjan"
+  ],
+  "pattern": "Tarjan's DFS (disc/low arrays)",
+  "summary": "DFS with disc[] and low[] arrays; bridge when low[v] > disc[u]",
+  "brief": {
+   "statements": [
+    "Given n servers numbered 0 to n − 1 and a list of undirected connections that form a connected network, return every critical connection in any order. A connection is critical when removing it leaves some server unable to reach another.",
+    "DFS with disc[] and low[] arrays; bridge when low[v] > disc[u]."
+   ],
+   "recipe": "Tarjan's DFS (disc/low arrays); DFS with disc[] and low[] arrays; bridge when low[v] > disc[u]",
+   "equation": null
+  },
+  "timeComplexity": "O(V+E)",
+  "spaceComplexity": "O(V+E)",
+  "echoes": [
+   "guard-empty",
+   "dequeue",
+   "enqueue",
+   "visited-mark"
+  ],
+  "similar": [
+   "imp-23-detect-cycle",
+   "imp-16-detonate-the-maximum-bombs",
+   "imp-0-06-print-all-paths-from-source-to-destination",
+   "imp-13-robot-room-cleaner",
+   "imp-0-08-topological-sort-with-dfs"
+  ],
+  "legacyRoom": "graphs/imp-25-critical-connections-in-a-network",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func criticalConnections(n int, connections [][]int) [][]int {\n\tadj := make([][]int, n)\n\tfor _, c := range connections {\n\t\tadj[c[0]] = append(adj[c[0]], c[1])\n\t\tadj[c[1]] = append(adj[c[1]], c[0])\n\t}\n\tdisc := make([]int, n)\n\tlow := make([]int, n)\n\tfor i := range disc {\n\t\tdisc[i] = -1\n\t}\n\ttimer := 0\n\tvar res [][]int\n\tbtTarjan(adj, 0, -1, disc, low, &timer, &res)\n\treturn res\n}\n\nfunc btTarjan(adj [][]int, u, parent int, disc, low []int, timer *int, res *[][]int) {\n\tdisc[u] = *timer\n\tlow[u] = *timer\n\t*timer++\n\tfor _, v := range adj[u] {\n\t\tif v == parent {\n\t\t\tcontinue\n\t\t}\n\t\tif disc[v] == -1 {\n\t\t\tbtTarjan(adj, v, u, disc, low, timer, res)\n\t\t\tif low[v] < low[u] {\n\t\t\t\tlow[u] = low[v]\n\t\t\t}\n\t\t\tif low[v] > disc[u] {\n\t\t\t\t*res = append(*res, []int{u, v})\n\t\t\t}\n\t\t} else if disc[v] < low[u] {\n\t\t\tlow[u] = disc[v]\n\t\t}\n\t}\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "import sys\nfrom typing import List\n\nsys.setrecursionlimit(1_000_000)\n\ndef critical_connections(n: int, connections: List[List[int]]) -> List[List[int]]:\n    adj: List[List[int]] = [[] for _ in range(n)]\n    for c in connections:\n        adj[c[0]].append(c[1])\n        adj[c[1]].append(c[0])\n    disc = [-1] * n\n    low = [-1] * n\n    timer = [0]\n    res: List[List[int]] = []\n    _bt_tarjan(adj, 0, -1, disc, low, timer, res)\n    return res\n\ndef _bt_tarjan(adj, u, parent, disc, low, timer, res):\n    disc[u] = timer[0]\n    low[u] = timer[0]\n    timer[0] += 1\n    for v in adj[u]:\n        if v == parent:\n            continue\n        if disc[v] == -1:\n            _bt_tarjan(adj, v, u, disc, low, timer, res)\n            if low[v] < low[u]:\n                low[u] = low[v]\n            if low[v] > disc[u]:\n                res.append([u, v])\n        elif disc[v] < low[u]:\n            low[u] = disc[v]"
+  }
+ }
+]

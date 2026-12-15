@@ -1,0 +1,80 @@
+{
+  "id": "imp-36-letter-combinations-of-a-phone-number",
+  "setting": "pantry-run",
+  "kit": "badger",
+  "settingLine": "Locker wall: numbered lockers holding letter tiles, one locker per keypad digit, a branching tunnel under the floor.",
+  "anchor": {
+    "owner": "badger",
+    "beacon": null,
+    "performer": null,
+    "action": "Tunneling the fork under locker 3, pickaxe mid-swing into the next fork, the tunnel ahead open, unheld two-tile baskets at finished ends.",
+    "face": "determination: brows down and in, lids narrowed, lower lip over set jaw, head low, shoulders forward, weight on the front paw"
+  },
+  "support": [
+    {
+      "owner": "buffer",
+      "beacon": null,
+      "performer": null,
+      "doing": "kneeling at a finished tunnel end, laying that basket's two tiles flat in order on the tray, tile footprints behind him",
+      "face": "unbothered serenity: half-lidded eyes, tiny smile, deliberate hands laying one tile straight"
+    }
+  ],
+  "cast": [
+    "bruno"
+  ],
+  "witness": {
+    "human": "bruno",
+    "doing": "mid-depth beside the locker wall, stance widened, chest turned to the letters hanging in the air over the tunnel mouths",
+    "face": "protective frown: brows down, mouth pressed tight, stance widened, weight dropped, chest turned to the hovering letters",
+    "human_note": null
+  },
+  "null_marker": null,
+  "data": "Digits 23: key 2 has a,b,c and key 3 has d,e,f. Nine outputs: ad,ae,af,bd,be,bf,cd,ce,cf.",
+  "modifiers": [],
+  "props": [
+    {
+      "id": "output-bench",
+      "where": "a flat tray at the light end of the locker run holding the finished two-tile words in arrival order"
+    }
+  ],
+  "turn": "one letter per digit, branch",
+  "oddity": "The letters rise out of locker 2 and hang over every fork Badger opens, one letter settling into each tunnel mouth as it is cut.",
+  "tone": {
+    "register": "warm triumph",
+    "intensity": "medium",
+    "light": "late golden light down the locker faces, motes drifting over the tunnel mouths, warm air, chins lifted",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(s * 4^s)"
+  },
+  "trap": "Nesting one loop per digit — the digit count is only known at run time, so the recursion has to be the loop nest.",
+  "probe": {
+    "room": "the locker wall whose numbered lockers each hold their keypad letters",
+    "who": "a miner badger tunneling a branching tunnel under the lockers, a tortoise laying a finished word out on the tray, a big bearded man watching",
+    "impossible": "letters rising out of a locker to hang over the forks, one dropping into each tunnel mouth as it is cut",
+    "means": "look up the current digit's letters, branch once per letter, recurse on the next digit, and record the path when the digits run out"
+  },
+  "images": [
+    {
+      "role": "parent",
+      "roomId": "problem",
+      "sourcePath": "art/rooms/problems/pantry-run/badger/imp-36-letter-combinations-of-a-phone-number/room.png",
+      "sha256": "5b516a5344bbb315ec4568b43d547d6ed8cd1673820c42111b6eb5ac2040d4d6",
+      "bytes": 1644582,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/backtracking/phone-combinations.117156ea5313.webp",
+      "optimizedSha256": "117156ea53130a2e33abaf530ebb4314228a6c2a1c8ff39e38b0ae0aaab10f85"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/pantry-run/badger/imp-36-letter-combinations-of-a-phone-number/variants/room-extended.png",
+      "sha256": "aabca01bc0754cf26e38caf26825f0fbdde95704b4897562f32792d0a3165130",
+      "bytes": 1646866,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/backtracking/phone-combinations/extended.642d7732e9ca.webp",
+      "optimizedSha256": "642d7732e9ca1109ce2ec221249cb2f2186c3e3c3b0092bd5e7fde53f5616672"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "prep-stacks-queues-prefix-to-postfix",
+  "setting": "plate-tower",
+  "kit": "buffer",
+  "settingLine": "Plate Tower expression-tree hall with prefix input at the left and postfix traversal at the right.",
+  "anchor": {
+    "owner": "buffer",
+    "beacon": null,
+    "performer": null,
+    "action": "The tree is traversed left, right, root and the final token row reads ABC/-DE-*.",
+    "face": "Focused on the active worked-example state, with hands and gaze directed toward the next verified step."
+  },
+  "support": [],
+  "cast": [
+    "h"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "Root * has left subtree - with A and / whose leaves are B,C; right subtree - has leaves D,E. Postorder is A,B,C,/,-,D,E,-,*.",
+  "modifiers": [],
+  "props": [],
+  "turn": "Operator fuses the top two",
+  "oddity": "The correct parse tree makes the nine-token conversion visible without evaluating values.",
+  "tone": {
+    "register": "hushed wonder",
+    "intensity": "theatrical",
+    "light": "Warm room light with the input, active state, and output legible at thumbnail scale.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n²)"
+  },
+  "trap": "Scan left to right and the operands of every operator come out swapped.",
+  "probe": {
+    "room": "Plate Tower expression-tree hall with prefix input at the left and postfix traversal at the right.",
+    "who": "The tree is traversed left, right, root and the final token row reads ABC/-DE-*.",
+    "impossible": "The correct parse tree makes the nine-token conversion visible without evaluating values.",
+    "means": "parse the prefix structure and emit each subtree in postorder"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/plate-tower/buffer/prep-stacks-queues-prefix-to-postfix/variants/room-extended.png",
+      "sha256": "5fde06eace5d103a5c31a6def6346c1e8ca85b2ba117b1cabc8f4e7a8f05fb46",
+      "bytes": 2724536,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/stacks-queues/prefix-to-postfix/extended.88efe23497cf.webp",
+      "optimizedSha256": "88efe23497cf7fc5b2bee0267da39878713394986c2e534547844e190424681a"
+    }
+  ]
+}

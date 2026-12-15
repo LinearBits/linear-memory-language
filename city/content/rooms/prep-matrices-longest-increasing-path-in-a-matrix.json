@@ -1,0 +1,53 @@
+{
+  "id": "prep-matrices-longest-increasing-path-in-a-matrix",
+  "setting": "partition-maze",
+  "kit": "big-head",
+  "settingLine": "Partition maze with the same length-four path shown from a second spatial angle.",
+  "anchor": {
+    "owner": null,
+    "beacon": "big-head",
+    "performer": null,
+    "action": "Follow increasing neighbors only and cache a solved cell length.",
+    "face": "Focused on the active worked-example state, with hands and gaze directed toward the next verified step."
+  },
+  "support": [],
+  "cast": [
+    "leo",
+    "ness"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "Rows are 9 9 4 / 6 6 8 / 2 1 1. The increasing route is 1(2,1),2(2,0),6(1,0),9(0,0).",
+  "modifiers": [],
+  "props": [],
+  "turn": "Known answers stop the walk.",
+  "oddity": "The final route and length stay fixed as the room framing expands.",
+  "tone": {
+    "register": "warm triumph",
+    "intensity": "medium",
+    "light": "Warm room light with the input, active state, and output legible at thumbnail scale.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(m·n)"
+  },
+  "trap": "Start a fresh walk from every cell and re-derive each path — exponential work for answers already notched on the plates.",
+  "probe": {
+    "room": "Partition maze with the same length-four path shown from a second spatial angle.",
+    "who": "Follow increasing neighbors only and cache a solved cell length.",
+    "impossible": "The final route and length stay fixed as the room framing expands.",
+    "means": "compute each cell’s longest increasing suffix once, then take the maximum"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-visual-cue",
+      "sourcePath": "art/rooms/problems/partition-maze/big-head/prep-matrices-longest-increasing-path-in-a-matrix/variants/room-visual-cue-example-fixed.png",
+      "sha256": "c360bfa8ba3b02f8812b09cd14b3302c596caa9b13aedb1b9d17798355726cbc",
+      "bytes": 2493159,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/matrices/longest-increasing-path-in-a-matrix/visual-cue.20b05f8e371c.webp",
+      "optimizedSha256": "20b05f8e371c08c071927818fd08552ae3dcf2b403070cf073f062800dedc423"
+    }
+  ]
+}

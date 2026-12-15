@@ -1,0 +1,70 @@
+{
+  "id": "prep-trees-binary-tree-zigzag-level-order-traversal",
+  "setting": "stairwell-landing",
+  "kit": "gigabyte",
+  "settingLine": "Painted stairwell with a five-node tree and three alternating traversal rows.",
+  "anchor": {
+    "owner": "gigabyte",
+    "beacon": null,
+    "performer": null,
+    "action": "Gigabyte reads level 0 forward, level 1 backward, and level 2 forward.",
+    "face": "Hunger-joy — mouth wide open in a grin, eyes crescent, belly forward, claws spread at the landing, weight sunk."
+  },
+  "support": [
+    {
+      "owner": null,
+      "beacon": null,
+      "performer": "ness",
+      "doing": "the depth-scale body on the landing below — full height, boot on the first step, palm on the rail, a flight above her head and one below her feet",
+      "face": "Measuring stillness — chin lifted, gaze running up the well, palm flat on the rail, mouth closed, feet square"
+    }
+  ],
+  "cast": [
+    "ness",
+    "ben"
+  ],
+  "witness": {
+    "human": "ben",
+    "doing": "one pace in on the side wall at the near edge, an empty tile tray under one arm",
+    "face": "Delighted disbelief — brows high, wide open grin, chest out, weight rocked back, both hands up toward the backwards ring"
+  },
+  "null_marker": null,
+  "data": "Tree [3,9,20,null,null,15,7]; zigzag order [[3],[20,9],[15,7]].",
+  "modifiers": [
+    {
+      "name": "reversal",
+      "where": "the second landing's finished tile row is turned about, every tile facing back the way it came, standing still"
+    }
+  ],
+  "props": [],
+  "turn": "Only the writing order flips.",
+  "oddity": "At every second landing the ring Gigabyte just set off runs backwards, and the tiles it carries arrive along the landing in reverse order.",
+  "tone": {
+    "register": "comic chaos",
+    "intensity": "theatrical",
+    "light": "hard mid-crash daylight bouncing off terrazzo, dust thrown up by the landing",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "Reverse the queue itself on alternate levels — that scrambles the next level's order; only the finished row is turned about.",
+  "probe": {
+    "room": "stairwell with tree 3 / 9,20 / 15,7 and alternating row arrows",
+    "who": "a teal lizard landing one ring per level down the well",
+    "impossible": "the middle-level ring running from 20 back to 9",
+    "means": "plain BFS level by level; write each level left-to-right or right-to-left by a flag flipped per level"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/stairwell-landing/gigabyte/prep-trees-binary-tree-zigzag-level-order-traversal/variants/room-extended.png",
+      "sha256": "4b2b2ca947427f4d9ef465b5c79cf604ef5e30b8900ad7d127d705cdde113145",
+      "bytes": 2687023,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/trees/prep-trees-binary-tree-zigzag-level-order-traversal/extended.aafc2dc0c128.webp",
+      "optimizedSha256": "aafc2dc0c128f8cbfac11a25d5e97dcf32f95b68ecadc6b7ac932fb7fb883cfe"
+    }
+  ]
+}

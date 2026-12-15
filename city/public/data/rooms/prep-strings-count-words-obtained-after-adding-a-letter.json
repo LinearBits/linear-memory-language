@@ -1,0 +1,60 @@
+{
+  "id": "prep-strings-count-words-obtained-after-adding-a-letter",
+  "setting": "key-cabinet",
+  "kit": "byte-switches",
+  "settingLine": "Slate-floored entry hall: start and target word racks flank a letter-switch panel above two tile paths.",
+  "anchor": {
+    "owner": null,
+    "beacon": "byte-switches",
+    "performer": "tya",
+    "action": "Tya pulls the K letter switch while two foreground tile paths show ACT + K becoming TACK and ACT + I becoming ACTI.",
+    "face": "Delighted focus: one hand on the K switch, eyes on the two completed transformations."
+  },
+  "support": [
+    {
+      "owner": "buffer",
+      "beacon": null,
+      "performer": null,
+      "doing": "Buffer rests beside the two exact tile equations and the output counter 2.",
+      "face": "Unbothered serenity: half-lidded, tiny smile, deliberate hands."
+    }
+  ],
+  "cast": [
+    "tya"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "Start words ANT, ACT, TACK and target words TACK, ACT, ACTI. ACT + K rearranges to TACK and ACT + I forms ACTI; ACT alone cannot be obtained after adding a letter. Exactly two targets qualify.",
+  "modifiers": [],
+  "props": [],
+  "turn": "Drop one letter, then lookup",
+  "oddity": "The two letter-tile paths assemble themselves into TACK and ACTI as Tya tests the switches.",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "medium",
+    "light": "Warm lamplight across the switch panel and two foreground word paths.",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(n·26)"
+  },
+  "trap": "Compare every target word letter by letter against every start word — the quadratic pairing the mask set makes unnecessary.",
+  "probe": {
+    "room": "the slate entry hall with start and target racks beside a letter-switch panel",
+    "who": "Tya pulling the K switch while Buffer guards two completed tile paths",
+    "impossible": "ACT and one extra letter rearranging themselves into each of the two valid targets",
+    "means": "OR each word's letters into a mask; for each target, XOR one letter off and look the mask up in the set"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/key-cabinet/byte-switches/prep-strings-count-words-obtained-after-adding-a-letter/variants/room-extended.png",
+      "sha256": "8e8f5c3eab6b3760ae6426c6bc6bce742a667b29d571cf1533974cadea309bf1",
+      "bytes": 2435168,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/strings/count-words-after-adding-letter/extended.dffd1d6f6707.webp",
+      "optimizedSha256": "dffd1d6f6707a5da79659d18bb950a103ae1ecc78c59bc785e10967be72c2cfc"
+    }
+  ]
+}

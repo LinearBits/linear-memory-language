@@ -1,0 +1,66 @@
+{
+  "id": "prep-strings-minimum-time-difference",
+  "setting": "pantry-run",
+  "kit": "buffer",
+  "settingLine": "Blue pantry with two clock crates for 23:59 and 00:00 beside one midnight-wrap arrow.",
+  "anchor": {
+    "owner": "buffer",
+    "beacon": null,
+    "performer": null,
+    "action": "Buffer checks the 23:59 and 00:00 crates as a curved arrow identifies the one-minute midnight gap.",
+    "face": "Unbothered serenity: lids half-lowered, tiny closed smile, head level between the two bins, deliberate hands, weight even."
+  },
+  "support": [],
+  "cast": [
+    "h"
+  ],
+  "witness": {
+    "human": "h",
+    "doing": "one pace in on the side wall, a spare dial in his hand, body turned to the runaway bin",
+    "face": "Measured double-take: brows up, mouth closed, head and chest turned to the runaway bin, chin lifted, one hand paused mid-gesture, weight back on the heels."
+  },
+  "null_marker": null,
+  "data": "Input [\"23:59\",\"00:00\"] has a circular wrap gap of 1 minute; no third example time is present.",
+  "modifiers": [
+    {
+      "name": "sorting",
+      "where": "the two time crates are compared after converting their labels to minutes"
+    }
+  ],
+  "props": [
+    {
+      "id": "adjacent-hands",
+      "where": "Buffer checks the two adjacent clock crates across midnight"
+    }
+  ],
+  "turn": "the clock wraps past midnight",
+  "oddity": "The 00:00 bin has slid the whole length of the run on its own to butt against the 23:59 bin beside Buffer's hands.",
+  "tone": {
+    "register": "hushed wonder",
+    "intensity": "theatrical",
+    "light": "cool dim pantry, the dials' pale faces the single primary source, slow still air",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(n log n)"
+  },
+  "trap": "compare every pair of times — sort once, and only neighbours plus the wrap can be closest",
+  "probe": {
+    "room": "the blue pantry with only two clock crates, 23:59 and 00:00",
+    "who": "Buffer checking the midnight wrap while H watches",
+    "impossible": "a one-minute arrow curving across midnight between the two crates",
+    "means": "convert to minutes, sort, take the smallest adjacent gap, and the wrap gap 1440 minus last plus first"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/pantry-run/buffer/prep-strings-minimum-time-difference/variants/room-extended.png",
+      "sha256": "74733a2b6c8c0b1251b6b11e2ecbb17278c0f6cd337d8a00c2d56c0e5a2aa6f1",
+      "bytes": 2160481,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/strings/minimum-time-difference/extended.c63c08974978.webp",
+      "optimizedSha256": "c63c089749787ce88841971f0b768dcbe60a1ac084cc5fd707da0fff540ca49f"
+    }
+  ]
+}

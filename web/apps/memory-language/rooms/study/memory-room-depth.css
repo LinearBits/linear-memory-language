@@ -1,0 +1,755 @@
+/*
+ * The depth ladder — Notice → Ask → Rule → Build.
+ *
+ * Each rung borrows a sign lane so the colour means what it already means on
+ * the plate: the twist lane for the impossible detail, the trap lane for what
+ * the room rules out, the turn lane for the rule, the data lane for the build.
+ * The stepper's rail fills as the learner goes deeper.
+ */
+
+.mroom-depth {
+  --mroom-depth-gap: 0.6rem;
+  container: mroom-depth / inline-size;
+  display: grid;
+  gap: var(--mroom-depth-gap);
+  min-width: 0;
+  color: var(--mroom-ink);
+}
+
+.mroom-depth [data-rung='notice'],
+.mroom-depth__panel[data-rung='notice'] {
+  --mroom-depth-lane: var(--mroom-lane-twist);
+  --mroom-depth-ink: var(--mroom-lane-twist-ink);
+  --mroom-depth-soft: var(--mroom-lane-twist-soft);
+}
+
+.mroom-depth [data-rung='ask'],
+.mroom-depth__panel[data-rung='ask'] {
+  --mroom-depth-lane: var(--mroom-lane-trap);
+  --mroom-depth-ink: var(--mroom-lane-trap-ink);
+  --mroom-depth-soft: var(--mroom-lane-trap-soft);
+}
+
+.mroom-depth [data-rung='rule'],
+.mroom-depth__panel[data-rung='rule'] {
+  --mroom-depth-lane: var(--mroom-lane-turn);
+  --mroom-depth-ink: var(--mroom-lane-turn-ink);
+  --mroom-depth-soft: var(--mroom-lane-turn-soft);
+}
+
+.mroom-depth [data-rung='build'],
+.mroom-depth__panel[data-rung='build'] {
+  --mroom-depth-lane: var(--mroom-lane-data);
+  --mroom-depth-ink: var(--mroom-lane-data-ink);
+  --mroom-depth-soft: var(--mroom-lane-data-soft);
+}
+
+.mroom-depth__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.mroom-depth__steps {
+  position: relative;
+  display: grid;
+  flex: 1 1 auto;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 0.3rem;
+  min-width: 0;
+  padding: 0.22rem;
+  border: 1px solid var(--mroom-edge);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--mroom-surface-2) 70%, transparent);
+}
+
+.mroom-depth__step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.32rem;
+  min-width: 0;
+  min-height: 1.95rem;
+  padding: 0.2rem 0.55rem 0.2rem 0.25rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--mroom-ink-2);
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 160ms var(--mroom-ease),
+    color 160ms var(--mroom-ease),
+    border-color 160ms var(--mroom-ease);
+}
+
+.mroom-depth__step svg {
+  flex: none;
+  width: 0.85rem;
+  height: 0.85rem;
+  color: var(--mroom-depth-ink);
+}
+
+.mroom-depth__step-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mroom-depth__step-index {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.3rem;
+  height: 1.3rem;
+  border-radius: 999px;
+  background: var(--mroom-depth-soft);
+  color: var(--mroom-depth-ink);
+  font-size: 0.66rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+.mroom-depth__step:hover {
+  background: color-mix(in srgb, var(--mroom-depth-lane) 9%, transparent);
+  color: var(--mroom-ink);
+}
+
+.mroom-depth__step[data-passed='true'] .mroom-depth__step-index {
+  background: color-mix(in srgb, var(--mroom-depth-lane) 34%, transparent);
+}
+
+.mroom-depth__step[aria-selected='true'] {
+  border-color: color-mix(in srgb, var(--mroom-depth-lane) 55%, transparent);
+  background: var(--mroom-depth-soft);
+  color: var(--mroom-ink);
+  box-shadow: 0 2px 10px -4px color-mix(in srgb, var(--mroom-depth-lane) 60%, transparent);
+}
+
+.mroom-depth__step[aria-selected='true'] .mroom-depth__step-index {
+  background: var(--mroom-depth-lane);
+  color: var(--mroom-plate-ground);
+}
+
+.mroom-depth__step:focus-visible,
+.mroom-depth__practice:focus-visible,
+.mroom-depth__deeper:focus-visible,
+.mroom-depth__reveal:focus-visible,
+.mroom-depth__build-head:focus-visible,
+.mroom-depth__jump:focus-visible,
+.mroom-depth__solution:focus-visible {
+  outline: 2px solid var(--mroom-accent);
+  outline-offset: 2px;
+}
+
+.mroom-depth__practice {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 1.95rem;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--mroom-edge);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--mroom-ink-2);
+  font: inherit;
+  font-size: 0.74rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.mroom-depth__practice svg {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.mroom-depth__practice[aria-pressed='true'] {
+  border-color: color-mix(in srgb, var(--mroom-accent) 55%, transparent);
+  background: var(--mroom-accent-soft);
+  color: var(--mroom-accent-ink);
+}
+
+.mroom-depth__panel {
+  display: grid;
+  gap: 0.7rem;
+  min-width: 0;
+  padding: 0.85rem 0.95rem 0.8rem;
+  border: 1px solid color-mix(in srgb, var(--mroom-depth-lane) 30%, var(--mroom-edge));
+  border-left: 3px solid var(--mroom-depth-lane);
+  border-radius: 0.75rem;
+  background:
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--mroom-depth-lane) 7%, transparent),
+      transparent 55%
+    ),
+    color-mix(in srgb, var(--mroom-surface) 60%, transparent);
+  animation: mroom-depth-in 220ms var(--mroom-ease);
+}
+
+@keyframes mroom-depth-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+.mroom-depth__rung {
+  display: grid;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.mroom-depth__eyebrow {
+  margin: 0;
+  color: var(--mroom-depth-ink);
+  font-size: 0.66rem;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.mroom-depth__question {
+  margin: 0;
+  color: var(--mroom-ink);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.mroom-depth__answer {
+  margin: 0;
+  color: var(--mroom-ink);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.mroom-depth__detail,
+.mroom-depth__lang {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.5rem;
+  margin: 0;
+  color: var(--mroom-ink-2);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.mroom-depth__lang svg {
+  width: 0.8rem;
+  height: 0.8rem;
+  flex: none;
+}
+
+.mroom-depth__lang button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--mroom-accent-ink);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.mroom-depth__lang button:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.mroom-depth__lang button:focus-visible {
+  outline: 2px solid var(--mroom-accent);
+  outline-offset: 2px;
+}
+
+.mroom-depth__why {
+  margin: 0;
+  color: var(--mroom-ink-2);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.mroom-depth__detail {
+  padding-left: 0.6rem;
+  border-left: 2px solid var(--mroom-edge);
+}
+
+.mroom-depth__reveal {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 0.35rem;
+  padding: 0.35rem 0.7rem;
+  border: 1px dashed color-mix(in srgb, var(--mroom-depth-lane) 55%, var(--mroom-edge));
+  border-radius: 0.55rem;
+  background: transparent;
+  color: var(--mroom-depth-ink);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mroom-depth__reveal svg {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.mroom-depth__reveal:hover {
+  border-style: solid;
+  background: var(--mroom-depth-soft);
+}
+
+.mroom-depth__deeper {
+  display: flex;
+  align-items: center;
+  justify-self: stretch;
+  gap: 0.45rem;
+  margin-top: 0.1rem;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--mroom-edge);
+  border-radius: 0.6rem;
+  background: color-mix(in srgb, var(--mroom-surface-2) 60%, transparent);
+  color: var(--mroom-ink);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 650;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 160ms var(--mroom-ease),
+    transform 160ms var(--mroom-ease);
+}
+
+.mroom-depth__deeper span {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--mroom-ink-3);
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mroom-depth__deeper svg {
+  flex: none;
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+.mroom-depth__deeper:hover {
+  border-color: color-mix(in srgb, var(--mroom-accent) 45%, transparent);
+  transform: translateX(2px);
+}
+
+.mroom-depth__build {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: none;
+}
+
+.mroom-depth__build-step {
+  position: relative;
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+  padding: 0.5rem 0.6rem 0.55rem;
+  border: 1px solid var(--mroom-edge);
+  border-radius: 0.65rem;
+  background: color-mix(in srgb, var(--mroom-surface) 45%, transparent);
+}
+
+/* The thread between steps: the build is one program, not a list of tips. */
+.mroom-depth__build-step + .mroom-depth__build-step::before {
+  content: '';
+  position: absolute;
+  top: calc(-0.45rem - 1px);
+  left: 1.25rem;
+  width: 2px;
+  height: 0.45rem;
+  background: color-mix(in srgb, var(--mroom-lane-data) 45%, transparent);
+}
+
+.mroom-depth__build-step[data-pinned='true'] {
+  border-color: color-mix(in srgb, var(--mroom-pin) 60%, transparent);
+  background: color-mix(in srgb, var(--mroom-pin) 10%, transparent);
+}
+
+.mroom-depth__build-head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 0.55rem;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mroom-depth__build-head:disabled {
+  cursor: default;
+}
+
+.mroom-depth__build-index {
+  display: grid;
+  place-items: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  margin-top: 0.05rem;
+  border-radius: 0.4rem;
+  background: var(--mroom-lane-data-soft);
+  color: var(--mroom-lane-data-ink);
+  font-size: 0.7rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+.mroom-depth__build-copy {
+  display: grid;
+  gap: 0.12rem;
+  min-width: 0;
+}
+
+.mroom-depth__build-copy strong {
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.mroom-depth__build-copy > span {
+  color: var(--mroom-ink-2);
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.mroom-depth__build-copy em {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.05rem;
+  height: 1.05rem;
+  margin-right: 0.35rem;
+  padding: 0 0.2rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--mroom-accent) 22%, transparent);
+  color: var(--mroom-accent-ink);
+  font-size: 0.62rem;
+  font-style: normal;
+  font-weight: 750;
+  vertical-align: 0.06em;
+}
+
+.mroom-depth__build-head:not(:disabled):hover strong {
+  color: var(--mroom-accent-ink);
+}
+
+.mroom-depth__build-code {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+  margin-left: 1.9rem;
+}
+
+.mroom-depth__build-code p {
+  margin: 0;
+  color: var(--mroom-ink-2);
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.mroom-depth pre {
+  max-height: 11rem;
+  margin: 0;
+  padding: 0.45rem 0.6rem;
+  overflow: auto;
+  border: 1px solid var(--mroom-edge);
+  border-radius: 0.5rem;
+  background: color-mix(in srgb, var(--mroom-surface-2) 88%, transparent);
+  color: var(--mroom-ink);
+  font-family: var(--mroom-mono);
+  font-size: 0.74rem;
+  line-height: 1.5;
+  tab-size: 2;
+  scrollbar-width: thin;
+}
+
+.mroom-depth__jump,
+.mroom-depth__solution {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 0.3rem;
+  padding: 0.15rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--mroom-accent-ink);
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.mroom-depth__jump svg,
+.mroom-depth__solution svg {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.mroom-depth__jump:hover,
+.mroom-depth__solution:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.mroom-depth__checks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 0.45rem;
+}
+
+.mroom-depth__check {
+  display: grid;
+  align-content: start;
+  gap: 0.25rem;
+  min-width: 0;
+  padding: 0.5rem 0.6rem;
+  border-radius: 0.6rem;
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.mroom-depth__check[data-tone='trap'] {
+  border: 1px solid color-mix(in srgb, var(--mroom-lane-trap) 40%, transparent);
+  background: var(--mroom-lane-trap-soft);
+}
+
+.mroom-depth__check[data-tone='cost'] {
+  border: 1px solid color-mix(in srgb, var(--mroom-lane-room) 40%, transparent);
+  background: var(--mroom-lane-room-soft);
+}
+
+.mroom-depth__check > p {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin: 0;
+  font-size: 0.64rem;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.mroom-depth__check[data-tone='trap'] > p {
+  color: var(--mroom-lane-trap-ink);
+}
+
+.mroom-depth__check[data-tone='cost'] > p {
+  color: var(--mroom-lane-room-ink);
+}
+
+.mroom-depth__check > p svg {
+  width: 0.8rem;
+  height: 0.8rem;
+}
+
+.mroom-depth__check > div {
+  display: grid;
+  gap: 0.35rem;
+  color: var(--mroom-ink);
+}
+
+.mroom-depth__note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  margin: 0;
+  color: var(--mroom-ink-2);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.mroom-depth__note svg {
+  flex: none;
+  width: 0.95rem;
+  height: 0.95rem;
+  margin-top: 0.12rem;
+}
+
+/* Under a compact plate the ladder is a strip: the bar is the whole thing
+   until a rung opens, and the open rung scrolls instead of growing the dialog
+   past the viewport. */
+.mroom-depth[data-layout='strip'] {
+  --mroom-depth-gap: 0.45rem;
+}
+
+.mroom-depth[data-layout='strip'] .mroom-depth__panel {
+  max-height: min(19rem, 38dvh);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+/* A console face or a narrow rail: the label carries the rung, the icon goes. */
+@container mroom-depth (max-width: 34rem) {
+  .mroom-depth__step svg {
+    display: none;
+  }
+
+  .mroom-depth__step {
+    padding-right: 0.45rem;
+  }
+}
+
+/* A phone: numbers and the practice icon only; the open rung names itself. */
+@container mroom-depth (max-width: 24rem) {
+  .mroom-depth__step-label,
+  .mroom-depth__practice-label {
+    display: none;
+  }
+
+  .mroom-depth__step {
+    padding-right: 0.25rem;
+  }
+
+  .mroom-depth__practice {
+    padding-inline: 0.5rem;
+  }
+}
+
+/* A narrow column (the dialog's story rail): the rungs stand as a vertical
+   stepper on a thread, each with its hint, and the open rung reads below.
+   Selectors carry the layout so they outrank the container queries that
+   would otherwise fold the labels away at this width. */
+.mroom-depth[data-layout='rail'] {
+  --mroom-depth-gap: 0.55rem;
+}
+
+.mroom-depth[data-layout='rail'] .mroom-depth__bar {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.45rem;
+}
+
+.mroom-depth[data-layout='rail'] .mroom-depth__steps {
+  grid-auto-columns: auto;
+  grid-auto-flow: row;
+  gap: 0.12rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.mroom-depth[data-layout='rail'] .mroom-depth__steps::before {
+  content: '';
+  position: absolute;
+  top: 1.1rem;
+  bottom: 1.1rem;
+  left: calc(0.4rem + 0.725rem - 1px);
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(
+    180deg,
+    var(--mroom-lane-twist),
+    var(--mroom-lane-trap),
+    var(--mroom-lane-turn),
+    var(--mroom-lane-data)
+  );
+  opacity: 0.38;
+}
+
+.mroom-depth[data-layout='rail'] .mroom-depth__step {
+  display: grid;
+  grid-template-areas:
+    'index label'
+    'index hint';
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  justify-content: stretch;
+  column-gap: 0.6rem;
+  row-gap: 0.06rem;
+  min-height: 2.65rem;
+  padding: 0.38rem 0.55rem 0.38rem 0.4rem;
+  border-radius: 0.7rem;
+  text-align: start;
+  white-space: normal;
+}
+
+.mroom-depth[data-layout='rail'] .mroom-depth__step svg {
+  display: none;
+}
+
+.mroom-depth[data-layout='rail'] .mroom-depth__step-index {
+  position: relative;
+  z-index: 1;
+  grid-area: index;
+  width: 1.45rem;
+  height: 1.45rem;
+  box-shadow: 0 0 0 3px var(--memory-room-shell-surface, var(--mroom-surface));
+}
+
+.mroom-depth[data-layout='rail'] .mroom-depth__step-label {
+  display: block;
+  grid-area: label;
+  color: var(--mroom-ink);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.mroom-depth[data-layout='rail'] .mroom-depth__step-hint {
+  grid-area: hint;
+  overflow: hidden;
+  color: var(--mroom-ink-3);
+  font-size: 0.68rem;
+  font-weight: 500;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mroom-depth[data-layout='rail'] .mroom-depth__step[aria-selected='true'] {
+  box-shadow:
+    inset 3px 0 0 var(--mroom-depth-lane),
+    0 6px 18px -10px color-mix(in srgb, var(--mroom-depth-lane) 70%, transparent);
+}
+
+.mroom-depth[data-layout='rail'] .mroom-depth__practice {
+  align-self: flex-start;
+  min-height: 1.75rem;
+  font-size: 0.7rem;
+}
+
+.mroom-depth[data-layout='rail'] .mroom-depth__practice-label {
+  display: inline;
+}
+
+.mroom-depth[data-layout='rail'] .mroom-depth__panel {
+  gap: 0.55rem;
+  padding: 0.7rem 0.75rem 0.65rem;
+}
+
+.mroom-depth[data-layout='rail'] .mroom-depth__question {
+  font-size: 0.86rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mroom-depth__panel {
+    animation: none;
+  }
+
+  .mroom-depth__deeper:hover {
+    transform: none;
+  }
+}

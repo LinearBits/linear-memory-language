@@ -1,0 +1,77 @@
+{
+  "id": "imp-85-valid-palindrome-iii",
+  "setting": "compositor-bench",
+  "kit": "big-head",
+  "settingLine": "A seaside compositor's bench: one long tile rail with an under-shelf of pebble jars, salt-bleached walls.",
+  "anchor": {
+    "owner": null,
+    "beacon": "big-head",
+    "performer": "ness",
+    "action": "Bottom-up body — face/head and chest about 50% canonical scale, waist-to-sole lower body exactly three times waist-to-crown upper part and visibly dominant; points at the seven-letter rail and the four pairing arcs over the selected palindrome.",
+    "face": "Calm upward build: brows level, mouth closed, gaze on the next state; weight grounded through one foot at the base or earlier state."
+  },
+  "support": [
+    {
+      "owner": "buffer",
+      "beacon": null,
+      "performer": null,
+      "doing": "At the rail's far end, lifting his end tile and holding it up toward the other tortoise",
+      "face": "Unbothered serenity — half-lidded, tiny smile, deliberate hands, the tile held perfectly straight"
+    },
+    {
+      "owner": "buffer",
+      "beacon": null,
+      "performer": null,
+      "doing": "At the rail's near end, lifting the matching end tile and holding it up along the rail",
+      "face": "Unbothered serenity — half-lidded, tiny smile, deliberate hands, the tile held perfectly straight"
+    }
+  ],
+  "cast": [
+    "ness"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "Seven source tiles read a b c d e c a; crossing out b and e leaves a c d c a, a palindrome of length 5, so 2 deletions meet k = 2.",
+  "modifiers": [],
+  "props": [],
+  "turn": "Keep the longest palindromic subsequence",
+  "oddity": "The two crossed-out tiles B and E dim while the remaining A C D C A tiles link themselves into mirrored pairs across the D.",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "medium",
+    "light": "One lamp pool over the rail's middle, both ends of the bench fading into cool dark, still air",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(n²)"
+  },
+  "trap": "Try every set of up to k deletions and palindrome-test each result, instead of measuring what may be kept.",
+  "probe": {
+    "room": "the salt-bleached compositor's bench, tile rail over a shelf of pebble jars",
+    "who": "the bottom-up performer with a 50%-scale face/chest over a visibly dominant 3:1 waist-down body; a big-headed teen detective with a finger on an earlier jar, two tortoises holding up the end tiles",
+    "impossible": "B and E darkening under red deletion strokes while A C D C A pair into a palindrome",
+    "means": "the longest palindromic subsequence has length 5, so n - LPS = 7 - 5 = 2 <= k"
+  },
+  "images": [
+    {
+      "role": "parent",
+      "roomId": "problem",
+      "sourcePath": "art/rooms/problems/compositor-bench/big-head/imp-85-valid-palindrome-iii/room.png",
+      "sha256": "668e11a4278a168a88c06ba86501263cf5eb9361ed5710198776d9b5d1a5523b",
+      "bytes": 1486469,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/dynamic-programming/valid-palindrome-iii.2a0ea10babfb.webp",
+      "optimizedSha256": "2a0ea10babfbaaf0d70c2a830abf334af68f2527c752a42958bff29b1639aae3"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/compositor-bench/big-head/imp-85-valid-palindrome-iii/variants/room-extended.png",
+      "sha256": "b8dd3fa78c4633040e957b8632788ea8e4ee62b27766208ddaff04a931e20002",
+      "bytes": 1454320,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/dynamic-programming/valid-palindrome-iii/extended.0e1b7925642f.webp",
+      "optimizedSha256": "0e1b7925642f88302960d8ed402d49830eac5671bfd3cecc111a125016746e1c"
+    }
+  ]
+}

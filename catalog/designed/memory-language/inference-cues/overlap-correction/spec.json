@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "path": "web/content/big-o-city-release/grammar.md",
+    "version": "v2.19",
+    "sha256": "98d050be090ad0cb430671aa100a657a7425636f47c3bfc2deeb3dc5fbd300d2"
+  },
+  "id": "overlap-correction",
+  "name": "Overlap correction",
+  "meaning": "subtracting the shared intersection once when combining two totals",
+  "observation": "Leo lifts one edge of each of two translucent cloth rectangles over a plain tabletop. Their offset overlap forms a clearly doubled central patch, while each cloth has a separate single-layer end and all four outer edges remain visible.",
+  "inference": "the shared middle belongs to both coverings and would enter both totals; remove one count of that overlap to count the union once.",
+  "hops": 2,
+  "code": "count(A union B) = count(A) + count(B) - count(A intersection B), for finite sets or a compatible additive measure.",
+  "when": "The reference uses two-set inclusion-exclusion or removes double-counted overlap from compatible quantities. Authoring limits: The two separate extents and their shared part must be visible through real layered material, not color alone. This is not geometric area unless the reference counts area, nor the complete formula for three or more sets. Do not replace the booking-board interval beacon when that independently fires; this cue supports its arithmetic only when the actual code subtracts overlap.",
+  "guard": "Both cloths' separate extents and crossing edges reveal a shared double-layer patch; two disjoint coverings require no correction.",
+  "budget": "One existing human; the two overlapping cloths form one comparison DATA group on existing furniture. No separate Venn diagram, labels or counting board.",
+  "prompt": "handcrafted 1:12 miniature diorama stop-motion still, 4:3, deep focus, warm worktable, one soft light. Canonical Leo, huge round glasses, olive jacket and oversized boots, holds up a near corner of each of TWO translucent woven cloth rectangles lying offset across one plain table. Show a broad central DOUBLE-LAYER patch with both physical fabric edges crossing it, plus a broad SINGLE-LAYER end on each side. Mesh and thickness make the overlap clear even without color; all outer boundaries stay visible. Leo bends toward the doubled patch, brows lifted, lips closed in a slight smile, shoulders forward, one cloth corner in each hand. No printed sets, diagram circles, numbers, arrows, extra cloths or people.",
+  "question": "Which part would be counted twice if you simply added both cloth totals?",
+  "hint": "Follow each separate cloth through the middle and compare the number of layers there.",
+  "nearMiss": "Adding two disjoint groups without adjustment",
+  "nearMissRequires": "no shared members or covered region; the central patch visibly belongs to both cloth extents",
+  "family": "inference",
+  "path": "memory-language/inference-cues/overlap-correction",
+  "spec": "memory-language/inference-cues/overlap-correction/spec.json",
+  "promptPath": "memory-language/inference-cues/overlap-correction/prompt.md",
+  "sheet": "memory-language/inference-cues/overlap-correction/sheet.png",
+  "artKey": "inference/overlap-correction",
+  "characterReferences": [
+    "memory-language/characters/leo/sheet.png"
+  ]
+}

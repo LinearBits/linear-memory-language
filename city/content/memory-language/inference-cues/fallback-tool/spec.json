@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "path": "content/memory-language/grammar.md",
+    "version": "v2.16",
+    "sha256": "387aca6ffc1abbacc37c624897de1053319be5142f8098de16762f4dbee7b79d"
+  },
+  "id": "fallback-tool",
+  "name": "Fallback tool",
+  "meaning": "switching to an available alternative when the preferred operation fails",
+  "observation": "Leo finishes mixing batter with a fork while a visibly broken whisk lies beside the same bowl. The whisk's detached wires cannot stir, while the fork is immersed in the batter and leaves the active mixing furrow.",
+  "inference": "the preferred tool cannot complete the job; the working alternative continues the same required task.",
+  "hops": 2,
+  "code": "Attempt the primary operation; on the documented recoverable failure, run the compatible fallback. Propagate failures outside that fallback contract.",
+  "when": "The reference explicitly provides an alternate implementation, resource or recovery path that still satisfies the task after a defined primary failure. Authoring limits: Show a failed primary and a functioning substitute on the same job. A retry uses the original operation; an unrelated second task is not fallback. No promise of equal speed, quality or side-effect safety follows unless the reference provides it; account for partial primary effects before retrying or switching.",
+  "guard": "A visibly broken primary tool lies unused while a different working tool continues the same task; another attempt with the broken tool fails.",
+  "budget": "One existing human; failed and active tools plus the bowl are one relationship DATA group on existing furniture. No extra helper human.",
+  "prompt": "Handcrafted 1:12 miniature diorama stop-motion still, 4:3, deep focus, warm kitchen workshop, one soft light. Canonical Leo, eight-year-old with huge round glasses, olive jacket and oversized boots, uses an ordinary fork to stir thick batter in one bowl. A broken whisk lies immediately beside the SAME bowl: its detached bent wire head sits visibly separate from its useless handle. The working fork is immersed, pulling one clear mixing furrow through the batter. Leo has level brows, relaxed lids, a small closed smile, head lowered to the useful fork, shoulders unbunched and weight leaning steadily into the substitute tool. The tiny successful fork beside the grand failed whisk makes the joke. No second bowl, working replacement whisk, arrows, labels or extra people.",
+  "question": "How can the job continue after the whisk breaks?",
+  "hint": "Find the failed preferred tool and the different tool now doing its actual work.",
+  "nearMiss": "Retrying the same failed primary operation unchanged",
+  "nearMissRequires": "another attempt with the original tool; the broken whisk remains unused while a different functioning tool takes over",
+  "family": "inference",
+  "path": "memory-language/inference-cues/fallback-tool",
+  "spec": "memory-language/inference-cues/fallback-tool/spec.json",
+  "promptPath": "memory-language/inference-cues/fallback-tool/prompt.md",
+  "sheet": "memory-language/inference-cues/fallback-tool/sheet.png",
+  "artKey": "inference/fallback-tool",
+  "characterReferences": [
+    "memory-language/characters/leo/sheet.png"
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "id": "prep-math-power-x-of-y",
+  "setting": "pantry-run",
+  "kit": "byte-switches",
+  "settingLine": "A brass-and-wood powers workshop has one large exponentiation board.",
+  "anchor": {
+    "owner": null,
+    "beacon": "byte-switches",
+    "performer": "ness",
+    "action": "A learner points between the selected squared-power blocks.",
+    "face": "doubting lean: chin tucked, one eye narrowed to a slit, mouth pulled to one side, head turned to the swelling jug"
+  },
+  "support": [
+    {
+      "owner": null,
+      "beacon": "chalk-pair",
+      "performer": "leo",
+      "doing": "at the chalkboard beside the bench: a 3 tile, chalk arrow, a 9 tile — the squaring each flip pays for",
+      "face": "transformation wonder: eyes and mouth round, brows high, chalk held mid-air, weight up on the toes"
+    }
+  ],
+  "cast": [
+    "ness",
+    "leo"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "base=2, exp=10, 2¹⁰=1024, 2²×2⁸=4×256.",
+  "modifiers": [
+    {
+      "name": "running total",
+      "where": "the graduated jug in her free hand, its fill climbing one step on every flip that lands"
+    }
+  ],
+  "props": [],
+  "turn": "bits pick which squares multiply",
+  "oddity": "Each toggle she drops squares the jug in her other hand — the fill leaping to its own height times itself, the glass unchanged.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "medium",
+    "light": "warm low wash from a cellar lamp over the bench, damp air, even fill along the bins",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(log exp)"
+  },
+  "trap": "Multiply the base by itself once per unit of the exponent — the linear loop the halving replaces.",
+  "probe": {
+    "room": "the powers workshop with two selected power blocks",
+    "who": "a teen detective flipping the lowest toggle, jug in her free hand, a boy chalking 3 into 9 beside her (Ness and Leo)",
+    "impossible": "the selected squared powers joining into the exact exponent result",
+    "means": "while exp: if exp is odd multiply the result by base; square the base; shift the exponent right"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/pantry-run/byte-switches/prep-math-power-x-of-y/variants/room-extended.png",
+      "sha256": "c0fcd535a7955425611dd8a53d583ba06edcb8ecdc63ee83eb37a8783b51ea39",
+      "bytes": 2696205,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/math/power-x-y/extended.4c8f057b6ae6.webp",
+      "optimizedSha256": "4c8f057b6ae6cec23f9481f1fa77980193d7b86ae6430d6f47209a2785764f05"
+    }
+  ]
+}

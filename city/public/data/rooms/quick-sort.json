@@ -1,0 +1,68 @@
+{
+  "id": "quick-sort",
+  "setting": "pantry-run",
+  "kit": "minions",
+  "settingLine": "A deep walkable honey-pine pantry with a front-facing two-rail sorting table: seven numbered jars on the raised rear input rail, seven numbered blocks on the lower front ACTION rail, a clear aisle, receding shelves, and a far wall.",
+  "anchor": {
+    "owner": null,
+    "beacon": "minions",
+    "performer": "prof-quest",
+    "action": "Quest opens both palms as the tail pivot 7 crashes into its fixed slot after the first in-place Lomuto partition; two half-size matching Quests begin the separate left and right subranges.",
+    "face": "Astonished focus: eyes on the crashing gold 7, mouth open, palms spread and knees braced."
+  },
+  "support": [
+    {
+      "owner": null,
+      "beacon": "long-arms",
+      "performer": "bruno",
+      "doing": "Bruno stands behind the shared table with both long arms stretched horizontally across the full rear input rail, one hand at each outer end; the span marks read and write work on the same array.",
+      "face": "Strained concentration: shoulders squared, eyes on the pivot, both hands gripping the ends of the input rail."
+    }
+  ],
+  "cast": [
+    "prof-quest",
+    "bruno",
+    "dex",
+    "tya"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "The shared table has exactly two seven-position time records of one array. Raised rear input jars, left to right: [5,2,8,1,9,3,7], untouched and visually identified by position. Lower front rail with brass ACTION plate: [5,2,1,3,7,8,9], the state immediately after the first Lomuto partition around tail pivot 7. Only the gold 7 at index 4 is fixed; the left subrange [5,2,1,3] remains unsorted, while [8,9] lies to the right. The final [1,2,3,5,7,8,9] is a later result and is not pictured. Dex and Tya stand grounded behind the table at visibly different heights without numbers on their bodies.",
+  "modifiers": [
+    {
+      "name": "partitioning",
+      "where": "gold 7 slams into front ACTION slot 5 (zero-based index 4) between two upright divider posts; four smaller values remain left and two larger values right"
+    }
+  ],
+  "props": [],
+  "turn": "pivot crashes; sides recurse separately",
+  "oddity": "A bright gold impact burst locks 7 into the front rail between two divider posts as two half-size Quests run toward the still-unfinished subranges; no other values are declared sorted.",
+  "tone": {
+    "register": "comic chaos",
+    "intensity": "theatrical",
+    "light": "warm hanging-lamp light catches the pivot burst and wood dust while the long pantry shelves and far wall remain legible",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(n²) worst; O(n log n) average"
+  },
+  "trap": "Near-right boarded door ajar with Destiny peeking from behind it; two blank trays in the recess suggest the wrong approach of copying values into two new lists and concatenating them, which loses the in-place write-index partition.",
+  "probe": {
+    "room": "the deep honey-pine pantry with the shared rear input and front ACTION sorting table",
+    "who": "Quest holds open palms beside two floor-size copies; Bruno stretches both arms across the upper row; Dex and Tya stand at different heights behind the table",
+    "impossible": "the pivot 7 crashes into a gold slot between two dividers while Quest has two smaller working copies",
+    "means": "partition the one array around tail pivot 7 into [5,2,1,3,7,8,9], then recurse on the two unfinished sides"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-visual-cue",
+      "sourcePath": "art/rooms/problems/pantry-run/minions/quick-sort/variants/room-audit-scene-texture-v1.png",
+      "sha256": "4575e1dc42da8d0fd551a3951d7e3199f6e328b4690e95a9e416b9904606c409",
+      "bytes": 2279854,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/sorting/quick-sort/visual-cue.abe2838d8a64.webp",
+      "optimizedSha256": "abe2838d8a64eeeb13818dbb5390bf051a8dc2813b09b2dc96c12a9641e2f736"
+    }
+  ]
+}

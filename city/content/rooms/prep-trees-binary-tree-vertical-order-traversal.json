@@ -1,0 +1,65 @@
+{
+  "id": "prep-trees-binary-tree-vertical-order-traversal",
+  "setting": "stairwell-landing",
+  "kit": "gigabyte",
+  "settingLine": "Glass-roofed atrium stairwell with a five-node tree and four exact vertical column groups.",
+  "anchor": {
+    "owner": "gigabyte",
+    "beacon": null,
+    "performer": null,
+    "action": "Gigabyte visits nodes by level while the cabinet groups columns -1,0,1,2.",
+    "face": "Hunger-joy — mouth wide open in a grin, eyes crescent, belly forward, claws spread at the landing, weight sunk."
+  },
+  "support": [
+    {
+      "owner": null,
+      "beacon": null,
+      "performer": "bruno",
+      "doing": "the depth-scale body on the lowest landing — full height, boot on the first step, palm on the rail, a flight above his head and one under his feet",
+      "face": "Measuring stillness — chin lifted, gaze running up the well, palm flat on the rail, mouth closed, feet square"
+    }
+  ],
+  "cast": [
+    "bruno",
+    "tya"
+  ],
+  "witness": {
+    "human": "tya",
+    "doing": "mid-depth beside the key cabinet, one hand flat on the landing rail",
+    "face": "Quick shock — chin snapped sideways, brows high, lips parted, one palm flat on the rail, eyes on the hanging stacks"
+  },
+  "null_marker": null,
+  "data": "Tree [3,9,20,null,null,15,7]; vertical order [[9],[3,15],[20],[7]].",
+  "modifiers": [],
+  "props": [],
+  "turn": "Columns, not levels, group them.",
+  "oddity": "Each ring Gigabyte sets off sends the landings' niche tiles sliding off into three vertical stacks that hang in the open well.",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "subtle",
+    "light": "pale even light falling down the glass roof, the air still, one long shadow across the treads",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "Collect every node and sort by column then row afterwards — the level walk already delivers each column top-down, left-right.",
+  "probe": {
+    "room": "atrium stairwell with tree 3 / 9,20 / 15,7",
+    "who": "a teal lizard landing rings down the well, level by level",
+    "impossible": "the node 15 joining root 3 in the same vertical column",
+    "means": "BFS with a column carried per node — left is column minus one, right plus one; read the columns in order"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/stairwell-landing/gigabyte/prep-trees-binary-tree-vertical-order-traversal/variants/room-extended.png",
+      "sha256": "4fc0c312f188889ff052bbd47f5d75ccf62788880f0ff6802f76c2892e4e189d",
+      "bytes": 2713783,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/trees/prep-trees-binary-tree-vertical-order-traversal/extended.f4bfb579be6b.webp",
+      "optimizedSha256": "f4bfb579be6b6564932492c8ee5d6b1ae595fb012c972b5e1124c812d124259c"
+    }
+  ]
+}

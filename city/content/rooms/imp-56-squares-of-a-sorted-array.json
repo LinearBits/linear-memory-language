@@ -1,0 +1,77 @@
+{
+  "id": "imp-56-squares-of-a-sorted-array",
+  "setting": "pantry-run",
+  "kit": "long-arms",
+  "settingLine": "A pantry bin run of stones with a second empty output bench along the opposite wall, filled from its far end.",
+  "anchor": {
+    "owner": null,
+    "beacon": "long-arms",
+    "performer": "tya",
+    "action": "Tya compares the two input ends while H places the larger square into the rightmost empty output seat.",
+    "face": "Stretched concentration: brows raised, lips pressed, head and eyes turned to the lifting hand, the other hand anchored, weight square."
+  },
+  "support": [],
+  "cast": [
+    "tya",
+    "h"
+  ],
+  "witness": {
+    "human": "h",
+    "doing": "one pace inside on the side wall, a bench slat balanced flat on his palm, gaze on the far seats",
+    "face": "Dry appraisal broken open: brows shot up, both eyes wide, mouth fallen open, chin thrust at the self-filling seats, weight back on the heel."
+  },
+  "null_marker": null,
+  "data": "The five input stones read -4, -1, 0, 3, 10. The output bench reads 0, 1, 9, 16, 100 in ascending order.",
+  "modifiers": [
+    {
+      "name": "reversal",
+      "where": "the output bench fills from its far seat backwards, the filled seats standing turned about behind the still-bare near ones"
+    }
+  ],
+  "props": [
+    {
+      "id": "output-bench",
+      "where": "the second bench along the opposite wall, its far seats already holding lifted stones, its near seats bare"
+    }
+  ],
+  "turn": "Bigger absolute value goes last.",
+  "oddity": "The bench's far seats keep filling themselves with swollen squared stones a breath before her hand arrives, the empty seats marching toward her.",
+  "tone": {
+    "register": "warm triumph",
+    "intensity": "medium",
+    "light": "Golden-hour wash raking in from beside the doorway, motes over the run, the bench's filled end lit brightest.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "Square everything and sort the result — the two ends were already the extremes.",
+  "probe": {
+    "room": "the pantry stone run with an output bench along the opposite wall",
+    "who": "a small girl with arms stretched the run's whole length, a hand on each end stone",
+    "impossible": "the bench's far seats filling themselves with swollen stones just before her hand arrives",
+    "means": "compare the two ends by size, take the larger, and write it into the output's last empty seat"
+  },
+  "images": [
+    {
+      "role": "parent",
+      "roomId": "problem",
+      "sourcePath": "art/rooms/problems/pantry-run/long-arms/imp-56-squares-of-a-sorted-array/room.png",
+      "sha256": "3c517fae70ee831246181a5cc3901d2cc6c3f42462a6a16e93b019b6512a808f",
+      "bytes": 1507339,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/binary-search/imp-56-squares-of-a-sorted-array.d425d3d1f1c3.webp",
+      "optimizedSha256": "d425d3d1f1c365fc8bd3c2ab4ad6b932dc52b99b9911807dcc004f97f26817a1"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/pantry-run/long-arms/imp-56-squares-of-a-sorted-array/variants/room-extended.png",
+      "sha256": "fa29ca550893dbaabb2783e85f1f9d10a7fb89d284ad787809fbda2ef6c37286",
+      "bytes": 1492881,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/binary-search/imp-56-squares-of-a-sorted-array/extended.eda0fa2bd7fd.webp",
+      "optimizedSha256": "eda0fa2bd7fd264506f06aff14f6ddef067882bbf0e9f2d2b43d803e830304b2"
+    }
+  ]
+}

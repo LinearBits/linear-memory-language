@@ -1,0 +1,62 @@
+{
+  "id": "prep-math-hamming-distance",
+  "setting": "pantry-run",
+  "kit": "byte-switches",
+  "settingLine": "A brick workshop has one large three-row binary comparison board.",
+  "anchor": {
+    "owner": null,
+    "beacon": "byte-switches",
+    "performer": "tya",
+    "action": "A girl points to the two highlighted unequal bit columns while a detective watches.",
+    "face": "Methodical: brows level, lips pressed, index finger on one switch, arm straight along the row, eyes on that switch, head still."
+  },
+  "support": [],
+  "cast": [
+    "tya",
+    "ness"
+  ],
+  "witness": {
+    "human": "ness",
+    "doing": "mid-depth beside the cubby wall, one hand on a cubby edge, body squared to the toggle row",
+    "face": "Hunting suspicion broken open: brows lifted hard, one eye wide, mouth open, chin forward, weight on the front foot, gaze on the vanishing toggles"
+  },
+  "null_marker": null,
+  "data": "The board reads x=001, y=100, xor=101, distance=2; only left and right columns are marked different.",
+  "modifiers": [
+    {
+      "name": "running total or prefix accumulation",
+      "where": "a small graduated cup in Tya's free hand, two chips deep — the popcount so far"
+    }
+  ],
+  "props": [],
+  "turn": "Differing bits are the distance.",
+  "oddity": "Each matching pair of toggles fuses and drops off the wall, vanishing before it lands; only the two mismatched toggles stay standing.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "subtle",
+    "light": "Warm even wash raking from beside the doorway across the cubby wall, brick dust settling through it.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(1)"
+  },
+  "trap": "Comparing the two numbers digit by digit in decimal — only the XOR shows which bits actually differ.",
+  "probe": {
+    "room": "the brick workshop with a three-row bit comparison board",
+    "who": "a small girl with a fingertip on one toggle, a graduated cup in her free hand",
+    "impossible": "only two columns of aligned bits lighting when the numbers differ",
+    "means": "xor = x ^ y, then count the set bits by clearing the lowest one each round"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/pantry-run/byte-switches/prep-math-hamming-distance/variants/room-extended.png",
+      "sha256": "56e6ef643df9ba7a97b5dd88406b53073ac2452173c9d547cee9632985281001",
+      "bytes": 2826948,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/math/hamming-distance/extended.2677c3a93fc8.webp",
+      "optimizedSha256": "2677c3a93fc8d6b75f56ca4cbd7648535694cb568bb87fb62a71c13656bc9f97"
+    }
+  ]
+}

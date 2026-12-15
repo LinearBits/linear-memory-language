@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "path": "web/content/big-o-city-release/grammar.md",
+    "version": "v2.19",
+    "sha256": "98d050be090ad0cb430671aa100a657a7425636f47c3bfc2deeb3dc5fbd300d2"
+  },
+  "id": "local-recompute",
+  "name": "Local recompute",
+  "meaning": "recomputing the affected part while preserving unaffected valid results",
+  "observation": "Ness replaces one charred muffin in a shallow serving tray with one fresh muffin. The removed burnt muffin sits directly beside its uniquely empty recess, while the other finished muffins remain untouched in their fitted places.",
+  "inference": "only this result became unusable; replacing its affected part preserves the still-valid neighboring results.",
+  "hops": 2,
+  "code": "Mark the affected result and its dependency closure dirty, recompute those results, and retain unaffected results whose dependencies remain valid.",
+  "when": "The reference explicitly tracks dependencies, patches a changed subresult, or performs incremental recomputation with known unaffected work. Authoring limits: Show one damaged result, its exact replacement site and preserved good results. A generic choice from a row is greedy-grab, and a total rebuild is not local recomputation. The picture does not prove that arbitrary neighbors are independent: the reference must justify the affected dependency closure. Never promise every update touches only one cell.",
+  "guard": "One damaged result and its exact replacement site appear beside untouched valid neighbors; replacing everything or simply choosing a best item fails.",
+  "budget": "One existing human and one DATA group containing the tray's results and the removed/replacement pair; the tray is not a retained DP table unless the DP owner/beacon independently fires.",
+  "prompt": "handcrafted 1:12 miniature diorama stop-motion still, 4:3, deep focus, warm kitchen workbench, one soft light. Canonical Ness, long dark curls, black jacket, gold badge, lowers ONE fresh muffin into the only empty fitted recess of a shallow plain serving tray. Its one charred collapsed predecessor lies immediately beside that recess; three intact finished muffins remain untouched in their snug places. Her other hand stays clear of the good muffins. Ness has level brows, a small closed smile, shoulders relaxing, head and gaze lowered to the one precise replacement, weight leaning gently into that action. The blackened predecessor and fresh replacement make a comic pair. No oven glow, whole new batch, discarded good food, arrows, numbers or text.",
+  "question": "Why are the good muffins left in place while just this one is replaced?",
+  "hint": "Find the damaged result, its empty site, and the neighboring results that remain usable.",
+  "nearMiss": "Rebuilding every result after any local change",
+  "nearMissRequires": "valid neighboring results also being discarded or remade; these remain intact and untouched while only the affected site changes",
+  "family": "inference",
+  "path": "memory-language/inference-cues/local-recompute",
+  "spec": "memory-language/inference-cues/local-recompute/spec.json",
+  "promptPath": "memory-language/inference-cues/local-recompute/prompt.md",
+  "sheet": "memory-language/inference-cues/local-recompute/sheet.png",
+  "artKey": "inference/local-recompute",
+  "characterReferences": [
+    "memory-language/characters/ness/sheet.png"
+  ]
+}

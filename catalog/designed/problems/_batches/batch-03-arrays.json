@@ -1,0 +1,376 @@
+[
+ {
+  "id": "two-sum-sorted",
+  "title": "Two sum II (sorted)",
+  "difficulty": "Easy",
+  "course": "Arrays",
+  "topic": "Searching",
+  "tags": [
+   "array",
+   "two-pointers"
+  ],
+  "pattern": "Opposing two pointers",
+  "summary": "Two pointers from both ends of a sorted array; the running sum decides which pointer to move inward.",
+  "brief": {
+   "statements": [
+    "Given an integer array numbers sorted in non-decreasing order and an integer target, return the 1-based positions [i, j] (i < j) of the two numbers that add up to target, or null if no such pair exists. At most one such pair exists.",
+    "Sorted order proves which pointer can move: raise a small sum from the left or lower a large sum from the right."
+   ],
+   "recipe": "start at both ends; move left rightward when the sum is small; move right leftward when large",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "binary-search-init",
+   "binary-search-mid",
+   "two-pointer-move"
+  ],
+  "similar": [
+   "imp-56-squares-of-a-sorted-array",
+   "linked-list-cycle"
+  ],
+  "legacyRoom": "arrays/two-sum-sorted",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func twoSum(numbers []int, target int) []int {\n\tlo, hi := 0, len(numbers)-1\n\tfor lo < hi {\n\t\tsum := numbers[lo] + numbers[hi]\n\t\tswitch {\n\t\tcase sum == target:\n\t\t\treturn []int{lo + 1, hi + 1}\n\t\tcase sum < target:\n\t\t\tlo++\n\t\tdefault:\n\t\t\thi--\n\t\t}\n\t}\n\treturn nil\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def two_sum(numbers: list[int], target: int) -> list[int] | None:\n    low, high = 0, len(numbers) - 1\n    while low < high:\n        total = numbers[low] + numbers[high]\n        if total == target:\n            return [low + 1, high + 1]\n        if total < target:\n            low += 1\n        else:\n            high -= 1\n    return None"
+  }
+ },
+ {
+  "id": "longest-substring",
+  "title": "Longest substring w/o repeat",
+  "difficulty": "Medium",
+  "course": "Arrays",
+  "topic": "Sliding window",
+  "tags": [
+   "array",
+   "sliding-window"
+  ],
+  "pattern": "Variable-size sliding window",
+  "summary": "Grow a window one character at a time; when a character repeats inside it, jump the left edge just past its last occurrence and keep the longest unique span.",
+  "brief": {
+   "statements": [
+    "Given a string s, return the length of the longest substring of s (a contiguous run of characters) that contains no repeated character.",
+    "Grow a window one character at a time; when a character repeats inside it, jump the left edge just past its last occurrence and keep the longest unique span."
+   ],
+   "recipe": "expand right; move left past repeated characters; update last-seen positions; track the longest window",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(min(n, |Σ|))",
+  "echoes": [
+   "dequeue",
+   "running-best",
+   "window-slide",
+   "visited-mark"
+  ],
+  "similar": [
+   "prep-strings-longest-substring-with-unique",
+   "max-subarray-sum-k"
+  ],
+  "legacyRoom": "sliding-window/longest-substring",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func lengthOfLongestSubstring(s string) int {\n\tseen := make(map[byte]int)\n\tbest, left := 0, 0\n\tfor right := 0; right < len(s); right++ {\n\t\tc := s[right]\n\t\tif i, ok := seen[c]; ok && i >= left {\n\t\t\tleft = i + 1\n\t\t}\n\t\tseen[c] = right\n\t\tif right-left+1 > best {\n\t\t\tbest = right - left + 1\n\t\t}\n\t}\n\treturn best\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def length_of_longest_substring(text: str) -> int:\n    seen, left, best = {}, 0, 0\n    for right, char in enumerate(text):\n        if char in seen and seen[char] >= left:\n            left = seen[char] + 1\n        seen[char] = right\n        best = max(best, right - left + 1)\n    return best"
+  }
+ },
+ {
+  "id": "max-subarray-sum-k",
+  "title": "Max subarray sum (size k)",
+  "difficulty": "Medium",
+  "course": "Arrays",
+  "topic": "Sliding window",
+  "tags": [
+   "array",
+   "sliding-window"
+  ],
+  "pattern": "Fixed-size sliding window",
+  "summary": "Seed the sum of the first k elements, then slide the window one step at a time, adding the entering value and dropping the leaving one, to track the best window in O(n).",
+  "brief": {
+   "statements": [
+    "Given an integer array values and an integer k with 1 ≤ k ≤ values.length, return the maximum sum of any k consecutive elements.",
+    "Seed the sum of the first k elements, then slide the window one step at a time, adding the entering value and dropping the leaving one, to track the best window in O(n)."
+   ],
+   "recipe": "sum the first k values; add the entering value; subtract the leaving value; track the maximum",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "running-best",
+   "window-slide",
+   "prefix-sum"
+  ],
+  "similar": [
+   "prep-arrays-max-sum-of-subarray-size-k",
+   "longest-substring"
+  ],
+  "legacyRoom": "sliding-window/max-subarray-sum-k",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func maxSubarraySumK(values []int, k int) int {\n\tsum := 0\n\tfor i := 0; i < k; i++ {\n\t\tsum += values[i]\n\t}\n\tbest := sum\n\tfor right := k; right < len(values); right++ {\n\t\tsum += values[right] - values[right-k]\n\t\tif sum > best {\n\t\t\tbest = sum\n\t\t}\n\t}\n\treturn best\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def max_subarray_sum_k(values: list[int], k: int) -> int:\n    window = sum(values[:k])\n    best = window\n    for right in range(k, len(values)):\n        window += values[right] - values[right - k]\n        best = max(best, window)\n    return best"
+  }
+ },
+ {
+  "id": "bubble-sort",
+  "title": "Bubble sort",
+  "difficulty": "Easy",
+  "course": "Arrays",
+  "topic": "Sorting",
+  "tags": [
+   "array",
+   "sorting"
+  ],
+  "pattern": "Adjacent-swap sorting",
+  "summary": "Walk the array swapping adjacent out-of-order pairs; each pass floats the next-largest value to its final slot.",
+  "brief": {
+   "statements": [
+    "Given an integer array nums, sort it in place into non-decreasing order with bubble sort (repeatedly swapping adjacent out-of-order elements); the function returns nothing.",
+    "After each full pass, the largest remaining value is fixed at the end of the unsorted range."
+   ],
+   "recipe": "scan adjacent pairs; swap inversions; repeat while the unsorted suffix shrinks",
+   "equation": null
+  },
+  "timeComplexity": "O(n²)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "guard-empty",
+   "window-slide",
+   "swap",
+   "binary-search-init",
+   "two-pointer-move"
+  ],
+  "similar": [
+   "selection-sort",
+   "insertion-sort"
+  ],
+  "legacyRoom": "sorting/bubble-sort",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func bubbleSort(nums []int) {\n\tn := len(nums)\n\tfor i := 0; i < n-1; i++ {\n\t\tswapped := false\n\t\tfor j := 0; j < n-1-i; j++ {\n\t\t\tif nums[j] > nums[j+1] {\n\t\t\t\tnums[j], nums[j+1] = nums[j+1], nums[j]\n\t\t\t\tswapped = true\n\t\t\t}\n\t\t}\n\t\tif !swapped {\n\t\t\tbreak\n\t\t}\n\t}\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "# Bubble Sort\n# Time: O(n^2) worst/avg, O(n) best | Space: O(1)\n\ndef bubble_sort(nums: list[int]) -> None:\n    n = len(nums)\n    for i in range(n - 1):\n        swapped = False\n        for j in range(n - 1 - i):\n            if nums[j] > nums[j + 1]:\n                nums[j], nums[j + 1] = nums[j + 1], nums[j]\n                swapped = True\n        if not swapped:\n            break\n"
+  }
+ },
+ {
+  "id": "heap-sort",
+  "title": "Heap sort",
+  "difficulty": "Hard",
+  "course": "Arrays",
+  "topic": "Sorting",
+  "tags": [
+   "array",
+   "sorting",
+   "heap"
+  ],
+  "pattern": "In-place max-heap sort",
+  "summary": "Read the array as an in-place binary max-heap, build it by sifting parents down, then repeatedly swap the root to the tail and re-heapify the shrinking prefix.",
+  "brief": {
+   "statements": [
+    "Given an integer array nums, sort it in place into non-decreasing order with heap sort (build a max-heap, then repeatedly move its root to the end of the shrinking heap); the function returns nothing.",
+    "Read the array as an in-place binary max-heap, build it by sifting parents down, then repeatedly swap the root to the tail and re-heapify the shrinking prefix."
+   ],
+   "recipe": "heapify the array; swap the root with the unsorted tail; shrink; sift the new root down",
+   "equation": null
+  },
+  "timeComplexity": "O(n log n)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "dequeue",
+   "enqueue",
+   "swap"
+  ],
+  "similar": [],
+  "legacyRoom": "sorting/heap-sort",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func heapSort(nums []int) {\n\tn := len(nums)\n\tfor i := n/2 - 1; i >= 0; i-- {\n\t\tsiftDown(nums, i, n)\n\t}\n\tfor end := n - 1; end > 0; end-- {\n\t\tnums[0], nums[end] = nums[end], nums[0]\n\t\tsiftDown(nums, 0, end)\n\t}\n}\n\nfunc siftDown(nums []int, root, size int) {\n\tfor {\n\t\tlargest := root\n\t\tleft, right := 2*root+1, 2*root+2\n\t\tif left < size && nums[left] > nums[largest] {\n\t\t\tlargest = left\n\t\t}\n\t\tif right < size && nums[right] > nums[largest] {\n\t\t\tlargest = right\n\t\t}\n\t\tif largest == root {\n\t\t\treturn\n\t\t}\n\t\tnums[root], nums[largest] = nums[largest], nums[root]\n\t\troot = largest\n\t}\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "# Heap Sort -- O(n log n) time, O(1) space\ndef heap_sort(nums: list[int]) -> None:\n    for root in range(len(nums) // 2 - 1, -1, -1):\n        sift_down(nums, root, len(nums))\n    for end in range(len(nums) - 1, 0, -1):\n        nums[0], nums[end] = nums[end], nums[0]\n        sift_down(nums, 0, end)\n\n\ndef sift_down(nums: list[int], root: int, size: int) -> None:\n    while True:\n        largest = root\n        left, right = 2 * root + 1, 2 * root + 2\n        if left < size and nums[left] > nums[largest]:\n            largest = left\n        if right < size and nums[right] > nums[largest]:\n            largest = right\n        if largest == root:\n            return\n        nums[root], nums[largest] = nums[largest], nums[root]\n        root = largest\n"
+  }
+ },
+ {
+  "id": "insertion-sort",
+  "title": "Insertion sort",
+  "difficulty": "Easy",
+  "course": "Arrays",
+  "topic": "Sorting",
+  "tags": [
+   "array",
+   "sorting"
+  ],
+  "pattern": "Insertion sort",
+  "summary": "Grow a sorted prefix by taking each next element as a key, shifting larger sorted elements right, and dropping the key into the gap.",
+  "brief": {
+   "statements": [
+    "Given an integer array nums, sort it in place into non-decreasing order with insertion sort (insert each element into the sorted prefix before it); the function returns nothing.",
+    "Grow a sorted prefix by taking each next element as a key, shifting larger sorted elements right, and dropping the key into the gap."
+   ],
+   "recipe": "take the next key; shift larger prefix values right; place the key into the opened gap",
+   "equation": null
+  },
+  "timeComplexity": "O(n²)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "window-slide",
+   "swap",
+   "binary-search-mid"
+  ],
+  "similar": [
+   "selection-sort",
+   "merge-sort",
+   "bubble-sort",
+   "quick-sort"
+  ],
+  "legacyRoom": "sorting/insertion-sort",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func insertionSort(nums []int) {\n\tfor i := 1; i < len(nums); i++ {\n\t\tkey := nums[i]\n\t\tj := i - 1\n\t\tfor j >= 0 && nums[j] > key {\n\t\t\tnums[j+1] = nums[j]\n\t\t\tj--\n\t\t}\n\t\tnums[j+1] = key\n\t}\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "# Insertion Sort -- O(n^2) worst, O(n) best | O(1) space\ndef insertion_sort(nums: list[int]) -> None:\n    for i in range(1, len(nums)):\n        key = nums[i]\n        j = i - 1\n        while j >= 0 and nums[j] > key:\n            nums[j + 1] = nums[j]\n            j -= 1\n        nums[j + 1] = key\n"
+  }
+ },
+ {
+  "id": "merge-sort",
+  "title": "Merge sort",
+  "difficulty": "Hard",
+  "course": "Arrays",
+  "topic": "Sorting",
+  "tags": [
+   "array",
+   "sorting"
+  ],
+  "pattern": "Bottom-up merge sort",
+  "summary": "Treat each element as a sorted run, then repeatedly merge adjacent runs by comparing their fronts and writing the smaller value back, doubling run width each pass.",
+  "brief": {
+   "statements": [
+    "Given an integer array nums, sort it in place into non-decreasing order with merge sort (repeatedly merging adjacent sorted runs); the function returns nothing.",
+    "Treat each element as a sorted run, then repeatedly merge adjacent runs by comparing their fronts and writing the smaller value back, doubling run width each pass."
+   ],
+   "recipe": "treat each value as a run; merge neighboring runs; double the run width after each pass",
+   "equation": null
+  },
+  "timeComplexity": "O(n log n)",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "running-best",
+   "window-slide",
+   "binary-search-mid"
+  ],
+  "similar": [
+   "quick-sort",
+   "insertion-sort",
+   "selection-sort"
+  ],
+  "legacyRoom": "sorting/merge-sort",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func mergeSort(nums []int) {\n\tn := len(nums)\n\tbuf := make([]int, n)\n\tfor width := 1; width < n; width *= 2 {\n\t\tfor lo := 0; lo+width < n; lo += 2 * width {\n\t\t\tmid := lo + width - 1\n\t\t\thi := lo + 2*width - 1\n\t\t\tif hi > n-1 {\n\t\t\t\thi = n - 1\n\t\t\t}\n\t\t\ti, j, k := lo, mid+1, lo\n\t\t\tfor i <= mid && j <= hi {\n\t\t\t\tif nums[i] <= nums[j] {\n\t\t\t\t\tbuf[k] = nums[i]\n\t\t\t\t\ti++\n\t\t\t\t} else {\n\t\t\t\t\tbuf[k] = nums[j]\n\t\t\t\t\tj++\n\t\t\t\t}\n\t\t\t\tk++\n\t\t\t}\n\t\t\tfor i <= mid {\n\t\t\t\tbuf[k] = nums[i]\n\t\t\t\ti++\n\t\t\t\tk++\n\t\t\t}\n\t\t\tfor j <= hi {\n\t\t\t\tbuf[k] = nums[j]\n\t\t\t\tj++\n\t\t\t\tk++\n\t\t\t}\n\t\t\tcopy(nums[lo:hi+1], buf[lo:hi+1])\n\t\t}\n\t}\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "# Merge Sort -- O(n log n) time, O(n) auxiliary space\ndef merge_sort(nums: list[int]) -> None:\n    n = len(nums)\n    buf = [0] * n\n    width = 1\n    while width < n:\n        lo = 0\n        while lo + width < n:\n            mid = lo + width\n            hi = min(lo + 2 * width, n)\n            i, j, k = lo, mid, lo\n            while i < mid and j < hi:\n                if nums[i] <= nums[j]:\n                    buf[k] = nums[i]\n                    i += 1\n                else:\n                    buf[k] = nums[j]\n                    j += 1\n                k += 1\n            while i < mid:\n                buf[k] = nums[i]\n                i, k = i + 1, k + 1\n            while j < hi:\n                buf[k] = nums[j]\n                j, k = j + 1, k + 1\n            nums[lo:hi] = buf[lo:hi]\n            lo += 2 * width\n        width *= 2\n"
+  }
+ },
+ {
+  "id": "quick-sort",
+  "title": "Quick sort",
+  "difficulty": "Medium",
+  "course": "Arrays",
+  "topic": "Sorting",
+  "tags": [
+   "array",
+   "sorting"
+  ],
+  "pattern": "Lomuto partition quicksort",
+  "summary": "Pick the last value as the pivot, move smaller values left of a boundary (Lomuto), seat the pivot at that boundary, then sort each side the same way.",
+  "brief": {
+   "statements": [
+    "Given an integer array nums, sort it in place into non-decreasing order with quicksort (partition around a pivot, then sort each side); the function returns nothing.",
+    "Pick the last value as the pivot, move smaller values left of a boundary (Lomuto), seat the pivot at that boundary, then sort each side the same way."
+   ],
+   "recipe": "choose the tail pivot; partition smaller values left; seat the pivot; process both remaining ranges",
+   "equation": null
+  },
+  "timeComplexity": "O(n log n) average · O(n²) worst",
+  "spaceComplexity": "O(log n) average · O(n) worst",
+  "echoes": [
+   "enqueue",
+   "swap"
+  ],
+  "similar": [
+   "merge-sort",
+   "insertion-sort"
+  ],
+  "legacyRoom": "sorting/quick-sort",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func quickSort(nums []int) {\n\tstack := [][2]int{{0, len(nums) - 1}}\n\tfor len(stack) > 0 {\n\t\tr := stack[len(stack)-1]\n\t\tstack = stack[:len(stack)-1]\n\t\tlo, hi := r[0], r[1]\n\t\tif lo >= hi {\n\t\t\tcontinue\n\t\t}\n\t\tpivot := nums[hi]\n\t\ti := lo\n\t\tfor j := lo; j < hi; j++ {\n\t\t\tif nums[j] < pivot {\n\t\t\t\tnums[i], nums[j] = nums[j], nums[i]\n\t\t\t\ti++\n\t\t\t}\n\t\t}\n\t\tnums[i], nums[hi] = nums[hi], nums[i]\n\t\tstack = append(stack, [2]int{i + 1, hi})\n\t\tstack = append(stack, [2]int{lo, i - 1})\n\t}\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "# Quick Sort -- O(n log n) average, O(n^2) worst | O(log n) average, O(n) worst recursion\ndef quick_sort(nums: list[int], lo: int = 0, hi: int | None = None) -> None:\n    if hi is None:\n        hi = len(nums) - 1\n    if lo >= hi:\n        return\n    p = partition(nums, lo, hi)\n    quick_sort(nums, lo, p - 1)\n    quick_sort(nums, p + 1, hi)\n\n\ndef partition(nums: list[int], lo: int, hi: int) -> int:\n    pivot = nums[hi]\n    i = lo\n    for j in range(lo, hi):\n        if nums[j] < pivot:\n            nums[i], nums[j] = nums[j], nums[i]\n            i += 1\n    nums[i], nums[hi] = nums[hi], nums[i]\n    return i\n"
+  }
+ },
+ {
+  "id": "selection-sort",
+  "title": "Selection sort",
+  "difficulty": "Easy",
+  "course": "Arrays",
+  "topic": "Sorting",
+  "tags": [
+   "array",
+   "sorting"
+  ],
+  "pattern": "Selection sort",
+  "summary": "Each round, scan the unsorted suffix for its minimum and swap it into the next slot; the prefix grows sorted one element at a time.",
+  "brief": {
+   "statements": [
+    "Given an integer array nums, sort it in place into non-decreasing order with selection sort (repeatedly swapping the minimum of the unsorted suffix into the next position); the function returns nothing.",
+    "Each round, scan the unsorted suffix for its minimum and swap it into the next slot; the prefix grows sorted one element at a time."
+   ],
+   "recipe": "find the minimum in the unsorted suffix; swap it into the next prefix position; repeat",
+   "equation": null
+  },
+  "timeComplexity": "O(n²)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "window-slide",
+   "swap",
+   "binary-search-init",
+   "two-pointer-move"
+  ],
+  "similar": [
+   "insertion-sort",
+   "bubble-sort",
+   "merge-sort"
+  ],
+  "legacyRoom": "sorting/selection-sort",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func selectionSort(nums []int) {\n\tn := len(nums)\n\tfor i := 0; i < n-1; i++ {\n\t\tminIdx := i\n\t\tfor j := i + 1; j < n; j++ {\n\t\t\tif nums[j] < nums[minIdx] {\n\t\t\t\tminIdx = j\n\t\t\t}\n\t\t}\n\t\tif minIdx != i {\n\t\t\tnums[i], nums[minIdx] = nums[minIdx], nums[i]\n\t\t}\n\t}\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "# Selection Sort -- O(n^2) comparisons, O(1) space\n\ndef selection_sort(nums: list[int]) -> None:\n    n = len(nums)\n    for i in range(n - 1):\n        min_idx = i\n        for j in range(i + 1, n):\n            if nums[j] < nums[min_idx]:\n                min_idx = j\n        if min_idx != i:\n            nums[i], nums[min_idx] = nums[min_idx], nums[i]\n"
+  }
+ }
+]

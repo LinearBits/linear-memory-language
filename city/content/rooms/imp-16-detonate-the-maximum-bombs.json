@@ -1,0 +1,76 @@
+{
+  "id": "imp-16-detonate-the-maximum-bombs",
+  "setting": "partition-maze",
+  "kit": "badger",
+  "settingLine": "Rooftop hedge maze over a city plan: waist-high box hedges, one gate, chimney pots along the parapet.",
+  "anchor": {
+    "owner": "badger",
+    "beacon": null,
+    "performer": null,
+    "action": "Pickaxe mid-swing into the next hedged square; one filled trench behind him, a fresh start canister under his other paw, three corridors dark ahead.",
+    "face": "Determination — brows down and in, lids narrowed, jaw set with the lower lip out, head low, shoulders driving, headlamp on the trench."
+  },
+  "support": [],
+  "cast": [
+    "dex"
+  ],
+  "witness": {
+    "human": "dex",
+    "doing": "mid-depth on the parapet side, both hands still on a coiled hose",
+    "face": "Sheepish oops — shoulders to ears, half-smile, eyes down at the trench smoothing itself shut beside his boots."
+  },
+  "null_marker": null,
+  "data": "staged five bombs: A(10,10,r5), B(13,13,r5), C(16,16,r5), D(19,19,r5), E(40,40,r1). Consecutive A–D bombs reach one another; E is isolated, so maximum detonation is four.",
+  "modifiers": [
+    {
+      "name": "visited",
+      "where": "the trench and darkened hedges behind Badger, wiped clean the moment he begins from a new canister"
+    }
+  ],
+  "props": [
+    {
+      "id": "skirting-bounds",
+      "where": "the city plan stops a hand's width short of the parapet behind a plain wooden strip"
+    }
+  ],
+  "turn": "Start over from every bomb.",
+  "oddity": "Everywhere Badger's boot lands on a new canister the trenches behind him fill smooth and the hedges forget him — the maze resets under him.",
+  "tone": {
+    "register": "hushed wonder",
+    "intensity": "theatrical",
+    "light": "Cool dusk; the healing trench's own pale line is the room's single source, Badger's headlamp small against it.",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(n³)"
+  },
+  "trap": "Assume the blasts are mutual — a bomb can reach its neighbour without the neighbour reaching back.",
+  "probe": {
+    "room": "a rooftop hedge maze laid over a city plan",
+    "who": "a miner badger trenching out from one canister, a wizard boy watching the floor heal",
+    "impossible": "the trenches filling smooth and the hedges forgetting him each time he restarts",
+    "means": "build the one-way reach graph, DFS from every bomb with a fresh visited array, keep the largest count."
+  },
+  "images": [
+    {
+      "role": "parent",
+      "roomId": "problem",
+      "sourcePath": "art/rooms/problems/partition-maze/badger/imp-16-detonate-the-maximum-bombs/room.png",
+      "sha256": "956fe25546c3f4615709984833df8fec96cf785b310394c78580aab981592169",
+      "bytes": 1637172,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/graphs/imp-16-detonate-the-maximum-bombs.87f1291278a9.webp",
+      "optimizedSha256": "87f1291278a9f70dc55612c7215204570476c54c55018bab3153815a7808a69d"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/partition-maze/badger/imp-16-detonate-the-maximum-bombs/variants/room-extended.png",
+      "sha256": "cb2ee2d782fb4be60dc37ceca77ca10ceca8e34024cd74bbfbcd03f1255c952f",
+      "bytes": 1579395,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/graphs/imp-16-detonate-the-maximum-bombs/extended.9c8d15ba054e.webp",
+      "optimizedSha256": "9c8d15ba054e7a211130b6bd64309cda70ce5351b2312b08e76ef223120f5665"
+    }
+  ]
+}

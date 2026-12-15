@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "path": "content/memory-language/grammar.md",
+    "version": "v2.16",
+    "sha256": "387aca6ffc1abbacc37c624897de1053319be5142f8098de16762f4dbee7b79d"
+  },
+  "id": "propagation-lag",
+  "name": "Propagation lag",
+  "meaning": "asynchronous update delivery temporarily leaves another replica on an older state",
+  "observation": "Ness's nearer workstation has a newly fitted star-shaped insert, while Tya's farther matching workstation still uses an old round insert. A second matching star insert travels between them on one plain transport tray, with the old removed round insert beside Ness's updated station.",
+  "inference": "the new state has reached one station but its update is still in transit to the other; the other station temporarily exposes the old state.",
+  "hops": 2,
+  "code": "After one replica accepts revision r+1, another may still serve revision r until that update is delivered and applied; eventual convergence requires the reference's delivery and conflict-resolution assumptions.",
+  "when": "The reference permits asynchronous replication, delayed synchronization or temporarily stale reads while an update propagates. Authoring limits: Show matched stations, the former state, one applied change and the same change in transit. Different unrelated tasks prove no lag. lazy-switch stores a deliberate deferred tree update, whereas this is delivery delay between replicas. Do not promise a time bound, read-your-writes, automatic conflict resolution or guaranteed convergence without its assumptions. No phantom message labels or invisible network links.",
+  "guard": "Matched stations show one applied star update, one older round state and the same star update still in transit; unrelated jobs are insufficient.",
+  "budget": "Two existing humans and one comparative DATA group; the two matched workstations must reuse the room's structure furniture. If their connection and update cannot remain legible within seven elements, keep this as a standalone study card.",
+  "prompt": "Handcrafted 1:12 miniature diorama stop-motion still, 4:3, deep focus, warm human-scale workshop with two matching workstations in near-to-far depth, one soft light. Canonical Ness, dark curls, black jacket and gold badge, works at the nearer station with its newly installed STAR-shaped insert; the removed old ROUND insert lies right beside it. Canonical Tya, high ponytail and pink hoodie over T tee, still uses the identical ROUND insert at the farther matching station. A second STAR insert, exactly matching Ness's installed one, sits visibly midway between them on a single plain delivery tray sliding along their connecting bench. Ness keeps level brows, closed smile and hands at her updated station; Tya keeps level brows, closed lips and hands at the old station, gaze on her current work. No messenger, arrows, letters, clocks, third station or text beyond canonical costume text.",
+  "question": "Why does the farther station still expose the old shape?",
+  "hint": "Compare both current inserts, then find where the matching update has reached.",
+  "nearMiss": "An update already applied everywhere at once",
+  "nearMissRequires": "every replica displaying the new state; one station still uses the old round insert while its new star insert remains in transit",
+  "family": "inference",
+  "path": "memory-language/inference-cues/propagation-lag",
+  "spec": "memory-language/inference-cues/propagation-lag/spec.json",
+  "promptPath": "memory-language/inference-cues/propagation-lag/prompt.md",
+  "sheet": "memory-language/inference-cues/propagation-lag/sheet.png",
+  "artKey": "inference/propagation-lag",
+  "characterReferences": [
+    "memory-language/characters/ness/sheet.png",
+    "memory-language/characters/tya/sheet.png"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "path": "web/content/big-o-city-release/grammar.md",
+    "version": "v2.19",
+    "sha256": "98d050be090ad0cb430671aa100a657a7425636f47c3bfc2deeb3dc5fbd300d2"
+  },
+  "id": "idempotent-press",
+  "name": "Idempotent press",
+  "meaning": "repeating the same operation leaves the state unchanged after its first successful application",
+  "observation": "Bruno presses a broad star stamp back into its already complete hardened star impression. The stamp fits the visible finished contour exactly and its flat shoulders rest against the slab; the slab neither gains another mark nor moves deeper.",
+  "inference": "the requested shape is already fully established; applying the same press again preserves that result.",
+  "hops": 2,
+  "code": "For the same operation and relevant state, applying f twice has the same effect as applying it once: f(f(state)) = f(state).",
+  "when": "The reference specifies a state-setting operation or deduplicated request whose repetition has the same observable effect under its stated conditions. Authoring limits: Show an already complete matching result, a repeated operation and no accumulating change. Do not equate idempotence with purity, exactly-once execution, an unchanged return value, or immunity to different requests and external side effects. A fixed capacity limit alone is saturated-bound; here the completed result matches this exact operation.",
+  "guard": "The same stamp fits one already-complete impression without deepening or adding marks; a generic hard limit alone is insufficient.",
+  "budget": "One existing human and one DATA group containing the stamped slab and its matching stamp; no duplicate person or before-and-after picture.",
+  "prompt": "handcrafted 1:12 miniature diorama stop-motion still, 4:3, deep focus, warm craft workshop, one soft light. Canonical Bruno, bald muscular man, beard, black UNO tee, comically leans his weight onto a plain hand stamp whose broad star die is seated in an ALREADY complete hardened star impression. Show the finished star contour all around the matching die, perfectly aligned, with the stamp's wide flat shoulders resting on the slab so the die cannot deepen it. The slab stays whole with exactly one crisp star impression and no new mark, crack or loose material. Bruno has level brows, half-lowered lids, a small closed smile and shoulders settled over both hands, gaze on the unchanged fit. No second impression, extra people, gears, arrows or text beyond canonical costume text.",
+  "question": "What does pressing this exact finished impression again change?",
+  "hint": "Look for any new mark, extra depth or changed contour after the same stamp fits again.",
+  "nearMiss": "An operation that accumulates a new change on every repeat",
+  "nearMissRequires": "another mark or additional deformation after the repeat; the same completed impression and fixed seating leave the result unchanged",
+  "family": "inference",
+  "path": "memory-language/inference-cues/idempotent-press",
+  "spec": "memory-language/inference-cues/idempotent-press/spec.json",
+  "promptPath": "memory-language/inference-cues/idempotent-press/prompt.md",
+  "sheet": "memory-language/inference-cues/idempotent-press/sheet.png",
+  "artKey": "inference/idempotent-press",
+  "characterReferences": [
+    "memory-language/characters/bruno/sheet.png"
+  ]
+}

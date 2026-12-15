@@ -1,0 +1,60 @@
+{
+  "id": "insertion-sort",
+  "setting": "pantry-run",
+  "kit": "height-lineup",
+  "settingLine": "A deep walkable honey-pine pantry with one front-facing rectangular sorting table: two matching six-socket rails, rear INPUT and front ACTION, brass row plates at left, a clear aisle, receding shelves, and a distinct far wall.",
+  "anchor": {
+    "owner": null,
+    "beacon": null,
+    "performer": "bruno",
+    "action": "Bruno slams the key 1 into front ACTION slot 1 while a single rightward shove wave fixes 2,5,8 in slots 2,3,4; the two-row table records original input [5,2,8,1,9,3] and the state after inserting 1, [1,2,5,8,9,3].",
+    "face": "Focused force: feet planted, eyes on the front ACTION 1 beneath his palm while the shift wave cracks through 2,5,8"
+  },
+  "support": [],
+  "cast": [
+    "bruno",
+    "ness",
+    "dex",
+    "tya"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "The shared table has exactly two fully occupied six-socket rails. Rear brass INPUT row: [5,2,8,1,9,3], the original untouched array. After processing keys 2 and 8, the unseen working prefix is [2,5,8] and the array is [2,5,8,1,9,3]. Front brass ACTION row: [1,2,5,8,9,3], immediately after key 1 is inserted: larger prefix values shift in order 8,5,2 to the right before 1 fills slot 1; 9 and 3 do not move. These rows are time records of one in-place array; final [1,2,3,5,8,9] is explained, not shown as a third row.",
+  "modifiers": [
+    {
+      "name": "sorting",
+      "where": "The front ACTION 1 has just filled the gap; the connected rightward impact wave over 2,5,8 records the larger-prefix shift. Ness, Dex, and Tya remain grounded behind Bruno at visibly different heights."
+    }
+  ],
+  "props": [],
+  "turn": "shift larger right, drop key in",
+  "oddity": "Bruno's palm compresses the front ACTION 1 into its socket with a bright dust-and-spark burst; three connected rightward impact strokes over ACTION 2,5,8 record the shift while 9 and 3 stay still.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "theatrical",
+    "light": "warm pantry light cutting through a sharp impact burst at the front gap, with the rear lockers legible in depth",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n²)"
+  },
+  "trap": null,
+  "probe": {
+    "room": "the shared two-rail INPUT/ACTION sorting table in the deep pantry",
+    "who": "Bruno drives front ACTION 1 down while Ness, Dex, and Tya stand at distinct heights behind him",
+    "impossible": "a single crushing palm strike ripples rightward through the shifted 2,5,8 cubes without disturbing 9 or 3",
+    "means": "take the next key; shift each larger prefix value one right; drop the key into the gap"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/pantry-run/height-lineup/insertion-sort/variants/room-audit-scene-texture-v2.png",
+      "sha256": "9898d6d69a47d71bad9a18a155db2fc5766eaa9e9178b44e981e547d9f3bbd31",
+      "bytes": 2339148,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/sorting/insertion-sort/extended.ff255350dfcb.webp",
+      "optimizedSha256": "ff255350dfcb804da843121a7dcae8600cca46e51471573938ba312fa5304757"
+    }
+  ]
+}

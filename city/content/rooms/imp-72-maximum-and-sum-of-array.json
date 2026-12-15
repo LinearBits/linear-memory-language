@@ -1,0 +1,83 @@
+{
+  "id": "imp-72-maximum-and-sum-of-array",
+  "setting": "pantry-run",
+  "kit": "badger",
+  "settingLine": "Cellar slot-room: three deep ingot bins in a short run, a raw tunnel mouth broken through the back wall.",
+  "anchor": {
+    "owner": "badger",
+    "beacon": null,
+    "performer": null,
+    "action": "Standing by three slot bins, pickaxe held over one shoulder as six numbered ingots divide into pairs.",
+    "face": "Determination — brows down and in, lids narrowed, lower lip out over a set jaw, head low, weight on the front paw."
+  },
+  "support": [
+    {
+      "owner": null,
+      "beacon": "big-head",
+      "performer": "ness",
+      "doing": "Top-down memo body — mind/head exactly three times chin-to-sole body height, body below reduced about 50% and pencil-thin; beside the final cached answer jar labeled 9, pointing to the slot contributions",
+      "face": "Calm already-know-it: brows level, lids half-lowered, small closed smile, head tilted toward the cached answer; one finger already resting on it."
+    },
+    {
+      "owner": null,
+      "beacon": "byte-switches",
+      "performer": "prof-quest",
+      "doing": "at the cellar wall, pointing to one of exactly eight toggles in a single horizontal row",
+      "face": "Flustered scramble — knees bent, arms juggling, mouth open, goggles and eyes turned to the already-finished chamber, weight forward"
+    }
+  ],
+  "cast": [
+    "ness",
+    "prof-quest"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "Six ingots read 1 through 6. Three slots each accept two: slot 1 gets 1 and 4, slot 2 gets 2 and 6, slot 3 gets 3 and 5; their AND scores total 9.",
+  "modifiers": [],
+  "props": [
+    {
+      "id": "memo-jars-on-the-works",
+      "where": "the final cached answer jar labeled 9 beside Ness and the three slot bins"
+    }
+  ],
+  "turn": "Different paths, identical packed state.",
+  "oddity": "Six numbered ingots sort themselves two per slot while contribution plaques 1, 4 and 4 glow and the cached final answer jar turns to 9.",
+  "tone": {
+    "register": "hushed wonder",
+    "intensity": "theatrical",
+    "light": "Cool dimness; the ranked answer jars' own soft glow is the room's only source; cold stone dust hanging.",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(n · 3^slots)"
+  },
+  "trap": "Try every assignment of numbers to slots without keying answers by the packed state — the same state is re-explored exponentially.",
+  "probe": {
+    "room": "the cellar slot-room with three paired ingot bins and an eight-switch wall panel",
+    "who": "a miner badger holding a pickaxe, a memo performer by the final jar, and an explorer at eight wall switches",
+    "impossible": "six ingots dividing themselves into three pairs as their contribution plaques add to 9",
+    "means": "recurse over slot choices, score num AND slot, and memoise on the base-3 packed occupancy"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-visual-cue",
+      "sourcePath": "art/rooms/problems/pantry-run/badger/imp-72-maximum-and-sum-of-array/variants/room-visual-cue-example-fixed.png",
+      "sha256": "0de0b047df6703809d21137f0e0b7695584a4e9dd9c4df514b7f098da708154e",
+      "bytes": 2328934,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/dynamic-programming/maximum-and-sum-of-array/visual-cue.f391ad6215bb.webp",
+      "optimizedSha256": "f391ad6215bba1e1dcc15bf241c823fa4423f82159bd30a05fc4c485ab397de4"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-alternate-visual-cue-v2-6",
+      "sourcePath": "art/rooms/problems/pantry-run/badger/imp-72-maximum-and-sum-of-array/variants/room-visual-cue-v2.6.png",
+      "sha256": "c29d5a0f74a39a348c80ee28826fefccb9d7f69a0d2c85f4a0672548f0235897",
+      "bytes": 2185550,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/dynamic-programming/maximum-and-sum-of-array/alternate/visual-cue-v2.6.846e75357970.webp",
+      "optimizedSha256": "846e753579700d66e494b01449933ad94c7dfa831db47776ba7edc8d70b9b72b"
+    }
+  ]
+}

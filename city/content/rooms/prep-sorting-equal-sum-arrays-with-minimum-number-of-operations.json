@@ -1,0 +1,75 @@
+{
+  "id": "prep-sorting-equal-sum-arrays-with-minimum-number-of-operations",
+  "setting": "pantry-run",
+  "kit": "greedy-grab",
+  "settingLine": "Vaulted stone larder: one long run of identical bins, a pigeonhole gain-rack and a brass balance scale below.",
+  "anchor": {
+    "owner": null,
+    "beacon": "greedy-grab",
+    "performer": "bruno",
+    "action": "Bruno takes the two largest available gain-five sacks, then a gain-one change; the eleven-point gap reaches zero after three operations.",
+    "face": "Decisive grab — brows high and relaxed, eyes on the sack in his closed hand, open grin, chest out, weight forward."
+  },
+  "support": [],
+  "cast": [
+    "bruno",
+    "tya"
+  ],
+  "witness": {
+    "human": "tya",
+    "doing": "standing mid-depth beside the balance scale, a tally slate held against her hip",
+    "face": "Shock — O-mouth, round eyes, whole body twisted toward the sack draining itself into the pan"
+  },
+  "null_marker": null,
+  "data": "Upper [1,2,3,4,5,6] sums to 21; lower [1,1,2,2,2,2] sums to 10. Two lower 1→6 changes gain 5 each and one lower 2→3 gains 1, closing the gap 11 in three operations.",
+  "modifiers": [
+    {
+      "name": "frequency counting",
+      "where": "identical sacks stacked inside each gain compartment — the taller stack, the more elements offer that gain"
+    },
+    {
+      "name": "sorting",
+      "where": "the rack's compartments graded largest gain to smallest along the wall, so his hand starts at the big end"
+    }
+  ],
+  "props": [
+    {
+      "id": "pigeonhole-bucket-rack",
+      "where": "the gain-rack beside the bins, one compartment per possible gain, sacks stacked in each"
+    },
+    {
+      "id": "lidded-run-ahead",
+      "where": "the bins past the scale still lidded — the run stops the instant the gap closes"
+    }
+  ],
+  "turn": "Spend the biggest gains first.",
+  "oddity": "The sack in his closed hand drains itself into the scale's pan and the pointer leaps five notches before he can lower it.",
+  "tone": {
+    "register": "warm triumph",
+    "intensity": "medium",
+    "light": "Warm golden wash from the larder door, dust motes hanging over the rack, air still and dry.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n+m)"
+  },
+  "trap": "Simulate one change at a time and re-sum both arrays after every operation, instead of counting each element's best gain into buckets.",
+  "probe": {
+    "room": "the stone larder — a bin run, a pigeonhole gain-rack and a balance scale",
+    "who": "a big bald man closing his hand on the largest gain-sack, a gap left in the rack",
+    "impossible": "the sack drains itself into the pan and the pointer jumps five notches on its own",
+    "means": "bucket every element's maximum gain, then spend the biggest gains until the sum gap closes"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-visual-cue",
+      "sourcePath": "art/rooms/problems/pantry-run/greedy-grab/prep-sorting-equal-sum-arrays-with-minimum-number-of-operations/variants/room-visual-cue-v2.6.png",
+      "sha256": "7a0f66f5b239b0e8e01b28b02b24bb8a4477562db47faaf28bd5700997263d42",
+      "bytes": 2436112,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/sorting/prep-sorting-equal-sum-arrays-with-minimum-number-of-operations/visual-cue.264644dca030.webp",
+      "optimizedSha256": "264644dca0304861d1c0c6da4bc63a92e9ddb055ed88fc209f316a9b2ca965c7"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "id": "heap-operations",
+  "setting": "trophy-shelf",
+  "kit": "shelf-rank",
+  "settingLine": "Sports-club prize room: one tall trophy shelf of size-graded slots above a floor bin, brass rail beneath.",
+  "anchor": {
+    "owner": null,
+    "beacon": "shelf-rank",
+    "performer": "tya",
+    "action": "Tya points to the root 1 and its two child trophies 3,8 while Ben watches the extracted order 1 then 3.",
+    "face": "Gatekeeper's appraisal — brows drawn down, chin tucked, lips pursed, eyes only on the watched top slot, weight on the back foot."
+  },
+  "support": [],
+  "cast": [
+    "tya",
+    "leo"
+  ],
+  "witness": {
+    "human": "leo",
+    "doing": "on a stool at the shelf's end, an empty prize box held forgotten in both hands",
+    "face": "Caught thinking — brows up, finger to chin, glasses slid down, head and shoulders tipped toward the rippling column"
+  },
+  "null_marker": null,
+  "data": "Insert order [5,3,8,1,4] makes a min-heap with root 1, children 3 and 8, and grandchildren 5 and 4 below 3. Extracting twice returns [1,3] and leaves heap level order [4,5,8].",
+  "modifiers": [],
+  "props": [
+    {
+      "id": "under-arm-temp",
+      "where": "the small trophy held under Tya’s arm while she points to the watched root"
+    }
+  ],
+  "turn": "Repair one ancestor path only.",
+  "oddity": "The smallest root trophies 1 and then 3 float from the shelf into a separate two-slot extraction panel while the remaining heap settles at [4,5,8].",
+  "tone": {
+    "register": "comic chaos",
+    "intensity": "theatrical",
+    "light": "Bright even wash from beside the doorway, prize-room dust kicked up, short hard shelf shadows",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(log n) per insert or extract"
+  },
+  "trap": "Re-sort the whole shelf after every insert — only the one ancestor path was ever out of order.",
+  "probe": {
+    "room": "the sports-club prize room with its size-graded trophy shelf",
+    "who": "Tya pointing to a valid five-trophy min-heap while Ben watches the extracted order",
+    "impossible": "the two smallest roots floating to the extraction panel in order",
+    "means": "append then sift up; on extract move the tail to the root and sift down — only one ancestor path moves"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/trophy-shelf/shelf-rank/heap-operations/variants/room-extended.png",
+      "sha256": "8beb6de4074d655ca1966d36d1e81b385da35fc63bb114bc0285cc72692ccdfa",
+      "bytes": 2426667,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/heaps/heap-operations/extended.2c499e58a331.webp",
+      "optimizedSha256": "2c499e58a331b5fca3aaf8735ee2cd0a8cd3b1c9c15edb9e138db7da6172e1dc"
+    }
+  ]
+}

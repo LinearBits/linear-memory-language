@@ -1,0 +1,65 @@
+{
+  "id": "prep-trees-binary-tree-traversal-iteratively",
+  "setting": "stairwell-landing",
+  "kit": "badger",
+  "settingLine": "Brick service stairwell with a five-node binary tree board and a five-value inorder result.",
+  "anchor": {
+    "owner": "badger",
+    "beacon": null,
+    "performer": null,
+    "action": "Badger traces left-root-right and records 4,2,5,1,3 using a plate stack.",
+    "face": "Determination — brows down and in, lids narrowed, lower lip over a set jaw, head low, weight on the front paw."
+  },
+  "support": [
+    {
+      "owner": null,
+      "beacon": null,
+      "performer": "h",
+      "doing": "the depth-scale body on the mid landing — full height, boot on the first step, palm on that landing's rail, a flight above his head and one below his feet",
+      "face": "Measuring stillness — chin lifted, gaze running up the well, palm flat on the rail, mouth closed, feet square"
+    }
+  ],
+  "cast": [
+    "h",
+    "link"
+  ],
+  "witness": {
+    "human": "link",
+    "doing": "one pace in on the side wall at the near edge, a coil of cord at his belt",
+    "face": "Craft wince — brows knit, one eye squeezed, mouth pulled sideways, shoulders hunched toward the drifting tiles"
+  },
+  "null_marker": null,
+  "data": "Tree [1,2,3,4,5]; iterative inorder [4,2,5,1,3].",
+  "modifiers": [],
+  "props": [],
+  "turn": "Popping is when you visit.",
+  "oddity": "The niche tiles Badger frees float up the banister and lay themselves along the rail in sorted order, nothing touching them.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "medium",
+    "light": "warm even wash down the well from the door side, flour dust in the air",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "Visit each node as you push it — you get pre-order; the value is only read when the plate comes off.",
+  "probe": {
+    "room": "brick stairwell with tree 1 / 2,3 / 4,5 under 2",
+    "who": "a miner badger at the bottom of a trenched left spine, plates stacked behind him",
+    "impossible": "plates stacking and unwinding while the five nodes appear in inorder",
+    "means": "push while going left; pop to visit and record; then step into the popped node's right child"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/stairwell-landing/badger/prep-trees-binary-tree-traversal-iteratively/variants/room-extended.png",
+      "sha256": "143c68c3a653edb81de14353270f36735a739f1f190e1322c3e1c4fa4cd6558b",
+      "bytes": 2726244,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/trees/prep-trees-binary-tree-traversal-iteratively/extended.b1c1a9901587.webp",
+      "optimizedSha256": "b1c1a9901587432723565bd7b93e55a76f345c44e2023b40bd1a59cf711baf77"
+    }
+  ]
+}

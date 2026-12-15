@@ -1,0 +1,61 @@
+{
+  "id": "prep-math-basic-calculator-ii",
+  "setting": "plate-tower",
+  "kit": "buffer",
+  "settingLine": "A canteen scullery has a plate tower next to a board showing one arithmetic expression.",
+  "anchor": {
+    "owner": "buffer",
+    "beacon": null,
+    "performer": null,
+    "action": "A buffer tortoise resolves the multiplication tile before adding the remaining term.",
+    "face": "Unbothered serenity: half-lidded eyes, tiny smile, both hands deliberate on the tile he is setting down."
+  },
+  "support": [],
+  "cast": [
+    "h"
+  ],
+  "witness": {
+    "human": "h",
+    "doing": "mid-depth beside the counter, one hand flat on the steel, badge chain hanging",
+    "face": "Appraisal broken: one eye still narrowed, cheek up, mouth open, chin lifted, head turned to the plate restamping itself."
+  },
+  "null_marker": null,
+  "data": "The board shows 3 + 2 × 2, then 2 × 2 = 4, then 3 + 4 = 7.",
+  "modifiers": [
+    {
+      "name": "running total",
+      "where": "a graduated jug at the counter's end, filled to the level of the plates' total"
+    }
+  ],
+  "props": [],
+  "turn": "resolve times into the top",
+  "oddity": "The tower's top plate restamps itself from 2 to 4 the instant Buffer's star tile touches the rail — no hand anywhere near it.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "subtle",
+    "light": "Warm even wash off scrubbed steel, steam drifting in from a sink out of frame, unhurried and flat.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "Evaluate strictly left to right and 3+2*2 comes out ten.",
+  "probe": {
+    "room": "the scullery with a plate tower and expression board",
+    "who": "a tortoise laying the expression's tiles past the tower",
+    "impossible": "the multiplication term becoming 4 before the 3 is added",
+    "means": "push each term as a plate, sign and all; on star or slash fold the new number into the top plate; total the tower at the end"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/plate-tower/buffer/prep-math-basic-calculator-ii/variants/room-extended.png",
+      "sha256": "4c5cace266f7e80277190d3570c31e32ae0f42444ee156719ccf4b1545b5e7ff",
+      "bytes": 2503905,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/math/basic-calculator/extended.0e5af4a3170b.webp",
+      "optimizedSha256": "0e5af4a3170bbacea6a24517db9a202bf038286ffee7d96ee25b6c881b88e9d6"
+    }
+  ]
+}

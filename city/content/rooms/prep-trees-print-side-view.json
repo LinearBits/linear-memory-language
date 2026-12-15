@@ -1,0 +1,65 @@
+{
+  "id": "prep-trees-print-side-view",
+  "setting": "stairwell-landing",
+  "kit": "gigabyte",
+  "settingLine": "Window-lit stairwell with the exact five-node tree and right-side result.",
+  "anchor": {
+    "owner": "gigabyte",
+    "beacon": null,
+    "performer": null,
+    "action": "Gigabyte marks the final node on each level: 1, then 3, then 4.",
+    "face": "Hunger-joy — mouth wide open in a grin, eyes crescent, belly forward, claws spread at the landing, rings spreading."
+  },
+  "support": [
+    {
+      "owner": null,
+      "beacon": null,
+      "performer": "prof-quest",
+      "doing": "at full height on the middle landing, boot on the first tread, palm flat on the rail, facing up the well — the room's depth unit",
+      "face": "Measuring stillness — chin lifted, spine straight, mouth closed, gaze running up the well, palm flat on the rail"
+    }
+  ],
+  "cast": [
+    "prof-quest",
+    "link"
+  ],
+  "witness": {
+    "human": "link",
+    "doing": "one pace in on the side wall beside the rope-line, chains clipped at his belt, a broom against his shoulder",
+    "face": "Wince — shoulders up, teeth showing, head turned to the landing swinging out of the wall, flinching lean-back"
+  },
+  "null_marker": null,
+  "data": "Tree [1,2,3,null,5,null,4] → right-side view [1,3,4].",
+  "modifiers": [],
+  "props": [],
+  "turn": "Keep each ring's last landing.",
+  "oddity": "As his ring reaches each tier's last landing, that landing swings out of the wall into the open well like a drawer.",
+  "tone": {
+    "register": "warm triumph",
+    "intensity": "medium",
+    "light": "golden window light raking across the well, dust motes lifting, the swung-out landings lit brightest",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "Follow the rightmost child all the way down — a short right spine hides deeper nodes on the left.",
+  "probe": {
+    "room": "stairwell with five-node right-leaning tree and bright window",
+    "who": "a teal lizard mid-landing with rings in the floor, an explorer measuring the well, a boy with a broom on the side wall",
+    "impossible": "the rightmost node on each tier shining toward the window",
+    "means": "BFS by level; take the node at index size-1 of each level — the last one seen on that ring"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/stairwell-landing/gigabyte/prep-trees-print-side-view/variants/room-extended.png",
+      "sha256": "faa1d45bdf34147d3142e56afaa7908ca377b34074a728ee1be6f5762aa3b87a",
+      "bytes": 2551380,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/trees/prep-trees-print-side-view/extended.a9a670b68d0c.webp",
+      "optimizedSha256": "a9a670b68d0c0198bdb54b17508e38d304f8bda3d708014de392053c489204d7"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "id": "prep-math-is-odd-number",
+  "setting": "pantry-run",
+  "kit": "byte-switches",
+  "settingLine": "A brick investigation workshop holds a plain eight-switch panel beside a parity proof board.",
+  "anchor": {
+    "owner": null,
+    "beacon": "byte-switches",
+    "performer": "h",
+    "action": "A detective gestures across five down and three up levers as the adjacent board gives the parity result.",
+    "face": "Methodical: brows level, lips pressed, finger on the end switch, the long arm along the row, eyes on that switch, head still."
+  },
+  "support": [],
+  "cast": [
+    "h",
+    "tya"
+  ],
+  "witness": {
+    "human": "tya",
+    "doing": "one pace in beside the counter, both hands on the bin rim, body twisted up toward the floating walnut",
+    "face": "Quick shock: brows shot up, round O-mouth, eyes wide, head snapped back, weight on the back foot, gaze on the floating walnut"
+  },
+  "null_marker": null,
+  "data": "The board reads 7=00000111, 7 & 1=1, odd=true; exactly eight switches show five down then three up.",
+  "modifiers": [
+    {
+      "name": "partitioning",
+      "where": "a small wooden divider across the bin, paired walnuts on one side, the single leftover on the other"
+    }
+  ],
+  "props": [],
+  "turn": "Only the last bit matters.",
+  "oddity": "The three pairs have fused into smooth blank spheres, while the leftover walnut floats a hand above the bin, tugging his toggle upright.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "medium",
+    "light": "Warm even wash raking from beside the doorway across the counter, flour dust drifting in it.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(1)"
+  },
+  "trap": "Testing n % 2 == 1, which is false for negative odd numbers wherever the remainder keeps the sign — the low bit never lies.",
+  "probe": {
+    "room": "the brick investigation workshop with one eight-switch panel",
+    "who": "the tallest man in the cast, one finger under the row's end toggle",
+    "impossible": "the rightmost raised lever alone deciding whether the number is odd",
+    "means": "n & 1 — the lowest bit alone decides parity"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/pantry-run/byte-switches/prep-math-is-odd-number/variants/room-extended.png",
+      "sha256": "f43788e6406775904dbf90acbc718ab1b5bdf46b265dfe52d694d73b0dc8df9f",
+      "bytes": 2605288,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/math/odd-number/extended.8b9fa4b546b0.webp",
+      "optimizedSha256": "8b9fa4b546b025627a2ea33d4df57c92724f303d80d9db7d7140061a844ac5ee"
+    }
+  ]
+}

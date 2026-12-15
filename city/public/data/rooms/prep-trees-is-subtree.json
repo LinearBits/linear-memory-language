@@ -1,0 +1,65 @@
+{
+  "id": "prep-trees-is-subtree",
+  "setting": "stairwell-landing",
+  "kit": "badger",
+  "settingLine": "Split stairwell with a large tree board beside its exact three-node pattern board.",
+  "anchor": {
+    "owner": "badger",
+    "beacon": null,
+    "performer": null,
+    "action": "Badger finds the matching 4-1-2 subtree beneath root 3.",
+    "face": "Determination: brows down and in, lids narrowed, lower lip over a set jaw, head low, shoulders driving, pickaxe mid-swing."
+  },
+  "support": [
+    {
+      "owner": null,
+      "beacon": "sad-return",
+      "performer": "link",
+      "doing": "trudging back up from the landing where the model stopped matching, over his own out-and-back prints, hands empty",
+      "face": "Empty-handed: brows drawn in and up at the centre, lids heavy, mouth flat, head down, shoulders dropped, palms turned out, walking."
+    }
+  ],
+  "cast": [
+    "ness",
+    "link"
+  ],
+  "witness": {
+    "human": "ness",
+    "doing": "full height on the top landing, palm flat on its rail, one flight above her head and one below her boots",
+    "face": "Doubting lean: chin tucked, head turned to the growing model, one eye narrowed with the cheek pushed up, mouth pulled to one side."
+  },
+  "null_marker": null,
+  "data": "Big tree [3,4,5,1,2] contains pattern [4,1,2]: true.",
+  "modifiers": [],
+  "props": [],
+  "turn": "Try a full match everywhere",
+  "oddity": "The model staircase grows to full size wherever its landings match Badger's, then snaps small again the step he moves past.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "medium",
+    "light": "warm even wash from beside the doorway, the model throwing a second small staircase shadow across the landing",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n·m)"
+  },
+  "trap": "Declare a match as soon as some node's value equals the subtree's root, without comparing the rest of the shape.",
+  "probe": {
+    "room": "stairwell with five-node big tree and three-node pattern tree",
+    "who": "a miner badger trenching past the landing, a goggled boy trudging back empty-handed, a teen detective measuring above",
+    "impossible": "the matching 4-1-2 branch and pattern lighting together while node 5 stays outside",
+    "means": "at every node run a full same-shape check against the pattern, and recurse into both children if it fails"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/stairwell-landing/badger/prep-trees-is-subtree/variants/room-extended.png",
+      "sha256": "aa09a47934ce6158c52e8cb29475ae0927b8ca2e1d55425e09724e606e477571",
+      "bytes": 2538959,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/trees/prep-trees-is-subtree/extended.7a63f2fa7209.webp",
+      "optimizedSha256": "7a63f2fa7209c88c2756fd31d2c80880c403c26a23cbe3da048571f3899d1b91"
+    }
+  ]
+}

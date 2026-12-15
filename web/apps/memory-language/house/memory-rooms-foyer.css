@@ -1,0 +1,1133 @@
+/*
+ * Direction A — Recall Room. Editorial landing for a bare Memory House visit.
+ * Tokens come from `memory-room-tokens.css` via the page root. No `@layer`.
+ * Local mixes stay derived from `--mroom-*` so this is not a second palette.
+ */
+
+@import '../rooms/memory-room-tokens.css';
+
+.mroom-foyer {
+  --foyer-paper: color-mix(in srgb, var(--mroom-surface) 92%, var(--mroom-accent));
+  --foyer-hair: color-mix(in srgb, var(--mroom-edge) 82%, var(--mroom-accent));
+  --foyer-bad: var(--bad, #f97066);
+  --foyer-good: var(--good, #6ce9a6);
+  --foyer-card: color-mix(in srgb, var(--mroom-surface) 86%, var(--mroom-surface-2));
+  overflow: auto;
+  isolation: isolate;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  font-family: var(--sans, Outfit, ui-sans-serif, system-ui, sans-serif);
+  background:
+    radial-gradient(
+      ellipse 36rem 16rem at 82% 0%,
+      color-mix(in srgb, var(--mroom-accent) 14%, transparent),
+      transparent 68%
+    ),
+    radial-gradient(
+      ellipse 28rem 14rem at 8% 18%,
+      color-mix(in srgb, var(--mroom-accent) 7%, transparent),
+      transparent 70%
+    );
+}
+
+.mroom-foyer__inner {
+  max-width: 78rem;
+  margin-inline: auto;
+  padding: clamp(0.85rem, 2vw, 1.35rem) clamp(1rem, 3.2vw, 2rem) 2.4rem;
+}
+
+.mroom-foyer__statement {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(18rem, 1.15fr);
+  gap: 1rem 1.75rem;
+  align-items: center;
+  max-width: none;
+  padding-block: clamp(0.85rem, 2.4vw, 1.35rem) 0.35rem;
+}
+
+.mroom-foyer__copy {
+  min-width: 0;
+  max-width: 42rem;
+}
+
+.mroom-foyer__scene {
+  position: relative;
+  margin: 0;
+  min-width: 0;
+  border: 1px solid var(--foyer-hair);
+  border-radius: 1.05rem;
+  background:
+    radial-gradient(
+      70% 80% at 18% 42%,
+      color-mix(in srgb, var(--mroom-accent) 16%, transparent),
+      transparent 58%
+    ),
+    color-mix(in srgb, var(--mroom-surface-2) 88%, var(--mroom-accent));
+  padding: 0.35rem 0.4rem 0.2rem;
+}
+
+.mroom-foyer__scene--plate {
+  border: 0;
+  background: none;
+  padding: 0;
+}
+
+.mroom-foyer__stage {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-radius: 1.15rem;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  padding: 0;
+  background: var(--mroom-plate-ground);
+  box-shadow: var(--mroom-shadow-plate);
+  cursor: pointer;
+  font: inherit;
+  color: var(--mroom-on-plate);
+  text-align: left;
+}
+
+.mroom-foyer__stage img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  transform: scale(1.01);
+  transition: transform 520ms var(--mroom-ease);
+}
+
+.mroom-foyer__stage:hover img {
+  transform: scale(1.045);
+}
+
+.mroom-foyer__stage-copy {
+  position: absolute;
+  z-index: 2;
+  inset: auto 0 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  padding: 3.2rem 1rem 0.9rem;
+  background: linear-gradient(
+    to top,
+    rgb(5 8 10 / 0.88) 0%,
+    rgb(5 8 10 / 0.2) 62%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.mroom-foyer__stage-kicker {
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--mroom-on-plate) 78%, var(--mroom-accent));
+}
+
+.mroom-foyer__stage-copy strong {
+  font-size: clamp(1.15rem, 2vw, 1.55rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.mroom-foyer__stage-copy > span:last-child {
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: color-mix(in srgb, var(--mroom-on-plate) 74%, transparent);
+}
+
+.mroom-foyer__scene--plate .mroom-foyer__legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.mroom-foyer__scene-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.mroom-foyer__scene-cap {
+  margin: 0.1rem 0.15rem 0.05rem;
+  font-size: 0.68rem;
+  font-weight: 300;
+  letter-spacing: 0.01em;
+  text-align: center;
+  color: var(--mroom-ink-3);
+}
+
+.mroom-foyer__scene-wall {
+  fill: none;
+  stroke: var(--foyer-hair);
+  stroke-width: 1.4;
+}
+
+.mroom-foyer__scene-room--live {
+  fill: color-mix(in srgb, var(--mroom-accent) 14%, var(--mroom-surface-2));
+}
+
+.mroom-foyer__scene-room--walk {
+  fill: color-mix(in srgb, var(--mroom-surface-2) 82%, var(--mroom-ink));
+}
+
+.mroom-foyer__scene-room--speak {
+  fill: color-mix(in srgb, var(--mroom-plate-ground) 62%, var(--mroom-surface));
+}
+
+.mroom-foyer__scene-floor {
+  stroke: color-mix(in srgb, var(--mroom-ink-3) 28%, transparent);
+  stroke-width: 1;
+}
+
+.mroom-foyer__scene-ink {
+  fill: none;
+  stroke: color-mix(in srgb, var(--mroom-ink-2) 80%, transparent);
+  stroke-width: 1.6;
+}
+
+.mroom-foyer__scene-door {
+  fill: none;
+  stroke: var(--mroom-accent);
+  stroke-width: 4.2;
+  stroke-linecap: round;
+}
+
+.mroom-foyer__scene-label {
+  fill: var(--mroom-ink-2);
+  font-family: inherit;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-anchor: middle;
+  text-transform: uppercase;
+}
+
+.mroom-foyer__scene-pane {
+  fill: color-mix(in srgb, var(--mroom-ink) 8%, var(--mroom-surface-2));
+  stroke: color-mix(in srgb, var(--mroom-ink-2) 70%, transparent);
+  stroke-width: 1.5;
+}
+
+.mroom-foyer__scene-plate {
+  fill: var(--mroom-plate-ground);
+}
+
+.mroom-foyer__scene-fill {
+  fill: color-mix(in srgb, var(--mroom-accent) 42%, var(--mroom-surface));
+  stroke: color-mix(in srgb, var(--mroom-accent-ink) 70%, transparent);
+  stroke-width: 1.15;
+}
+
+.mroom-foyer__scene-solid {
+  fill: color-mix(in srgb, var(--mroom-ink-2) 62%, var(--mroom-surface));
+}
+
+.mroom-foyer__scene-accent {
+  fill: none;
+  stroke: var(--mroom-accent-ink);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+}
+
+.mroom-foyer__scene-glow {
+  fill: color-mix(in srgb, var(--mroom-accent) 38%, transparent);
+}
+
+.mroom-foyer__scene-shade {
+  fill: color-mix(in srgb, var(--mroom-accent) 55%, var(--mroom-surface));
+  stroke: var(--mroom-accent-ink);
+  stroke-width: 1;
+}
+
+.mroom-foyer__scene-lamp {
+  fill: var(--mroom-accent);
+}
+
+.mroom-foyer__scene-pin {
+  fill: var(--mroom-accent);
+}
+
+.mroom-foyer__scene-num,
+.mroom-foyer__mark-num {
+  fill: var(--mroom-on-accent);
+  font-size: 11px;
+  font-weight: 700;
+  text-anchor: middle;
+  font-family: var(--mroom-mono);
+}
+
+.mroom-foyer__scene-bubble > rect,
+.mroom-foyer__scene-bubble > path {
+  fill: color-mix(in srgb, var(--mroom-accent) 22%, var(--mroom-surface));
+  stroke: var(--mroom-accent);
+  stroke-width: 1.1;
+}
+
+.mroom-foyer__scene-bubble-icon {
+  fill: var(--mroom-accent-ink);
+}
+
+.mroom-foyer__scene-ghost,
+.mroom-foyer__mark-ghost {
+  fill: none;
+  stroke: color-mix(in srgb, var(--mroom-ink-2) 55%, transparent);
+  stroke-width: 1.15;
+  stroke-dasharray: 2.2 2.4;
+}
+
+.mroom-foyer__scene-voice {
+  fill: none;
+  stroke: var(--mroom-accent);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+
+.mroom-foyer__scene-walker {
+  fill: var(--mroom-ink);
+}
+
+.mroom-foyer__scene-walker-body {
+  fill: none;
+  stroke: var(--mroom-ink);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.mroom-foyer__scene-path,
+.mroom-foyer__mark-path {
+  fill: none;
+  stroke: var(--mroom-accent);
+  stroke-width: 1.8;
+  stroke-dasharray: 4 5;
+  stroke-linecap: round;
+}
+
+.mroom-foyer__scene-path--long {
+  stroke-width: 1.15;
+  opacity: 0.72;
+  animation: mroom-foyer-walk 10s linear forwards;
+}
+
+.mroom-foyer__loop {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin: 0.85rem 0 0.15rem;
+  padding: 0;
+  border: 0;
+}
+
+.mroom-foyer__beat {
+  display: grid;
+  grid-template-columns: 3.6rem minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: 0.65rem;
+  row-gap: 0.12rem;
+  align-content: center;
+  min-width: 0;
+  border: 1px solid var(--foyer-hair);
+  border-radius: 0.9rem;
+  background: var(--foyer-card);
+  padding: 0.7rem 0.8rem;
+}
+
+.mroom-foyer__beat-mark {
+  grid-row: 1 / span 2;
+  align-self: start;
+  width: 4.1rem;
+  color: var(--mroom-ink-2);
+}
+
+.mroom-foyer__beat-mark svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.mroom-foyer__beat strong {
+  align-self: end;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--mroom-ink);
+}
+
+.mroom-foyer__beat > span:last-child {
+  font-size: 0.7rem;
+  font-weight: 300;
+  line-height: 1.35;
+  color: var(--mroom-ink-3);
+}
+
+.mroom-foyer__mark-room {
+  fill: color-mix(in srgb, var(--mroom-surface-2) 72%, var(--mroom-accent));
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+
+.mroom-foyer__mark-fill {
+  fill: color-mix(in srgb, var(--mroom-accent) 36%, transparent);
+}
+
+.mroom-foyer__mark-glow {
+  fill: color-mix(in srgb, var(--mroom-accent) 58%, transparent);
+}
+
+.mroom-foyer__mark-pin {
+  fill: var(--mroom-accent);
+}
+
+.mroom-foyer__kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.55rem;
+  margin: 0 0 0.45rem;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mroom-ink-3);
+}
+
+.mroom-foyer__house-mark {
+  width: 0.95rem;
+  height: 0.85rem;
+  color: var(--mroom-accent-ink);
+}
+
+.mroom-foyer__kicker-meta {
+  letter-spacing: 0.04em;
+  text-transform: none;
+  font-family: var(--mroom-mono);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: color-mix(in srgb, var(--mroom-accent-ink) 70%, var(--mroom-ink-3));
+}
+
+.mroom-foyer__statement h1 {
+  margin: 0;
+  max-width: 16ch;
+  font-size: clamp(2.05rem, 4.1vw, 3.05rem);
+  font-weight: 560;
+  letter-spacing: -0.042em;
+  line-height: 1.02;
+  text-wrap: balance;
+  color: var(--mroom-ink);
+}
+
+.mroom-foyer__statement h1 em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--mroom-accent-ink);
+}
+
+.mroom-foyer__lead {
+  margin: 0.7rem 0 0;
+  max-width: 38rem;
+  font-size: 0.95rem;
+  font-weight: 380;
+  line-height: 1.5;
+  color: var(--mroom-ink-2);
+}
+
+.mroom-foyer__acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+}
+
+.mroom-foyer__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  border: 1px solid var(--foyer-hair);
+  border-radius: 999px;
+  background: var(--foyer-paper);
+  padding: 0.48rem 0.9rem;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--mroom-ink);
+  cursor: pointer;
+  max-width: 100%;
+  transition:
+    border-color 140ms ease,
+    background 140ms ease,
+    transform 140ms ease;
+}
+
+.mroom-foyer__btn:hover {
+  border-color: color-mix(in srgb, var(--mroom-accent) 50%, var(--mroom-edge));
+}
+
+.mroom-foyer__btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.mroom-foyer__btn:focus-visible,
+.mroom-foyer__stage:focus-visible,
+.mroom-tonight__row:focus-visible,
+.mroom-index__search:focus-visible,
+.mroom-index__floor button:focus-visible {
+  outline: 2px solid var(--mroom-accent);
+  outline-offset: 3px;
+}
+
+.mroom-foyer__btn--go {
+  background: var(--mroom-accent);
+  border-color: var(--mroom-accent);
+  color: var(--mroom-on-accent);
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--mroom-accent) 18%, transparent);
+}
+
+.mroom-foyer__btn--go:hover {
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+}
+
+.mroom-foyer__btn--go svg {
+  width: 0.82rem;
+  height: 0.82rem;
+}
+
+.mroom-foyer__btn--continue {
+  max-width: min(100%, 16rem);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mroom-foyer__btn kbd {
+  font-family: var(--mroom-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  opacity: 0.55;
+}
+
+.mroom-foyer__num {
+  font-family: var(--mroom-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.mroom-foyer__sec {
+  padding-block: 1.05rem;
+  border-top: 1px solid var(--foyer-hair);
+}
+
+.mroom-foyer__sec-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.3rem 0.85rem;
+  margin-bottom: 0.55rem;
+}
+
+.mroom-foyer__sec-head h2 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.028em;
+  color: var(--mroom-ink);
+}
+
+.mroom-foyer__note {
+  font-size: 0.75rem;
+  color: var(--mroom-ink-3);
+}
+
+.mroom-foyer__author-index {
+  margin-top: 0.9rem;
+}
+
+.mroom-foyer__author-index summary {
+  width: fit-content;
+  cursor: pointer;
+  color: var(--mroom-accent-ink);
+  font-weight: 600;
+}
+
+.mroom-foyer__author-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: 0.6rem;
+  list-style: none;
+  margin: 0.85rem 0 0;
+  padding: 0;
+}
+
+.mroom-foyer__author-list button {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  min-height: 4.6rem;
+  padding: 0.4rem;
+  border: 1px solid var(--foyer-hair);
+  border-radius: 0.65rem;
+  background: var(--foyer-card);
+  color: var(--mroom-ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.mroom-foyer__author-list button:hover {
+  border-color: var(--mroom-accent);
+}
+
+.mroom-foyer__author-list button:focus-visible,
+.mroom-foyer__author-index summary:focus-visible {
+  outline: 2px solid var(--mroom-accent);
+  outline-offset: 2px;
+}
+
+.mroom-foyer__author-list img {
+  width: 4.3rem;
+  height: 3.6rem;
+  flex: none;
+  border-radius: 0.4rem;
+  object-fit: cover;
+}
+
+.mroom-foyer__author-list strong,
+.mroom-foyer__author-list small {
+  display: block;
+}
+
+.mroom-foyer__author-list strong {
+  font-size: 0.9rem;
+  line-height: 1.15;
+}
+
+.mroom-foyer__author-list small {
+  margin-top: 0.2rem;
+  color: var(--mroom-ink-2);
+  font-size: 0.72rem;
+}
+
+.mroom-foyer__author-list--inference {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: 0.85rem;
+}
+
+.mroom-foyer__author-list--inference button {
+  flex-direction: column;
+  align-items: stretch;
+  height: 100%;
+  padding: 0.5rem;
+}
+
+.mroom-foyer__author-list--inference img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: var(--mroom-plate-ground);
+}
+
+.mroom-foyer__author-list--inference button > span {
+  padding: 0.2rem 0.15rem 0.3rem;
+}
+
+.mroom-foyer__empty-queue {
+  margin: 0;
+  padding: 0.45rem 0.1rem;
+  color: var(--mroom-ink-2);
+  font-size: 0.85rem;
+  font-weight: 300;
+}
+
+.mroom-tonight {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.7rem;
+  margin: 0;
+  padding: 0;
+}
+
+.mroom-tonight__row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: 1px solid var(--foyer-hair);
+  border-radius: 0.95rem;
+  background: var(--foyer-card);
+  padding: 0.42rem;
+  font: inherit;
+  color: var(--mroom-ink);
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--mroom-surface) 40%, transparent);
+  transition:
+    border-color 180ms ease,
+    transform 180ms var(--mroom-ease),
+    box-shadow 180ms ease;
+}
+
+.mroom-tonight__row:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--mroom-accent) 48%, var(--mroom-edge));
+  transform: translateY(-2px);
+  box-shadow: 0 16px 36px color-mix(in srgb, var(--mroom-ink) 10%, transparent);
+}
+
+.mroom-tonight__row:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.mroom-tonight__row[data-next='true'] {
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--mroom-accent) 45%, transparent),
+    0 18px 40px color-mix(in srgb, var(--mroom-ink) 8%, transparent);
+}
+
+.mroom-tonight__media {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 0.7rem;
+  aspect-ratio: 16 / 9;
+  background: var(--mroom-plate-ground);
+}
+
+.mroom-tonight__ord {
+  position: absolute;
+  left: 0.45rem;
+  bottom: 0.45rem;
+  z-index: 1;
+  border-radius: 999px;
+  background: rgb(6 9 12 / 0.62);
+  padding: 0.12rem 0.42rem;
+  font-family: var(--mroom-mono);
+  font-size: 0.64rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+  color: var(--mroom-on-plate);
+}
+
+.mroom-tonight__face {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  background: var(--mroom-plate-ground);
+  border: 0;
+  transition: transform 480ms var(--mroom-ease);
+}
+
+.mroom-tonight__row:hover:not(:disabled) .mroom-tonight__face {
+  transform: scale(1.045);
+}
+
+.mroom-tonight__body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.55rem;
+  min-width: 0;
+  padding: 0.15rem 0.2rem 0.2rem;
+}
+
+.mroom-tonight__copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.18rem;
+}
+
+.mroom-tonight__title {
+  min-width: 0;
+  font-size: 0.92rem;
+  font-weight: 640;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.mroom-tonight__cue {
+  min-width: 0;
+  font-size: 0.75rem;
+  color: var(--mroom-ink-3);
+}
+
+.mroom-tonight__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.mroom-tonight__decay {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 1rem;
+  color: var(--mroom-state, var(--mroom-ink-3));
+}
+
+.mroom-tonight__decay i {
+  width: 6px;
+  height: 5px;
+  border-radius: 2px;
+  background: var(--mroom-edge);
+}
+
+.mroom-tonight__decay i:nth-child(2) {
+  height: 7px;
+}
+.mroom-tonight__decay i:nth-child(3) {
+  height: 9px;
+}
+.mroom-tonight__decay i:nth-child(4) {
+  height: 11px;
+}
+.mroom-tonight__decay i:nth-child(5) {
+  height: 13px;
+}
+.mroom-tonight__decay i:nth-child(6) {
+  height: 15px;
+}
+.mroom-tonight__decay i:nth-child(7) {
+  height: 16px;
+}
+
+.mroom-tonight__decay i.on {
+  background: currentColor;
+}
+
+.mroom-tonight__row[data-state='faded'] {
+  --mroom-state: var(--foyer-bad);
+}
+
+.mroom-tonight__row[data-state='fading'] {
+  --mroom-state: var(--mroom-warn);
+}
+
+.mroom-tonight__row[data-state='firm'] {
+  --mroom-state: var(--foyer-good);
+}
+
+.mroom-tonight__row[data-state='fresh'] {
+  --mroom-state: var(--mroom-accent-ink);
+}
+
+.mroom-tonight__when {
+  display: none;
+  font-size: 0.72rem;
+  color: var(--mroom-ink-3);
+}
+
+.mroom-tonight__row[data-dated='true'] .mroom-tonight__when {
+  display: inline;
+}
+
+.mroom-tonight__state {
+  position: absolute;
+  top: 0.45rem;
+  right: 0.45rem;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  border: 1px solid rgb(255 255 255 / 0.22);
+  border-radius: 999px;
+  background: rgb(6 9 12 / 0.62);
+  padding: 0.14rem 0.48rem;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--mroom-on-plate);
+}
+
+.mroom-tonight__state::before {
+  content: '';
+  width: 0.34rem;
+  height: 0.34rem;
+  border-radius: 999px;
+  background: var(--mroom-state, var(--mroom-on-plate));
+}
+
+.mroom-index__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.75rem;
+  margin-bottom: 0.7rem;
+}
+
+.mroom-index__count {
+  display: none;
+}
+
+.mroom-index__search {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex: 1 1 18rem;
+  min-width: min(100%, 16rem);
+  margin: 0;
+  border: 1px solid var(--foyer-hair);
+  border-radius: 999px;
+  background: var(--foyer-card);
+  padding: 0.52rem 0.9rem;
+  font: inherit;
+  font-size: 0.84rem;
+  color: var(--mroom-ink-3);
+  cursor: pointer;
+  text-align: left;
+  transition:
+    border-color 140ms ease,
+    color 140ms ease;
+}
+
+.mroom-index__search:hover {
+  border-color: color-mix(in srgb, var(--mroom-accent) 50%, var(--mroom-edge));
+  color: var(--mroom-ink);
+}
+
+.mroom-index__search svg {
+  width: 0.82rem;
+  height: 0.82rem;
+  flex: 0 0 auto;
+}
+
+.mroom-index__search span {
+  flex: 1 1 auto;
+}
+
+.mroom-index__search kbd {
+  font-family: var(--mroom-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  opacity: 0.55;
+}
+
+.mroom-index__cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr));
+  gap: 0.7rem;
+}
+
+.mroom-index__wing {
+  margin: 0;
+  border: 1px solid var(--foyer-hair);
+  border-radius: 0.9rem;
+  background: var(--foyer-card);
+  padding: 0.7rem 0.75rem 0.55rem;
+}
+
+.mroom-index__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.45rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--foyer-hair);
+}
+
+.mroom-index__head h3 {
+  margin: 0;
+  font-size: 0.84rem;
+  font-weight: 680;
+  letter-spacing: -0.02em;
+}
+
+.mroom-index__floor {
+  margin-top: 0.42rem;
+}
+
+.mroom-index__floor-name {
+  display: flex;
+  align-items: center;
+  gap: 0.32rem;
+  margin: 0 0 0.12rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--mroom-ink-3);
+}
+
+.mroom-index__tick {
+  flex: 0 0 auto;
+  width: 3px;
+  height: 12px;
+  border-radius: 2px;
+  background: var(--mroom-edge);
+}
+
+.mroom-index__tick[data-strength='low'] {
+  background: color-mix(in srgb, var(--mroom-accent) 42%, var(--mroom-surface));
+}
+
+.mroom-index__tick[data-strength='mid'] {
+  background: color-mix(in srgb, var(--mroom-accent) 68%, var(--mroom-surface));
+}
+
+.mroom-index__tick[data-strength='high'] {
+  background: var(--mroom-accent);
+}
+
+.mroom-index__floor ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.mroom-index__floor button {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  width: 100%;
+  margin: 0;
+  border: 0;
+  background: none;
+  padding: 0.12rem 0.1rem 0.12rem 0;
+  font: inherit;
+  color: var(--mroom-ink-2);
+  text-align: left;
+  cursor: pointer;
+  border-radius: 0.3rem;
+}
+
+.mroom-index__floor button:hover {
+  color: var(--mroom-ink);
+  background: color-mix(in srgb, var(--mroom-accent) 6%, transparent);
+}
+
+.mroom-index__name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.8rem;
+}
+
+.mroom-index__num {
+  flex: 0 0 auto;
+  font-family: var(--mroom-mono);
+  font-size: 0.68rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--mroom-ink-3);
+}
+
+.mroom-foyer__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.55rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--foyer-hair);
+  font-size: 0.7rem;
+  color: var(--mroom-ink-3);
+}
+
+.mroom-foyer .mroom-preview {
+  height: auto;
+  min-height: 0;
+  grid-template-rows: auto auto auto auto;
+  margin-top: 0.35rem;
+  padding-bottom: 0.4rem;
+}
+
+.mroom-foyer .mroom-preview .mroom-page__house-strip {
+  justify-content: center;
+  border-bottom: 0;
+  background: none;
+  padding-inline: 0;
+}
+
+.mroom-foyer .mroom-preview__plate {
+  min-height: 0;
+  border-radius: 1rem;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--mroom-accent) 16%, transparent),
+    0 22px 48px rgb(0 0 0 / 0.32);
+}
+
+.mroom-foyer .mroom-preview__plate img {
+  max-height: min(22vh, 14rem);
+}
+
+@media (max-width: 980px) {
+  .mroom-tonight {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .mroom-foyer__statement {
+    grid-template-columns: 1fr;
+  }
+  .mroom-foyer__scene:not(.mroom-foyer__scene--plate) {
+    max-width: 26rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .mroom-foyer__statement {
+    padding-block: 0.7rem 0.85rem;
+  }
+  .mroom-foyer__loop,
+  .mroom-tonight {
+    grid-template-columns: 1fr;
+  }
+  .mroom-foyer__loop {
+    gap: 0.35rem;
+  }
+  /* The mark keeps both rows beside the words: placed in one row, it pushed
+     the lead into the mark's own narrow column. */
+  .mroom-foyer__beat-mark {
+    width: 3.6rem;
+  }
+}
+
+@keyframes mroom-foyer-walk {
+  to {
+    stroke-dashoffset: -78;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mroom-foyer__scene-path--long {
+    animation: none;
+  }
+  .mroom-foyer__btn,
+  .mroom-tonight__row,
+  .mroom-tonight__face,
+  .mroom-foyer__stage img,
+  .mroom-index__search {
+    transition: none;
+  }
+  .mroom-foyer__btn--go:hover,
+  .mroom-tonight__row:hover:not(:disabled),
+  .mroom-foyer__stage:hover img,
+  .mroom-tonight__row:hover:not(:disabled) .mroom-tonight__face {
+    filter: none;
+    transform: none;
+  }
+}

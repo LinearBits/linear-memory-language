@@ -1,0 +1,76 @@
+{
+  "id": "imp-53-find-first-and-last-position-of-element-in-sorte",
+  "setting": "pantry-run",
+  "kit": "too-hot-too-cold",
+  "settingLine": "A pantry bin run of jars in a corridor narrowed by two separate pairs of sliding partitions.",
+  "anchor": {
+    "owner": null,
+    "beacon": "too-hot-too-cold",
+    "performer": "bruno",
+    "action": "Bruno parks the first boundary just before index 3 and the second just after index 4, bracketing the two 8 jars.",
+    "face": "Too cold: leaning in, brows knotted, lips pursed, palm still ON the middle jar, weight off the shut left side."
+  },
+  "support": [],
+  "cast": [
+    "bruno",
+    "prof-quest"
+  ],
+  "witness": {
+    "human": "prof-quest",
+    "doing": "mid-depth beside the run, goggles pushed up, one hand flat on the far partition, gaze on the twins",
+    "face": "Flustered fascination: brows high, eyes wide, mouth open, head snapped to the budding twin jars, knees bent, both hands rising."
+  },
+  "null_marker": null,
+  "data": "Exactly six sorted input jars read 5, 7, 7, 8, 8, 10 at indices 0..5. The target 8 occupies indices 3 and 4.",
+  "modifiers": [
+    {
+      "name": "sorting",
+      "where": "the jars already stand graded small to large along the run before either search begins"
+    },
+    {
+      "name": "duplicate detection",
+      "where": "Two adjacent 7 jars and two adjacent 8 jars show duplicate runs; only the two 8s are the target."
+    }
+  ],
+  "props": [],
+  "turn": "Two bounds; the gap counts.",
+  "oddity": "The identical jars keep splitting apart under his palm, a new twin budding between them, and the two partitions count themselves wider apart.",
+  "tone": {
+    "register": "comic chaos",
+    "intensity": "theatrical",
+    "light": "Bright even wash raking in from beside the doorway, flour puffing where a partition slammed, one jar still rocking.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(log n)"
+  },
+  "trap": "Find one match then walk outward to both ends — each boundary is its own halving search on a sorted run.",
+  "probe": {
+    "room": "the pantry run with two pairs of sliding partitions closing on it",
+    "who": "a big bald man with his palm on the middle jar, one partition shut, another parked right",
+    "impossible": "the identical jars budding new twins between them while the partitions count wider",
+    "means": "binary search the first index at or above the key and the first index above it; the gap between them is the range"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/pantry-run/too-hot-too-cold/imp-53-find-first-and-last-position-of-element-in-sorte/variants/room-extended.png",
+      "sha256": "e379fd92abdca4757975a5550ff8d00c87f96cfa64cde7ee8cb603ae03a124f6",
+      "bytes": 1460712,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/binary-search/imp-53-find-first-and-last-position-of-element-in-sorte/extended.bcb20a881be4.webp",
+      "optimizedSha256": "bcb20a881be422d323f883146f1b66f3ab9aa0658139ace7bf385c06f4a5a2b6"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-alternate-v2",
+      "sourcePath": "art/rooms/problems/pantry-run/too-hot-too-cold/imp-53-find-first-and-last-position-of-element-in-sorte/variants/room-v2.png",
+      "sha256": "f32e11b3fbb35ba424da4cac2ecb3f640a9d8dd21cbe7f0674a95efdeb268efd",
+      "bytes": 1553941,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/binary-search/imp-53-find-first-and-last-position-of-element-in-sorte/alternate/v2.5968da72c78e.webp",
+      "optimizedSha256": "5968da72c78e47e3c7941bd5b2096428d76565b4c39638535314e48e0ec54210"
+    }
+  ]
+}

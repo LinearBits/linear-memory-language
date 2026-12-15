@@ -1,0 +1,61 @@
+{
+  "id": "prep-math-cinema-seat-allocation",
+  "setting": "key-cabinet",
+  "kit": "byte-switches",
+  "settingLine": "A cinema planning desk holds three row decision cards before theater seating.",
+  "anchor": {
+    "owner": null,
+    "beacon": "byte-switches",
+    "performer": "ness",
+    "action": "A child points to the first reserved-row card while the family counts add to four.",
+    "face": "Startled recoil: brows up, mouth open, head pulled back, free hand splayed, eyes on the tickets curling into her palm."
+  },
+  "support": [
+    {
+      "owner": null,
+      "beacon": "null-doorway",
+      "performer": "leo",
+      "doing": "standing at the middle four-seat block, a family's ticket withdrawn and held against his chest",
+      "face": "Invalidity recoil: brows up, lids wide, mouth pulled tight, head pulled back, weight back off the doorway line."
+    }
+  ],
+  "cast": [
+    "ness",
+    "leo"
+  ],
+  "witness": null,
+  "null_marker": "Mr. Null fills a free-standing open doorway at the row's far end, on the straight line of drained seat tiles running back from the blocked middle block.",
+  "data": "n=3; reserved seats by row [2,3,8], [6], [1,10]; families 1+1+2=4.",
+  "modifiers": [],
+  "props": [],
+  "turn": "left and right free: two",
+  "oddity": "Her finger clears the left four levers and the right four snap up untouched, two paper tickets curling out of the board's seam into her palm.",
+  "tone": {
+    "register": "warm triumph",
+    "intensity": "medium",
+    "light": "Golden late-afternoon light through a projection port, dust motes crossing the lever board, chins lifted.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(reservations)"
+  },
+  "trap": "Build all n rows of ten seats and scan them — n runs to a billion and the reservations are a handful.",
+  "probe": {
+    "room": "the cinema planning desk with three row cards",
+    "who": "a teen detective with her finger on one seat lever, a boy backing off a blocked block",
+    "impossible": "each reserved-row card converting exactly into the allowed family count",
+    "means": "keep only reserved rows in a map, one bit per seat; every untouched row is two families; per reserved row test left, middle, right blocks"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/key-cabinet/byte-switches/prep-math-cinema-seat-allocation/variants/room-extended.png",
+      "sha256": "b6fecbd5ed623c7040272b6e484695eb12a2776f5bfd3127080651a4d7aa6f32",
+      "bytes": 2298354,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/math/cinema-seat-allocation/extended.24ca5926e425.webp",
+      "optimizedSha256": "24ca5926e425e5b86001c8c8f90e0b60aa4d0470eb4d83edbbb9d30f0e899d1b"
+    }
+  ]
+}

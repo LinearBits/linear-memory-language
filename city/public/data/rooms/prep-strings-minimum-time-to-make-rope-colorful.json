@@ -1,0 +1,74 @@
+{
+  "id": "prep-strings-minimum-time-to-make-rope-colorful",
+  "setting": "compositor-bench",
+  "kit": "greedy-grab",
+  "settingLine": "Festival-hall bench: five balloon sockets in one row with a color letter and removal-cost tile on each.",
+  "anchor": {
+    "owner": null,
+    "beacon": "greedy-grab",
+    "performer": "dex",
+    "action": "Dex keeps the cost-2 A and cost-4 A while the cheaper cost-1 A at each end is removed from its same-color pair.",
+    "face": "Decisive grab: brows high and relaxed, eyes on the balloon in hand, open grin, chest out, weight rocked onto the front foot."
+  },
+  "support": [
+    {
+      "owner": "buffer",
+      "beacon": null,
+      "performer": null,
+      "doing": "Buffer points to the two crossed-out cost-1 A balloons and the total 1+1=2.",
+      "face": "serene: half-lidded, tiny smile, deliberate hand setting the tile straight"
+    }
+  ],
+  "cast": [
+    "dex",
+    "tya"
+  ],
+  "witness": {
+    "human": "tya",
+    "doing": "beside the balloon rail, body turned toward the two vanishing cost-1 balloons",
+    "face": "Shock: O-mouth, round eyes, whole body twisted toward the deflating balloon."
+  },
+  "null_marker": null,
+  "data": "Five balloons have colors A,A,B,A,A and removal times [1,2,3,4,1]. Remove the first cost-1 A and final cost-1 A; keep A(2), B(3), A(4). Minimum total time is 1+1=2.",
+  "modifiers": [
+    {
+      "name": "duplicate detection",
+      "where": "the two touching a tiles identical in colour and chip, their balloons the same colour"
+    },
+    {
+      "name": "running total",
+      "where": "the cost vessel in Buffer's free hand, tallies filling as smaller twins are paid"
+    }
+  ],
+  "props": [],
+  "turn": "in each colour run keep biggest",
+  "oddity": "The cheaper A at each end crosses itself out while its more expensive same-color neighbor remains.",
+  "tone": {
+    "register": "warm triumph",
+    "intensity": "medium",
+    "light": "golden late-afternoon wash through high windows, dust motes, balloons catching the light",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "remove the first balloon of every equal pair — keep the costliest one instead and pay for the rest",
+  "probe": {
+    "room": "a festival bench with five lettered balloons and cost tiles",
+    "who": "Dex choosing the more costly A in each pair, Buffer totaling two ones, and Tya gasping",
+    "impossible": "the two cheaper A balloons crossing themselves out",
+    "means": "walk the string; within a run of equal colours sum the times and keep the max; cost adds sum minus max"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/compositor-bench/greedy-grab/prep-strings-minimum-time-to-make-rope-colorful/variants/room-extended.png",
+      "sha256": "3669435b2a14dea15e4bedda0bb14408ca1858ad58c38d6231e303ac31805ffc",
+      "bytes": 2548301,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/strings/minimum-time-to-make-rope-colorful/extended.e1cbd5de7037.webp",
+      "optimizedSha256": "e1cbd5de70371b2f2471235b3734f527dabf833e3481d30c23c907d5b5caf3e1"
+    }
+  ]
+}

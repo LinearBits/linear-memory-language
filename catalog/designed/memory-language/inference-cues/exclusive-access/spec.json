@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "path": "web/content/big-o-city-release/grammar.md",
+    "version": "v2.19",
+    "sha256": "98d050be090ad0cb430671aa100a657a7425636f47c3bfc2deeb3dc5fbd300d2"
+  },
+  "id": "exclusive-access",
+  "name": "Exclusive access",
+  "meaning": "only one participant may use a protected shared resource at a time",
+  "observation": "Ness operates the only work surface inside a small open-front workshop booth whose side entrance is latched from inside. Bruno waits outside with an unfinished piece that needs that same surface, while Ness remains free to finish her work and release the latch.",
+  "inference": "the shared workspace is already in use by one holder; another participant must wait until that holder releases access.",
+  "hops": 2,
+  "code": "Acquire the mutex before the critical section and release it in guaranteed cleanup; only its holder may access the protected operation while it is locked.",
+  "when": "The reference explicitly protects shared state with mutual exclusion or grants one exclusive resource lease at a time. Authoring limits: Show one actual holder working, the same needed resource and another blocked entrant. circular-wait additionally requires a closed resource dependency cycle, absent here. No fairness, FIFO admission, deadlock freedom, reentrancy or cross-process guarantee follows from a lone lock. The latch is not a striped pruning barrier, trap door or map key.",
+  "guard": "One holder freely works inside the latched shared workspace while another waits outside; the holder needs no resource from that waiter.",
+  "budget": "Two existing humans plus their work as one DATA group; the booth must be the room's existing structure furniture or cost one element. Its small latch is integral, not a second signature prop.",
+  "prompt": "handcrafted 1:12 miniature diorama stop-motion still, 4:3, deep focus, warm human-scale workshop, one soft light. A small open-front wooden workshop booth clearly reveals its ONE work surface. Canonical Ness, dark curls, black jacket and gold badge, is inside actively shaping one clay piece; the booth's side entrance is latched from inside by a plain short bolt. Canonical Bruno, bald bearded muscular man in black UNO tee, stands outside that side entrance holding an unfinished clay piece that needs the occupied surface. Ness has level brows, closed lips and shoulders forward over her free-moving hands; Bruno's lips are flat, brows lifted, shoulders lowered and gaze on the working holder. She needs no object from him to finish. No padlock keys, chains, boards, striped bars, second workstation or text beyond canonical costume text.",
+  "question": "What must the waiting worker obtain before using this same workspace?",
+  "hint": "Identify the current holder, the occupied resource, and who can release its entrance.",
+  "nearMiss": "Deadlock between workers holding each other's needed resources",
+  "nearMissRequires": "the current holder also waiting for a resource held by the outside worker; she can finish and release access without him",
+  "family": "inference",
+  "path": "memory-language/inference-cues/exclusive-access",
+  "spec": "memory-language/inference-cues/exclusive-access/spec.json",
+  "promptPath": "memory-language/inference-cues/exclusive-access/prompt.md",
+  "sheet": "memory-language/inference-cues/exclusive-access/sheet.png",
+  "artKey": "inference/exclusive-access",
+  "characterReferences": [
+    "memory-language/characters/ness/sheet.png",
+    "memory-language/characters/bruno/sheet.png"
+  ]
+}

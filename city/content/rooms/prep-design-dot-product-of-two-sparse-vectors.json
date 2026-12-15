@@ -1,0 +1,52 @@
+{
+  "id": "prep-design-dot-product-of-two-sparse-vectors",
+  "setting": "workshop-bench",
+  "kit": "open-machine",
+  "settingLine": "A deep, walkable design workshop holds a paired sparse-index rails with two moving cursors inside one open bench machine.",
+  "anchor": {
+    "owner": null,
+    "beacon": "open-machine",
+    "performer": "tya",
+    "action": "Tya, in her pink hoodie and high ponytail, works two fixed brass cursor controls inside the open hatch while focusing on the matching pair.",
+    "face": "Tya focuses on the one matching pair of sparse indices."
+  },
+  "support": [],
+  "cast": [
+    "tya"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "staged input: [1,0,0,2,3] · [0,3,0,4,0]; output: 8.",
+  "modifiers": [],
+  "props": [],
+  "turn": "Matching sparse indices feed product",
+  "oddity": "Each cursor advances through increasing stored indices. On unequal indices, only the smaller index cursor moves; equal indices multiply and advance both. The faint five-slot template and the near-left full-vector scan show which zeros the sparse representation avoids.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "theatrical",
+    "light": "One task lamp lights the actor and changing miniature state across a deep, walkable workshop.",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(a + b)"
+  },
+  "trap": "Multiply the two full-length vectors index by index — the zeros that dominate the input and buy nothing.",
+  "probe": {
+    "room": "the deep design workshop with its paired sparse-index rails with two moving cursors",
+    "who": "Tya, in her pink hoodie and high ponytail, works two fixed brass cursor controls inside the open hatch while focusing on the matching pair.",
+    "impossible": "Each cursor advances through increasing stored indices. On unequal indices, only the smaller index cursor moves; equal indices multiply and advance both. The faint five-slot template and the near-left full-vector scan show which zeros the sparse representation avoids.",
+    "means": "store only sorted nonzero index-and-value pairs; walk both pair lists with cursors, multiply equal indices, and advance only the smaller index on a mismatch"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-visual-cue",
+      "sourcePath": "art/rooms/problems/workshop-bench/open-machine/prep-design-dot-product-of-two-sparse-vectors/variants/room-grammar-v2-15-review.png",
+      "sha256": "fd2b16c75be2cd88c5eda285099daac90f1d91cf315d54dda6323b7bb0698251",
+      "bytes": 2257333,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/design/dot-product-of-two-sparse-vectors/visual-cue.f390576a5243.webp",
+      "optimizedSha256": "f390576a5243cfb5cad0bc1deccdbd9f1debfa4532597ce0a88c034704858f23"
+    }
+  ]
+}

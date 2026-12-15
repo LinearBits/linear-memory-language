@@ -1,0 +1,89 @@
+{
+  "id": "imp-13-robot-room-cleaner",
+  "setting": "partition-maze",
+  "kit": "badger",
+  "settingLine": "Studio apartment stripped bare: waist-high panels laid over its parquet grid, one doorway, radiator under a shuttered window.",
+  "anchor": {
+    "owner": "badger",
+    "beacon": null,
+    "performer": null,
+    "action": "Pickaxe mid-swing into the next open square; hand-deep trench behind him, a dead-end trench ending at a chalk X, dark corridors ahead.",
+    "face": "Determination — brows down and in, lids narrowed, lower lip over a set jaw, head low, weight on the front paw."
+  },
+  "support": [
+    {
+      "owner": null,
+      "beacon": "sad-return",
+      "performer": "ness",
+      "doing": "walking back empty-handed out of an exhausted corridor along her own straight out-and-back prints, palms turned out",
+      "face": "Empty-handed failure — brows drawn in and up, lids heavy, mouth flat, head down, shoulders dropped, palms out, weight on the heels."
+    }
+  ],
+  "cast": [
+    "ness",
+    "leo"
+  ],
+  "witness": {
+    "human": "leo",
+    "doing": "one pace inside on the side wall, a dustpan held low at his knee",
+    "face": "Caught thinking — brows up, mouth flattened, finger to chin, head and shoulders tipped toward the closing trench, weight rocked back."
+  },
+  "null_marker": null,
+  "data": "staged 3×3 room rows 111/101/111: 1 is open, center 0 is a wall. The robot starts at (1,0), explores four relative directions, backtracks, and cleans all eight open cells.",
+  "modifiers": [
+    {
+      "name": "visited",
+      "where": "the trench and the swept squares behind Badger; unswept squares ahead still dusty"
+    }
+  ],
+  "props": [
+    {
+      "id": "checker-chip-state",
+      "where": "the four offset chips in Badger's belt pouch, patterned like the floor itself"
+    },
+    {
+      "id": "skirting-bounds",
+      "where": "the parquet stops a hand's width short of every wall behind a plain wooden skirting strip"
+    }
+  ],
+  "turn": "Walk relative; always walk back.",
+  "oddity": "The trench Badger just dug springs shut behind him and hauls him backward to the previous square, boots skidding; the sweep stays.",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "medium",
+    "light": "Cool dim room, Badger's headlamp the single pool of light raking the trench; dust hanging still.",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(cells)"
+  },
+  "trap": "Track absolute coordinates the blind robot cannot see instead of offsets from its own start cell.",
+  "probe": {
+    "room": "a bare apartment turned into a low panel maze over parquet",
+    "who": "a miner badger trenching one corridor while a teen detective trudges back empty-handed",
+    "impossible": "the trench snapping shut and dragging the badger back a square",
+    "means": "DFS from the start with relative coordinates in a visited set; clean, recurse, then physically retrace one step back."
+  },
+  "images": [
+    {
+      "role": "parent",
+      "roomId": "problem",
+      "sourcePath": "art/rooms/problems/partition-maze/badger/imp-13-robot-room-cleaner/room.png",
+      "sha256": "4b5cf6a0a777e952348ab40ab2e6c426a4a5a99d0fdbd8c3bc199e833aad402d",
+      "bytes": 1413596,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/graphs/imp-13-robot-room-cleaner.c53dea704deb.webp",
+      "optimizedSha256": "c53dea704deb8644914f00ea7be4c1c2c3f58ea25df7168104f1f5d51e769aeb"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/partition-maze/badger/imp-13-robot-room-cleaner/variants/room-extended.png",
+      "sha256": "97a85c259d156d50e74846853c4f6a121dc648695e724db67aa17b8011206777",
+      "bytes": 1449390,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/graphs/imp-13-robot-room-cleaner/extended.ade1dedef84a.webp",
+      "optimizedSha256": "ade1dedef84a8b8ed3532a32f27d58376f0f371da9e01575c6741683437061eb"
+    }
+  ]
+}

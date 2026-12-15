@@ -1,0 +1,60 @@
+{
+  "id": "prep-design-dictionary-and-spell",
+  "setting": "workshop-bench",
+  "kit": "open-machine",
+  "settingLine": "A deep, walkable design workshop holds a nested letter-drawer trie with word-end bells inside one open bench machine.",
+  "anchor": {
+    "owner": null,
+    "beacon": "open-machine",
+    "performer": "leo",
+    "action": "Leo, in huge glasses, olive jacket, and oversized boots, operates fixed catches inside the open cabinet and recognizes the shared prefix.",
+    "face": "Leo recognizes the shared prefix while Badger follows its word branches."
+  },
+  "support": [
+    {
+      "owner": "badger",
+      "beacon": null,
+      "performer": null,
+      "doing": "Badger follows the trie branches in depth-first letter order, stopping after three word-end bells.",
+      "face": "focused"
+    }
+  ],
+  "cast": [
+    "leo"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "staged input: {   \"words\": [\"cat\", \"cats\", \"car\", \"card\"],   \"ops\": [     {\"kind\": \"search\", \"word\": \"cat\"},     {\"kind\": \"search\", \"word\": \"ca\"},     {\"kind\": \"suggest\", \"prefix\": \"ca\", \"limit\": 3}   ] }; output: [   true,   false,   [\"car\", \"card\", \"cat\"] ].",
+  "modifiers": [],
+  "props": [],
+  "turn": "Prefix branches yield first three words",
+  "oddity": "Badger follows the depth-first letter-order branch r, d, then backtracks to t. The first three bells glow, the s bell stays dim after the limit of three, and three small output coins mark the result count.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "medium",
+    "light": "One task lamp lights the actor and changing miniature state across a deep, walkable workshop.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(L) add/search, O(P + K·L²) suggest"
+  },
+  "trap": "Keep the words in a plain list and scan every one of them for each search and each prefix query — the trie answers both by walking only the query's own letters.",
+  "probe": {
+    "room": "the deep design workshop with its nested letter-drawer trie with word-end bells",
+    "who": "Leo, in huge glasses, olive jacket, and oversized boots, operates fixed catches inside the open cabinet and recognizes the shared prefix.",
+    "impossible": "Badger follows the depth-first letter-order branch r, d, then backtracks to t. The first three bells glow, the s bell stays dim after the limit of three, and three small output coins mark the result count.",
+    "means": "hold the words in a trie — one drawer per letter, shared prefixes sharing their outer drawer; a closed box marks a whole word, so search walks the word's letters and reads the box, and suggest walks the prefix's letters then goes depth-first through everything under that drawer, stopping at the limit"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-visual-cue",
+      "sourcePath": "art/rooms/problems/workshop-bench/open-machine/prep-design-dictionary-and-spell/variants/room-grammar-v2-15-review.png",
+      "sha256": "1109eb17bb4cf32dbd75f5c380742f4556656dc155b8f50129bd7db99a14229c",
+      "bytes": 2356749,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/design/dictionary-and-spell/visual-cue.39acc681847d.webp",
+      "optimizedSha256": "39acc681847dd1897c52d0f68182afcbec46db706dc3d5ce60d0337b027fdd76"
+    }
+  ]
+}

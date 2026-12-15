@@ -1,0 +1,270 @@
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { Bookmark, LayoutGrid, LibraryBig, List } from 'lucide-react';
+import { Btn, chromeText, cn, EmptyState, INPUT_CLS, Skeleton } from '@linearbits/sdk/ui';
+import { Switch, ViewToggle, type ViewToggleOption } from '@memory/chrome/controls';
+import { LoadFailed, noMatchesEmpty, SearchField } from '@memory/chrome/feedback';
+import { countOf, formatCount, sortRowsBy } from '@memory/chrome/format';
+import { Grid, Stack, Toolbar } from '@memory/chrome/layout';
+import { Page } from '@memory/chrome/Page';
+import { usePref } from '@memory/chrome/usePref';
+import { useQueryParam, useQueryText } from '@memory/chrome/useQueryParam';
+import { roomPath } from '../paths';
+import {
+  courseCounts,
+  filterRooms,
+  humanize,
+  loadRoomCatalog,
+  type GalleryRoom,
+} from '../lib/catalog';
+import { readBookmarkedRooms, subscribeBigOCityCloudHydration } from '../lib/prefs';
+import {
+  ROOM_SORT_LABELS,
+  ROOM_SORT_VALUES,
+  ROOM_SORTS,
+  toRoomSort,
+  type RoomSort,
+} from '../lib/roomSort';
+import { RoomCards, RoomTable } from '../components/RoomViews';
+
+type Load =
+  | { readonly status: 'loading' }
+  | { readonly status: 'error' }
+  | { readonly status: 'ready'; readonly rooms: readonly GalleryRoom[] };
+
+type LibraryView = 'cards' | 'list';
+
+const VIEWS: readonly ViewToggleOption<LibraryView>[] = [
+  { value: 'cards', label: 'Cards', icon: LayoutGrid },
+  { value: 'list', label: 'List', icon: List },
+];
+const VIEW_MODES: readonly LibraryView[] = ['cards', 'list'];
+
+const NO_ROOMS: readonly GalleryRoom[] = [];
+const LEDE =
+  'Find a problem by name, technique, setting, or course; every room follows the open Memory Language grammar.';
+
+/**
+ * `/erp/big-o-city/rooms`: every Memory Language room, searchable (`?q=`), by course
+ * (`?course=`), and sortable (`?sort=`: column headers in the list, a menu over the
+ * cards).
+ */
+export default function RoomLibraryPage() {
+  const [load, setLoad] = useState<Load>({ status: 'loading' });
+  const [attempt, setAttempt] = useState(0);
+  const [bookmarks, setBookmarks] = useState<ReadonlySet<string>>(readBookmarkedRooms);
+  useEffect(() => subscribeBigOCityCloudHydration(() => setBookmarks(readBookmarkedRooms())), []);
+  const [view, setView] = usePref<LibraryView>('big-o-city.rooms.layout', 'cards', VIEW_MODES);
+  const [bookmarkedOnly, setBookmarkedOnly] = usePref<boolean>(
+    'big-o-city.rooms.bookmarked-only',
+    false,
+  );
+  const [sort, setSort] = useQueryParam<RoomSort>('sort', '', { allowed: ROOM_SORTS });
+  const navigate = useNavigate();
+  const searchRef = useRef<HTMLInputElement>(null);
+  const bookmarkedRef = useRef<HTMLButtonElement>(null);
+  const [query, setQuery] = useQueryText('q');
+  const [course, setCourse] = useQueryParam('course', '');
+  const searching = query.trim() !== '' || course !== '';
+  const deferredQuery = useDeferredValue(query);
+
+  useEffect(() => {
+    let live = true;
+    loadRoomCatalog().then(
+      (rooms) => live && setLoad({ status: 'ready', rooms }),
+      (error: unknown) => {
+        console.error('[big-o-city] room library unavailable', error);
+        if (live) setLoad({ status: 'error' });
+      },
+    );
+    return () => {
+      live = false;
+    };
+  }, [attempt]);
+
+  const rooms = load.status === 'ready' ? load.rooms : NO_ROOMS;
+  const courses = useMemo(() => courseCounts(rooms), [rooms]);
+  const found = useMemo(
+    () => filterRooms(rooms, deferredQuery, course),
+    [rooms, deferredQuery, course],
+  );
+  const matches = useMemo(
+    () =>
+      sortRowsBy(
+        bookmarkedOnly ? found.filter((room) => bookmarks.has(room.id)) : found,
+        sort,
+        ROOM_SORT_VALUES,
+      ),
+    [found, bookmarkedOnly, bookmarks, sort],
+  );
+  const paintings = useMemo(
+    () => rooms.reduce((total, room) => total + room.imageKeys.length, 0),
+    [rooms],
+  );
+
+  const clearSearch = () => {
+    setQuery('');
+    setCourse(null);
+  };
+  const openRoom = (room: GalleryRoom) => {
+    void navigate(roomPath(room.id));
+  };
+  const table = (
+    <RoomTable
+      rooms={matches}
+      bookmarks={bookmarks}
+      loading={load.status === 'loading'}
+      sort={sort}
+      onSort={setSort}
+      onOpen={openRoom}
+    />
+  );
+
+  return (
+    <Page
+      icon={LibraryBig}
+      title="Room library"
+      description={
+        load.status === 'ready'
+          ? `${countOf(rooms.length, 'problem')} · ${countOf(paintings, 'room painting')}. ${LEDE}`
+          : LEDE
+      }
+    >
+      <Stack>
+        <Toolbar
+          label="Find rooms"
+          start={
+            <>
+              <SearchField
+                slashFocus
+                inputRef={searchRef}
+                value={query}
+                onChange={setQuery}
+                onClear={() => setQuery('')}
+                label="Search rooms"
+                placeholder="Try sliding window, graph, heap…"
+                className="flex-[1_1_18rem]"
+              />
+              <label className="flex items-center gap-2">
+                <span className={cn(chromeText.xs, 'text-ink3')}>Course</span>
+                <select
+                  value={course}
+                  onChange={(event) => setCourse(event.target.value)}
+                  className={cn(INPUT_CLS, 'w-auto')}
+                >
+                  <option value="">All courses</option>
+                  {course && !courses.some((entry) => entry.id === course) && (
+                    <option value={course}>{humanize(course)}</option>
+                  )}
+                  {courses.map((entry) => (
+                    <option key={entry.id} value={entry.id}>
+                      {humanize(entry.id)} ({formatCount(entry.count)})
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <Switch
+                ref={bookmarkedRef}
+                checked={bookmarkedOnly}
+                onChange={setBookmarkedOnly}
+                label="Bookmarked only"
+                disabled={!bookmarkedOnly && bookmarks.size === 0}
+              />
+            </>
+          }
+          end={
+            <>
+              <span
+                className={cn(chromeText.xs, 'min-w-[4.5rem] text-end text-ink3 tabular-nums')}
+                role="status"
+              >
+                {load.status === 'ready' ? countOf(matches.length, 'room') : ''}
+              </span>
+              {view === 'cards' && (
+                <label className="flex items-center gap-2">
+                  <span className={cn(chromeText.xs, 'text-ink3')}>Sort</span>
+                  <select
+                    value={sort}
+                    onChange={(event) => setSort(toRoomSort(event.target.value))}
+                    className={cn(INPUT_CLS, 'w-auto')}
+                  >
+                    {ROOM_SORTS.map((value) => (
+                      <option key={value} value={value}>
+                        {ROOM_SORT_LABELS[value]}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
+              <ViewToggle label="Room layout" options={VIEWS} value={view} onChange={setView} />
+            </>
+          }
+        />
+
+        {load.status === 'loading' ? (
+          view === 'list' ? (
+            table
+          ) : (
+            <Grid min="14rem" aria-busy="true">
+              <Skeleton className="aspect-video" ariaLabel="Loading the room library" />
+              <Skeleton className="aspect-video" />
+              <Skeleton className="aspect-video" />
+              <Skeleton className="aspect-video" />
+            </Grid>
+          )
+        ) : load.status === 'error' ? (
+          <LoadFailed
+            title="The room library could not be loaded"
+            error="Check your connection and try again."
+            onRetry={() => {
+              setLoad({ status: 'loading' });
+              setAttempt((n) => n + 1);
+            }}
+          />
+        ) : rooms.length === 0 ? (
+          <EmptyState
+            icon={<LibraryBig />}
+            title="The library has no rooms yet"
+            hint="Rooms appear here once the room catalog is published."
+          />
+        ) : matches.length > 0 ? (
+          view === 'list' ? (
+            table
+          ) : (
+            <RoomCards rooms={matches} bookmarks={bookmarks} />
+          )
+        ) : found.length > 0 ? (
+          <EmptyState
+            {...noMatchesEmpty({
+              onClear: () => setBookmarkedOnly(false),
+              clearLabel: 'Show every room',
+              focusAfterClear: bookmarkedRef,
+              icon: <Bookmark />,
+              title: 'No bookmarked rooms here',
+              hint: 'Bookmark a room from its page to keep it in this list.',
+              action: searching && (
+                <Btn
+                  variant="ghost"
+                  onClick={() => {
+                    clearSearch();
+                    searchRef.current?.focus();
+                  }}
+                >
+                  Clear the search
+                </Btn>
+              ),
+            })}
+          />
+        ) : (
+          <EmptyState
+            {...noMatchesEmpty({
+              onClear: clearSearch,
+              clearLabel: 'Clear the search',
+              title: 'No rooms match this search',
+            })}
+          />
+        )}
+      </Stack>
+    </Page>
+  );
+}

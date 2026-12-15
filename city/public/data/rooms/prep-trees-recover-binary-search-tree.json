@@ -1,0 +1,70 @@
+{
+  "id": "prep-trees-recover-binary-search-tree",
+  "setting": "stairwell-landing",
+  "kit": "badger",
+  "settingLine": "Warm stairwell landing with side-by-side before and after BST boards.",
+  "anchor": {
+    "owner": "badger",
+    "beacon": null,
+    "performer": null,
+    "action": "The miner badger swaps the out-of-order values 2 and 3 while leaving the tree shape fixed.",
+    "face": "Determination — brows down and in, lids narrowed, lower lip out over a set jaw, head low, weight forward."
+  },
+  "support": [
+    {
+      "owner": null,
+      "beacon": null,
+      "performer": "h",
+      "doing": "at full height on the top landing, boot on the first tread, palm flat on the rail, facing up the well — the room's depth unit",
+      "face": "Measuring stillness — chin lifted, spine straight, mouth closed, gaze running up the well, palm flat on the rail"
+    }
+  ],
+  "cast": [
+    "h",
+    "tya"
+  ],
+  "witness": {
+    "human": "tya",
+    "doing": "two paces in on the side wall at the plate's near edge, one loose numeral tile held in both hands",
+    "face": "Shock — O-mouth, round eyes, whole body twisted toward the two tiles swapping in mid-air"
+  },
+  "null_marker": null,
+  "data": "Before [3,1,2] has inorder [1,3,2]. Swap 2 and 3 to get [2,1,3] with inorder [1,2,3].",
+  "modifiers": [
+    {
+      "name": "sorting",
+      "where": "the in-order niche tiles climb as he descends — the run is graded ascending except at the two that break it"
+    }
+  ],
+  "props": [],
+  "turn": "In-order must climb; two don't.",
+  "oddity": "The two out-of-order niche tiles have left their niches and hang in mid-air above Badger's headlamp, still trading places with each other.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "subtle",
+    "light": "even lamp wash down the whole well, still air, every niche evenly lit",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "Collect the in-order list, sort a copy and rewrite every node — a whole array you never needed.",
+  "probe": {
+    "room": "warm stairwell with paired three-node BST boards",
+    "who": "a miner badger stepping up out of a left flight, a tall man measuring the well, a small girl on the side wall",
+    "impossible": "only the values 2 and 3 exchange positions while every tree edge stays fixed",
+    "means": "in-order walk keeping prev; where prev.val > node.val record the first and the second; swap their two values at the end"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/stairwell-landing/badger/prep-trees-recover-binary-search-tree/variants/room-extended.png",
+      "sha256": "b9a760e2293bb99c45e52efbf2c5bcc40e096b340a593532637675cb7328f4b9",
+      "bytes": 2281398,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/trees/prep-trees-recover-binary-search-tree/extended.fe31507a5376.webp",
+      "optimizedSha256": "fe31507a537644db6f80acce72b24a0541a1ca4ac580cd9a830aa6394a955e84"
+    }
+  ]
+}

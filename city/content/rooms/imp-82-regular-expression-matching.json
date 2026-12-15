@@ -1,0 +1,82 @@
+{
+  "id": "imp-82-regular-expression-matching",
+  "setting": "compositor-bench",
+  "kit": "big-head",
+  "settingLine": "A cramped print shop: one long tile rail on the compositor's bench, type cases stacked beneath it.",
+  "anchor": {
+    "owner": null,
+    "beacon": "big-head",
+    "performer": "tya",
+    "action": "Top-down memo body — mind/head exactly three times chin-to-sole body height, body below reduced about 50% and pencil-thin, shoulders at most one-third head width; points to the filled cached answer jar beside the two separated text and pattern rails.",
+    "face": "Calm already-know-it: brows level, lids half-lowered, small closed smile, head tilted toward the cached answer; one finger already resting on it."
+  },
+  "support": [
+    {
+      "owner": "badger",
+      "beacon": null,
+      "performer": null,
+      "doing": "Tunnelling the skip branch to its bottom under the bench, a chalk X at the mouth of an exhausted tunnel, the consume branch still dark ahead",
+      "face": "Determination — brows down and in, lower lip pushed out over a set jaw, pickaxe mid-swing, headlamp steady on the work"
+    },
+    {
+      "owner": "buffer",
+      "beacon": null,
+      "performer": null,
+      "doing": "Holding the short pattern rail under the long text rail and sliding it forward along the tiles",
+      "face": "Unbothered serenity — half-lidded, tiny smile, deliberate hands laying the next tile straight"
+    }
+  ],
+  "cast": [
+    "tya"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "Two tiles A, A on the long rail; the short pattern rail beneath holds A and a star tile; four small jars under them.",
+  "modifiers": [],
+  "props": [
+    {
+      "id": "cross-empty-slot",
+      "where": "the one bare jar under the current pairing — the slot exists but nothing is computed in it yet"
+    }
+  ],
+  "turn": "Star means skip or consume",
+  "oddity": "Two warm arcs spring from the A star pattern pair to the two A text tiles, showing the star consuming both before the cached answer jar glows green.",
+  "tone": {
+    "register": "hushed wonder",
+    "intensity": "theatrical",
+    "light": "Cool dimness; one low lamp deep behind the rail is the room's single source, raking along the tiles",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(m·n)"
+  },
+  "trap": "Expand every possible star count and re-match from the start — the same (i, j) pairing walked exponentially often.",
+  "probe": {
+    "room": "the print shop bench with a long tile rail and a short rail under it",
+    "who": "the memo performer with a 3:1 mind/head over a 50%-reduced pencil-thin body; a big-headed small girl with a finger on an earlier jar, a miner badger tunnelling, a tortoise on the rails",
+    "impossible": "two golden arcs carrying the A star pattern across both text A tiles into a green cached answer",
+    "means": "a* may skip or consume another a; consuming both characters makes aa match the full pattern"
+  },
+  "images": [
+    {
+      "role": "parent",
+      "roomId": "problem",
+      "sourcePath": "art/rooms/problems/compositor-bench/big-head/imp-82-regular-expression-matching/room.png",
+      "sha256": "3d3ccaa9c71c28ceb8c7af99d776f6fdc78991327a29b824499aa68cd9d3eef0",
+      "bytes": 1439163,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/dynamic-programming/regular-expression-matching.53c7e1e5bce6.webp",
+      "optimizedSha256": "53c7e1e5bce69b0a1ace0f9148313971cccd645156016579fadc84876c668578"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/compositor-bench/big-head/imp-82-regular-expression-matching/variants/room-extended.png",
+      "sha256": "67ebc02bf9f22c3dbe1395607c23680abb81c02deace3174f6bde2f37c36caa5",
+      "bytes": 1382398,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/dynamic-programming/regular-expression-matching/extended.cc2021954de1.webp",
+      "optimizedSha256": "cc2021954de18d06c214de09a9e12ef62ab43caa657527109cf8cab4c242a714"
+    }
+  ]
+}

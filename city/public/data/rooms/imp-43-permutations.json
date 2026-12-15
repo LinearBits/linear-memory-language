@@ -1,0 +1,79 @@
+{
+  "id": "imp-43-permutations",
+  "setting": "compositor-bench",
+  "kit": "badger",
+  "settingLine": "A compositor's bench: a long tile rail of letter tiles, the floor beneath opening into a branching tunnel.",
+  "anchor": {
+    "owner": "badger",
+    "beacon": null,
+    "performer": null,
+    "action": "Mid-tunnel under the bench in the still-open branch, pickaxe mid-swing; the finished forks behind him each hold an unheld basket of tiles.",
+    "face": "Determination — brows down and in, lids narrowed, lower lip over a set jaw, head low, weight on the front paw, pickaxe mid-swing."
+  },
+  "support": [
+    {
+      "owner": "buffer",
+      "beacon": null,
+      "performer": null,
+      "doing": "at the rail above the tunnel mouth, laying the next letter tile, tile footprints trailing behind him",
+      "face": "Unbothered serenity — half-lidded eyes, tiny closed smile, deliberate hands, head level, shoulders unhurried."
+    }
+  ],
+  "cast": [
+    "dex"
+  ],
+  "witness": {
+    "human": "dex",
+    "doing": "one pace in on the side wall, a tray of blank tiles under one arm",
+    "face": "Sheepish oops — shoulders to ears, half-smile, head and eyes turned down at the tray filling itself, weight back."
+  },
+  "null_marker": null,
+  "data": "Input string abc. Six outputs: abc, acb, bac, bca, cab, cba.",
+  "modifiers": [],
+  "props": [
+    {
+      "id": "output-bench",
+      "where": "the flat tray of set tiles at the bench's light end, each finished ordering laid in arrival order"
+    }
+  ],
+  "turn": "every leaf is one ordering",
+  "oddity": "Buffer's output tray fills itself — a new row of tiles appears the instant Badger's pickaxe strikes each tunnel end below.",
+  "tone": {
+    "register": "hushed wonder",
+    "intensity": "medium",
+    "light": "Cool dim shop; the tunnel mouth's glow the single primary source, lifting the rail's underside, still air.",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(s * s!)"
+  },
+  "trap": "Rebuild a fresh string on every call and dedupe a set at the end instead of swapping in place and undoing.",
+  "probe": {
+    "room": "the compositor's bench with a tunnel forking beneath it",
+    "who": "a miner badger tunneling a branching tunnel, a tortoise laying letter tiles on the rail above",
+    "impossible": "the output tray setting a new row of tiles by itself at every pickaxe strike below",
+    "means": "swap each character into the low position, recurse, collect when low meets high, swap back"
+  },
+  "images": [
+    {
+      "role": "parent",
+      "roomId": "problem",
+      "sourcePath": "art/rooms/problems/compositor-bench/badger/imp-43-permutations/room.png",
+      "sha256": "e8dcb8b4ae61d9a007980c149b80a7a5ce193875d309429b4968345662b49452",
+      "bytes": 1511584,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/backtracking/string-permutations.fc0465a167f9.webp",
+      "optimizedSha256": "fc0465a167f9ba9bf21624bd609e81791b8dd9617ab2c3489393e7b1ea8a222c"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/compositor-bench/badger/imp-43-permutations/variants/room-extended.png",
+      "sha256": "3d925ef8b76f6d7b0cd0c54b645405b48501fd13f99d9b847c708874d8b87634",
+      "bytes": 1632154,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/backtracking/string-permutations/extended.abb5bc80d7b3.webp",
+      "optimizedSha256": "abb5bc80d7b32f19557a5a1eb906095d2d7f2c4d50aec94a5617f020931fa69f"
+    }
+  ]
+}

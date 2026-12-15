@@ -1,0 +1,52 @@
+{
+  "id": "two-sum-sorted",
+  "setting": "pantry-run",
+  "kit": "long-arms",
+  "settingLine": "A whitewashed pantry with one run of four open bins along a counter, a brass balance hung on the wall post.",
+  "anchor": {
+    "owner": null,
+    "beacon": "long-arms",
+    "performer": "ness",
+    "action": "Ness starts at the smallest jar 2 and largest jar 15, steps the right pointer inward while the sum is too large, and stops at 2 and 7 for target 9 and one-based answer [1,2].",
+    "face": "Doubting lean: chin tucked, one eye slitted, cheek pushed up, mouth pulled aside, weight on the far hip, head turned to the dipping balance"
+  },
+  "support": [],
+  "cast": [
+    "ness"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "Sorted jars [2,7,11,15] and target 9. The pointers converge on 2 and 7; their sum is 9 and their one-based positions are [1,2].",
+  "modifiers": [],
+  "props": [],
+  "turn": "sum too big, right steps in",
+  "oddity": "Ness reaches to jars 2 and 7 while the balance above them frames their sum against target 9.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "subtle",
+    "light": "warm even wash from the door along the counter, sleeves-rolled calm, a little flour dust hanging",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "brute-force every pair, or reach for a hash map and throw away the sorted order you were handed",
+  "probe": {
+    "room": "the whitewashed pantry bin run with a brass balance",
+    "who": "a lean teen girl with stretched arms spanning the jar run, one palm flat on each end jar (Ness, as cast)",
+    "impossible": "the balance yoked across her shoulders dipping and sliding the heavy end jar one bin inward by itself",
+    "means": "low and high at the ends; sum too big, move high in; too small, move low in; equal, return"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-alternate-visual-cue-edit-1",
+      "sourcePath": "art/rooms/problems/pantry-run/long-arms/two-sum-sorted/variants/room-audit-scene-texture-v2.png",
+      "sha256": "e8a6cb8935d201bf84a150deae4240334249afa1371857d77f0eff5ebd9997c0",
+      "bytes": 1954280,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/arrays/two-sum-sorted/alternate/visual-cue-edit-1.91e792979d78.webp",
+      "optimizedSha256": "91e792979d78d56c401b6d85ce63ea1db6d8d3e10672305644f906c63dfb912f"
+    }
+  ]
+}

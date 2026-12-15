@@ -1,0 +1,62 @@
+{
+  "id": "prep-intervals-meeting-rooms-ii",
+  "setting": "hotel-booking-board",
+  "kit": "booking-board",
+  "settingLine": "Narrow night-desk alcove: ledge board of grooves, brass key hooks at the row ends, no window.",
+  "anchor": {
+    "owner": null,
+    "beacon": "booking-board",
+    "performer": "bruno",
+    "action": "Bruno points to the two room rows while Tya checks that [5,10] and [15,20] can reuse Room B.",
+    "face": "Counting focus: eyes on the two room rows and their three meeting bars."
+  },
+  "support": [],
+  "cast": [
+    "bruno",
+    "tya"
+  ],
+  "witness": {
+    "human": "tya",
+    "doing": "beside the desk checking that the short meetings reuse Room B",
+    "face": "Relief that two rooms suffice even though three meetings are drawn."
+  },
+  "null_marker": null,
+  "data": "Three meetings [0,30], [5,10], [15,20] occupy two room rows: [0,30] in A and the two shorter non-overlapping meetings in B.",
+  "modifiers": [
+    {
+      "name": "sorting",
+      "where": "meeting starts and ends align on the shared time axis above the two room rows"
+    }
+  ],
+  "props": [],
+  "turn": "Count what the sweep crosses.",
+  "oddity": "Room B’s key returns after [5,10] and is reused for [15,20] while Room A remains occupied through 30.",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "medium",
+    "light": "One pool of desk-lamp light on the board as the room's primary source, the alcove's ends in long shadow",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(n log n)"
+  },
+  "trap": "Simulate every minute of the day, or compare every pair of meetings.",
+  "probe": {
+    "room": "the narrow night-desk alcove with its ledge board",
+    "who": "Bruno points to the two room rows while Tya checks that [5,10] and [15,20] can reuse Room B.",
+    "impossible": "Room B’s key returns after [5,10] and is reused for [15,20] while Room A remains occupied through 30.",
+    "means": "a meeting overlaps [0,30] during 5..10 and 15..20, so two rooms are necessary and sufficient"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/hotel-booking-board/booking-board/prep-intervals-meeting-rooms-ii/variants/room-extended.png",
+      "sha256": "05318bea6f3b188bdb4b274e67d950c26d22278bca51ae31877289e99c63f009",
+      "bytes": 2427937,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/intervals/meeting-rooms-ii/extended.e791b0ab03a9.webp",
+      "optimizedSha256": "e791b0ab03a9da47a8f38e4f69fe9f8e936a13e9dd95bcd095f3e2c458a6eeb9"
+    }
+  ]
+}

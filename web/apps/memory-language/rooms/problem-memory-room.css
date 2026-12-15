@@ -1,0 +1,816 @@
+/*
+ * The per-problem memory room dialog — a triptych.
+ *
+ * Story rail · painting · tools rail. The painting sets the height: the rails
+ * are absolutely filled scrollers, so whatever they hold never stretches the
+ * dialog past the plate. Expanded, the dialog becomes a desk with the
+ * solution under the plate. Under ~1100px the rails drop beneath the plate,
+ * side by side, then stack on a phone.
+ *
+ * The plate, dots, popover and controls are the study module's; this file
+ * only places them and keeps the dialog's own chrome.
+ */
+
+.problem-memory-room {
+  --pmr-story-w: 17.5rem;
+  --pmr-tools-base: 17.75rem;
+  --pmr-tools-w: var(--pmr-tools-base);
+  --pmr-gap: 0.85rem;
+  --pmr-pad: 0.85rem;
+  --pmr-plate-ar: 1.78;
+  --pmr-chrome-h: 3rem;
+
+  width: min(
+    86rem,
+    100dvw - 1.7rem,
+    calc(
+      var(--pmr-story-w) + var(--pmr-tools-w) + 2 * var(--pmr-gap) + 2 * var(--pmr-pad) +
+        (100dvh - 7.2rem) * var(--pmr-plate-ar)
+    )
+  );
+  max-height: calc(100dvh - 1.7rem);
+  overflow: hidden;
+  /* The triptych reads the dialog's width to hold its height steady. */
+  container: pmr / inline-size;
+}
+
+.memory-room-dialog-shell.problem-memory-room[data-presentation='compact'] {
+  min-height: 0;
+}
+
+/* ------------------------------------------------------------------ chrome */
+
+.problem-memory-room .memory-room-dialog-shell__chrome {
+  min-height: var(--pmr-chrome-h);
+  gap: 0.5rem;
+  padding: 0.4rem 0.5rem 0.4rem 0.7rem;
+  background:
+    radial-gradient(
+      120% 220% at 0% 0%,
+      color-mix(in srgb, var(--memory-room-shell-accent) 20%, transparent),
+      transparent 55%
+    ),
+    var(--memory-room-shell-surface);
+}
+
+.problem-memory-room .memory-room-dialog-shell__control {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.55rem;
+}
+
+.problem-memory-room__page-link {
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+}
+
+.problem-memory-room__page-link svg {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+.problem-memory-room__identity {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.problem-memory-room__glyph {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--memory-room-shell-accent) 45%, transparent);
+  border-radius: 0.6rem;
+  background:
+    radial-gradient(circle at 50% 30%, rgb(255 255 255 / 0.16), transparent 65%),
+    color-mix(in srgb, var(--memory-room-shell-accent) 18%, var(--memory-room-shell-surface-2));
+  color: var(--memory-room-shell-accent);
+  box-shadow: 0 6px 16px -8px color-mix(in srgb, var(--memory-room-shell-accent) 70%, transparent);
+}
+
+.problem-memory-room__glyph svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.problem-memory-room__eyebrow {
+  margin: 0;
+  color: var(--muted-foreground, var(--text-3, #8b949c));
+  font-size: 0.58rem;
+  font-weight: 850;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.problem-memory-room__eyebrow::after {
+  content: '';
+  display: inline-block;
+  width: 0.22rem;
+  height: 0.22rem;
+  margin: 0 0 0.1rem 0.5rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--muted-foreground, #8b949c) 68%, transparent);
+}
+
+.problem-memory-room__identity h2 {
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 0.92rem;
+  font-weight: 780;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.problem-memory-room__variant {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0.16rem 0.55rem;
+  border: 1px solid color-mix(in srgb, var(--memory-room-shell-accent) 32%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--memory-room-shell-accent) 10%, transparent);
+  color: color-mix(in oklab, var(--memory-room-shell-accent) 55%, var(--ink, #f3f5f4));
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------- triptych */
+
+.memory-room-dialog-shell.problem-memory-room[data-presentation='compact']
+  .memory-room-dialog-shell__primary {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.problem-memory-room__triptych {
+  display: grid;
+  grid-template-areas: 'story stage tools';
+  grid-template-columns: var(--pmr-story-w) minmax(0, 1fr) var(--pmr-tools-w);
+  gap: var(--pmr-gap);
+  min-width: 0;
+  min-height: 0;
+  padding: var(--pmr-pad);
+  /* As tall as the plate is at rest, whatever happens to the columns: opening
+     the solution widens the tools rail and shrinks the plate, and the dialog
+     must not jump shorter under the learner's pointer when it does. */
+  min-height: min(
+    calc(
+      (
+          100cqi - var(--pmr-story-w) - var(--pmr-tools-base) - 2 * var(--pmr-gap) - 2 *
+            var(--pmr-pad) - 2px
+        ) /
+        var(--pmr-plate-ar) + 2 * var(--pmr-pad)
+    ),
+    calc(100dvh - 1.7rem - var(--pmr-chrome-h) - 2px)
+  );
+  background:
+    radial-gradient(
+      70% 60% at 50% 40%,
+      color-mix(in srgb, var(--memory-room-shell-accent) 6%, transparent),
+      transparent 70%
+    ),
+    transparent;
+  transition: grid-template-columns 360ms var(--mroom-ease, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+/* The solution needs a wider column than the tool list. */
+.problem-memory-room__triptych[data-code-open='true'] {
+  --pmr-tools-w: 26rem;
+}
+
+.problem-memory-room__rail[data-rail='story'] {
+  grid-area: story;
+}
+
+.problem-memory-room__rail[data-rail='tools'] {
+  grid-area: tools;
+}
+
+.problem-memory-room__stage {
+  /* The plate is sized against the viewport height, so the reserve is every
+     fixed row above and below it: scrim, chrome and the triptych's padding. */
+  --mroom-plate-reserve: 7.2rem;
+
+  grid-area: stage;
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  align-content: center;
+}
+
+.problem-memory-room__stage .mroom-plate {
+  width: min(100%, calc((100dvh - var(--mroom-plate-reserve)) * var(--mroom-plate-ar, 1.78)));
+  gap: 0.45rem;
+}
+
+.problem-memory-room__stage .mroom-plate__media {
+  border-color: rgb(255 255 255 / 0.12);
+  border-radius: 0.85rem;
+}
+
+/* The rails never set the row's height: each is a frame whose scroller is
+   pinned inside it, so the plate alone decides how tall the dialog is. */
+.problem-memory-room__rail {
+  position: relative;
+  min-width: 0;
+  min-height: 22rem;
+  border: 1px solid color-mix(in srgb, var(--border, #394149) 60%, transparent);
+  border-radius: 0.9rem;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--memory-room-shell-surface-2) 70%, transparent),
+    color-mix(in srgb, var(--memory-room-shell-surface-2) 30%, transparent)
+  );
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05);
+}
+
+.problem-memory-room__rail-scroll {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  /* max-content rows: an auto row would let an overflow-hidden card shrink
+     to nothing once the rail's content outgrows the frame. */
+  grid-auto-rows: max-content;
+  align-content: start;
+  gap: 1.05rem;
+  padding: 0.85rem 0.8rem 1rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+}
+
+.problem-memory-room__rail-section {
+  display: grid;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.problem-memory-room__rail-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  color: var(--muted-foreground, var(--text-3, #8b949c));
+  font-size: 0.6rem;
+  font-weight: 850;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.problem-memory-room__rail-eyebrow svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  flex: none;
+  color: var(--memory-room-shell-accent);
+}
+
+.problem-memory-room__rail-count {
+  margin-left: auto;
+  padding: 0.05rem 0.42rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--memory-room-shell-accent) 14%, transparent);
+  color: color-mix(in oklab, var(--memory-room-shell-accent) 60%, var(--ink, #f3f5f4));
+  font-size: 0.62rem;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ----------------------------------------------------------- story: turn */
+
+.problem-memory-room__turn {
+  position: relative;
+  display: grid;
+  gap: 0.55rem;
+  padding: 0.85rem 0.85rem 0.75rem;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--memory-room-shell-accent) 26%, transparent);
+  border-radius: 0.8rem;
+  background:
+    radial-gradient(
+      110% 90% at 100% 0%,
+      color-mix(in srgb, var(--memory-room-shell-accent) 14%, transparent),
+      transparent 60%
+    ),
+    color-mix(in srgb, var(--memory-room-shell-surface) 70%, transparent);
+}
+
+.problem-memory-room__quote {
+  width: 1.05rem;
+  height: auto;
+  color: var(--memory-room-shell-accent);
+}
+
+.problem-memory-room__turn .problem-memory-room__rail-eyebrow svg.problem-memory-room__quote {
+  width: 1.05rem;
+  height: 0.8rem;
+}
+
+.problem-memory-room__turn-text {
+  margin: 0;
+  color: var(--ink, #f3f5f4);
+  font-family: var(--font-serif, 'Iowan Old Style', 'Palatino Linotype', Georgia, serif);
+  font-size: 0.98rem;
+  font-style: italic;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.problem-memory-room__turn-text[data-covered='true'] {
+  color: var(--muted-foreground, #a4adb3);
+  font-size: 0.85rem;
+}
+
+.problem-memory-room__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.problem-memory-room__facts li {
+  padding: 0.14rem 0.5rem;
+  border: 1px solid color-mix(in srgb, var(--border, #394149) 70%, transparent);
+  border-radius: 999px;
+  color: var(--muted-foreground, #a4adb3);
+  font-size: 0.64rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The family card and structure reference, when the story rail hosts them. */
+.problem-memory-room__rail[data-rail='story'] .mroom-plate__family {
+  background: color-mix(in srgb, var(--memory-room-shell-surface) 70%, transparent);
+}
+
+.problem-memory-room__rail[data-rail='story'] .mroom-plate__family-choices {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* --------------------------------------------------------- tools: list */
+
+.problem-memory-room__tools.mroom-tools[data-layout='list'] {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.problem-memory-room__tools[data-layout='list'] .mroom-tools__button {
+  display: grid;
+  grid-template-areas:
+    'icon label kbd'
+    'icon hint kbd';
+  grid-template-columns: 2rem minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 0.6rem;
+  row-gap: 0.04rem;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.36rem 0.45rem 0.36rem 0.36rem;
+  border-radius: 0.7rem;
+  color: var(--ink, #f3f5f4);
+  text-align: start;
+  white-space: normal;
+}
+
+.problem-memory-room__tools[data-layout='list'] .mroom-tools__button > svg {
+  box-sizing: border-box;
+  grid-area: icon;
+  width: 2rem;
+  height: 2rem;
+  padding: 0.5rem;
+  border: 1px solid color-mix(in srgb, var(--border, #394149) 70%, transparent);
+  border-radius: 0.6rem;
+  background: color-mix(in srgb, var(--memory-room-shell-surface) 80%, transparent);
+  color: var(--muted-foreground, #a4adb3);
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    border-color 160ms ease;
+}
+
+.problem-memory-room__tools[data-layout='list'] .mroom-tools__button > span {
+  grid-area: label;
+  overflow: hidden;
+  font-size: 0.8rem;
+  font-weight: 680;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.problem-memory-room__tools[data-layout='list'] .mroom-tools__hint {
+  display: -webkit-box;
+  grid-area: hint;
+  overflow: hidden;
+  color: var(--muted-foreground, #8b949c);
+  font-size: 0.66rem;
+  line-height: 1.3;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.problem-memory-room__tools[data-layout='list'] .mroom-tools__button kbd {
+  grid-area: kbd;
+  min-width: 1.25rem;
+  margin: 0;
+  padding: 0.1rem 0.3rem;
+  border-color: color-mix(in srgb, var(--border, #394149) 80%, transparent);
+  background: color-mix(in srgb, var(--memory-room-shell-surface) 60%, transparent);
+  font-family: var(--mroom-mono);
+  font-size: 0.6rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.problem-memory-room__tools[data-layout='list'] .mroom-tools__button:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--memory-room-shell-accent) 9%, transparent);
+}
+
+.problem-memory-room__tools[data-layout='list'] .mroom-tools__button:hover:not(:disabled) > svg {
+  border-color: color-mix(in srgb, var(--memory-room-shell-accent) 45%, transparent);
+  color: var(--ink, #f3f5f4);
+}
+
+.problem-memory-room__tools[data-layout='list'] .mroom-tools__button[aria-pressed='true'] {
+  border-color: color-mix(in srgb, var(--memory-room-shell-accent) 40%, transparent);
+  background: color-mix(in srgb, var(--memory-room-shell-accent) 12%, transparent);
+}
+
+.problem-memory-room__tools[data-layout='list'] .mroom-tools__button[aria-pressed='true'] > svg {
+  border-color: transparent;
+  background: var(--memory-room-shell-accent);
+  color: var(--mroom-on-accent, #04150d);
+}
+
+/* The plate says "the marks are here"; the control that shows them pulses
+   with it until they are on. */
+.problem-memory-room__tools[data-layout='list'] .mroom-tools__button[data-hint='true'] > svg {
+  border-color: color-mix(in srgb, var(--memory-room-shell-accent) 70%, transparent);
+  color: var(--memory-room-shell-accent);
+  animation: pmr-tool-beacon 2.4s ease-out 0.8s infinite;
+}
+
+@keyframes pmr-tool-beacon {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--memory-room-shell-accent) 55%, transparent);
+  }
+
+  70%,
+  100% {
+    box-shadow: 0 0 0 0.55rem transparent;
+  }
+}
+
+.problem-memory-room__tools[data-layout='list'] .mroom-tools__button--quiet {
+  min-height: 2.4rem;
+  color: var(--muted-foreground, #a4adb3);
+}
+
+/* ------------------------------------------------------- tools: paintings */
+
+.mroom-paintings__list {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mroom-paintings__item {
+  display: grid;
+  grid-template-columns: 5.4rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.3rem 0.45rem 0.3rem 0.3rem;
+  border: 1px solid transparent;
+  border-radius: 0.7rem;
+  background: transparent;
+  color: var(--muted-foreground, #a4adb3);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.mroom-paintings__item:hover {
+  background: color-mix(in srgb, var(--memory-room-shell-accent) 8%, transparent);
+  color: var(--ink, #f3f5f4);
+}
+
+.mroom-paintings__item[aria-current='true'] {
+  border-color: color-mix(in srgb, var(--memory-room-shell-accent) 45%, transparent);
+  background: color-mix(in srgb, var(--memory-room-shell-accent) 11%, transparent);
+  color: var(--ink, #f3f5f4);
+}
+
+.mroom-paintings__thumb {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border-radius: 0.45rem;
+  background: var(--mroom-plate-ground, #0a0d10);
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.1),
+    0 6px 14px -8px rgb(0 0 0 / 0.8);
+}
+
+.mroom-paintings__thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale 360ms var(--mroom-ease, ease);
+}
+
+.mroom-paintings__item:hover .mroom-paintings__thumb img {
+  scale: 1.06;
+}
+
+.mroom-paintings__item[aria-current='true'] .mroom-paintings__thumb {
+  box-shadow:
+    0 0 0 2px var(--memory-room-shell-accent),
+    0 6px 16px -8px color-mix(in srgb, var(--memory-room-shell-accent) 70%, transparent);
+}
+
+.mroom-paintings__thumb[data-concealed='true'] {
+  display: grid;
+  place-items: center;
+  background:
+    repeating-linear-gradient(135deg, rgb(255 255 255 / 0.04) 0 6px, transparent 6px 12px),
+    var(--mroom-plate-ground, #0a0d10);
+  color: rgb(255 255 255 / 0.55);
+}
+
+.mroom-paintings__cover {
+  width: 1rem;
+  height: 1rem;
+}
+
+.mroom-paintings__index {
+  position: absolute;
+  top: 0.2rem;
+  left: 0.2rem;
+  display: grid;
+  min-width: 1.05rem;
+  height: 1.05rem;
+  place-items: center;
+  padding: 0 0.2rem;
+  border-radius: 0.3rem;
+  background: rgb(6 9 11 / 0.72);
+  color: var(--mroom-on-plate, #fff);
+  font-size: 0.58rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.mroom-paintings__name {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 0.72rem;
+  font-weight: 620;
+  line-height: 1.3;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.mroom-paintings__check {
+  width: 0.9rem;
+  height: 0.9rem;
+  color: var(--memory-room-shell-accent);
+}
+
+.mroom-paintings__item:focus-visible {
+  outline: 2px solid var(--memory-room-shell-accent);
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------ tools: code */
+
+.problem-memory-room__code-section {
+  animation: pmr-rise 280ms var(--mroom-ease, ease) both;
+}
+
+/* The solution fills the rail under the folded tools; it scrolls itself. */
+.problem-memory-room__triptych[data-code-open='true']
+  .problem-memory-room__rail[data-rail='tools']
+  .problem-memory-room__rail-scroll {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.problem-memory-room__triptych[data-code-open='true']
+  .problem-memory-room__rail[data-rail='tools']
+  .problem-memory-room__rail-section {
+  flex: none;
+}
+
+.problem-memory-room__triptych[data-code-open='true'] .problem-memory-room__code-section {
+  flex: 1 1 auto;
+  min-height: 14rem;
+}
+
+.problem-memory-room__compact-code {
+  height: 100%;
+  max-height: none;
+}
+
+.problem-memory-room__tools.mroom-tools[data-layout='bar'] {
+  justify-content: space-between;
+  border-radius: 0.8rem;
+}
+
+@keyframes pmr-rise {
+  from {
+    opacity: 0;
+    translate: 0 0.4rem;
+  }
+}
+
+/* ---------------------------------------------------------------- expanded */
+
+/* One class above the shell's own expanded rule, so this never depends on
+   which stylesheet happened to load last. */
+.memory-room-dialog-shell.problem-memory-room[data-presentation='expanded'] {
+  width: min(112rem, 100dvw - 1.7rem);
+  height: min(66rem, 100dvh - 1.7rem);
+}
+
+.problem-memory-room[data-presentation='expanded'] .memory-room-dialog-shell__primary {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.problem-memory-room__triptych[data-expanded='true'] {
+  --pmr-story-w: 20rem;
+  --pmr-tools-w: 22rem;
+
+  height: 100%;
+  min-height: 0;
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.problem-memory-room__stage[data-expanded='true'] {
+  /* The plate gives way to the solution under it: roughly the top half. */
+  --mroom-plate-reserve: max(24rem, 52dvh);
+
+  grid-template-rows: auto minmax(0, 1fr);
+  align-content: stretch;
+  gap: 0.75rem;
+}
+
+.problem-memory-room__stage[data-expanded='true'] .problem-memory-room__code {
+  min-height: 0;
+  max-height: none;
+}
+
+.problem-memory-room__study-rail {
+  min-height: 24rem;
+}
+
+/* ------------------------------------------------------------------- media */
+
+@media (max-width: 1099px) {
+  .problem-memory-room {
+    width: min(52rem, 100dvw - 1.7rem);
+  }
+
+  .problem-memory-room__triptych,
+  .problem-memory-room__triptych[data-code-open='true'] {
+    grid-template-areas:
+      'stage stage'
+      'story tools';
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .problem-memory-room__stage {
+    --mroom-plate-reserve: 12rem;
+  }
+
+  /* Below the plate the rails scroll with the dialog, not on their own. */
+  .problem-memory-room__rail {
+    min-height: 0;
+  }
+
+  .problem-memory-room__rail-scroll {
+    position: static;
+    overflow: visible;
+    scrollbar-gutter: auto;
+  }
+
+  .problem-memory-room__triptych[data-code-open='true'] {
+    grid-template-areas:
+      'stage stage'
+      'tools tools'
+      'story story';
+  }
+
+  .memory-room-dialog-shell.problem-memory-room[data-presentation='expanded'] {
+    width: min(64rem, 100dvw - 1.7rem);
+  }
+
+  .problem-memory-room[data-presentation='expanded'] .memory-room-dialog-shell__primary {
+    overflow: auto;
+  }
+
+  .problem-memory-room__triptych[data-expanded='true'] {
+    height: auto;
+    grid-template-rows: none;
+  }
+
+  .problem-memory-room__stage[data-expanded='true'] {
+    --mroom-plate-reserve: 12rem;
+  }
+
+  .problem-memory-room__stage[data-expanded='true'] .problem-memory-room__code {
+    max-height: min(28rem, 60dvh);
+  }
+
+  /* Under the plate the rail has no height of its own: cap the solution so
+     its own source pane scrolls (and line-follow scrolls it, not the dialog). */
+  .problem-memory-room__compact-code {
+    height: auto;
+    max-height: min(28rem, 60dvh);
+  }
+}
+
+@media (max-width: 700px) {
+  .problem-memory-room,
+  .memory-room-dialog-shell.problem-memory-room[data-presentation='expanded'] {
+    width: 100%;
+  }
+
+  .problem-memory-room__triptych,
+  .problem-memory-room__triptych[data-code-open='true'] {
+    --pmr-pad: 0.6rem;
+    --pmr-gap: 0.6rem;
+
+    grid-template-areas:
+      'stage'
+      'tools'
+      'story';
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .problem-memory-room__identity {
+    gap: 0.35rem;
+  }
+
+  .problem-memory-room__eyebrow,
+  .problem-memory-room__glyph {
+    display: none;
+  }
+
+  /* Two tool rows to a line on a phone; the help line under each would wrap. */
+  .problem-memory-room__tools.mroom-tools[data-layout='list'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .problem-memory-room__tools[data-layout='list'] .mroom-tools__button {
+    grid-template-areas: 'icon label kbd';
+    min-height: 2.6rem;
+  }
+
+  .problem-memory-room__tools[data-layout='list'] .mroom-tools__hint,
+  .problem-memory-room__tools[data-layout='list'] .mroom-tools__button kbd {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .problem-memory-room__triptych {
+    transition: none;
+  }
+
+  .problem-memory-room__code-section,
+  .problem-memory-room__tools[data-layout='list'] .mroom-tools__button[data-hint='true'] > svg {
+    animation: none;
+  }
+
+  .mroom-paintings__thumb img {
+    transition: none;
+  }
+}

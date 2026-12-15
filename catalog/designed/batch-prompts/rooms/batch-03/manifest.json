@@ -1,0 +1,754 @@
+{
+  "batch": 3,
+  "images": 20,
+  "jobs": [
+    {
+      "setting": "compositor-bench",
+      "kit": "buffer",
+      "roomId": "prep-math-multiply-strings",
+      "outputName": "compositor-bench__buffer__prep-math-multiply-strings.png",
+      "destination": "problems/compositor-bench/buffer/prep-math-multiply-strings/room.png",
+      "sourcePrompt": "problems/compositor-bench/buffer/prep-math-multiply-strings/prompt.md",
+      "references": [
+        {
+          "id": "compositor-bench",
+          "category": "settings"
+        },
+        {
+          "id": "buffer",
+          "category": "characters"
+        },
+        {
+          "id": "link",
+          "category": "characters"
+        },
+        {
+          "id": "cross-empty-slot",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "compositor-bench",
+      "kit": "buffer",
+      "roomId": "prep-sorting-minimum-deletions-to-make-character-frequencies-unique",
+      "outputName": "compositor-bench__buffer__prep-sorting-minimum-deletions-to-make-character-frequencies-unique.png",
+      "destination": "problems/compositor-bench/buffer/prep-sorting-minimum-deletions-to-make-character-frequencies-unique/room.png",
+      "sourcePrompt": "problems/compositor-bench/buffer/prep-sorting-minimum-deletions-to-make-character-frequencies-unique/prompt.md",
+      "references": [
+        {
+          "id": "compositor-bench",
+          "category": "settings"
+        },
+        {
+          "id": "buffer",
+          "category": "characters"
+        },
+        {
+          "id": "link",
+          "category": "characters"
+        },
+        {
+          "id": "string-type-case",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "compositor-bench",
+      "kit": "buffer",
+      "roomId": "prep-stacks-queues-decode-string",
+      "outputName": "compositor-bench__buffer__prep-stacks-queues-decode-string.png",
+      "destination": "problems/compositor-bench/buffer/prep-stacks-queues-decode-string/room.png",
+      "sourcePrompt": "problems/compositor-bench/buffer/prep-stacks-queues-decode-string/prompt.md",
+      "references": [
+        {
+          "id": "compositor-bench",
+          "category": "settings"
+        },
+        {
+          "id": "buffer",
+          "category": "characters"
+        },
+        {
+          "id": "tya",
+          "category": "characters"
+        },
+        {
+          "id": "output-bench",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "compositor-bench",
+      "kit": "buffer",
+      "roomId": "prep-streams-io-add-spaces-around-parentheses-in",
+      "outputName": "compositor-bench__buffer__prep-streams-io-add-spaces-around-parentheses-in.png",
+      "destination": "problems/compositor-bench/buffer/prep-streams-io-add-spaces-around-parentheses-in/room.png",
+      "sourcePrompt": "problems/compositor-bench/buffer/prep-streams-io-add-spaces-around-parentheses-in/prompt.md",
+      "references": [
+        {
+          "id": "compositor-bench",
+          "category": "settings"
+        },
+        {
+          "id": "buffer",
+          "category": "characters"
+        },
+        {
+          "id": "tya",
+          "category": "characters"
+        },
+        {
+          "id": "spacer-blanks",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "compositor-bench",
+      "kit": "buffer",
+      "roomId": "prep-streams-io-check-palindrome-in-stream",
+      "outputName": "compositor-bench__buffer__prep-streams-io-check-palindrome-in-stream.png",
+      "destination": "problems/compositor-bench/buffer/prep-streams-io-check-palindrome-in-stream/room.png",
+      "sourcePrompt": "problems/compositor-bench/buffer/prep-streams-io-check-palindrome-in-stream/prompt.md",
+      "references": [
+        {
+          "id": "compositor-bench",
+          "category": "settings"
+        },
+        {
+          "id": "buffer",
+          "category": "characters"
+        },
+        {
+          "id": "ben",
+          "category": "characters"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "compositor-bench",
+      "kit": "buffer",
+      "roomId": "prep-streams-io-count-words-in-file",
+      "outputName": "compositor-bench__buffer__prep-streams-io-count-words-in-file.png",
+      "destination": "problems/compositor-bench/buffer/prep-streams-io-count-words-in-file/room.png",
+      "sourcePrompt": "problems/compositor-bench/buffer/prep-streams-io-count-words-in-file/prompt.md",
+      "references": [
+        {
+          "id": "compositor-bench",
+          "category": "settings"
+        },
+        {
+          "id": "buffer",
+          "category": "characters"
+        },
+        {
+          "id": "ness",
+          "category": "characters"
+        },
+        {
+          "id": "spacer-blanks",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "compositor-bench",
+      "kit": "buffer",
+      "roomId": "prep-strings-custom-sort-string",
+      "outputName": "compositor-bench__buffer__prep-strings-custom-sort-string.png",
+      "destination": "problems/compositor-bench/buffer/prep-strings-custom-sort-string/room.png",
+      "sourcePrompt": "problems/compositor-bench/buffer/prep-strings-custom-sort-string/prompt.md",
+      "references": [
+        {
+          "id": "compositor-bench",
+          "category": "settings"
+        },
+        {
+          "id": "buffer",
+          "category": "characters"
+        },
+        {
+          "id": "bruno",
+          "category": "characters"
+        },
+        {
+          "id": "string-type-case",
+          "category": "props"
+        },
+        {
+          "id": "output-bench",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "compositor-bench",
+      "kit": "buffer",
+      "roomId": "prep-strings-find-and-replace-in-string",
+      "outputName": "compositor-bench__buffer__prep-strings-find-and-replace-in-string.png",
+      "destination": "problems/compositor-bench/buffer/prep-strings-find-and-replace-in-string/room.png",
+      "sourcePrompt": "problems/compositor-bench/buffer/prep-strings-find-and-replace-in-string/prompt.md",
+      "references": [
+        {
+          "id": "compositor-bench",
+          "category": "settings"
+        },
+        {
+          "id": "buffer",
+          "category": "characters"
+        },
+        {
+          "id": "link",
+          "category": "characters"
+        },
+        {
+          "id": "map-bare-tag-vs-keyed-tag",
+          "category": "props"
+        },
+        {
+          "id": "bare-hook",
+          "category": "props"
+        },
+        {
+          "id": "output-bench",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "compositor-bench",
+      "kit": "buffer",
+      "roomId": "prep-strings-is-anagram",
+      "outputName": "compositor-bench__buffer__prep-strings-is-anagram.png",
+      "destination": "problems/compositor-bench/buffer/prep-strings-is-anagram/room.png",
+      "sourcePrompt": "problems/compositor-bench/buffer/prep-strings-is-anagram/prompt.md",
+      "references": [
+        {
+          "id": "compositor-bench",
+          "category": "settings"
+        },
+        {
+          "id": "buffer",
+          "category": "characters"
+        },
+        {
+          "id": "link",
+          "category": "characters"
+        },
+        {
+          "id": "map-bare-tag-vs-keyed-tag",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "compositor-bench",
+      "kit": "buffer",
+      "roomId": "prep-strings-is-isomorphic",
+      "outputName": "compositor-bench__buffer__prep-strings-is-isomorphic.png",
+      "destination": "problems/compositor-bench/buffer/prep-strings-is-isomorphic/room.png",
+      "sourcePrompt": "problems/compositor-bench/buffer/prep-strings-is-isomorphic/prompt.md",
+      "references": [
+        {
+          "id": "compositor-bench",
+          "category": "settings"
+        },
+        {
+          "id": "buffer",
+          "category": "characters"
+        },
+        {
+          "id": "bruno",
+          "category": "characters"
+        },
+        {
+          "id": "map-bare-tag-vs-keyed-tag",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "compositor-bench",
+      "kit": "buffer",
+      "roomId": "prep-strings-longest-common-prefix",
+      "outputName": "compositor-bench__buffer__prep-strings-longest-common-prefix.png",
+      "destination": "problems/compositor-bench/buffer/prep-strings-longest-common-prefix/room.png",
+      "sourcePrompt": "problems/compositor-bench/buffer/prep-strings-longest-common-prefix/prompt.md",
+      "references": [
+        {
+          "id": "compositor-bench",
+          "category": "settings"
+        },
+        {
+          "id": "buffer",
+          "category": "characters"
+        },
+        {
+          "id": "dex",
+          "category": "characters"
+        },
+        {
+          "id": "cross-empty-slot",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "compositor-bench",
+      "kit": "buffer",
+      "roomId": "prep-strings-longest-palindromic-substring",
+      "outputName": "compositor-bench__buffer__prep-strings-longest-palindromic-substring.png",
+      "destination": "problems/compositor-bench/buffer/prep-strings-longest-palindromic-substring/room.png",
+      "sourcePrompt": "problems/compositor-bench/buffer/prep-strings-longest-palindromic-substring/prompt.md",
+      "references": [
+        {
+          "id": "compositor-bench",
+          "category": "settings"
+        },
+        {
+          "id": "buffer",
+          "category": "characters"
+        },
+        {
+          "id": "leo",
+          "category": "characters"
+        },
+        {
+          "id": "high-water-peg",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "compositor-bench",
+      "kit": "buffer",
+      "roomId": "prep-strings-minimum-add-to-make-parentheses-valid",
+      "outputName": "compositor-bench__buffer__prep-strings-minimum-add-to-make-parentheses-valid.png",
+      "destination": "problems/compositor-bench/buffer/prep-strings-minimum-add-to-make-parentheses-valid/room.png",
+      "sourcePrompt": "problems/compositor-bench/buffer/prep-strings-minimum-add-to-make-parentheses-valid/prompt.md",
+      "references": [
+        {
+          "id": "compositor-bench",
+          "category": "settings"
+        },
+        {
+          "id": "buffer",
+          "category": "characters"
+        },
+        {
+          "id": "ben",
+          "category": "characters"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "compositor-bench",
+      "kit": "buffer",
+      "roomId": "prep-strings-minimum-remove-to-make-valid-parentheses",
+      "outputName": "compositor-bench__buffer__prep-strings-minimum-remove-to-make-valid-parentheses.png",
+      "destination": "problems/compositor-bench/buffer/prep-strings-minimum-remove-to-make-valid-parentheses/room.png",
+      "sourcePrompt": "problems/compositor-bench/buffer/prep-strings-minimum-remove-to-make-valid-parentheses/prompt.md",
+      "references": [
+        {
+          "id": "compositor-bench",
+          "category": "settings"
+        },
+        {
+          "id": "buffer",
+          "category": "characters"
+        },
+        {
+          "id": "link",
+          "category": "characters"
+        },
+        {
+          "id": "plate-and-lid",
+          "category": "props"
+        },
+        {
+          "id": "output-bench",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "compositor-bench",
+      "kit": "buffer",
+      "roomId": "prep-strings-number-of-steps-to-reduce-a-number-in-binary-representation",
+      "outputName": "compositor-bench__buffer__prep-strings-number-of-steps-to-reduce-a-number-in-binary-representation.png",
+      "destination": "problems/compositor-bench/buffer/prep-strings-number-of-steps-to-reduce-a-number-in-binary-representation/room.png",
+      "sourcePrompt": "problems/compositor-bench/buffer/prep-strings-number-of-steps-to-reduce-a-number-in-binary-representation/prompt.md",
+      "references": [
+        {
+          "id": "compositor-bench",
+          "category": "settings"
+        },
+        {
+          "id": "buffer",
+          "category": "characters"
+        },
+        {
+          "id": "bruno",
+          "category": "characters"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "compositor-bench",
+      "kit": "buffer",
+      "roomId": "prep-strings-reverse-words",
+      "outputName": "compositor-bench__buffer__prep-strings-reverse-words.png",
+      "destination": "problems/compositor-bench/buffer/prep-strings-reverse-words/room.png",
+      "sourcePrompt": "problems/compositor-bench/buffer/prep-strings-reverse-words/prompt.md",
+      "references": [
+        {
+          "id": "compositor-bench",
+          "category": "settings"
+        },
+        {
+          "id": "buffer",
+          "category": "characters"
+        },
+        {
+          "id": "ben",
+          "category": "characters"
+        },
+        {
+          "id": "spacer-blanks",
+          "category": "props"
+        },
+        {
+          "id": "under-arm-temp",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "compositor-bench",
+      "kit": "buffer",
+      "roomId": "prep-strings-reverse-words-in-a-string",
+      "outputName": "compositor-bench__buffer__prep-strings-reverse-words-in-a-string.png",
+      "destination": "problems/compositor-bench/buffer/prep-strings-reverse-words-in-a-string/room.png",
+      "sourcePrompt": "problems/compositor-bench/buffer/prep-strings-reverse-words-in-a-string/prompt.md",
+      "references": [
+        {
+          "id": "compositor-bench",
+          "category": "settings"
+        },
+        {
+          "id": "buffer",
+          "category": "characters"
+        },
+        {
+          "id": "dex",
+          "category": "characters"
+        },
+        {
+          "id": "spacer-blanks",
+          "category": "props"
+        },
+        {
+          "id": "output-bench",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "compositor-bench",
+      "kit": "buffer",
+      "roomId": "prep-strings-rotate-string",
+      "outputName": "compositor-bench__buffer__prep-strings-rotate-string.png",
+      "destination": "problems/compositor-bench/buffer/prep-strings-rotate-string/room.png",
+      "sourcePrompt": "problems/compositor-bench/buffer/prep-strings-rotate-string/prompt.md",
+      "references": [
+        {
+          "id": "compositor-bench",
+          "category": "settings"
+        },
+        {
+          "id": "buffer",
+          "category": "characters"
+        },
+        {
+          "id": "ness",
+          "category": "characters"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "compositor-bench",
+      "kit": "buffer",
+      "roomId": "prep-strings-run-length-encoding",
+      "outputName": "compositor-bench__buffer__prep-strings-run-length-encoding.png",
+      "destination": "problems/compositor-bench/buffer/prep-strings-run-length-encoding/room.png",
+      "sourcePrompt": "problems/compositor-bench/buffer/prep-strings-run-length-encoding/prompt.md",
+      "references": [
+        {
+          "id": "compositor-bench",
+          "category": "settings"
+        },
+        {
+          "id": "buffer",
+          "category": "characters"
+        },
+        {
+          "id": "leo",
+          "category": "characters"
+        },
+        {
+          "id": "adjacent-hands",
+          "category": "props"
+        },
+        {
+          "id": "output-bench",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "compositor-bench",
+      "kit": "buffer",
+      "roomId": "prep-strings-shortest-way-to-form-string",
+      "outputName": "compositor-bench__buffer__prep-strings-shortest-way-to-form-string.png",
+      "destination": "problems/compositor-bench/buffer/prep-strings-shortest-way-to-form-string/room.png",
+      "sourcePrompt": "problems/compositor-bench/buffer/prep-strings-shortest-way-to-form-string/prompt.md",
+      "references": [
+        {
+          "id": "compositor-bench",
+          "category": "settings"
+        },
+        {
+          "id": "buffer",
+          "category": "characters"
+        },
+        {
+          "id": "h",
+          "category": "characters"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        }
+      ]
+    }
+  ]
+}

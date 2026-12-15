@@ -1,0 +1,52 @@
+{
+  "id": "prep-design-design-tic-tac-toe",
+  "setting": "workshop-bench",
+  "kit": "open-machine",
+  "settingLine": "A deep, walkable design workshop holds a miniature three-by-three board with row and diagonal counters inside one open bench machine.",
+  "anchor": {
+    "owner": null,
+    "beacon": "open-machine",
+    "performer": "dex",
+    "action": "Dex, the purple-haired boy wizard in his rune-covered coat, presses fixed counter controls inside the open machine and reacts with Eureka wonder at the top-row result.",
+    "face": "Dex reacts with Eureka wonder to the completed top row."
+  },
+  "support": [],
+  "cast": [
+    "dex"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "staged input: {   \"n\": 3,   \"moves\": [     {\"row\": 0, \"col\": 0, \"player\": 1},     {\"row\": 1, \"col\": 0, \"player\": 2},     {\"row\": 0, \"col\": 1, \"player\": 1},     {\"row\": 1, \"col\": 1, \"player\": 2},     {\"row\": 0, \"col\": 2, \"player\": 1}   ] }; output: [0, 0, 0, 0, 1].",
+  "modifiers": [],
+  "props": [],
+  "turn": "Line counter reaches winning total",
+  "oddity": "Each move updates only its row, column, and eligible diagonals with +1 or −1; the winner appears when a line reaches absolute count 3.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "medium",
+    "light": "One task lamp lights the actor and changing miniature state across a deep, walkable workshop.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(1) per move"
+  },
+  "trap": "Rescan every row, column and diagonal after each move — a full board sweep the counters make unnecessary.",
+  "probe": {
+    "room": "the deep design workshop with its miniature three-by-three board with row and diagonal counters",
+    "who": "Dex, the purple-haired boy wizard in his rune-covered coat, presses fixed counter controls inside the open machine and reacts with Eureka wonder at the top-row result.",
+    "impossible": "Each move updates only its row, column, and eligible diagonals with +1 or −1; the winner appears when a line reaches absolute count 3.",
+    "means": "one signed counter per row, column and both diagonals; add plus or minus one per move and declare a winner when a counter's size reaches n"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-visual-cue",
+      "sourcePath": "art/rooms/problems/workshop-bench/open-machine/prep-design-design-tic-tac-toe/variants/room-grammar-v2-15-review.png",
+      "sha256": "e194f8daa59f88eb1642d9342bdf4ea1c4dde5d8da03d59694101bce206bf74c",
+      "bytes": 2480745,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/design/design-tic-tac-toe/visual-cue.9e68a2d9ae7d.webp",
+      "optimizedSha256": "9e68a2d9ae7d426544e5396243214e11309ed474b35d0e8781f1348382c195f8"
+    }
+  ]
+}

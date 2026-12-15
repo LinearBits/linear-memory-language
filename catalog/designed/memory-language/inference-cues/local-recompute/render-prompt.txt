@@ -1,0 +1,11 @@
+Use case: stylized-concept.
+Asset type: finished customer-facing Memory Language rule-study illustration.
+Input images: supplied character model sheets are identity and costume references only; DO NOT reproduce the reference sheet layout, captions, multiple poses, or a character lineup. Create one new unified scene.
+Composition: landscape 4:3 single cinematic image, rich spatial depth, camera close enough that the physical proof occupies the foreground and reads at small card size. Keep all required evidence inside a safe margin. High-end expressive feature-animation 3D render, soft tactile materials, clearly separated silhouettes, warm polished lighting. No title, caption, watermark, border, inset, explanatory diagram, or labels.
+Canonical scene contract:
+Handcrafted 1:12 miniature diorama stop-motion still, 4:3, deep focus, warm kitchen workbench, one soft light. Canonical Ness, long dark curls, black jacket, gold badge, lowers ONE fresh muffin into the only empty fitted recess of a shallow plain serving tray. Its one charred collapsed predecessor lies immediately beside that recess; three intact finished muffins remain untouched in their snug places. Her other hand stays clear of the good muffins. Ness has level brows, a small closed smile, shoulders relaxing, head and gaze lowered to the one precise replacement, weight leaning gently into that action. The blackened predecessor and fresh replacement make a comic pair. No oven glow, whole new batch, discarded good food, arrows, numbers or text.
+Physical proof to preserve exactly:
+Ness replaces one charred muffin in a shallow serving tray with one fresh muffin. The removed burnt muffin sits directly beside its uniquely empty recess, while the other finished muffins remain untouched in their fitted places.
+Guard:
+Show one damaged result, its exact replacement site and preserved good results. A generic choice from a row is greedy-grab, and a total rebuild is not local recomputation. The picture does not prove that arbitrary neighbors are independent: the reference must justify the affected dependency closure. Never promise every update touches only one cell.
+Do not write conceptual or programming labels in the image. The humor comes from the visible physical consequence and the character's expressive pose.

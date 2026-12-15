@@ -1,0 +1,74 @@
+{
+  "id": "prep-strings-find-anagram-substring-indices",
+  "setting": "compositor-bench",
+  "kit": "sliding-window",
+  "settingLine": "Compositor's bench under clerestory windows: a ten-tile rail, a flat type case at its elbow, a numeral tray at the end.",
+  "anchor": {
+    "owner": null,
+    "beacon": "sliding-window",
+    "performer": "tya",
+    "action": "Hands flat on both uprights of a three-tile frame standing over the rail's seventh to ninth tiles, six positions passed behind it, the last tile ahead still untouched.",
+    "face": "Shock: O-mouth, round eyes, whole body twisted toward the glass-clear tiles inside her frame, hands still flat on the uprights."
+  },
+  "support": [
+    {
+      "owner": "buffer",
+      "beacon": null,
+      "performer": null,
+      "doing": "laying the final d tile at the rail's end ahead of the frame, tile footprints trailing behind him",
+      "face": "Unbothered serenity: half-lidded, tiny smile, deliberate hands."
+    }
+  ],
+  "cast": [
+    "tya"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "The rail c b a e b a b a c d, ten tiles; the type case with every compartment empty; the numeral tile 0 in the tray.",
+  "modifiers": [
+    {
+      "name": "frequency counting",
+      "where": "the type case — add the tile entering the frame, drop the tile leaving it"
+    }
+  ],
+  "props": [
+    {
+      "id": "string-type-case",
+      "where": "flat type case at her elbow: diff[26], every compartment level-empty at the frozen instant"
+    },
+    {
+      "id": "output-bench",
+      "where": "small tray at the light end holding the numeral 0 tile"
+    }
+  ],
+  "turn": "All counts zero means anagram",
+  "oddity": "The three tiles inside her frame have gone glass-clear, the rail showing through them, and every compartment of the type case beside her stands empty.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "medium",
+    "light": "even cool daylight from the clerestory, a brighter band across the frame, still air",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "Sort every length-p slice and compare it to sorted p — re-sorting at each position instead of nudging two counts.",
+  "probe": {
+    "room": "the bench with a ten-tile rail and a type case",
+    "who": "a small girl gripping a three-tile frame on the rail, a tortoise laying the last tile",
+    "impossible": "the tiles inside the frame gone transparent",
+    "means": "keep 26 counts; add the tile entering, remove the one leaving; when all counts are zero, record the start index"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/compositor-bench/sliding-window/prep-strings-find-anagram-substring-indices/variants/room-extended.png",
+      "sha256": "1be73d9e475b8ac60ad32a613d89602491192005496677c4eaa43e7a1f2892fd",
+      "bytes": 1583981,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/strings/find-anagram-substring-indices/extended.a64736d8f93f.webp",
+      "optimizedSha256": "a64736d8f93f5dd4d93cf25fc4e69a9244c5e8189c75947b41c014a12427231c"
+    }
+  ]
+}

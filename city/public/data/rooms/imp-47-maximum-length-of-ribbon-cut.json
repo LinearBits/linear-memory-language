@@ -1,0 +1,67 @@
+{
+  "id": "imp-47-maximum-length-of-ribbon-cut",
+  "setting": "pantry-run",
+  "kit": "too-hot-too-cold",
+  "settingLine": "A pantry run of bins holding coiled ribbons, a rack of measuring rods and a heat lamp in the narrowing corridor.",
+  "anchor": {
+    "owner": null,
+    "beacon": "too-hot-too-cold",
+    "performer": "bruno",
+    "action": "Bruno holds the L = 4 measuring rod beside the three ribbons as they yield one, one and two full pieces; Dex watches.",
+    "face": "Too hot: head jerked back, brows up, mouth open, clamping hand still ON the rod, weight rocked off the closed side."
+  },
+  "support": [],
+  "cast": [
+    "bruno",
+    "dex"
+  ],
+  "witness": {
+    "human": "dex",
+    "doing": "mid-depth beside the ribbon bins, a cut ribbon end trailing from his fist, body turned to the coils",
+    "face": "Wonder: brows high, eyes round, mouth parted, head craned to the re-knitting ribbons, weight up on his toes."
+  },
+  "null_marker": null,
+  "data": "Exactly three input ribbons have lengths 5, 7, 9. Required count k = 4. Cut length L = 4 yields 1 + 1 + 2 = 4 full pieces.",
+  "modifiers": [
+    {
+      "name": "running total",
+      "where": "a graduated tank on the run's ledge, its level climbing one notch per piece as each ribbon is measured against the rod"
+    }
+  ],
+  "props": [
+    {
+      "id": "high-water-peg",
+      "where": "a sliding peg on the wall post parked level with the last rod that still yielded enough pieces — res"
+    }
+  ],
+  "turn": "Binary search the answer itself.",
+  "oddity": "Every ribbon he tests cuts itself into equal pieces in mid-air and knits back whole the instant his hand leaves the rod.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "medium",
+    "light": "Warm even wash raking in from beside the doorway, ribbon lint drifting through it, the closed half of the rod rack dim.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n·log(max))"
+  },
+  "trap": "Try every length from one upward and count pieces each time — the answer range is searchable, not walkable.",
+  "probe": {
+    "room": "the pantry run of ribbon bins with a rack of measuring rods narrowing beside it",
+    "who": "a big bald man clamping the middle rod under the heat lamp, pushing a partition shut",
+    "impossible": "the ribbons cutting themselves into equal pieces in mid-air and knitting whole again",
+    "means": "guess a piece length at the midpoint, count the pieces every ribbon yields, keep the length if the count still reaches k"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-alternate-v2",
+      "sourcePath": "art/rooms/problems/pantry-run/too-hot-too-cold/imp-47-maximum-length-of-ribbon-cut/variants/room-v2.png",
+      "sha256": "8ad46d8e4d32b42feda9659c63da22902560e566945a257a471c8152669dabb6",
+      "bytes": 1509930,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/binary-search/imp-47-maximum-length-of-ribbon-cut/alternate/v2.0200b8a59ff5.webp",
+      "optimizedSha256": "0200b8a59ff5ca84ce498fe3d69a957f35a1717fbdda7772f465ed0f3da2b0db"
+    }
+  ]
+}

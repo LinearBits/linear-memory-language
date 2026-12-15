@@ -1,0 +1,75 @@
+{
+  "id": "three-sum-core",
+  "setting": "pantry-run",
+  "kit": "long-arms",
+  "settingLine": "Greenhouse potting room: one long run of shallow bins along the glass wall, a scrubbed stone bench.",
+  "anchor": {
+    "owner": null,
+    "beacon": "long-arms",
+    "performer": "ness",
+    "action": "Ness fixes the -1 at index 1, holds pointers on the -1 at index 2 and 2 at index 5, and records both distinct zero-sum triplets.",
+    "face": "Stretched concentration — brows raised, lips pressed, head turned to the hand about to move, the other hand anchored, weight square."
+  },
+  "support": [],
+  "cast": [
+    "ness",
+    "bruno"
+  ],
+  "witness": {
+    "human": "bruno",
+    "doing": "planted one pace inside the room at the bench's end, a seed tray held level in both hands",
+    "face": "Protective frown — brows down, mouth pressed tight, stance widened, weight dropped, chest turned to the scale hanging in the air"
+  },
+  "null_marker": null,
+  "data": "Sorted working array [-4,-1,-1,0,1,2] with target 0. Fix the first -1, then pointers at the second -1 and 2 form [-1,-1,2]; the other unique result is [-1,0,1].",
+  "modifiers": [
+    {
+      "name": "sorting",
+      "where": "the stones lying in the bins graded smallest to largest along the whole run, no hand on the order"
+    },
+    {
+      "name": "duplicate detection",
+      "where": "the two unmistakably identical twin stones sitting side by side in the run"
+    }
+  ],
+  "props": [
+    {
+      "id": "skipped-lid",
+      "where": "one bin's lid left down as her hand steps past the twin stone — the same stone is never fixed twice"
+    },
+    {
+      "id": "output-bench",
+      "where": "the scrubbed stone bench where each balanced triple is laid out together"
+    }
+  ],
+  "turn": "Sorted, two hands converge inward.",
+  "oddity": "A pan scale hangs in the air between her stretched hands and swings itself level the instant the third stone joins the pair.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "medium",
+    "light": "Even warm daylight through the glasshouse wall, sleeves rolled, dust settling along the bin run.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n^2)"
+  },
+  "trap": "Three nested loops over every triple — the O(n³) scan the sort makes unnecessary.",
+  "probe": {
+    "room": "the greenhouse potting run of graded stones with a stone bench beside it",
+    "who": "a teen reaching from the second-bin -1 stone to the far-right 2 stone while the other -1 stays fixed",
+    "impossible": "a pan scale hanging in the air between her hands, swinging level by itself",
+    "means": "sort, fix one stone, then walk two hands inward from the ends, skipping twins"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-visual-cue",
+      "sourcePath": "art/rooms/problems/pantry-run/long-arms/three-sum-core/variants/room-visual-cue-v2.6.png",
+      "sha256": "741d034e79b1d4820a6712f0c3f39afe0a538adf3362926c9bab40abff158065",
+      "bytes": 2407173,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/sorting/three-sum-core/visual-cue.0069581e5da4.webp",
+      "optimizedSha256": "0069581e5da4e361aa4ff960fe2b8b116f67190987968b1238b9d284d773fb5b"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "path": "content/memory-language/grammar.md",
+    "version": "v2.16",
+    "sha256": "387aca6ffc1abbacc37c624897de1053319be5142f8098de16762f4dbee7b79d"
+  },
+  "id": "partial-batch",
+  "name": "Partial batch",
+  "meaning": "a nonempty remainder needs one additional capacity-limited group",
+  "observation": "Tya packs three cupcakes into two identical boxes, each with exactly two fitted cupcake wells. One box is full with two cupcakes; the third cupcake occupies one well of the second box while its other well remains empty.",
+  "inference": "one full box cannot hold the remaining cupcake; the partial remainder still consumes a second box.",
+  "hops": 2,
+  "code": "For n >= 0 items and integer capacity c > 0, groups = n // c + (1 if n % c != 0 else 0), equivalently ceil(n / c). Empty input needs zero groups.",
+  "when": "The reference groups non-divisible work into pages, chunks, packages or fixed-size batches and counts the final partial group. Authoring limits: Every capacity well and all items must be countable. The unused final space proves rounding up, not wasted input or an off-by-one error. Do not use floor division for a positive remainder or add an extra group when n is exactly divisible. The boxes are data containers, never BFS baskets.",
+  "guard": "All three items and both two-slot boxes remain countable; the last box has one occupied well and one empty well.",
+  "budget": "One existing human; three items and the two visibly capacity-limited boxes form one DATA group on existing furniture.",
+  "prompt": "Handcrafted 1:12 miniature diorama stop-motion still, 4:3, deep focus, warm kitchen table, one soft light. Canonical Tya, high ponytail and pink hoodie over T tee, packs exactly THREE cupcakes into exactly TWO identical shallow boxes. Each box has exactly TWO large fitted circular wells. The first box is full with two cupcakes; Tya places the third cupcake into one well of the second box, whose other well is clearly empty. Keep every well visible from a three-quarter view; no lid hides capacity. Tya has lifted brows, a small closed smile, head tilted at the comically lonely last cupcake, shoulders relaxed and weight forward over the placement. No spare cupcakes, baskets, numeric labels, arrows or text beyond canonical costume text.",
+  "question": "How many boxes are needed even though the last one is only half full?",
+  "hint": "Count each box's capacity, then find the item left after the first full group.",
+  "nearMiss": "Discarding the remainder and counting only full groups",
+  "nearMissRequires": "permission to omit the leftover item; this third cupcake must be packed and therefore needs the partial second box",
+  "family": "inference",
+  "path": "memory-language/inference-cues/partial-batch",
+  "spec": "memory-language/inference-cues/partial-batch/spec.json",
+  "promptPath": "memory-language/inference-cues/partial-batch/prompt.md",
+  "sheet": "memory-language/inference-cues/partial-batch/sheet.png",
+  "artKey": "inference/partial-batch",
+  "characterReferences": [
+    "memory-language/characters/tya/sheet.png"
+  ]
+}

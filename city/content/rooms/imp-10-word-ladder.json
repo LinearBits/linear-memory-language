@@ -1,0 +1,79 @@
+{
+  "id": "imp-10-word-ladder",
+  "setting": "compositor-bench",
+  "kit": "gigabyte",
+  "settingLine": "A word workshop has a five-rung stair and a six-word dictionary board.",
+  "anchor": {
+    "owner": "gigabyte",
+    "beacon": null,
+    "performer": null,
+    "action": "The shortest ladder climbs the five ordered word tiles to cog.",
+    "face": "Hunger-joy — mouth wide open in a grin, eyes crescent, belly plate forward, claws spread on the boards, rings spreading."
+  },
+  "support": [
+    {
+      "owner": "buffer",
+      "beacon": null,
+      "performer": null,
+      "doing": "laying the next word's letter tiles one at a time along a short rail, a trail of tile footprints behind him",
+      "face": "Unbothered serenity — half-lidded eyes, tiny smile, deliberate hands, shell level, each tile set perfectly straight"
+    }
+  ],
+  "cast": [
+    "prof-quest"
+  ],
+  "witness": {
+    "human": "prof-quest",
+    "doing": "one pace in at the bench end, pack straps sagging, both hands raised toward the tile changing in mid-air",
+    "face": "Flustered scramble — knees bent, arms juggling, mouth open, goggles pushed up, eyes fixed on the tile changing in mid-air"
+  },
+  "null_marker": null,
+  "data": "hit→hot→dot→dog→cog; wordList hot,dot,dog,lot,log,cog; length5.",
+  "modifiers": [
+    {
+      "name": "visited",
+      "where": "each used word's tag lifted off its hook on the pegboard and never hung again"
+    }
+  ],
+  "props": [],
+  "turn": "one letter changes per level",
+  "oddity": "Every rail his ring lifts sheds one letter tile that changes to another letter in mid-air and drops back into place.",
+  "tone": {
+    "register": "warm triumph",
+    "intensity": "medium",
+    "light": "Golden late wash from beside the door, dust motes over the rails, warm highlights on the brass.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n·L·26)"
+  },
+  "trap": "Comparing every word against every other word instead of generating each single-letter change and testing the set.",
+  "probe": {
+    "room": "the word workshop with a five-rung letter ladder",
+    "who": "a teal lizard landed on the floor lifting whole word rails, a tortoise laying letter tiles",
+    "impossible": "one changed letter lifting each word to the next rung",
+    "means": "BFS level by level from the start word; at each word try every letter at every position, keep the words in the set, and take each one's tag off its hook"
+  },
+  "images": [
+    {
+      "role": "parent",
+      "roomId": "problem",
+      "sourcePath": "art/rooms/problems/compositor-bench/gigabyte/imp-10-word-ladder/room.png",
+      "sha256": "28f6272f9bf8ea375ba8d6ae35e82873b5e9b6ae3dbbd5459287b3f4320274a4",
+      "bytes": 2426417,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/graphs/imp-10-word-ladder.c4c2a4fc714c.webp",
+      "optimizedSha256": "c4c2a4fc714cc18170ddf785f345c9e92c89b785f8e35b575e5788c05fb8e270"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/compositor-bench/gigabyte/imp-10-word-ladder/variants/room-extended.png",
+      "sha256": "5691b4691a7cf92d50a5aa73264f80701cd0ca44e31bdb560898da34c1315d63",
+      "bytes": 2526431,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/graphs/imp-10-word-ladder/extended.d6824f94d593.webp",
+      "optimizedSha256": "d6824f94d593869b06b2920389737b064a8c3ac976341600999f28dc0d81d493"
+    }
+  ]
+}

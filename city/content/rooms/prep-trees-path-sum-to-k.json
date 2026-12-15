@@ -1,0 +1,70 @@
+{
+  "id": "prep-trees-path-sum-to-k",
+  "setting": "stairwell-landing",
+  "kit": "badger",
+  "settingLine": "Warm timber spiral stairwell with a six-node tree, ancestor-prefix cabinet, and two colored downward paths.",
+  "anchor": {
+    "owner": "badger",
+    "beacon": null,
+    "performer": null,
+    "action": "Badger holds current prefix 18 while carrying removed branch prefix 15 on his belt before visiting a sibling.",
+    "face": "Delighted discovery as the two separate target-eight paths stay lit."
+  },
+  "support": [
+    {
+      "owner": null,
+      "beacon": null,
+      "performer": "prof-quest",
+      "doing": "Quest studies the ancestor-prefix cabinet from the lower landing.",
+      "face": "Focused curiosity through his magnifying lens."
+    }
+  ],
+  "cast": [
+    "prof-quest"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "Tree [10,5,-3,3,2,null,11], k=8, has exactly two valid downward paths, 5→3 and -3→11; the cabinet shows ancestor prefixes 0,10,7, Badger holds 18 and has removed 15.",
+  "modifiers": [
+    {
+      "name": "running total or prefix accumulation",
+      "where": "Ancestor prefix pouches on the cabinet carry running root-to-node totals and are removed on branch exit."
+    }
+  ],
+  "props": [
+    {
+      "id": "map-bare-tag-vs-keyed-tag",
+      "where": "The ancestor-prefix cabinet holds counts for only the current root-to-node path."
+    }
+  ],
+  "turn": "Remove a branch prefix before the sibling walk.",
+  "oddity": "Two colored downward paths each reach eight while a removed prefix pouch stays on Badger’s belt, unable to leak across siblings.",
+  "tone": {
+    "register": "hushed wonder",
+    "intensity": "theatrical",
+    "light": "Warm lantern light reveals the wooden stairwell tree and brass cabinet.",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "Re-walk every ancestor from each node to test its sums — the prefix counter answers each node in one lookup.",
+  "probe": {
+    "room": "the warm timber stairwell with a six-node tree and ancestor-prefix cabinet",
+    "who": "Badger holding prefix 18 with a removed 15 pouch on his belt while Quest watches",
+    "impossible": "Two separate downward paths reach eight without sharing a sibling-branch prefix",
+    "means": "Carry root-to-node prefix counts, add the number of earlier prefixes equal to current sum minus k, then decrement the current prefix when backtracking."
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/stairwell-landing/badger/prep-trees-path-sum-to-k/variants/room-extended.png",
+      "sha256": "18ee1663ae05435c23645ed46b1884bcc99732fa5a4e9fdf10c20ed302ad8f32",
+      "bytes": 2320006,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/trees/prep-trees-path-sum-to-k/extended.c3e79b192e17.webp",
+      "optimizedSha256": "c3e79b192e17caa3ef76d48482866f1ae43cabefe72112db2b13516630e0d0f6"
+    }
+  ]
+}

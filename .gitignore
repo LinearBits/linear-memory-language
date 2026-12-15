@@ -1,0 +1,23 @@
+.DS_Store
+node_modules/
+dist/
+coverage/
+*.test
+*.out
+.tmp/
+.local/
+
+# Designed catalog renders: bytes live in R2. Specs under catalog/designed are tracked.
+catalog/designed/**/*.png
+catalog/designed/**/*.jpg
+catalog/designed/**/*.jpeg
+catalog/designed/**/*.webp
+catalog/designed/**/*.gif
+catalog/designed/**/*.mp4
+catalog/designed/**/*.mov
+catalog/designed/**/*.webm
+catalog/designed/**/*.wav
+catalog/designed/**/*.mp3
+
+# Catalog CDN working copies: bytes live in R2 behind the catalog Worker.
+catalog/generated/

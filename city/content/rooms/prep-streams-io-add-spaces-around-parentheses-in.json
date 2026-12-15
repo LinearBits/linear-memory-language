@@ -1,0 +1,56 @@
+{
+  "id": "prep-streams-io-add-spaces-around-parentheses-in",
+  "setting": "compositor-bench",
+  "kit": "buffer",
+  "settingLine": "Sunlit compositor workshop with a typesetting roller, one input strip, and one spaced output strip.",
+  "anchor": {
+    "owner": "buffer",
+    "beacon": null,
+    "performer": null,
+    "action": "Buffer turns the exact input strip into seven separated output tiles while Tya checks their order.",
+    "face": "Focused on the active worked-example state, with hands and gaze directed toward the next verified step."
+  },
+  "support": [],
+  "cast": [
+    "tya"
+  ],
+  "witness": {
+    "human": "tya",
+    "doing": "Buffer turns the exact input strip into seven separated output tiles while Tya checks their order.",
+    "face": "Attentive reaction directed toward the checked output."
+  },
+  "null_marker": null,
+  "data": "Seven input tokens ( a ( b ) c ) are contiguous as (a(b)c); the output keeps the seven tokens in order with one intervening space.",
+  "modifiers": [],
+  "props": [],
+  "turn": "Pad both sides, squeeze runs.",
+  "oddity": "Four parenthesis tiles pass through the roller and stand individually apart without changing the a,b,c sequence.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "subtle",
+    "light": "Warm room light with the input, active state, and output legible at thumbnail scale.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "Rebuild the text with += inside the loop — a fresh copy of everything for every single character.",
+  "probe": {
+    "room": "Sunlit compositor workshop with a typesetting roller, one input strip, and one spaced output strip.",
+    "who": "Buffer turns the exact input strip into seven separated output tiles while Tya checks their order.",
+    "impossible": "Four parenthesis tiles pass through the roller and stand individually apart without changing the a,b,c sequence.",
+    "means": "scan the string, pad each parenthesis, collapse space runs, and trim ends to produce exactly ( a ( b ) c )"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/compositor-bench/buffer/prep-streams-io-add-spaces-around-parentheses-in/variants/room-extended.png",
+      "sha256": "3cd587e9009c8db4e818da854d07c376e0901b4074327334561c24ae53255eda",
+      "bytes": 2598008,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/streams-io/parenthesis-spacing/extended.162955cb07fb.webp",
+      "optimizedSha256": "162955cb07fb9b1a49d3d190e2b26979c6dbc1d381ae30342ffa24b113f6ba22"
+    }
+  ]
+}

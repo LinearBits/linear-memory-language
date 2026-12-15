@@ -1,0 +1,11 @@
+Use case: stylized-concept.
+Asset type: finished customer-facing Memory Language rule-study illustration.
+Input images: supplied character model sheets are identity and costume references only; DO NOT reproduce the reference sheet layout, captions, multiple poses, or a character lineup. Create one new unified scene.
+Composition: landscape 4:3 single cinematic image, rich spatial depth, camera close enough that the physical proof occupies the foreground and reads at small card size. Keep all required evidence inside a safe margin. High-end expressive feature-animation 3D render, soft tactile materials, clearly separated silhouettes, warm polished lighting. No title, caption, watermark, border, inset, explanatory diagram, or labels.
+Canonical scene contract:
+Handcrafted 1:12 miniature diorama stop-motion still, 4:3, deep focus, warm clay workshop, one soft light. Canonical Tya, small girl with high ponytail and pink hoodie over T tee, uses both hands to stretch ONE soft clay star by its scalloped point. Beside it, a SECOND matching clay star with the same distinctive scalloped point remains perfectly intact on the bench. Keep a wide, plainly visible air gap between the two objects; no material or handles join them. Tya's brows lift, her closed mouth curves slightly, head tilts toward the stubbornly unchanged second star, shoulders rotate toward it while hands hold only the first. The stretched and untouched silhouettes must read immediately. No cords, minions, third star, arrows or text beyond canonical costume text.
+Physical proof to preserve exactly:
+Tya stretches one soft clay star by a point while a separate matching star stands intact beside it. A wide clear gap separates their material, and the untouched star retains the same distinctive scalloped point as the original shape.
+Guard:
+The air gap, matching starting form and unchanged copy must be visible. shared-handle has one continuous mutable object. This scene proves independence only for the displayed state; it cannot prove that a shallow copy's nested references are independent or that every possible descendant was deeply copied.
+Do not write conceptual or programming labels in the image. The humor comes from the visible physical consequence and the character's expressive pose.

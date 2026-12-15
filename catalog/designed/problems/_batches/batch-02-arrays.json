@@ -1,0 +1,421 @@
+[
+ {
+  "id": "prep-arrays-move-all-zeros-to-end",
+  "title": "Move all zeros to end",
+  "difficulty": "Easy",
+  "course": "Arrays",
+  "topic": "Arrays",
+  "tags": [
+   "array"
+  ],
+  "pattern": "Two pointers",
+  "summary": "Write-pointer w rakes non-zeros to the front; tail back-filled with zeros",
+  "brief": {
+   "statements": [
+    "Given an integer array nums, move every 0 to the end in place so that the non-zero values keep their original relative order; return nothing.",
+    "Write-pointer w rakes non-zeros to the front; tail back-filled with zeros."
+   ],
+   "recipe": "if v!=0: nums[w]=v,w++; then zero-fill from w",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "echoes": [],
+  "similar": [
+   "prep-arrays-remove-duplicates-in-place",
+   "prep-arrays-trap-most-water",
+   "prep-arrays-find-intersection-of-two-sorted",
+   "prep-arrays-trap-rain-water",
+   "prep-arrays-merge-two-sorted-arrays"
+  ],
+  "legacyRoom": "arrays/move-all-zeros-to-end",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func moveAllZerosToEnd(nums []int) {\n\tw := 0\n\tfor _, v := range nums {\n\t\tif v != 0 {\n\t\t\tnums[w] = v\n\t\t\tw++\n\t\t}\n\t}\n\tfor i := w; i < len(nums); i++ {\n\t\tnums[i] = 0\n\t}\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\ndef move_all_zeros_to_end(nums: List[int]) -> None:\n    w = 0\n    for v in nums:\n        if v != 0:\n            nums[w] = v\n            w += 1\n    for i in range(w, len(nums)):\n        nums[i] = 0"
+  }
+ },
+ {
+  "id": "prep-arrays-next-permutation",
+  "title": "Next permutation",
+  "difficulty": "Medium",
+  "course": "Arrays",
+  "topic": "Arrays",
+  "tags": [
+   "array"
+  ],
+  "pattern": "Scan from right",
+  "summary": "From the right find the dip, swap with next-bigger, flip the tail up",
+  "brief": {
+   "statements": [
+    "Given an integer array nums, rearrange it in place into the next lexicographically greater permutation; if nums is already the largest arrangement (non-increasing), rearrange it into ascending order. Nothing is returned: nums itself is the result.",
+    "From the right find the dip, swap with next-bigger, flip the tail up."
+   ],
+   "recipe": "i: first nums[i]<nums[i+1]; j: rightmost >nums[i]; swap; reverse suffix",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "sort-call",
+   "window-slide",
+   "swap",
+   "two-pointer-move"
+  ],
+  "similar": [
+   "prep-arrays-merge-two-sorted-arrays",
+   "prep-arrays-move-all-zeros-to-end",
+   "prep-arrays-reverse-array",
+   "prep-arrays-remove-duplicates-in-place"
+  ],
+  "legacyRoom": "arrays/next-permutation",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func nextPermutation(nums []int) {\n\tn := len(nums)\n\ti := n - 2\n\tfor i >= 0 && nums[i] >= nums[i+1] {\n\t\ti--\n\t}\n\tif i >= 0 {\n\t\tj := n - 1\n\t\tfor nums[j] <= nums[i] {\n\t\t\tj--\n\t\t}\n\t\tnums[i], nums[j] = nums[j], nums[i]\n\t}\n\tl, r := i+1, n-1\n\tfor l < r {\n\t\tnums[l], nums[r] = nums[r], nums[l]\n\t\tl++\n\t\tr--\n\t}\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\nclass Solution:\n    def nextPermutation(self, nums: List[int]) -> None:\n        n = len(nums)\n        i = n - 2\n        while i >= 0 and nums[i] >= nums[i + 1]:\n            i -= 1\n        if i >= 0:\n            j = n - 1\n            while nums[j] <= nums[i]:\n                j -= 1\n            nums[i], nums[j] = nums[j], nums[i]\n        l, r = i + 1, n - 1\n        while l < r:\n            nums[l], nums[r] = nums[r], nums[l]\n            l += 1\n            r -= 1\n"
+  }
+ },
+ {
+  "id": "prep-arrays-remove-duplicates-in-place",
+  "title": "Remove duplicates in place",
+  "difficulty": "Easy",
+  "course": "Arrays",
+  "topic": "Arrays",
+  "tags": [
+   "array"
+  ],
+  "pattern": "Two pointers",
+  "summary": "Sorted line; w writes only when value differs from the one before",
+  "brief": {
+   "statements": [
+    "Given an integer array nums sorted in non-decreasing order, remove the duplicates in place so the first k slots hold each distinct value exactly once, in their original order, and return k (whatever is left after slot k does not matter).",
+    "Sorted line; w writes only when value differs from the one before."
+   ],
+   "recipe": "if nums[i]!=nums[i-1]: nums[w]=nums[i], w++",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "guard-empty",
+   "visited-mark"
+  ],
+  "similar": [
+   "prep-arrays-move-all-zeros-to-end",
+   "prep-arrays-find-intersection-of-two-sorted",
+   "prep-arrays-trap-most-water",
+   "prep-arrays-trap-rain-water",
+   "prep-stacks-queues-trapping-rain-water"
+  ],
+  "legacyRoom": "arrays/remove-duplicates-in-place",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func removeDuplicatesInPlace(nums []int) int {\n\tif len(nums) == 0 {\n\t\treturn 0\n\t}\n\tw := 1\n\tfor i := 1; i < len(nums); i++ {\n\t\tif nums[i] != nums[i-1] {\n\t\t\tnums[w] = nums[i]\n\t\t\tw++\n\t\t}\n\t}\n\treturn w\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\ndef removeDuplicatesInPlace(nums: List[int]) -> int:\n    if len(nums) == 0:\n        return 0\n    w = 1\n    for i in range(1, len(nums)):\n        if nums[i] != nums[i - 1]:\n            nums[w] = nums[i]\n            w += 1\n    return w"
+  }
+ },
+ {
+  "id": "prep-arrays-reverse-array",
+  "title": "Reverse array",
+  "difficulty": "Easy",
+  "course": "Arrays",
+  "topic": "Arrays",
+  "tags": [
+   "array"
+  ],
+  "pattern": "Two pointers swap",
+  "summary": "Mirror swap marching inward from both ends",
+  "brief": {
+   "statements": [
+    "Given an integer array nums, reverse the order of its elements in place using O(1) extra space. Nothing is returned: nums itself is the result.",
+    "Mirror swap marching inward from both ends."
+   ],
+   "recipe": "i<j: swap, i++ j--",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "swap",
+   "two-pointer-move"
+  ],
+  "similar": [
+   "prep-arrays-next-permutation",
+   "prep-arrays-rotate-array",
+   "prep-arrays-remove-duplicates-in-place",
+   "prep-arrays-self-exclude-product"
+  ],
+  "legacyRoom": "arrays/reverse-array",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func reverseArray(nums []int) {\n\tfor i, j := 0, len(nums)-1; i < j; i, j = i+1, j-1 {\n\t\tnums[i], nums[j] = nums[j], nums[i]\n\t}\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\ndef reverseArray(nums: List[int]) -> None:\n    i, j = 0, len(nums) - 1\n    while i < j:\n        nums[i], nums[j] = nums[j], nums[i]\n        i, j = i + 1, j - 1"
+  }
+ },
+ {
+  "id": "prep-arrays-rotate-array",
+  "title": "Rotate array",
+  "difficulty": "Easy",
+  "course": "Arrays",
+  "topic": "Arrays",
+  "tags": [
+   "array"
+  ],
+  "pattern": "Reverse segments",
+  "summary": "Reverse the whole array, then un-reverse the two pieces",
+  "brief": {
+   "statements": [
+    "Given an integer array nums and an integer k ≥ 0, rotate nums to the right by k steps in place, so the last k % n values move to the front in their original order. Nothing is returned: nums itself is the result.",
+    "Reverse the whole array, then un-reverse the two pieces."
+   ],
+   "recipe": "k%=n; reverse(0,n-1); reverse(0,k-1); reverse(k,n-1)",
+   "equation": "k %= n"
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "window-slide",
+   "swap",
+   "two-pointer-move"
+  ],
+  "similar": [
+   "prep-arrays-reverse-array",
+   "prep-arrays-remove-duplicates-in-place",
+   "prep-arrays-self-exclude-product"
+  ],
+  "legacyRoom": "arrays/rotate-array",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func rotateArray(nums []int, k int) {\n\tn := len(nums)\n\tif n == 0 {\n\t\treturn\n\t}\n\tk %= n\n\treverse := func(l, r int) {\n\t\tfor l < r {\n\t\t\tnums[l], nums[r] = nums[r], nums[l]\n\t\t\tl++\n\t\t\tr--\n\t\t}\n\t}\n\treverse(0, n-1)\n\treverse(0, k-1)\n\treverse(k, n-1)\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\ndef rotateArray(nums: List[int], k: int) -> None:\n    n = len(nums)\n    if n == 0:\n        return\n    k %= n\n\n    def reverse(l: int, r: int) -> None:\n        while l < r:\n            nums[l], nums[r] = nums[r], nums[l]\n            l += 1\n            r -= 1\n    reverse(0, n - 1)\n    reverse(0, k - 1)\n    reverse(k, n - 1)"
+  }
+ },
+ {
+  "id": "prep-arrays-self-exclude-product",
+  "title": "Self exclude product",
+  "difficulty": "Easy",
+  "course": "Arrays",
+  "topic": "Arrays",
+  "tags": [
+   "array"
+  ],
+  "pattern": "Prefix + suffix pass",
+  "summary": "Left-product pass fills out[i], right-product pass multiplies it",
+  "brief": {
+   "statements": [
+    "Given an integer array nums of length n ≥ 2, return an array out of the same length where out[i] is the product of every element of nums except nums[i], computed in O(n) time without using division.",
+    "Left-product pass fills out[i], right-product pass multiplies it."
+   ],
+   "recipe": "out[i]=prefix products; then *= suffix going right-to-left",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "echoes": [],
+  "similar": [
+   "prep-arrays-reverse-array",
+   "prep-arrays-rotate-array",
+   "prep-arrays-trap-most-water"
+  ],
+  "legacyRoom": "arrays/self-exclude-product",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func selfExcludeProduct(nums []int) []int {\n\tn := len(nums)\n\tout := make([]int, n)\n\tout[0] = 1\n\tfor i := 1; i < n; i++ {\n\t\tout[i] = out[i-1] * nums[i-1]\n\t}\n\tsuffix := 1\n\tfor i := n - 1; i >= 0; i-- {\n\t\tout[i] *= suffix\n\t\tsuffix *= nums[i]\n\t}\n\treturn out\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\ndef self_exclude_product(nums: List[int]) -> List[int]:\n    n = len(nums)\n    out = [0] * n\n    out[0] = 1\n    for i in range(1, n):\n        out[i] = out[i - 1] * nums[i - 1]\n    suffix = 1\n    for i in range(n - 1, -1, -1):\n        out[i] *= suffix\n        suffix *= nums[i]\n    return out"
+  }
+ },
+ {
+  "id": "prep-arrays-task-scheduler",
+  "title": "Task scheduler",
+  "difficulty": "Medium",
+  "course": "Arrays",
+  "topic": "Arrays",
+  "tags": [
+   "array",
+   "math"
+  ],
+  "pattern": "Frequency Counting + Greedy Formula",
+  "summary": "Count task frequencies; the most frequent tasks define cooldown frames, and the answer is the larger of the task count and frame size.",
+  "brief": {
+   "statements": [
+    "Given an array of task letters (A–Z) and a cooldown n, return the minimum number of CPU intervals, idle ones included, needed to run every task (one task per interval) when two runs of the same letter must have at least n intervals between them.",
+    "Count task frequencies; the most frequent tasks define cooldown frames, and the answer is the larger of the task count and frame size."
+   ],
+   "recipe": "frame=(maxF-1)*(n+1)+countMax; answer=max(len(tasks),frame)",
+   "equation": "frame = (maxF - 1) * (n + 1) + countMax"
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "hashmap-count"
+  ],
+  "similar": [
+   "prep-sorting-top-k-frequent-elements",
+   "prep-hash-maps-find-top-k-frequent-elements",
+   "prep-arrays-two-sum",
+   "prep-intervals-draw-skyline"
+  ],
+  "legacyRoom": "arrays/task-scheduler",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func taskScheduler(tasks []string, n int) int {\n\tfreq := map[string]int{}\n\tmaxF := 0\n\tfor _, t := range tasks {\n\t\tfreq[t]++\n\t\tif freq[t] > maxF {\n\t\t\tmaxF = freq[t]\n\t\t}\n\t}\n\tcntMax := 0\n\tfor _, f := range freq {\n\t\tif f == maxF {\n\t\t\tcntMax++\n\t\t}\n\t}\n\tidle := (maxF-1)*(n+1) + cntMax\n\tif idle < len(tasks) {\n\t\treturn len(tasks)\n\t}\n\treturn idle\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def task_scheduler(tasks: list[str], n: int) -> int:\n    freq = {}\n    max_f = 0\n    for t in tasks:\n        freq[t] = freq.get(t, 0) + 1\n        if freq[t] > max_f:\n            max_f = freq[t]\n    cnt_max = 0\n    for f in freq.values():\n        if f == max_f:\n            cnt_max += 1\n    idle = (max_f - 1) * (n + 1) + cnt_max\n    if idle < len(tasks):\n        return len(tasks)\n    return idle"
+  }
+ },
+ {
+  "id": "prep-arrays-trap-most-water",
+  "title": "Trap most water",
+  "difficulty": "Medium",
+  "course": "Arrays",
+  "topic": "Arrays",
+  "tags": [
+   "array"
+  ],
+  "pattern": "Two pointers",
+  "summary": "Widest pair of lines; always move the shorter one inward",
+  "brief": {
+   "statements": [
+    "Given an array height of n ≥ 2 non-negative integers, where height[i] is a vertical line at position i, return the most water a container formed by two of the lines and the x-axis can hold, i.e. the maximum over i < j of (j − i) × min(height[i], height[j]).",
+    "Widest pair of lines; always move the shorter one inward."
+   ],
+   "recipe": "area=(r-l)*min(h[l],h[r]); move shorter side",
+   "equation": "area = (r - l) * min(h[l], h[r])"
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "running-best",
+   "window-slide",
+   "binary-search-init",
+   "two-pointer-move"
+  ],
+  "similar": [
+   "prep-arrays-trap-rain-water",
+   "prep-arrays-move-all-zeros-to-end",
+   "prep-arrays-find-intersection-of-two-sorted",
+   "prep-arrays-remove-duplicates-in-place",
+   "prep-strings-is-palindrome"
+  ],
+  "legacyRoom": "arrays/trap-most-water",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func trapMostWater(height []int) int {\n\tl, r := 0, len(height)-1\n\tbest := 0\n\tfor l < r {\n\t\tw := r - l\n\t\th := height[l]\n\t\tif height[r] < h {\n\t\t\th = height[r]\n\t\t}\n\t\tif w*h > best {\n\t\t\tbest = w * h\n\t\t}\n\t\tif height[l] < height[r] {\n\t\t\tl++\n\t\t} else {\n\t\t\tr--\n\t\t}\n\t}\n\treturn best\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def trapMostWater(height):\n    l, r = 0, len(height) - 1\n    best = 0\n    while l < r:\n        w = r - l\n        h = height[l]\n        if height[r] < h:\n            h = height[r]\n        if w * h > best:\n            best = w * h\n        if height[l] < height[r]:\n            l += 1\n        else:\n            r -= 1\n    return best"
+  }
+ },
+ {
+  "id": "prep-arrays-trap-rain-water",
+  "title": "Trap rain water",
+  "difficulty": "Medium",
+  "course": "Arrays",
+  "topic": "Arrays",
+  "tags": [
+   "array"
+  ],
+  "pattern": "Two pointers",
+  "summary": "Two walls close in; the shorter wall decides trapped water",
+  "brief": {
+   "statements": [
+    "Given an array height of non-negative integers describing an elevation map in which every bar has width 1, return the total units of rain water trapped between the bars after it rains.",
+    "Two walls close in; the shorter wall decides trapped water."
+   ],
+   "recipe": "move shorter side; add sideMax-height",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "guard-empty",
+   "dequeue",
+   "enqueue",
+   "running-best",
+   "window-slide",
+   "binary-search-init",
+   "two-pointer-move",
+   "mono-stack"
+  ],
+  "similar": [
+   "prep-arrays-trap-most-water",
+   "prep-stacks-queues-trapping-rain-water",
+   "prep-arrays-find-intersection-of-two-sorted",
+   "prep-arrays-move-all-zeros-to-end",
+   "prep-arrays-remove-duplicates-in-place"
+  ],
+  "legacyRoom": "arrays/trap-rain-water",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func trapRainWater(height []int) int {\n\tif len(height) == 0 {\n\t\treturn 0\n\t}\n\tl, r := 0, len(height)-1\n\tleftMax, rightMax := height[l], height[r]\n\tans := 0\n\tfor l < r {\n\t\tif leftMax < rightMax {\n\t\t\tl++\n\t\t\tif height[l] > leftMax {\n\t\t\t\tleftMax = height[l]\n\t\t\t} else {\n\t\t\t\tans += leftMax - height[l]\n\t\t\t}\n\t\t} else {\n\t\t\tr--\n\t\t\tif height[r] > rightMax {\n\t\t\t\trightMax = height[r]\n\t\t\t} else {\n\t\t\t\tans += rightMax - height[r]\n\t\t\t}\n\t\t}\n\t}\n\treturn ans\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\ndef trapRainWater(height: List[int]) -> int:\n    if len(height) == 0:\n        return 0\n    l, r = 0, len(height) - 1\n    leftMax, rightMax = height[l], height[r]\n    ans = 0\n    while l < r:\n        if leftMax < rightMax:\n            l += 1\n            if height[l] > leftMax:\n                leftMax = height[l]\n            else:\n                ans += leftMax - height[l]\n        else:\n            r -= 1\n            if height[r] > rightMax:\n                rightMax = height[r]\n            else:\n                ans += rightMax - height[r]\n    return ans"
+  }
+ },
+ {
+  "id": "prep-arrays-two-sum",
+  "title": "Two sum",
+  "difficulty": "Easy",
+  "course": "Arrays",
+  "topic": "Arrays",
+  "tags": [
+   "array",
+   "hash-map"
+  ],
+  "pattern": "Hash map",
+  "summary": "Map remembers value->index; look back for the complement",
+  "brief": {
+   "statements": [
+    "Given an integer array nums (not necessarily sorted) and an integer target, return the indices of the two different elements whose values add up to target, in any order; exactly one such pair exists.",
+    "Map remembers value->index; look back for the complement."
+   ],
+   "recipe": "want target-v in seen? return; else seen[v]=i",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "window-slide",
+   "visited-mark"
+  ],
+  "similar": [
+   "prep-hash-maps-find-top-k-frequent-elements",
+   "prep-sorting-top-k-frequent-elements",
+   "prep-hash-maps-sort-pairs",
+   "prep-hash-maps-object-as-key",
+   "prep-strings-find-repeated-substrings-size-k"
+  ],
+  "legacyRoom": "arrays/two-sum",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func twoSum(nums []int, target int) []int {\n\tseen := map[int]int{}\n\tfor i, v := range nums {\n\t\tif j, ok := seen[target-v]; ok {\n\t\t\treturn []int{j, i}\n\t\t}\n\t\tseen[v] = i\n\t}\n\treturn nil\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List, Optional\n\ndef two_sum(nums: List[int], target: int) -> Optional[List[int]]:\n    seen = {}\n    for i, v in enumerate(nums):\n        if target - v in seen:\n            return [seen[target - v], i]\n        seen[v] = i\n    return None"
+  }
+ }
+]

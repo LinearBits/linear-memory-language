@@ -1,0 +1,52 @@
+{
+  "id": "prep-design-range-module",
+  "setting": "workshop-bench",
+  "kit": "open-machine",
+  "settingLine": "A deep, walkable design workshop holds a coverage rail with a contained query caliper and removable gap inside one open bench machine.",
+  "anchor": {
+    "owner": null,
+    "beacon": "open-machine",
+    "performer": "bruno",
+    "action": "Bruno, bald and bearded in his black UNO shirt, works fixed fuse/cut controls inside the open cabinet and looks at the falling gap piece.",
+    "face": "Bruno looks at the gap falling from the merged range."
+  },
+  "support": [],
+  "cast": [
+    "bruno"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "staged input: {   \"ops\": [     {\"kind\": \"add\", \"left\": 10, \"right\": 20},     {\"kind\": \"add\", \"left\": 15, \"right\": 25},     {\"kind\": \"query\", \"left\": 12, \"right\": 18},     {\"kind\": \"remove\", \"left\": 14, \"right\": 16}   ] }; output: [true].",
+  "modifiers": [],
+  "props": [],
+  "turn": "Merged coverage splits around removed gap",
+  "oddity": "The miniature upper rail shows the one merged strip with a query caliper wholly inside it and one green result lens. A downward step leads to the lower rail, where a red cutout leaves the visible hole 14–16.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "subtle",
+    "light": "One task lamp lights the actor and changing miniature state across a deep, walkable workshop.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n) add/remove · O(log n) query"
+  },
+  "trap": "Track every unit point of the range separately — a set of individual positions that blows up the moment the bounds are large.",
+  "probe": {
+    "room": "the deep design workshop with its coverage rail with a contained query caliper and removable gap",
+    "who": "Bruno, bald and bearded in his black UNO shirt, works fixed fuse/cut controls inside the open cabinet and looks at the falling gap piece.",
+    "impossible": "The miniature upper rail shows the one merged strip with a query caliper wholly inside it and one green result lens. A downward step leads to the lower rail, where a red cutout leaves the visible hole 14–16.",
+    "means": "keep the ranges sorted and disjoint: on add, fuse everything that touches or overlaps; on remove, cut the covering slat into the pieces that survive"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-visual-cue",
+      "sourcePath": "art/rooms/problems/workshop-bench/open-machine/prep-design-range-module/variants/room-grammar-v2-15-review.png",
+      "sha256": "f84aef78f5f04e3151f47ff5d8eec0ffc9e055921de1640f615eb12f48d66508",
+      "bytes": 2438336,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/design/range-module/visual-cue.43f7886e5429.webp",
+      "optimizedSha256": "43f7886e54292854b6a65dd61a944d4fd41ca33ce28cf036bb27e365a2bf95f2"
+    }
+  ]
+}

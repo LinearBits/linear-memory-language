@@ -1,0 +1,64 @@
+{
+  "id": "tree-traversals",
+  "setting": "stairwell-landing",
+  "kit": "badger",
+  "settingLine": "Twin-flight stairwell with a seven-node binary tree board and one preorder answer strip.",
+  "anchor": {
+    "owner": "badger",
+    "beacon": null,
+    "performer": null,
+    "action": "Badger descends root-left-right as the board records preorder 4,2,1,3,6,5,7.",
+    "face": "Determination — brows down and in, lids narrowed, lower lip out over a set jaw, head low, weight forward."
+  },
+  "support": [
+    {
+      "owner": "gigabyte",
+      "beacon": null,
+      "performer": null,
+      "doing": "landed at the well's foot, rings raised in the floor sweeping one whole tier at a time, the rope-line queue feeding the tier below",
+      "face": "Hunger-joy — mouth wide open in a grin, eyes crescent, belly forward, claws spread at the landing, rings spreading"
+    }
+  ],
+  "cast": [
+    "ness"
+  ],
+  "witness": {
+    "human": "ness",
+    "doing": "at full height on the middle landing, boot on the first tread, palm flat on the rail — the room's depth unit",
+    "face": "Doubting lean — chin tucked, one eye narrowed to a slit, mouth pulled to one side, weight back, head turned to the flattening treads"
+  },
+  "null_marker": null,
+  "data": "Tree level order [4,2,6,1,3,5,7]; preorder [4,2,1,3,6,5,7].",
+  "modifiers": [],
+  "props": [],
+  "turn": "Deep first, or level first.",
+  "oddity": "The flights behind Badger's boots flatten into one straight corridor while Gigabyte's ring keeps folding the same treads back into landings.",
+  "tone": {
+    "register": "hushed wonder",
+    "intensity": "medium",
+    "light": "cool dim well lit by the headlamp beam alone, soft edges, the air completely still",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "Reach for a queue when the order you want is depth-first — a queue only ever hands you levels.",
+  "probe": {
+    "room": "twin stairwell with a seven-node tree board and preorder answer strip",
+    "who": "Badger on the right stairs, Ness on the left, Gigabyte below",
+    "impossible": "the tree edges lighting root-left-right as Badger descends",
+    "means": "visit root before recursively traversing left then right"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-alternate-visual-cue-v2-6",
+      "sourcePath": "art/rooms/problems/stairwell-landing/badger/tree-traversals/variants/room-visual-cue-v2.6.png",
+      "sha256": "0fb94df214c9f8e0891d00b39f4d527004e6e6add660ce45c97e4ce1724c5284",
+      "bytes": 2300844,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/trees/tree-traversals/alternate/visual-cue-v2.6.07ed2afa8edb.webp",
+      "optimizedSha256": "07ed2afa8edb1651757915ae8c2985d803c3ee752b57909c080390bbee1b72ef"
+    }
+  ]
+}

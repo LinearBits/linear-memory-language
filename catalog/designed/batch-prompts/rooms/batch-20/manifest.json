@@ -1,0 +1,48 @@
+{
+  "batch": 20,
+  "images": 1,
+  "jobs": [
+    {
+      "setting": "hotel-booking-board",
+      "kit": "greedy-grab",
+      "roomId": "interval-scheduling",
+      "outputName": "hotel-booking-board__greedy-grab__interval-scheduling.png",
+      "destination": "problems/hotel-booking-board/greedy-grab/interval-scheduling/room.png",
+      "sourcePrompt": "problems/hotel-booking-board/greedy-grab/interval-scheduling/prompt.md",
+      "references": [
+        {
+          "id": "hotel-booking-board",
+          "category": "settings"
+        },
+        {
+          "id": "greedy-grab",
+          "category": "beacons"
+        },
+        {
+          "id": "ben",
+          "category": "characters"
+        },
+        {
+          "id": "link",
+          "category": "characters"
+        },
+        {
+          "id": "board-loose-slat-tray",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    }
+  ]
+}

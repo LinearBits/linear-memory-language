@@ -1,0 +1,57 @@
+{
+  "id": "prep-arrays-reverse-array",
+  "setting": "pantry-run",
+  "kit": "long-arms",
+  "settingLine": "Enterable warm-wood mudroom with a modest waist-high five-cubby boot run at mid-depth, a neutral one-stripe rug near the doorway, and a floor passage into a distinct indoor mudroom beyond.",
+  "anchor": {
+    "owner": null,
+    "beacon": "long-arms",
+    "performer": "dex",
+    "action": "Dex's exactly two impossibly long straight purple sleeves end in flat empty palms on boot pair 4 in slot two and boot pair 2 in slot four, the final inner pair just swapped. Outer values 5 and 1 are already settled; center 3 has not moved. All five pairs stay in the same five cubbies.",
+    "face": "shoulders lifted, raised brows and a tight sheepish half-smile, eyes on the two inner values under his palms"
+  },
+  "support": [],
+  "cast": [
+    "dex"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "Learn Example 1 starts [1,2,3,4,5], engraved as five small original numerals beneath the five cubbies. The five large live boot numerals now read [5,4,3,2,1] after outer swap 1↔5 and final inner swap 2↔4. The 3 remains in the center; the same array is reversed in place and nothing is returned.",
+  "modifiers": [
+    {
+      "name": "reversal",
+      "where": "the five live boot numerals stand opposite the unchanged original numerals beneath the same five physical positions, with the center 3 fixed"
+    }
+  ],
+  "props": [],
+  "turn": "swap the ends, step inward",
+  "oddity": "the five boot pairs have exchanged into exact reverse order above their unchanged original position engravings without any cubby becoming empty or a duplicate appearing; Dex's long palms still pin the final inner pair",
+  "tone": {
+    "register": "comic chaos",
+    "intensity": "medium",
+    "light": "one warm daylight key from the entry doorway, clear across the boot run and softly into the far room",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "one near-right flank boarded door stands ajar with tiny Destiny behind its leaf; a small separate shelf of unnumbered copied boots inside its recess shows the wrong extra-array approach and wasted space",
+  "probe": {
+    "room": "walkable mudroom with one five-cubby boot run and an unchanged center 3",
+    "who": "Dex reaches with two stretched arms to the 4 and 2 boots after the final inner swap",
+    "impossible": "the boots stand in exact reverse order above their original position engravings with no second main row",
+    "means": "swap the ends, step both pointers inward, leave the odd center alone, and reverse the same array using constant extra space"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-alternate-visual-cue-retry",
+      "sourcePath": "art/rooms/problems/pantry-run/long-arms/prep-arrays-reverse-array/variants/room-audit-scene-texture-v1.png",
+      "sha256": "57ac7e7656d69ff4b404c3e914b20d5d22fe1a20de47ea62d9e2cda153511764",
+      "bytes": 2417008,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/arrays/reverse-array/alternate/visual-cue-retry.1844468982c5.webp",
+      "optimizedSha256": "1844468982c5af00cea812dd30ee4f4408d2533f5ef39276dcf4336e527eba8e"
+    }
+  ]
+}

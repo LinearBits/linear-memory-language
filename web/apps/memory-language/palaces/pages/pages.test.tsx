@@ -1,0 +1,189 @@
+// @vitest-environment happy-dom
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { MemoryRouter, Route, Routes } from 'react-router-dom';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { PALACES } from '../palaces';
+import { progressKey, sceneIdsOf } from '../progress';
+import PalacesPage from './PalacesPage';
+import PlayPalacePage from './PlayPalacePage';
+
+function renderAt(path: string) {
+  return render(
+    <MemoryRouter initialEntries={[path]}>
+      <Routes>
+        <Route path="/erp/palaces" element={<PalacesPage />} />
+        <Route path="/erp/palaces/play/:worldId" element={<PlayPalacePage />} />
+      </Routes>
+    </MemoryRouter>,
+  );
+}
+
+function keydown(target: EventTarget, init: KeyboardEventInit): KeyboardEvent {
+  const event = new KeyboardEvent('keydown', { bubbles: true, cancelable: true, ...init });
+  target.dispatchEvent(event);
+  return event;
+}
+
+beforeEach(() => window.localStorage.clear());
+afterEach(() => {
+  cleanup();
+});
+
+describe('world picker', () => {
+  it('lists every palace with its rooms, scenes, and a way in', () => {
+    renderAt('/erp/palaces');
+    expect(screen.getByText('Choose your world')).toBeTruthy();
+    expect(screen.getByText('65')).toBeTruthy();
+    expect(screen.getByText('memory scenes')).toBeTruthy();
+    expect(screen.getByRole('region', { name: /^Choose your world/ })).toBeTruthy();
+    expect(screen.getByRole('list', { name: 'Palaces' }).children).toHaveLength(PALACES.length);
+    for (const palace of PALACES) {
+      expect(screen.getByRole('heading', { level: 3, name: palace.name })).toBeTruthy();
+      expect(
+        screen.getByRole('progressbar', { name: `${palace.name}: scenes remembered` }),
+      ).toBeTruthy();
+    }
+    const links = screen
+      .getAllByRole('link', { name: /Walk this palace/ })
+      .map((link) => link.getAttribute('href'));
+    expect(links).toEqual(PALACES.map((palace) => `/erp/palaces/play/${palace.id}`));
+    expect(screen.getByRole('link', { name: 'Enter a palace' }).getAttribute('href')).toBe(
+      `/erp/palaces/play/${PALACES[0]!.id}`,
+    );
+  });
+
+  it('resumes the last palace and shows what this device remembers', () => {
+    const palace = PALACES[1]!;
+    const [first, second] = sceneIdsOf(palace);
+    window.localStorage.setItem('lb.erp.palaces.last-palace', palace.id);
+    window.localStorage.setItem(progressKey(palace.id), JSON.stringify([first, second]));
+    renderAt('/erp/palaces');
+    expect(screen.getByRole('link', { name: 'Continue journey' }).getAttribute('href')).toBe(
+      `/erp/palaces/play/${palace.id}`,
+    );
+    expect(screen.getByText('Last visited')).toBeTruthy();
+    expect(screen.getByText(`2 / ${palace.sceneCount} remembered`)).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Continue walking' })).toBeTruthy();
+  });
+
+  it('switches to a remembered list with totals', () => {
+    const palace = PALACES[0]!;
+    window.localStorage.setItem(progressKey(palace.id), JSON.stringify(sceneIdsOf(palace)));
+    renderAt('/erp/palaces');
+    fireEvent.click(screen.getByRole('button', { name: 'List' }));
+    cleanup();
+    renderAt('/erp/palaces');
+
+    expect(screen.getByRole('button', { name: 'List' }).getAttribute('aria-pressed')).toBe('true');
+    expect(screen.queryByRole('heading', { level: 3 })).toBeNull();
+    const rows = screen.getAllByRole('row');
+    expect(rows).toHaveLength(PALACES.length + 2);
+    expect(screen.getByText('Complete')).toBeTruthy();
+    expect(screen.getByRole('link', { name: `Continue ${palace.name}` }).getAttribute('href')).toBe(
+      `/erp/palaces/play/${palace.id}`,
+    );
+    expect(screen.getByRole('rowheader', { name: 'All worlds' })).toBeTruthy();
+    expect(screen.getByText(`${palace.sceneCount} / 65`)).toBeTruthy();
+  });
+
+  it('leaves the walk buttons out of print', () => {
+    renderAt('/erp/palaces');
+    const enter = screen.getAllByRole('link', { name: /Walk this palace/ });
+    expect(enter.every((link) => link.getAttribute('data-print') === 'hide')).toBe(true);
+    fireEvent.click(screen.getByRole('button', { name: 'List' }));
+    const walk = screen.getAllByRole('link', { name: /^Walk / });
+    expect(walk.every((link) => link.closest('td')?.getAttribute('data-print') === 'hide')).toBe(
+      true,
+    );
+  });
+
+  it('hides the featured journey and the palace art from the display menu', () => {
+    const { container } = renderAt('/erp/palaces');
+    expect(container.querySelectorAll('.palaces-card .palace-portrait')).toHaveLength(
+      PALACES.length,
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Display' }));
+    fireEvent.click(screen.getByRole('switch', { name: 'Featured journey' }));
+    fireEvent.click(screen.getByRole('switch', { name: 'Palace art' }));
+
+    expect(screen.queryByText('memory scenes')).toBeNull();
+    expect(container.querySelector('.palace-portrait')).toBeNull();
+    expect(screen.getByRole('link', { name: 'Enter a palace' })).toBeTruthy();
+  });
+});
+
+describe('play page', () => {
+  it('explains an unknown world', () => {
+    renderAt('/erp/palaces/play/atlantis');
+    expect(screen.getByText('This palace does not exist')).toBeTruthy();
+  });
+
+  it('mounts the game, remembers the palace, and exits to the gallery', () => {
+    const palace = PALACES[2]!;
+    renderAt(`/erp/palaces/play/${palace.id}`);
+    expect(window.localStorage.getItem('lb.erp.palaces.last-palace')).toBe(palace.id);
+    expect(screen.getByLabelText(/Walk Ada with W A S D/)).toBeTruthy();
+    expect(screen.getByRole('list', { name: 'Palace room route' }).children).toHaveLength(
+      palace.rooms.length,
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Return to palace gallery' }));
+    expect(screen.getByText('Choose your world')).toBeTruthy();
+  });
+
+  it('moves only from the focused canvas and leaves modified keys to the app', () => {
+    renderAt(`/erp/palaces/play/${PALACES[1]!.id}`);
+    const canvas = screen.getByLabelText(/Walk Ada with W A S D/);
+    const input = document.createElement('input');
+    document.body.append(input);
+
+    act(() => input.focus());
+    expect(keydown(input, { key: 'w' }).defaultPrevented).toBe(false);
+
+    act(() => canvas.focus());
+    expect(keydown(canvas, { key: 'w' }).defaultPrevented).toBe(true);
+    expect(keydown(canvas, { key: 'ArrowLeft' }).defaultPrevented).toBe(true);
+    expect(keydown(canvas, { key: 'k', code: 'KeyK', altKey: true }).defaultPrevented).toBe(false);
+    expect(keydown(canvas, { key: 'w', metaKey: true }).defaultPrevented).toBe(false);
+    expect(keydown(canvas, { key: '[' }).defaultPrevented).toBe(false);
+    expect(keydown(canvas, { key: '?' }).defaultPrevented).toBe(false);
+    input.remove();
+  });
+});
+
+describe('room chrome', () => {
+  const read = (path: string) =>
+    readFileSync(fileURLToPath(new URL(path, import.meta.url).href), 'utf8');
+  const game = `${read('../game/PalaceGame.tsx')}\n${read('../game/PalaceHudOverlays.tsx')}`;
+  const styles = read('../palaces.css');
+  const library = read('../library.css');
+  const portrait = read('../portrait.css');
+
+  it('keeps the room HUD and object list compact and closed by default', () => {
+    expect(game).toMatch(/<details[\s\S]*?className="palace-game__room-hud"/);
+    expect(game).toMatch(/<details[\s\S]*?className="palace-game__scene-list"/);
+    expect(game).not.toMatch(/className="palace-game__room-hud"[^>]*\sopen(?:=|\s|>)/);
+    expect(game).not.toMatch(/className="palace-game__scene-list"[^>]*\sopen(?:=|\s|>)/);
+    expect(styles).toMatch(/\.palace-game__scene-list\s*\{[\s\S]*?width:\s*44px;/);
+    expect(styles).toMatch(/@container palace-game \(max-height:\s*760px\)/);
+  });
+
+  it.each([
+    ['palaces.css', styles],
+    ['library.css', library],
+    ['portrait.css', portrait],
+  ])('scopes every rule in %s to the module and keeps the game inside the page', (_, css) => {
+    const selectors = css
+      .replace(/\/\*[\s\S]*?\*\//g, '')
+      .replace(/@keyframes[^{]+\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/g, '')
+      .replace(/@(?:media|supports|container)[^{]*\{/g, '{')
+      .match(/[^{}@;]+(?=\{)/g)!
+      .flatMap((group) => group.split(','))
+      .map((selector) => selector.trim())
+      .filter(Boolean);
+    expect(selectors.filter((selector) => !selector.startsWith('.erp-palaces'))).toEqual([]);
+    expect(css).not.toMatch(/position:\s*fixed/);
+    expect(css).not.toMatch(/\d(?:s|d)?vh\b/);
+  });
+});

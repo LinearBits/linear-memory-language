@@ -1,0 +1,396 @@
+[
+ {
+  "id": "prep-linked-lists-insert-into-a-sorted-circular-linked-list",
+  "title": "Insert into a Sorted Circular Linked List",
+  "difficulty": "Medium",
+  "course": "Linked Lists",
+  "topic": "Linked lists",
+  "tags": [
+   "linked-list"
+  ],
+  "pattern": "Circular Scan (3 cases)",
+  "summary": "Insert in a normal sorted gap, across the maximum-to-minimum seam, or after a full loop",
+  "brief": {
+   "statements": [
+    "Given a node of a circular linked list whose values are sorted in non-descending order (the given node need not be the smallest; the input lists values starting from it) and a value insertVal, insert a new node holding insertVal so the circle stays sorted and return the given node; if the list is empty, return the new node linked to itself.",
+    "Insert in a normal sorted gap, across the maximum-to-minimum seam, or after a full loop."
+   ],
+   "recipe": "find a normal sorted gap or the maximum-to-minimum wraparound; link the new node between prev and curr; after a full cycle, insert beside any node",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "guard-empty",
+   "node-struct",
+   "list-advance"
+  ],
+  "similar": [
+   "prep-linked-lists-find-node",
+   "prep-linked-lists-merge-k-sorted-lists"
+  ],
+  "legacyRoom": "linked-lists/insert-into-a-sorted-circular-linked-list",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type Node struct {\n\tVal  int\n\tNext *Node\n}\n\nfunc insert(head *Node, insertVal int) *Node {\n\tnode := &Node{Val: insertVal}\n\tif head == nil {\n\t\tnode.Next = node\n\t\treturn node\n\t}\n\tprev, cur := head, head.Next\n\tfor {\n\t\tif prev.Val <= insertVal && insertVal <= cur.Val {\n\t\t\tbreak\n\t\t}\n\t\tif prev.Val > cur.Val {\n\t\t\tif insertVal >= prev.Val || insertVal <= cur.Val {\n\t\t\t\tbreak\n\t\t\t}\n\t\t}\n\t\tprev, cur = cur, cur.Next\n\t\tif prev == head {\n\t\t\tbreak\n\t\t}\n\t}\n\tprev.Next = node\n\tnode.Next = cur\n\treturn head\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "class Node:\n    def __init__(self, val=0, next=None):\n        self.val = val\n        self.next = next\n\ndef insert(head, insertVal):\n    node = Node(insertVal)\n    if head is None:\n        node.next = node\n        return node\n    prev, cur = head, head.next\n    while True:\n        if prev.val <= insertVal <= cur.val:\n            break\n        if prev.val > cur.val:\n            if insertVal >= prev.val or insertVal <= cur.val:\n                break\n        prev, cur = cur, cur.next\n        if prev is head:\n            break\n    prev.next = node\n    node.next = cur\n    return head"
+  }
+ },
+ {
+  "id": "prep-linked-lists-last-men-standing",
+  "title": "Last men standing",
+  "difficulty": "Medium",
+  "course": "Linked Lists",
+  "topic": "Linked lists",
+  "tags": [
+   "linked-list",
+   "simulation"
+  ],
+  "pattern": "Josephus simulation",
+  "summary": "Stand in a circle; skip k-1, drop the kth, repeat to the survivor",
+  "brief": {
+   "statements": [
+    "Given n people standing in a circle, numbered 1 to n, and an integer k, start counting at person 1, remove the person counted k, and continue counting from the next person, repeating until one person remains; return that person's number.",
+    "Stand in a circle; skip k-1, drop the kth, repeat to the survivor."
+   ],
+   "recipe": "advance k-1 steps; cur.Next=cur.Next.Next",
+   "equation": null
+  },
+  "timeComplexity": "O(n·k)",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "node-struct",
+   "list-advance",
+   "fast-slow-pointer"
+  ],
+  "similar": [
+   "prep-matrices-diagonal-traverse",
+   "prep-matrices-spiral-matrix",
+   "prep-linked-lists-delete-node",
+   "prep-linked-lists-detect-loop",
+   "prep-linked-lists-copy-list-with-random-pointer"
+  ],
+  "legacyRoom": "linked-lists/last-men-standing",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type ListNode struct {\n\tVal  int\n\tNext *ListNode\n}\n\nfunc lastMenStanding(n, k int) int {\n\tif n == 1 {\n\t\treturn 1\n\t}\n\thead := &ListNode{Val: 1}\n\tcur := head\n\tfor i := 2; i <= n; i++ {\n\t\tcur.Next = &ListNode{Val: i}\n\t\tcur = cur.Next\n\t}\n\tcur.Next = head\n\tfor cur.Next != cur {\n\t\tfor i := 1; i < k; i++ {\n\t\t\tcur = cur.Next\n\t\t}\n\t\tcur.Next = cur.Next.Next\n\t}\n\treturn cur.Val\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "class ListNode:\n    def __init__(self, val=0, nxt=None):\n        self.val = val\n        self.next = nxt\n\ndef last_men_standing(n, k):\n    if n == 1:\n        return 1\n    head = ListNode(1)\n    cur = head\n    for i in range(2, n + 1):\n        cur.next = ListNode(i)\n        cur = cur.next\n    cur.next = head\n    while cur.next is not cur:\n        for _ in range(1, k):\n            cur = cur.next\n        cur.next = cur.next.next\n    return cur.val"
+  }
+ },
+ {
+  "id": "prep-linked-lists-merge-k-sorted-lists",
+  "title": "Merge K sorted lists",
+  "difficulty": "Medium",
+  "course": "Linked Lists",
+  "topic": "Linked lists",
+  "tags": [
+   "linked-list"
+  ],
+  "pattern": "Pairwise Divide-and-Conquer Linked-List Merge",
+  "summary": "Pairwise-merge the lists until a single list remains",
+  "brief": {
+   "statements": [
+    "Given an array of k linked lists, each sorted in ascending order, merge all of their nodes into one ascending linked list and return its head (null when there are no nodes).",
+    "Pairwise-merge the lists until a single list remains."
+   ],
+   "recipe": "while len>1: merge i with i+1 into a new slice",
+   "equation": null
+  },
+  "timeComplexity": "O(n log k)",
+  "spaceComplexity": "O(k)",
+  "echoes": [
+   "guard-empty",
+   "node-struct",
+   "list-advance",
+   "dummy-node"
+  ],
+  "similar": [
+   "prep-linked-lists-merge-two-sorted-lists",
+   "prep-linked-lists-sort-linked-list",
+   "prep-linked-lists-add-two-numbers",
+   "prep-linked-lists-copy-list-with-random-pointer",
+   "prep-linked-lists-reverse-nodes-in-k-group"
+  ],
+  "legacyRoom": "linked-lists/merge-k-sorted-lists",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type ListNode struct {\n\tVal  int\n\tNext *ListNode\n}\n\nfunc mergeKSortedLists(lists []*ListNode) *ListNode {\n\tif len(lists) == 0 {\n\t\treturn nil\n\t}\n\tfor len(lists) > 1 {\n\t\tmerged := []*ListNode{}\n\t\tfor i := 0; i < len(lists); i += 2 {\n\t\t\tl1 := lists[i]\n\t\t\tvar l2 *ListNode\n\t\t\tif i+1 < len(lists) {\n\t\t\t\tl2 = lists[i+1]\n\t\t\t}\n\t\t\tmerged = append(merged, mergeTwo(l1, l2))\n\t\t}\n\t\tlists = merged\n\t}\n\treturn lists[0]\n}\n\nfunc mergeTwo(a, b *ListNode) *ListNode {\n\tdummy := &ListNode{}\n\tcur := dummy\n\tfor a != nil && b != nil {\n\t\tif a.Val < b.Val {\n\t\t\tcur.Next = a\n\t\t\ta = a.Next\n\t\t} else {\n\t\t\tcur.Next = b\n\t\t\tb = b.Next\n\t\t}\n\t\tcur = cur.Next\n\t}\n\tif a != nil {\n\t\tcur.Next = a\n\t} else {\n\t\tcur.Next = b\n\t}\n\treturn dummy.Next\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List, Optional\n\nclass ListNode:\n    def __init__(self, val: int = 0, next: \"Optional[ListNode]\" = None):\n        self.val = val\n        self.next = next\n\ndef mergeKSortedLists(lists: List[Optional[ListNode]]) -> Optional[ListNode]:\n    if len(lists) == 0:\n        return None\n    while len(lists) > 1:\n        merged: List[Optional[ListNode]] = []\n        i = 0\n        while i < len(lists):\n            l1 = lists[i]\n            l2 = None\n            if i + 1 < len(lists):\n                l2 = lists[i + 1]\n            merged.append(mergeTwo(l1, l2))\n            i += 2\n        lists = merged\n    return lists[0]\n\ndef mergeTwo(a: Optional[ListNode], b: Optional[ListNode]) -> Optional[ListNode]:\n    dummy = ListNode()\n    cur = dummy\n    while a is not None and b is not None:\n        if a.val < b.val:\n            cur.next = a\n            a = a.next\n        else:\n            cur.next = b\n            b = b.next\n        cur = cur.next\n    if a is not None:\n        cur.next = a\n    else:\n        cur.next = b\n    return dummy.next"
+  }
+ },
+ {
+  "id": "prep-linked-lists-merge-two-sorted-lists",
+  "title": "Merge two sorted lists",
+  "difficulty": "Medium",
+  "course": "Linked Lists",
+  "topic": "Linked lists",
+  "tags": [
+   "linked-list"
+  ],
+  "pattern": "Merge two lists",
+  "summary": "Zip two sorted lists, always attaching the smaller head",
+  "brief": {
+   "statements": [
+    "Given the heads of two linked lists l1 and l2, each sorted in non-decreasing order, splice their nodes together into one sorted linked list and return its head.",
+    "Zip two sorted lists, always attaching the smaller head."
+   ],
+   "recipe": "dummy; while both attach min; append leftover",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "guard-empty",
+   "node-struct",
+   "list-advance",
+   "dummy-node"
+  ],
+  "similar": [
+   "prep-linked-lists-merge-k-sorted-lists",
+   "prep-linked-lists-add-two-numbers",
+   "prep-linked-lists-reverse-nodes-in-k-group",
+   "prep-linked-lists-sort-linked-list",
+   "prep-linked-lists-copy-list-with-random-pointer"
+  ],
+  "legacyRoom": "linked-lists/merge-two-sorted-lists",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type ListNode struct {\n\tVal  int\n\tNext *ListNode\n}\n\nfunc mergeTwoSortedLists(l1, l2 *ListNode) *ListNode {\n\tdummy := &ListNode{}\n\tcur := dummy\n\tfor l1 != nil && l2 != nil {\n\t\tif l1.Val < l2.Val {\n\t\t\tcur.Next = l1\n\t\t\tl1 = l1.Next\n\t\t} else {\n\t\t\tcur.Next = l2\n\t\t\tl2 = l2.Next\n\t\t}\n\t\tcur = cur.Next\n\t}\n\tif l1 != nil {\n\t\tcur.Next = l1\n\t} else {\n\t\tcur.Next = l2\n\t}\n\treturn dummy.Next\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import Optional\n\nclass ListNode:\n    def __init__(self, val: int = 0, next: \"Optional[ListNode]\" = None):\n        self.val = val\n        self.next = next\n\ndef mergeTwoSortedLists(l1: Optional[ListNode], l2: Optional[ListNode]) -> Optional[ListNode]:\n    dummy = ListNode()\n    cur = dummy\n    while l1 is not None and l2 is not None:\n        if l1.val < l2.val:\n            cur.next = l1\n            l1 = l1.next\n        else:\n            cur.next = l2\n            l2 = l2.next\n        cur = cur.next\n    if l1 is not None:\n        cur.next = l1\n    else:\n        cur.next = l2\n    return dummy.next"
+  }
+ },
+ {
+  "id": "prep-linked-lists-print-from-end",
+  "title": "Print from end",
+  "difficulty": "Easy",
+  "course": "Linked Lists",
+  "topic": "Linked lists",
+  "tags": [
+   "linked-list",
+   "recursion",
+   "stack"
+  ],
+  "pattern": "Recursion / stack",
+  "summary": "Recurse to the tail, then append while the stack unwinds",
+  "brief": {
+   "statements": [
+    "Given the head of a singly linked list, return its node values in reverse order, from the tail to the head, without modifying the list.",
+    "Recurse to the tail, then append while the stack unwinds."
+   ],
+   "recipe": "out=rec(next); out=append(out,head.Val)",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "guard-empty",
+   "dequeue",
+   "enqueue",
+   "node-struct"
+  ],
+  "similar": [
+   "binary-search-recursive",
+   "n-queens"
+  ],
+  "legacyRoom": "linked-lists/print-from-end",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type ListNode struct {\n\tVal  int\n\tNext *ListNode\n}\n\nfunc printFromEnd(head *ListNode) []int {\n\tif head == nil {\n\t\treturn []int{}\n\t}\n\tout := printFromEnd(head.Next)\n\tout = append(out, head.Val)\n\treturn out\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import Optional, List\n\nclass ListNode:\n    def __init__(self, val: int = 0, next: \"Optional[ListNode]\" = None):\n        self.val = val\n        self.next = next\n\ndef printFromEnd(head: Optional[ListNode]) -> List[int]:\n    if head is None:\n        return []\n    out = printFromEnd(head.next)\n    out.append(head.val)\n    return out"
+  }
+ },
+ {
+  "id": "prep-linked-lists-reverse-linked-list",
+  "title": "Reverse linked list",
+  "difficulty": "Easy",
+  "course": "Linked Lists",
+  "topic": "Linked lists",
+  "tags": [
+   "linked-list"
+  ],
+  "pattern": "Iterative reverse",
+  "summary": "Flip each Next to point back at prev as you walk",
+  "brief": {
+   "statements": [
+    "Given the head of a singly linked list, reverse the list in place and return its new head (the old tail).",
+    "Flip each Next to point back at prev as you walk."
+   ],
+   "recipe": "next=head.Next; head.Next=prev; prev=head; head=next",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "guard-empty",
+   "node-struct",
+   "fast-slow-pointer",
+   "reverse-links"
+  ],
+  "similar": [
+   "prep-linked-lists-reverse-nodes-in-k-group",
+   "prep-linked-lists-sort-linked-list",
+   "prep-linked-lists-delete-node",
+   "prep-linked-lists-copy-list-with-random-pointer",
+   "prep-linked-lists-detect-loop"
+  ],
+  "legacyRoom": "linked-lists/reverse-linked-list-drill",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type ListNode struct {\n\tVal  int\n\tNext *ListNode\n}\n\nfunc reverseLinkedList(head *ListNode) *ListNode {\n\tvar prev *ListNode\n\tfor head != nil {\n\t\tnext := head.Next\n\t\thead.Next = prev\n\t\tprev = head\n\t\thead = next\n\t}\n\treturn prev\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import Optional\n\nclass ListNode:\n    def __init__(self, val: int = 0, next: \"Optional[ListNode]\" = None):\n        self.val = val\n        self.next = next\n\ndef reverseLinkedList(head: Optional[ListNode]) -> Optional[ListNode]:\n    prev = None\n    while head is not None:\n        nxt = head.next\n        head.next = prev\n        prev = head\n        head = nxt\n    return prev"
+  }
+ },
+ {
+  "id": "prep-linked-lists-reverse-nodes-in-k-group",
+  "title": "Reverse Nodes in k-Group",
+  "difficulty": "Medium",
+  "course": "Linked Lists",
+  "topic": "Linked lists",
+  "tags": [
+   "linked-list"
+  ],
+  "pattern": "Iterative Group Reversal",
+  "summary": "Use a dummy head to reverse each complete group, reconnect both boundaries, and leave a short tail untouched",
+  "brief": {
+   "statements": [
+    "Given the head of a linked list and an integer k ≥ 1, reverse the nodes of each complete group of k consecutive nodes by relinking them (node values stay unchanged), leave a final group of fewer than k nodes in its original order, and return the new head.",
+    "Use a dummy head to reverse each complete group, reconnect both boundaries, and leave a short tail untouched."
+   ],
+   "recipe": "find the kth node; reverse the complete group; reconnect the previous tail and next group; stop when fewer than k nodes remain",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "guard-empty",
+   "node-struct",
+   "list-advance",
+   "dummy-node",
+   "reverse-links"
+  ],
+  "similar": [
+   "prep-linked-lists-reverse-linked-list",
+   "prep-linked-lists-merge-two-sorted-lists",
+   "prep-linked-lists-sort-linked-list",
+   "prep-linked-lists-add-two-numbers",
+   "prep-linked-lists-copy-list-with-random-pointer"
+  ],
+  "legacyRoom": "linked-lists/reverse-nodes-in-k-group",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type ListNode struct {\n\tVal  int\n\tNext *ListNode\n}\n\nfunc reverseKGroup(head *ListNode, k int) *ListNode {\n\tdummy := &ListNode{Next: head}\n\tgroupPrev := dummy\n\tfor {\n\t\tkth := groupPrev\n\t\tfor i := 0; i < k; i++ {\n\t\t\tkth = kth.Next\n\t\t\tif kth == nil {\n\t\t\t\treturn dummy.Next\n\t\t\t}\n\t\t}\n\t\tgroupNext := kth.Next\n\t\tprev, cur := groupNext, groupPrev.Next\n\t\tfor cur != groupNext {\n\t\t\ttmp := cur.Next\n\t\t\tcur.Next = prev\n\t\t\tprev = cur\n\t\t\tcur = tmp\n\t\t}\n\t\ttmp := groupPrev.Next\n\t\tgroupPrev.Next = kth\n\t\tgroupPrev = tmp\n\t}\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import Optional\n\nclass ListNode:\n    def __init__(self, val: int = 0, next: \"Optional[ListNode]\" = None):\n        self.val = val\n        self.next = next\n\ndef reverseKGroup(head: Optional[ListNode], k: int) -> Optional[ListNode]:\n    dummy = ListNode(next=head)\n    group_prev = dummy\n    while True:\n        kth = group_prev\n        for _ in range(k):\n            kth = kth.next\n            if kth is None:\n                return dummy.next\n        group_next = kth.next\n        prev, cur = group_next, group_prev.next\n        while cur is not group_next:\n            tmp = cur.next\n            cur.next = prev\n            prev = cur\n            cur = tmp\n        tmp = group_prev.next\n        group_prev.next = kth\n        group_prev = tmp"
+  }
+ },
+ {
+  "id": "prep-linked-lists-sort-linked-list",
+  "title": "Sort linked list",
+  "difficulty": "Medium",
+  "course": "Linked Lists",
+  "topic": "Linked lists",
+  "tags": [
+   "linked-list",
+   "sorting"
+  ],
+  "pattern": "Merge sort list",
+  "summary": "Split at the middle, sort each half, merge them back",
+  "brief": {
+   "statements": [
+    "Given the head of a singly linked list, sort its nodes in ascending order and return the head of the sorted list.",
+    "Split at the middle, sort each half, merge them back."
+   ],
+   "recipe": "slow/fast split; recurse both; mergeSorted",
+   "equation": null
+  },
+  "timeComplexity": "O(n log n)",
+  "spaceComplexity": "O(log n)",
+  "echoes": [
+   "guard-empty",
+   "node-struct",
+   "list-advance",
+   "fast-slow-pointer",
+   "dummy-node"
+  ],
+  "similar": [
+   "prep-linked-lists-reverse-linked-list",
+   "prep-linked-lists-merge-k-sorted-lists",
+   "prep-linked-lists-merge-two-sorted-lists",
+   "prep-linked-lists-reverse-nodes-in-k-group",
+   "prep-linked-lists-add-two-numbers"
+  ],
+  "legacyRoom": "linked-lists/sort-linked-list",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type ListNode struct {\n\tVal  int\n\tNext *ListNode\n}\n\nfunc sortLinkedList(head *ListNode) *ListNode {\n\tif head == nil || head.Next == nil {\n\t\treturn head\n\t}\n\tslow, fast := head, head.Next\n\tfor fast != nil && fast.Next != nil {\n\t\tslow = slow.Next\n\t\tfast = fast.Next.Next\n\t}\n\tmid := slow.Next\n\tslow.Next = nil\n\tleft := sortLinkedList(head)\n\tright := sortLinkedList(mid)\n\treturn mergeSorted(left, right)\n}\n\nfunc mergeSorted(a, b *ListNode) *ListNode {\n\tdummy := &ListNode{}\n\tcur := dummy\n\tfor a != nil && b != nil {\n\t\tif a.Val < b.Val {\n\t\t\tcur.Next = a\n\t\t\ta = a.Next\n\t\t} else {\n\t\t\tcur.Next = b\n\t\t\tb = b.Next\n\t\t}\n\t\tcur = cur.Next\n\t}\n\tif a != nil {\n\t\tcur.Next = a\n\t} else {\n\t\tcur.Next = b\n\t}\n\treturn dummy.Next\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import Optional\n\nclass ListNode:\n    def __init__(self, val: int = 0, next: \"Optional[ListNode]\" = None):\n        self.val = val\n        self.next = next\n\ndef sortLinkedList(head: Optional[ListNode]) -> Optional[ListNode]:\n    if head is None or head.next is None:\n        return head\n    slow, fast = head, head.next\n    while fast is not None and fast.next is not None:\n        slow = slow.next\n        fast = fast.next.next\n    mid = slow.next\n    slow.next = None\n    left = sortLinkedList(head)\n    right = sortLinkedList(mid)\n    return mergeSorted(left, right)\n\ndef mergeSorted(a: Optional[ListNode], b: Optional[ListNode]) -> Optional[ListNode]:\n    dummy = ListNode()\n    cur = dummy\n    while a is not None and b is not None:\n        if a.val < b.val:\n            cur.next = a\n            a = a.next\n        else:\n            cur.next = b\n            b = b.next\n        cur = cur.next\n    if a is not None:\n        cur.next = a\n    else:\n        cur.next = b\n    return dummy.next"
+  }
+ },
+ {
+  "id": "reverse-linked-list",
+  "title": "Reverse linked list",
+  "difficulty": "Easy",
+  "course": "Linked Lists",
+  "topic": "Rewiring",
+  "tags": [
+   "linked-list"
+  ],
+  "pattern": "In-place pointer reversal",
+  "summary": "Walk the list once, flipping each node’s next pointer to its predecessor; the old tail becomes the new head.",
+  "brief": {
+   "statements": [
+    "Given the head of a singly linked list, reverse the list in place and return its new head (null when the list is empty).",
+    "Maintain previous as the fully reversed prefix and current as the first node of the unprocessed suffix."
+   ],
+   "recipe": "save next; point current to previous; advance previous and current; return the old tail",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "guard-empty",
+   "node-struct",
+   "fast-slow-pointer",
+   "reverse-links"
+  ],
+  "similar": [
+   "prep-linked-lists-reverse-nodes-in-k-group",
+   "prep-linked-lists-delete-node",
+   "prep-linked-lists-detect-loop",
+   "prep-linked-lists-copy-list-with-random-pointer",
+   "prep-linked-lists-sort-linked-list"
+  ],
+  "legacyRoom": "linked-lists/reverse-linked-list",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type ListNode struct {\n\tVal  int\n\tNext *ListNode\n}\n\nfunc reverseList(head *ListNode) *ListNode {\n\tvar prev *ListNode\n\tcurr := head\n\tfor curr != nil {\n\t\tnext := curr.Next\n\t\tcurr.Next = prev\n\t\tprev = curr\n\t\tcurr = next\n\t}\n\treturn prev\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "class ListNode:\n    def __init__(self, val: int, next_node=None):\n        self.val, self.next = val, next_node\n\ndef reverse_list(head: ListNode | None) -> ListNode | None:\n    previous = None\n    while head:\n        following = head.next\n        head.next = previous\n        previous, head = head, following\n    return previous"
+  }
+ }
+]

@@ -1,0 +1,53 @@
+{
+  "id": "prep-matrices-diagonal-traverse",
+  "setting": "tiled-floor",
+  "kit": "tile-march",
+  "settingLine": "Nine-tile floor with diagonal bands and a numbered output ribbon.",
+  "anchor": {
+    "owner": null,
+    "beacon": "tile-march",
+    "performer": null,
+    "action": "Visit cells by diagonal index and alternate the direction of each band.",
+    "face": "Focused on the active worked-example state, with hands and gaze directed toward the next verified step."
+  },
+  "support": [],
+  "cast": [
+    "ness",
+    "prof-quest"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "The exact 3x3 grid 1 2 3 / 4 5 6 / 7 8 9 traverses diagonals as 1; 2,4; 7,5,3; 6,8; 9.",
+  "modifiers": [],
+  "props": [],
+  "turn": "At the wall, reverse diagonal.",
+  "oddity": "The output ribbon makes the alternating diagonal order visible against the unchanged grid.",
+  "tone": {
+    "register": "comic chaos",
+    "intensity": "theatrical",
+    "light": "Warm room light with the input, active state, and output legible at thumbnail scale.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(m·n)"
+  },
+  "trap": "Bucket every diagonal by i plus j and reverse the odd ones — a second pass and a whole board of storage two turn rules replace.",
+  "probe": {
+    "room": "Nine-tile floor with diagonal bands and a numbered output ribbon.",
+    "who": "Visit cells by diagonal index and alternate the direction of each band.",
+    "impossible": "The output ribbon makes the alternating diagonal order visible against the unchanged grid.",
+    "means": "group by row plus column, reverse alternate diagonals, concatenate"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/tiled-floor/tile-march/prep-matrices-diagonal-traverse/variants/room-extended.png",
+      "sha256": "5238c7772146968d81c4ccd21fcb6f67da5ddbb96ad86a8ccdf21004625fa9bf",
+      "bytes": 2895838,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/matrices/diagonal-traverse/extended.fdaeb80b12cc.webp",
+      "optimizedSha256": "fdaeb80b12cc2ed5c52522e0dfe1bb9943d1c05baba6c893e016800687b679d6"
+    }
+  ]
+}

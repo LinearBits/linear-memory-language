@@ -1,0 +1,78 @@
+{
+  "id": "longest-substring",
+  "setting": "compositor-bench",
+  "kit": "sliding-window",
+  "settingLine": "Compositor's bench on one side of a traversable near-to-far aisle, with one long tile rail, deep far shelves, and a wall key cabinet within reach.",
+  "anchor": {
+    "owner": null,
+    "beacon": "sliding-window",
+    "performer": "leo",
+    "action": "Leo holds a frame around bca after the repeated fourth-letter a moved its left edge beyond the first a; Buffer sets the fifth letter b beside it.",
+    "face": "Caught thinking: brows up, mouth flattened, head and shoulders tipped toward the jumped upright, weight rocked back, both hands still flat on the uprights"
+  },
+  "support": [
+    {
+      "owner": "buffer",
+      "beacon": null,
+      "performer": null,
+      "doing": "touching the fifth tile b immediately beyond the frame's leading edge, with cbb still ahead on the same rail",
+      "face": "Unbothered serenity: half-lidded, tiny smile, deliberate hands setting the tile perfectly straight"
+    }
+  ],
+  "cast": [
+    "leo"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "All eight letters of abcabcbb remain visible in one modest row. The frame encloses the second through fourth letters bca after the first a is excluded; the fifth b is next. The longest unique span has length 3.",
+  "modifiers": [
+    {
+      "name": "duplicate detection",
+      "where": "the fifth b under Buffer's hand matches the b inside the frame; the earlier repeated a remains outside its left edge"
+    },
+    {
+      "name": "visited or seen",
+      "where": "the a, b, and c hooks each carry one last-seen pouch; after the fourth a, their zero-based last positions are 3, 1, and 2 respectively, and an occurrence before the current left edge cannot rewind it"
+    }
+  ],
+  "props": [
+    {
+      "id": "map-bare-tag-vs-keyed-tag",
+      "where": "MAP: the hung a tag has exactly 3 pebbles, b has exactly 1, and c has exactly 2 in small separate pouches on cords, recording zero-based last-seen positions after processing the fourth a; the fifth b is still unprocessed"
+    },
+    {
+      "id": "high-water-peg",
+      "where": "a sliding peg at 3 on the bench's wall post for the longest span so far, no hand on it"
+    }
+  ],
+  "turn": "left jumps past the repeat",
+  "oddity": "The frame's left upright sprang past the first a on its own and a tiny pawl caught in the one-way notches behind it, barring a backward move.",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "medium",
+    "light": "one pool of bench-lamp light over the rail and cabinet, the rest of the bench dim, dust still",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "test every substring with a fresh set: the quadratic start-at-each-index loop",
+  "probe": {
+    "room": "the tile bench with the key cabinet above it",
+    "who": "Leo holds a glassless frame over exactly b,c,a, the second through fourth tiles, while Buffer touches the unprocessed fifth b",
+    "impossible": "the frame left upright sprang past the first a on its own and its tiny one-way pawl latched behind it",
+    "means": "expand right; on a repeat inside the window set left to max(left, lastSeen[character] + 1), update lastSeen, and keep the longest unique length, here 3"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-alternate-visual-cue-draft",
+      "sourcePath": "art/rooms/problems/compositor-bench/sliding-window/longest-substring/variants/room-audit-scene-texture-v1.png",
+      "sha256": "e587805924a99d9ed607582d90c73b07d6383f4825f47d2fe3e2ad263809d946",
+      "bytes": 2076562,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/sliding-window/longest-substring/alternate/visual-cue-draft.c075ede8c015.webp",
+      "optimizedSha256": "c075ede8c01573992e280579ec94ae97c112bbc898912da6cb98eeb94a9feaac"
+    }
+  ]
+}

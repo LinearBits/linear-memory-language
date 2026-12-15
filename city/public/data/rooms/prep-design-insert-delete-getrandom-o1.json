@@ -1,0 +1,52 @@
+{
+  "id": "prep-design-insert-delete-getrandom-o1",
+  "setting": "workshop-bench",
+  "kit": "open-machine",
+  "settingLine": "A deep, walkable design workshop holds a dense cubbies with a tail shuttle, map tags, and a fair selector inside one open bench machine.",
+  "anchor": {
+    "owner": null,
+    "beacon": "open-machine",
+    "performer": "tya",
+    "action": "Tya, in the canonical pink hoodie and T tee, presses two fixed shuttle controls inside the open cabinet and looks at the filled hole.",
+    "face": "Tya watches the old tail fill the deleted middle slot."
+  },
+  "support": [],
+  "cast": [
+    "tya"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "staged input: {   \"ops\": [     {\"kind\": \"insert\", \"val\": 1},     {\"kind\": \"insert\", \"val\": 2},     {\"kind\": \"insert\", \"val\": 3},     {\"kind\": \"remove\", \"val\": 2},     {\"kind\": \"getRandom\"}   ],   \"randomIdx\": 0 }; output: [true, true, true, true, 1].",
+  "modifiers": [],
+  "props": [],
+  "turn": "Tail fills hole before fair draw",
+  "oddity": "The paired map tags show 1 → 0 and 3 → 1. A fair two-position selector points to index 0 and outputs value 1; removed 2 rests in the discard cup.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "medium",
+    "light": "One task lamp lights the actor and changing miniature state across a deep, walkable workshop.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(1) average per operation"
+  },
+  "trap": "Remove from the middle of the list and shift everything after it down one slot.",
+  "probe": {
+    "room": "the deep design workshop with its dense cubbies with a tail shuttle, map tags, and a fair selector",
+    "who": "Tya, in the canonical pink hoodie and T tee, presses two fixed shuttle controls inside the open cabinet and looks at the filled hole.",
+    "impossible": "The paired map tags show 1 → 0 and 3 → 1. A fair two-position selector points to index 0 and outputs value 1; removed 2 rests in the discard cup.",
+    "means": "map value to index; on remove, move the last item into the hole and fix its index; random picks any bin"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-visual-cue",
+      "sourcePath": "art/rooms/problems/workshop-bench/open-machine/prep-design-insert-delete-getrandom-o1/variants/room-grammar-v2-15-review.png",
+      "sha256": "141a9ddd7a4fe8644b41802565da6947cbd1683aaf55c46831493bdb3d026f7b",
+      "bytes": 2274015,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/design/insert-delete-getrandom-o1/visual-cue.38479b3c2547.webp",
+      "optimizedSha256": "38479b3c254737ea6db34096a4a1f150856049530a6e6b5cc609ce0401f0ac96"
+    }
+  ]
+}

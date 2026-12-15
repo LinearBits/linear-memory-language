@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "path": "content/memory-language/grammar.md",
+    "version": "v2.16",
+    "sha256": "387aca6ffc1abbacc37c624897de1053319be5142f8098de16762f4dbee7b79d"
+  },
+  "id": "pigeonhole-overflow",
+  "name": "Pigeonhole overflow",
+  "meaning": "more items than exclusive slots make a one-item-per-slot placement impossible",
+  "observation": "Ness and Bruno each fill one of exactly two narrow single-person chairs. Tya hovers in a half-squat between them, trying to sit, but there is no third chair or spare seat width. All three people and both occupied seats remain visible.",
+  "inference": "three people need three exclusive seats but only two exist; at least one must remain unseated or share a slot.",
+  "hops": 2,
+  "code": "With n items and m slots, n > m rules out an injective assignment. If all n items are assigned anyway, at least one slot contains more than one item.",
+  "when": "The reference uses a counting argument about finite slots, duplicate values, collisions or impossibility of distinct placement. Authoring limits: Count every item and every usable slot. This does not identify which pair collides or claim failure when sharing is allowed. The chairs are slots and these are three ordinary cast participants, not a height-sorted people-as-data lineup. No impossible fourth human may be added to accommodate an anchor or witness.",
+  "guard": "Exactly three people face two occupied single-person chairs; every item and exclusive slot must be visible, with no hidden spare capacity.",
+  "budget": "Exactly three distinct canonical humans use all three character slots and three elements; the two chairs are one capacity DATA group. This cue normally belongs on its standalone card; omit it from any room requiring another character.",
+  "prompt": "Handcrafted 1:12 miniature diorama stop-motion still, 4:3, deep focus, warm small sitting room, one soft light. Exactly THREE canonical humans and exactly TWO narrow single-person wooden chairs. Ness with dark curls, black jacket and gold badge completely occupies one chair; Bruno, bald bearded muscular man in black UNO tee, completely occupies the other. Tya, high ponytail and pink hoodie over T tee, hovers in an awkward half-squat in the small gap between the chairs, feet planted, arms braced outward without touching either person. Tya has raised brows and a small open mouth aimed at the absent seat; Ness and Bruno hold level brows and closed mouths, gazes on their fully occupied seats. Keep both chair silhouettes and every body unobscured. No extra seats, bench, height lineup, numerals, arrows or text beyond canonical costume text.",
+  "question": "Can all three people each have their own seat here?",
+  "hint": "Count people and count single-person seats, including whether either seat has spare capacity.",
+  "nearMiss": "A distinct slot available for every item",
+  "nearMissRequires": "at least three usable single-person slots or fewer people; this scene has three people and only two exclusive seats",
+  "family": "inference",
+  "path": "memory-language/inference-cues/pigeonhole-overflow",
+  "spec": "memory-language/inference-cues/pigeonhole-overflow/spec.json",
+  "promptPath": "memory-language/inference-cues/pigeonhole-overflow/prompt.md",
+  "sheet": "memory-language/inference-cues/pigeonhole-overflow/sheet.png",
+  "artKey": "inference/pigeonhole-overflow",
+  "characterReferences": [
+    "memory-language/characters/ness/sheet.png",
+    "memory-language/characters/tya/sheet.png",
+    "memory-language/characters/bruno/sheet.png"
+  ]
+}

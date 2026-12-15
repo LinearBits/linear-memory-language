@@ -1,0 +1,89 @@
+{
+  "id": "prep-strings-word-wrap",
+  "setting": "pantry-run",
+  "kit": "big-head",
+  "settingLine": "Whitewashed scullery pantry, four bins holding a word rail, a peg post beside the run, an output tray at the light end",
+  "anchor": {
+    "owner": null,
+    "beacon": "big-head",
+    "performer": "tya",
+    "action": "Head twice canon, one finger on the set line tray behind the bb bin, the other hand holding a trial tray of aaa with three blank tiles of slack",
+    "face": "Calm already-know-it: brows level, lids half-lowered, small closed smile, head tilted to the earlier tray, finger resting on it, weight even"
+  },
+  "support": [
+    {
+      "owner": "buffer",
+      "beacon": null,
+      "performer": null,
+      "doing": "at the light end laying the a a a tiles of the first finished line onto the output tray, one tile at a time",
+      "face": "Unbothered serenity: half-lidded eyes, tiny smile, head bent to the tray, one tile in deliberate hands, weight even"
+    }
+  ],
+  "cast": [
+    "tya",
+    "h"
+  ],
+  "witness": {
+    "human": "h",
+    "doing": "mid-depth beside the bins, a stack of empty trays against his hip, chest turned to the swelling square",
+    "face": "Measured double-take: brows up, mouth closed, head and chest turned to the square of blank tiles, chin lifted, hand paused, weight on the heels"
+  },
+  "null_marker": null,
+  "data": "Word rails aaa, bb, cc, ddddd in four bins, reading back toward the door; line width six; Tya's trial tray holds aaa and three blank slack tiles",
+  "modifiers": [
+    {
+      "name": "reversal",
+      "where": "the word rails in their bins all turned about to read from the far end back toward the door — the loop runs from the last word backward"
+    }
+  ],
+  "props": [
+    {
+      "id": "output-bench",
+      "where": "the flat tray at the light end where Buffer sets the finished lines in order — the reconstruction from the recorded cuts"
+    },
+    {
+      "id": "high-water-peg",
+      "where": "a sliding peg on the post beside the run riding low — the cheapest cost found so far for this word, the running minimum"
+    }
+  ],
+  "turn": "Slack costs squared, last free",
+  "oddity": "The three blank slack tiles on Tya's tray have swelled into a three-by-three square of blanks hanging off its end, still growing under her hand",
+  "tone": {
+    "register": "hushed wonder",
+    "intensity": "medium",
+    "light": "Cool dim scullery, one lamp over the trial tray as the single source, the bins in soft shadow, wide eyes",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(n^2)"
+  },
+  "trap": "Pack each line greedily with all that fits — aaa bb / cc / ddddd costs 16 where the table's aaa / bb cc / ddddd costs 10.",
+  "probe": {
+    "room": "the whitewashed scullery with word rails in bins",
+    "who": "a big-headed small girl with a finger on an earlier line tray holding a trial tray, a tortoise setting lines on the output tray, a tall man double-taking",
+    "impossible": "slack tiles swelling into a square hanging off the tray",
+    "means": "from the last word back: dp[i] = min over j of (width - length) squared + dp[j+1], last line free; next[i] records the cut"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-visual-cue",
+      "sourcePath": "art/rooms/problems/pantry-run/big-head/prep-strings-word-wrap/variants/room-visual-cue-v2.6.png",
+      "sha256": "2b88c898bc59b2ccb61bff26efd40e48e1542cfff5808ecb003e2f30f192947d",
+      "bytes": 2249668,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/strings/word-wrap/visual-cue.73049f1d0018.webp",
+      "optimizedSha256": "73049f1d0018a64804efb516ebea77d07601d185fab7474b18dca434d49b6ef2"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-alternate-visual-cue",
+      "sourcePath": "art/rooms/problems/pantry-run/big-head/prep-strings-word-wrap/variants/room-visual-cue.png",
+      "sha256": "c5dd79775e56420f41f15daca9ca41c5d6e49942ba49c73dd8119d7379c149e7",
+      "bytes": 2236768,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/strings/word-wrap/alternate/visual-cue.7b5cc6323355.webp",
+      "optimizedSha256": "7b5cc6323355f38fe5414b26211b9848a98e5e74a6d4168871e0df45ff27f7b5"
+    }
+  ]
+}

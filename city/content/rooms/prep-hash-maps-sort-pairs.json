@@ -1,0 +1,65 @@
+{
+  "id": "prep-hash-maps-sort-pairs",
+  "setting": "key-cabinet",
+  "kit": "magnifying-glass",
+  "settingLine": "Cloakroom entry hall: a pegboard of numbered tags with pouches, one hook bare, a low output bench beneath the board.",
+  "anchor": {
+    "owner": null,
+    "beacon": "magnifying-glass",
+    "performer": "prof-quest",
+    "action": "Quest finds a as the sole source absent from destination set {d,b,c}, then follows a→b→c→d and writes three route pairs.",
+    "face": "Flustered scramble: knees bent, arms juggling lens and brush, mouth open, eyes and goggles turned to the chain swinging against the glass."
+  },
+  "support": [],
+  "cast": [
+    "prof-quest"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "Input pairs in unordered list (c,d),(a,b),(b,c). Destination set {d,b,c} excludes head a; following the next-pointer map yields output a-b,b-c,c-d.",
+  "modifiers": [],
+  "props": [
+    {
+      "id": "map-bare-tag-vs-keyed-tag",
+      "where": "MAP: numbered tag with a pouch beneath whose pebble count is the next key"
+    },
+    {
+      "id": "bare-hook",
+      "where": "the hook for 4 bare — the tail's lookup misses, the walk ends"
+    },
+    {
+      "id": "output-bench",
+      "where": "a low bench under the board holding the route's linked pairs in order"
+    }
+  ],
+  "turn": "Head is never anyone's value",
+  "oddity": "Letter tags a,b,c,d clip into one chain from the unpointed-to head a, with d at the tail and no extra link.",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "medium",
+    "light": "One pool of lamplight on the pegboard, long shadows down the cloakroom, still air.",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "Scan the pair list for each successor — an n-squared walk without the map.",
+  "probe": {
+    "room": "the cloakroom hall with numbered tags and one bare hook",
+    "who": "a white-haired explorer with a lens on hook 1",
+    "impossible": "tags clipping themselves into a chain hanging from hook 1",
+    "means": "head = the key that is no value; follow map[cur] until it misses"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/key-cabinet/magnifying-glass/prep-hash-maps-sort-pairs/variants/room-extended.png",
+      "sha256": "c6b59ed3d828f7867a5baeaab710fd36ee5474ad79dfbc829b169adb4bb53f73",
+      "bytes": 2351087,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/hash-maps/sort-pairs/extended.4b0d1183bf1c.webp",
+      "optimizedSha256": "4b0d1183bf1cc3370b81cb07042018c96fe84eadbecdf87f1fd55baac49cb117"
+    }
+  ]
+}

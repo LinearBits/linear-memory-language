@@ -1,0 +1,74 @@
+{
+  "id": "prep-strings-text-justification",
+  "setting": "compositor-bench",
+  "kit": "greedy-grab",
+  "settingLine": "Newspaper composing room with four input word cards and two completed ten-cell output trays.",
+  "anchor": {
+    "owner": null,
+    "beacon": "greedy-grab",
+    "performer": "ben",
+    "action": "Ben presents the four word cards WHAT, MUST, BE, DONE while Buffer lays blank space cells into two output rows.",
+    "face": "Decisive grab: brows high, open grin, eyes on the rail in hand, chest out, weight on the front foot, donut hand already reaching on"
+  },
+  "support": [
+    {
+      "owner": "buffer",
+      "beacon": null,
+      "performer": null,
+      "doing": "Buffer places two blank cells between WHAT and MUST, then one between BE and DONE plus three trailing blanks.",
+      "face": "Unbothered serenity: half-lidded eyes, tiny smile, head bent to the gap, one blank tile in deliberate hands, weight even"
+    }
+  ],
+  "cast": [
+    "ben",
+    "tya"
+  ],
+  "witness": {
+    "human": "tya",
+    "doing": "mid-depth beside the line tray, a box of blank tiles held out, body twisted toward the widening gaps",
+    "face": "Shock: O-mouth, round eyes, brows high, whole body twisted toward the self-multiplying blank tiles"
+  },
+  "null_marker": null,
+  "data": "Words [\"What\",\"must\",\"be\",\"done\"] with width 10 produce exactly two lines: \"What  must\" (4+2+4) and \"be done   \" (2+1+4+3).",
+  "modifiers": [],
+  "props": [
+    {
+      "id": "spacer-blanks",
+      "where": "two empty cells in row one and one internal plus three trailing empty cells in row two"
+    },
+    {
+      "id": "output-bench",
+      "where": "two completed ten-cell trays beside the four input word cards"
+    }
+  ],
+  "turn": "Pack greedily, spread slack leftmost",
+  "oddity": "The blank cells settle into the precise two-space gap and three-cell final padding needed for width ten.",
+  "tone": {
+    "register": "warm triumph",
+    "intensity": "medium",
+    "light": "Golden late light through high windows, dust motes over the trays, lifted chins",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": null,
+  "probe": {
+    "room": "the composing room with four input cards and two ten-cell line trays",
+    "who": "a big kid grabbing the next word rail from the row, a tortoise laying blank tiles into the gaps, a small girl in shock",
+    "impossible": "blank cells arranging themselves into the exact ten-cell line widths",
+    "means": "take words while they fit; spread the leftover spaces evenly, extras to the left gaps; last line left-justified"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/compositor-bench/greedy-grab/prep-strings-text-justification/variants/room-extended.png",
+      "sha256": "dbd1b65d0e8a70779ce83e04cc7631ae5417c7ba7d56bbfd1195e97e3d6760a8",
+      "bytes": 2582130,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/strings/text-justification/extended.cd9a2e512488.webp",
+      "optimizedSha256": "cd9a2e5124883d706517175709c34d1734d9871901e097d25a5bf99f980d2540"
+    }
+  ]
+}

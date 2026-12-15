@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "path": "web/content/big-o-city-release/grammar.md",
+    "version": "v2.19",
+    "sha256": "98d050be090ad0cb430671aa100a657a7425636f47c3bfc2deeb3dc5fbd300d2"
+  },
+  "id": "dangling-handle",
+  "name": "Dangling handle",
+  "meaning": "a surviving reference no longer identifies a live usable target",
+  "observation": "H raises a detached suitcase handle whose broken mounting stubs match the torn holes in a collapsed suitcase below. His lifting hand holds only the handle while the ruined case and its contents remain on the floor.",
+  "inference": "the handle survived the loss of its usable target; trying to use that handle cannot access the original intact object.",
+  "hops": 2,
+  "code": "After the referent's lifetime ends, do not dereference the retained handle; validate its lifetime or generation, clear it, or obtain a fresh valid reference as the reference design requires.",
+  "when": "The reference explicitly discusses freed objects, expired resource handles or lifetime validation. Authoring limits: The detached handle and destroyed target connection must both be visible. A still-live but outdated result is stale-answer. Do not generalize manual-memory dangling pointers to strong references in garbage-collected systems, or claim every stale handle causes a crash. Broken transport alone is not an algorithm until its lifetime relation is supplied.",
+  "guard": "The raised handle's broken attachments match the destroyed target below; a live but merely outdated result is a different relationship.",
+  "budget": "One existing human; the detached handle, collapsed case and its contents are one relationship DATA group. No second character or replacement case.",
+  "prompt": "handcrafted 1:12 miniature diorama stop-motion still, 4:3, deep focus, warm human-scale entry room, one soft light. Canonical H, the tallest dad in the cast, navy shirt and gold star badge on a chain, has confidently lifted only a detached suitcase handle. Its two broken mounting stubs visibly match torn openings in the collapsed unusable suitcase lying below; the case and its contents remain fully on the floor. Keep a broad air gap between the raised handle and ruined case. H's brows are raised, mouth closed and flat, head and chest turned down toward the fallen target, one hand paused high and weight shifted onto his heels. The useless handle is the whole joke. No intact second suitcase, magical floating contents, pointer arrows, labels or text.",
+  "question": "Why does lifting this surviving handle no longer lift the intended object?",
+  "hint": "Trace the handle's broken attachment points to the target that used to support them.",
+  "nearMiss": "A valid reference to an intact usable object",
+  "nearMissRequires": "a live target still connected through a valid attachment; this handle remains while that target's usable connection is gone",
+  "family": "inference",
+  "path": "memory-language/inference-cues/dangling-handle",
+  "spec": "memory-language/inference-cues/dangling-handle/spec.json",
+  "promptPath": "memory-language/inference-cues/dangling-handle/prompt.md",
+  "sheet": "memory-language/inference-cues/dangling-handle/sheet.png",
+  "artKey": "inference/dangling-handle",
+  "characterReferences": [
+    "memory-language/characters/h/sheet.png"
+  ]
+}

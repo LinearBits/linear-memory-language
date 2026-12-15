@@ -1,0 +1,66 @@
+{
+  "id": "prep-arrays-merge-two-sorted-arrays",
+  "setting": "pantry-run",
+  "kit": "two-windows",
+  "settingLine": "A deep linen cupboard with two parallel numbered towel rails: six cubbies above, three below, and a bright passage beyond the shelves.",
+  "anchor": {
+    "owner": null,
+    "beacon": "two-windows",
+    "performer": null,
+    "action": "After 6, 5, and 3 have filled the right end of the upper rail, two backward one-slot frames each face a 2. A copy of the lower 2 flies into upper slot 2, while the lower 2 stays put.",
+    "face": "The furniture beacon has no face; Bruno reacts with a protective frown while Destiny peeks from the flank door. The frames stand untouched."
+  },
+  "support": [],
+  "cast": [
+    "bruno"
+  ],
+  "witness": {
+    "human": "bruno",
+    "doing": "mid-depth beside the shelves, a stack of towels across his forearms",
+    "face": "protective frown: brows down, mouth pressed tight, stance widened, weight dropped, chest turned to the floating towel"
+  },
+  "null_marker": null,
+  "data": "First sorted array [1,2,3,_,_,_] has three vacant tail slots; second sorted array is [2,5,6]. Filling from the right yields [1,2,2,3,5,6].",
+  "modifiers": [
+    {
+      "name": "sorting",
+      "where": "both source rows increase left to right; the upper rail's finished right suffix reads 3,5,6, with no hand on either frame"
+    }
+  ],
+  "props": [
+    {
+      "id": "cross-empty-slot",
+      "where": "the upper rail's third cubby is shown bare at the overwrite instant, between its original 2 and the finished 3,5,6 suffix; the old 3 was already copied one slot right"
+    }
+  ],
+  "turn": "fill from back, larger first",
+  "oddity": "A blue 2 copies itself from the lower frame into the upper rail's third cubby; the source 2 remains below, and the already-placed 3,5,6 stay fixed to its right.",
+  "tone": {
+    "register": "warm triumph",
+    "intensity": "medium",
+    "light": "Golden light from the bright far passage, dust motes on the flying 2, warm wood and a continuous green floor route drawing the eye deep into the cupboard.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n+m)"
+  },
+  "trap": "A third shelf in the ajar flank-door recess jams two front-first towels against an unplaced value: merging from the front destroys source data or consumes extra storage.",
+  "probe": {
+    "room": "the deep linen cupboard with two numbered rails and a green floor route",
+    "who": "one untouched one-slot frame per rail; Bruno beside the rails with towels across his forearms, frowning at the flying copy",
+    "impossible": "the lower 2 copies itself into the upper third cubby while its source stays below",
+    "means": "start i,j,k at the ends; fill a[k] from the larger tail and step backward. After copying 6,5,3, the tied lower 2 can overwrite the old 3 at a[2], producing [1,2,2,3,5,6]"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-alternate-visual-cue-draft",
+      "sourcePath": "art/rooms/problems/pantry-run/two-windows/prep-arrays-merge-two-sorted-arrays/variants/room-audit-scene-texture-v1.png",
+      "sha256": "b2ae02bfeb50145cd46beecd6301a88678f88054cb5a8d02d2a21acafd33e77f",
+      "bytes": 2404958,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/arrays/merge-two-sorted-arrays/alternate/visual-cue-draft.ce278be066d0.webp",
+      "optimizedSha256": "ce278be066d08d573cce1e7e2317d77a6949bfa500f677b25798895de075e3a6"
+    }
+  ]
+}

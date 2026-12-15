@@ -1,0 +1,2 @@
+Use case: precise-object-edit. Input image is the edit target.
+Remove ONLY the framed family photograph on the far-left sideboard and replace that small area with plain sideboard/wall. No photographs or pictures of people anywhere. Preserve H's exact canonical identity and costume, raised detached handle with broken stubs, matching torn suitcase holes, collapsed suitcase and floor-bound spilled clothing, broad air gap, pose, all lighting and4:3 composition.

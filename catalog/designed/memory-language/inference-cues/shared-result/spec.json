@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "path": "web/content/big-o-city-release/grammar.md",
+    "version": "v2.19",
+    "sha256": "98d050be090ad0cb430671aa100a657a7425636f47c3bfc2deeb3dc5fbd300d2"
+  },
+  "id": "shared-result",
+  "name": "Shared result",
+  "meaning": "coalescing matching simultaneous requests into one in-progress computation",
+  "observation": "Tya and Ben offer two identical empty scalloped molds at the same bench. Both molds point toward one half-shaped scalloped clay piece beneath one lowered press. A second unused press position is completely bare; both people lean expectantly toward the same unfinished piece, and Ben's other hand still holds his donut.",
+  "inference": "two matching requests are waiting on one unfinished job; they share its eventual result instead of starting the job twice.",
+  "hops": 2,
+  "code": "if key in pending: await pending[key]; otherwise register exactly one task with the reference's concurrency-safe mechanism, let matching callers await it, and remove that same entry in guaranteed cleanup after success or failure.",
+  "when": "The reference design deduplicates overlapping work by key, such as an in-flight request or promise registry. Authoring limits: Both matching requests and exactly one visibly unfinished job must be present. A finished stored answer is cache-carrier; two people touching one object is shared-handle. No claim of result copying, caching after completion, cancellation safety or cross-process coordination without reference-code evidence.",
+  "guard": "Two matching requests converge on exactly one unfinished job; a completed spare answer would mean cache retrieval instead.",
+  "budget": "Two canonical human participants count as two characters and elements; the molds and their one matching workpiece form one DATA group. The bench or press must belong to the existing setting.",
+  "prompt": "handcrafted 1:12 miniature diorama stop-motion still, 4:3, deep focus, friendly clay workshop, one soft light. Canonical Tya, small girl with high ponytail and pink hoodie over a T tee, and canonical Ben, broad kid in navy hoodie with badge and pink donut always in one hand, each offer one identical empty scalloped mold. Both molds converge on ONE half-shaped scalloped clay piece beneath ONE plain press, visibly unfinished. An adjacent unused work position is bare. Their eager forward leans and nearly touching noses make the shared anticipation funny; Ben keeps his donut in his other hand. No completed spare answer, duplicate job, gears, arrows, labels or readable text beyond canonical costume text.",
+  "question": "Why are both people watching the same unfinished piece?",
+  "hint": "Count the matching molds first, then count the jobs actually underway.",
+  "nearMiss": "Retrieval of an already completed cached answer",
+  "nearMissRequires": "a finished saved answer already available; this piece is still visibly unfinished and both callers are waiting",
+  "family": "inference",
+  "path": "memory-language/inference-cues/shared-result",
+  "spec": "memory-language/inference-cues/shared-result/spec.json",
+  "promptPath": "memory-language/inference-cues/shared-result/prompt.md",
+  "sheet": "memory-language/inference-cues/shared-result/sheet.png",
+  "artKey": "inference/shared-result",
+  "characterReferences": [
+    "memory-language/characters/tya/sheet.png",
+    "memory-language/characters/ben/sheet.png"
+  ]
+}

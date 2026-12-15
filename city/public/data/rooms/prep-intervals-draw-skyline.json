@@ -1,0 +1,66 @@
+{
+  "id": "prep-intervals-draw-skyline",
+  "setting": "hotel-booking-board",
+  "kit": "booking-board",
+  "settingLine": "Rooftop caretaker's office: ledge board beneath a tall city window, brass divider rod, chip crate on the floor.",
+  "anchor": {
+    "owner": null,
+    "beacon": "booking-board",
+    "performer": "h",
+    "action": "H holds a key beside the event sweep while Leo studies the changing maximum at x=2,3,7,12.",
+    "face": "Counting focus: eyes on the orange maximum-height outline and its four marked changes."
+  },
+  "support": [],
+  "cast": [
+    "h",
+    "leo"
+  ],
+  "witness": {
+    "human": "leo",
+    "doing": "seated beside the board tracing the four key points",
+    "face": "Recognizing why the outline stays at height twelve after x equals seven."
+  },
+  "null_marker": null,
+  "data": "Three translucent buildings [2,9,10], [3,7,15], [5,12,12] overlap under one orange maximum-height outline.",
+  "modifiers": [
+    {
+      "name": "sorting",
+      "where": "the building start and end positions are ordered along the horizontal board"
+    },
+    {
+      "name": "frequency counting",
+      "where": "the visible skyline tracks the maximum active height after each event"
+    }
+  ],
+  "props": [],
+  "turn": "Emit when the maximum changes.",
+  "oddity": "The skyline outline rises to 10 at 2 and 15 at 3, drops to 12 at 7 when the tall building ends, then falls to 0 at 12.",
+  "tone": {
+    "register": "hushed wonder",
+    "intensity": "theatrical",
+    "light": "Cool dim office where the risen rooftops are themselves the single glowing primary source, the air motionless",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(n²)"
+  },
+  "trap": "Sample the height at every x position across the whole width instead of only at the events.",
+  "probe": {
+    "room": "the rooftop caretaker's office with the ledge board under a city window",
+    "who": "H holds a key beside the event sweep while Leo studies the changing maximum at x=2,3,7,12.",
+    "impossible": "The skyline outline rises to 10 at 2 and 15 at 3, drops to 12 at 7 when the tall building ends, then falls to 0 at 12.",
+    "means": "sweep building start and end events; output a key point only when the active maximum changes: (2,10),(3,15),(7,12),(12,0)"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/hotel-booking-board/booking-board/prep-intervals-draw-skyline/variants/room-extended.png",
+      "sha256": "edf984470e17a6182eafff117562ea5908cf1f2fd2e2a2ebf32f702a1baffc22",
+      "bytes": 2324094,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/intervals/draw-skyline/extended.e2d52dfeeb09.webp",
+      "optimizedSha256": "e2d52dfeeb09644ae3a51872d7cdd0d70b878ca4df29c327d21ac10a99c04968"
+    }
+  ]
+}

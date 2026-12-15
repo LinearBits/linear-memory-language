@@ -1,0 +1,424 @@
+[
+ {
+  "id": "imp-69-longest-valid-parentheses",
+  "title": "Longest Valid Parentheses",
+  "difficulty": "Hard",
+  "course": "Dynamic Programming",
+  "topic": "Reference problems",
+  "tags": [
+   "dynamic-programming",
+   "stack"
+  ],
+  "pattern": "Stack",
+  "summary": "Stack of indices; pop on ')', update max span from new top",
+  "brief": {
+   "statements": [
+    "Given a string s made only of '(' and ')', return the length of its longest contiguous substring that is a well-formed parentheses string, or 0 if there is none.",
+    "Stack of indices; pop on ')', update max span from new top."
+   ],
+   "recipe": "Stack; Stack of indices; pop on ')', update max span from new top",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "dequeue",
+   "enqueue",
+   "running-best"
+  ],
+  "similar": [
+   "prep-stacks-queues-simplify-path",
+   "prep-design-design-an-expression-tree-with-evaluate-function",
+   "prep-design-exclusive-time-of-functions",
+   "prep-math-basic-calculator-ii",
+   "imp-70-maximal-rectangle"
+  ],
+  "legacyRoom": "dynamic-programming/longest-valid-parentheses",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func longestValidParentheses(s string) int {\n\tstack := []int{-1}\n\tres := 0\n\tfor i := 0; i < len(s); i++ {\n\t\tif s[i] == '(' {\n\t\t\tstack = append(stack, i)\n\t\t} else {\n\t\t\tstack = stack[:len(stack)-1]\n\t\t\tif len(stack) == 0 {\n\t\t\t\tstack = append(stack, i)\n\t\t\t} else {\n\t\t\t\tl := i - stack[len(stack)-1]\n\t\t\t\tif l > res {\n\t\t\t\t\tres = l\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n\treturn res\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def longest_valid_parentheses(s: str) -> int:\n    stack = [-1]\n    res = 0\n    for i in range(len(s)):\n        if s[i] == '(':\n            stack.append(i)\n        else:\n            stack.pop()\n            if not stack:\n                stack.append(i)\n            else:\n                l = i - stack[-1]\n                if l > res:\n                    res = l\n    return res"
+  }
+ },
+ {
+  "id": "imp-70-maximal-rectangle",
+  "title": "Maximal Rectangle",
+  "difficulty": "Hard",
+  "course": "Dynamic Programming",
+  "topic": "Reference problems",
+  "tags": [
+   "dynamic-programming",
+   "stack"
+  ],
+  "pattern": "Histogram DP + monotonic stack",
+  "summary": "Treat each row as a histogram; largest rectangle per histogram",
+  "brief": {
+   "statements": [
+    "Given a rows × cols binary matrix filled with the characters '0' and '1', return the area of the largest axis-aligned rectangle that contains only '1's.",
+    "Treat each row as a histogram; largest rectangle per histogram."
+   ],
+   "recipe": "Histogram DP + monotonic stack; Treat each row as a histogram; largest rectangle per histogram",
+   "equation": null
+  },
+  "timeComplexity": "O(m*n)",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "guard-empty",
+   "dequeue",
+   "enqueue",
+   "running-best",
+   "grid-dims",
+   "mono-stack"
+  ],
+  "similar": [
+   "prep-arrays-max-rectangle-in-histogram",
+   "prep-sorting-max-chunks-to-make-sorted-ii",
+   "imp-69-longest-valid-parentheses",
+   "prep-stacks-queues-find-max-in-sliding-window",
+   "prep-stacks-queues-buildings-with-an-ocean-view"
+  ],
+  "legacyRoom": "dynamic-programming/maximal-rectangle",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func maxRectangleSumInMatrix(matrix [][]byte) int {\n\tif len(matrix) == 0 {\n\t\treturn 0\n\t}\n\tm, n := len(matrix), len(matrix[0])\n\theights := make([]int, n)\n\tres := 0\n\tfor r := 0; r < m; r++ {\n\t\tfor c := 0; c < n; c++ {\n\t\t\tif matrix[r][c] == '1' {\n\t\t\t\theights[c]++\n\t\t\t} else {\n\t\t\t\theights[c] = 0\n\t\t\t}\n\t\t}\n\t\tres = max(res, btMaxRectHistogram(heights))\n\t}\n\treturn res\n}\n\nfunc btMaxRectHistogram(heights []int) int {\n\tstack := []int{}\n\tres := 0\n\theights = append(heights, 0)\n\tfor i, h := range heights {\n\t\tfor len(stack) > 0 && heights[stack[len(stack)-1]] > h {\n\t\t\theight := heights[stack[len(stack)-1]]\n\t\t\tstack = stack[:len(stack)-1]\n\t\t\twidth := i\n\t\t\tif len(stack) > 0 {\n\t\t\t\twidth = i - stack[len(stack)-1] - 1\n\t\t\t}\n\t\t\tres = max(res, height*width)\n\t\t}\n\t\tstack = append(stack, i)\n\t}\n\treturn res\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\ndef max_rectangle_sum_in_matrix(matrix: List[List[str]]) -> int:\n    if len(matrix) == 0:\n        return 0\n    m, n = len(matrix), len(matrix[0])\n    heights = [0] * n\n    res = 0\n    for r in range(m):\n        for c in range(n):\n            if matrix[r][c] == '1':\n                heights[c] += 1\n            else:\n                heights[c] = 0\n        res = max(res, _bt_max_rect_histogram(heights))\n    return res\n\ndef _bt_max_rect_histogram(heights: List[int]) -> int:\n    stack: List[int] = []\n    res = 0\n    heights = heights + [0]\n    for i, h in enumerate(heights):\n        while stack and heights[stack[-1]] > h:\n            height = heights[stack[-1]]\n            stack.pop()\n            width = i\n            if stack:\n                width = i - stack[-1] - 1\n            res = max(res, height * width)\n        stack.append(i)\n    return res"
+  }
+ },
+ {
+  "id": "imp-71-maximal-square",
+  "title": "Maximal Square",
+  "difficulty": "Hard",
+  "course": "Dynamic Programming",
+  "topic": "Reference problems",
+  "tags": [
+   "dynamic-programming",
+   "grid"
+  ],
+  "pattern": "Grid DP maximal square",
+  "summary": "A '1' grows its square side from min of three neighbors + 1",
+  "brief": {
+   "statements": [
+    "Given an m × n binary matrix filled with the characters '0' and '1', return the area of the largest square that contains only '1's.",
+    "A '1' grows its square side from min of three neighbors + 1."
+   ],
+   "recipe": "Grid DP maximal square; A '1' grows its square side from min of three neighbors + 1",
+   "equation": null
+  },
+  "timeComplexity": "O(m*n)",
+  "spaceComplexity": "O(m*n)",
+  "echoes": [
+   "guard-empty",
+   "running-best",
+   "grid-dims",
+   "dp-transition"
+  ],
+  "similar": [
+   "imp-74-minimum-path-sum",
+   "prep-matrices-battleships-in-a-board",
+   "prep-matrices-nearest-bikes",
+   "imp-73-maximum-number-of-points-with-cost",
+   "imp-81-range-sum-query-2d-immutable"
+  ],
+  "legacyRoom": "dynamic-programming/maximal-square",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func maxSquareArea(matrix [][]byte) int {\n\tif len(matrix) == 0 {\n\t\treturn 0\n\t}\n\tm, n := len(matrix), len(matrix[0])\n\tdp := make([][]int, m+1)\n\tfor i := range dp {\n\t\tdp[i] = make([]int, n+1)\n\t}\n\tres := 0\n\tfor r := 1; r <= m; r++ {\n\t\tfor c := 1; c <= n; c++ {\n\t\t\tif matrix[r-1][c-1] == '1' {\n\t\t\t\tside := min(dp[r-1][c], dp[r][c-1], dp[r-1][c-1]) + 1\n\t\t\t\tdp[r][c] = side\n\t\t\t\tif side > res {\n\t\t\t\t\tres = side\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n\treturn res * res\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\ndef max_square_area(matrix: List[List[str]]) -> int:\n    if len(matrix) == 0:\n        return 0\n    m, n = len(matrix), len(matrix[0])\n    dp = [[0] * (n + 1) for _ in range(m + 1)]\n    res = 0\n    for r in range(1, m + 1):\n        for c in range(1, n + 1):\n            if matrix[r - 1][c - 1] == '1':\n                side = min(dp[r - 1][c], dp[r][c - 1], dp[r - 1][c - 1]) + 1\n                dp[r][c] = side\n                if side > res:\n                    res = side\n    return res * res\n"
+  }
+ },
+ {
+  "id": "imp-72-maximum-and-sum-of-array",
+  "title": "Maximum AND Sum of Array",
+  "difficulty": "Hard",
+  "course": "Dynamic Programming",
+  "topic": "Reference problems",
+  "tags": [
+   "dynamic-programming",
+   "bitmask"
+  ],
+  "pattern": "Bitmask DP (base-3 state)",
+  "summary": "Assign each num to a slot (max 2 per slot); track state in base-3",
+  "brief": {
+   "statements": [
+    "Given an integer array nums and an integer numSlots with 2 · numSlots ≥ nums.length, place every number into one of the slots numbered 1 to numSlots so that no slot holds more than two numbers, and return the maximum possible sum of (number AND its slot number).",
+    "Assign each num to a slot (max 2 per slot); track state in base-3."
+   ],
+   "recipe": "Bitmask DP (base-3 state); Assign each num to a slot (max 2 per slot); track state in base-3",
+   "equation": null
+  },
+  "timeComplexity": "O(slots · 3^slots)",
+  "spaceComplexity": "O(3^slots)",
+  "echoes": [
+   "running-best",
+   "memo-hit"
+  ],
+  "similar": [
+   "prep-math-cinema-seat-allocation",
+   "prep-strings-count-words-obtained-after-adding-a-letter",
+   "imp-79-partition-array-into-two-arrays-to-minimize-sum-",
+   "imp-37-maximum-length-of-a-concatenated-string-with-uni"
+  ],
+  "legacyRoom": "dynamic-programming/maximum-and-sum-of-array",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func maximumANDSum(nums []int, numSlots int) int {\n\tmemo := map[int]int{}\n\treturn btMaxAndSum(nums, 0, 0, numSlots, memo)\n}\n\nfunc btMaxAndSum(nums []int, idx, state, numSlots int, memo map[int]int) int {\n\tif idx == len(nums) {\n\t\treturn 0\n\t}\n\tif v, ok := memo[state]; ok {\n\t\treturn v\n\t}\n\tres := 0\n\tfor slot := 1; slot <= numSlots; slot++ {\n\t\tocc := (state >> (2 * (slot - 1))) & 3\n\t\tif occ < 2 {\n\t\t\tnext := state + (1 << (2 * (slot - 1)))\n\t\t\tval := (nums[idx] & slot) + btMaxAndSum(nums, idx+1, next, numSlots, memo)\n\t\t\tif val > res {\n\t\t\t\tres = val\n\t\t\t}\n\t\t}\n\t}\n\tmemo[state] = res\n\treturn res\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List, Dict\n\ndef maximumANDSum(nums: List[int], numSlots: int) -> int:\n    memo: Dict[int, int] = {}\n    return _bt_max_and_sum(nums, 0, 0, numSlots, memo)\n\ndef _bt_max_and_sum(nums: List[int], idx: int, state: int, numSlots: int, memo: Dict[int, int]) -> int:\n    if idx == len(nums):\n        return 0\n    if state in memo:\n        return memo[state]\n    res = 0\n    for slot in range(1, numSlots + 1):\n        occ = (state >> (2 * (slot - 1))) & 3\n        if occ < 2:\n            nxt = state + (1 << (2 * (slot - 1)))\n            val = (nums[idx] & slot) + _bt_max_and_sum(nums, idx + 1, nxt, numSlots, memo)\n            if val > res:\n                res = val\n    memo[state] = res\n    return res"
+  }
+ },
+ {
+  "id": "imp-73-maximum-number-of-points-with-cost",
+  "title": "Maximum Number of Points with Cost",
+  "difficulty": "Hard",
+  "course": "Dynamic Programming",
+  "topic": "Reference problems",
+  "tags": [
+   "dynamic-programming",
+   "grid"
+  ],
+  "pattern": "DP + left/right max sweep",
+  "summary": "From previous row, best score at j includes move cost |i-j|",
+  "brief": {
+   "statements": [
+    "Given an m × n integer matrix points, pick exactly one cell in every row. You gain the values of the picked cells and lose |c1 − c2| for each pair of consecutive rows picked at columns c1 and c2. Return the maximum total you can reach.",
+    "From previous row, best score at j includes move cost |i-j|."
+   ],
+   "recipe": "DP + left/right max sweep; From previous row, best score at j includes move cost |i-j|",
+   "equation": null
+  },
+  "timeComplexity": "O(m·n)",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "guard-empty",
+   "running-best"
+  ],
+  "similar": [
+   "imp-74-minimum-path-sum",
+   "imp-71-maximal-square",
+   "imp-81-range-sum-query-2d-immutable",
+   "prep-matrices-longest-line-of-consecutive-one-in-matrix",
+   "prep-matrices-search-a-2d-matrix-ii"
+  ],
+  "legacyRoom": "dynamic-programming/maximum-points-with-cost",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func maxPoints(points [][]int) int64 {\n\tn := len(points[0])\n\tdp := make([]int64, n)\n\tfor j := 0; j < n; j++ {\n\t\tdp[j] = int64(points[0][j])\n\t}\n\tfor i := 1; i < len(points); i++ {\n\t\tleft := make([]int64, n)\n\t\tleft[0] = dp[0]\n\t\tfor j := 1; j < n; j++ {\n\t\t\tleft[j] = dp[j]\n\t\t\tif left[j-1]-1 > left[j] {\n\t\t\t\tleft[j] = left[j-1] - 1\n\t\t\t}\n\t\t}\n\t\tright := make([]int64, n)\n\t\tright[n-1] = dp[n-1]\n\t\tfor j := n - 2; j >= 0; j-- {\n\t\t\tright[j] = dp[j]\n\t\t\tif right[j+1]-1 > right[j] {\n\t\t\t\tright[j] = right[j+1] - 1\n\t\t\t}\n\t\t}\n\t\tfor j := 0; j < n; j++ {\n\t\t\tbest := left[j]\n\t\t\tif right[j] > best {\n\t\t\t\tbest = right[j]\n\t\t\t}\n\t\t\tdp[j] = int64(points[i][j]) + best\n\t\t}\n\t}\n\tvar res int64\n\tfor _, v := range dp {\n\t\tif v > res {\n\t\t\tres = v\n\t\t}\n\t}\n\treturn res\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\ndef maxPoints(points: List[List[int]]) -> int:\n    n = len(points[0])\n    dp = [points[0][j] for j in range(n)]\n    for i in range(1, len(points)):\n        left = [0] * n\n        left[0] = dp[0]\n        for j in range(1, n):\n            left[j] = dp[j]\n            if left[j - 1] - 1 > left[j]:\n                left[j] = left[j - 1] - 1\n        right = [0] * n\n        right[n - 1] = dp[n - 1]\n        for j in range(n - 2, -1, -1):\n            right[j] = dp[j]\n            if right[j + 1] - 1 > right[j]:\n                right[j] = right[j + 1] - 1\n        for j in range(n):\n            best = left[j]\n            if right[j] > best:\n                best = right[j]\n            dp[j] = points[i][j] + best\n    res = 0\n    for v in dp:\n        if v > res:\n            res = v\n    return res"
+  }
+ },
+ {
+  "id": "imp-74-minimum-path-sum",
+  "title": "Minimum Path Sum",
+  "difficulty": "Medium",
+  "course": "Dynamic Programming",
+  "topic": "Reference problems",
+  "tags": [
+   "dynamic-programming",
+   "grid"
+  ],
+  "pattern": "Grid DP min path sum",
+  "summary": "Each cell adds the cheaper of its top or left neighbor",
+  "brief": {
+   "statements": [
+    "Given an m × n grid of non-negative integers, return the minimum sum of the values along a path from the top-left cell to the bottom-right cell that moves only right or down.",
+    "Each cell adds the cheaper of its top or left neighbor."
+   ],
+   "recipe": "Grid DP min path sum; Each cell adds the cheaper of its top or left neighbor",
+   "equation": null
+  },
+  "timeComplexity": "O(m*n)",
+  "spaceComplexity": "O(1) in-place",
+  "echoes": [
+   "running-best",
+   "grid-dims",
+   "memo-hit"
+  ],
+  "similar": [
+   "imp-71-maximal-square",
+   "prep-matrices-longest-line-of-consecutive-one-in-matrix",
+   "imp-73-maximum-number-of-points-with-cost",
+   "imp-81-range-sum-query-2d-immutable",
+   "prep-matrices-search-a-2d-matrix-ii"
+  ],
+  "legacyRoom": "dynamic-programming/minimum-path-sum",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func minPathSumInMatrix(grid [][]int) int {\n\tm, n := len(grid), len(grid[0])\n\tfor r := 1; r < m; r++ {\n\t\tgrid[r][0] += grid[r-1][0]\n\t}\n\tfor c := 1; c < n; c++ {\n\t\tgrid[0][c] += grid[0][c-1]\n\t}\n\tfor r := 1; r < m; r++ {\n\t\tfor c := 1; c < n; c++ {\n\t\t\tgrid[r][c] += min(grid[r-1][c], grid[r][c-1])\n\t\t}\n\t}\n\treturn grid[m-1][n-1]\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\ndef min_path_sum_in_matrix(grid: List[List[int]]) -> int:\n    m, n = len(grid), len(grid[0])\n    for r in range(1, m):\n        grid[r][0] += grid[r - 1][0]\n    for c in range(1, n):\n        grid[0][c] += grid[0][c - 1]\n    for r in range(1, m):\n        for c in range(1, n):\n            grid[r][c] += min(grid[r - 1][c], grid[r][c - 1])\n    return grid[m - 1][n - 1]"
+  }
+ },
+ {
+  "id": "imp-75-minimum-deletions-to-make-string-balanced",
+  "title": "Minimum Deletions to Make String Balanced",
+  "difficulty": "Medium",
+  "course": "Dynamic Programming",
+  "topic": "Reference problems",
+  "tags": [
+   "dynamic-programming",
+   "string"
+  ],
+  "pattern": "Single pass DP",
+  "summary": "Track bCount and min deletions so no 'a' after 'b'",
+  "brief": {
+   "statements": [
+    "Given a string s made only of 'a' and 'b', return the minimum number of characters to delete so that no 'b' comes before an 'a' in what remains.",
+    "Track bCount and min deletions so no 'a' after 'b'."
+   ],
+   "recipe": "Single pass DP; Track bCount and min deletions so no 'a' after 'b'",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "running-best"
+  ],
+  "similar": [
+   "imp-76-distinct-subsequences"
+  ],
+  "legacyRoom": "dynamic-programming/minimum-deletions-balanced",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func minimumDeletions(s string) int {\n\tbCount, dp := 0, 0\n\tfor i := 0; i < len(s); i++ {\n\t\tif s[i] == 'b' {\n\t\t\tbCount++\n\t\t} else {\n\t\t\tif dp+1 < bCount {\n\t\t\t\tdp++\n\t\t\t} else {\n\t\t\t\tdp = bCount\n\t\t\t}\n\t\t}\n\t}\n\treturn dp\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def minimum_deletions(s: str) -> int:\n    b_count = 0\n    dp = 0\n    for ch in s:\n        if ch == 'b':\n            b_count += 1\n        else:\n            if dp + 1 < b_count:\n                dp += 1\n            else:\n                dp = b_count\n    return dp"
+  }
+ },
+ {
+  "id": "imp-76-distinct-subsequences",
+  "title": "Distinct Subsequences",
+  "difficulty": "Hard",
+  "course": "Dynamic Programming",
+  "topic": "Reference problems",
+  "tags": [
+   "dynamic-programming",
+   "string"
+  ],
+  "pattern": "2D DP distinct subsequences",
+  "summary": "dp[i][j] = ways s[:i] forms t[:j]; add diagonal when chars match",
+  "brief": {
+   "statements": [
+    "Given two strings s and t, return the number of distinct subsequences of s that equal t. Two subsequences are different when they use different index positions of s.",
+    "dp[i][j] = ways s[:i] forms t[:j]; add diagonal when chars match."
+   ],
+   "recipe": "2D DP distinct subsequences; dp[i][j] = ways s[:i] forms t[:j]; add diagonal when chars match",
+   "equation": null
+  },
+  "timeComplexity": "O(m*n)",
+  "spaceComplexity": "O(m*n)",
+  "echoes": [
+   "memo-hit",
+   "dp-transition"
+  ],
+  "similar": [
+   "imp-65-longest-common-subsequence",
+   "imp-67-longest-palindromic-subsequence",
+   "imp-61-edit-distance",
+   "imp-63-0-1-knapsack",
+   "imp-85-valid-palindrome-iii"
+  ],
+  "legacyRoom": "dynamic-programming/distinct-subsequences",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func numberOfDistinctSubsequence(s string, t string) int {\n\tm, n := len(s), len(t)\n\tdp := make([][]int, m+1)\n\tfor i := range dp {\n\t\tdp[i] = make([]int, n+1)\n\t}\n\tfor i := 0; i <= m; i++ {\n\t\tdp[i][0] = 1\n\t}\n\tfor i := 1; i <= m; i++ {\n\t\tfor j := 1; j <= n; j++ {\n\t\t\tdp[i][j] = dp[i-1][j]\n\t\t\tif s[i-1] == t[j-1] {\n\t\t\t\tdp[i][j] += dp[i-1][j-1]\n\t\t\t}\n\t\t}\n\t}\n\treturn dp[m][n]\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def number_of_distinct_subsequence(s: str, t: str) -> int:\n    m, n = len(s), len(t)\n    dp = [[0] * (n + 1) for _ in range(m + 1)]\n    for i in range(m + 1):\n        dp[i][0] = 1\n    for i in range(1, m + 1):\n        for j in range(1, n + 1):\n            dp[i][j] = dp[i - 1][j]\n            if s[i - 1] == t[j - 1]:\n                dp[i][j] += dp[i - 1][j - 1]\n    return dp[m][n]"
+  }
+ },
+ {
+  "id": "imp-77-unique-paths",
+  "title": "Unique Paths",
+  "difficulty": "Medium",
+  "course": "Dynamic Programming",
+  "topic": "Reference problems",
+  "tags": [
+   "dynamic-programming",
+   "math"
+  ],
+  "pattern": "Grid DP unique paths",
+  "summary": "dp[j] += dp[j-1] row by row",
+  "brief": {
+   "statements": [
+    "Given the number of rows m and columns n of a grid, return how many distinct paths lead from the top-left cell to the bottom-right cell when every move goes one cell right or one cell down.",
+    "dp[j] += dp[j-1] row by row."
+   ],
+   "recipe": "Grid DP unique paths; dp[j] += dp[j-1] row by row",
+   "equation": null
+  },
+  "timeComplexity": "O(m*n)",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "memo-hit"
+  ],
+  "similar": [
+   "imp-74-minimum-path-sum"
+  ],
+  "legacyRoom": "dynamic-programming/unique-paths",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func numberOfUniquePathsIn(m int, n int) int {\n\tdp := make([]int, n)\n\tfor j := 0; j < n; j++ {\n\t\tdp[j] = 1\n\t}\n\tfor i := 1; i < m; i++ {\n\t\tfor j := 1; j < n; j++ {\n\t\t\tdp[j] += dp[j-1]\n\t\t}\n\t}\n\treturn dp[n-1]\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def numberOfUniquePathsIn(m, n):\n    dp = [1] * n\n    for i in range(1, m):\n        for j in range(1, n):\n            dp[j] += dp[j - 1]\n    return dp[n - 1]"
+  }
+ },
+ {
+  "id": "imp-78-decode-ways",
+  "title": "Decode Ways",
+  "difficulty": "Medium",
+  "course": "Dynamic Programming",
+  "topic": "Reference problems",
+  "tags": [
+   "dynamic-programming",
+   "string"
+  ],
+  "pattern": "1D DP decode ways",
+  "summary": "Single digit and two-digit (10-26) transitions with rolling prev",
+  "brief": {
+   "statements": [
+    "Given a string s of digits, return the number of ways to split it into codes 1–26 and read each code as a letter (1 → A through 26 → Z); a code never starts with 0, so '06' is invalid, and the answer is 0 when s cannot be decoded.",
+    "Single digit and two-digit (10-26) transitions with rolling prev."
+   ],
+   "recipe": "1D DP decode ways; Single digit and two-digit (10-26) transitions with rolling prev",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "guard-empty"
+  ],
+  "similar": [
+   "imp-76-distinct-subsequences"
+  ],
+  "legacyRoom": "dynamic-programming/decode-ways",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func numberOfWaysDecodingBase26(s string) int {\n\tif len(s) == 0 || s[0] == '0' {\n\t\treturn 0\n\t}\n\tprev, cur := 1, 1\n\tfor i := 1; i < len(s); i++ {\n\t\tnext := 0\n\t\tif s[i] != '0' {\n\t\t\tnext = cur\n\t\t}\n\t\ttwo := int(s[i-1]-'0')*10 + int(s[i]-'0')\n\t\tif two >= 10 && two <= 26 {\n\t\t\tnext += prev\n\t\t}\n\t\tprev, cur = cur, next\n\t}\n\treturn cur\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def number_of_ways_decoding_base26(s: str) -> int:\n    if len(s) == 0 or s[0] == '0':\n        return 0\n    prev, cur = 1, 1\n    for i in range(1, len(s)):\n        nxt = 0\n        if s[i] != '0':\n            nxt = cur\n        two = (ord(s[i - 1]) - ord('0')) * 10 + (ord(s[i]) - ord('0'))\n        if 10 <= two <= 26:\n            nxt += prev\n        prev, cur = cur, nxt\n    return cur"
+  }
+ }
+]

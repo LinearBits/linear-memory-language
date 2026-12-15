@@ -1,0 +1,542 @@
+[
+ {
+  "id": "prep-strings-count-words-obtained-after-adding-a-letter",
+  "title": "Count Words Obtained After Adding a Letter",
+  "difficulty": "Medium",
+  "course": "Strings",
+  "topic": "Strings",
+  "tags": [
+   "string",
+   "bitmask",
+   "hash-map"
+  ],
+  "pattern": "Bitmask Hash Set",
+  "summary": "Encode each word as a 26-bit mask; remove each target letter in turn and look for the remaining mask among the start words.",
+  "brief": {
+   "statements": [
+    "Given two arrays of lowercase words, startWords and targetWords, where no word repeats a letter, return how many target words can be formed by appending to some start word one letter it does not already contain and then rearranging the letters in any order.",
+    "Encode each word as a 26-bit mask; remove each target letter in turn and look for the remaining mask among the start words."
+   ],
+   "recipe": "store start-word bitmasks; remove each set bit from every target mask and count it when the remainder exists",
+   "equation": null
+  },
+  "timeComplexity": "O(n·26)",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "sort-call",
+   "prefix-sum"
+  ],
+  "similar": [
+   "imp-72-maximum-and-sum-of-array",
+   "prep-math-cinema-seat-allocation",
+   "imp-37-maximum-length-of-a-concatenated-string-with-uni",
+   "imp-79-partition-array-into-two-arrays-to-minimize-sum-",
+   "prep-strings-group-anagrams"
+  ],
+  "legacyRoom": "strings/count-words-after-adding-letter",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func wordCount(startWords []string, targetWords []string) int {\n\ttoBitmask := func(w string) int {\n\t\tmask := 0\n\t\tfor _, c := range w {\n\t\t\tmask |= 1 << (c - 'a')\n\t\t}\n\t\treturn mask\n\t}\n\tset := map[int]bool{}\n\tfor _, w := range startWords {\n\t\tset[toBitmask(w)] = true\n\t}\n\tcnt := 0\n\tfor _, w := range targetWords {\n\t\tmask := toBitmask(w)\n\t\tfor _, c := range w {\n\t\t\tif set[mask^(1<<(c-'a'))] {\n\t\t\t\tcnt++\n\t\t\t\tbreak\n\t\t\t}\n\t\t}\n\t}\n\treturn cnt\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def word_count(start_words: list[str], target_words: list[str]) -> int:\n    masks = set()\n    for word in start_words:\n        mask = 0\n        for char in word:\n            mask |= 1 << (ord(char) - ord(\"a\"))\n        masks.add(mask)\n    total = 0\n    for word in target_words:\n        mask = 0\n        for char in word:\n            mask |= 1 << (ord(char) - ord(\"a\"))\n        total += any(mask ^ (1 << (ord(char) - ord(\"a\"))) in masks for char in word)\n    return total"
+  }
+ },
+ {
+  "id": "prep-strings-custom-sort-string",
+  "title": "Custom Sort String",
+  "difficulty": "Easy",
+  "course": "Strings",
+  "topic": "Strings",
+  "tags": [
+   "string"
+  ],
+  "pattern": "Counting",
+  "summary": "Count target characters, emit those named by the custom order first, then append the remaining characters.",
+  "brief": {
+   "statements": [
+    "Given order, a string of distinct lowercase letters, and a lowercase string s, return any permutation of s in which, whenever x comes before y in order, every x appears before every y; letters that order does not contain may be placed anywhere.",
+    "Count target characters, emit those named by the custom order first, then append the remaining characters."
+   ],
+   "recipe": "count characters in s, emit ordered characters by that count first, then emit all remaining counts",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "sort-call",
+   "hashmap-count"
+  ],
+  "similar": [
+   "prep-strings-find-anagram-substring-indices",
+   "prep-strings-find-all-subset-words"
+  ],
+  "legacyRoom": "strings/custom-sort-string",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func customSortString(order string, s string) string {\n\tcnt := [26]int{}\n\tfor _, c := range s {\n\t\tcnt[c-'a']++\n\t}\n\tvar res []byte\n\tfor _, c := range order {\n\t\tfor cnt[c-'a'] > 0 {\n\t\t\tres = append(res, byte(c))\n\t\t\tcnt[c-'a']--\n\t\t}\n\t}\n\tfor i := 0; i < 26; i++ {\n\t\tfor cnt[i] > 0 {\n\t\t\tres = append(res, byte('a'+i))\n\t\t\tcnt[i]--\n\t\t}\n\t}\n\treturn string(res)\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def customSortString(order: str, s: str) -> str:\n    cnt = [0] * 26\n    for c in s:\n        cnt[ord(c) - ord('a')] += 1\n    res = []\n    for c in order:\n        while cnt[ord(c) - ord('a')] > 0:\n            res.append(c)\n            cnt[ord(c) - ord('a')] -= 1\n    for i in range(26):\n        while cnt[i] > 0:\n            res.append(chr(ord('a') + i))\n            cnt[i] -= 1\n    return ''.join(res)"
+  }
+ },
+ {
+  "id": "prep-strings-find-all-subset-words",
+  "title": "Find all subset words",
+  "difficulty": "Medium",
+  "course": "Strings",
+  "topic": "Strings",
+  "tags": [
+   "string"
+  ],
+  "pattern": "Multiset match",
+  "summary": "Each word's letters must fit inside text's letter pile",
+  "brief": {
+   "statements": [
+    "Given a string text and a list of words, return (in any order) every word that can be spelled from text's letters, using each letter at most as many times as it occurs in text; each word is checked on its own against all of text.",
+    "Each word's letters must fit inside text's letter pile."
+   ],
+   "recipe": "count text; word letter freq must stay <= text",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "sort-call",
+   "hashmap-count"
+  ],
+  "similar": [
+   "prep-strings-ransom-note",
+   "prep-strings-find-first-unique-character",
+   "prep-strings-min-window-substring",
+   "prep-strings-is-isomorphic",
+   "prep-strings-is-anagram"
+  ],
+  "legacyRoom": "strings/find-all-subset-words",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func findAllSubsetWords(text string, words []string) []string {\n\tcnt := map[byte]int{}\n\tfor i := 0; i < len(text); i++ {\n\t\tcnt[text[i]]++\n\t}\n\tout := []string{}\n\tfor _, w := range words {\n\t\ttmp := map[byte]int{}\n\t\tok := true\n\t\tfor i := 0; i < len(w); i++ {\n\t\t\ttmp[w[i]]++\n\t\t\tif tmp[w[i]] > cnt[w[i]] {\n\t\t\t\tok = false\n\t\t\t\tbreak\n\t\t\t}\n\t\t}\n\t\tif ok {\n\t\t\tout = append(out, w)\n\t\t}\n\t}\n\treturn out\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def find_all_subset_words(text, words):\n    cnt = {}\n    for b in text.encode('utf-8'):\n        cnt[b] = cnt.get(b, 0) + 1\n    out = []\n    for w in words:\n        tmp = {}\n        ok = True\n        for b in w.encode('utf-8'):\n            tmp[b] = tmp.get(b, 0) + 1\n            if tmp[b] > cnt.get(b, 0):\n                ok = False\n                break\n        if ok:\n            out.append(w)\n    return out"
+  }
+ },
+ {
+  "id": "prep-strings-find-anagram-substring-indices",
+  "title": "Find anagram substring indices",
+  "difficulty": "Medium",
+  "course": "Strings",
+  "topic": "Strings",
+  "tags": [
+   "string"
+  ],
+  "pattern": "Sliding window freq",
+  "summary": "26-count window slides; all-zero counts means anagram here",
+  "brief": {
+   "statements": [
+    "Given strings s and p of lowercase letters, return, in increasing order, every index i such that the substring of s of length |p| starting at i is an anagram of p (the same letters with the same counts); return an empty list if there is none.",
+    "26-count window slides; all-zero counts means anagram here."
+   ],
+   "recipe": "add s[r], drop s[r-len(p)]; all-zero -> record start",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "guard-empty",
+   "window-slide"
+  ],
+  "similar": [
+   "prep-strings-is-anagram",
+   "prep-strings-find-first-unique-character",
+   "prep-strings-custom-sort-string",
+   "prep-strings-find-all-subset-words",
+   "prep-strings-find-and-replace-in-string"
+  ],
+  "legacyRoom": "strings/find-anagram-substring-indices",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func findAnagramSubstringIndices(s, p string) []int {\n\tif len(p) > len(s) {\n\t\treturn []int{}\n\t}\n\tdiff := make([]int, 26)\n\tfor i := 0; i < len(p); i++ {\n\t\tdiff[p[i]-'a']++\n\t}\n\tout := []int{}\n\tfor i := 0; i < len(s); i++ {\n\t\tdiff[s[i]-'a']--\n\t\tif i >= len(p) {\n\t\t\tdiff[s[i-len(p)]-'a']++\n\t\t}\n\t\tif i >= len(p)-1 {\n\t\t\tok := true\n\t\t\tfor _, d := range diff {\n\t\t\t\tif d != 0 {\n\t\t\t\t\tok = false\n\t\t\t\t\tbreak\n\t\t\t\t}\n\t\t\t}\n\t\t\tif ok {\n\t\t\t\tout = append(out, i-len(p)+1)\n\t\t\t}\n\t\t}\n\t}\n\treturn out\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\ndef findAnagramSubstringIndices(s: str, p: str) -> List[int]:\n    sb = s.encode('utf-8')\n    pb = p.encode('utf-8')\n    if len(pb) > len(sb):\n        return []\n    diff = [0] * 26\n    A = ord('a')\n    for i in range(len(pb)):\n        diff[pb[i] - A] += 1\n    out: List[int] = []\n    for i in range(len(sb)):\n        diff[sb[i] - A] -= 1\n        if i >= len(pb):\n            diff[sb[i - len(pb)] - A] += 1\n        if i >= len(pb) - 1:\n            ok = True\n            for d in diff:\n                if d != 0:\n                    ok = False\n                    break\n            if ok:\n                out.append(i - len(pb) + 1)\n    return out"
+  }
+ },
+ {
+  "id": "prep-strings-find-and-replace-in-string",
+  "title": "Find and Replace in String",
+  "difficulty": "Medium",
+  "course": "Strings",
+  "topic": "Strings",
+  "tags": [
+   "string"
+  ],
+  "pattern": "Index Map",
+  "summary": "Index valid replacements by start position and rebuild the string in one left-to-right pass without overlap.",
+  "brief": {
+   "statements": [
+    "Given a string s and k operations (indices[i], sources[i], targets[i]), replace sources[i] with targets[i] wherever sources[i] occurs in the original s starting at indices[i], applying all such replacements simultaneously, and return the resulting string; indices may be unsorted or repeated, and the replacements that apply never overlap.",
+    "Index valid replacements by start position and rebuild the string in one left-to-right pass without overlap."
+   ],
+   "recipe": "validate sources at their indices, map valid replacements, then scan left to right emitting a target or the original character",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "sort-call"
+  ],
+  "similar": [
+   "prep-strings-find-first-unique-character",
+   "prep-strings-find-all-subset-words",
+   "prep-strings-text-justification",
+   "prep-strings-find-anagram-substring-indices",
+   "prep-strings-find-repeated-substrings-size-k"
+  ],
+  "legacyRoom": "strings/find-and-replace-in-string",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "import \"strings\"\n\nfunc findReplaceString(s string, indices []int, sources []string, targets []string) string {\n\ttype op struct{ src, tgt string }\n\tm := map[int]op{}\n\tfor i, idx := range indices {\n\t\tif strings.HasPrefix(s[idx:], sources[i]) {\n\t\t\tm[idx] = op{sources[i], targets[i]}\n\t\t}\n\t}\n\tvar sb strings.Builder\n\ti := 0\n\tfor i < len(s) {\n\t\tif o, ok := m[i]; ok {\n\t\t\tsb.WriteString(o.tgt)\n\t\t\ti += len(o.src)\n\t\t} else {\n\t\t\tsb.WriteByte(s[i])\n\t\t\ti++\n\t\t}\n\t}\n\treturn sb.String()\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\ndef find_replace_string(s: str, indices: List[int], sources: List[str], targets: List[str]) -> str:\n    b = s.encode('utf-8')\n    m = {}\n    for i, idx in enumerate(indices):\n        src = sources[i].encode('utf-8')\n        if b.startswith(src, idx):\n            m[idx] = (src, targets[i].encode('utf-8'))\n    out = bytearray()\n    i = 0\n    n = len(b)\n    while i < n:\n        if i in m:\n            src, tgt = m[i]\n            out += tgt\n            i += len(src)\n        else:\n            out.append(b[i])\n            i += 1\n    return out.decode('utf-8')"
+  }
+ },
+ {
+  "id": "prep-strings-find-first-unique-character",
+  "title": "Find first unique character",
+  "difficulty": "Easy",
+  "course": "Strings",
+  "topic": "Strings",
+  "tags": [
+   "string"
+  ],
+  "pattern": "Frequency map",
+  "summary": "Count pass, then first char whose count is 1 in original order",
+  "brief": {
+   "statements": [
+    "Given a string s of lowercase letters, return the index of the first character that appears exactly once in s, or −1 if every character repeats.",
+    "Count pass, then first char whose count is 1 in original order."
+   ],
+   "recipe": "freq map; scan original for cnt==1",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "hashmap-count"
+  ],
+  "similar": [
+   "prep-strings-ransom-note",
+   "prep-strings-find-all-subset-words",
+   "prep-strings-min-window-substring",
+   "prep-hash-maps-get-all-element-counts",
+   "prep-strings-longest-substring-with-unique"
+  ],
+  "legacyRoom": "strings/find-first-unique-character",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func findFirstUniqueCharacter(s string) int {\n\tcnt := map[byte]int{}\n\tfor i := 0; i < len(s); i++ {\n\t\tcnt[s[i]]++\n\t}\n\tfor i := 0; i < len(s); i++ {\n\t\tif cnt[s[i]] == 1 {\n\t\t\treturn i\n\t\t}\n\t}\n\treturn -1\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def find_first_unique_character(s: str) -> int:\n    b = s.encode('utf-8')\n    cnt = {}\n    for i in range(len(b)):\n        cnt[b[i]] = cnt.get(b[i], 0) + 1\n    for i in range(len(b)):\n        if cnt[b[i]] == 1:\n            return i\n    return -1"
+  }
+ },
+ {
+  "id": "prep-strings-find-repeated-substrings-size-k",
+  "title": "Find repeated substrings size K",
+  "difficulty": "Medium",
+  "course": "Strings",
+  "topic": "Strings",
+  "tags": [
+   "string",
+   "hash-map"
+  ],
+  "pattern": "Hash set substrings",
+  "summary": "Slide a length-K window; map tallies each substring",
+  "brief": {
+   "statements": [
+    "Given a string s and an integer k, return, in any order, every distinct substring of length k that occurs at least twice in s (occurrences may overlap); return an empty list if there is none.",
+    "Slide a length-K window; map tallies each substring."
+   ],
+   "recipe": "seen[sub]++; emit when it first hits 2",
+   "equation": null
+  },
+  "timeComplexity": "O(n*k)",
+  "spaceComplexity": "O(n*k)",
+  "echoes": [
+   "hashmap-count",
+   "visited-mark"
+  ],
+  "similar": [
+   "prep-strings-group-anagrams",
+   "prep-strings-group-shifted-strings",
+   "prep-strings-strings-differ-by-one-character",
+   "prep-strings-find-first-unique-character",
+   "prep-strings-is-anagram"
+  ],
+  "legacyRoom": "strings/find-repeated-substrings-size-k",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func findRepeatedSubstringsSizeK(s string, k int) []string {\n\tif k == 0 || len(s) < k {\n\t\treturn []string{}\n\t}\n\tseen := map[string]int{}\n\tout := []string{}\n\tfor i := 0; i+k <= len(s); i++ {\n\t\tsub := s[i : i+k]\n\t\tseen[sub]++\n\t\tif seen[sub] == 2 {\n\t\t\tout = append(out, sub)\n\t\t}\n\t}\n\treturn out\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\ndef find_repeated_substrings_size_k(s: str, k: int) -> List[bytes]:\n    # Go indexes strings by BYTE, so operate on UTF-8 bytes for faithful\n    # (non-ASCII) behavior. Substrings are returned as byte slices.\n    b = s.encode(\"utf-8\")\n    if k == 0 or len(b) < k:\n        return []\n    seen = {}\n    out = []\n    i = 0\n    while i + k <= len(b):\n        sub = b[i:i + k]\n        seen[sub] = seen.get(sub, 0) + 1\n        if seen[sub] == 2:\n            out.append(sub)\n        i += 1\n    return out"
+  }
+ },
+ {
+  "id": "prep-strings-group-anagrams",
+  "title": "Group anagrams",
+  "difficulty": "Medium",
+  "course": "Strings",
+  "topic": "Strings",
+  "tags": [
+   "string",
+   "hash-map"
+  ],
+  "pattern": "Hash by signature",
+  "summary": "26-letter count string is the bucket key",
+  "brief": {
+   "statements": [
+    "Given an array of lowercase words strs, return the words grouped so that each group holds exactly the words that are anagrams of one another; the groups, and the words inside each group, may be in any order.",
+    "26-letter count string is the bucket key."
+   ],
+   "recipe": "key=string(26 counts); map key->list",
+   "equation": null
+  },
+  "timeComplexity": "O(n*k)",
+  "spaceComplexity": "O(n*k)",
+  "echoes": [
+   "sort-call",
+   "hashmap-count"
+  ],
+  "similar": [
+   "prep-strings-group-shifted-strings",
+   "prep-strings-is-anagram",
+   "prep-strings-find-repeated-substrings-size-k",
+   "prep-strings-strings-differ-by-one-character",
+   "prep-strings-count-words-obtained-after-adding-a-letter"
+  ],
+  "legacyRoom": "strings/group-anagrams",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func groupAnagrams(strs []string) [][]string {\n\tgroups := map[string][]string{}\n\tfor _, s := range strs {\n\t\tcnt := make([]byte, 26)\n\t\tfor i := 0; i < len(s); i++ {\n\t\t\tcnt[s[i]-'a']++\n\t\t}\n\t\tkey := string(cnt)\n\t\tgroups[key] = append(groups[key], s)\n\t}\n\tout := make([][]string, 0, len(groups))\n\tfor _, v := range groups {\n\t\tout = append(out, v)\n\t}\n\treturn out\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\ndef groupAnagrams(strs: List[str]) -> List[List[str]]:\n    groups = {}\n    for s in strs:\n        b = s.encode(\"utf-8\")\n        cnt = bytearray(26)\n        for i in range(len(b)):\n            idx = b[i] - ord(\"a\")\n            cnt[idx] = (cnt[idx] + 1) & 0xFF\n        key = bytes(cnt)\n        groups.setdefault(key, []).append(s)\n    return list(groups.values())"
+  }
+ },
+ {
+  "id": "prep-strings-group-shifted-strings",
+  "title": "Group Shifted Strings",
+  "difficulty": "Medium",
+  "course": "Strings",
+  "topic": "Strings",
+  "tags": [
+   "string",
+   "hash-map"
+  ],
+  "pattern": "Hash Map (diff key)",
+  "summary": "Normalize every string by its modulo-26 differences between adjacent letters; equal difference signatures belong to the same shift group.",
+  "brief": {
+   "statements": [
+    "Given an array of non-empty lowercase words strings, group the words that are shifts of one another (every letter moved forward by the same number of steps, with z wrapping around to a) and return the groups in any order.",
+    "Normalize every string by its modulo-26 differences between adjacent letters; equal difference signatures belong to the same shift group."
+   ],
+   "recipe": "key=(s[i]-s[i-1]+26)%26 for i>=1; map key->list",
+   "equation": "key = (s[i] - s[i - 1] + 26) % 26"
+  },
+  "timeComplexity": "O(n·L)",
+  "spaceComplexity": "O(n·L)",
+  "echoes": [
+   "guard-empty"
+  ],
+  "similar": [
+   "prep-strings-group-anagrams",
+   "prep-strings-find-repeated-substrings-size-k",
+   "prep-strings-is-anagram",
+   "prep-strings-strings-differ-by-one-character",
+   "prep-strings-is-isomorphic"
+  ],
+  "legacyRoom": "strings/group-shifted-strings",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func groupStrings(strings []string) [][]string {\n\tgroups := map[string][]string{}\n\tfor _, s := range strings {\n\t\tkey := getKey(s)\n\t\tgroups[key] = append(groups[key], s)\n\t}\n\tres := make([][]string, 0, len(groups))\n\tfor _, g := range groups {\n\t\tres = append(res, g)\n\t}\n\treturn res\n}\n\nfunc getKey(s string) string {\n\tkey := make([]byte, len(s)-1)\n\tfor i := 1; i < len(s); i++ {\n\t\tkey[i-1] = byte((int(s[i]) - int(s[i-1]) + 26) % 26)\n\t}\n\treturn string(key)\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def group_strings(strings: list[str]) -> list[list[str]]:\n    groups: dict[tuple[int, ...], list[str]] = {}\n    for text in strings:\n        key = tuple(\n            (ord(text[index]) - ord(text[index - 1])) % 26 for index in range(1, len(text))\n        )\n        groups.setdefault(key, []).append(text)\n    return list(groups.values())"
+  }
+ },
+ {
+  "id": "prep-strings-is-anagram",
+  "title": "Is anagram",
+  "difficulty": "Easy",
+  "course": "Strings",
+  "topic": "Strings",
+  "tags": [
+   "string"
+  ],
+  "pattern": "Frequency count",
+  "summary": "Same letter tally; ++ for s, -- for t cancels to zero",
+  "brief": {
+   "statements": [
+    "Given two strings s and t of lowercase English letters, return true if t is an anagram of s (it uses exactly the same letters, each the same number of times) and false otherwise.",
+    "Same letter tally; ++ for s, -- for t cancels to zero."
+   ],
+   "recipe": "len match; ++s[i] --t[i]; all counts zero",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "sort-call",
+   "hashmap-count"
+  ],
+  "similar": [
+   "prep-strings-is-isomorphic",
+   "prep-strings-ransom-note",
+   "prep-strings-group-anagrams",
+   "prep-strings-find-first-unique-character",
+   "prep-strings-find-all-subset-words"
+  ],
+  "legacyRoom": "strings/is-anagram",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func isAnagram(s, t string) bool {\n\tif len(s) != len(t) {\n\t\treturn false\n\t}\n\tcnt := map[byte]int{}\n\tfor i := 0; i < len(s); i++ {\n\t\tcnt[s[i]]++\n\t\tcnt[t[i]]--\n\t}\n\tfor _, v := range cnt {\n\t\tif v != 0 {\n\t\t\treturn false\n\t\t}\n\t}\n\treturn true\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def is_anagram(s: str, t: str) -> bool:\n    sb = s.encode('utf-8')\n    tb = t.encode('utf-8')\n    if len(sb) != len(tb):\n        return False\n    cnt = {}\n    for i in range(len(sb)):\n        cnt[sb[i]] = cnt.get(sb[i], 0) + 1\n        cnt[tb[i]] = cnt.get(tb[i], 0) - 1\n    for v in cnt.values():\n        if v != 0:\n            return False\n    return True"
+  }
+ },
+ {
+  "id": "prep-strings-is-isomorphic",
+  "title": "Is isomorphic",
+  "difficulty": "Medium",
+  "course": "Strings",
+  "topic": "Strings",
+  "tags": [
+   "string"
+  ],
+  "pattern": "Bijection map",
+  "summary": "Two-way letter mapping s<->t must never contradict",
+  "brief": {
+   "statements": [
+    "Given two strings s and t of the same length, return true if the characters of s can be replaced to produce t, with every occurrence of a character replaced by the same character and no two characters replaced by the same one (a character may map to itself), and false otherwise.",
+    "Two-way letter mapping s<->t must never contradict."
+   ],
+   "recipe": "m1[a]==b and m2[b]==a else conflict",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "echoes": [],
+  "similar": [
+   "prep-strings-is-anagram",
+   "prep-strings-ransom-note",
+   "prep-strings-find-all-subset-words",
+   "prep-strings-find-first-unique-character",
+   "prep-strings-longest-substring-with-unique"
+  ],
+  "legacyRoom": "strings/is-isomorphic",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func isIsomorphic(s, t string) bool {\n\tif len(s) != len(t) {\n\t\treturn false\n\t}\n\tm1, m2 := map[byte]byte{}, map[byte]byte{}\n\tfor i := 0; i < len(s); i++ {\n\t\ta, b := s[i], t[i]\n\t\tif v, ok := m1[a]; ok && v != b {\n\t\t\treturn false\n\t\t}\n\t\tif v, ok := m2[b]; ok && v != a {\n\t\t\treturn false\n\t\t}\n\t\tm1[a] = b\n\t\tm2[b] = a\n\t}\n\treturn true\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def is_isomorphic(s: str, t: str) -> bool:\n    sb = s.encode('utf-8')\n    tb = t.encode('utf-8')\n    if len(sb) != len(tb):\n        return False\n    m1: dict[int, int] = {}\n    m2: dict[int, int] = {}\n    for i in range(len(sb)):\n        a, b = sb[i], tb[i]\n        if a in m1 and m1[a] != b:\n            return False\n        if b in m2 and m2[b] != a:\n            return False\n        m1[a] = b\n        m2[b] = a\n    return True"
+  }
+ },
+ {
+  "id": "prep-strings-longest-common-prefix",
+  "title": "Longest common prefix",
+  "difficulty": "Medium",
+  "course": "Strings",
+  "topic": "Strings",
+  "tags": [
+   "string"
+  ],
+  "pattern": "Vertical scan",
+  "summary": "Compare column by column across all words",
+  "brief": {
+   "statements": [
+    "Given an array of strings strs, return the longest string that is a prefix of every string in strs, or the empty string if they share no common prefix.",
+    "Compare column by column across all words."
+   ],
+   "recipe": "for i in word0: any mismatch/short -> return word0[:i]",
+   "equation": null
+  },
+  "timeComplexity": "O(n*m)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "guard-empty",
+   "running-best"
+  ],
+  "similar": [
+   "prep-strings-longest-palindromic-substring",
+   "prep-strings-is-anagram",
+   "prep-strings-is-isomorphic"
+  ],
+  "legacyRoom": "strings/longest-common-prefix",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func longestCommonPrefix(strs []string) string {\n\tif len(strs) == 0 {\n\t\treturn \"\"\n\t}\n\tfor i := 0; i < len(strs[0]); i++ {\n\t\tc := strs[0][i]\n\t\tfor j := 1; j < len(strs); j++ {\n\t\t\tif i >= len(strs[j]) || strs[j][i] != c {\n\t\t\t\treturn strs[0][:i]\n\t\t\t}\n\t\t}\n\t}\n\treturn strs[0]\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def longest_common_prefix(strs: list[str]) -> str:\n    if len(strs) == 0:\n        return \"\"\n    first = strs[0]\n    for i in range(len(first)):\n        c = first[i]\n        for j in range(1, len(strs)):\n            if i >= len(strs[j]) or strs[j][i] != c:\n                return first[:i]\n    return first"
+  }
+ },
+ {
+  "id": "prep-strings-longest-happy-string",
+  "title": "Longest Happy String",
+  "difficulty": "Medium",
+  "course": "Strings",
+  "topic": "Strings",
+  "tags": [
+   "string",
+   "greedy"
+  ],
+  "pattern": "Greedy (pick highest count)",
+  "summary": "Repeatedly choose the most abundant remaining letter that would not create three equal consecutive characters.",
+  "brief": {
+   "statements": [
+    "Given three non-negative integers a, b and c, return the longest string made of the letters 'a', 'b' and 'c' that uses at most a 'a's, b 'b's and c 'c's and never has three equal letters in a row; if several strings are longest, return any one of them.",
+    "Repeatedly choose the most abundant remaining letter that would not create three equal consecutive characters."
+   ],
+   "recipe": "re-sort the three piles every round; take the highest-count letter unless the tail already holds two of it, else the next one",
+   "equation": null
+  },
+  "timeComplexity": "O(a+b+c)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "guard-empty",
+   "dequeue",
+   "enqueue",
+   "sort-call",
+   "swap"
+  ],
+  "similar": [
+   "prep-strings-minimum-time-difference"
+  ],
+  "legacyRoom": "strings/longest-happy-string",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "import \"sort\"\n\nfunc longestDiverseString(a int, b int, c int) string {\n\ttype pair struct {\n\t\tcnt int\n\t\tch  byte\n\t}\n\tvar res []byte\n\tcounts := []pair{{a, 'a'}, {b, 'b'}, {c, 'c'}}\n\tfor {\n\t\tsort.Slice(counts, func(i, j int) bool { return counts[i].cnt > counts[j].cnt })\n\t\tpick := -1\n\t\tfor i := range counts {\n\t\t\tif counts[i].cnt == 0 {\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\tn := len(res)\n\t\t\tif n >= 2 && res[n-1] == counts[i].ch && res[n-2] == counts[i].ch {\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\tpick = i\n\t\t\tbreak\n\t\t}\n\t\tif pick == -1 {\n\t\t\tbreak\n\t\t}\n\t\tres = append(res, counts[pick].ch)\n\t\tcounts[pick].cnt--\n\t}\n\treturn string(res)\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def longestDiverseString(a: int, b: int, c: int) -> str:\n    res = bytearray()\n    counts = [[a, ord('a')], [b, ord('b')], [c, ord('c')]]\n    while True:\n        counts.sort(key=lambda p: p[0], reverse=True)\n        pick = -1\n        for i in range(len(counts)):\n            if counts[i][0] == 0:\n                continue\n            n = len(res)\n            if n >= 2 and res[n - 1] == counts[i][1] and res[n - 2] == counts[i][1]:\n                continue\n            pick = i\n            break\n        if pick == -1:\n            break\n        res.append(counts[pick][1])\n        counts[pick][0] -= 1\n    return res.decode('latin-1')"
+  }
+ }
+]

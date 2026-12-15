@@ -1,0 +1,80 @@
+{
+  "$schema": "../signature.schema.json",
+  "schemaVersion": 1,
+  "patternId": "pattern-sliding-window",
+  "displayName": "Sliding Window",
+  "scope": "course",
+  "source": {
+    "collection": "pattern-memory-scenes",
+    "memorySceneId": "sliding-window",
+    "palace": "algorithms-house",
+    "semanticCue": "a fixed frame moves forward"
+  },
+  "sceneAssetIds": [
+    "sliding-window"
+  ],
+  "signature": {
+    "tempo": {
+      "bpm": 112,
+      "unit": "quarter"
+    },
+    "meter": "4/4",
+    "bars": 4,
+    "tonality": {
+      "tonic": "E",
+      "mode": "mixolydian"
+    },
+    "motif": {
+      "notation": "scale-degree",
+      "degrees": [
+        "1",
+        "2",
+        "3",
+        "5",
+        "2",
+        "3",
+        "5",
+        "6"
+      ],
+      "durations": [
+        "q",
+        "s",
+        "s",
+        "e",
+        "e",
+        "e",
+        "e",
+        "e"
+      ]
+    },
+    "leadTimbre": "glass mallet and soft shaker",
+    "arrangement": "A glass mallet carries the melody over a soft shaker, a restrained bass pulse, and one quiet warm pad, with no more than four layers.",
+    "semanticMapping": "same four-note frame shifts forward; bar 3 expands then contracts"
+  },
+  "generation": {
+    "promptFile": "prompt.md",
+    "negativePrompt": "No vocals, speech, lyrics, named artists, song or franchise imitation, recognizable existing melody, copyrighted samples, harsh retro-game beeps, alarms, trailer drums, cinematic risers, sudden impacts, dense ambience, long reverb, tempo drift, key change, fade-in, fade-out, silence pad, or audible loop seam."
+  },
+  "render": {
+    "seamlessLoop": true,
+    "sampleRateHz": 48000,
+    "bitDepth": 24,
+    "integratedLufs": -18,
+    "truePeakDbtp": -1,
+    "formats": [
+      "wav",
+      "ogg",
+      "mp3"
+    ],
+    "reservedFiles": {
+      "motifMidi": "motif.mid",
+      "master": "loop-master.wav",
+      "web": "loop.ogg",
+      "fallback": "loop.mp3"
+    }
+  },
+  "bindings": {
+    "problemIds": []
+  },
+  "status": "designed"
+}

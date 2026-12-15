@@ -1,0 +1,62 @@
+{
+  "id": "prep-arrays-task-scheduler",
+  "setting": "key-cabinet",
+  "kit": "chalk-pair",
+  "settingLine": "Walkable Victorian entry hall with a modest free-standing open-lattice key cabinet at mid-left, a chest-high slate-topped table beside it, and a green floor route through an open arch into a distinct far indoor hall.",
+  "anchor": {
+    "owner": null,
+    "beacon": "chalk-pair",
+    "performer": "ben",
+    "action": "Ben raises one chalk stub above a chest-high slate-topped table. On the slate, one bold chalk arrow transforms six small task tiles [A,A,A,B,B,B] into one eight-slot physical schedule strip [A,B,empty,A,B,empty,A,B]; the strip lifts at one edge like a thin comb without duplicating its tiles.",
+    "face": "wide-eyed surprise, round mouth, brows high, chalk held above the table and pink donut in his other hand"
+  },
+  "support": [],
+  "cast": [
+    "ben"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "Learn Example 1: six task tiles [A,A,A,B,B,B], cooldown n=2 on a small token fixed to the table front, and exactly eight equal schedule slots [A,B,empty,A,B,empty,A,B]. The cabinet has two anonymous numeric task-type keys 1 and 2, each with three identical pale-cream tags on one hook, so maxF=3 and countMax=2. Frame=(3-1)*(2+1)+2=8; answer=max(6,8)=8 intervals, including exactly two idle intervals. The cabinet keys are counters, not extra tasks.",
+  "modifiers": [
+    {
+      "name": "frequency counting",
+      "where": "frequency counting on exactly two occupied cabinet hooks: three identical pale-cream numeral-1 tags on one, three identical pale-cream numeral-2 tags on the other; both stacks bow equally, with no color coding or loose tags"
+    }
+  ],
+  "props": [
+    {
+      "id": "map-bare-tag-vs-keyed-tag",
+      "where": "COUNTER state on exactly two occupied hooks of the open lattice: one three-deep stack of numeric key 1 and one three-deep stack of numeric key 2; the ties themselves carry maxF=3 and countMax=2"
+    }
+  ],
+  "turn": "hottest tasks set the frame",
+  "oddity": "Ben’s single chalk arrow makes the completed eight-slot schedule strip peel a few inches off the slate as one thin comb, still attached at its left edge, with its two idle gaps visibly empty and no extra task tiles",
+  "tone": {
+    "register": "hushed wonder",
+    "intensity": "theatrical",
+    "light": "one warm entry-hall lantern key light on the table and Ben, with dim practical spill into the far hall; the chalk and cabinet do not glow",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "one near-left flank boarded door stands ajar with tiny Destiny behind its leaf; a dim seven-slot rack inside squeezes the final A and B into one terminal slot, the wrong result of counting only one of two tied maximum-frequency tasks",
+  "probe": {
+    "room": "walkable Victorian hall with an open numeric counter cabinet and a chest-high slate table",
+    "who": "Ben raises chalk over six input task tiles becoming one eight-slot schedule strip while tied three-deep counter stacks stand beside him",
+    "impossible": "the complete eight-slot strip peels up as one physical comb while its two idle gaps stay empty",
+    "means": "count frequencies, set maxF=3 and countMax=2, compute frame=(3-1)*(2+1)+2=8, then answer=max(6,8)=8; exactly two slots are idle"
+  },
+  "images": [
+    {
+      "role": "parent",
+      "roomId": "problem",
+      "sourcePath": "art/rooms/problems/key-cabinet/chalk-pair/prep-arrays-task-scheduler/variants/room-audit-scene-texture-v1.png",
+      "sha256": "8d6f75e7522df4d424d720f486927c21346cc4d04a1c3c0072891ad99da15dc0",
+      "bytes": 2114683,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/arrays/task-scheduler.c720943bca3b.webp",
+      "optimizedSha256": "c720943bca3b7b00d8a3dfff3cf2a11b056854a4c99c4cc5b1d3d2d36a532db1"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "id": "prep-math-convert-string-to-integer",
+  "setting": "compositor-bench",
+  "kit": "buffer",
+  "settingLine": "A telegraph workshop bench holds one input tile rail and a separate signed-result board.",
+  "anchor": {
+    "owner": "buffer",
+    "beacon": null,
+    "performer": null,
+    "action": "A buffer tortoise points along three blank cells and the -042 digits toward the -42 result board.",
+    "face": "Unbothered serenity: half-lidded eyes, tiny smile, hands laying the next digit tile at the vessel's brim."
+  },
+  "support": [],
+  "cast": [
+    "link"
+  ],
+  "witness": {
+    "human": "link",
+    "doing": "one pace in on the side wall beside the vessel, one hand raised toward the brim, chains at his belt",
+    "face": "Wince: brows up and drawn, teeth bared, shoulders hunched, one hand raised, body turned to the digits stopped in air."
+  },
+  "null_marker": null,
+  "data": "Input tiles are blank, blank, blank, -, 0, 4, 2; the output board reads -42.",
+  "modifiers": [
+    {
+      "name": "running total",
+      "where": "the graduated brass vessel at the rail's end, its level stepping up with each digit tile laid"
+    }
+  ],
+  "props": [],
+  "turn": "stop one digit before overflowing",
+  "oddity": "The vessel's brim rises to meet every digit Buffer lays, and the digits that would have spilled hang stopped in the air above it.",
+  "tone": {
+    "register": "comic chaos",
+    "intensity": "theatrical",
+    "light": "Hard flat overhead light, wire shadows striping the rail; the air jumping around the stopped digits.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "Multiply first and check afterwards — by the time the value is wrong the evidence is gone.",
+  "probe": {
+    "room": "the telegraph workshop bench with one input rail",
+    "who": "a tortoise laying digit tiles at the vessel's brim",
+    "impossible": "three empty tiles and a leading zero disappearing from the value while the sign survives",
+    "means": "skip blanks, read one sign, then per digit test the limit before multiplying: result greater than (max - digit) / 10 means clamp"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/compositor-bench/buffer/prep-math-convert-string-to-integer/variants/room-extended.png",
+      "sha256": "74b527f5a88fe1fb464fa310534b2448c5c3a83f90167f487ce4698201f922c2",
+      "bytes": 2741589,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/math/string-to-integer/extended.8ce5068da010.webp",
+      "optimizedSha256": "8ce5068da010e3f637cefdca1709db3a961847ea2fc4517b7efcf3c7f772694f"
+    }
+  ]
+}

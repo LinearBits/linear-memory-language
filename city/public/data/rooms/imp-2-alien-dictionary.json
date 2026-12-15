@@ -1,0 +1,60 @@
+{
+  "id": "imp-2-alien-dictionary",
+  "setting": "bike-stand",
+  "kit": "gigabyte",
+  "settingLine": "A deep arched bicycle workshop has five cedar word rails, a dependency board, and a clamped assembly stand.",
+  "anchor": {
+    "owner": "gigabyte",
+    "beacon": null,
+    "performer": null,
+    "action": "The largest Gigabyte lifts only the free w wheel; two smaller echoes have inspected the words and strung the prerequisites.",
+    "face": "Focused relief as the first ground-level part finally rises toward the clamped bicycle."
+  },
+  "support": [],
+  "cast": [],
+  "witness": null,
+  "null_marker": null,
+  "data": "wrt,wrf,er,ett,rftt → wertf.",
+  "modifiers": [],
+  "props": [],
+  "turn": "Find the first mismatch; mount only free parts.",
+  "oddity": "The w wheel lifts while e, r, t and f remain clipped to the floor; its w-to-e string slackens and opens e’s clip.",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "medium",
+    "light": "Warm lamps recede through three arched workshop bays; only the released wheel catches a bright brass glint.",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(C)"
+  },
+  "trap": "Read the alphabet off the letters' positions in the words instead of the first mismatched pair.",
+  "probe": {
+    "room": "the deep bicycle workshop with five sorted cedar word rails",
+    "who": "three size-graded echoes of the same Gigabyte, from word comparison through graph construction to the free-wheel lift",
+    "impossible": "the w wheel rises alone while its outgoing string slackens and the next part becomes free",
+    "means": "compare adjacent words at their first mismatch, add one directed edge, then queue zero-indegree letters and release each successor when its incoming count reaches zero."
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-visual-cue",
+      "sourcePath": "art/rooms/problems/bike-stand/gigabyte/imp-2-alien-dictionary/variants/room-human-inference-v2-2026-10-26.png",
+      "sha256": "a08ae045ad0ec71bb923bf4689ccf91c803821c0d968ffcdbc568ce1be81437a",
+      "bytes": 2469925,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/graphs/imp-2-alien-dictionary/visual-cue.e5ffe9f6edfe.webp",
+      "optimizedSha256": "e5ffe9f6edfe350ed91ba7337c59d72b3b8779d0f57b3e46fe19cadc92919b22"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/bike-stand/gigabyte/imp-2-alien-dictionary/variants/room-extended.png",
+      "sha256": "b349a034c9f59bd0b98769e7997a8ed998aff0fb892b8d79d04e8d68af625ebe",
+      "bytes": 2804940,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/graphs/imp-2-alien-dictionary/extended.0a6ba8f37a06.webp",
+      "optimizedSha256": "0a6ba8f37a06bd6c38b942f46ff4aceba805a2af36df68380ac6cb41ae4b21a3"
+    }
+  ]
+}

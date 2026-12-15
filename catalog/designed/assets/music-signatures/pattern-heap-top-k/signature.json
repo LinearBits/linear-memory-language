@@ -1,0 +1,58 @@
+{
+  "$schema": "../signature.schema.json",
+  "schemaVersion": 1,
+  "patternId": "pattern-heap-top-k",
+  "displayName": "Top K",
+  "scope": "course",
+  "source": {
+    "collection": "pattern-memory-scenes",
+    "memorySceneId": "top-k",
+    "palace": "algorithms-house",
+    "semanticCue": "a ranked shelf retains only the best K candidates"
+  },
+  "sceneAssetIds": [
+    "shelf-rank"
+  ],
+  "signature": {
+    "tempo": {
+      "bpm": 124,
+      "unit": "quarter"
+    },
+    "meter": "4/4",
+    "bars": 4,
+    "tonality": {
+      "tonic": "C",
+      "mode": "dorian"
+    },
+    "motif": {
+      "notation": "scale-degree",
+      "degrees": ["1", "5", "3", "7", "2", "6", "4", "8"],
+      "durations": ["s", "s", "e", "e", "q", "s", "s", "q"]
+    },
+    "leadTimbre": "muted marimba and small trophy bell",
+    "arrangement": "Bar 1 states the hook, bar 2 repeats it, bar 3 applies the semantic variation, and bar 4 resolves to the tonic for a seamless return to bar 1; keep the melody foregrounded with no more than four sparse layers.",
+    "semanticMapping": "candidate stream continues while only retained high notes get bell accents"
+  },
+  "generation": {
+    "promptFile": "prompt.md",
+    "negativePrompt": "No vocals, speech, lyrics, named artists, song or franchise imitation, recognizable existing melody, copyrighted samples, harsh retro-game beeps, alarms, trailer drums, cinematic risers, sudden impacts, dense ambience, long reverb, tempo drift, key change, fade-in, fade-out, silence pad, or audible loop seam."
+  },
+  "render": {
+    "seamlessLoop": true,
+    "sampleRateHz": 48000,
+    "bitDepth": 24,
+    "integratedLufs": -18,
+    "truePeakDbtp": -1,
+    "formats": ["wav", "ogg", "mp3"],
+    "reservedFiles": {
+      "motifMidi": "motif.mid",
+      "master": "loop-master.wav",
+      "web": "loop.ogg",
+      "fallback": "loop.mp3"
+    }
+  },
+  "bindings": {
+    "problemIds": []
+  },
+  "status": "designed"
+}

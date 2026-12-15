@@ -1,0 +1,505 @@
+# Problem rooms — index (381 rooms, grammar v2.2)
+
+Nested by **setting (room) → anchor kit (owner or beacon) → problem**. Rooms in one kit share the same setting asset, the same anchor asset and most props — render them as one family.
+
+## The bike assembly stand — `bike-stand`
+- **badger** (owner BADGER) — 1 room
+  - [Topological sort (DFS post-order)](./bike-stand/badger/topological-sort/prompt.md) · Medium
+- **gigabyte** (owner GIGABYTE) — 3 rooms
+  - [Course Schedule](./bike-stand/gigabyte/course-schedule/prompt.md) · Medium
+  - [Find All Possible Recipes from Given Supplies](./bike-stand/gigabyte/imp-15-find-all-possible-recipes-from-given-supplies/prompt.md) · Medium
+  - [Alien Dictionary](./bike-stand/gigabyte/imp-2-alien-dictionary/prompt.md) · Hard
+
+## Chain workshop — `chain-workshop`
+- **badger** (owner BADGER) — 1 room
+  - [Flatten doubly linked list](./chain-workshop/badger/prep-linked-lists-flatten-doubly-linked-list/prompt.md) · Medium
+- **gear-nest** (beacon `gear-nest`) — 1 room
+  - [Print from end](./chain-workshop/gear-nest/prep-linked-lists-print-from-end/prompt.md) · Easy
+- **magnifying-glass** (beacon `magnifying-glass`) — 1 room
+  - [Find node](./chain-workshop/magnifying-glass/prep-linked-lists-find-node/prompt.md) · Easy
+- **minions** (beacon `minions`) — 3 rooms
+  - [Merge K sorted lists](./chain-workshop/minions/prep-linked-lists-merge-k-sorted-lists/prompt.md) · Medium
+  - [Sort linked list](./chain-workshop/minions/prep-linked-lists-sort-linked-list/prompt.md) · Medium
+  - [Convert sorted linked list to BST](./chain-workshop/minions/prep-trees-convert-sorted-linked-list-to-bst/prompt.md) · Medium
+- **re-link** (beacon `re-link`) — 11 rooms
+  - [Add two numbers](./chain-workshop/re-link/prep-linked-lists-add-two-numbers/prompt.md) · Easy
+  - [Copy List with Random Pointer](./chain-workshop/re-link/prep-linked-lists-copy-list-with-random-pointer/prompt.md) · Medium
+  - [Delete every Kth node in DLL](./chain-workshop/re-link/prep-linked-lists-delete-every-kth-node-in-dll/prompt.md) · Medium
+  - [Delete node](./chain-workshop/re-link/prep-linked-lists-delete-node/prompt.md) · Easy
+  - [Insert into a Sorted Circular Linked List](./chain-workshop/re-link/prep-linked-lists-insert-into-a-sorted-circular-linked-list/prompt.md) · Medium
+  - [Last men standing](./chain-workshop/re-link/prep-linked-lists-last-men-standing/prompt.md) · Medium
+  - [Merge two sorted lists](./chain-workshop/re-link/prep-linked-lists-merge-two-sorted-lists/prompt.md) · Medium
+  - [Reverse linked list](./chain-workshop/re-link/prep-linked-lists-reverse-linked-list/prompt.md) · Easy
+  - [Reverse Nodes in k-Group](./chain-workshop/re-link/prep-linked-lists-reverse-nodes-in-k-group/prompt.md) · Medium
+  - [Convert binary tree to doubly](./chain-workshop/re-link/prep-trees-convert-binary-tree-to-doubly/prompt.md) · Medium
+  - [Reverse linked list](./chain-workshop/re-link/reverse-linked-list/prompt.md) · Easy
+- **two-walkers** (beacon `two-walkers`) — 2 rooms
+  - [Linked list cycle](./chain-workshop/two-walkers/linked-list-cycle/prompt.md) · Easy
+  - [Detect loop](./chain-workshop/two-walkers/prep-linked-lists-detect-loop/prompt.md) · Medium
+- **two-windows** (beacon `two-windows`) — 1 room
+  - [Find intersection of two lists](./chain-workshop/two-windows/prep-linked-lists-find-intersection-of-two-lists/prompt.md) · Medium
+
+## Compositor's bench — `compositor-bench`
+- **badger** (owner BADGER) — 5 rooms
+  - [Combination of Subset Strings](./compositor-bench/badger/imp-28-combination-of-subset-strings/prompt.md) · Medium
+  - [Expression Add Operators](./compositor-bench/badger/imp-31-expression-add-operators/prompt.md) · Hard
+  - [Strobogrammatic Number II](./compositor-bench/badger/imp-33-strobogrammatic-number-ii/prompt.md) · Medium
+  - [Generate Parentheses](./compositor-bench/badger/imp-34-generate-parentheses/prompt.md) · Medium
+  - [Permutations (string)](./compositor-bench/badger/imp-43-permutations/prompt.md) · Medium
+- **big-head** (beacon `big-head`) — 7 rooms
+  - [Check if An Original String Exists Given Two Encoded Strings](./compositor-bench/big-head/imp-57-check-if-an-original-string-exists-given-two-enc/prompt.md) · Hard
+  - [Longest Palindromic Subsequence](./compositor-bench/big-head/imp-67-longest-palindromic-subsequence/prompt.md) · Medium
+  - [Distinct Subsequences](./compositor-bench/big-head/imp-76-distinct-subsequences/prompt.md) · Hard
+  - [Regular Expression Matching](./compositor-bench/big-head/imp-82-regular-expression-matching/prompt.md) · Hard
+  - [Valid Palindrome III](./compositor-bench/big-head/imp-85-valid-palindrome-iii/prompt.md) · Hard
+  - [Minimum Insertions to Form a Palindrome](./compositor-bench/big-head/prep-strings-min-insertions-to-form-palin/prompt.md) · Medium
+  - [Word break](./compositor-bench/big-head/prep-strings-word-break/prompt.md) · Medium
+- **buffer** (owner BUFFER) — 31 rooms
+  - [Add binary](./compositor-bench/buffer/prep-math-add-binary/prompt.md) · Medium
+  - [Add two big string numbers](./compositor-bench/buffer/prep-math-add-two-big-string-numbers/prompt.md) · Medium
+  - [Convert string to integer](./compositor-bench/buffer/prep-math-convert-string-to-integer/prompt.md) · Medium
+  - [Is strobogrammatic number](./compositor-bench/buffer/prep-math-is-strobogrammatic-number/prompt.md) · Easy
+  - [Multiply string numbers](./compositor-bench/buffer/prep-math-multiply-string-numbers/prompt.md) · Medium
+  - [Multiply Strings](./compositor-bench/buffer/prep-math-multiply-strings/prompt.md) · Medium
+  - [Minimum Deletions to Make Character Frequencies Unique](./compositor-bench/buffer/prep-sorting-minimum-deletions-to-make-character-frequencies-unique/prompt.md) · Medium
+  - [Decode String](./compositor-bench/buffer/prep-stacks-queues-decode-string/prompt.md) · Medium
+  - [Add Spaces Around Parentheses in a String](./compositor-bench/buffer/prep-streams-io-add-spaces-around-parentheses-in/prompt.md) · Medium
+  - [Check palindrome in stream](./compositor-bench/buffer/prep-streams-io-check-palindrome-in-stream/prompt.md) · Medium
+  - [Count words in file](./compositor-bench/buffer/prep-streams-io-count-words-in-file/prompt.md) · Easy
+  - [Custom Sort String](./compositor-bench/buffer/prep-strings-custom-sort-string/prompt.md) · Easy
+  - [Find and Replace in String](./compositor-bench/buffer/prep-strings-find-and-replace-in-string/prompt.md) · Medium
+  - [Is anagram](./compositor-bench/buffer/prep-strings-is-anagram/prompt.md) · Easy
+  - [Is isomorphic](./compositor-bench/buffer/prep-strings-is-isomorphic/prompt.md) · Medium
+  - [Longest common prefix](./compositor-bench/buffer/prep-strings-longest-common-prefix/prompt.md) · Medium
+  - [Longest palindromic substring](./compositor-bench/buffer/prep-strings-longest-palindromic-substring/prompt.md) · Medium
+  - [Minimum Add to Make Parentheses Valid](./compositor-bench/buffer/prep-strings-minimum-add-to-make-parentheses-valid/prompt.md) · Easy
+  - [Minimum Remove to Make Valid Parentheses](./compositor-bench/buffer/prep-strings-minimum-remove-to-make-valid-parentheses/prompt.md) · Medium
+  - [Number of Steps to Reduce a Number in Binary to One](./compositor-bench/buffer/prep-strings-number-of-steps-to-reduce-a-number-in-binary-representation/prompt.md) · Easy
+  - [Reverse words](./compositor-bench/buffer/prep-strings-reverse-words/prompt.md) · Medium
+  - [Reverse Words in a String](./compositor-bench/buffer/prep-strings-reverse-words-in-a-string/prompt.md) · Easy
+  - [Rotate string](./compositor-bench/buffer/prep-strings-rotate-string/prompt.md) · Medium
+  - [Run length encoding](./compositor-bench/buffer/prep-strings-run-length-encoding/prompt.md) · Medium
+  - [Shortest Way to Form String](./compositor-bench/buffer/prep-strings-shortest-way-to-form-string/prompt.md) · Medium
+  - [Strings Differ by One Character](./compositor-bench/buffer/prep-strings-strings-differ-by-one-character/prompt.md) · Medium
+  - [Swap Adjacent in LR String](./compositor-bench/buffer/prep-strings-swap-adjacent-in-lr-string/prompt.md) · Medium
+  - [Swap even odd](./compositor-bench/buffer/prep-strings-swap-even-odd/prompt.md) · Easy
+  - [Valid Number](./compositor-bench/buffer/prep-strings-valid-number/prompt.md) · Medium
+  - [Longest repeated substring](./compositor-bench/buffer/prep-tries-longest-repeated-substring/prompt.md) · Medium
+  - [Valid palindrome](./compositor-bench/buffer/valid-palindrome-core/prompt.md) · Medium
+- **chalk-pair** (beacon `chalk-pair`) — 3 rooms
+  - [Base 26 encoding](./compositor-bench/chalk-pair/prep-math-base-26-encoding/prompt.md) · Easy
+  - [Fizzbuzz](./compositor-bench/chalk-pair/prep-math-fizzbuzz/prompt.md) · Medium
+  - [Integer to English Words](./compositor-bench/chalk-pair/prep-math-integer-to-english-words/prompt.md) · Medium
+- **family-table** (beacon `family-table`) — 1 room
+  - [Similar String Groups](./compositor-bench/family-table/imp-9-similar-string-groups/prompt.md) · Hard
+- **gigabyte** (owner GIGABYTE) — 2 rooms
+  - [Word Ladder](./compositor-bench/gigabyte/imp-10-word-ladder/prompt.md) · Hard
+  - [Remove Invalid Parentheses](./compositor-bench/gigabyte/imp-3-remove-invalid-parentheses/prompt.md) · Hard
+- **greedy-grab** (beacon `greedy-grab`) — 3 rooms
+  - [Longest Happy String](./compositor-bench/greedy-grab/prep-strings-longest-happy-string/prompt.md) · Medium
+  - [Minimum Time to Make Rope Colorful](./compositor-bench/greedy-grab/prep-strings-minimum-time-to-make-rope-colorful/prompt.md) · Medium
+  - [Text Justification](./compositor-bench/greedy-grab/prep-strings-text-justification/prompt.md) · Hard
+- **rolled-sheet** (beacon `rolled-sheet`) — 2 rooms
+  - [Minimum Deletions to Make String Balanced](./compositor-bench/rolled-sheet/imp-75-minimum-deletions-to-make-string-balanced/prompt.md) · Medium
+  - [Decode Ways](./compositor-bench/rolled-sheet/imp-78-decode-ways/prompt.md) · Medium
+- **sad-return** (beacon `sad-return`) — 1 room
+  - [Restore IP Addresses](./compositor-bench/sad-return/imp-40-restore-ip-addresses/prompt.md) · Medium
+- **sliding-window** (beacon `sliding-window`) — 7 rooms
+  - [Sentence Screen Fitting](./compositor-bench/sliding-window/imp-83-sentence-screen-fitting/prompt.md) · Medium
+  - [Longest substring w/o repeat](./compositor-bench/sliding-window/longest-substring/prompt.md) · Medium
+  - [Minimum window substring](./compositor-bench/sliding-window/minimum-window-substring-core/prompt.md) · Medium
+  - [Find anagram substring indices](./compositor-bench/sliding-window/prep-strings-find-anagram-substring-indices/prompt.md) · Medium
+  - [Find repeated substrings size K](./compositor-bench/sliding-window/prep-strings-find-repeated-substrings-size-k/prompt.md) · Medium
+  - [Longest substring with unique](./compositor-bench/sliding-window/prep-strings-longest-substring-with-unique/prompt.md) · Easy
+  - [Min window substring](./compositor-bench/sliding-window/prep-strings-min-window-substring/prompt.md) · Medium
+- **too-hot-too-cold** (beacon `too-hot-too-cold`) — 1 room
+  - [Find Smallest Letter Greater Than Target](./compositor-bench/too-hot-too-cold/imp-48-find-smallest-letter-greater-than-target/prompt.md) · Easy
+
+## Conveyor — the parcel slot — `conveyor-slot`
+- **magnifying-glass** (beacon `magnifying-glass`) — 2 rooms
+  - [File line iterator](./conveyor-slot/magnifying-glass/file-line-iterator-core/prompt.md) · Easy
+  - [Find moving average in sliding](./conveyor-slot/magnifying-glass/prep-stacks-queues-find-moving-average-in-sliding/prompt.md) · Easy
+
+## Detective case room — `detective-corkboard`
+- **family-table** (beacon `family-table`) — 3 rooms
+  - [The Earliest Moment When Everyone Become Friends](./detective-corkboard/family-table/imp-14-the-earliest-moment-when-everyone-become-friends/prompt.md) · Medium
+  - [Number of Good Paths](./detective-corkboard/family-table/imp-18-number-of-good-paths/prompt.md) · Hard
+  - [Merging Communities](./detective-corkboard/family-table/imp-8-merging-communities/prompt.md) · Medium
+- **magnifying-glass** (beacon `magnifying-glass`) — 2 rooms
+  - [Maximal Network Rank](./detective-corkboard/magnifying-glass/imp-17-maximal-network-rank/prompt.md) · Medium
+  - [Find Degree of Vertex](./detective-corkboard/magnifying-glass/imp-22-find-degree-of-vertex/prompt.md) · Easy
+- **shortest-rope** (beacon `shortest-rope`) — 1 room
+  - [Union-Find · Kruskal MST](./detective-corkboard/shortest-rope/union-find/prompt.md) · Medium
+
+## Gears inside a real functioning machine — `gear-machine`
+- **badger** (owner BADGER) — 1 room
+  - [Generate Binary Strings](./gear-machine/badger/imp-32-generate-binary-strings/prompt.md) · Easy
+- **big-head** (beacon `big-head`) — 1 room
+  - [Sort Integers by The Power Value](./gear-machine/big-head/prep-sorting-sort-integers-by-the-power-value/prompt.md) · Medium
+- **gear-nest** (beacon `gear-nest`) — 2 rooms
+  - [Binary search (recursive)](./gear-machine/gear-nest/binary-search-recursive/prompt.md) · Easy
+  - [Pow(x, n)](./gear-machine/gear-nest/powx-n-core/prompt.md) · Easy
+
+## Hotel booking board — `hotel-booking-board`
+- **big-head** (beacon `big-head`) — 1 room
+  - [Weighted job scheduler](./hotel-booking-board/big-head/prep-intervals-weighted-job-scheduler/prompt.md) · Hard
+- **booking-board** (beacon `booking-board`) — 7 rooms
+  - [Merge intervals](./hotel-booking-board/booking-board/merge-intervals-core/prompt.md) · Medium
+  - [Find year with most population](./hotel-booking-board/booking-board/prep-hash-maps-find-year-with-most-population/prompt.md) · Medium
+  - [Count intervals range](./hotel-booking-board/booking-board/prep-intervals-count-intervals-range/prompt.md) · Medium
+  - [Draw skyline](./hotel-booking-board/booking-board/prep-intervals-draw-skyline/prompt.md) · Hard
+  - [Insert interval](./hotel-booking-board/booking-board/prep-intervals-insert-interval/prompt.md) · Medium
+  - [Meeting Rooms II](./hotel-booking-board/booking-board/prep-intervals-meeting-rooms-ii/prompt.md) · Medium
+  - [Schedule meetings](./hotel-booking-board/booking-board/prep-intervals-schedule-meetings/prompt.md) · Medium
+- **chalk-pair** (beacon `chalk-pair`) — 1 room
+  - [Is overlapped](./hotel-booking-board/chalk-pair/prep-intervals-is-overlapped/prompt.md) · Easy
+- **greedy-grab** (beacon `greedy-grab`) — 1 room
+  - [Interval scheduling (activity selection)](./hotel-booking-board/greedy-grab/interval-scheduling/prompt.md) · Medium
+- **too-hot-too-cold** (beacon `too-hot-too-cold`) — 1 room
+  - [Find Right Interval](./hotel-booking-board/too-hot-too-cold/imp-50-find-right-interval/prompt.md) · Medium
+
+## Entry-hall key cabinet — `key-cabinet`
+- **badger** (owner BADGER) — 2 rooms
+  - [Decode Numbers](./key-cabinet/badger/imp-30-decode-numbers/prompt.md) · Medium
+  - [Cartesian Product of Multiple Arrays](./key-cabinet/badger/imp-42-cartesian-product-of-multiple-arrays/prompt.md) · Medium
+- **big-head** (beacon `big-head`) — 2 rooms
+  - [Longest String Chain](./key-cabinet/big-head/imp-68-longest-string-chain/prompt.md) · Medium
+  - [Deep copy random pointers](./key-cabinet/big-head/prep-linked-lists-deep-copy-random-pointers/prompt.md) · Medium
+- **buffer** (owner BUFFER) — 3 rooms
+  - [Find top K tweet words in last](./key-cabinet/buffer/prep-hash-maps-find-top-k-tweet-words-in-last/prompt.md) · Medium
+  - [Number of Matching Subsequences](./key-cabinet/buffer/prep-strings-number-of-matching-subsequences/prompt.md) · Medium
+  - [Ransom note](./key-cabinet/buffer/prep-strings-ransom-note/prompt.md) · Easy
+- **byte-switches** (beacon `byte-switches`) — 2 rooms
+  - [Cinema Seat Allocation](./key-cabinet/byte-switches/prep-math-cinema-seat-allocation/prompt.md) · Medium
+  - [Count Words Obtained After Adding a Letter](./key-cabinet/byte-switches/prep-strings-count-words-obtained-after-adding-a-letter/prompt.md) · Medium
+- **chalk-pair** (beacon `chalk-pair`) — 3 rooms
+  - [Task scheduler](./key-cabinet/chalk-pair/prep-arrays-task-scheduler/prompt.md) · Medium
+  - [Continuous Subarray Sum](./key-cabinet/chalk-pair/prep-prefix-sum-continuous-subarray-sum/prompt.md) · Medium
+  - [Group Shifted Strings](./key-cabinet/chalk-pair/prep-strings-group-shifted-strings/prompt.md) · Medium
+- **family-table** (beacon `family-table`) — 1 room
+  - [Remove duplicate contacts](./key-cabinet/family-table/prep-hash-maps-remove-duplicate-contacts/prompt.md) · Medium
+- **magnifying-glass** (beacon `magnifying-glass`) — 10 rooms
+  - [Build a frequency table](./key-cabinet/magnifying-glass/frequency-counts-core/prompt.md) · Easy
+  - [Two sum](./key-cabinet/magnifying-glass/prep-arrays-two-sum/prompt.md) · Easy
+  - [Find most popular cost books](./key-cabinet/magnifying-glass/prep-hash-maps-find-most-popular-cost-books/prompt.md) · Easy
+  - [Object as key](./key-cabinet/magnifying-glass/prep-hash-maps-object-as-key/prompt.md) · Easy
+  - [Sort pairs](./key-cabinet/magnifying-glass/prep-hash-maps-sort-pairs/prompt.md) · Medium
+  - [Is square](./key-cabinet/magnifying-glass/prep-intervals-is-square/prompt.md) · Easy
+  - [Find all subset words](./key-cabinet/magnifying-glass/prep-strings-find-all-subset-words/prompt.md) · Medium
+  - [Find first unique character](./key-cabinet/magnifying-glass/prep-strings-find-first-unique-character/prompt.md) · Easy
+  - [Group anagrams](./key-cabinet/magnifying-glass/prep-strings-group-anagrams/prompt.md) · Medium
+  - [Subarray sum equals k](./key-cabinet/magnifying-glass/subarray-sum-k-core/prompt.md) · Easy
+- **shuffled-deck** (beacon `shuffled-deck`) — 1 room
+  - [Random number not in array](./key-cabinet/shuffled-deck/prep-math-random-number-not-in-array/prompt.md) · Medium
+
+## Lantern corridor junction — `lantern-corridors`
+- **lamp-carrier** (beacon `lamp-carrier`) — 1 room
+  - [Find Shortest Path with Dijkstra's](./lantern-corridors/lamp-carrier/dijkstra/prompt.md) · Medium
+
+## Wall of tiny nesting drawers — `nesting-drawers`
+- **badger** (owner BADGER) — 2 rooms
+  - [Clean directories recursively](./nesting-drawers/badger/prep-streams-io-clean-directories-recursively/prompt.md) · Medium
+  - [Find Distinct Palindromic Substrings](./nesting-drawers/badger/prep-tries-find-distinct-palindromic-sub/prompt.md) · Hard
+- **buffer** (owner BUFFER) — 2 rooms
+  - [Sum of Prefix Scores of Strings](./nesting-drawers/buffer/prep-strings-sum-of-prefix-scores-of-strings/prompt.md) · Medium
+  - [Trie (prefix tree)](./nesting-drawers/buffer/trie/prompt.md) · Medium
+- **magnifying-glass** (beacon `magnifying-glass`) — 1 room
+  - [Implement trie methods](./nesting-drawers/magnifying-glass/trie-methods-core/prompt.md) · Medium
+
+## Pantry / locker wall / shoe-cubby wall — `pantry-run`
+- **badger** (owner BADGER) — 8 rooms
+  - [Subset Component](./pantry-run/badger/imp-1-subset-component/prompt.md) · Hard
+  - [Combinations](./pantry-run/badger/imp-27-combinations/prompt.md) · Medium
+  - [Combination Sum II](./pantry-run/badger/imp-29-combination-sum-ii/prompt.md) · Medium
+  - [Letter Combinations of a Phone Number](./pantry-run/badger/imp-36-letter-combinations-of-a-phone-number/prompt.md) · Medium
+  - [Maximum Length of a Concatenated String with Unique Characters](./pantry-run/badger/imp-37-maximum-length-of-a-concatenated-string-with-uni/prompt.md) · Medium
+  - [Permutations](./pantry-run/badger/imp-41-permutations/prompt.md) · Medium
+  - [Maximum AND Sum of Array](./pantry-run/badger/imp-72-maximum-and-sum-of-array/prompt.md) · Hard
+  - [Subsets](./pantry-run/badger/subsets/prompt.md) · Medium
+- **big-head** (beacon `big-head`) — 9 rooms
+  - [Climbing Stairs](./pantry-run/big-head/climbing-stairs/prompt.md) · Easy
+  - [Coin Change](./pantry-run/big-head/imp-59-coin-change/prompt.md) · Medium
+  - [Coin Change II](./pantry-run/big-head/imp-60-coin-change-ii/prompt.md) · Medium
+  - [Filling Bookcase Shelves](./pantry-run/big-head/imp-62-filling-bookcase-shelves/prompt.md) · Medium
+  - [0/1 Knapsack](./pantry-run/big-head/imp-63-0-1-knapsack/prompt.md) · Medium
+  - [Perfect Squares](./pantry-run/big-head/imp-64-perfect-squares/prompt.md) · Medium
+  - [Maximal Rectangle](./pantry-run/big-head/imp-70-maximal-rectangle/prompt.md) · Hard
+  - [Unique Paths](./pantry-run/big-head/imp-77-unique-paths/prompt.md) · Medium
+  - [Word wrap](./pantry-run/big-head/prep-strings-word-wrap/prompt.md) · Hard
+- **buffer** (owner BUFFER) — 1 room
+  - [Minimum Time Difference](./pantry-run/buffer/prep-strings-minimum-time-difference/prompt.md) · Medium
+- **byte-switches** (beacon `byte-switches`) — 10 rooms
+  - [Find duplicate and missing](./pantry-run/byte-switches/prep-arrays-find-duplicate-and-missing/prompt.md) · Medium
+  - [Count set bits in number](./pantry-run/byte-switches/prep-math-count-set-bits-in-number/prompt.md) · Easy
+  - [Find missing number](./pantry-run/byte-switches/prep-math-find-missing-number/prompt.md) · Easy
+  - [Find single number](./pantry-run/byte-switches/prep-math-find-single-number/prompt.md) · Easy
+  - [Hamming distance](./pantry-run/byte-switches/prep-math-hamming-distance/prompt.md) · Easy
+  - [Is binary](./pantry-run/byte-switches/prep-math-is-binary/prompt.md) · Easy
+  - [Is odd number](./pantry-run/byte-switches/prep-math-is-odd-number/prompt.md) · Easy
+  - [Log two](./pantry-run/byte-switches/prep-math-log-two/prompt.md) · Easy
+  - [Power two](./pantry-run/byte-switches/prep-math-power-two/prompt.md) · Easy
+  - [Power X of Y](./pantry-run/byte-switches/prep-math-power-x-of-y/prompt.md) · Easy
+- **chalk-pair** (beacon `chalk-pair`) — 7 rooms
+  - [Missing Number](./pantry-run/chalk-pair/imp-52-missing-number/prompt.md) · Easy
+  - [Factorial number](./pantry-run/chalk-pair/prep-math-factorial-number/prompt.md) · Easy
+  - [Minimum Cost to Set Cooking Time](./pantry-run/chalk-pair/prep-math-minimum-cost-to-set-cooking-time/prompt.md) · Medium
+  - [Minimum Moves to Equal Array Elements](./pantry-run/chalk-pair/prep-math-minimum-moves-to-equal-array-elements/prompt.md) · Easy
+  - [Prime number](./pantry-run/chalk-pair/prep-math-prime-number/prompt.md) · Easy
+  - [Reverse number](./pantry-run/chalk-pair/prep-math-reverse-number/prompt.md) · Easy
+  - [Sum of digits](./pantry-run/chalk-pair/prep-math-sum-of-digits/prompt.md) · Easy
+- **gear-nest** (beacon `gear-nest`) — 1 room
+  - [Kth Largest Element in an Array](./pantry-run/gear-nest/imp-49-kth-largest-element-in-an-array/prompt.md) · Medium
+- **greedy-grab** (beacon `greedy-grab`) — 6 rooms
+  - [Jump game](./pantry-run/greedy-grab/prep-arrays-jump-game/prompt.md) · Medium
+  - [Convert Integer to Roman Numeral](./pantry-run/greedy-grab/prep-math-convert-integer-to-roman-numeral/prompt.md) · Easy
+  - [Maximum Split of Positive Even Integers](./pantry-run/greedy-grab/prep-math-maximum-split-of-positive-even-integers/prompt.md) · Easy
+  - [Maximum Swap](./pantry-run/greedy-grab/prep-math-maximum-swap/prompt.md) · Medium
+  - [Equal Sum Arrays with Minimum Number of Operations](./pantry-run/greedy-grab/prep-sorting-equal-sum-arrays-with-minimum-number-of-operations/prompt.md) · Medium
+  - [Top K Frequent Elements](./pantry-run/greedy-grab/prep-sorting-top-k-frequent-elements/prompt.md) · Medium
+- **height-lineup** (beacon `height-lineup`) — 3 rooms
+  - [Bubble sort](./pantry-run/height-lineup/bubble-sort/prompt.md) · Easy
+  - [Insertion sort](./pantry-run/height-lineup/insertion-sort/prompt.md) · Easy
+  - [Selection sort](./pantry-run/height-lineup/selection-sort/prompt.md) · Easy
+- **long-arms** (beacon `long-arms`) — 15 rooms
+  - [Squares of a Sorted Array](./pantry-run/long-arms/imp-56-squares-of-a-sorted-array/prompt.md) · Easy
+  - [Move all zeros to end](./pantry-run/long-arms/prep-arrays-move-all-zeros-to-end/prompt.md) · Easy
+  - [Next permutation](./pantry-run/long-arms/prep-arrays-next-permutation/prompt.md) · Medium
+  - [Remove duplicates in place](./pantry-run/long-arms/prep-arrays-remove-duplicates-in-place/prompt.md) · Easy
+  - [Reverse array](./pantry-run/long-arms/prep-arrays-reverse-array/prompt.md) · Easy
+  - [Rotate array](./pantry-run/long-arms/prep-arrays-rotate-array/prompt.md) · Easy
+  - [Trap most water](./pantry-run/long-arms/prep-arrays-trap-most-water/prompt.md) · Medium
+  - [Trap rain water](./pantry-run/long-arms/prep-arrays-trap-rain-water/prompt.md) · Hard
+  - [Is palindromic number](./pantry-run/long-arms/prep-math-is-palindromic-number/prompt.md) · Easy
+  - [Next Greater Element III](./pantry-run/long-arms/prep-math-next-greater-element-iii/prompt.md) · Medium
+  - [Min distance of meeting point](./pantry-run/long-arms/prep-matrices-min-distance-of-meeting-point/prompt.md) · Medium
+  - [Trapping Rain Water](./pantry-run/long-arms/prep-stacks-queues-trapping-rain-water/prompt.md) · Medium
+  - [Reverse content of file in place](./pantry-run/long-arms/prep-streams-io-reverse-content-of-file-in-place/prompt.md) · Easy
+  - [3Sum](./pantry-run/long-arms/three-sum-core/prompt.md) · Medium
+  - [Two sum II (sorted)](./pantry-run/long-arms/two-sum-sorted/prompt.md) · Easy
+- **magnifying-glass** (beacon `magnifying-glass`) — 9 rooms
+  - [Department top three salaries](./pantry-run/magnifying-glass/department-salaries-core/prompt.md) · Hard
+  - [Find majority element](./pantry-run/magnifying-glass/prep-arrays-find-majority-element/prompt.md) · Easy
+  - [find K closest to center](./pantry-run/magnifying-glass/prep-hash-maps-find-k-closest-to-center/prompt.md) · Easy
+  - [Find top K frequent elements](./pantry-run/magnifying-glass/prep-hash-maps-find-top-k-frequent-elements/prompt.md) · Medium
+  - [Distance of nearest stores](./pantry-run/magnifying-glass/prep-intervals-distance-of-nearest-stores/prompt.md) · Medium
+  - [Convert decimal to base N](./pantry-run/magnifying-glass/prep-math-convert-decimal-to-base-n/prompt.md) · Easy
+  - [K Closest Points to Origin](./pantry-run/magnifying-glass/prep-math-k-closest-points-to-origin/prompt.md) · Easy
+  - [The Number of Weak Characters in the Game](./pantry-run/magnifying-glass/prep-sorting-the-number-of-weak-characters-in-the-game/prompt.md) · Medium
+  - [Buildings With an Ocean View](./pantry-run/magnifying-glass/prep-stacks-queues-buildings-with-an-ocean-view/prompt.md) · Easy
+- **minions** (beacon `minions`) — 3 rooms
+  - [Different Ways to Add Parentheses](./pantry-run/minions/imp-39-different-ways-to-add-parentheses/prompt.md) · Medium
+  - [Merge sort](./pantry-run/minions/merge-sort/prompt.md) · Medium
+  - [Quick sort](./pantry-run/minions/quick-sort/prompt.md) · Medium
+- **rolled-sheet** (beacon `rolled-sheet`) — 5 rooms
+  - [Student Attendance Record II](./pantry-run/rolled-sheet/imp-84-student-attendance-record-ii/prompt.md) · Hard
+  - [Max product of subarray](./pantry-run/rolled-sheet/prep-arrays-max-product-of-subarray/prompt.md) · Medium
+  - [Max profit selling stocks](./pantry-run/rolled-sheet/prep-arrays-max-profit-selling-stocks/prompt.md) · Easy
+  - [Fibonacci number](./pantry-run/rolled-sheet/prep-math-fibonacci-number/prompt.md) · Easy
+  - [Array Manipulation](./pantry-run/rolled-sheet/prep-prefix-sum-array-manipulation/prompt.md) · Medium
+- **shuffled-deck** (beacon `shuffled-deck`) — 1 room
+  - [Random number](./pantry-run/shuffled-deck/prep-math-random-number/prompt.md) · Easy
+- **sliding-window** (beacon `sliding-window`) — 4 rooms
+  - [Max subarray sum (size k)](./pantry-run/sliding-window/max-subarray-sum-k/prompt.md) · Easy
+  - [Max sum of subarray size K](./pantry-run/sliding-window/prep-arrays-max-sum-of-subarray-size-k/prompt.md) · Easy
+  - [Maximum Number of Visible Points](./pantry-run/sliding-window/prep-math-maximum-number-of-visible-points/prompt.md) · Medium
+  - [Shortest subarray contains all](./pantry-run/sliding-window/prep-strings-shortest-subarray-contains-all/prompt.md) · Medium
+- **taller-arrival** (beacon `taller-arrival`) — 3 rooms
+  - [Max rectangle in histogram](./pantry-run/taller-arrival/prep-arrays-max-rectangle-in-histogram/prompt.md) · Hard
+  - [Max Chunks To Make Sorted II](./pantry-run/taller-arrival/prep-sorting-max-chunks-to-make-sorted-ii/prompt.md) · Hard
+  - [Find max in sliding window](./pantry-run/taller-arrival/prep-stacks-queues-find-max-in-sliding-window/prompt.md) · Medium
+- **too-hot-too-cold** (beacon `too-hot-too-cold`) — 11 rooms
+  - [Binary search](./pantry-run/too-hot-too-cold/binary-search/prompt.md) · Easy
+  - [Search in Rotated Sorted Array](./pantry-run/too-hot-too-cold/imp-46-search-in-rotated-sorted-array/prompt.md) · Medium
+  - [Maximum Length of Ribbon Cut](./pantry-run/too-hot-too-cold/imp-47-maximum-length-of-ribbon-cut/prompt.md) · Medium
+  - [Missing Number in Arithmetic Progression](./pantry-run/too-hot-too-cold/imp-51-missing-number-in-arithmetic-progression/prompt.md) · Easy
+  - [Find First and Last Position of Element in Sorted Array](./pantry-run/too-hot-too-cold/imp-53-find-first-and-last-position-of-element-in-sorte/prompt.md) · Medium
+  - [Find Peak Element](./pantry-run/too-hot-too-cold/imp-54-find-peak-element/prompt.md) · Medium
+  - [Longest Increasing Subsequence](./pantry-run/too-hot-too-cold/imp-66-longest-increasing-subsequence/prompt.md) · Medium
+  - [Partition Array Into Two Arrays to Minimize Sum Difference](./pantry-run/too-hot-too-cold/imp-79-partition-array-into-two-arrays-to-minimize-sum-/prompt.md) · Hard
+  - [Find Kth largest](./pantry-run/too-hot-too-cold/prep-hash-maps-find-kth-largest/prompt.md) · Medium
+  - [Find X to make array sum to K](./pantry-run/too-hot-too-cold/prep-hash-maps-find-x-to-make-array-sum-to-k/prompt.md) · Medium
+  - [Square root](./pantry-run/too-hot-too-cold/prep-math-square-root/prompt.md) · Easy
+- **two-end-vessels** (beacon `two-end-vessels`) — 1 room
+  - [Self exclude product](./pantry-run/two-end-vessels/prep-arrays-self-exclude-product/prompt.md) · Medium
+- **two-walkers** (beacon `two-walkers`) — 1 room
+  - [Find duplicate number](./pantry-run/two-walkers/prep-arrays-find-duplicate-number/prompt.md) · Medium
+- **two-windows** (beacon `two-windows`) — 2 rooms
+  - [Find intersection of two sorted](./pantry-run/two-windows/prep-arrays-find-intersection-of-two-sorted/prompt.md) · Easy
+  - [Merge two sorted arrays](./pantry-run/two-windows/prep-arrays-merge-two-sorted-arrays/prompt.md) · Easy
+
+## Partition maze — `partition-maze`
+- **badger** (owner BADGER) — 12 rooms
+  - [Clone Graph](./partition-maze/badger/imp-0-02-clone-graph/prompt.md) · Medium
+  - [Graph Traversal](./partition-maze/badger/imp-0-04-graph-traversal/prompt.md) · Medium
+  - [Print All Paths from Source to Destination](./partition-maze/badger/imp-0-06-print-all-paths-from-source-to-destination/prompt.md) · Medium
+  - [Robot Room Cleaner](./partition-maze/badger/imp-13-robot-room-cleaner/prompt.md) · Hard
+  - [Detonate the Maximum Bombs](./partition-maze/badger/imp-16-detonate-the-maximum-bombs/prompt.md) · Medium
+  - [Detect Cycle](./partition-maze/badger/imp-23-detect-cycle/prompt.md) · Medium
+  - [Word Search](./partition-maze/badger/imp-44-word-search/prompt.md) · Medium
+  - [Word Search II](./partition-maze/badger/imp-45-word-search-ii/prompt.md) · Hard
+  - [Number of Islands](./partition-maze/badger/number-of-islands/prompt.md) · Medium
+  - [Find path between cells](./partition-maze/badger/prep-matrices-find-path-between-cells/prompt.md) · Hard
+  - [Max region](./partition-maze/badger/prep-matrices-max-region/prompt.md) · Hard
+  - [Word search on board](./partition-maze/badger/prep-matrices-word-search-on-board/prompt.md) · Hard
+- **big-head** (beacon `big-head`) — 2 rooms
+  - [Longest increasing path](./partition-maze/big-head/prep-matrices-longest-increasing-path/prompt.md) · Hard
+  - [Longest Increasing Path in a Matrix](./partition-maze/big-head/prep-matrices-longest-increasing-path-in-a-matrix/prompt.md) · Hard
+- **gigabyte** (owner GIGABYTE) — 7 rooms
+  - [BFS Shortest Reach](./partition-maze/gigabyte/imp-0-01-bfs-shortest-reach/prompt.md) · Medium
+  - [Find Shortest Path with BFS](./partition-maze/gigabyte/imp-0-03-find-shortest-path-with-bfs/prompt.md) · Medium
+  - [Has Path from Source to Destination](./partition-maze/gigabyte/imp-0-05-has-path-from-source-to-destination/prompt.md) · Easy
+  - [Shortest Path in a Grid with Obstacles Elimination](./partition-maze/gigabyte/imp-11-shortest-path-in-a-grid-with-obstacles-eliminati/prompt.md) · Hard
+  - [Shortest Path in Binary Matrix](./partition-maze/gigabyte/imp-12-shortest-path-in-binary-matrix/prompt.md) · Medium
+  - [Race Car](./partition-maze/gigabyte/imp-80-race-car/prompt.md) · Hard
+  - [Is Graph Bipartite?](./partition-maze/gigabyte/is-bipartite/prompt.md) · Medium
+
+## A plain tower of stacked plates or trays — `plate-tower`
+- **buffer** (owner BUFFER) — 8 rooms
+  - [Longest Valid Parentheses](./plate-tower/buffer/imp-69-longest-valid-parentheses/prompt.md) · Hard
+  - [Basic Calculator II](./plate-tower/buffer/prep-math-basic-calculator-ii/prompt.md) · Medium
+  - [Basic Calculator](./plate-tower/buffer/prep-stacks-queues-basic-calculator/prompt.md) · Medium
+  - [Calculate infix](./plate-tower/buffer/prep-stacks-queues-calculate-infix/prompt.md) · Medium
+  - [Infix to postfix](./plate-tower/buffer/prep-stacks-queues-infix-to-postfix/prompt.md) · Medium
+  - [Prefix to postfix](./plate-tower/buffer/prep-stacks-queues-prefix-to-postfix/prompt.md) · Medium
+  - [Simplify Path](./plate-tower/buffer/prep-stacks-queues-simplify-path/prompt.md) · Medium
+  - [Validate parentheses](./plate-tower/buffer/validate-parentheses-core/prompt.md) · Easy
+- **magnifying-glass** (beacon `magnifying-glass`) — 2 rooms
+  - [Calculate postfix](./plate-tower/magnifying-glass/prep-stacks-queues-calculate-postfix/prompt.md) · Medium
+  - [Implement stack with min](./plate-tower/magnifying-glass/prep-stacks-queues-implement-stack-with-min/prompt.md) · Easy
+
+## Stairwell landing — `stairwell-landing`
+- **badger** (owner BADGER) — 35 rooms
+  - [Critical Connections in a Network](./stairwell-landing/badger/imp-25-critical-connections-in-a-network/prompt.md) · Hard
+  - [Nested List Weight Sum](./stairwell-landing/badger/imp-38-nested-list-weight-sum/prompt.md) · Easy
+  - [Binary tree in-order iterator](./stairwell-landing/badger/prep-streams-io-binary-tree-in-order-iterator/prompt.md) · Easy
+  - [Find files size larger than 5M](./stairwell-landing/badger/prep-streams-io-find-files-size-larger-than-5m/prompt.md) · Medium
+  - [Binary Search Tree Iterator](./stairwell-landing/badger/prep-trees-binary-search-tree-iterator/prompt.md) · Easy
+  - [Binary Tree Maximum Path Sum](./stairwell-landing/badger/prep-trees-binary-tree-maximum-path-sum/prompt.md) · Medium
+  - [Binary Tree Right Side View](./stairwell-landing/badger/prep-trees-binary-tree-right-side-view/prompt.md) · Medium
+  - [Binary tree traversal iteratively](./stairwell-landing/badger/prep-trees-binary-tree-traversal-iteratively/prompt.md) · Medium
+  - [Convert Binary Search Tree to Sorted Doubly Linked List](./stairwell-landing/badger/prep-trees-convert-binary-search-tree-to-sorted-doubly-linked-list/prompt.md) · Medium
+  - [Count Good Nodes in Binary Tree](./stairwell-landing/badger/prep-trees-count-good-nodes-in-binary-tree/prompt.md) · Medium
+  - [Find distance of two nodes](./stairwell-landing/badger/prep-trees-find-distance-of-two-nodes/prompt.md) · Medium
+  - [Find Kth largest in BST](./stairwell-landing/badger/prep-trees-find-kth-largest-in-bst/prompt.md) · Medium
+  - [Find Leaves of Binary Tree](./stairwell-landing/badger/prep-trees-find-leaves-of-binary-tree/prompt.md) · Medium
+  - [Flip tree](./stairwell-landing/badger/prep-trees-flip-tree/prompt.md) · Easy
+  - [Get diameter](./stairwell-landing/badger/prep-trees-get-diameter/prompt.md) · Medium
+  - [Get height](./stairwell-landing/badger/prep-trees-get-height/prompt.md) · Easy
+  - [Is balanced](./stairwell-landing/badger/prep-trees-is-balanced/prompt.md) · Medium
+  - [Is BST](./stairwell-landing/badger/prep-trees-is-bst/prompt.md) · Medium
+  - [Is subtree](./stairwell-landing/badger/prep-trees-is-subtree/prompt.md) · Medium
+  - [Is symmetric](./stairwell-landing/badger/prep-trees-is-symmetric/prompt.md) · Easy
+  - [Longest Path With Different Adjacent Characters](./stairwell-landing/badger/prep-trees-longest-path-with-different-adjacent-characters/prompt.md) · Hard
+  - [Lowest Common Ancestor of a Binary Tree](./stairwell-landing/badger/prep-trees-lowest-common-ancestor-of-a-binary-tree/prompt.md) · Medium
+  - [Get diameter](./stairwell-landing/badger/prep-trees-nary-tree-diameter/prompt.md) · Medium
+  - [Get height](./stairwell-landing/badger/prep-trees-nary-tree-height/prompt.md) · Medium
+  - [Find lowest common ancestor](./stairwell-landing/badger/prep-trees-nary-tree-lowest-common-ancestor/prompt.md) · Medium
+  - [Monarchy succession order](./stairwell-landing/badger/prep-trees-nary-tree-monarchy-succession/prompt.md) · Hard
+  - [Nary tree traversal iteratively](./stairwell-landing/badger/prep-trees-nary-tree-traversal-iteratively/prompt.md) · Medium
+  - [Path sum to K](./stairwell-landing/badger/prep-trees-path-sum-to-k/prompt.md) · Medium
+  - [Print all root to leaf paths](./stairwell-landing/badger/prep-trees-print-all-root-to-leaf-paths/prompt.md) · Medium
+  - [Print leaves](./stairwell-landing/badger/prep-trees-print-leaves/prompt.md) · Medium
+  - [Recover Binary Search Tree](./stairwell-landing/badger/prep-trees-recover-binary-search-tree/prompt.md) · Medium
+  - [Serialize and Deserialize Binary Tree](./stairwell-landing/badger/prep-trees-serialize-and-deserialize-binary-tree/prompt.md) · Medium
+  - [Step-By-Step Directions From a Binary Tree Node to Another](./stairwell-landing/badger/prep-trees-step-by-step-directions-from-a-binary-tree-node-to-another/prompt.md) · Medium
+  - [Sum of nodes](./stairwell-landing/badger/prep-trees-sum-of-nodes/prompt.md) · Easy
+  - [Tree traversals](./stairwell-landing/badger/tree-traversals/prompt.md) · Easy
+- **gigabyte** (owner GIGABYTE) — 11 rooms
+  - [Binary Tree Vertical Order Traversal](./stairwell-landing/gigabyte/prep-trees-binary-tree-vertical-order-traversal/prompt.md) · Medium
+  - [Binary Tree Zigzag Level Order Traversal](./stairwell-landing/gigabyte/prep-trees-binary-tree-zigzag-level-order-traversal/prompt.md) · Hard
+  - [Is complete](./stairwell-landing/gigabyte/prep-trees-is-complete/prompt.md) · Medium
+  - [Level order](./stairwell-landing/gigabyte/prep-trees-level-order/prompt.md) · Medium
+  - [Find distance of two nodes](./stairwell-landing/gigabyte/prep-trees-nary-tree-distance-of-two-nodes/prompt.md) · Hard
+  - [Level order](./stairwell-landing/gigabyte/prep-trees-nary-tree-level-order/prompt.md) · Medium
+  - [Populate next pointers to right](./stairwell-landing/gigabyte/prep-trees-populate-next-pointers-to-right/prompt.md) · Medium
+  - [Print side view](./stairwell-landing/gigabyte/prep-trees-print-side-view/prompt.md) · Medium
+  - [Print vertical](./stairwell-landing/gigabyte/prep-trees-print-vertical/prompt.md) · Medium
+  - [Serialize and deserialize](./stairwell-landing/gigabyte/prep-trees-serialize-and-deserialize/prompt.md) · Hard
+  - [Vertical Order Traversal of a Binary Tree](./stairwell-landing/gigabyte/prep-trees-vertical-order-traversal-of-a-binary-tree/prompt.md) · Hard
+- **minions** (beacon `minions`) — 1 room
+  - [Convert sorted array to BST](./stairwell-landing/minions/prep-trees-convert-sorted-array-to-bst/prompt.md) · Medium
+- **split-staircase** (beacon `split-staircase`) — 1 room
+  - [Inorder Successor in BST](./stairwell-landing/split-staircase/prep-trees-inorder-successor-in-bst/prompt.md) · Medium
+- **two-windows** (beacon `two-windows`) — 1 room
+  - [Lowest Common Ancestor of a Binary Tree III](./stairwell-landing/two-windows/prep-trees-lowest-common-ancestor-of-a-binary-tree-iii/prompt.md) · Medium
+
+## Ticket hallway — `ticket-hallway`
+- **taller-arrival** (beacon `taller-arrival`) — 1 room
+  - [Implement queue with max](./ticket-hallway/taller-arrival/prep-stacks-queues-implement-queue-with-max/prompt.md) · Medium
+
+## Tiled floor room — `tiled-floor`
+- **big-head** (beacon `big-head`) — 7 rooms
+  - [Edit Distance](./tiled-floor/big-head/edit-distance/prompt.md) · Medium
+  - [Floyd City of Blinding Lights](./tiled-floor/big-head/imp-4-floyd-city-of-blinding-lights/prompt.md) · Medium
+  - [Longest Common Subsequence](./tiled-floor/big-head/imp-65-longest-common-subsequence/prompt.md) · Medium
+  - [Maximal Square](./tiled-floor/big-head/imp-71-maximal-square/prompt.md) · Medium
+  - [Maximum Number of Points with Cost](./tiled-floor/big-head/imp-73-maximum-number-of-points-with-cost/prompt.md) · Hard
+  - [Minimum Path Sum](./tiled-floor/big-head/imp-74-minimum-path-sum/prompt.md) · Medium
+  - [Longest Line of Consecutive One in Matrix](./tiled-floor/big-head/prep-matrices-longest-line-of-consecutive-one-in-matrix/prompt.md) · Hard
+- **buffer** (owner BUFFER) — 1 room
+  - [Check if Word Can Be Placed In Crossword](./tiled-floor/buffer/prep-matrices-check-if-word-can-be-placed-in-crossword/prompt.md) · Hard
+- **chalk-pair** (beacon `chalk-pair`) — 1 room
+  - [Rotate matrix by 90 degrees](./tiled-floor/chalk-pair/prep-matrices-rotate-matrix-by-90-degrees/prompt.md) · Medium
+- **gigabyte** (owner GIGABYTE) — 1 room
+  - [Shortest Distance from All Buildings](./tiled-floor/gigabyte/imp-0-07-shortest-distance-from-all-buildings/prompt.md) · Hard
+- **long-arms** (beacon `long-arms`) — 2 rooms
+  - [Search a 2D Matrix II](./tiled-floor/long-arms/prep-matrices-search-a-2d-matrix-ii/prompt.md) · Medium
+  - [Search a sorted matrix](./tiled-floor/long-arms/sorted-matrix-search-core/prompt.md) · Easy
+- **magnifying-glass** (beacon `magnifying-glass`) — 2 rooms
+  - [Range Sum Query 2D - Immutable](./tiled-floor/magnifying-glass/imp-81-range-sum-query-2d-immutable/prompt.md) · Medium
+  - [Nearest bikes](./tiled-floor/magnifying-glass/prep-matrices-nearest-bikes/prompt.md) · Hard
+- **sad-return** (beacon `sad-return`) — 1 room
+  - [N-Queens](./tiled-floor/sad-return/n-queens/prompt.md) · Hard
+- **tile-march** (beacon `tile-march`) — 6 rooms
+  - [Leftmost Column with at Least a One](./tiled-floor/tile-march/imp-55-leftmost-column-with-at-least-a-one/prompt.md) · Medium
+  - [Battleships in a Board](./tiled-floor/tile-march/prep-matrices-battleships-in-a-board/prompt.md) · Medium
+  - [Diagonal Traverse](./tiled-floor/tile-march/prep-matrices-diagonal-traverse/prompt.md) · Hard
+  - [Fill rows and columns with 1s](./tiled-floor/tile-march/prep-matrices-fill-rows-and-columns-with-1s/prompt.md) · Hard
+  - [Print matrix in spiral Order](./tiled-floor/tile-march/prep-matrices-print-matrix-in-spiral-order/prompt.md) · Hard
+  - [Spiral Matrix](./tiled-floor/tile-march/prep-matrices-spiral-matrix/prompt.md) · Hard
+- **two-windows** (beacon `two-windows`) — 1 room
+  - [Remove All Ones With Row and Column Flips](./tiled-floor/two-windows/prep-matrices-remove-all-ones-with-row-and-column-flips/prompt.md) · Medium
+
+## Trophy shelf — `trophy-shelf`
+- **shelf-rank** (beacon `shelf-rank`) — 7 rooms
+  - [Heap operations](./trophy-shelf/shelf-rank/heap-operations/prompt.md) · Medium
+  - [Heap sort](./trophy-shelf/shelf-rank/heap-sort/prompt.md) · Medium
+  - [Maximum Score of a Node Sequence](./trophy-shelf/shelf-rank/imp-19-maximum-score-of-a-node-sequence/prompt.md) · Hard
+  - [Swim in Rising Water](./trophy-shelf/shelf-rank/imp-5-swim-in-rising-water/prompt.md) · Hard
+  - [Find Kth largest in stream](./trophy-shelf/shelf-rank/prep-streams-io-find-kth-largest-in-stream/prompt.md) · Hard
+  - [Find median in stream](./trophy-shelf/shelf-rank/prep-streams-io-find-median-in-stream/prompt.md) · Hard
+  - [Merge K sorted streams in one](./trophy-shelf/shelf-rank/prep-streams-io-merge-k-sorted-streams-in-one/prompt.md) · Hard
+
+## Workshop bench — `workshop-bench`
+- **open-machine** (beacon `open-machine`) — 31 rooms
+  - [LRU cache](./workshop-bench/open-machine/lru-cache-core/prompt.md) · Medium
+  - [Amount of New Area Painted Each Day](./workshop-bench/open-machine/prep-design-amount-of-new-area-painted-each-day/prompt.md) · Medium
+  - [Expression Tree / Design an Expression Tree](./workshop-bench/open-machine/prep-design-design-an-expression-tree-with-evaluate-function/prompt.md) · Medium
+  - [Design In-Memory File System](./workshop-bench/open-machine/prep-design-design-in-memory-file-system/prompt.md) · Medium
+  - [Design Parking System](./workshop-bench/open-machine/prep-design-design-parking-system/prompt.md) · Easy
+  - [Design Tic-Tac-Toe](./workshop-bench/open-machine/prep-design-design-tic-tac-toe/prompt.md) · Medium
+  - [Detect Squares](./workshop-bench/open-machine/prep-design-detect-squares/prompt.md) · Medium
+  - [Dictionary and spell](./workshop-bench/open-machine/prep-design-dictionary-and-spell/prompt.md) · Hard
+  - [Dot Product of Two Sparse Vectors](./workshop-bench/open-machine/prep-design-dot-product-of-two-sparse-vectors/prompt.md) · Medium
+  - [Exclusive Time of Functions](./workshop-bench/open-machine/prep-design-exclusive-time-of-functions/prompt.md) · Medium
+  - [Find Median from Data Stream](./workshop-bench/open-machine/prep-design-find-median-from-data-stream/prompt.md) · Easy
+  - [Find Servers That Handled Most Number of Requests](./workshop-bench/open-machine/prep-design-find-servers-that-handled-most-number-of-requests/prompt.md) · Hard
+  - [Guess the Word](./workshop-bench/open-machine/prep-design-guess-the-word/prompt.md) · Medium
+  - [Insert Delete GetRandom O(1)](./workshop-bench/open-machine/prep-design-insert-delete-getrandom-o1/prompt.md) · Easy
+  - [Load balancer](./workshop-bench/open-machine/prep-design-load-balancer/prompt.md) · Medium
+  - [Log analyzer](./workshop-bench/open-machine/prep-design-log-analyzer/prompt.md) · Medium
+  - [Logger Rate Limiter](./workshop-bench/open-machine/prep-design-logger-rate-limiter/prompt.md) · Easy
+  - [Meeting Rooms III](./workshop-bench/open-machine/prep-design-meeting-rooms-iii/prompt.md) · Medium
+  - [My Calendar I](./workshop-bench/open-machine/prep-design-my-calendar-i/prompt.md) · Easy
+  - [Phone directory](./workshop-bench/open-machine/prep-design-phone-directory/prompt.md) · Medium
+  - [Random Pick Index](./workshop-bench/open-machine/prep-design-random-pick-index/prompt.md) · Medium
+  - [Random Pick with Weight](./workshop-bench/open-machine/prep-design-random-pick-with-weight/prompt.md) · Easy
+  - [Range Module](./workshop-bench/open-machine/prep-design-range-module/prompt.md) · Hard
+  - [Read N Characters Given Read4 II - Call Multiple Times](./workshop-bench/open-machine/prep-design-read-n-characters-given-read4-ii-call-multiple-times/prompt.md) · Medium
+  - [RLE Iterator](./workshop-bench/open-machine/prep-design-rle-iterator/prompt.md) · Easy
+  - [Sequentially Ordinal Rank Tracker](./workshop-bench/open-machine/prep-design-sequentially-ordinal-rank-tracker/prompt.md) · Medium
+  - [Snapshot Array](./workshop-bench/open-machine/prep-design-snapshot-array/prompt.md) · Medium
+  - [Stock Price Fluctuation](./workshop-bench/open-machine/prep-design-stock-price-fluctuation/prompt.md) · Medium
+  - [Tiny url](./workshop-bench/open-machine/prep-design-tiny-url/prompt.md) · Medium
+  - [Version control snapshot](./workshop-bench/open-machine/prep-design-version-control-snapshot/prompt.md) · Medium
+  - [Rate limiter iterator](./workshop-bench/open-machine/prep-streams-io-rate-limiter-iterator/prompt.md) · Medium

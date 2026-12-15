@@ -1,0 +1,383 @@
+[
+ {
+  "id": "sorted-matrix-search-core",
+  "title": "Search a sorted matrix",
+  "difficulty": "Easy",
+  "course": "Matrices",
+  "topic": "Foundation",
+  "tags": [
+   "grid"
+  ],
+  "pattern": "Staircase search from top-right",
+  "summary": "Start top-right; go left when too big, down when too small",
+  "brief": {
+   "statements": [
+    "Given an m × n matrix of distinct integers whose rows are sorted ascending left to right and whose columns are sorted ascending top to bottom, and an integer key, return the 0-based [row, column] of the cell holding key, or [-1, -1] if key is not in the matrix.",
+    "Start top-right; go left when too big, down when too small."
+   ],
+   "recipe": "i,j=0,n-1; >key -> j--, else i++",
+   "equation": null
+  },
+  "timeComplexity": "O(m+n)",
+  "spaceComplexity": "O(1)",
+  "echoes": [],
+  "similar": [],
+  "legacyRoom": "matrices/search-a-sorted-matrix",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func searchInSortedMatrix(mat [][]int, key int) [2]int {\n\tif len(mat) == 0 {\n\t\treturn [2]int{-1, -1}\n\t}\n\ti, j := 0, len(mat[0])-1\n\tfor i < len(mat) && j >= 0 {\n\t\tif mat[i][j] == key {\n\t\t\treturn [2]int{i, j}\n\t\t}\n\t\tif mat[i][j] > key {\n\t\t\tj--\n\t\t} else {\n\t\t\ti++\n\t\t}\n\t}\n\treturn [2]int{-1, -1}\n}\n"
+  },
+  "portSolution": null
+ },
+ {
+  "id": "prep-matrices-battleships-in-a-board",
+  "title": "Battleships in a Board",
+  "difficulty": "Medium",
+  "course": "Matrices",
+  "topic": "Matrices",
+  "tags": [
+   "grid"
+  ],
+  "pattern": "Single Pass",
+  "summary": "Scan once and count an X only when no X is directly above or left, so each horizontal or vertical ship contributes exactly one cell.",
+  "brief": {
+   "statements": [
+    "Given an m × n board whose cells are 'X' (ship) or '.' (water), where every battleship is a straight 1 × k or k × 1 line of X cells and no two ships touch horizontally or vertically, return the number of battleships.",
+    "Scan once and count an X only when no X is directly above or left, so each horizontal or vertical ship contributes exactly one cell."
+   ],
+   "recipe": "counts ships by detecting top-left corners",
+   "equation": null
+  },
+  "timeComplexity": "O(m·n)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "guard-empty",
+   "dequeue",
+   "enqueue",
+   "grid-dims",
+   "in-bounds"
+  ],
+  "similar": [
+   "prep-matrices-check-if-word-can-be-placed-in-crossword",
+   "prep-matrices-word-search-on-board",
+   "prep-matrices-nearest-bikes",
+   "prep-matrices-print-matrix-in-spiral-order",
+   "prep-matrices-longest-line-of-consecutive-one-in-matrix"
+  ],
+  "legacyRoom": "matrices/battleships-in-a-board",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func countBattleships(board [][]byte) int {\n\tcnt := 0\n\tfor i := 0; i < len(board); i++ {\n\t\tfor j := 0; j < len(board[0]); j++ {\n\t\t\tif board[i][j] == 'X' && (i == 0 || board[i-1][j] != 'X') && (j == 0 || board[i][j-1] != 'X') {\n\t\t\t\tcnt++\n\t\t\t}\n\t\t}\n\t}\n\treturn cnt\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\ndef countBattleships(board: List[List[str]]) -> int:\n    cnt = 0\n    for i in range(len(board)):\n        for j in range(len(board[0])):\n            if board[i][j] == 'X' and (i == 0 or board[i - 1][j] != 'X') and (j == 0 or board[i][j - 1] != 'X'):\n                cnt += 1\n    return cnt"
+  }
+ },
+ {
+  "id": "prep-matrices-check-if-word-can-be-placed-in-crossword",
+  "title": "Check if Word Can Be Placed In Crossword",
+  "difficulty": "Hard",
+  "course": "Matrices",
+  "topic": "Matrices",
+  "tags": [
+   "grid"
+  ],
+  "pattern": "Segment Extraction + Forward/Backward Match",
+  "summary": "Split every row and column at wall cells; a slot qualifies only when its exact length matches the word forward or backward through blanks and fixed letters.",
+  "brief": {
+   "statements": [
+    "Given an m × n crossword board whose cells are ' ' (empty), '#' (blocked) or a lowercase letter, and a lowercase word, return true if the word can be written left-to-right, right-to-left, top-to-bottom or bottom-to-top so that no letter lands on '#', every letter lands on an empty cell or the same letter, and the cells directly before and after the word are '#' or off the board; otherwise return false.",
+    "Split every row and column at wall cells; a slot qualifies only when its exact length matches the word forward or backward through blanks and fixed letters."
+   ],
+   "recipe": "split rows and columns at walls; accept an exact-length slot when every cell matches the word or its reverse, allowing blanks",
+   "equation": null
+  },
+  "timeComplexity": "O(m·n)",
+  "spaceComplexity": "O(max(m,n))",
+  "echoes": [
+   "guard-empty",
+   "grid-dims",
+   "in-bounds"
+  ],
+  "similar": [
+   "prep-matrices-battleships-in-a-board",
+   "prep-matrices-word-search-on-board",
+   "prep-matrices-print-matrix-in-spiral-order",
+   "prep-matrices-nearest-bikes",
+   "prep-matrices-fill-rows-and-columns-with-1s"
+  ],
+  "legacyRoom": "matrices/check-if-word-can-be-placed-in-crossword",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func placeWordInCrossword(board [][]byte, word string) bool {\n\tm, n, wLen := len(board), len(board[0]), len(word)\n\tmatches := func(seg []byte) bool {\n\t\tif len(seg) != wLen {\n\t\t\treturn false\n\t\t}\n\t\tfwd, bwd := true, true\n\t\tfor i := 0; i < wLen; i++ {\n\t\t\tif seg[i] != ' ' && seg[i] != word[i] {\n\t\t\t\tfwd = false\n\t\t\t}\n\t\t\tif seg[i] != ' ' && seg[i] != word[wLen-1-i] {\n\t\t\t\tbwd = false\n\t\t\t}\n\t\t}\n\t\treturn fwd || bwd\n\t}\n\tfor i := 0; i < m; i++ {\n\t\tvar seg []byte\n\t\tfor j := 0; j <= n; j++ {\n\t\t\tif j < n && board[i][j] != '#' {\n\t\t\t\tseg = append(seg, board[i][j])\n\t\t\t} else {\n\t\t\t\tif matches(seg) {\n\t\t\t\t\treturn true\n\t\t\t\t}\n\t\t\t\tseg = nil\n\t\t\t}\n\t\t}\n\t}\n\tfor j := 0; j < n; j++ {\n\t\tvar seg []byte\n\t\tfor i := 0; i <= m; i++ {\n\t\t\tif i < m && board[i][j] != '#' {\n\t\t\t\tseg = append(seg, board[i][j])\n\t\t\t} else {\n\t\t\t\tif matches(seg) {\n\t\t\t\t\treturn true\n\t\t\t\t}\n\t\t\t\tseg = nil\n\t\t\t}\n\t\t}\n\t}\n\treturn false\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def placeWordInCrossword(board, word):\n    m, n, wLen = len(board), len(board[0]), len(word)\n\n    def matches(seg):\n        if len(seg) != wLen:\n            return False\n        fwd, bwd = True, True\n        for i in range(wLen):\n            if seg[i] != ' ' and seg[i] != word[i]:\n                fwd = False\n            if seg[i] != ' ' and seg[i] != word[wLen - 1 - i]:\n                bwd = False\n        return fwd or bwd\n    for i in range(m):\n        seg = []\n        for j in range(n + 1):\n            if j < n and board[i][j] != '#':\n                seg.append(board[i][j])\n            else:\n                if matches(seg):\n                    return True\n                seg = []\n    for j in range(n):\n        seg = []\n        for i in range(m + 1):\n            if i < m and board[i][j] != '#':\n                seg.append(board[i][j])\n            else:\n                if matches(seg):\n                    return True\n                seg = []\n    return False"
+  }
+ },
+ {
+  "id": "prep-matrices-diagonal-traverse",
+  "title": "Diagonal Traverse",
+  "difficulty": "Hard",
+  "course": "Matrices",
+  "topic": "Matrices",
+  "tags": [
+   "grid",
+   "simulation"
+  ],
+  "pattern": "Simulation",
+  "summary": "Move a cursor alternately up-right and down-left, switching direction and entering the next diagonal whenever it reaches a border.",
+  "brief": {
+   "statements": [
+    "Given an m × n matrix, return all of its elements in zigzag diagonal order: take the anti-diagonals i + j = 0, 1, 2 and onward in turn, reading even-numbered ones from bottom-left to top-right and odd-numbered ones from top-right to bottom-left.",
+    "Move a cursor alternately up-right and down-left, switching direction and entering the next diagonal whenever it reaches a border."
+   ],
+   "recipe": "alternate up-right and down-left movement; at each border, step into the next diagonal and flip direction",
+   "equation": null
+  },
+  "timeComplexity": "O(m·n)",
+  "spaceComplexity": "O(1) extra",
+  "echoes": [
+   "guard-empty",
+   "grid-dims"
+  ],
+  "similar": [
+   "prep-matrices-spiral-matrix",
+   "prep-matrices-print-matrix-in-spiral-order",
+   "prep-linked-lists-last-men-standing"
+  ],
+  "legacyRoom": "matrices/diagonal-traverse",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func findDiagonalOrder(mat [][]int) []int {\n\tm, n := len(mat), len(mat[0])\n\tres := make([]int, m*n)\n\tr, c, d := 0, 0, 1\n\tfor i := 0; i < m*n; i++ {\n\t\tres[i] = mat[r][c]\n\t\tif d == 1 {\n\t\t\tif c == n-1 {\n\t\t\t\tr++\n\t\t\t\td = -1\n\t\t\t} else if r == 0 {\n\t\t\t\tc++\n\t\t\t\td = -1\n\t\t\t} else {\n\t\t\t\tr--\n\t\t\t\tc++\n\t\t\t}\n\t\t} else {\n\t\t\tif r == m-1 {\n\t\t\t\tc++\n\t\t\t\td = 1\n\t\t\t} else if c == 0 {\n\t\t\t\tr++\n\t\t\t\td = 1\n\t\t\t} else {\n\t\t\t\tr++\n\t\t\t\tc--\n\t\t\t}\n\t\t}\n\t}\n\treturn res\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\ndef findDiagonalOrder(mat: List[List[int]]) -> List[int]:\n    m, n = len(mat), len(mat[0])\n    res = [0] * (m * n)\n    r, c, d = 0, 0, 1\n    for i in range(m * n):\n        res[i] = mat[r][c]\n        if d == 1:\n            if c == n - 1:\n                r += 1\n                d = -1\n            elif r == 0:\n                c += 1\n                d = -1\n            else:\n                r -= 1\n                c += 1\n        else:\n            if r == m - 1:\n                c += 1\n                d = 1\n            elif c == 0:\n                r += 1\n                d = 1\n            else:\n                r += 1\n                c -= 1\n    return res"
+  }
+ },
+ {
+  "id": "prep-matrices-fill-rows-and-columns-with-1s",
+  "title": "Fill rows and columns with 1s",
+  "difficulty": "Hard",
+  "course": "Matrices",
+  "topic": "Matrices",
+  "tags": [
+   "grid"
+  ],
+  "pattern": "First row/col as markers",
+  "summary": "Use row0 and col0 as marker lanes for which rows/cols become 1",
+  "brief": {
+   "statements": [
+    "Given an m × n matrix of 0s and 1s, modify it in place so that every row and every column that contains a 1 in the original matrix becomes all 1s; the function returns nothing.",
+    "Use row0 and col0 as marker lanes for which rows/cols become 1."
+   ],
+   "recipe": "flag row0/col0 first; mark from inside; apply; then borders",
+   "equation": null
+  },
+  "timeComplexity": "O(m·n)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "guard-empty",
+   "grid-dims"
+  ],
+  "similar": [
+   "prep-matrices-check-if-word-can-be-placed-in-crossword",
+   "prep-matrices-print-matrix-in-spiral-order",
+   "prep-matrices-remove-all-ones-with-row-and-column-flips",
+   "prep-matrices-longest-line-of-consecutive-one-in-matrix",
+   "prep-matrices-battleships-in-a-board"
+  ],
+  "legacyRoom": "matrices/fill-rows-and-columns-with-1s",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func fillRowsAndColumnsWith1s(mat [][]int) {\n\tif len(mat) == 0 {\n\t\treturn\n\t}\n\tm, n := len(mat), len(mat[0])\n\trow0, col0 := false, false\n\tfor j := 0; j < n; j++ {\n\t\tif mat[0][j] == 1 {\n\t\t\trow0 = true\n\t\t}\n\t}\n\tfor i := 0; i < m; i++ {\n\t\tif mat[i][0] == 1 {\n\t\t\tcol0 = true\n\t\t}\n\t}\n\tfor i := 1; i < m; i++ {\n\t\tfor j := 1; j < n; j++ {\n\t\t\tif mat[i][j] == 1 {\n\t\t\t\tmat[i][0] = 1\n\t\t\t\tmat[0][j] = 1\n\t\t\t}\n\t\t}\n\t}\n\tfor i := 1; i < m; i++ {\n\t\tfor j := 1; j < n; j++ {\n\t\t\tif mat[i][0] == 1 || mat[0][j] == 1 {\n\t\t\t\tmat[i][j] = 1\n\t\t\t}\n\t\t}\n\t}\n\tif row0 {\n\t\tfor j := 0; j < n; j++ {\n\t\t\tmat[0][j] = 1\n\t\t}\n\t}\n\tif col0 {\n\t\tfor i := 0; i < m; i++ {\n\t\t\tmat[i][0] = 1\n\t\t}\n\t}\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\ndef fillRowsAndColumnsWith1s(mat: List[List[int]]) -> None:\n    if len(mat) == 0:\n        return\n    m, n = len(mat), len(mat[0])\n    row0, col0 = False, False\n    for j in range(n):\n        if mat[0][j] == 1:\n            row0 = True\n    for i in range(m):\n        if mat[i][0] == 1:\n            col0 = True\n    for i in range(1, m):\n        for j in range(1, n):\n            if mat[i][j] == 1:\n                mat[i][0] = 1\n                mat[0][j] = 1\n    for i in range(1, m):\n        for j in range(1, n):\n            if mat[i][0] == 1 or mat[0][j] == 1:\n                mat[i][j] = 1\n    if row0:\n        for j in range(n):\n            mat[0][j] = 1\n    if col0:\n        for i in range(m):\n            mat[i][0] = 1"
+  }
+ },
+ {
+  "id": "prep-matrices-find-path-between-cells",
+  "title": "Find path between cells",
+  "difficulty": "Hard",
+  "course": "Matrices",
+  "topic": "Matrices",
+  "tags": [
+   "grid",
+   "dfs"
+  ],
+  "pattern": "Grid DFS pathfinding",
+  "summary": "DFS in 4 directions building a path, backtracking on dead ends",
+  "brief": {
+   "statements": [
+    "Given an m × n grid of 0s (open) and 1s (walls), a start cell (sx, sy) and a destination cell (dx, dy) given as (row, column), return any path of 4-adjacent open cells from the start to the destination as a list of [row, column] pairs including both ends, or null if no such path exists.",
+    "DFS in 4 directions building a path, backtracking on dead ends."
+   ],
+   "recipe": "append cell; dest -> true; else recurse; pop on failure",
+   "equation": null
+  },
+  "timeComplexity": "O(m·n)",
+  "spaceComplexity": "O(m·n)",
+  "echoes": [
+   "guard-empty",
+   "dequeue",
+   "enqueue",
+   "grid-dims",
+   "grid-dirs"
+  ],
+  "similar": [
+   "prep-matrices-longest-increasing-path",
+   "prep-matrices-longest-increasing-path-in-a-matrix",
+   "prep-matrices-max-region",
+   "prep-matrices-word-search-on-board",
+   "prep-matrices-print-matrix-in-spiral-order"
+  ],
+  "legacyRoom": "matrices/find-path-between-cells",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func findPathBetweenCells(mat [][]int, sx, sy, dx, dy int) [][2]int {\n\tm, n := len(mat), len(mat[0])\n\tvisited := make([][]bool, m)\n\tfor i := range visited {\n\t\tvisited[i] = make([]bool, n)\n\t}\n\tvar path [][2]int\n\tdirs := [][2]int{{0, 1}, {1, 0}, {0, -1}, {-1, 0}}\n\tvar dfs func(int, int) bool\n\tdfs = func(i, j int) bool {\n\t\tif i < 0 || j < 0 || i >= m || j >= n || mat[i][j] == 1 || visited[i][j] {\n\t\t\treturn false\n\t\t}\n\t\tpath = append(path, [2]int{i, j})\n\t\tif i == dx && j == dy {\n\t\t\treturn true\n\t\t}\n\t\tvisited[i][j] = true\n\t\tfor _, d := range dirs {\n\t\t\tif dfs(i+d[0], j+d[1]) {\n\t\t\t\treturn true\n\t\t\t}\n\t\t}\n\t\tpath = path[:len(path)-1]\n\t\treturn false\n\t}\n\tif dfs(sx, sy) {\n\t\treturn path\n\t}\n\treturn nil\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List, Optional, Tuple\n\ndef find_path_between_cells(\n    mat: List[List[int]], sx: int, sy: int, dx: int, dy: int\n) -> Optional[List[Tuple[int, int]]]:\n    m, n = len(mat), len(mat[0])\n    visited = [[False] * n for _ in range(m)]\n    path: List[Tuple[int, int]] = []\n    dirs = [(0, 1), (1, 0), (0, -1), (-1, 0)]\n\n    def dfs(i: int, j: int) -> bool:\n        if i < 0 or j < 0 or i >= m or j >= n or mat[i][j] == 1 or visited[i][j]:\n            return False\n        path.append((i, j))\n        if i == dx and j == dy:\n            return True\n        visited[i][j] = True\n        for di, dj in dirs:\n            if dfs(i + di, j + dj):\n                return True\n        path.pop()\n        return False\n    if dfs(sx, sy):\n        return path\n    return None"
+  }
+ },
+ {
+  "id": "prep-matrices-longest-increasing-path",
+  "title": "Longest increasing path",
+  "difficulty": "Hard",
+  "course": "Matrices",
+  "topic": "Matrices",
+  "tags": [
+   "grid",
+   "dfs"
+  ],
+  "pattern": "DFS + memo longest increasing path",
+  "summary": "DFS only to strictly larger neighbors, caching each cell's best",
+  "brief": {
+   "statements": [
+    "Given an m × n integer matrix mat, return the length of the longest path whose values strictly increase, where each step moves to the cell directly above, below, left or right (no diagonal moves, no wrap-around).",
+    "DFS only to strictly larger neighbors, caching each cell's best."
+   ],
+   "recipe": "memo[i][j]=1+max(dfs over greater neighbors)",
+   "equation": null
+  },
+  "timeComplexity": "O(m·n)",
+  "spaceComplexity": "O(m·n)",
+  "echoes": [
+   "dequeue",
+   "enqueue",
+   "grid-dims"
+  ],
+  "similar": [
+   "prep-matrices-longest-increasing-path-in-a-matrix",
+   "prep-matrices-find-path-between-cells",
+   "prep-matrices-max-region",
+   "prep-matrices-longest-line-of-consecutive-one-in-matrix",
+   "prep-matrices-word-search-on-board"
+  ],
+  "legacyRoom": "matrices/longest-increasing-path",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func longestIncreasingPath(mat [][]int) int {\n\tm, n := len(mat), len(mat[0])\n\tmemo := make([][]int, m)\n\tfor i := range memo {\n\t\tmemo[i] = make([]int, n)\n\t}\n\tdirs := [4][2]int{{0, 1}, {1, 0}, {0, -1}, {-1, 0}}\n\tvar dfs func(int, int) int\n\tdfs = func(i, j int) int {\n\t\tif memo[i][j] != 0 {\n\t\t\treturn memo[i][j]\n\t\t}\n\t\tbest := 1\n\t\tfor _, d := range dirs {\n\t\t\tni, nj := i+d[0], j+d[1]\n\t\t\tif ni >= 0 && nj >= 0 && ni < m && nj < n && mat[ni][nj] > mat[i][j] {\n\t\t\t\tif v := dfs(ni, nj) + 1; v > best {\n\t\t\t\t\tbest = v\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\tmemo[i][j] = best\n\t\treturn best\n\t}\n\tans := 0\n\tfor i := 0; i < m; i++ {\n\t\tfor j := 0; j < n; j++ {\n\t\t\tif v := dfs(i, j); v > ans {\n\t\t\t\tans = v\n\t\t\t}\n\t\t}\n\t}\n\treturn ans\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\ndef longestIncreasingPath(mat: List[List[int]]) -> int:\n    m, n = len(mat), len(mat[0])\n    memo = [[0] * n for _ in range(m)]\n    dirs = ((0, 1), (1, 0), (0, -1), (-1, 0))\n\n    def dfs(i: int, j: int) -> int:\n        if memo[i][j] != 0:\n            return memo[i][j]\n        best = 1\n        for di, dj in dirs:\n            ni, nj = i + di, j + dj\n            if 0 <= ni < m and 0 <= nj < n and mat[ni][nj] > mat[i][j]:\n                v = dfs(ni, nj) + 1\n                if v > best:\n                    best = v\n        memo[i][j] = best\n        return best\n    ans = 0\n    for i in range(m):\n        for j in range(n):\n            v = dfs(i, j)\n            if v > ans:\n                ans = v\n    return ans"
+  }
+ },
+ {
+  "id": "prep-matrices-longest-increasing-path-in-a-matrix",
+  "title": "Longest Increasing Path in a Matrix",
+  "difficulty": "Hard",
+  "course": "Matrices",
+  "topic": "Matrices",
+  "tags": [
+   "grid",
+   "dfs"
+  ],
+  "pattern": "DFS + Memoization",
+  "summary": "Treat larger neighboring cells as outgoing edges; memoized DFS labels each cell with the longest increasing path beginning there.",
+  "brief": {
+   "statements": [
+    "Given an m × n integer matrix, return the length of the longest strictly increasing path in it, where each step moves to an adjacent cell up, down, left or right (diagonal moves and wrapping around the border are not allowed).",
+    "Treat larger neighboring cells as outgoing edges; memoized DFS labels each cell with the longest increasing path beginning there."
+   ],
+   "recipe": "run memoized DFS from every cell, following only strictly larger neighbors; take the largest cached path length",
+   "equation": null
+  },
+  "timeComplexity": "O(m·n)",
+  "spaceComplexity": "O(m·n)",
+  "echoes": [
+   "guard-empty",
+   "dequeue",
+   "enqueue",
+   "grid-dims",
+   "in-bounds",
+   "grid-dirs"
+  ],
+  "similar": [
+   "prep-matrices-longest-increasing-path",
+   "prep-matrices-find-path-between-cells",
+   "prep-matrices-max-region",
+   "prep-matrices-longest-line-of-consecutive-one-in-matrix",
+   "prep-matrices-word-search-on-board"
+  ],
+  "legacyRoom": "matrices/longest-increasing-path-in-a-matrix",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func longestIncreasingPath(matrix [][]int) int {\n\tm, n := len(matrix), len(matrix[0])\n\tmemo := make([][]int, m)\n\tfor i := range memo {\n\t\tmemo[i] = make([]int, n)\n\t}\n\tdirs := [4][2]int{{0, 1}, {0, -1}, {1, 0}, {-1, 0}}\n\tvar dfs func(r, c int) int\n\tdfs = func(r, c int) int {\n\t\tif memo[r][c] > 0 {\n\t\t\treturn memo[r][c]\n\t\t}\n\t\tmx := 1\n\t\tfor _, d := range dirs {\n\t\t\tnr, nc := r+d[0], c+d[1]\n\t\t\tif nr >= 0 && nr < m && nc >= 0 && nc < n && matrix[nr][nc] > matrix[r][c] {\n\t\t\t\tif v := 1 + dfs(nr, nc); v > mx {\n\t\t\t\t\tmx = v\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\tmemo[r][c] = mx\n\t\treturn mx\n\t}\n\tres := 0\n\tfor i := 0; i < m; i++ {\n\t\tfor j := 0; j < n; j++ {\n\t\t\tif v := dfs(i, j); v > res {\n\t\t\t\tres = v\n\t\t\t}\n\t\t}\n\t}\n\treturn res\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\ndef longestIncreasingPath(matrix: List[List[int]]) -> int:\n    m, n = len(matrix), len(matrix[0])\n    memo = [[0] * n for _ in range(m)]\n    dirs = ((0, 1), (0, -1), (1, 0), (-1, 0))\n\n    def dfs(r: int, c: int) -> int:\n        if memo[r][c] > 0:\n            return memo[r][c]\n        mx = 1\n        for dr, dc in dirs:\n            nr, nc = r + dr, c + dc\n            if 0 <= nr < m and 0 <= nc < n and matrix[nr][nc] > matrix[r][c]:\n                v = 1 + dfs(nr, nc)\n                if v > mx:\n                    mx = v\n        memo[r][c] = mx\n        return mx\n    res = 0\n    for i in range(m):\n        for j in range(n):\n            v = dfs(i, j)\n            if v > res:\n                res = v\n    return res"
+  }
+ },
+ {
+  "id": "prep-matrices-longest-line-of-consecutive-one-in-matrix",
+  "title": "Longest Line of Consecutive One in Matrix",
+  "difficulty": "Hard",
+  "course": "Matrices",
+  "topic": "Matrices",
+  "tags": [
+   "grid"
+  ],
+  "pattern": "4-direction DP",
+  "summary": "For every 1, update horizontal, vertical, diagonal, and anti-diagonal run lengths using the current and previous DP rows.",
+  "brief": {
+   "statements": [
+    "Given an m × n binary matrix mat, return the length of the longest line of consecutive 1s, where a line may run horizontally, vertically, diagonally or anti-diagonally; return 0 if the matrix has no 1.",
+    "For every 1, update horizontal, vertical, diagonal, and anti-diagonal run lengths using the current and previous DP rows."
+   ],
+   "recipe": "for each 1, extend horizontal, vertical, diagonal, and anti-diagonal DP counts and keep the maximum",
+   "equation": null
+  },
+  "timeComplexity": "O(m·n)",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "guard-empty",
+   "running-best",
+   "grid-dims"
+  ],
+  "similar": [
+   "prep-matrices-min-distance-of-meeting-point",
+   "prep-matrices-battleships-in-a-board",
+   "prep-matrices-max-region",
+   "prep-matrices-check-if-word-can-be-placed-in-crossword",
+   "prep-matrices-fill-rows-and-columns-with-1s"
+  ],
+  "legacyRoom": "matrices/longest-line-of-consecutive-one-in-matrix",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func longestLine(mat [][]int) int {\n\tm, n := len(mat), len(mat[0])\n\tdp := make([][4]int, n)\n\tres := 0\n\tfor i := 0; i < m; i++ {\n\t\tnd := make([][4]int, n)\n\t\tfor j := 0; j < n; j++ {\n\t\t\tif mat[i][j] == 1 {\n\t\t\t\tnd[j][0] = 1\n\t\t\t\tif j > 0 {\n\t\t\t\t\tnd[j][0] = nd[j-1][0] + 1\n\t\t\t\t}\n\t\t\t\tnd[j][1] = dp[j][1] + 1\n\t\t\t\tnd[j][2] = 1\n\t\t\t\tif j > 0 {\n\t\t\t\t\tnd[j][2] = dp[j-1][2] + 1\n\t\t\t\t}\n\t\t\t\tnd[j][3] = 1\n\t\t\t\tif j < n-1 {\n\t\t\t\t\tnd[j][3] = dp[j+1][3] + 1\n\t\t\t\t}\n\t\t\t\tfor d := 0; d < 4; d++ {\n\t\t\t\t\tif nd[j][d] > res {\n\t\t\t\t\t\tres = nd[j][d]\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\tdp = nd\n\t}\n\treturn res\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\nclass Solution:\n    def longestLine(self, mat: List[List[int]]) -> int:\n        m, n = len(mat), len(mat[0])\n        dp = [[0, 0, 0, 0] for _ in range(n)]\n        res = 0\n        for i in range(m):\n            nd = [[0, 0, 0, 0] for _ in range(n)]\n            for j in range(n):\n                if mat[i][j] == 1:\n                    nd[j][0] = 1\n                    if j > 0:\n                        nd[j][0] = nd[j - 1][0] + 1\n                    nd[j][1] = dp[j][1] + 1\n                    nd[j][2] = 1\n                    if j > 0:\n                        nd[j][2] = dp[j - 1][2] + 1\n                    nd[j][3] = 1\n                    if j < n - 1:\n                        nd[j][3] = dp[j + 1][3] + 1\n                    for d in range(4):\n                        if nd[j][d] > res:\n                            res = nd[j][d]\n            dp = nd\n        return res"
+  }
+ }
+]

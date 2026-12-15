@@ -1,0 +1,402 @@
+[
+ {
+  "id": "prep-arrays-find-duplicate-and-missing",
+  "title": "Find duplicate and missing",
+  "difficulty": "Medium",
+  "course": "Arrays",
+  "topic": "Arrays",
+  "tags": [
+   "array",
+   "math"
+  ],
+  "pattern": "XOR + math",
+  "summary": "XOR all numbers and 1..n leaves dup^missing; a set bit splits them into two buckets",
+  "brief": {
+   "statements": [
+    "Given an array nums of n integers whose values should be exactly 1..n, where one value appears twice and one value is missing, return [duplicate, missing].",
+    "XOR all numbers and 1..n leaves dup^missing; a set bit splits them into two buckets."
+   ],
+   "recipe": "xor 1..n and arr; rightBit=x&-x; xor each bucket; scan arr: the bucket value found there is the duplicate",
+   "equation": "rightBit = x & -x"
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "hashmap-count",
+   "xor-fold"
+  ],
+  "similar": [
+   "prep-math-find-missing-number",
+   "prep-math-find-single-number",
+   "prep-math-random-number",
+   "prep-math-random-number-not-in-array"
+  ],
+  "legacyRoom": "arrays/find-duplicate-and-missing",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func findDuplicateAndMissing(nums []int) (int, int) {\n\tn := len(nums)\n\txorAll := 0\n\tfor i := 1; i <= n; i++ {\n\t\txorAll ^= i\n\t}\n\tfor _, v := range nums {\n\t\txorAll ^= v\n\t}\n\trightBit := xorAll & -xorAll\n\tx, y := 0, 0\n\tfor i := 1; i <= n; i++ {\n\t\tif i&rightBit != 0 {\n\t\t\tx ^= i\n\t\t} else {\n\t\t\ty ^= i\n\t\t}\n\t}\n\tfor _, v := range nums {\n\t\tif v&rightBit != 0 {\n\t\t\tx ^= v\n\t\t} else {\n\t\t\ty ^= v\n\t\t}\n\t}\n\tfor _, v := range nums {\n\t\tif v == x {\n\t\t\treturn x, y\n\t\t}\n\t}\n\treturn y, x\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List, Tuple\n\ndef findDuplicateAndMissing(nums: List[int]) -> Tuple[int, int]:\n    n = len(nums)\n    xorAll = 0\n    for i in range(1, n + 1):\n        xorAll ^= i\n    for v in nums:\n        xorAll ^= v\n    rightBit = xorAll & -xorAll\n    x, y = 0, 0\n    for i in range(1, n + 1):\n        if i & rightBit != 0:\n            x ^= i\n        else:\n            y ^= i\n    for v in nums:\n        if v & rightBit != 0:\n            x ^= v\n        else:\n            y ^= v\n    if x in nums:\n        return x, y\n    return y, x"
+  }
+ },
+ {
+  "id": "prep-arrays-find-duplicate-number",
+  "title": "Find duplicate number",
+  "difficulty": "Easy",
+  "course": "Arrays",
+  "topic": "Arrays",
+  "tags": [
+   "array"
+  ],
+  "pattern": "Floyd cycle",
+  "summary": "Values are jump links; the cycle's entrance is the duplicate",
+  "brief": {
+   "statements": [
+    "Given an array nums of n + 1 integers, each in the range 1..n, in which exactly one value repeats (possibly more than twice), return that repeated value without modifying the array.",
+    "Values are jump links; the cycle's entrance is the duplicate."
+   ],
+   "recipe": "phase1 slow/fast till meet; phase2 reset slow=0, step both by 1",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "visited-mark"
+  ],
+  "similar": [
+   "prep-linked-lists-detect-loop",
+   "prep-arrays-find-intersection-of-two-sorted",
+   "prep-arrays-find-majority-element"
+  ],
+  "legacyRoom": "arrays/find-duplicate-number",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func findDuplicateNumber(nums []int) int {\n\tslow, fast := nums[0], nums[nums[0]]\n\tfor slow != fast {\n\t\tslow = nums[slow]\n\t\tfast = nums[nums[fast]]\n\t}\n\tslow = 0\n\tfor slow != fast {\n\t\tslow = nums[slow]\n\t\tfast = nums[fast]\n\t}\n\treturn slow\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\ndef findDuplicateNumber(nums: List[int]) -> int:\n    slow, fast = nums[0], nums[nums[0]]\n    while slow != fast:\n        slow = nums[slow]\n        fast = nums[nums[fast]]\n    slow = 0\n    while slow != fast:\n        slow = nums[slow]\n        fast = nums[fast]\n    return slow"
+  }
+ },
+ {
+  "id": "prep-arrays-find-intersection-of-two-sorted",
+  "title": "Find intersection of two sorted arrays",
+  "difficulty": "Easy",
+  "course": "Arrays",
+  "topic": "Arrays",
+  "tags": [
+   "array"
+  ],
+  "pattern": "Two pointers",
+  "summary": "Two sorted tapes; advance the smaller, grab on a tie",
+  "brief": {
+   "statements": [
+    "Given two integer arrays a and b, each sorted in non-decreasing order, return the values common to both in ascending order, repeating a value as many times as it appears in both arrays (the smaller of its two counts).",
+    "Two sorted tapes; advance the smaller, grab on a tie."
+   ],
+   "recipe": "==: take, i++ j++; a<b: i++ else j++",
+   "equation": null
+  },
+  "timeComplexity": "O(n+m)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "hashmap-count"
+  ],
+  "similar": [
+   "prep-arrays-remove-duplicates-in-place",
+   "prep-arrays-move-all-zeros-to-end",
+   "prep-arrays-trap-most-water",
+   "prep-arrays-trap-rain-water",
+   "prep-arrays-find-majority-element"
+  ],
+  "legacyRoom": "arrays/find-intersection-of-two-sorted",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func findIntersectionOfTwoSorted(a, b []int) []int {\n\ti, j := 0, 0\n\tout := []int{}\n\tfor i < len(a) && j < len(b) {\n\t\tif a[i] == b[j] {\n\t\t\tout = append(out, a[i])\n\t\t\ti++\n\t\t\tj++\n\t\t} else if a[i] < b[j] {\n\t\t\ti++\n\t\t} else {\n\t\t\tj++\n\t\t}\n\t}\n\treturn out\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\ndef find_intersection_of_two_sorted(a: List[int], b: List[int]) -> List[int]:\n    i, j = 0, 0\n    out: List[int] = []\n    while i < len(a) and j < len(b):\n        if a[i] == b[j]:\n            out.append(a[i])\n            i += 1\n            j += 1\n        elif a[i] < b[j]:\n            i += 1\n        else:\n            j += 1\n    return out"
+  }
+ },
+ {
+  "id": "prep-arrays-find-majority-element",
+  "title": "Find majority element",
+  "difficulty": "Easy",
+  "course": "Arrays",
+  "topic": "Arrays",
+  "tags": [
+   "array"
+  ],
+  "pattern": "Boyer-Moore voting",
+  "summary": "Crowd brawl: each rival cancels one vote; last one standing is the majority",
+  "brief": {
+   "statements": [
+    "Given an integer array nums of length n in which one value occurs more than n/2 times, return that value.",
+    "Crowd brawl: each rival cancels one vote; last one standing is the majority."
+   ],
+   "recipe": "count==0 picks new cand; +1 if same else -1",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "hashmap-count"
+  ],
+  "similar": [
+   "prep-arrays-find-intersection-of-two-sorted",
+   "prep-arrays-find-duplicate-number",
+   "prep-arrays-max-product-of-subarray"
+  ],
+  "legacyRoom": "arrays/find-majority-element",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func findMajorityElement(nums []int) int {\n\tcount, cand := 0, 0\n\tfor _, v := range nums {\n\t\tif count == 0 {\n\t\t\tcand = v\n\t\t}\n\t\tif v == cand {\n\t\t\tcount++\n\t\t} else {\n\t\t\tcount--\n\t\t}\n\t}\n\treturn cand\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def find_majority_element(nums):\n    count, cand = 0, 0\n    for v in nums:\n        if count == 0:\n            cand = v\n        if v == cand:\n            count += 1\n        else:\n            count -= 1\n    return cand"
+  }
+ },
+ {
+  "id": "prep-arrays-jump-game",
+  "title": "Jump game",
+  "difficulty": "Easy",
+  "course": "Arrays",
+  "topic": "Arrays",
+  "tags": [
+   "array",
+   "greedy"
+  ],
+  "pattern": "Greedy reach",
+  "summary": "Stretch the farthest reachable index as you walk",
+  "brief": {
+   "statements": [
+    "Given an array nums where nums[i] is the maximum jump length from index i, start at index 0 and return true if you can reach the last index, or false otherwise.",
+    "Stretch the farthest reachable index as you walk."
+   ],
+   "recipe": "loop while i<=reach; reach=max(reach,i+nums[i])",
+   "equation": "reach = max(reach, i + nums[i])"
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "guard-empty",
+   "running-best"
+  ],
+  "similar": [],
+  "legacyRoom": "arrays/jump-game",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func jumpGame(nums []int) bool {\n\treach := 0\n\tfor i := 0; i <= reach && i < len(nums); i++ {\n\t\tif i+nums[i] > reach {\n\t\t\treach = i + nums[i]\n\t\t}\n\t}\n\treturn reach >= len(nums)-1\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\ndef jump_game(nums: List[int]) -> bool:\n    reach = 0\n    i = 0\n    while i <= reach and i < len(nums):\n        if i + nums[i] > reach:\n            reach = i + nums[i]\n        i += 1\n    return reach >= len(nums) - 1"
+  }
+ },
+ {
+  "id": "prep-arrays-max-product-of-subarray",
+  "title": "Max product of subarray",
+  "difficulty": "Easy",
+  "course": "Arrays",
+  "topic": "Arrays",
+  "tags": [
+   "array"
+  ],
+  "pattern": "Track min/max product",
+  "summary": "Carry both max and min because a negative flips them",
+  "brief": {
+   "statements": [
+    "Given a non-empty integer array nums, return the largest product of any non-empty contiguous subarray.",
+    "Carry both max and min because a negative flips them."
+   ],
+   "recipe": "neg -> swap max/min; curMax=max(v,max*v,min*v)",
+   "equation": "curMax = max(v, max * v, min * v)"
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "guard-empty",
+   "running-best",
+   "window-slide"
+  ],
+  "similar": [
+   "prep-arrays-max-profit-selling-stocks",
+   "prep-arrays-find-majority-element"
+  ],
+  "legacyRoom": "arrays/max-product-of-subarray",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func maxProductOfSubarray(nums []int) int {\n\tbest := nums[0]\n\tcurMax, curMin := nums[0], nums[0]\n\tfor i := 1; i < len(nums); i++ {\n\t\tv := nums[i]\n\t\tif v < 0 {\n\t\t\tcurMax, curMin = curMin, curMax\n\t\t}\n\t\thi, lo := curMax*v, curMin*v\n\t\tcurMax = max(v, hi, lo)\n\t\tcurMin = min(v, hi, lo)\n\t\tif curMax > best {\n\t\t\tbest = curMax\n\t\t}\n\t}\n\treturn best\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def max_product_of_subarray(nums: list[int]) -> int:\n    best = high = low = nums[0]\n    for value in nums[1:]:\n        if value < 0:\n            high, low = low, high\n        high = max(value, high * value)\n        low = min(value, low * value)\n        best = max(best, high)\n    return best"
+  }
+ },
+ {
+  "id": "prep-arrays-max-profit-selling-stocks",
+  "title": "Max profit selling stocks",
+  "difficulty": "Easy",
+  "course": "Arrays",
+  "topic": "Arrays",
+  "tags": [
+   "array"
+  ],
+  "pattern": "One pass min price",
+  "summary": "Walk prices remembering the cheapest buy behind you",
+  "brief": {
+   "statements": [
+    "Given an array prices where prices[i] is a stock's price on day i, return the maximum profit from buying on one day and selling on a later day, or 0 if no trade makes a profit.",
+    "Walk prices remembering the cheapest buy behind you."
+   ],
+   "recipe": "minP=min(minP,p); best=max(best,p-minP)",
+   "equation": "minP = min(minP, p)"
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "running-best"
+  ],
+  "similar": [
+   "prep-arrays-max-product-of-subarray",
+   "prep-arrays-max-sum-of-subarray-size-k"
+  ],
+  "legacyRoom": "arrays/max-profit-selling-stocks",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func maxProfitSellingStocks(prices []int) int {\n\tminP, best := int(^uint(0)>>1), 0\n\tfor _, p := range prices {\n\t\tif p < minP {\n\t\t\tminP = p\n\t\t}\n\t\tif p-minP > best {\n\t\t\tbest = p - minP\n\t\t}\n\t}\n\treturn best\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def maxProfitSellingStocks(prices):\n    minP, best = (1 << 63) - 1, 0\n    for p in prices:\n        if p < minP:\n            minP = p\n        if p - minP > best:\n            best = p - minP\n    return best"
+  }
+ },
+ {
+  "id": "prep-arrays-max-rectangle-in-histogram",
+  "title": "Max rectangle in histogram",
+  "difficulty": "Medium",
+  "course": "Arrays",
+  "topic": "Arrays",
+  "tags": [
+   "array",
+   "stack"
+  ],
+  "pattern": "Monotonic stack",
+  "summary": "Increasing stack of bars; a shorter bar pops and settles rectangles",
+  "brief": {
+   "statements": [
+    "Given an array heights of non-negative bar heights, each bar 1 unit wide, return the area of the largest rectangle that fits inside the histogram.",
+    "Increasing stack of bars; a shorter bar pops and settles rectangles."
+   ],
+   "recipe": "push indices; on drop pop top, width=i-stack.top-1",
+   "equation": "width = i - stack.top - 1"
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "dequeue",
+   "enqueue",
+   "running-best",
+   "window-slide",
+   "mono-stack"
+  ],
+  "similar": [
+   "prep-sorting-max-chunks-to-make-sorted-ii",
+   "imp-70-maximal-rectangle",
+   "prep-arrays-trap-rain-water"
+  ],
+  "legacyRoom": "arrays/max-rectangle-in-histogram",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func maxRectangleInHistogram(heights []int) int {\n\tstack := []int{}\n\tbest := 0\n\tfor i := 0; i <= len(heights); i++ {\n\t\th := 0\n\t\tif i < len(heights) {\n\t\t\th = heights[i]\n\t\t}\n\t\tfor len(stack) > 0 && h < heights[stack[len(stack)-1]] {\n\t\t\ttop := stack[len(stack)-1]\n\t\t\tstack = stack[:len(stack)-1]\n\t\t\twidth := i\n\t\t\tif len(stack) > 0 {\n\t\t\t\twidth = i - stack[len(stack)-1] - 1\n\t\t\t}\n\t\t\tif heights[top]*width > best {\n\t\t\t\tbest = heights[top] * width\n\t\t\t}\n\t\t}\n\t\tstack = append(stack, i)\n\t}\n\treturn best\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\ndef maxRectangleInHistogram(heights: List[int]) -> int:\n    stack: List[int] = []\n    best = 0\n    n = len(heights)\n    for i in range(n + 1):\n        h = heights[i] if i < n else 0\n        while stack and h < heights[stack[-1]]:\n            top = stack.pop()\n            width = i\n            if stack:\n                width = i - stack[-1] - 1\n            if heights[top] * width > best:\n                best = heights[top] * width\n        stack.append(i)\n    return best"
+  }
+ },
+ {
+  "id": "prep-arrays-max-sum-of-subarray-size-k",
+  "title": "Max sum of subarray size K",
+  "difficulty": "Easy",
+  "course": "Arrays",
+  "topic": "Arrays",
+  "tags": [
+   "array"
+  ],
+  "pattern": "Sliding window",
+  "summary": "Fixed width-K window slides one slot at a time",
+  "brief": {
+   "statements": [
+    "Given an integer array nums and an integer k with 1 ≤ k ≤ nums.length, return the largest sum of any k consecutive elements.",
+    "Fixed width-K window slides one slot at a time."
+   ],
+   "recipe": "seed first k; sum+=in-out; track best",
+   "equation": "sum += in - out"
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "window-slide",
+   "prefix-sum"
+  ],
+  "similar": [
+   "prep-strings-shortest-subarray-contains-all",
+   "prep-strings-longest-substring-with-unique",
+   "prep-strings-min-window-substring",
+   "max-subarray-sum-k"
+  ],
+  "legacyRoom": "arrays/max-sum-of-subarray-size-k",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func maxSumOfSubarraySizeK(nums []int, k int) int {\n\tif len(nums) < k {\n\t\treturn 0\n\t}\n\tsum := 0\n\tfor i := 0; i < k; i++ {\n\t\tsum += nums[i]\n\t}\n\tbest := sum\n\tfor i := k; i < len(nums); i++ {\n\t\tsum += nums[i] - nums[i-k]\n\t\tif sum > best {\n\t\t\tbest = sum\n\t\t}\n\t}\n\treturn best\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\ndef max_sum_of_subarray_size_k(nums: List[int], k: int) -> int:\n    if len(nums) < k:\n        return 0\n    s = 0\n    for i in range(k):\n        s += nums[i]\n    best = s\n    for i in range(k, len(nums)):\n        s += nums[i] - nums[i - k]\n        if s > best:\n            best = s\n    return best"
+  }
+ },
+ {
+  "id": "prep-arrays-merge-two-sorted-arrays",
+  "title": "Merge two sorted arrays",
+  "difficulty": "Easy",
+  "course": "Arrays",
+  "topic": "Arrays",
+  "tags": [
+   "array"
+  ],
+  "pattern": "Merge from end",
+  "summary": "Fill a from the back, dropping in the larger tail each step",
+  "brief": {
+   "statements": [
+    "Given a sorted array a of length m + n whose first m entries are values (the last n are placeholders) and a sorted array b of n values, merge b into a in place so that a holds all m + n values in non-decreasing order; return nothing.",
+    "Fill a from the back, dropping in the larger tail each step."
+   ],
+   "recipe": "i,j,k from ends; place larger of a[i],b[j] at k--",
+   "equation": null
+  },
+  "timeComplexity": "O(n+m)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "window-slide"
+  ],
+  "similar": [
+   "prep-arrays-move-all-zeros-to-end",
+   "prep-arrays-next-permutation",
+   "prep-arrays-max-sum-of-subarray-size-k"
+  ],
+  "legacyRoom": "arrays/merge-two-sorted-arrays",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func mergeTwoSortedArrays(a []int, m int, b []int, n int) {\n\ti, j, k := m-1, n-1, m+n-1\n\tfor j >= 0 {\n\t\tif i >= 0 && a[i] > b[j] {\n\t\t\ta[k] = a[i]\n\t\t\ti--\n\t\t} else {\n\t\t\ta[k] = b[j]\n\t\t\tj--\n\t\t}\n\t\tk--\n\t}\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\ndef merge_two_sorted_arrays(a: List[int], m: int, b: List[int], n: int) -> None:\n    \"\"\"Merge sorted array b (len n) into sorted array a in place.\n    a has length m + n, with the first m slots holding valid elements and the\n    trailing n slots reserved. Fills a from the back so no element is\n    overwritten before it is placed. Mutates a; returns nothing.\n    \"\"\"\n    i, j, k = m - 1, n - 1, m + n - 1\n    while j >= 0:\n        if i >= 0 and a[i] > b[j]:\n            a[k] = a[i]\n            i -= 1\n        else:\n            a[k] = b[j]\n            j -= 1\n        k -= 1"
+  }
+ }
+]

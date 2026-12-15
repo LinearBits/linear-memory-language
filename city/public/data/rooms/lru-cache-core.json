@@ -1,0 +1,62 @@
+{
+  "id": "lru-cache-core",
+  "setting": "workshop-bench",
+  "kit": "open-machine",
+  "settingLine": "A deep brick workshop holds a teal three-bay cache machine with paired key tags and a linked chain on its bench.",
+  "anchor": {
+    "owner": null,
+    "beacon": "open-machine",
+    "performer": "prof-quest",
+    "action": "Prof. Quest presses fixed catches beside key 4 as its link joins the most-recent end and key 1 ejects with its map tag.",
+    "face": "Quest leans toward the self-closing clasp with raised brows and a parted mouth."
+  },
+  "support": [],
+  "cast": [
+    "prof-quest"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "capacity3; before 1,2,3; put4; after 2,3,4; evict1.",
+  "modifiers": [],
+  "props": [],
+  "turn": "New key ejects oldest linked pair",
+  "oddity": "The new link clips itself at the most-recent end while the old tail node and its matching key tag eject together.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "medium",
+    "light": "One warm raking task light crosses the bench; the room air stays clear.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(1) per operation"
+  },
+  "trap": "Scan every key to find the oldest during a full new put — the list tail already identifies the eviction target.",
+  "probe": {
+    "room": "the deep brick workshop with one teal cache machine",
+    "who": "Prof. Quest presses fixed catches beside key 4 as its link joins the most-recent end and key 1 ejects with its map tag.",
+    "impossible": "The new link clips itself at the most-recent end while the old tail node and its matching key tag eject together.",
+    "means": "map each key to its list node; a get hit or existing-key put moves that node behind head; a full new put unlinks tail.prev and deletes its key from the map"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-visual-cue",
+      "sourcePath": "art/rooms/problems/workshop-bench/open-machine/lru-cache-core/variants/room-grammar-v2-15-review.png",
+      "sha256": "06f17da86d4aebb6d3fd70a9dee5fcbda895593ab674feb85e9e29a0df89cc25",
+      "bytes": 2357228,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/design/lru-cache/visual-cue.02081ed6f350.webp",
+      "optimizedSha256": "02081ed6f35052cc2306c8807bb64cac6c93afb8e1e55553280057284e6a586f"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/workshop-bench/open-machine/lru-cache-core/variants/room-extended.png",
+      "sha256": "30946b03b200655e2047d5abe4b8bf93f5ddd3d887dfd2b84ef76384d0ac7e90",
+      "bytes": 2809147,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/design/lru-cache/extended.7602182cf1c2.webp",
+      "optimizedSha256": "7602182cf1c2bcd82ff4f014db6174c405c742d2b6fe7e9b76743cdc2b96bc65"
+    }
+  ]
+}

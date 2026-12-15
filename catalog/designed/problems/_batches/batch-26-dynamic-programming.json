@@ -1,0 +1,349 @@
+[
+ {
+  "id": "imp-79-partition-array-into-two-arrays-to-minimize-sum-",
+  "title": "Partition Array Into Two Arrays to Minimize Sum Difference",
+  "difficulty": "Hard",
+  "course": "Dynamic Programming",
+  "topic": "Reference problems",
+  "tags": [
+   "dynamic-programming",
+   "bitmask"
+  ],
+  "pattern": "Meet in the middle + binary search",
+  "summary": "Enumerate subset sums per half; binary search complement",
+  "brief": {
+   "statements": [
+    "Given an integer array nums of length 2n, split it into two arrays of exactly n elements each and return the minimum possible absolute difference between their sums.",
+    "Enumerate subset sums per half; binary search complement."
+   ],
+   "recipe": "Meet in the middle + binary search; Enumerate subset sums per half; binary search complement",
+   "equation": null
+  },
+  "timeComplexity": "O(n·2^n)",
+  "spaceComplexity": "O(2^n)",
+  "echoes": [
+   "sort-call",
+   "running-best",
+   "window-slide",
+   "prefix-sum",
+   "binary-search-mid",
+   "binary-search-bound"
+  ],
+  "similar": [
+   "imp-72-maximum-and-sum-of-array",
+   "prep-math-cinema-seat-allocation",
+   "imp-37-maximum-length-of-a-concatenated-string-with-uni",
+   "prep-strings-count-words-obtained-after-adding-a-letter"
+  ],
+  "legacyRoom": "dynamic-programming/partition-array-minimize-sum-difference",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "import \"sort\"\n\nfunc absInt(x int) int {\n\tif x < 0 {\n\t\treturn -x\n\t}\n\treturn x\n}\n\nfunc minimumDifference(nums []int) int {\n\tn := len(nums) / 2\n\ttotal := 0\n\tfor _, x := range nums {\n\t\ttotal += x\n\t}\n\tleft, right := nums[:n], nums[n:]\n\tls, rs := genSubsetSums(left), genSubsetSums(right)\n\tfor i := range rs {\n\t\tsort.Ints(rs[i])\n\t}\n\tres := 1 << 30\n\ttarget := total / 2\n\tfor sz := 0; sz <= n; sz++ {\n\t\trSz := n - sz\n\t\tfor _, lSum := range ls[sz] {\n\t\t\tt := target - lSum\n\t\t\tarr := rs[rSz]\n\t\t\tidx := sort.Search(len(arr), func(i int) bool { return arr[i] >= t })\n\t\t\tif idx < len(arr) {\n\t\t\t\td := absInt(total - 2*(lSum+arr[idx]))\n\t\t\t\tif d < res {\n\t\t\t\t\tres = d\n\t\t\t\t}\n\t\t\t}\n\t\t\tif idx > 0 {\n\t\t\t\td := absInt(total - 2*(lSum+arr[idx-1]))\n\t\t\t\tif d < res {\n\t\t\t\t\tres = d\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n\treturn res\n}\n\nfunc genSubsetSums(arr []int) [][]int {\n\tk := len(arr)\n\tsums := make([][]int, k+1)\n\tfor mask := 0; mask < (1 << k); mask++ {\n\t\ts, cnt := 0, 0\n\t\tfor i := 0; i < k; i++ {\n\t\t\tif mask&(1<<i) != 0 {\n\t\t\t\ts += arr[i]\n\t\t\t\tcnt++\n\t\t\t}\n\t\t}\n\t\tsums[cnt] = append(sums[cnt], s)\n\t}\n\treturn sums\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "import bisect\n\ndef _abs_int(x):\n    return -x if x < 0 else x\n\ndef _gen_subset_sums(arr):\n    k = len(arr)\n    sums = [[] for _ in range(k + 1)]\n    for mask in range(1 << k):\n        s = 0\n        cnt = 0\n        for i in range(k):\n            if mask & (1 << i):\n                s += arr[i]\n                cnt += 1\n        sums[cnt].append(s)\n    return sums\n\ndef minimum_difference(nums):\n    n = len(nums) // 2\n    total = 0\n    for x in nums:\n        total += x\n    left, right = nums[:n], nums[n:]\n    ls = _gen_subset_sums(left)\n    rs = _gen_subset_sums(right)\n    for i in range(len(rs)):\n        rs[i].sort()\n    res = 1 << 30\n    target = _go_int_div(total, 2)\n    for sz in range(n + 1):\n        r_sz = n - sz\n        for l_sum in ls[sz]:\n            t = target - l_sum\n            arr = rs[r_sz]\n            idx = bisect.bisect_left(arr, t)\n            if idx < len(arr):\n                d = _abs_int(total - 2 * (l_sum + arr[idx]))\n                if d < res:\n                    res = d\n            if idx > 0:\n                d = _abs_int(total - 2 * (l_sum + arr[idx - 1]))\n                if d < res:\n                    res = d\n    return res\n\ndef _go_int_div(a, b):\n    # Go integer division truncates toward zero\n    q = a // b\n    if (a % b != 0) and ((a < 0) != (b < 0)):\n        q += 1\n    return q"
+  }
+ },
+ {
+  "id": "imp-80-race-car",
+  "title": "Race Car",
+  "difficulty": "Hard",
+  "course": "Dynamic Programming",
+  "topic": "Reference problems",
+  "tags": [
+   "dynamic-programming",
+   "breadth-first-search"
+  ],
+  "pattern": "BFS with (pos, speed) state",
+  "summary": "Accelerate doubles speed; reverse flips sign; BFS to target",
+  "brief": {
+   "statements": [
+    "A car starts at position 0 with speed +1; instruction A does position += speed then speed *= 2, and R leaves the position and sets speed to −1 if it was positive, else +1. Given target, return the length of the shortest instruction string that ends with the car at position target.",
+    "Accelerate doubles speed; reverse flips sign; BFS to target."
+   ],
+   "recipe": "BFS with (pos, speed) state; Accelerate doubles speed; reverse flips sign; BFS to target",
+   "equation": "position += speed"
+  },
+  "timeComplexity": "O(T·log T)",
+  "spaceComplexity": "O(T·log T)",
+  "echoes": [
+   "dequeue",
+   "enqueue",
+   "running-best",
+   "visited-mark"
+  ],
+  "similar": [
+   "imp-59-coin-change",
+   "prep-trees-binary-tree-vertical-order-traversal",
+   "prep-trees-print-vertical",
+   "imp-10-word-ladder",
+   "imp-3-remove-invalid-parentheses"
+  ],
+  "legacyRoom": "dynamic-programming/race-car",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func racecar(target int) int {\n\tvis := map[[2]int]bool{{0, 1}: true}\n\tq := [][2]int{{0, 1}}\n\tsteps := 0\n\tfor len(q) > 0 {\n\t\tsteps++\n\t\tsz := len(q)\n\t\tfor i := 0; i < sz; i++ {\n\t\t\tpos, speed := q[0][0], q[0][1]\n\t\t\tq = q[1:]\n\t\t\tnp, ns := pos+speed, speed*2\n\t\t\tif np == target {\n\t\t\t\treturn steps\n\t\t\t}\n\t\t\tif np > 0 && np < 2*target && !vis[[2]int{np, ns}] {\n\t\t\t\tvis[[2]int{np, ns}] = true\n\t\t\t\tq = append(q, [2]int{np, ns})\n\t\t\t}\n\t\t\trs := -1\n\t\t\tif speed < 0 {\n\t\t\t\trs = 1\n\t\t\t}\n\t\t\tif !vis[[2]int{pos, rs}] {\n\t\t\t\tvis[[2]int{pos, rs}] = true\n\t\t\t\tq = append(q, [2]int{pos, rs})\n\t\t\t}\n\t\t}\n\t}\n\treturn -1\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from collections import deque\n\ndef racecar(target: int) -> int:\n    vis = {(0, 1)}\n    q = deque([(0, 1)])\n    steps = 0\n    while q:\n        steps += 1\n        for _ in range(len(q)):\n            pos, speed = q.popleft()\n            np, ns = pos + speed, speed * 2\n            if np == target:\n                return steps\n            if 0 < np < 2 * target and (np, ns) not in vis:\n                vis.add((np, ns))\n                q.append((np, ns))\n            rs = 1 if speed < 0 else -1\n            if (pos, rs) not in vis:\n                vis.add((pos, rs))\n                q.append((pos, rs))\n    return -1"
+  }
+ },
+ {
+  "id": "imp-81-range-sum-query-2d-immutable",
+  "title": "Range Sum Query 2D - Immutable",
+  "difficulty": "Medium",
+  "course": "Dynamic Programming",
+  "topic": "Reference problems",
+  "tags": [
+   "dynamic-programming",
+   "grid"
+  ],
+  "pattern": "2D prefix sum / range query",
+  "summary": "Cumulative table; query a rectangle by inclusion-exclusion",
+  "brief": {
+   "statements": [
+    "Given an m × n integer matrix that never changes and a query (row1, col1, row2, col2) with row1 ≤ row2 and col1 ≤ col2, return the sum of the cells in the inclusive rectangle from (row1, col1) to (row2, col2); preprocessing should make each such query O(1).",
+    "Cumulative table; query a rectangle by inclusion-exclusion."
+   ],
+   "recipe": "2D prefix sum / range query; Cumulative table; query a rectangle by inclusion-exclusion",
+   "equation": null
+  },
+  "timeComplexity": "O(m*n) build, O(1) query",
+  "spaceComplexity": "O(m*n)",
+  "echoes": [
+   "prefix-sum",
+   "grid-dims"
+  ],
+  "similar": [
+   "imp-74-minimum-path-sum",
+   "imp-71-maximal-square",
+   "imp-73-maximum-number-of-points-with-cost",
+   "prep-matrices-battleships-in-a-board",
+   "prep-matrices-check-if-word-can-be-placed-in-crossword"
+  ],
+  "legacyRoom": "dynamic-programming/range-sum-query-2d-immutable",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func newRangeSumMatrix(matrix [][]int) [][]int {\n\tm, n := len(matrix), len(matrix[0])\n\tprefix := make([][]int, m+1)\n\tfor i := range prefix {\n\t\tprefix[i] = make([]int, n+1)\n\t}\n\tfor r := 0; r < m; r++ {\n\t\tfor c := 0; c < n; c++ {\n\t\t\tprefix[r+1][c+1] = matrix[r][c] + prefix[r][c+1] + prefix[r+1][c] - prefix[r][c]\n\t\t}\n\t}\n\treturn prefix\n}\n\nfunc rangeSumQueryInMatrix(prefix [][]int, row1, col1, row2, col2 int) int {\n\treturn prefix[row2+1][col2+1] - prefix[row1][col2+1] - prefix[row2+1][col1] + prefix[row1][col1]\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\ndef new_range_sum_matrix(matrix: List[List[int]]) -> List[List[int]]:\n    m, n = len(matrix), len(matrix[0])\n    prefix = [[0] * (n + 1) for _ in range(m + 1)]\n    for r in range(m):\n        for c in range(n):\n            prefix[r + 1][c + 1] = (\n                matrix[r][c] + prefix[r][c + 1] + prefix[r + 1][c] - prefix[r][c]\n            )\n    return prefix\n\ndef range_sum_query_in_matrix(\n    prefix: List[List[int]], row1: int, col1: int, row2: int, col2: int\n) -> int:\n    return (\n        prefix[row2 + 1][col2 + 1]\n        - prefix[row1][col2 + 1]\n        - prefix[row2 + 1][col1]\n        + prefix[row1][col1]\n    )\n"
+  }
+ },
+ {
+  "id": "imp-82-regular-expression-matching",
+  "title": "Regular Expression Matching",
+  "difficulty": "Hard",
+  "course": "Dynamic Programming",
+  "topic": "Reference problems",
+  "tags": [
+   "dynamic-programming",
+   "string"
+  ],
+  "pattern": "Memoized DFS",
+  "summary": "btIsMatch(i,j) = does s[i:] match p[j:]? Handle '.' and '*'",
+  "brief": {
+   "statements": [
+    "Given a string s and a pattern p in which '.' matches any single character and '*' matches zero or more copies of the element just before it, return true if p matches the entire string s (not just a prefix), else false.",
+    "btIsMatch(i,j) = does s[i:] match p[j:]? Handle '.' and '*'."
+   ],
+   "recipe": "Memoized DFS; btIsMatch(i,j) = does s[i:] match p[j:]? Handle '.' and '*'",
+   "equation": null
+  },
+  "timeComplexity": "O(m·n)",
+  "spaceComplexity": "O(m·n)",
+  "echoes": [],
+  "similar": [
+   "imp-83-sentence-screen-fitting"
+  ],
+  "legacyRoom": "dynamic-programming/regular-expression-matching",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func isMatch(s string, p string) bool {\n\tmemo := make([][]int, len(s)+1)\n\tfor i := range memo {\n\t\tmemo[i] = make([]int, len(p)+1)\n\t\tfor j := range memo[i] {\n\t\t\tmemo[i][j] = -1\n\t\t}\n\t}\n\treturn btIsMatch(s, p, 0, 0, memo)\n}\n\nfunc btIsMatch(s, p string, i, j int, memo [][]int) bool {\n\tif memo[i][j] != -1 {\n\t\treturn memo[i][j] == 1\n\t}\n\tvar res bool\n\tif i == len(s) && j == len(p) {\n\t\tres = true\n\t} else if j == len(p) {\n\t\tres = false\n\t} else {\n\t\tmatch := i < len(s) && (s[i] == p[j] || p[j] == '.')\n\t\tif j+1 < len(p) && p[j+1] == '*' {\n\t\t\tres = btIsMatch(s, p, i, j+2, memo) || (match && btIsMatch(s, p, i+1, j, memo))\n\t\t} else {\n\t\t\tres = match && btIsMatch(s, p, i+1, j+1, memo)\n\t\t}\n\t}\n\tif res {\n\t\tmemo[i][j] = 1\n\t} else {\n\t\tmemo[i][j] = 0\n\t}\n\treturn res\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def is_match(s: str, p: str) -> bool:\n    memo = [[-1] * (len(p) + 1) for _ in range(len(s) + 1)]\n    return _bt_is_match(s, p, 0, 0, memo)\n\ndef _bt_is_match(s: str, p: str, i: int, j: int, memo) -> bool:\n    if memo[i][j] != -1:\n        return memo[i][j] == 1\n    if i == len(s) and j == len(p):\n        res = True\n    elif j == len(p):\n        res = False\n    else:\n        match = i < len(s) and (s[i] == p[j] or p[j] == '.')\n        if j + 1 < len(p) and p[j + 1] == '*':\n            res = _bt_is_match(s, p, i, j + 2, memo) or (\n                match and _bt_is_match(s, p, i + 1, j, memo)\n            )\n        else:\n            res = match and _bt_is_match(s, p, i + 1, j + 1, memo)\n    memo[i][j] = 1 if res else 0\n    return res"
+  }
+ },
+ {
+  "id": "imp-83-sentence-screen-fitting",
+  "title": "Sentence Screen Fitting",
+  "difficulty": "Medium",
+  "course": "Dynamic Programming",
+  "topic": "Reference problems",
+  "tags": [
+   "dynamic-programming",
+   "string"
+  ],
+  "pattern": "Pointer simulation",
+  "summary": "Circular sentence string; advance start by cols each row",
+  "brief": {
+   "statements": [
+    "Given a sentence as a list of words and a screen of rows × cols, return how many times the whole sentence can be written on the screen. Words keep their order, a word is never split across lines, consecutive words on a line are separated by one space, and a new copy continues right after the previous one.",
+    "Circular sentence string; advance start by cols each row."
+   ],
+   "recipe": "Pointer simulation; Circular sentence string; advance start by cols each row",
+   "equation": null
+  },
+  "timeComplexity": "O(rows · maxWordLen)",
+  "spaceComplexity": "O(sentence)",
+  "echoes": [
+   "guard-empty",
+   "prefix-sum"
+  ],
+  "similar": [
+   "imp-85-valid-palindrome-iii",
+   "imp-82-regular-expression-matching"
+  ],
+  "legacyRoom": "dynamic-programming/sentence-screen-fitting",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "import \"strings\"\n\nfunc wordsTyping(sentence []string, rows int, cols int) int {\n\ts := strings.Join(sentence, \" \") + \" \"\n\tn := len(s)\n\tstart := 0\n\tfor i := 0; i < rows; i++ {\n\t\tstart += cols\n\t\tif s[start%n] == ' ' {\n\t\t\tstart++\n\t\t} else {\n\t\t\tfor start > 0 && s[(start-1)%n] != ' ' {\n\t\t\t\tstart--\n\t\t\t}\n\t\t}\n\t}\n\treturn start / n\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\ndef wordsTyping(sentence: List[str], rows: int, cols: int) -> int:\n    s = \" \".join(sentence) + \" \"\n    n = len(s)\n    start = 0\n    for _ in range(rows):\n        start += cols\n        if s[start % n] == \" \":\n            start += 1\n        else:\n            while start > 0 and s[(start - 1) % n] != \" \":\n                start -= 1\n    return start // n"
+  }
+ },
+ {
+  "id": "imp-84-student-attendance-record-ii",
+  "title": "Student Attendance Record II",
+  "difficulty": "Hard",
+  "course": "Dynamic Programming",
+  "topic": "Reference problems",
+  "tags": [
+   "dynamic-programming"
+  ],
+  "pattern": "DP with 6 states [2A][3L]",
+  "summary": "Transition on P/L/A with mod 1e9+7",
+  "brief": {
+   "statements": [
+    "Given n, return how many attendance records of length n over the letters 'A' (absent), 'L' (late) and 'P' (present) are eligible for an award, meaning fewer than 2 'A' in total and never 3 or more consecutive 'L'. Return the count modulo 10⁹ + 7.",
+    "Transition on P/L/A with mod 1e9+7."
+   ],
+   "recipe": "DP with 6 states [2A][3L]; Transition on P/L/A with mod 1e9+7",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "echoes": [],
+  "similar": [],
+  "legacyRoom": "dynamic-programming/student-attendance-record-ii",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func checkRecord(n int) int {\n\tconst mod = 1_000_000_007\n\tdp := [2][3]int{}\n\tdp[0][0] = 1\n\tdp[0][1] = 1\n\tdp[1][0] = 1\n\tfor i := 2; i <= n; i++ {\n\t\tnd := [2][3]int{}\n\t\tnd[0][0] = (dp[0][0] + dp[0][1] + dp[0][2]) % mod\n\t\tnd[1][0] = (dp[1][0] + dp[1][1] + dp[1][2]) % mod\n\t\tnd[0][1] = dp[0][0]\n\t\tnd[0][2] = dp[0][1]\n\t\tnd[1][1] = dp[1][0]\n\t\tnd[1][2] = dp[1][1]\n\t\tnd[1][0] = (nd[1][0] + dp[0][0] + dp[0][1] + dp[0][2]) % mod\n\t\tdp = nd\n\t}\n\tres := 0\n\tfor a := 0; a < 2; a++ {\n\t\tfor l := 0; l < 3; l++ {\n\t\t\tres = (res + dp[a][l]) % mod\n\t\t}\n\t}\n\treturn res\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def check_record(n):\n    mod = 1_000_000_007\n    dp = [[0, 0, 0], [0, 0, 0]]\n    dp[0][0] = 1\n    dp[0][1] = 1\n    dp[1][0] = 1\n    for _ in range(2, n + 1):\n        nd = [[0, 0, 0], [0, 0, 0]]\n        nd[0][0] = (dp[0][0] + dp[0][1] + dp[0][2]) % mod\n        nd[1][0] = (dp[1][0] + dp[1][1] + dp[1][2]) % mod\n        nd[0][1] = dp[0][0]\n        nd[0][2] = dp[0][1]\n        nd[1][1] = dp[1][0]\n        nd[1][2] = dp[1][1]\n        nd[1][0] = (nd[1][0] + dp[0][0] + dp[0][1] + dp[0][2]) % mod\n        dp = nd\n    res = 0\n    for a in range(2):\n        for l in range(3):\n            res = (res + dp[a][l]) % mod\n    return res"
+  }
+ },
+ {
+  "id": "imp-85-valid-palindrome-iii",
+  "title": "Valid Palindrome III",
+  "difficulty": "Hard",
+  "course": "Dynamic Programming",
+  "topic": "Reference problems",
+  "tags": [
+   "dynamic-programming",
+   "string"
+  ],
+  "pattern": "LPS space-optimized DP",
+  "summary": "Rolling dp[j] = longest palindromic subsequence of s[i..j] while row i is filled",
+  "brief": {
+   "statements": [
+    "Given a string s and an integer k, return true if s is a k-palindrome, meaning it can become a palindrome by deleting at most k of its characters, and false otherwise.",
+    "Rolling dp[j] = longest palindromic subsequence of s[i..j] while row i is filled."
+   ],
+   "recipe": "LPS space-optimized DP; Rolling dp[j] = longest palindromic subsequence of s[i..j] while row i is filled",
+   "equation": null
+  },
+  "timeComplexity": "O(n²)",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "dp-transition"
+  ],
+  "similar": [
+   "imp-67-longest-palindromic-subsequence",
+   "imp-65-longest-common-subsequence",
+   "imp-76-distinct-subsequences",
+   "imp-62-filling-bookcase-shelves",
+   "imp-63-0-1-knapsack"
+  ],
+  "legacyRoom": "dynamic-programming/valid-palindrome-iii",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func isValidPalindrome(s string, k int) bool {\n\tn := len(s)\n\tdp := make([]int, n)\n\tfor i := range dp {\n\t\tdp[i] = 1\n\t}\n\tfor i := n - 2; i >= 0; i-- {\n\t\tprev := 0\n\t\tfor j := i + 1; j < n; j++ {\n\t\t\ttmp := dp[j]\n\t\t\tif s[i] == s[j] {\n\t\t\t\tdp[j] = prev + 2\n\t\t\t} else if dp[j-1] > dp[j] {\n\t\t\t\tdp[j] = dp[j-1]\n\t\t\t}\n\t\t\tprev = tmp\n\t\t}\n\t}\n\treturn n-dp[n-1] <= k\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def is_valid_palindrome(s: str, k: int) -> bool:\n    b = s.encode('utf-8')\n    n = len(b)\n    dp = [1] * n\n    for i in range(n - 2, -1, -1):\n        prev = 0\n        for j in range(i + 1, n):\n            tmp = dp[j]\n            if b[i] == b[j]:\n                dp[j] = prev + 2\n            elif dp[j - 1] > dp[j]:\n                dp[j] = dp[j - 1]\n            prev = tmp\n    return n - dp[n - 1] <= k"
+  }
+ },
+ {
+  "id": "climbing-stairs",
+  "title": "Climbing Stairs",
+  "difficulty": "Easy",
+  "course": "Dynamic Programming",
+  "topic": "1-D tables",
+  "tags": [
+   "dynamic-programming",
+   "math"
+  ],
+  "pattern": "1D DP / Fibonacci",
+  "summary": "Each step is reached from one-below or two-below",
+  "brief": {
+   "statements": [
+    "Given an integer n (the number of stairs), where each move climbs either 1 or 2 steps, return the number of distinct move sequences that reach the top.",
+    "Each step is reached from one-below or two-below."
+   ],
+   "recipe": "1D DP / Fibonacci; Each step is reached from one-below or two-below",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "echoes": [],
+  "similar": [],
+  "legacyRoom": "dynamic-programming/climbing-stairs",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func climbStairs(n int) int {\n\tif n <= 2 {\n\t\treturn n\n\t}\n\tprev, cur := 1, 2\n\tfor i := 3; i <= n; i++ {\n\t\tprev, cur = cur, prev+cur\n\t}\n\treturn cur\n}\n"
+  },
+  "portSolution": null
+ },
+ {
+  "id": "edit-distance",
+  "title": "Edit Distance",
+  "difficulty": "Hard",
+  "course": "Dynamic Programming",
+  "topic": "2-D tables",
+  "tags": [
+   "dynamic-programming",
+   "string"
+  ],
+  "pattern": "2D DP edit distance",
+  "summary": "Grid: equal chars take the diagonal; else 1+min(up,left,diag)",
+  "brief": {
+   "statements": [
+    "Given two strings word1 and word2 of lowercase letters, return the minimum number of single-character insertions, deletions, and replacements needed to turn word1 into word2.",
+    "Grid: equal chars take the diagonal; else 1+min(up,left,diag)."
+   ],
+   "recipe": "2D DP edit distance; Grid: equal chars take the diagonal; else 1+min(up,left,diag)",
+   "equation": null
+  },
+  "timeComplexity": "O(m*n)",
+  "spaceComplexity": "O(m*n)",
+  "echoes": [],
+  "similar": [],
+  "legacyRoom": "dynamic-programming/edit-distance",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func editDistance(word1 string, word2 string) int {\n\tm, n := len(word1), len(word2)\n\tdp := make([][]int, m+1)\n\tfor i := range dp {\n\t\tdp[i] = make([]int, n+1)\n\t}\n\tfor i := 0; i <= m; i++ {\n\t\tdp[i][0] = i\n\t}\n\tfor j := 0; j <= n; j++ {\n\t\tdp[0][j] = j\n\t}\n\tfor i := 1; i <= m; i++ {\n\t\tfor j := 1; j <= n; j++ {\n\t\t\tif word1[i-1] == word2[j-1] {\n\t\t\t\tdp[i][j] = dp[i-1][j-1]\n\t\t\t} else {\n\t\t\t\tdp[i][j] = 1 + min(dp[i-1][j], dp[i][j-1], dp[i-1][j-1])\n\t\t\t}\n\t\t}\n\t}\n\treturn dp[m][n]\n}\n"
+  },
+  "portSolution": null
+ }
+]

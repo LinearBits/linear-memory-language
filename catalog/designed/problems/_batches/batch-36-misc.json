@@ -1,0 +1,371 @@
+[
+ {
+  "id": "prep-tries-find-distinct-palindromic-sub",
+  "title": "Find Distinct Palindromic Substrings",
+  "difficulty": "Hard",
+  "course": "Tries",
+  "topic": "Tries",
+  "tags": [
+   "trie"
+  ],
+  "pattern": "Suffix trie + palindrome check",
+  "summary": "Insert every suffix; DFS each trie path and count distinct palindromes",
+  "brief": {
+   "statements": [
+    "Given a string s of lowercase letters, return the number of distinct non-empty substrings of s that are palindromes; each different string counts once, however often it occurs.",
+    "Insert every suffix; DFS each trie path and count distinct palindromes."
+   ],
+   "recipe": "at each node test its path string for a palindrome; one node = one distinct substring",
+   "equation": null
+  },
+  "timeComplexity": "O(n³)",
+  "spaceComplexity": "O(n²)",
+  "echoes": [
+   "guard-empty",
+   "node-struct",
+   "visited-mark",
+   "two-pointer-move",
+   "trie-descend"
+  ],
+  "similar": [
+   "trie",
+   "prep-design-phone-directory",
+   "prep-design-dictionary-and-spell",
+   "prep-tries-longest-repeated-substring",
+   "prep-design-detect-squares"
+  ],
+  "legacyRoom": "tries/prep-tries-find-distinct-palindromic-sub",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type SuffixTrieNode struct {\n\tchildren map[rune]*SuffixTrieNode\n}\n\nfunc newSuffixTrieNode() *SuffixTrieNode {\n\treturn &SuffixTrieNode{children: make(map[rune]*SuffixTrieNode)}\n}\n\nfunc buildSuffixTrie(s string) *SuffixTrieNode {\n\troot := newSuffixTrieNode()\n\tfor i := 0; i < len(s); i++ {\n\t\tnode := root\n\t\tfor j := i; j < len(s); j++ {\n\t\t\tch := rune(s[j])\n\t\t\tif node.children[ch] == nil {\n\t\t\t\tnode.children[ch] = newSuffixTrieNode()\n\t\t\t}\n\t\t\tnode = node.children[ch]\n\t\t}\n\t}\n\treturn root\n}\n\nfunc isPalindrome(s string) bool {\n\tfor i, j := 0, len(s)-1; i < j; i, j = i+1, j-1 {\n\t\tif s[i] != s[j] {\n\t\t\treturn false\n\t\t}\n\t}\n\treturn true\n}\n\nfunc findPaliSub(node *SuffixTrieNode, s string, seen map[string]bool) int {\n\tif node == nil {\n\t\treturn 0\n\t}\n\tcount := 0\n\tif isPalindrome(s) && s != \"\" && !seen[s] {\n\t\tseen[s] = true\n\t\tcount++\n\t}\n\tfor ch, child := range node.children {\n\t\tcount += findPaliSub(child, s+string(ch), seen)\n\t}\n\treturn count\n}\n\nfunc findDistinctPalindromicSub(s string) int {\n\troot := buildSuffixTrie(s)\n\treturn findPaliSub(root, \"\", make(map[string]bool))\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "class SuffixTrieNode:\n    def __init__(self):\n        self.children = {}\n\ndef build_suffix_trie(data):\n    root = SuffixTrieNode()\n    n = len(data)\n    for i in range(n):\n        node = root\n        for j in range(i, n):\n            ch = data[j]  # byte value 0-255, used as rune key (Go: rune(s[j]))\n            if ch not in node.children:\n                node.children[ch] = SuffixTrieNode()\n            node = node.children[ch]\n    return root\n\ndef _is_palindrome_bytes(b):\n    i, j = 0, len(b) - 1\n    while i < j:\n        if b[i] != b[j]:\n            return False\n        i += 1\n        j -= 1\n    return True\n\ndef find_pali_sub(node, acc_bytes, seen):\n    if node is None:\n        return 0\n    count = 0\n    if _is_palindrome_bytes(acc_bytes) and len(acc_bytes) > 0 and bytes(acc_bytes) not in seen:\n        seen.add(bytes(acc_bytes))\n        count += 1\n    for ch, child in node.children.items():\n        # Go: s + string(ch) where ch is rune(byte); string(rune) is UTF-8 encoding of codepoint ch.\n        appended = chr(ch).encode('utf-8')\n        count += find_pali_sub(child, acc_bytes + appended, seen)\n    return count\n\ndef find_distinct_palindromic_sub(s):\n    data = s.encode('utf-8')  # Go indexes strings by byte\n    root = build_suffix_trie(data)\n    return find_pali_sub(root, b\"\", set())"
+  }
+ },
+ {
+  "id": "prep-tries-longest-repeated-substring",
+  "title": "Longest repeated substring",
+  "difficulty": "Medium",
+  "course": "Tries",
+  "topic": "Tries",
+  "tags": [
+   "trie",
+   "array"
+  ],
+  "pattern": "Suffix array + LCP scan",
+  "summary": "Sort all suffixes; the longest common prefix found among adjacent pairs is the repeat",
+  "brief": {
+   "statements": [
+    "Given a string str, return its longest substring that occurs at least twice (the two occurrences may overlap), or \"\" if no substring repeats; when several repeated substrings share the maximum length, any one of them is accepted.",
+    "Sort all suffixes; the longest common prefix found among adjacent pairs is the repeat."
+   ],
+   "recipe": "sort suffixes; take max lcp over adjacent pairs",
+   "equation": null
+  },
+  "timeComplexity": "O(s^2 log s)",
+  "spaceComplexity": "O(s)",
+  "echoes": [
+   "sort-call",
+   "visited-mark"
+  ],
+  "similar": [
+   "prep-tries-find-distinct-palindromic-sub"
+  ],
+  "legacyRoom": "tries/prep-tries-longest-repeated-substring",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "import (\n\t\"sort\"\n)\n\nfunc lcp(a, b string) string {\n\tn := len(a)\n\tif len(b) < n {\n\t\tn = len(b)\n\t}\n\tfor i := 0; i < n; i++ {\n\t\tif a[i] != b[i] {\n\t\t\treturn a[:i]\n\t\t}\n\t}\n\treturn a[:n]\n}\n\nfunc longestRepeatedSubstring(str string) string {\n\tn := len(str)\n\tif n == 0 {\n\t\treturn \"\"\n\t}\n\tsuffixes := make([]string, n)\n\tfor i := 0; i < n; i++ {\n\t\tsuffixes[i] = str[i:]\n\t}\n\tsort.Strings(suffixes)\n\tlongest := \"\"\n\tfor i := 1; i < n; i++ {\n\t\tcommon := lcp(suffixes[i-1], suffixes[i])\n\t\tif len(common) > len(longest) {\n\t\t\tlongest = common\n\t\t}\n\t}\n\treturn longest\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def longest_repeated_substring(text: str) -> str:\n    suffixes = sorted(text[index:] for index in range(len(text)))\n    best = \"\"\n    for first, second in zip(suffixes, suffixes[1:]):\n        length = 0\n        while length < min(len(first), len(second)) and first[length] == second[length]:\n            length += 1\n        if length > len(best):\n            best = first[:length]\n    return best"
+  }
+ },
+ {
+  "id": "trie-methods-core",
+  "title": "Implement trie methods",
+  "difficulty": "Medium",
+  "course": "Tries",
+  "topic": "Foundation",
+  "tags": [
+   "trie"
+  ],
+  "pattern": "Trie with 26-way branching",
+  "summary": "Each char descends one level; isEnd flags a complete word",
+  "brief": {
+   "statements": [
+    "Given a sequence of insert(word), search(word) and startsWith(prefix) calls on an initially empty trie of lowercase words, return the answers of the search and startsWith calls in order: search is true only if that exact word was inserted, startsWith is true if some inserted word begins with the prefix.",
+    "Each char descends one level; isEnd flags a complete word."
+   ],
+   "recipe": "insert creates nodes; search walks + isEnd; startsWith walks only",
+   "equation": null
+  },
+  "timeComplexity": "O(s) insert, O(s) search/prefix",
+  "spaceComplexity": "O(s) insert, O(1) search/prefix",
+  "echoes": [],
+  "similar": [],
+  "legacyRoom": "tries/trie-methods-core",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type TrieNode struct {\n\tchildren [26]*TrieNode\n\tisEnd    bool\n}\n\ntype Trie struct {\n\troot *TrieNode\n}\n\nfunc newTrie() *Trie {\n\treturn &Trie{root: &TrieNode{}}\n}\n\nfunc (t *Trie) insert(word string) {\n\tnode := t.root\n\tfor i := 0; i < len(word); i++ {\n\t\tidx := word[i] - 'a'\n\t\tif node.children[idx] == nil {\n\t\t\tnode.children[idx] = &TrieNode{}\n\t\t}\n\t\tnode = node.children[idx]\n\t}\n\tnode.isEnd = true\n}\n\nfunc (t *Trie) search(word string) bool {\n\tnode := t.root\n\tfor i := 0; i < len(word); i++ {\n\t\tidx := word[i] - 'a'\n\t\tif node.children[idx] == nil {\n\t\t\treturn false\n\t\t}\n\t\tnode = node.children[idx]\n\t}\n\treturn node != nil && node.isEnd\n}\n\nfunc (t *Trie) startsWith(prefix string) bool {\n\tnode := t.root\n\tfor i := 0; i < len(prefix); i++ {\n\t\tidx := prefix[i] - 'a'\n\t\tif node.children[idx] == nil {\n\t\t\treturn false\n\t\t}\n\t\tnode = node.children[idx]\n\t}\n\treturn node != nil\n}\n"
+  },
+  "portSolution": null
+ },
+ {
+  "id": "heap-operations",
+  "title": "Heap operations",
+  "difficulty": "Medium",
+  "course": "Heaps",
+  "topic": "Operations",
+  "tags": [
+   "heap",
+   "tree",
+   "priority-queue"
+  ],
+  "pattern": "Binary min-heap",
+  "summary": "Binary min-heap insert and extract-min on a complete tree, showing sift-up and sift-down step by step.",
+  "brief": {
+   "statements": [
+    "Given a script of insert(value) and extract operations on an initially empty binary min-heap, return the values returned by the extract operations in order, where each extract removes and returns the current minimum; extract is only called on a non-empty heap.",
+    "The array parent-child rule localizes every repair to one ancestor path when sifting up or down."
+   ],
+   "recipe": "append then sift up on insert; replace the root with the tail then sift down on extract",
+   "equation": null
+  },
+  "timeComplexity": "O(log n) per insert/extract",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "guard-empty",
+   "dequeue",
+   "sort-call",
+   "running-best",
+   "swap"
+  ],
+  "similar": [
+   "imp-6-find-shortest-path-with-dijkstra-s"
+  ],
+  "legacyRoom": "heaps/heap-operations",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type MinHeap struct{ a []int }\n\nfunc (h *MinHeap) Insert(v int) {\n\th.a = append(h.a, v)\n\th.siftUp(len(h.a) - 1)\n}\n\nfunc (h *MinHeap) ExtractMin() int {\n\tif len(h.a) == 0 {\n\t\treturn 0\n\t}\n\tmin := h.a[0]\n\tlast := len(h.a) - 1\n\th.a[0] = h.a[last]\n\th.a = h.a[:last]\n\tif len(h.a) > 0 {\n\t\th.siftDown(0)\n\t}\n\treturn min\n}\n\nfunc (h *MinHeap) siftUp(i int) {\n\tfor i > 0 {\n\t\tp := (i - 1) / 2\n\t\tif h.a[i] >= h.a[p] {\n\t\t\treturn\n\t\t}\n\t\th.a[i], h.a[p] = h.a[p], h.a[i]\n\t\ti = p\n\t}\n}\n\nfunc (h *MinHeap) siftDown(i int) {\n\tn := len(h.a)\n\tfor {\n\t\tl, r, smallest := 2*i+1, 2*i+2, i\n\t\tif l < n && h.a[l] < h.a[smallest] {\n\t\t\tsmallest = l\n\t\t}\n\t\tif r < n && h.a[r] < h.a[smallest] {\n\t\t\tsmallest = r\n\t\t}\n\t\tif smallest == i {\n\t\t\treturn\n\t\t}\n\t\th.a[i], h.a[smallest] = h.a[smallest], h.a[i]\n\t\ti = smallest\n\t}\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "class MinHeap:\n    def __init__(self):\n        self.values: list[int] = []\n\n    def insert(self, value: int) -> None:\n        self.values.append(value)\n        index = len(self.values) - 1\n        while index:\n            parent = (index - 1) // 2\n            if self.values[parent] <= self.values[index]:\n                break\n            self.values[parent], self.values[index] = self.values[index], self.values[parent]\n            index = parent\n\n    def extract_min(self) -> int | None:\n        if not self.values:\n            return None\n        minimum = self.values[0]\n        last = self.values.pop()\n        if self.values:\n            self.values[0] = last\n            index = 0\n            while True:\n                left, right = 2 * index + 1, 2 * index + 2\n                smallest = min((index, left, right), key=lambda i: self.values[i] if i < len(self.values) else float(\"inf\"))\n                if smallest == index:\n                    break\n                self.values[index], self.values[smallest] = self.values[smallest], self.values[index]\n                index = smallest\n        return minimum"
+  }
+ },
+ {
+  "id": "department-salaries-core",
+  "title": "Department top three salaries",
+  "difficulty": "Hard",
+  "course": "Database",
+  "topic": "Foundation",
+  "tags": [
+   "database"
+  ],
+  "pattern": "Window Function (DENSE_RANK)",
+  "summary": "`DENSE_RANK() OVER (PARTITION BY departmentId ORDER BY salary DESC)` assigns rank without gaps for ties",
+  "brief": {
+   "statements": [
+    "Given an Employee table (id, name, salary, departmentId) and a Department table (id, name), return (Department, Employee, Salary) for every employee whose salary is one of the three highest distinct salaries in their department, in any order.",
+    "`DENSE_RANK() OVER (PARTITION BY departmentId ORDER BY salary DESC)` assigns rank without gaps for ties."
+   ],
+   "recipe": "`DENSE_RANK() OVER (PARTITION BY departmentId ORDER BY salary DESC)` assigns rank without gaps for ties; Filter `WHERE rnk <= 3`",
+   "equation": null
+  },
+  "timeComplexity": "O(n log n)",
+  "spaceComplexity": "O(n)",
+  "echoes": [],
+  "similar": [],
+  "legacyRoom": "database/department-top-three-salaries",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "import (\n\t\"sort\"\n)\n\ntype Employee struct {\n\tID           int\n\tName         string\n\tSalary       int\n\tDepartmentID int\n}\n\ntype Department struct {\n\tID   int\n\tName string\n}\n\ntype Result struct {\n\tDepartment string\n\tEmployee   string\n\tSalary     int\n}\n\nfunc auditHighEarners(employees []Employee, departments []Department) []Result {\n\tif len(employees) == 0 || len(departments) == 0 {\n\t\treturn []Result{}\n\t}\n\tdeptNames := make(map[int]string)\n\tfor _, dept := range departments {\n\t\tdeptNames[dept.ID] = dept.Name\n\t}\n\tgroupedEmployees := make(map[int][]Employee)\n\tfor _, emp := range employees {\n\t\tif _, exists := deptNames[emp.DepartmentID]; exists {\n\t\t\tgroupedEmployees[emp.DepartmentID] = append(groupedEmployees[emp.DepartmentID], emp)\n\t\t}\n\t}\n\tresults := []Result{}\n\tvar sortedDeptIDs []int\n\tfor deptID := range groupedEmployees {\n\t\tsortedDeptIDs = append(sortedDeptIDs, deptID)\n\t}\n\tsort.Ints(sortedDeptIDs)\n\tfor _, deptID := range sortedDeptIDs {\n\t\tdeptEmployees := groupedEmployees[deptID]\n\t\tdeptName := deptNames[deptID]\n\t\tuniqueSalariesMap := make(map[int]bool)\n\t\tfor _, emp := range deptEmployees {\n\t\t\tuniqueSalariesMap[emp.Salary] = true\n\t\t}\n\t\tuniqueSalaries := make([]int, 0, len(uniqueSalariesMap))\n\t\tfor sal := range uniqueSalariesMap {\n\t\t\tuniqueSalaries = append(uniqueSalaries, sal)\n\t\t}\n\t\tsort.Slice(uniqueSalaries, func(i, j int) bool {\n\t\t\treturn uniqueSalaries[i] > uniqueSalaries[j]\n\t\t})\n\t\tlimit := 3\n\t\tif len(uniqueSalaries) < limit {\n\t\t\tlimit = len(uniqueSalaries)\n\t\t}\n\t\ttopSalariesSet := make(map[int]bool)\n\t\tfor i := 0; i < limit; i++ {\n\t\t\ttopSalariesSet[uniqueSalaries[i]] = true\n\t\t}\n\t\tvar deptHighEarners []Result\n\t\tfor _, emp := range deptEmployees {\n\t\t\tif topSalariesSet[emp.Salary] {\n\t\t\t\tdeptHighEarners = append(deptHighEarners, Result{\n\t\t\t\t\tDepartment: deptName,\n\t\t\t\t\tEmployee:   emp.Name,\n\t\t\t\t\tSalary:     emp.Salary,\n\t\t\t\t})\n\t\t\t}\n\t\t}\n\t\tsort.Slice(deptHighEarners, func(i, j int) bool {\n\t\t\tif deptHighEarners[i].Salary != deptHighEarners[j].Salary {\n\t\t\t\treturn deptHighEarners[i].Salary > deptHighEarners[j].Salary\n\t\t\t}\n\t\t\treturn deptHighEarners[i].Employee < deptHighEarners[j].Employee\n\t\t})\n\t\tresults = append(results, deptHighEarners...)\n\t}\n\treturn results\n}\n"
+  },
+  "portSolution": null
+ },
+ {
+  "id": "interval-scheduling",
+  "title": "Interval scheduling (activity selection)",
+  "difficulty": "Medium",
+  "course": "Greedy",
+  "topic": "Scheduling",
+  "tags": [
+   "greedy",
+   "sorting",
+   "intervals"
+  ],
+  "pattern": "Earliest-finish-time greedy selection",
+  "summary": "Sort intervals by end time (ties by start), then greedily keep each interval that starts at or after the last kept end, returning a largest non-overlapping set.",
+  "brief": {
+   "statements": [
+    "Given a list of intervals [start, end] with start ≤ end, return a largest set of pairwise non-overlapping intervals (sharing an endpoint is allowed), sorted by end then start; if several largest sets exist, return the one whose (end, start) list is lexicographically smallest.",
+    "Sort intervals by end time (ties by start), then greedily keep each interval that starts at or after the last kept end, returning a largest non-overlapping set."
+   ],
+   "recipe": "sort by end, then start; accept an interval whose start reaches the last end; update the last end",
+   "equation": null
+  },
+  "timeComplexity": "O(n log n)",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "guard-empty",
+   "sort-call"
+  ],
+  "similar": [
+   "prep-intervals-merge-intervals",
+   "prep-intervals-weighted-job-scheduler",
+   "prep-intervals-meeting-rooms-ii",
+   "prep-intervals-schedule-meetings",
+   "prep-intervals-count-intervals-range"
+  ],
+  "legacyRoom": "greedy/interval-scheduling",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "import \"sort\"\n\nfunc maxNonOverlapping(intervals [][2]int) [][2]int {\n\tsort.Slice(intervals, func(i, j int) bool {\n\t\tif intervals[i][1] != intervals[j][1] {\n\t\t\treturn intervals[i][1] < intervals[j][1]\n\t\t}\n\t\treturn intervals[i][0] < intervals[j][0]\n\t})\n\n\tchosen := make([][2]int, 0, len(intervals))\n\tlastEnd := 0\n\tif len(intervals) > 0 {\n\t\tlastEnd = intervals[0][0]\n\t}\n\n\tfor _, iv := range intervals {\n\t\tif iv[0] >= lastEnd {\n\t\t\tchosen = append(chosen, iv)\n\t\t\tlastEnd = iv[1]\n\t\t}\n\t}\n\treturn chosen\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def max_non_overlapping(intervals: list[tuple[int, int]]) -> list[tuple[int, int]]:\n    intervals = sorted(intervals, key=lambda item: (item[1], item[0]))\n    chosen = []\n    last_end = intervals[0][0] if intervals else 0\n    for interval in intervals:\n        if interval[0] >= last_end:\n            chosen.append(interval)\n            last_end = interval[1]\n    return chosen"
+  }
+ },
+ {
+  "id": "minimum-window-substring-core",
+  "title": "Minimum window substring",
+  "difficulty": "Medium",
+  "course": "Sliding Window",
+  "topic": "Foundation",
+  "tags": [
+   "sliding-window",
+   "array"
+  ],
+  "pattern": "Sliding Window with freq array",
+  "summary": "Use a frequency array `[128]int` for `t`. Track `need` = how many characters of `t` (with repeats) the window still lacks",
+  "brief": {
+   "statements": [
+    "Given strings s and t, return the shortest substring of s that contains every character of t, counting repeats (the leftmost one if several are equally short), or \"\" if no substring does.",
+    "Use a frequency array `[128]int` for `t`. Track `need` = how many characters of `t` (with repeats) the window still lacks."
+   ],
+   "recipe": "Count required characters in `freq`; expand right to satisfy them, then shrink left while all are covered, keeping the shortest valid window.",
+   "equation": null
+  },
+  "timeComplexity": "O(m+n)",
+  "spaceComplexity": "O(1)",
+  "echoes": [],
+  "similar": [],
+  "legacyRoom": "sliding-window/minimum-window-substring",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func minWindow(s string, t string) string {\n\tif len(s) < len(t) {\n\t\treturn \"\"\n\t}\n\tvar freq [128]int\n\tfor i := 0; i < len(t); i++ {\n\t\tfreq[t[i]]++\n\t}\n\tneed := len(t)\n\tminLen, minStart := len(s)+1, 0\n\tl := 0\n\tfor r := 0; r < len(s); r++ {\n\t\tif freq[s[r]] > 0 {\n\t\t\tneed--\n\t\t}\n\t\tfreq[s[r]]--\n\t\tfor need == 0 {\n\t\t\tif r-l+1 < minLen {\n\t\t\t\tminLen = r - l + 1\n\t\t\t\tminStart = l\n\t\t\t}\n\t\t\tfreq[s[l]]++\n\t\t\tif freq[s[l]] > 0 {\n\t\t\t\tneed++\n\t\t\t}\n\t\t\tl++\n\t\t}\n\t}\n\tif minLen > len(s) {\n\t\treturn \"\"\n\t}\n\treturn s[minStart : minStart+minLen]\n}\n"
+  },
+  "portSolution": null
+ },
+ {
+  "id": "subarray-sum-k-core",
+  "title": "Subarray sum equals k",
+  "difficulty": "Easy",
+  "course": "Prefix Sum",
+  "topic": "Foundation",
+  "tags": [
+   "prefix-sum"
+  ],
+  "pattern": "Prefix Sum Map",
+  "summary": "If `prefix[j] - prefix[i] == k`, then subarray `[i+1..j]` sums to `k`",
+  "brief": {
+   "statements": [
+    "Given an integer array nums and an integer k, return the number of non-empty contiguous subarrays whose elements sum to exactly k.",
+    "If `prefix[j] - prefix[i] == k`, then subarray `[i+1..j]` sums to `k`."
+   ],
+   "recipe": "If `prefix[j] - prefix[i] == k`, then subarray `[i+1..j]` sums to `k`; Use a hashmap counting how many times each prefix sum has occurred",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "echoes": [],
+  "similar": [],
+  "legacyRoom": "prefix-sum/subarray-sum-equals-k",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func subarraySum(nums []int, k int) int {\n\tprefixMap := map[int]int{0: 1}\n\tsum, cnt := 0, 0\n\tfor _, num := range nums {\n\t\tsum += num\n\t\tif c, ok := prefixMap[sum-k]; ok {\n\t\t\tcnt += c\n\t\t}\n\t\tprefixMap[sum]++\n\t}\n\treturn cnt\n}\n"
+  },
+  "portSolution": null
+ },
+ {
+  "id": "prep-prefix-sum-array-manipulation",
+  "title": "Array Manipulation",
+  "difficulty": "Medium",
+  "course": "Prefix Sum",
+  "topic": "Prefix sum",
+  "tags": [
+   "prefix-sum",
+   "array"
+  ],
+  "pattern": "Difference Array + Prefix Sum",
+  "summary": "Use a **difference array**: for each query `[a,b,k]`, do `diff[a] += k` and `diff[b+1] -= k`",
+  "brief": {
+   "statements": [
+    "Given n (an array of n zeros, indexed 1..n) and m queries [a, b, k] that each add k to every position from a to b inclusive, return the largest value in the array after all queries are applied.",
+    "Use a **difference array**: for each query `[a,b,k]`, do `diff[a] += k` and `diff[b+1] -= k`."
+   ],
+   "recipe": "Use a **difference array**: for each query `[a,b,k]`, do `diff[a] += k` and `diff[b+1] -= k`; Prefix sum of the difference array reconstructs the actual values",
+   "equation": null
+  },
+  "timeComplexity": "O(n+m)",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "sort-call",
+   "running-best"
+  ],
+  "similar": [
+   "prep-prefix-sum-continuous-subarray-sum"
+  ],
+  "legacyRoom": "prefix-sum/array-manipulation",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func arrayManipulation(n int32, queries [][]int32) int64 {\n\tdiff := make([]int64, n+2)\n\tfor _, q := range queries {\n\t\ta, b, k := q[0], q[1], int64(q[2])\n\t\tdiff[a] += k\n\t\tdiff[b+1] -= k\n\t}\n\tvar res, cur int64\n\tfor i := int32(1); i <= n; i++ {\n\t\tcur += diff[i]\n\t\tif cur > res {\n\t\t\tres = cur\n\t\t}\n\t}\n\treturn res\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\ndef arrayManipulation(n: int, queries: List[List[int]]) -> int:\n    diff = [0] * (n + 2)\n    for q in queries:\n        a, b, k = q[0], q[1], q[2]\n        diff[a] += k\n        diff[b + 1] -= k\n    res = 0\n    cur = 0\n    for i in range(1, n + 1):\n        cur += diff[i]\n        if cur > res:\n            res = cur\n    return res"
+  }
+ },
+ {
+  "id": "prep-prefix-sum-continuous-subarray-sum",
+  "title": "Continuous Subarray Sum",
+  "difficulty": "Medium",
+  "course": "Prefix Sum",
+  "topic": "Prefix sum",
+  "tags": [
+   "prefix-sum"
+  ],
+  "pattern": "Prefix Sum Mod Map",
+  "summary": "`prefix[j] - prefix[i]` is a multiple of `k` iff `prefix[j] % k == prefix[i] % k`",
+  "brief": {
+   "statements": [
+    "Given an integer array nums and an integer k ≥ 1, return true if some contiguous subarray of length at least 2 has a sum that is a multiple of k (0 counts as a multiple), and false otherwise.",
+    "`prefix[j] - prefix[i]` is a multiple of `k` iff `prefix[j] % k == prefix[i] % k`."
+   ],
+   "recipe": "seed remainder 0 at index −1; normalize each running remainder; store only its first index; return true when it recurs at least two positions later",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(min(n,k))",
+  "echoes": [
+   "prefix-sum"
+  ],
+  "similar": [
+   "prep-prefix-sum-array-manipulation",
+   "prep-prefix-sum-subarray-sum-equals-k"
+  ],
+  "legacyRoom": "prefix-sum/continuous-subarray-sum",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func checkSubarraySum(nums []int, k int) bool {\n\tmodMap := map[int]int{0: -1}\n\tprefix := 0\n\tfor i, num := range nums {\n\t\tprefix = (prefix + num) % k\n\t\tif prefix < 0 {\n\t\t\tprefix += k\n\t\t}\n\t\tif prev, ok := modMap[prefix]; ok {\n\t\t\tif i-prev >= 2 {\n\t\t\t\treturn true\n\t\t\t}\n\t\t} else {\n\t\t\tmodMap[prefix] = i\n\t\t}\n\t}\n\treturn false\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\nclass Solution:\n    def checkSubarraySum(self, nums: List[int], k: int) -> bool:\n        mod_map = {0: -1}\n        prefix = 0\n        for i, num in enumerate(nums):\n            prefix = (prefix + num) % k\n            if prefix < 0:\n                prefix += k\n            if prefix in mod_map:\n                prev = mod_map[prefix]\n                if i - prev >= 2:\n                    return True\n            else:\n                mod_map[prefix] = i\n        return False"
+  }
+ }
+]

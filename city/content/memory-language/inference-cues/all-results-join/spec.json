@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "path": "content/memory-language/grammar.md",
+    "version": "v2.16",
+    "sha256": "387aca6ffc1abbacc37c624897de1053319be5142f8098de16762f4dbee7b79d"
+  },
+  "id": "all-results-join",
+  "name": "All-results join",
+  "meaning": "waiting for every required distinct task before consuming their combined results",
+  "observation": "Ness steadies a serving tray with three distinctly shaped recesses: a bread plate and a fruit bowl fill two, while the third soup-bowl recess is empty. The matching soup bowl is visibly only half filled under a still-pouring pot beside the tray; the completed two dishes remain held back with the tray.",
+  "inference": "the combined meal requires three different results; the two completed dishes must wait for the remaining soup task.",
+  "hops": 2,
+  "code": "Start the required distinct jobs, await all required completions, then build or consume their combined result. Failure and cancellation follow the reference API's explicit policy.",
+  "when": "The reference uses a join, barrier or aggregate await across distinct required tasks whose results are needed together. Authoring limits: Show distinct outputs, the complete required set and one visibly unfinished member. shared-result has matching requests for one job; this has different jobs for one combined use. Do not infer atomic side effects, simultaneous start, all-or-nothing transactions, or that every await-all API waits after a failure. No second serving trip begins early.",
+  "guard": "Two distinct finished dishes wait beside the missing third place and its still-unfinished dish; matching callers sharing one job is different.",
+  "budget": "One existing human; the three result sites and outputs form one DATA group, with the unfinished vessel belonging to existing kitchen/workshop furniture or charged as one additional element.",
+  "prompt": "Handcrafted 1:12 miniature diorama stop-motion still, 4:3, deep focus, warm kitchen workbench, one soft light. Canonical Ness, dark curls, black jacket, gold badge, holds a serving tray with THREE distinct fitted recesses. A finished bread plate fills one and a fruit bowl fills another; the clearly bowl-shaped third recess is empty. Directly beside it, the matching soup bowl is only HALF filled under a tilted pot whose thick stream is still pouring; the pot rests on a simple fixed cradle, no unseen hand. Ness waits with the whole tray, brows gently pinched, closed mouth, shoulders braced and gaze on the unfinished bowl. Keep bread, fruit and missing soup visibly different. No extra diners, duplicated dishes, moving finished food, gears, arrows or text.",
+  "question": "Why is the ready bread and fruit still waiting on the tray?",
+  "hint": "Compare the tray's complete set of places with the one distinct dish still being finished.",
+  "nearMiss": "Matching callers sharing one unfinished computation",
+  "nearMissRequires": "identical requests converging on the same output; this tray requires three different results and is missing one of them",
+  "family": "inference",
+  "path": "memory-language/inference-cues/all-results-join",
+  "spec": "memory-language/inference-cues/all-results-join/spec.json",
+  "promptPath": "memory-language/inference-cues/all-results-join/prompt.md",
+  "sheet": "memory-language/inference-cues/all-results-join/sheet.png",
+  "artKey": "inference/all-results-join",
+  "characterReferences": [
+    "memory-language/characters/ness/sheet.png"
+  ]
+}

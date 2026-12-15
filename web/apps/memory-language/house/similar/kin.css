@@ -1,0 +1,759 @@
+/*
+ * The Similar face (kin signs, computed collisions, the pairs sheet) and the
+ * comparison's difference radar.
+ *
+ * One colour grammar: a shared sign wears its lane, a collision wears --warn,
+ * and nothing else is tinted. Relations ("Same pattern", "Shared code shape")
+ * are kinship, not language, so their chips stay neutral on purpose. Glass
+ * follows the theme; every hue resolves through the -ink / -soft lane mixes so
+ * it holds on frosted near-white as well as on smoked glass.
+ */
+
+@import '../../rooms/memory-room-tokens.css';
+
+/* -------------------------------------------------------------------- face */
+
+.mroom-kin {
+  container: mroom-kin / inline-size;
+  display: grid;
+  align-content: start;
+  gap: 0.65rem;
+  min-width: 0;
+  padding: 0.6rem;
+}
+
+.mroom-kin__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 0.1rem 0.2rem 0;
+}
+
+/* The kicker repeats the two section titles below as a HUD breadcrumb, so it
+   is drawn from an attribute and stays out of the text tree. */
+.mroom-kin__kicker {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  color: var(--mroom-ink-3);
+  font-family: var(--mroom-mono);
+  font-size: var(--mroom-fs-micro);
+  letter-spacing: 0.12em;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.mroom-kin__kicker::before {
+  content: attr(data-kicker);
+}
+
+.mroom-kin__drill,
+.mroom-kin__collision-actions button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2rem;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--mroom-hud-line);
+  border-radius: var(--radius-pill, 999px);
+  background: var(--mroom-holo);
+  color: var(--mroom-ink);
+  font: inherit;
+  font-size: var(--mroom-fs-meta);
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.mroom-kin__drill:hover,
+.mroom-kin__collision-actions button:hover {
+  border-color: color-mix(in srgb, var(--mroom-accent) 55%, var(--mroom-edge));
+  color: var(--mroom-accent-ink);
+}
+
+.mroom-kin__drill svg,
+.mroom-kin__collision-actions svg {
+  width: 0.9rem;
+  height: 0.9rem;
+  flex: none;
+}
+
+.mroom-kin__drill:focus-visible,
+.mroom-kin__collision-actions button:focus-visible,
+.mroom-kin .mroom-similar__open:focus-visible,
+.mroom-kin .mroom-similar__actions button:focus-visible {
+  outline: 2px solid var(--mroom-accent);
+  outline-offset: 2px;
+}
+
+.mroom-kin .mroom-similar__open:focus-visible {
+  outline-offset: -2px;
+  border-radius: 0.6rem;
+}
+
+/* The page's similar panel, re-skinned as instrument glass inside the face. */
+.mroom-kin .mroom-similar {
+  gap: 0.65rem;
+  padding: 0;
+}
+
+.mroom-kin .mroom-similar__sheet {
+  border: 1px solid var(--mroom-hud-line);
+  border-radius: var(--mroom-radius);
+  background: var(--mroom-holo);
+  -webkit-backdrop-filter: blur(var(--mroom-holo-blur));
+  backdrop-filter: blur(var(--mroom-holo-blur));
+  box-shadow: var(--elevation-2, 0 10px 28px rgb(0 0 0 / 0.22)), var(--mroom-holo-rim);
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .mroom-kin .mroom-similar__sheet,
+  .mroom-kin > .mroom-rail-sheet,
+  .mroom-radar {
+    background: var(--surface-elevated, var(--mroom-surface));
+  }
+}
+
+.mroom-kin .mroom-similar__sheet-head {
+  border-bottom-color: var(--mroom-hud-line);
+}
+
+.mroom-kin .mroom-similar__sheet-head h3 {
+  font-size: var(--mroom-fs-micro);
+  letter-spacing: 0.12em;
+}
+
+.mroom-kin .mroom-similar__sheet-head p {
+  font-size: var(--mroom-fs-meta);
+}
+
+.mroom-kin .mroom-similar__sheet-head > small {
+  border-color: var(--mroom-hud-line);
+  font-family: var(--mroom-mono);
+  font-size: var(--mroom-fs-micro);
+}
+
+.mroom-kin .mroom-similar__row {
+  row-gap: 0;
+}
+
+.mroom-kin .mroom-similar__row:hover {
+  border-color: var(--mroom-hud-line);
+  background: color-mix(in srgb, var(--mroom-ink) 5%, transparent);
+}
+
+/* A row §13 flags keeps a --warn leading edge, so the collision is visible in
+   the list itself, not only in the summary underneath. */
+.mroom-kin .mroom-similar__row:has(.mroom-kin__verdict[data-pass='false']) {
+  box-shadow: inset 2px 0 0 var(--mroom-warn);
+}
+
+.mroom-kin .mroom-similar__chips small {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  border: 1px solid var(--mroom-edge);
+  background: color-mix(in srgb, var(--mroom-ink) 6%, transparent);
+  color: var(--mroom-ink-2);
+  font-size: var(--mroom-fs-micro);
+}
+
+.mroom-kin .mroom-similar__chips small svg {
+  width: 0.7rem;
+  height: 0.7rem;
+  flex: none;
+}
+
+.mroom-kin .mroom-similar__empty {
+  font-size: var(--mroom-fs-meta);
+}
+
+/* --------------------------------------------------------------- kin signs */
+
+.mroom-kin__signs {
+  display: flex;
+  grid-column: 1 / -1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.45rem;
+  min-width: 0;
+  padding: 0 0.5rem 0.5rem;
+  color: var(--mroom-ink-3);
+  font-size: var(--mroom-fs-meta);
+}
+
+.mroom-kin__signs[data-state='idle'] {
+  padding: 0;
+}
+
+.mroom-kin__pending {
+  color: var(--mroom-ink-3);
+  font-family: var(--mroom-mono);
+  font-size: var(--mroom-fs-micro);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.mroom-kin__count {
+  color: var(--mroom-ink-2);
+  font-family: var(--mroom-mono);
+  font-size: var(--mroom-fs-micro);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.mroom-kin__chips {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.mroom-kin__sign {
+  --mroom-kin-lane: var(--mroom-lane-room);
+  --mroom-kin-lane-ink: var(--mroom-lane-room-ink);
+  --mroom-kin-lane-soft: var(--mroom-lane-room-soft);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  max-width: 11rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.5rem 0.1rem 0.15rem;
+  border: 1px solid color-mix(in srgb, var(--mroom-kin-lane) 45%, transparent);
+  border-radius: var(--radius-pill, 999px);
+  background: var(--mroom-kin-lane-soft);
+  color: var(--mroom-kin-lane-ink);
+  font-size: var(--mroom-fs-micro);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.mroom-kin__sign[data-lane='door'] {
+  --mroom-kin-lane: var(--mroom-lane-door);
+  --mroom-kin-lane-ink: var(--mroom-lane-door-ink);
+  --mroom-kin-lane-soft: var(--mroom-lane-door-soft);
+}
+
+.mroom-kin__sign[data-lane='act'] {
+  --mroom-kin-lane: var(--mroom-lane-act);
+  --mroom-kin-lane-ink: var(--mroom-lane-act-ink);
+  --mroom-kin-lane-soft: var(--mroom-lane-act-soft);
+}
+
+.mroom-kin__sign[data-lane='data'] {
+  --mroom-kin-lane: var(--mroom-lane-data);
+  --mroom-kin-lane-ink: var(--mroom-lane-data-ink);
+  --mroom-kin-lane-soft: var(--mroom-lane-data-soft);
+}
+
+.mroom-kin__sign[data-lane='twist'] {
+  --mroom-kin-lane: var(--mroom-lane-twist);
+  --mroom-kin-lane-ink: var(--mroom-lane-twist-ink);
+  --mroom-kin-lane-soft: var(--mroom-lane-twist-soft);
+}
+
+.mroom-kin__sign[data-lane='trap'] {
+  --mroom-kin-lane: var(--mroom-lane-trap);
+  --mroom-kin-lane-ink: var(--mroom-lane-trap-ink);
+  --mroom-kin-lane-soft: var(--mroom-lane-trap-soft);
+}
+
+.mroom-kin__art {
+  width: 1.5rem;
+  height: 1.125rem;
+  flex: none;
+  border-radius: 0.35rem;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--mroom-kin-lane) 55%, transparent);
+}
+
+.mroom-kin__sign-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* No art yet (or none for this sign): the lane's own mark, the same shapes
+   the plate's reticles use, so the chip still reads without its colour. */
+.mroom-kin__glyph {
+  position: relative;
+  box-sizing: border-box;
+  width: 0.7rem;
+  height: 0.7rem;
+  flex: none;
+  margin: 0 0.1rem 0 0.25rem;
+  border: 2px solid var(--mroom-kin-lane-ink);
+  border-radius: 50%;
+}
+
+.mroom-kin__sign[data-lane='door'] .mroom-kin__glyph {
+  border-radius: 28%;
+}
+
+.mroom-kin__sign[data-lane='data'] .mroom-kin__glyph {
+  border-radius: 0.08rem;
+  transform: rotate(45deg) scale(0.86);
+}
+
+.mroom-kin__sign:is([data-lane='room'], [data-lane='trap']) .mroom-kin__glyph {
+  border-radius: 0.08rem;
+}
+
+.mroom-kin__sign:is([data-lane='twist'], [data-lane='room'], [data-lane='trap'])
+  .mroom-kin__glyph::after {
+  position: absolute;
+  background: var(--mroom-kin-lane-ink);
+  content: '';
+}
+
+.mroom-kin__sign[data-lane='twist'] .mroom-kin__glyph::after {
+  top: -0.3rem;
+  left: 50%;
+  width: 2px;
+  height: 0.25rem;
+  transform: translateX(-50%);
+}
+
+.mroom-kin__sign[data-lane='room'] .mroom-kin__glyph::after {
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+}
+
+.mroom-kin__sign[data-lane='trap'] .mroom-kin__glyph::after {
+  top: -1px;
+  bottom: -1px;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.mroom-kin__more {
+  align-self: center;
+  color: var(--mroom-ink-3);
+  font-family: var(--mroom-mono);
+  font-size: var(--mroom-fs-micro);
+  font-variant-numeric: tabular-nums;
+}
+
+.mroom-kin__differs {
+  min-width: 0;
+  color: var(--mroom-ink-3);
+  font-size: var(--mroom-fs-micro);
+}
+
+.mroom-kin__verdict {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-left: auto;
+  padding: 0.12rem 0.5rem;
+  border: 1px solid color-mix(in srgb, var(--mroom-ink) 22%, transparent);
+  border-radius: var(--radius-pill, 999px);
+  color: var(--mroom-ink-2);
+  font-size: var(--mroom-fs-micro);
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.mroom-kin__verdict svg {
+  width: 0.75rem;
+  height: 0.75rem;
+  flex: none;
+}
+
+.mroom-kin__verdict[data-pass='false'] {
+  border-color: color-mix(in srgb, var(--mroom-warn) 55%, transparent);
+  background: color-mix(in srgb, var(--mroom-warn) 14%, transparent);
+  color: var(--mroom-warn-ink);
+}
+
+/* -------------------------------------------------------- remembered alike */
+
+.mroom-kin__alike {
+  display: grid;
+  gap: 0.55rem;
+  padding: 0.25rem 0.8rem 0.8rem;
+}
+
+.mroom-kin__lead,
+.mroom-kin__status {
+  margin: 0;
+  color: var(--mroom-ink-2);
+  font-size: var(--mroom-fs-meta);
+  line-height: 1.45;
+}
+
+.mroom-kin__status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.mroom-kin__status[data-state='clear'] {
+  color: var(--mroom-ink);
+}
+
+.mroom-kin__meter {
+  margin-left: auto;
+  padding: 0.05rem 0.45rem;
+  border: 1px solid var(--mroom-hud-line);
+  border-radius: var(--radius-pill, 999px);
+  color: var(--mroom-ink-3);
+  font-family: var(--mroom-mono);
+  font-size: var(--mroom-fs-micro);
+  font-variant-numeric: tabular-nums;
+}
+
+.mroom-kin__collisions {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mroom-kin__collision {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.2rem 0.6rem;
+  padding: 0.5rem 0.6rem 0.5rem 0.8rem;
+  border: 1px solid color-mix(in srgb, var(--mroom-warn) 38%, var(--mroom-edge));
+  border-radius: calc(var(--mroom-radius) - 0.2rem);
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--mroom-warn) 12%, transparent),
+    transparent 72%
+  );
+  box-shadow: inset 2px 0 0 var(--mroom-warn);
+}
+
+.mroom-kin__collision-title {
+  grid-column: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--mroom-ink);
+  font-size: var(--mroom-fs-body);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mroom-kin__collision-why {
+  grid-column: 1;
+  color: var(--mroom-warn-ink);
+  font-size: var(--mroom-fs-micro);
+  letter-spacing: 0.04em;
+}
+
+.mroom-kin__collision-actions {
+  display: flex;
+  grid-row: 1 / span 2;
+  grid-column: 2;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.3rem;
+}
+
+.mroom-kin__scope {
+  margin: 0;
+  padding-top: 0.5rem;
+  border-top: 1px dashed var(--mroom-hud-line);
+  color: var(--mroom-ink-3);
+  font-size: var(--mroom-fs-micro);
+  line-height: 1.5;
+}
+
+@container mroom-kin (max-width: 26rem) {
+  .mroom-kin__collision {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mroom-kin__collision-actions {
+    grid-row: auto;
+    grid-column: 1;
+    justify-content: flex-start;
+  }
+
+  .mroom-kin__verdict {
+    margin-left: 0;
+  }
+}
+
+/* ------------------------------------------------------------- pairs sheet */
+
+/* The drill takes the face over rather than floating above a list it would
+   only half cover; the sheet is aria-modal, so the list is out of reach. */
+.mroom-kin[data-pairs='open'] > :not(.mroom-rail-sheet) {
+  display: none;
+}
+
+.mroom-kin > .mroom-rail-sheet {
+  position: relative;
+  inset: auto;
+  z-index: auto;
+  border-color: var(--mroom-hud-line);
+  border-radius: var(--mroom-radius);
+  background: var(--mroom-holo);
+  -webkit-backdrop-filter: blur(var(--mroom-holo-blur));
+  backdrop-filter: blur(var(--mroom-holo-blur));
+  box-shadow: var(--elevation-3, 0 16px 40px rgb(0 0 0 / 0.38)), var(--mroom-holo-rim);
+}
+
+.mroom-kin > .mroom-rail-sheet .mroom-kin__status {
+  padding: 0.75rem 1rem;
+}
+
+/* ------------------------------------------------------------------- radar */
+
+.mroom-radar {
+  --mroom-radar-lane: var(--mroom-ink-3);
+  display: block;
+  box-sizing: border-box;
+  justify-self: center;
+  width: min(100%, 23.75rem);
+  height: auto;
+  aspect-ratio: 380 / 240;
+  padding: 0.35rem 0.5rem;
+  overflow: visible;
+  border: 1px solid var(--mroom-hud-line);
+  border-radius: var(--mroom-radius);
+  background:
+    radial-gradient(
+      circle at 50% 50%,
+      color-mix(in srgb, var(--mroom-ink) 6%, transparent) 0,
+      transparent 60%
+    ),
+    var(--mroom-holo);
+  box-shadow: var(--elevation-1, none), var(--mroom-holo-rim);
+}
+
+.mroom-radar [data-axis='setting'] {
+  --mroom-radar-lane: var(--mroom-lane-door-ink);
+}
+
+.mroom-radar [data-axis='anchor'],
+.mroom-radar [data-axis='kit'],
+.mroom-radar [data-axis='starring'] {
+  --mroom-radar-lane: var(--mroom-lane-act-ink);
+}
+
+.mroom-radar [data-axis='register'],
+.mroom-radar [data-axis='climb'],
+.mroom-radar [data-axis='difficulty'] {
+  --mroom-radar-lane: var(--mroom-lane-room-ink);
+}
+
+.mroom-radar [data-axis='props'],
+.mroom-radar [data-axis='modifiers'] {
+  --mroom-radar-lane: var(--mroom-lane-data-ink);
+}
+
+.mroom-radar__ring {
+  fill: none;
+  stroke: color-mix(in srgb, var(--mroom-ink) 16%, transparent);
+  stroke-width: 1;
+}
+
+.mroom-radar__ring--mid {
+  stroke-dasharray: 2 4;
+}
+
+/* Where an axis the two rooms share sits: the knot a collision collapses to. */
+.mroom-radar__ring--inner {
+  fill: color-mix(in srgb, var(--mroom-ink) 5%, transparent);
+  stroke: color-mix(in srgb, var(--mroom-ink) 32%, transparent);
+}
+
+.mroom-radar__spoke {
+  stroke: color-mix(in srgb, var(--mroom-ink) 14%, transparent);
+  stroke-width: 1;
+}
+
+.mroom-radar__spoke[data-same='false'] {
+  stroke: var(--mroom-radar-lane);
+  stroke-opacity: 0.7;
+  stroke-width: 1.5;
+}
+
+.mroom-radar__shape {
+  fill: color-mix(in srgb, var(--mroom-ink) 9%, transparent);
+  stroke: var(--mroom-ink-2);
+  stroke-linejoin: round;
+  stroke-width: 1.25;
+}
+
+.mroom-radar[data-verdict='fail'] .mroom-radar__shape {
+  fill: color-mix(in srgb, var(--mroom-warn) 16%, transparent);
+  stroke: var(--mroom-warn-ink);
+}
+
+.mroom-radar__node {
+  fill: var(--mroom-ink-3);
+}
+
+.mroom-radar__axis[data-same='false'] .mroom-radar__node {
+  fill: var(--mroom-radar-lane);
+  stroke: var(--mroom-surface);
+  stroke-width: 1.5;
+}
+
+.mroom-radar__label {
+  fill: var(--mroom-ink-3);
+  font-family: var(--mroom-mono);
+  font-size: var(--mroom-fs-micro);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.mroom-radar__axis[data-same='false'] .mroom-radar__label {
+  fill: var(--mroom-radar-lane);
+  font-weight: 650;
+}
+
+.mroom-radar__hub {
+  fill: var(--mroom-ink-2);
+}
+
+/* ------------------------------------------------------------------ phones */
+
+@media (max-width: 40rem) {
+  .mroom-kin__drill,
+  .mroom-kin__collision-actions button {
+    min-height: 2.75rem;
+  }
+
+  .mroom-kin .mroom-similar__actions button {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+}
+
+/* ------------------------------------------------------------------ motion */
+
+@media (prefers-reduced-motion: no-preference) {
+  .mroom-kin__drill,
+  .mroom-kin__collision-actions button {
+    transition:
+      border-color var(--mroom-dur-fast) ease,
+      color var(--mroom-dur-fast) ease;
+  }
+
+  .mroom-kin__signs[data-state='ready'],
+  .mroom-kin__collision {
+    animation: mroom-kin-rise 160ms var(--mroom-ease) both;
+  }
+
+  .mroom-radar__shape {
+    transform-box: view-box;
+    transform-origin: 50% 50%;
+    animation: mroom-radar-bloom var(--mroom-dur) var(--mroom-ease) both;
+  }
+
+  @keyframes mroom-kin-rise {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+  }
+
+  @keyframes mroom-radar-bloom {
+    from {
+      opacity: 0;
+      transform: scale(0.35);
+    }
+  }
+}
+
+/* ------------------------------------------------------------ forced colors */
+
+@media (forced-colors: active) {
+  .mroom-kin .mroom-similar__sheet,
+  .mroom-kin > .mroom-rail-sheet,
+  .mroom-radar {
+    border-color: CanvasText;
+    background: Canvas;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+
+  .mroom-kin__drill,
+  .mroom-kin__collision-actions button,
+  .mroom-kin__sign,
+  .mroom-kin__verdict,
+  .mroom-kin__meter,
+  .mroom-kin .mroom-similar__chips small {
+    border-color: CanvasText;
+    background: Canvas;
+    color: CanvasText;
+  }
+
+  /* A collision cannot lean on --warn here, so it carries a heavier frame. */
+  .mroom-kin__verdict[data-pass='false'],
+  .mroom-kin__collision {
+    border: 2px solid Highlight;
+    background: Canvas;
+    box-shadow: none;
+  }
+
+  .mroom-kin .mroom-similar__row:has(.mroom-kin__verdict[data-pass='false']) {
+    box-shadow: none;
+    outline: 1px solid Highlight;
+  }
+
+  .mroom-kin__drill:focus-visible,
+  .mroom-kin__collision-actions button:focus-visible,
+  .mroom-kin .mroom-similar__open:focus-visible,
+  .mroom-kin .mroom-similar__actions button:focus-visible {
+    outline-color: Highlight;
+  }
+
+  .mroom-kin__glyph {
+    border-color: CanvasText;
+  }
+
+  .mroom-kin__glyph::after {
+    background: CanvasText;
+  }
+
+  .mroom-kin__art {
+    box-shadow: none;
+    outline: 1px solid CanvasText;
+  }
+
+  .mroom-radar__ring,
+  .mroom-radar__spoke {
+    fill: none;
+    stroke: GrayText;
+  }
+
+  .mroom-radar__spoke[data-same='false'],
+  .mroom-radar__shape,
+  .mroom-radar[data-verdict='fail'] .mroom-radar__shape {
+    fill: none;
+    stroke: CanvasText;
+  }
+
+  .mroom-radar__node,
+  .mroom-radar__hub,
+  .mroom-radar__label {
+    fill: CanvasText;
+    stroke: none;
+  }
+
+  .mroom-radar__axis[data-same='false'] .mroom-radar__node,
+  .mroom-radar__axis[data-same='false'] .mroom-radar__label {
+    fill: Highlight;
+  }
+}

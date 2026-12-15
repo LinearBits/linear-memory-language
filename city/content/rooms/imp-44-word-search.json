@@ -1,0 +1,85 @@
+{
+  "id": "imp-44-word-search",
+  "setting": "partition-maze",
+  "kit": "badger",
+  "settingLine": "A cellar of lettered floor tiles under waist-high partitions, one entrance, dead ends visible from the door.",
+  "anchor": {
+    "owner": "badger",
+    "beacon": null,
+    "performer": null,
+    "action": "Trenching tile to adjacent tile to the bottom of one corridor, pickaxe mid-swing into the next lit tile, a chalk X on the abandoned corridor's panel.",
+    "face": "Determination — brows down and in, lids narrowed, lower lip over a set jaw, head low, weight on the front paw, pickaxe mid-swing."
+  },
+  "support": [
+    {
+      "owner": null,
+      "beacon": "sad-return",
+      "performer": "prof-quest",
+      "doing": "trudging back empty-handed out of the dead corridor along his own out-and-back prints, the tiles going dark behind him",
+      "face": "Empty-handed return — brows drawn in and up, lids heavy, mouth flat, head down, shoulders dropped, palms out, walking."
+    }
+  ],
+  "cast": [
+    "prof-quest",
+    "h"
+  ],
+  "witness": {
+    "human": "h",
+    "doing": "one pace in on the side wall at the plate's near edge, a coil of rope over his shoulder",
+    "face": "Measured double-take — brows up, mouth closed, head and chest turned to the bent beam, one hand paused on the rope."
+  },
+  "null_marker": null,
+  "data": "Exact 3×4 board rows ABCE / SFCS / ADEE. The word ABCCED follows cells (0,0)→(0,1)→(0,2)→(1,2)→(2,2)→(2,1), so answer true.",
+  "modifiers": [
+    {
+      "name": "visited or seen",
+      "where": "tiles Badger has trenched stay lit; they go dark again behind Quest's returning boots"
+    }
+  ],
+  "props": [
+    {
+      "id": "skirting-bounds",
+      "where": "the checkerboard stops a hand's width short of every wall behind a plain wooden skirting strip, Badger's next step held back at it"
+    }
+  ],
+  "turn": "mark, recurse, unmark on return",
+  "oddity": "The final D tile sits beside E at the end of the bent ABCCED route, reached only by an orthogonal step.",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "medium",
+    "light": "Pools of headlamp light in a dim cellar, corridors beyond unlit, dust hanging in the beam.",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(m·n·3^L)"
+  },
+  "trap": "Enumerate every path on the board first and only then check whether it spells the word.",
+  "probe": {
+    "room": "the lettered maze floor under low partitions",
+    "who": "a miner badger trenching one corridor, an explorer coming back empty-handed out of another",
+    "impossible": "a headlamp beam bending round a corner to reach the last tile",
+    "means": "DFS from each cell: mark the tile, recurse on the four neighbours, restore it on the way out"
+  },
+  "images": [
+    {
+      "role": "parent",
+      "roomId": "problem",
+      "sourcePath": "art/rooms/problems/partition-maze/badger/imp-44-word-search/room.png",
+      "sha256": "502de8da672da6263c424bf663cd16685deac395009dee96475fec2f6dddf94a",
+      "bytes": 1418774,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/backtracking/word-search.503001f13195.webp",
+      "optimizedSha256": "503001f131959612c6fb7a0327bd09365af6fa6a32e8d61e65e4af92ac60a627"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/partition-maze/badger/imp-44-word-search/variants/room-extended.png",
+      "sha256": "a091cae703f7a40a0ddc3bf3033fdc1e2fe00767588aa286eeeab90d84aa26a6",
+      "bytes": 1400012,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/backtracking/word-search/extended.1ca2df495968.webp",
+      "optimizedSha256": "1ca2df4959684153aa1fdde44abe650873ddcdfb505fcf5ed29f4f64b9dbac63"
+    }
+  ]
+}

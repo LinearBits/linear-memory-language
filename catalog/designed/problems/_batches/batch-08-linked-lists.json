@@ -1,0 +1,433 @@
+[
+ {
+  "id": "linked-list-cycle",
+  "title": "Linked list cycle",
+  "difficulty": "Easy",
+  "course": "Linked Lists",
+  "topic": "Fast & slow pointers",
+  "tags": [
+   "linked-list",
+   "two-pointers"
+  ],
+  "pattern": "Floyd fast and slow pointers",
+  "summary": "Run two pointers — a slow tortoise (1 step) and a fast hare (2 steps). If the hare falls off the end there is no cycle; if it ever catches the tortoise, the list loops.",
+  "brief": {
+   "statements": [
+    "Given the head of a singly linked list, return true if following next pointers ever reaches the same node twice (the list has a cycle) and false if the walk ends at null. In the samples, loopAt is the 0-based index the tail links back to, or −1 when the tail ends in null.",
+    "If the hare falls off the end there is no cycle; if it ever catches the tortoise, the list loops."
+   ],
+   "recipe": "move slow by one and fast by two; meeting means a cycle; fast reaching null means no cycle",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "node-struct",
+   "visited-mark",
+   "list-advance",
+   "fast-slow-pointer"
+  ],
+  "similar": [
+   "imp-56-squares-of-a-sorted-array",
+   "two-sum-sorted",
+   "prep-linked-lists-detect-loop",
+   "reverse-linked-list"
+  ],
+  "legacyRoom": "linked-lists/linked-list-cycle",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type ListNode struct {\n\tVal  int\n\tNext *ListNode\n}\n\nfunc hasCycle(head *ListNode) bool {\n\tslow, fast := head, head\n\tfor fast != nil && fast.Next != nil {\n\t\tslow = slow.Next\n\t\tfast = fast.Next.Next\n\t\tif slow == fast {\n\t\t\treturn true\n\t\t}\n\t}\n\treturn false\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "class ListNode:\n    def __init__(self, value: int, next_node=None):\n        self.value, self.next = value, next_node\n\ndef has_cycle(head: ListNode | None) -> bool:\n    slow = fast = head\n    while fast and fast.next:\n        slow = slow.next\n        fast = fast.next.next\n        if slow is fast:\n            return True\n    return False"
+  }
+ },
+ {
+  "id": "prep-linked-lists-add-two-numbers",
+  "title": "Add two numbers",
+  "difficulty": "Easy",
+  "course": "Linked Lists",
+  "topic": "Linked lists",
+  "tags": [
+   "linked-list"
+  ],
+  "pattern": "Digit carry",
+  "summary": "Add the digit lists position by position with a carry",
+  "brief": {
+   "statements": [
+    "Given two non-empty linked lists l1 and l2 whose nodes hold the digits (0–9) of two non-negative integers in reverse order (ones digit first), return their sum as a linked list in the same reverse-digit format.",
+    "Add the digit lists position by position with a carry."
+   ],
+   "recipe": "sum=carry+l1+l2; node sum%10; carry=sum/10",
+   "equation": "sum = carry + l1 + l2"
+  },
+  "timeComplexity": "O(max(n,m))",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "guard-empty",
+   "node-struct",
+   "prefix-sum",
+   "list-advance",
+   "dummy-node",
+   "carry-digit"
+  ],
+  "similar": [
+   "prep-linked-lists-copy-list-with-random-pointer",
+   "prep-linked-lists-merge-k-sorted-lists",
+   "prep-linked-lists-merge-two-sorted-lists",
+   "prep-linked-lists-reverse-nodes-in-k-group",
+   "prep-linked-lists-sort-linked-list"
+  ],
+  "legacyRoom": "linked-lists/add-two-numbers",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type ListNode struct {\n\tVal  int\n\tNext *ListNode\n}\n\nfunc addTwoNumbers(l1, l2 *ListNode) *ListNode {\n\tdummy := &ListNode{}\n\tcur := dummy\n\tcarry := 0\n\tfor l1 != nil || l2 != nil || carry > 0 {\n\t\tsum := carry\n\t\tif l1 != nil {\n\t\t\tsum += l1.Val\n\t\t\tl1 = l1.Next\n\t\t}\n\t\tif l2 != nil {\n\t\t\tsum += l2.Val\n\t\t\tl2 = l2.Next\n\t\t}\n\t\tcur.Next = &ListNode{Val: sum % 10}\n\t\tcur = cur.Next\n\t\tcarry = sum / 10\n\t}\n\treturn dummy.Next\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import Optional\n\nclass ListNode:\n    def __init__(self, val: int = 0, next: \"Optional[ListNode]\" = None):\n        self.val = val\n        self.next = next\n\ndef addTwoNumbers(l1: Optional[ListNode], l2: Optional[ListNode]) -> Optional[ListNode]:\n    dummy = ListNode()\n    cur = dummy\n    carry = 0\n    while l1 is not None or l2 is not None or carry > 0:\n        s = carry\n        if l1 is not None:\n            s += l1.val\n            l1 = l1.next\n        if l2 is not None:\n            s += l2.val\n            l2 = l2.next\n        cur.next = ListNode(s % 10)\n        cur = cur.next\n        carry = s // 10\n    return dummy.next"
+  }
+ },
+ {
+  "id": "prep-linked-lists-copy-list-with-random-pointer",
+  "title": "Copy List with Random Pointer",
+  "difficulty": "Medium",
+  "course": "Linked Lists",
+  "topic": "Linked lists",
+  "tags": [
+   "linked-list"
+  ],
+  "pattern": "Interweave (3-pass, no map)",
+  "summary": "Interweave technique (O(1) extra space, no hash map): insert each clone right after its original",
+  "brief": {
+   "statements": [
+    "Given the head of a linked list whose nodes each have a next pointer and a random pointer (to any node of the list or null), return a deep copy: new nodes with the same values whose next and random pointers mirror the original's and never point into the original list. In the samples, random[i] is the 0-based index of node i's random target (∅ = null).",
+    "Interweave technique (O(1) extra space, no hash map): insert each clone right after its original."
+   ],
+   "recipe": "Interweave each clone after its original; set the clone's random pointer through `original.Random.Next`, then detach the original and clone lists.",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "guard-empty",
+   "node-struct",
+   "visited-mark",
+   "list-advance",
+   "fast-slow-pointer",
+   "dummy-node"
+  ],
+  "similar": [
+   "prep-linked-lists-deep-copy-random-pointers",
+   "prep-linked-lists-add-two-numbers",
+   "prep-linked-lists-delete-node",
+   "prep-linked-lists-merge-k-sorted-lists",
+   "prep-linked-lists-merge-two-sorted-lists"
+  ],
+  "legacyRoom": "linked-lists/copy-list-with-random-pointer",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type Node struct {\n\tVal    int\n\tNext   *Node\n\tRandom *Node\n}\n\nfunc copyRandomList(head *Node) *Node {\n\tif head == nil {\n\t\treturn nil\n\t}\n\tcur := head\n\tfor cur != nil {\n\t\tclone := &Node{Val: cur.Val, Next: cur.Next}\n\t\tcur.Next = clone\n\t\tcur = clone.Next\n\t}\n\tcur = head\n\tfor cur != nil {\n\t\tif cur.Random != nil {\n\t\t\tcur.Next.Random = cur.Random.Next\n\t\t}\n\t\tcur = cur.Next.Next\n\t}\n\tdummy := &Node{}\n\ttail := dummy\n\tcur = head\n\tfor cur != nil {\n\t\ttail.Next = cur.Next\n\t\ttail = tail.Next\n\t\tcur.Next = cur.Next.Next\n\t\tcur = cur.Next\n\t}\n\treturn dummy.Next\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "class Node:\n    def __init__(self, val=0, next=None, random=None):\n        self.val = val\n        self.next = next\n        self.random = random\n\ndef copy_random_list(head):\n    if head is None:\n        return None\n    cur = head\n    while cur is not None:\n        clone = Node(cur.val, cur.next)\n        cur.next = clone\n        cur = clone.next\n    cur = head\n    while cur is not None:\n        if cur.random is not None:\n            cur.next.random = cur.random.next\n        cur = cur.next.next\n    dummy = Node()\n    tail = dummy\n    cur = head\n    while cur is not None:\n        tail.next = cur.next\n        tail = tail.next\n        cur.next = cur.next.next\n        cur = cur.next\n    return dummy.next"
+  }
+ },
+ {
+  "id": "prep-linked-lists-deep-copy-random-pointers",
+  "title": "Deep copy random pointers",
+  "difficulty": "Medium",
+  "course": "Linked Lists",
+  "topic": "Linked lists",
+  "tags": [
+   "linked-list",
+   "hash-map"
+  ],
+  "pattern": "Hash map clone",
+  "summary": "Map original->clone; recurse Next and Random off the cache",
+  "brief": {
+   "statements": [
+    "Given the head of a linked list whose nodes each have a next pointer and a random pointer (to any node of the list or null), return a deep copy in which every node is new and every next and random pointer leads to the matching new node. In the samples, next and random are 0-based node indexes (null = no node).",
+    "Map original->clone; recurse Next and Random off the cache."
+   ],
+   "recipe": "seen[n] returns cached; clone Next and Random recursively",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "guard-empty",
+   "node-struct",
+   "visited-mark"
+  ],
+  "similar": [
+   "prep-linked-lists-copy-list-with-random-pointer",
+   "imp-0-02-clone-graph"
+  ],
+  "legacyRoom": "linked-lists/deep-copy-random-pointers",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type RandomNode struct {\n\tVal    int\n\tNext   *RandomNode\n\tRandom *RandomNode\n}\n\nfunc deepCopyRandomPointers(head *RandomNode) *RandomNode {\n\tif head == nil {\n\t\treturn nil\n\t}\n\tseen := map[*RandomNode]*RandomNode{}\n\tvar clone func(n *RandomNode) *RandomNode\n\tclone = func(n *RandomNode) *RandomNode {\n\t\tif n == nil {\n\t\t\treturn nil\n\t\t}\n\t\tif c, ok := seen[n]; ok {\n\t\t\treturn c\n\t\t}\n\t\tc := &RandomNode{Val: n.Val}\n\t\tseen[n] = c\n\t\tc.Next = clone(n.Next)\n\t\tc.Random = clone(n.Random)\n\t\treturn c\n\t}\n\treturn clone(head)\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "class RandomNode:\n    __slots__ = (\"val\", \"next\", \"random\")\n\n    def __init__(self, val=0, next=None, random=None):\n        self.val = val\n        self.next = next\n        self.random = random\n\ndef deep_copy_random_pointers(head):\n    if head is None:\n        return None\n    seen = {}\n\n    def clone(n):\n        if n is None:\n            return None\n        c = seen.get(id(n))\n        if c is not None:\n            return c\n        c = RandomNode(n.val)\n        seen[id(n)] = c\n        c.next = clone(n.next)\n        c.random = clone(n.random)\n        return c\n    return clone(head)"
+  }
+ },
+ {
+  "id": "prep-linked-lists-delete-every-kth-node-in-dll",
+  "title": "Delete every Kth node in DLL",
+  "difficulty": "Medium",
+  "course": "Linked Lists",
+  "topic": "Linked lists",
+  "tags": [
+   "linked-list"
+  ],
+  "pattern": "DLL walk delete",
+  "summary": "Walk counting; every kth node gets unlinked on both sides",
+  "brief": {
+   "statements": [
+    "Given the head of a doubly linked list and an integer k, delete every k-th node (positions k, 2k, 3k and so on, counted from the head in the original list), keep every surviving prev and next link consistent, and return the new head; the list is returned unchanged when k ≤ 0 or k exceeds its length.",
+    "Walk counting; every kth node gets unlinked on both sides."
+   ],
+   "recipe": "step==k -> prev.Next=next, next.Prev=prev, reset step",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "guard-empty",
+   "node-struct",
+   "list-advance"
+  ],
+  "similar": [
+   "prep-linked-lists-delete-node",
+   "prep-linked-lists-detect-loop",
+   "prep-linked-lists-copy-list-with-random-pointer"
+  ],
+  "legacyRoom": "linked-lists/delete-every-kth-node-in-dll",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type DLLNode struct {\n\tVal        int\n\tPrev, Next *DLLNode\n}\n\nfunc deleteEveryKthNodeInDll(head *DLLNode, k int) *DLLNode {\n\tif head == nil || k <= 0 {\n\t\treturn head\n\t}\n\tcount := 0\n\tcur := head\n\tfor cur != nil {\n\t\tcount++\n\t\tcur = cur.Next\n\t}\n\tif k > count {\n\t\treturn head\n\t}\n\tcur = head\n\tstep := 0\n\tfor cur != nil {\n\t\tstep++\n\t\tif step == k {\n\t\t\tprev, next := cur.Prev, cur.Next\n\t\t\tif prev != nil {\n\t\t\t\tprev.Next = next\n\t\t\t} else {\n\t\t\t\thead = next\n\t\t\t}\n\t\t\tif next != nil {\n\t\t\t\tnext.Prev = prev\n\t\t\t}\n\t\t\tstep = 0\n\t\t\tcur = next\n\t\t\tcontinue\n\t\t}\n\t\tcur = cur.Next\n\t}\n\treturn head\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import Optional\n\nclass DLLNode:\n    def __init__(self, val: int = 0):\n        self.val = val\n        self.prev: Optional[\"DLLNode\"] = None\n        self.next: Optional[\"DLLNode\"] = None\n\ndef deleteEveryKthNodeInDll(head: Optional[DLLNode], k: int) -> Optional[DLLNode]:\n    if head is None or k <= 0:\n        return head\n    count = 0\n    cur = head\n    while cur is not None:\n        count += 1\n        cur = cur.next\n    if k > count:\n        return head\n    cur = head\n    step = 0\n    while cur is not None:\n        step += 1\n        if step == k:\n            prev, nxt = cur.prev, cur.next\n            if prev is not None:\n                prev.next = nxt\n            else:\n                head = nxt\n            if nxt is not None:\n                nxt.prev = prev\n            step = 0\n            cur = nxt\n            continue\n        cur = cur.next\n    return head"
+  }
+ },
+ {
+  "id": "prep-linked-lists-delete-node",
+  "title": "Delete node",
+  "difficulty": "Easy",
+  "course": "Linked Lists",
+  "topic": "Linked lists",
+  "tags": [
+   "linked-list"
+  ],
+  "pattern": "Copy next then delete",
+  "summary": "Steal the next node's value, then skip over it",
+  "brief": {
+   "statements": [
+    "Given only a reference to a node of a singly linked list that is not the tail (in the samples, the node at 0-based index target), delete it in place without access to the head; afterwards the list must read as before with exactly that node's value removed.",
+    "Steal the next node's value, then skip over it."
+   ],
+   "recipe": "node.Val=next.Val; node.Next=next.Next",
+   "equation": null
+  },
+  "timeComplexity": "O(1)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "node-struct",
+   "list-advance"
+  ],
+  "similar": [
+   "prep-linked-lists-detect-loop",
+   "prep-linked-lists-copy-list-with-random-pointer",
+   "prep-linked-lists-reverse-linked-list",
+   "prep-linked-lists-last-men-standing",
+   "prep-linked-lists-sort-linked-list"
+  ],
+  "legacyRoom": "linked-lists/delete-node",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type ListNode struct {\n\tVal  int\n\tNext *ListNode\n}\n\nfunc deleteNode(node *ListNode) {\n\tnode.Val = node.Next.Val\n\tnode.Next = node.Next.Next\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import Optional\n\nclass ListNode:\n    def __init__(self, val: int = 0, next: \"Optional[ListNode]\" = None):\n        self.val = val\n        self.next = next\n\ndef deleteNode(node: ListNode) -> None:\n    node.val = node.next.val\n    node.next = node.next.next\n"
+  }
+ },
+ {
+  "id": "prep-linked-lists-detect-loop",
+  "title": "Detect loop",
+  "difficulty": "Medium",
+  "course": "Linked Lists",
+  "topic": "Linked lists",
+  "tags": [
+   "linked-list"
+  ],
+  "pattern": "Floyd cycle",
+  "summary": "Fast laps slow inside the loop; reset one to head, walk in lockstep to the entry",
+  "brief": {
+   "statements": [
+    "Given the head of a singly linked list, return the node where its cycle begins (the first node that following next pointers reaches twice), or null if the list has no cycle. In the samples, loopAt is the 0-based index the tail links back to, or −1 when the tail ends in null.",
+    "Fast laps slow inside the loop; reset one to head, walk in lockstep to the entry."
+   ],
+   "recipe": "meet -> slow=head; advance both by 1 until equal",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "guard-empty",
+   "node-struct",
+   "list-advance",
+   "fast-slow-pointer"
+  ],
+  "similar": [
+   "prep-linked-lists-find-node",
+   "prep-linked-lists-delete-node",
+   "prep-linked-lists-reverse-linked-list",
+   "prep-linked-lists-copy-list-with-random-pointer",
+   "prep-linked-lists-sort-linked-list"
+  ],
+  "legacyRoom": "linked-lists/detect-loop",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type ListNode struct {\n\tVal  int\n\tNext *ListNode\n}\n\nfunc detectLoop(head *ListNode) *ListNode {\n\tif head == nil {\n\t\treturn nil\n\t}\n\tslow, fast := head, head\n\tfor fast != nil && fast.Next != nil {\n\t\tslow = slow.Next\n\t\tfast = fast.Next.Next\n\t\tif slow == fast {\n\t\t\tslow = head\n\t\t\tfor slow != fast {\n\t\t\t\tslow = slow.Next\n\t\t\t\tfast = fast.Next\n\t\t\t}\n\t\t\treturn slow\n\t\t}\n\t}\n\treturn nil\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "class ListNode:\n    def __init__(self, val=0, next=None):\n        self.val = val\n        self.next = next\n\ndef detectLoop(head):\n    if head is None:\n        return None\n    slow, fast = head, head\n    while fast is not None and fast.next is not None:\n        slow = slow.next\n        fast = fast.next.next\n        if slow is fast:\n            slow = head\n            while slow is not fast:\n                slow = slow.next\n                fast = fast.next\n            return slow\n    return None"
+  }
+ },
+ {
+  "id": "prep-linked-lists-find-intersection-of-two-lists",
+  "title": "Find intersection of two lists",
+  "difficulty": "Medium",
+  "course": "Linked Lists",
+  "topic": "Linked lists",
+  "tags": [
+   "linked-list"
+  ],
+  "pattern": "Two pointers reset",
+  "summary": "Each pointer hops to the other list's head; they meet at the junction",
+  "brief": {
+   "statements": [
+    "Given the heads of two singly linked lists, return the node where they merge (the first node reachable from both heads), or null if they share no node. In the samples, list A is prefixA followed by shared and list B is prefixB followed by the same physical shared tail.",
+    "Each pointer hops to the other list's head; they meet at the junction."
+   ],
+   "recipe": "pa: a then b, pb: b then a, until pa==pb",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "guard-empty",
+   "node-struct",
+   "visited-mark"
+  ],
+  "similar": [
+   "prep-linked-lists-detect-loop",
+   "prep-linked-lists-find-node",
+   "prep-linked-lists-delete-node"
+  ],
+  "legacyRoom": "linked-lists/find-intersection-of-two-lists",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type ListNode struct {\n\tVal  int\n\tNext *ListNode\n}\n\nfunc findIntersectionOfTwoLists(a, b *ListNode) *ListNode {\n\tif a == nil || b == nil {\n\t\treturn nil\n\t}\n\tpa, pb := a, b\n\tfor pa != pb {\n\t\tif pa == nil {\n\t\t\tpa = b\n\t\t} else {\n\t\t\tpa = pa.Next\n\t\t}\n\t\tif pb == nil {\n\t\t\tpb = a\n\t\t} else {\n\t\t\tpb = pb.Next\n\t\t}\n\t}\n\treturn pa\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import Optional\n\nclass ListNode:\n    def __init__(self, val: int = 0, next: \"Optional[ListNode]\" = None):\n        self.val = val\n        self.next = next\n\ndef findIntersectionOfTwoLists(a: Optional[ListNode], b: Optional[ListNode]) -> Optional[ListNode]:\n    if a is None or b is None:\n        return None\n    pa, pb = a, b\n    while pa is not pb:\n        pa = b if pa is None else pa.next\n        pb = a if pb is None else pb.next\n    return pa"
+  }
+ },
+ {
+  "id": "prep-linked-lists-find-node",
+  "title": "Find node",
+  "difficulty": "Easy",
+  "course": "Linked Lists",
+  "topic": "Linked lists",
+  "tags": [
+   "linked-list"
+  ],
+  "pattern": "Linear scan",
+  "summary": "Walk the list until a node's value matches",
+  "brief": {
+   "statements": [
+    "Given the head of a singly linked list and a value val, return the first node whose value equals val (the node itself, so the list reads on from it), or null if no node matches.",
+    "Walk the list until a node's value matches."
+   ],
+   "recipe": "while head: head.Val==val? else head=head.Next",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "guard-empty",
+   "node-struct",
+   "list-advance"
+  ],
+  "similar": [
+   "prep-linked-lists-insert-into-a-sorted-circular-linked-list",
+   "prep-linked-lists-detect-loop",
+   "prep-linked-lists-find-intersection-of-two-lists"
+  ],
+  "legacyRoom": "linked-lists/find-node",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type ListNode struct {\n\tVal  int\n\tNext *ListNode\n}\n\nfunc findNode(head *ListNode, val int) *ListNode {\n\tfor head != nil {\n\t\tif head.Val == val {\n\t\t\treturn head\n\t\t}\n\t\thead = head.Next\n\t}\n\treturn nil\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "class ListNode:\n    def __init__(self, val=0, next=None):\n        self.val = val\n        self.next = next\n\ndef findNode(head, val):\n    while head is not None:\n        if head.val == val:\n            return head\n        head = head.next\n    return None"
+  }
+ },
+ {
+  "id": "prep-linked-lists-flatten-doubly-linked-list",
+  "title": "Flatten doubly linked list",
+  "difficulty": "Medium",
+  "course": "Linked Lists",
+  "topic": "Linked lists",
+  "tags": [
+   "linked-list",
+   "dfs"
+  ],
+  "pattern": "DFS flatten",
+  "summary": "DFS preorder: splice each child list in before moving to the sibling",
+  "brief": {
+   "statements": [
+    "Given a multilevel doubly linked list as a node table (nodes[i] = {val, next, child}, with indices and −1 for none; node 0 is the head), where any node may point to the head of a child list, flatten it in place into one doubly linked level in which every child list appears right after its parent and before the parent's original next node; set every child pointer to null and return the head.",
+    "DFS preorder: splice each child list in before moving to the sibling."
+   ],
+   "recipe": "pop a node and link prev<->node; push next, then child, so the child pops first",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(h)",
+  "echoes": [
+   "guard-empty",
+   "dequeue",
+   "enqueue",
+   "node-struct"
+  ],
+  "similar": [
+   "imp-0-08-topological-sort-with-dfs",
+   "prep-trees-convert-binary-search-tree-to-sorted-doubly-linked-list",
+   "prep-trees-nary-tree-height",
+   "prep-trees-serialize-and-deserialize-binary-tree",
+   "prep-trees-binary-tree-right-side-view"
+  ],
+  "legacyRoom": "linked-lists/flatten-doubly-linked-list",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type MultilevelNode struct {\n\tVal        int\n\tPrev, Next *MultilevelNode\n\tChild      *MultilevelNode\n}\n\nfunc flattenDoublyLinkedList(head *MultilevelNode) *MultilevelNode {\n\tif head == nil {\n\t\treturn nil\n\t}\n\tstack := []*MultilevelNode{head}\n\tvar prev *MultilevelNode\n\tfor len(stack) > 0 {\n\t\tnode := stack[len(stack)-1]\n\t\tstack = stack[:len(stack)-1]\n\t\tif prev != nil {\n\t\t\tprev.Next = node\n\t\t\tnode.Prev = prev\n\t\t} else {\n\t\t\tnode.Prev = nil\n\t\t}\n\t\tif node.Next != nil {\n\t\t\tstack = append(stack, node.Next)\n\t\t}\n\t\tif node.Child != nil {\n\t\t\tstack = append(stack, node.Child)\n\t\t\tnode.Child = nil\n\t\t}\n\t\tprev = node\n\t}\n\treturn head\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import Optional\n\nclass MultilevelNode:\n    def __init__(self, val: int = 0):\n        self.val = val\n        self.prev: Optional[\"MultilevelNode\"] = None\n        self.next: Optional[\"MultilevelNode\"] = None\n        self.child: Optional[\"MultilevelNode\"] = None\n\ndef flatten_doubly_linked_list(head: Optional[MultilevelNode]) -> Optional[MultilevelNode]:\n    if head is None:\n        return None\n    stack = [head]\n    prev: Optional[MultilevelNode] = None\n    while stack:\n        node = stack.pop()\n        if prev is not None:\n            prev.next = node\n            node.prev = prev\n        else:\n            node.prev = None\n        if node.next is not None:\n            stack.append(node.next)\n        if node.child is not None:\n            stack.append(node.child)\n            node.child = None\n        prev = node\n    return head"
+  }
+ }
+]

@@ -1,0 +1,72 @@
+{
+  "id": "imp-77-unique-paths",
+  "setting": "pantry-run",
+  "kit": "big-head",
+  "settingLine": "Farmhouse larder: one run of shallow bins along a whitewashed wall, low vaulted ceiling, worn stone floor.",
+  "anchor": {
+    "owner": null,
+    "beacon": "big-head",
+    "performer": "tya",
+    "action": "Bottom-up body — face/head and chest about 50% canonical scale, waist-to-sole lower body exactly three times waist-to-crown upper part and visibly dominant; At the run, one finger on the jar in the bin to her left, the other hand tipping pebbles into the current bin's jar.",
+    "face": "Calm upward build: brows level, mouth closed, gaze on the next state; weight grounded through one foot at the base or earlier state."
+  },
+  "support": [],
+  "cast": [
+    "tya",
+    "prof-quest"
+  ],
+  "witness": {
+    "human": "prof-quest",
+    "doing": "one pace inside by the shelf posts, both hands steadying a crate against his hip",
+    "face": "Flustered scramble — knees bent, arms juggling, mouth open, goggles and eyes turned to the doubled jars, weight forward"
+  },
+  "null_marker": null,
+  "data": "A prior-row shelf labels three empty jars 1, 2, 3; the current-row shelf labels three empty jars 1, 3, 6. Gold light from the prior 3 and current-left 3 converges on the final 6.",
+  "modifiers": [],
+  "props": [
+    {
+      "id": "open-lids-behind",
+      "where": "the bins left of Tya stand lid-up and done, the bins ahead still lidded"
+    }
+  ],
+  "turn": "The slot already holds above.",
+  "oddity": "The prior row of empty glass jars hovers above the working row while two gold light arcs merge into the final answer jar.",
+  "tone": {
+    "register": "hushed wonder",
+    "intensity": "theatrical",
+    "light": "Cool dimness where the fading ghost jars' own faint glow is the room's only source; the air utterly still.",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(m*n)"
+  },
+  "trap": "Recurse over every route right and down — the same cell is recomputed for every path that reaches it.",
+  "probe": {
+    "room": "the farmhouse larder with a working row beneath a floating prior-row snapshot",
+    "who": "the bottom-up performer with a 50%-scale face/chest over a visibly dominant 3:1 waist-down body; a big-headed small girl at one bin, an explorer steadying a crate by the posts",
+    "impossible": "the prior row floating above the working row as two gold light arcs merge into the final jar",
+    "means": "one rolling row: each slot adds its left neighbour, and already holds the row above"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-visual-cue",
+      "sourcePath": "art/rooms/problems/pantry-run/big-head/imp-77-unique-paths/variants/room-visual-cue-example-fixed.png",
+      "sha256": "091a83d3dfb50a5fe402c0fe2e2444371a641a1ae77663eb1e805f6384670fcb",
+      "bytes": 2072680,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/dynamic-programming/unique-paths/visual-cue.5c127fa0af86.webp",
+      "optimizedSha256": "5c127fa0af865efa238573751ba679da4ca60a3baf610288c3a9caaa6712bb46"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-alternate-visual-cue-v2-6",
+      "sourcePath": "art/rooms/problems/pantry-run/big-head/imp-77-unique-paths/variants/room-visual-cue-v2.6.png",
+      "sha256": "108013cb22a194ee65540b142f2a9c36c0fcef5d1fc1978dddd999009454dbf4",
+      "bytes": 1991174,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/dynamic-programming/unique-paths/alternate/visual-cue-v2.6.e9e409da8fa1.webp",
+      "optimizedSha256": "e9e409da8fa191cc6be5a1b2a128fc2c5256541cae28c964fed1c182d568ce36"
+    }
+  ]
+}

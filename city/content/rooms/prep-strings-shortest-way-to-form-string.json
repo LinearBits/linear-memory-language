@@ -1,0 +1,64 @@
+{
+  "id": "prep-strings-shortest-way-to-form-string",
+  "setting": "compositor-bench",
+  "kit": "buffer",
+  "settingLine": "Attic compositor bench with source ABC, target ABCBC, and two completed subsequence trays.",
+  "anchor": {
+    "owner": "buffer",
+    "beacon": null,
+    "performer": null,
+    "action": "The source Buffer presents PASS 1 ABC while the second Buffer presents PASS 2 BC to complete target ABCBC.",
+    "face": "Unbothered serenity: half-lidded eyes, tiny closed smile, head level along the rail, one deliberate foot landing on the first tile, weight forward"
+  },
+  "support": [
+    {
+      "owner": "buffer",
+      "beacon": null,
+      "performer": null,
+      "doing": "The second Buffer stands beside the completed BC second-pass tray.",
+      "face": "Unbothered serenity: half-lidded eyes, tiny smile, head turned to the source rail, tile held up in both hands, weight even"
+    }
+  ],
+  "cast": [
+    "h"
+  ],
+  "witness": {
+    "human": "h",
+    "doing": "mid-depth between the rails' far ends, a stack of spare tiles under one arm, chest turned to the doubled footprints",
+    "face": "Measured double-take: brows up, mouth closed, head and chest turned to the restarting prints, chin lifted, hand paused, weight on the heels"
+  },
+  "null_marker": null,
+  "data": "Source \"abc\", target \"abcbc\". Pass 1 takes ABC; pass 2 takes BC. ABC+BC=ABCBC, so the minimum is 2 subsequences.",
+  "modifiers": [],
+  "props": [],
+  "turn": "Restart source, keep target place",
+  "oddity": "The two separate pass trays align under the five-letter target as one completed answer.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "medium",
+    "light": "Even warm wash from a dormer window down both rails, sleeves-rolled calm, motes drifting",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(|source| · |target|)"
+  },
+  "trap": null,
+  "probe": {
+    "room": "the attic bench with source, target, and two completed pass trays",
+    "who": "two Buffers beside ABC and BC while H checks their joined target",
+    "impossible": "the two passes settling themselves into the full target",
+    "means": "walk source again and again, advancing target only on a match; each restart counts one subsequence; a lap with no progress means -1"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/compositor-bench/buffer/prep-strings-shortest-way-to-form-string/variants/room-extended.png",
+      "sha256": "deabe2cf258e4c5a17ab705c0115d9cc3477095e1262202b61e9217151dd0212",
+      "bytes": 2766808,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/strings/shortest-way-to-form-string/extended.382cf41e0a3e.webp",
+      "optimizedSha256": "382cf41e0a3e3196e8b560f5473797ff6e9e63ceecdc7b64d67e62f8c410b1de"
+    }
+  ]
+}

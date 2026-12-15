@@ -1,0 +1,62 @@
+{
+  "id": "prep-intervals-is-square",
+  "setting": "key-cabinet",
+  "kit": "magnifying-glass",
+  "settingLine": "Surveyor’s entry hall: a large coordinate board holds four plotted corners and their six pairwise distances.",
+  "anchor": {
+    "owner": null,
+    "beacon": "magnifying-glass",
+    "performer": "leo",
+    "action": "Leo inspects the four equal green sides and two purple diagonals through his lens while H checks the true result.",
+    "face": "Detail fascination: magnifying glass on the equal green sides and crossed purple diagonals."
+  },
+  "support": [],
+  "cast": [
+    "leo",
+    "h"
+  ],
+  "witness": {
+    "human": "h",
+    "doing": "at full height beside the coordinate board checking the four-plus-two distance tally",
+    "face": "Measured recognition that the four sides share squared distance four and both diagonals share eight."
+  },
+  "null_marker": null,
+  "data": "Four plotted points (0,0), (0,2), (2,2), (2,0) make four squared side distances of 4 and two squared diagonal distances of 8.",
+  "modifiers": [
+    {
+      "name": "frequency counting",
+      "where": "the board groups four equal squared side distances and two equal squared diagonals"
+    }
+  ],
+  "props": [],
+  "turn": "Four equal sides, two diagonals.",
+  "oddity": "The four side edges glow together around the plotted square and the two equal diagonals cross through its centre.",
+  "tone": {
+    "register": "hushed wonder",
+    "intensity": "theatrical",
+    "light": "Cool dim hall where the fused tag itself is the single glowing primary source, motionless air",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(1)"
+  },
+  "trap": "Check the four sides in the order the points were given, assuming they arrive around the square.",
+  "probe": {
+    "room": "the surveyor’s entry hall with a plotted square on the coordinate board",
+    "who": "Leo inspects the four equal green sides and two purple diagonals through his lens while H checks the true result.",
+    "impossible": "The four side edges glow together around the plotted square and the two equal diagonals cross through its centre.",
+    "means": "check all six pairwise squared distances: four equal nonzero values 4 and two equal larger values 8 imply a square"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/key-cabinet/magnifying-glass/prep-intervals-is-square/variants/room-extended.png",
+      "sha256": "0f8807e85561b35cbb50402503d424be8664a83417e6d0bcb0a47c2dfecdb7fd",
+      "bytes": 2402087,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/intervals/is-square/extended.e3efc6f605b3.webp",
+      "optimizedSha256": "e3efc6f605b314f544646c346fceb2bea03ef4d12b3bf237fba16e418849efa2"
+    }
+  ]
+}

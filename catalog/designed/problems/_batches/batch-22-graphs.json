@@ -1,0 +1,436 @@
+[
+ {
+  "id": "imp-3-remove-invalid-parentheses",
+  "title": "Remove Invalid Parentheses",
+  "difficulty": "Hard",
+  "course": "Graphs",
+  "topic": "Reference problems",
+  "tags": [
+   "graph",
+   "bfs",
+   "string"
+  ],
+  "pattern": "BFS level-by-level",
+  "summary": "BFS level by level; at each level try removing one parenthesis; collect all valid strings at the first valid level",
+  "brief": {
+   "statements": [
+    "Given a string s of parentheses and lowercase letters, return every distinct valid string that can be made by deleting the minimum number of parentheses from s, in any order.",
+    "BFS level by level; at each level try removing one parenthesis; collect all valid strings at the first valid level."
+   ],
+   "recipe": "BFS level-by-level; BFS level by level; at each level try removing one parenthesis; collect all valid strings at the first valid level",
+   "equation": null
+  },
+  "timeComplexity": "O(n·2^n)",
+  "spaceComplexity": "O(2^n)",
+  "echoes": [
+   "dequeue",
+   "enqueue",
+   "sort-call",
+   "visited-mark"
+  ],
+  "similar": [
+   "imp-10-word-ladder",
+   "imp-0-01-bfs-shortest-reach",
+   "imp-0-03-find-shortest-path-with-bfs",
+   "imp-0-05-has-path-from-source-to-destination",
+   "imp-0-04-graph-traversal"
+  ],
+  "legacyRoom": "graphs/imp-3-remove-invalid-parentheses",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func removeInvalidParentheses(s string) []string {\n\tvis := map[string]bool{s: true}\n\tq := []string{s}\n\tvar res []string\n\tfound := false\n\tfor len(q) > 0 && !found {\n\t\tsz := len(q)\n\t\tfor i := 0; i < sz; i++ {\n\t\t\tcur := q[0]\n\t\t\tq = q[1:]\n\t\t\tif isValid(cur) {\n\t\t\t\tres = append(res, cur)\n\t\t\t\tfound = true\n\t\t\t}\n\t\t\tif found {\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\tfor j := 0; j < len(cur); j++ {\n\t\t\t\tif cur[j] != '(' && cur[j] != ')' {\n\t\t\t\t\tcontinue\n\t\t\t\t}\n\t\t\t\tnext := cur[:j] + cur[j+1:]\n\t\t\t\tif !vis[next] {\n\t\t\t\t\tvis[next] = true\n\t\t\t\t\tq = append(q, next)\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n\treturn res\n}\n\nfunc isValid(s string) bool {\n\tcnt := 0\n\tfor i := 0; i < len(s); i++ {\n\t\tif s[i] == '(' {\n\t\t\tcnt++\n\t\t} else if s[i] == ')' {\n\t\t\tcnt--\n\t\t}\n\t\tif cnt < 0 {\n\t\t\treturn false\n\t\t}\n\t}\n\treturn cnt == 0\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from collections import deque\nfrom typing import List\n\ndef remove_invalid_parentheses(s: str) -> List[str]:\n    vis = {s}\n    q = deque([s])\n    res: List[str] = []\n    found = False\n    while q and not found:\n        sz = len(q)\n        for _ in range(sz):\n            cur = q.popleft()\n            if is_valid(cur):\n                res.append(cur)\n                found = True\n            if found:\n                continue\n            for j in range(len(cur)):\n                if cur[j] != '(' and cur[j] != ')':\n                    continue\n                nxt = cur[:j] + cur[j + 1:]\n                if nxt not in vis:\n                    vis.add(nxt)\n                    q.append(nxt)\n    return res\n\ndef is_valid(s: str) -> bool:\n    cnt = 0\n    for ch in s:\n        if ch == '(':\n            cnt += 1\n        elif ch == ')':\n            cnt -= 1\n        if cnt < 0:\n            return False\n    return cnt == 0"
+  }
+ },
+ {
+  "id": "imp-4-floyd-city-of-blinding-lights",
+  "title": "Floyd City of Blinding Lights",
+  "difficulty": "Hard",
+  "course": "Graphs",
+  "topic": "Reference problems",
+  "tags": [
+   "graph",
+   "dynamic-programming",
+   "floyd-warshall"
+  ],
+  "pattern": "Floyd-Warshall all-pairs shortest paths",
+  "summary": "dist[i][j] = min(dist[i][j], dist[i][k] + dist[k][j]) for all k",
+  "brief": {
+   "statements": [
+    "Given n cities numbered 0 to n − 1, a list of one-way roads [u, v, w] with w ≥ 1, and a list of queries [x, y], return for each query the length of the shortest route from x to y, or −1 if y cannot be reached from x. A city is 0 away from itself, and when a pair has several roads the cheapest one counts.",
+    "dist[i][j] = min(dist[i][j], dist[i][k] + dist[k][j]) for all k."
+   ],
+   "recipe": "Floyd-Warshall all-pairs shortest paths; dist[i][j] = min(dist[i][j], dist[i][k] + dist[k][j]) for all k",
+   "equation": "dist[i][j] = min(dist[i][j], dist[i][k] + dist[k][j])"
+  },
+  "timeComplexity": "O(n³)",
+  "spaceComplexity": "O(n²)",
+  "echoes": [
+   "visited-mark"
+  ],
+  "similar": [
+   "imp-5-swim-in-rising-water",
+   "imp-6-find-shortest-path-with-dijkstra-s",
+   "imp-11-shortest-path-in-a-grid-with-obstacles-eliminati",
+   "imp-12-shortest-path-in-binary-matrix",
+   "imp-0-07-shortest-distance-from-all-buildings"
+  ],
+  "legacyRoom": "graphs/imp-4-floyd-city-of-blinding-lights",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "const INF = 1 << 30\n\nfunc floydWarshall(n int, edges [][]int, queries [][]int) []int {\n\tdist := make([][]int, n)\n\tfor i := range dist {\n\t\tdist[i] = make([]int, n)\n\t\tfor j := range dist[i] {\n\t\t\tdist[i][j] = INF\n\t\t}\n\t\tdist[i][i] = 0\n\t}\n\tfor _, e := range edges {\n\t\tu, v, w := e[0], e[1], e[2]\n\t\tif w < dist[u][v] {\n\t\t\tdist[u][v] = w\n\t\t}\n\t}\n\tfor k := 0; k < n; k++ {\n\t\tfor i := 0; i < n; i++ {\n\t\t\tfor j := 0; j < n; j++ {\n\t\t\t\tif dist[i][k]+dist[k][j] < dist[i][j] {\n\t\t\t\t\tdist[i][j] = dist[i][k] + dist[k][j]\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n\tresults := make([]int, len(queries))\n\tfor i, q := range queries {\n\t\tu, v := q[0], q[1]\n\t\tif u < 0 || u >= n || v < 0 || v >= n {\n\t\t\tresults[i] = -1\n\t\t} else {\n\t\t\tresults[i] = query(dist, u, v)\n\t\t}\n\t}\n\treturn results\n}\n\nfunc query(dist [][]int, u, v int) int {\n\tif dist[u][v] >= INF {\n\t\treturn -1\n\t}\n\treturn dist[u][v]\n}"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\nINF = 1 << 30\n\ndef floyd_warshall(n: int, edges: List[List[int]], queries: List[List[int]]) -> List[int]:\n    dist = [[INF] * n for _ in range(n)]\n    for i in range(n):\n        dist[i][i] = 0\n    for e in edges:\n        u, v, w = e[0], e[1], e[2]\n        if w < dist[u][v]:\n            dist[u][v] = w\n    for k in range(n):\n        for i in range(n):\n            for j in range(n):\n                if dist[i][k] + dist[k][j] < dist[i][j]:\n                    dist[i][j] = dist[i][k] + dist[k][j]\n    results = [0] * len(queries)\n    for i, q in enumerate(queries):\n        u, v = q[0], q[1]\n        if u < 0 or u >= n or v < 0 or v >= n:\n            results[i] = -1\n        else:\n            results[i] = query(dist, u, v)\n    return results\n\ndef query(dist: List[List[int]], u: int, v: int) -> int:\n    if dist[u][v] >= INF:\n        return -1\n    return dist[u][v]"
+  }
+ },
+ {
+  "id": "imp-5-swim-in-rising-water",
+  "title": "Swim in Rising Water",
+  "difficulty": "Hard",
+  "course": "Graphs",
+  "topic": "Reference problems",
+  "tags": [
+   "graph",
+   "dijkstra",
+   "heap",
+   "grid"
+  ],
+  "pattern": "Dijkstra min-heap tracking max elevation",
+  "summary": "Pop cell with lowest elevation; answer is max elevation on optimal path",
+  "brief": {
+   "statements": [
+    "Given an n × n grid whose cells hold the distinct elevations 0 through n² − 1, return the least time t at which you can swim from the top-left cell to the bottom-right cell, moving only between 4-directionally adjacent cells whose elevations are at most t.",
+    "Pop cell with lowest elevation; answer is max elevation on optimal path."
+   ],
+   "recipe": "Dijkstra min-heap tracking max elevation; Pop cell with lowest elevation; answer is max elevation on optimal path",
+   "equation": null
+  },
+  "timeComplexity": "O(n² log n)",
+  "spaceComplexity": "O(n²)",
+  "echoes": [
+   "guard-empty",
+   "dequeue",
+   "enqueue",
+   "running-best",
+   "swap",
+   "binary-search-mid",
+   "grid-dirs"
+  ],
+  "similar": [
+   "imp-6-find-shortest-path-with-dijkstra-s",
+   "imp-4-floyd-city-of-blinding-lights",
+   "imp-12-shortest-path-in-binary-matrix",
+   "imp-0-07-shortest-distance-from-all-buildings",
+   "imp-11-shortest-path-in-a-grid-with-obstacles-eliminati"
+  ],
+  "legacyRoom": "graphs/imp-5-swim-in-rising-water",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "import \"container/heap\"\n\ntype minHeap [][3]int\n\nfunc (h minHeap) Len() int            { return len(h) }\nfunc (h minHeap) Less(i, j int) bool  { return h[i][0] < h[j][0] }\nfunc (h minHeap) Swap(i, j int)       { h[i], h[j] = h[j], h[i] }\nfunc (h *minHeap) Push(x interface{}) { *h = append(*h, x.([3]int)) }\nfunc (h *minHeap) Pop() interface{} {\n\told := *h\n\tv := old[len(old)-1]\n\t*h = old[:len(old)-1]\n\treturn v\n}\n\nfunc swimInWater(grid [][]int) int {\n\tn := len(grid)\n\tvis := make([][]bool, n)\n\tfor i := range vis {\n\t\tvis[i] = make([]bool, n)\n\t}\n\th := &minHeap{{grid[0][0], 0, 0}}\n\tvis[0][0] = true\n\tdirs := [4][2]int{{0, 1}, {0, -1}, {1, 0}, {-1, 0}}\n\tres := 0\n\tfor h.Len() > 0 {\n\t\tcur := heap.Pop(h).([3]int)\n\t\tif cur[0] > res {\n\t\t\tres = cur[0]\n\t\t}\n\t\tif cur[1] == n-1 && cur[2] == n-1 {\n\t\t\treturn res\n\t\t}\n\t\tfor _, d := range dirs {\n\t\t\tnr, nc := cur[1]+d[0], cur[2]+d[1]\n\t\t\tif nr >= 0 && nr < n && nc >= 0 && nc < n && !vis[nr][nc] {\n\t\t\t\tvis[nr][nc] = true\n\t\t\t\theap.Push(h, [3]int{grid[nr][nc], nr, nc})\n\t\t\t}\n\t\t}\n\t}\n\treturn res\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "import heapq\nfrom typing import List\n\ndef swim_in_water(grid: List[List[int]]) -> int:\n    n = len(grid)\n    vis = [[False] * n for _ in range(n)]\n    heap = [(grid[0][0], 0, 0)]\n    vis[0][0] = True\n    dirs = ((0, 1), (0, -1), (1, 0), (-1, 0))\n    res = 0\n    while heap:\n        val, r, c = heapq.heappop(heap)\n        if val > res:\n            res = val\n        if r == n - 1 and c == n - 1:\n            return res\n        for dr, dc in dirs:\n            nr, nc = r + dr, c + dc\n            if 0 <= nr < n and 0 <= nc < n and not vis[nr][nc]:\n                vis[nr][nc] = True\n                heapq.heappush(heap, (grid[nr][nc], nr, nc))\n    return res"
+  }
+ },
+ {
+  "id": "imp-8-merging-communities",
+  "title": "Merging Communities",
+  "difficulty": "Hard",
+  "course": "Graphs",
+  "topic": "Reference problems",
+  "tags": [
+   "graph",
+   "union-find"
+  ],
+  "pattern": "Union-Find with path compression and union by size",
+  "summary": "Track size of each component; union merges tribes",
+  "brief": {
+   "statements": [
+    "Given n people numbered 1 to n, each starting in their own community, and q operations read as text — \"M i j\" merges the communities of i and j, \"Q i\" asks for the size of i's community — print the answer to each Q on its own line.",
+    "Track size of each component; union merges tribes."
+   ],
+   "recipe": "Union-Find with path compression and union by size; Track size of each component; union merges tribes",
+   "equation": null
+  },
+  "timeComplexity": "O(q·α(n))",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "union-find"
+  ],
+  "similar": [
+   "imp-18-number-of-good-paths",
+   "imp-14-the-earliest-moment-when-everyone-become-friends",
+   "imp-9-similar-string-groups",
+   "imp-1-subset-component"
+  ],
+  "legacyRoom": "graphs/imp-8-merging-communities",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "import (\n\t\"fmt\"\n\t\"io\"\n)\n\ntype DSU struct {\n\tparent, size []int\n}\n\nfunc NewDSU(n int) *DSU {\n\tparent := make([]int, n+1)\n\tsize := make([]int, n+1)\n\tfor i := range parent {\n\t\tparent[i] = i\n\t\tsize[i] = 1\n\t}\n\treturn &DSU{parent, size}\n}\n\nfunc (d *DSU) Find(x int) int {\n\tif d.parent[x] != x {\n\t\td.parent[x] = d.Find(d.parent[x])\n\t}\n\treturn d.parent[x]\n}\n\nfunc (d *DSU) Union(x, y int) {\n\trx, ry := d.Find(x), d.Find(y)\n\tif rx == ry {\n\t\treturn\n\t}\n\tif d.size[rx] < d.size[ry] {\n\t\trx, ry = ry, rx\n\t}\n\td.parent[ry] = rx\n\td.size[rx] += d.size[ry]\n}\n\nfunc (d *DSU) Size(x int) int {\n\treturn d.size[d.Find(x)]\n}\n\nfunc SolveMergingCommunities(r io.Reader, w io.Writer) {\n\tvar n, q int\n\tif _, err := fmt.Fscan(r, &n, &q); err != nil {\n\t\treturn\n\t}\n\tdsu := NewDSU(n)\n\tfor i := 0; i < q; i++ {\n\t\tvar op string\n\t\tif _, err := fmt.Fscan(r, &op); err != nil {\n\t\t\treturn\n\t\t}\n\t\tif op == \"M\" {\n\t\t\tvar u, v int\n\t\t\tfmt.Fscan(r, &u, &v)\n\t\t\tdsu.Union(u, v)\n\t\t} else if op == \"Q\" {\n\t\t\tvar u int\n\t\t\tfmt.Fscan(r, &u)\n\t\t\tfmt.Fprintln(w, dsu.Size(u))\n\t\t}\n\t}\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "import sys\n\nclass DSU:\n    def __init__(self, n):\n        self.parent = list(range(n + 1))\n        self.size = [1] * (n + 1)\n\n    def find(self, x):\n        if self.parent[x] != x:\n            self.parent[x] = self.find(self.parent[x])\n        return self.parent[x]\n\n    def union(self, x, y):\n        rx, ry = self.find(x), self.find(y)\n        if rx == ry:\n            return\n        if self.size[rx] < self.size[ry]:\n            rx, ry = ry, rx\n        self.parent[ry] = rx\n        self.size[rx] += self.size[ry]\n\n    def size_of(self, x):\n        return self.size[self.find(x)]\n\ndef solve_merging_communities(r, w):\n    tokens = r.read().split()\n    it = iter(tokens)\n    try:\n        n = int(next(it))\n        q = int(next(it))\n    except StopIteration:\n        return\n    dsu = DSU(n)\n    for _ in range(q):\n        try:\n            op = next(it)\n        except StopIteration:\n            return\n        if op == \"M\":\n            u = int(next(it))\n            v = int(next(it))\n            dsu.union(u, v)\n        elif op == \"Q\":\n            u = int(next(it))\n            w.write(str(dsu.size_of(u)) + \"\\n\")"
+  }
+ },
+ {
+  "id": "imp-9-similar-string-groups",
+  "title": "Similar String Groups",
+  "difficulty": "Hard",
+  "course": "Graphs",
+  "topic": "Reference problems",
+  "tags": [
+   "graph",
+   "union-find",
+   "string"
+  ],
+  "pattern": "Union-Find + pairwise similarity check",
+  "summary": "For each pair, check if similar (0 or 2 differing positions); if similar, union them",
+  "brief": {
+   "statements": [
+    "Given a list of equal-length strings that are all anagrams of one another, return the number of groups they form. Two strings are directly linked when they are equal or swapping two letters in one gives the other, and a group is every string connected through a chain of such links.",
+    "For each pair, check if similar (0 or 2 differing positions); if similar, union them."
+   ],
+   "recipe": "Union-Find + pairwise similarity check; For each pair, check if similar (0 or 2 differing positions); if similar, union them",
+   "equation": null
+  },
+  "timeComplexity": "O(n²·L)",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "dequeue",
+   "enqueue",
+   "window-slide",
+   "visited-mark"
+  ],
+  "similar": [
+   "imp-18-number-of-good-paths",
+   "imp-8-merging-communities",
+   "imp-14-the-earliest-moment-when-everyone-become-friends",
+   "imp-1-subset-component"
+  ],
+  "legacyRoom": "graphs/imp-9-similar-string-groups",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func numSimilarGroups(strs []string) int {\n\tn := len(strs)\n\tparent := make([]int, n)\n\tsize := make([]int, n)\n\tfor i := range parent {\n\t\tparent[i] = i\n\t\tsize[i] = 1\n\t}\n\tgroups := n\n\tfor i := 0; i < n; i++ {\n\t\tfor j := i + 1; j < n; j++ {\n\t\t\tdiffs := 0\n\t\t\tfor k := 0; k < len(strs[i]); k++ {\n\t\t\t\tif strs[i][k] != strs[j][k] {\n\t\t\t\t\tdiffs++\n\t\t\t\t\tif diffs > 2 {\n\t\t\t\t\t\tbreak\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t\tif diffs == 0 || diffs == 2 {\n\t\t\t\tsimilarGroupsUnion(parent, size, &groups, i, j)\n\t\t\t}\n\t\t}\n\t}\n\treturn groups\n}\n\nfunc similarGroupsFind(parent []int, x int) int {\n\tif parent[x] != x {\n\t\tparent[x] = similarGroupsFind(parent, parent[x])\n\t}\n\treturn parent[x]\n}\n\nfunc similarGroupsUnion(parent, size []int, groups *int, x, y int) {\n\trx, ry := similarGroupsFind(parent, x), similarGroupsFind(parent, y)\n\tif rx == ry {\n\t\treturn\n\t}\n\tif size[rx] < size[ry] {\n\t\trx, ry = ry, rx\n\t}\n\tparent[ry] = rx\n\tsize[rx] += size[ry]\n\t*groups--\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\ndef num_similar_groups(strs: List[str]) -> int:\n    n = len(strs)\n    parent = list(range(n))\n    size = [1] * n\n    groups = [n]\n    for i in range(n):\n        for j in range(i + 1, n):\n            diffs = 0\n            for k in range(len(strs[i])):\n                if strs[i][k] != strs[j][k]:\n                    diffs += 1\n                    if diffs > 2:\n                        break\n            if diffs == 0 or diffs == 2:\n                _similar_groups_union(parent, size, groups, i, j)\n    return groups[0]\n\ndef _similar_groups_find(parent: List[int], x: int) -> int:\n    if parent[x] != x:\n        parent[x] = _similar_groups_find(parent, parent[x])\n    return parent[x]\n\ndef _similar_groups_union(parent, size, groups, x, y):\n    rx = _similar_groups_find(parent, x)\n    ry = _similar_groups_find(parent, y)\n    if rx == ry:\n        return\n    if size[rx] < size[ry]:\n        rx, ry = ry, rx\n    parent[ry] = rx\n    size[rx] += size[ry]\n    groups[0] -= 1"
+  }
+ },
+ {
+  "id": "course-schedule",
+  "title": "Course Schedule",
+  "difficulty": "Hard",
+  "course": "Graphs",
+  "topic": "Ordering & cycles",
+  "tags": [
+   "graph",
+   "topological-sort",
+   "bfs",
+   "stack"
+  ],
+  "pattern": "Kahn BFS topological sort",
+  "summary": "Peel off zero-indegree nodes layer by layer",
+  "brief": {
+   "statements": [
+    "Given numCourses courses and prerequisite pairs [course, pre] (pre must be taken before course; the examples list them as adjacency lists pre → course), return an order that takes every course after all of its prerequisites (any valid order is accepted), or null if a prerequisite cycle makes that impossible.",
+    "Peel off zero-indegree nodes layer by layer."
+   ],
+   "recipe": "Kahn BFS topological sort; Peel off zero-indegree nodes layer by layer",
+   "equation": null
+  },
+  "timeComplexity": "O(V+E)",
+  "spaceComplexity": "O(V+E)",
+  "echoes": [],
+  "similar": [],
+  "legacyRoom": "graphs/course-schedule",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func coursesOrder(numCourses int, prerequisites [][]int) []int {\n\tadj := make([][]int, numCourses)\n\tindeg := make([]int, numCourses)\n\tfor _, p := range prerequisites {\n\t\tcourse, pre := p[0], p[1]\n\t\tadj[pre] = append(adj[pre], course)\n\t\tindeg[course]++\n\t}\n\tq := []int{}\n\tfor i, d := range indeg {\n\t\tif d == 0 {\n\t\t\tq = append(q, i)\n\t\t}\n\t}\n\tvar order []int\n\tfor len(q) > 0 {\n\t\tv := q[0]\n\t\tq = q[1:]\n\t\torder = append(order, v)\n\t\tfor _, nb := range adj[v] {\n\t\t\tindeg[nb]--\n\t\t\tif indeg[nb] == 0 {\n\t\t\t\tq = append(q, nb)\n\t\t\t}\n\t\t}\n\t}\n\tif len(order) != numCourses {\n\t\treturn nil\n\t}\n\treturn order\n}\n"
+  },
+  "portSolution": null
+ },
+ {
+  "id": "topological-sort",
+  "title": "Topological sort (DFS post-order)",
+  "difficulty": "Medium",
+  "course": "Graphs",
+  "topic": "Ordering & cycles",
+  "tags": [
+   "graph",
+   "dfs",
+   "stack"
+  ],
+  "pattern": "Topological sort DFS post-order",
+  "summary": "Push each node after its neighbors finish; reverse the stack",
+  "brief": {
+   "statements": [
+    "Given a directed acyclic graph as adjacency lists adj (nodes 0..n−1; an edge u → v means u must come before v), return an ordering of all n nodes in which every edge's source appears before its target; any valid order is accepted.",
+    "Push each node after its neighbors finish; reverse the stack."
+   ],
+   "recipe": "Topological sort DFS post-order; Push each node after its neighbors finish; reverse the stack",
+   "equation": null
+  },
+  "timeComplexity": "O(V+E)",
+  "spaceComplexity": "O(V)",
+  "echoes": [],
+  "similar": [],
+  "legacyRoom": "graphs/topological-sort",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func topologicalSortWithDfs(adj [][]int) []int {\n\tn := len(adj)\n\tvisited := make([]bool, n)\n\tvar stack []int\n\tfor i := 0; i < n; i++ {\n\t\tif !visited[i] {\n\t\t\tbtTopoSort(adj, visited, i, &stack)\n\t\t}\n\t}\n\tfor i, j := 0, len(stack)-1; i < j; i, j = i+1, j-1 {\n\t\tstack[i], stack[j] = stack[j], stack[i]\n\t}\n\treturn stack\n}\n\nfunc btTopoSort(adj [][]int, visited []bool, v int, stack *[]int) {\n\tvisited[v] = true\n\tfor _, nb := range adj[v] {\n\t\tif !visited[nb] {\n\t\t\tbtTopoSort(adj, visited, nb, stack)\n\t\t}\n\t}\n\t*stack = append(*stack, v)\n}\n"
+  },
+  "portSolution": null
+ },
+ {
+  "id": "is-bipartite",
+  "title": "Is Graph Bipartite?",
+  "difficulty": "Medium",
+  "course": "Graphs",
+  "topic": "Traversal & coloring",
+  "tags": [
+   "graph",
+   "bfs",
+   "coloring",
+   "queue"
+  ],
+  "pattern": "BFS 2-coloring",
+  "summary": "BFS paints neighbors the opposite color; a same-color edge fails",
+  "brief": {
+   "statements": [
+    "Given an undirected graph as adjacency lists adj (adj[v] lists the neighbors of node v, nodes 0..n−1), return true if its nodes can be split into two groups so that every edge joins nodes from different groups, otherwise false.",
+    "BFS paints neighbors the opposite color; a same-color edge fails."
+   ],
+   "recipe": "BFS 2-coloring; BFS paints neighbors the opposite color; a same-color edge fails",
+   "equation": null
+  },
+  "timeComplexity": "O(V+E)",
+  "spaceComplexity": "O(V)",
+  "echoes": [],
+  "similar": [],
+  "legacyRoom": "graphs/is-bipartite",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func isBipartite(adj [][]int) bool {\n\tcolor := make([]int, len(adj))\n\tfor i := range adj {\n\t\tif color[i] != 0 {\n\t\t\tcontinue\n\t\t}\n\t\tq := []int{i}\n\t\tcolor[i] = 1\n\t\tfor len(q) > 0 {\n\t\t\tv := q[0]\n\t\t\tq = q[1:]\n\t\t\tfor _, nb := range adj[v] {\n\t\t\t\tif color[nb] == 0 {\n\t\t\t\t\tcolor[nb] = 3 - color[v]\n\t\t\t\t\tq = append(q, nb)\n\t\t\t\t} else if color[nb] == color[v] {\n\t\t\t\t\treturn false\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n\treturn true\n}\n"
+  },
+  "portSolution": null
+ },
+ {
+  "id": "number-of-islands",
+  "title": "Number of Islands",
+  "difficulty": "Medium",
+  "course": "Graphs",
+  "topic": "Traversal & coloring",
+  "tags": [
+   "graph",
+   "dfs",
+   "bfs",
+   "grid",
+   "stack"
+  ],
+  "pattern": "DFS flood fill",
+  "summary": "For each unvisited '1', increment count and DFS to mark all connected '1's as visited",
+  "brief": {
+   "statements": [
+    "Given an R × C grid of '1' (land) and '0' (water) characters, return the number of islands: maximal groups of land cells connected horizontally or vertically.",
+    "For each unvisited '1', increment count and DFS to mark all connected '1's as visited."
+   ],
+   "recipe": "DFS flood fill; For each unvisited '1', increment count and DFS to mark all connected '1's as visited",
+   "equation": null
+  },
+  "timeComplexity": "O(m·n)",
+  "spaceComplexity": "O(m·n)",
+  "echoes": [],
+  "similar": [],
+  "legacyRoom": "graphs/number-of-islands",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func numIslands(grid [][]byte) int {\n\tm, n := len(grid), len(grid[0])\n\tcnt := 0\n\tfor r := 0; r < m; r++ {\n\t\tfor c := 0; c < n; c++ {\n\t\t\tif grid[r][c] == '1' {\n\t\t\t\tcnt++\n\t\t\t\tbtFloodFill(grid, m, n, r, c)\n\t\t\t}\n\t\t}\n\t}\n\treturn cnt\n}\n\nfunc btFloodFill(grid [][]byte, m, n, r, c int) {\n\tif r < 0 || r >= m || c < 0 || c >= n || grid[r][c] != '1' {\n\t\treturn\n\t}\n\tgrid[r][c] = '0'\n\tbtFloodFill(grid, m, n, r+1, c)\n\tbtFloodFill(grid, m, n, r-1, c)\n\tbtFloodFill(grid, m, n, r, c+1)\n\tbtFloodFill(grid, m, n, r, c-1)\n}\n"
+  },
+  "portSolution": null
+ },
+ {
+  "id": "dijkstra",
+  "title": "Find Shortest Path with Dijkstra's",
+  "difficulty": "Hard",
+  "course": "Graphs",
+  "topic": "Weighted graphs",
+  "tags": [
+   "graph",
+   "dijkstra",
+   "heap"
+  ],
+  "pattern": "Dijkstra min-heap",
+  "summary": "Repeatedly pick the nearest unused node and relax its edges",
+  "brief": {
+   "statements": [
+    "Given an undirected graph with n nodes and weighted edges [u, v, w] (w ≥ 0), passed to the solution as adjacency lists of (next, weight) pairs, and a source node src, return dist where dist[i] is the length of the shortest path from src to node i (2⁶³ − 1 for unreachable nodes); an example's target only picks the route the animation traces.",
+    "Repeatedly pick the nearest unused node and relax its edges."
+   ],
+   "recipe": "Dijkstra min-heap; Repeatedly pick the nearest unused node and relax its edges",
+   "equation": null
+  },
+  "timeComplexity": "O((V+E) log V)",
+  "spaceComplexity": "O(V+E)",
+  "echoes": [],
+  "similar": [],
+  "legacyRoom": "graphs/dijkstra",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "import \"container/heap\"\n\ntype WEdge struct {\n\tNext   int\n\tWeight int\n}\n\n// distItem is one heap entry: a tentative distance for a node.\ntype distItem struct {\n\tdist, node int\n}\n\ntype distHeap []distItem\n\nfunc (h distHeap) Len() int            { return len(h) }\nfunc (h distHeap) Less(i, j int) bool  { return h[i].dist < h[j].dist }\nfunc (h distHeap) Swap(i, j int)       { h[i], h[j] = h[j], h[i] }\nfunc (h *distHeap) Push(x interface{}) { *h = append(*h, x.(distItem)) }\nfunc (h *distHeap) Pop() interface{} {\n\told := *h\n\titem := old[len(old)-1]\n\t*h = old[:len(old)-1]\n\treturn item\n}\n\nfunc findShortestPathWithDijkstras(adj [][]WEdge, src int) []int {\n\tdist := make([]int, len(adj))\n\tfor i := range dist {\n\t\tdist[i] = int(^uint(0) >> 1)\n\t}\n\tdist[src] = 0\n\th := &distHeap{{0, src}}\n\tfor h.Len() > 0 {\n\t\tcur := heap.Pop(h).(distItem)\n\t\tif cur.dist > dist[cur.node] {\n\t\t\tcontinue // stale entry: a shorter distance was already found\n\t\t}\n\t\tfor _, e := range adj[cur.node] {\n\t\t\tif nd := cur.dist + e.Weight; nd < dist[e.Next] {\n\t\t\t\tdist[e.Next] = nd\n\t\t\t\theap.Push(h, distItem{nd, e.Next})\n\t\t\t}\n\t\t}\n\t}\n\treturn dist\n}\n"
+  },
+  "portSolution": null
+ },
+ {
+  "id": "union-find",
+  "title": "Union-Find · Kruskal MST",
+  "difficulty": "Hard",
+  "course": "Graphs",
+  "topic": "Weighted graphs",
+  "tags": [
+   "graph",
+   "union-find",
+   "mst",
+   "greedy"
+  ],
+  "pattern": "Kruskal minimum spanning tree with disjoint sets",
+  "summary": "Kruskal's MST driven by a disjoint-set: sort edges by weight, union endpoints in different sets (add to tree), skip same-set edges (cycle).",
+  "brief": {
+   "statements": [
+    "Given n nodes and undirected weighted edges [u, v, w], return the edges of a minimum spanning tree (a minimum spanning forest if the graph is disconnected) in the order Kruskal accepts them — by weight, equal weights in input order — together with their total weight.",
+    "sort edges by weight, union endpoints in different sets (add to tree), skip same-set edges (cycle)."
+   ],
+   "recipe": "sort edges by weight; find both roots; union different sets; stop after V − 1 edges",
+   "equation": null
+  },
+  "timeComplexity": "O(E log E)",
+  "spaceComplexity": "O(V)",
+  "echoes": [
+   "guard-empty",
+   "sort-call",
+   "prefix-sum"
+  ],
+  "similar": [
+   "imp-18-number-of-good-paths",
+   "imp-14-the-earliest-moment-when-everyone-become-friends",
+   "imp-8-merging-communities",
+   "imp-9-similar-string-groups"
+  ],
+  "legacyRoom": "graphs/union-find",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "import \"sort\"\n\ntype DSU struct {\n\tparent []int\n\trank   []int\n}\n\nfunc newDSU(n int) *DSU {\n\tp := make([]int, n)\n\tfor i := range p {\n\t\tp[i] = i\n\t}\n\treturn &DSU{parent: p, rank: make([]int, n)}\n}\n\nfunc (d *DSU) find(x int) int {\n\tfor d.parent[x] != x {\n\t\td.parent[x] = d.parent[d.parent[x]] // path compression\n\t\tx = d.parent[x]\n\t}\n\treturn x\n}\n\nfunc (d *DSU) union(a, b int) bool {\n\tra, rb := d.find(a), d.find(b)\n\tif ra == rb {\n\t\treturn false // same set -> would form a cycle\n\t}\n\tif d.rank[ra] < d.rank[rb] {\n\t\tra, rb = rb, ra\n\t}\n\td.parent[rb] = ra\n\tif d.rank[ra] == d.rank[rb] {\n\t\td.rank[ra]++\n\t}\n\treturn true\n}\n\nfunc kruskal(n int, edges [][3]int) (mst [][3]int, total int) {\n\tmst = [][3]int{} // an edgeless graph returns an empty list, not nil\n\t// Stable: equal weights keep input order, so the tree and its order are deterministic.\n\tsort.SliceStable(edges, func(i, j int) bool { return edges[i][2] < edges[j][2] })\n\tdsu := newDSU(n)\n\tfor _, e := range edges {\n\t\tif len(mst) == n-1 {\n\t\t\tbreak\n\t\t}\n\t\tif dsu.union(e[0], e[1]) {\n\t\t\tmst = append(mst, e)\n\t\t\ttotal += e[2]\n\t\t}\n\t}\n\treturn mst, total\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "class DSU:\n    def __init__(self, n: int):\n        self.parent = list(range(n))\n        self.rank = [0] * n\n\n    def find(self, x: int) -> int:\n        while self.parent[x] != x:\n            self.parent[x] = self.parent[self.parent[x]]\n            x = self.parent[x]\n        return x\n\n    def union(self, a: int, b: int) -> bool:\n        a, b = self.find(a), self.find(b)\n        if a == b:\n            return False\n        if self.rank[a] < self.rank[b]:\n            a, b = b, a\n        self.parent[b] = a\n        if self.rank[a] == self.rank[b]:\n            self.rank[a] += 1\n        return True\n\ndef kruskal(n: int, edges: list[tuple[int, int, int]]) -> tuple[list[tuple[int, int, int]], int]:\n    dsu = DSU(n)\n    tree, total = [], 0\n    for edge in sorted(edges, key=lambda item: item[2]):\n        if len(tree) == n - 1:\n            break\n        if dsu.union(edge[0], edge[1]):\n            tree.append(edge)\n            total += edge[2]\n    return tree, total"
+  }
+ }
+]

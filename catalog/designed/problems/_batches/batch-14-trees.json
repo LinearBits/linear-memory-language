@@ -1,0 +1,525 @@
+[
+ {
+  "id": "prep-trees-level-order",
+  "title": "Level order",
+  "difficulty": "Medium",
+  "course": "Trees",
+  "topic": "Trees",
+  "tags": [
+   "tree",
+   "bfs"
+  ],
+  "pattern": "BFS levels",
+  "summary": "Queue processed in level-size snapshots",
+  "brief": {
+   "statements": [
+    "Given the root of a binary tree, return its level-order traversal: a list of levels from top to bottom, each holding that level's node values from left to right. An empty tree has no levels (the reference returns null).",
+    "Queue processed in level-size snapshots."
+   ],
+   "recipe": "sz=len(q); pop sz nodes, push their children",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "guard-empty",
+   "dequeue",
+   "enqueue",
+   "node-struct"
+  ],
+  "similar": [
+   "prep-trees-nary-tree-level-order",
+   "prep-trees-binary-tree-zigzag-level-order-traversal",
+   "prep-trees-print-side-view",
+   "prep-trees-binary-tree-vertical-order-traversal",
+   "prep-trees-nary-tree-distance-of-two-nodes"
+  ],
+  "legacyRoom": "trees/prep-trees-level-order",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type TreeNode struct {\n\tVal         int\n\tLeft, Right *TreeNode\n}\n\nfunc levelOrder(root *TreeNode) [][]int {\n\tif root == nil {\n\t\treturn nil\n\t}\n\tout := [][]int{}\n\tq := []*TreeNode{root}\n\tfor len(q) > 0 {\n\t\tsz := len(q)\n\t\tlevel := make([]int, sz)\n\t\tfor i := 0; i < sz; i++ {\n\t\t\tnode := q[0]\n\t\t\tq = q[1:]\n\t\t\tlevel[i] = node.Val\n\t\t\tif node.Left != nil {\n\t\t\t\tq = append(q, node.Left)\n\t\t\t}\n\t\t\tif node.Right != nil {\n\t\t\t\tq = append(q, node.Right)\n\t\t\t}\n\t\t}\n\t\tout = append(out, level)\n\t}\n\treturn out\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from collections import deque\nfrom typing import List, Optional\n\nclass TreeNode:\n    def __init__(self, val: int = 0, left: 'Optional[TreeNode]' = None, right: 'Optional[TreeNode]' = None):\n        self.val = val\n        self.left = left\n        self.right = right\n\ndef levelOrder(root: Optional[TreeNode]) -> Optional[List[List[int]]]:\n    if root is None:\n        return None\n    out: List[List[int]] = []\n    q = deque([root])\n    while len(q) > 0:\n        sz = len(q)\n        level = [0] * sz\n        for i in range(sz):\n            node = q.popleft()\n            level[i] = node.val\n            if node.left is not None:\n                q.append(node.left)\n            if node.right is not None:\n                q.append(node.right)\n        out.append(level)\n    return out\n"
+  }
+ },
+ {
+  "id": "prep-trees-longest-path-with-different-adjacent-characters",
+  "title": "Longest Path With Different Adjacent Characters",
+  "difficulty": "Hard",
+  "course": "Trees",
+  "topic": "Trees",
+  "tags": [
+   "tree",
+   "dfs"
+  ],
+  "pattern": "DFS tracking top-2 child contributions",
+  "summary": "DFS: for each node, track the two longest child contributions where `s[child] != s[node]`",
+  "brief": {
+   "statements": [
+    "Given a tree of n nodes rooted at node 0 (parent[i] is the parent of node i, and parent[0] = −1) and a string s where s[i] is the letter of node i, return the number of nodes on the longest path in which no two adjacent nodes have the same letter.",
+    "DFS: for each node, track the two longest child contributions where `s[child] != s[node]`."
+   ],
+   "recipe": "DFS: for each node, track the two longest child contributions where `s[child] != s[node]`; Path through node = `max1 + max2 + 1`; return `max1 + 1` upward",
+   "equation": "node = max1 + max2 + 1"
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "enqueue",
+   "running-best"
+  ],
+  "similar": [
+   "prep-trees-lowest-common-ancestor-of-a-binary-tree",
+   "prep-trees-binary-tree-right-side-view",
+   "prep-trees-nary-tree-height",
+   "prep-trees-convert-binary-search-tree-to-sorted-doubly-linked-list",
+   "prep-trees-count-good-nodes-in-binary-tree"
+  ],
+  "legacyRoom": "trees/prep-trees-longest-path-with-different-adjacent-characters",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func longestPath(parent []int, s string) int {\n\tn := len(parent)\n\tadj := make([][]int, n)\n\tfor i := 1; i < n; i++ {\n\t\tadj[parent[i]] = append(adj[parent[i]], i)\n\t}\n\tres := 0\n\tvar dfs func(node int) int\n\tdfs = func(node int) int {\n\t\tmax1, max2 := 0, 0\n\t\tfor _, child := range adj[node] {\n\t\t\tchildLen := dfs(child)\n\t\t\tif s[child] != s[node] {\n\t\t\t\tif childLen > max1 {\n\t\t\t\t\tmax2 = max1\n\t\t\t\t\tmax1 = childLen\n\t\t\t\t} else if childLen > max2 {\n\t\t\t\t\tmax2 = childLen\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\tif max1+max2+1 > res {\n\t\t\tres = max1 + max2 + 1\n\t\t}\n\t\treturn max1 + 1\n\t}\n\tdfs(0)\n\treturn res\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\nimport sys\n\nsys.setrecursionlimit(1 << 20)\n\nclass Solution:\n    def longestPath(self, parent: List[int], s: str) -> int:\n        b = s.encode(\"utf-8\")  # Go indexes strings by byte\n        n = len(parent)\n        adj = [[] for _ in range(n)]\n        for i in range(1, n):\n            adj[parent[i]].append(i)\n        res = 0\n\n        def dfs(node: int) -> int:\n            nonlocal res\n            max1, max2 = 0, 0\n            for child in adj[node]:\n                child_len = dfs(child)\n                if b[child] != b[node]:\n                    if child_len > max1:\n                        max2 = max1\n                        max1 = child_len\n                    elif child_len > max2:\n                        max2 = child_len\n            if max1 + max2 + 1 > res:\n                res = max1 + max2 + 1\n            return max1 + 1\n        dfs(0)\n        return res"
+  }
+ },
+ {
+  "id": "prep-trees-lowest-common-ancestor-of-a-binary-tree",
+  "title": "Lowest Common Ancestor of a Binary Tree",
+  "difficulty": "Medium",
+  "course": "Trees",
+  "topic": "Trees",
+  "tags": [
+   "tree",
+   "dfs"
+  ],
+  "pattern": "Recursive DFS",
+  "summary": "Recursive DFS: if `root == nil || root == p || root == q`, return `root`",
+  "brief": {
+   "statements": [
+    "Given a binary tree as a level-order array tree (null marks a missing node) and two indices p and q of distinct nodes in that array, return the lowest common ancestor of those two nodes: the deepest node whose subtree contains both (a node is in its own subtree).",
+    "Recursive DFS: if `root == nil || root == p || root == q`, return `root`."
+   ],
+   "recipe": "Recursive DFS: if `root == nil || root == p || root == q`, return `root`; Recurse left and right. If both return non-nil → root is the LCA",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(h)",
+  "echoes": [
+   "guard-empty",
+   "dequeue",
+   "enqueue",
+   "node-struct",
+   "visited-mark",
+   "mono-stack"
+  ],
+  "similar": [
+   "prep-trees-print-all-root-to-leaf-paths",
+   "prep-trees-longest-path-with-different-adjacent-characters",
+   "prep-trees-serialize-and-deserialize-binary-tree",
+   "prep-trees-count-good-nodes-in-binary-tree",
+   "prep-trees-binary-tree-right-side-view"
+  ],
+  "legacyRoom": "trees/prep-trees-lowest-common-ancestor-of-a-binary-tree",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type TreeNode struct {\n\tVal   int\n\tLeft  *TreeNode\n\tRight *TreeNode\n}\n\nfunc lowestCommonAncestor(root, p, q *TreeNode) *TreeNode {\n\tif root == nil || root == p || root == q {\n\t\treturn root\n\t}\n\tleft := lowestCommonAncestor(root.Left, p, q)\n\tright := lowestCommonAncestor(root.Right, p, q)\n\tif left != nil && right != nil {\n\t\treturn root\n\t}\n\tif left != nil {\n\t\treturn left\n\t}\n\treturn right\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "class TreeNode:\n    def __init__(self, val: int = 0, left=None, right=None):\n        self.val, self.left, self.right = val, left, right\n\ndef lowest_common_ancestor(root, p, q):\n    if root is None or root is p or root is q:\n        return root\n    left = lowest_common_ancestor(root.left, p, q)\n    right = lowest_common_ancestor(root.right, p, q)\n    return root if left and right else left or right"
+  }
+ },
+ {
+  "id": "prep-trees-lowest-common-ancestor-of-a-binary-tree-iii",
+  "title": "Lowest Common Ancestor of a Binary Tree III",
+  "difficulty": "Medium",
+  "course": "Trees",
+  "topic": "Trees",
+  "tags": [
+   "tree",
+   "linked-list"
+  ],
+  "pattern": "Two Pointers (linked-list intersection trick)",
+  "summary": "Same trick as \"intersection of two linked lists\": two pointers `a` and `b` start at `p` and `q`",
+  "brief": {
+   "statements": [
+    "Given two distinct nodes p and q of a binary tree whose nodes also carry parent pointers (the root is not passed in), return their lowest common ancestor: the deepest node that has both p and q in its subtree (a node is in its own subtree). The tests list the tree in level order and name p and q by their unique values.",
+    "Same trick as \"intersection of two linked lists\": two pointers `a` and `b` start at `p` and `q`."
+   ],
+   "recipe": "Same trick as \"intersection of two linked lists\": two pointers `a` and `b` start at `p` and `q`; When one reaches `nil`, redirect it to the other's start",
+   "equation": null
+  },
+  "timeComplexity": "O(h)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "guard-empty",
+   "node-struct"
+  ],
+  "similar": [
+   "prep-trees-lowest-common-ancestor-of-a-binary-tree"
+  ],
+  "legacyRoom": "trees/prep-trees-lowest-common-ancestor-of-a-binary-tree-iii",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type Node struct {\n\tVal    int\n\tLeft   *Node\n\tRight  *Node\n\tParent *Node\n}\n\nfunc lowestCommonAncestor(p *Node, q *Node) *Node {\n\ta, b := p, q\n\tfor a != b {\n\t\tif a == nil {\n\t\t\ta = q\n\t\t} else {\n\t\t\ta = a.Parent\n\t\t}\n\t\tif b == nil {\n\t\t\tb = p\n\t\t} else {\n\t\t\tb = b.Parent\n\t\t}\n\t}\n\treturn a\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "class Node:\n    def __init__(self, val=0, left=None, right=None, parent=None):\n        self.val = val\n        self.left = left\n        self.right = right\n        self.parent = parent\n\ndef lowestCommonAncestor(p, q):\n    a, b = p, q\n    while a is not b:\n        a = q if a is None else a.parent\n        b = p if b is None else b.parent\n    return a"
+  }
+ },
+ {
+  "id": "prep-trees-nary-tree-diameter",
+  "title": "N-ary tree diameter",
+  "difficulty": "Medium",
+  "course": "Trees",
+  "topic": "Trees",
+  "tags": [
+   "tree"
+  ],
+  "pattern": "N-ary tree diameter via top-2 heights",
+  "summary": "Through a node = its two tallest child heights + 2; also check child diameters",
+  "brief": {
+   "statements": [
+    "Given the root of an N-ary tree, return its diameter: the number of edges on the longest path between any two nodes (0 for an empty or single-node tree).",
+    "Through a node = its two tallest child heights + 2; also check child diameters."
+   ],
+   "recipe": "top1 + top2 + 2, compared against max child diameter",
+   "equation": null
+  },
+  "timeComplexity": "O(n·h)",
+  "spaceComplexity": "O(h)",
+  "echoes": [
+   "guard-empty",
+   "node-struct",
+   "running-best"
+  ],
+  "similar": [
+   "prep-trees-nary-tree-height",
+   "prep-trees-get-diameter",
+   "prep-trees-nary-tree-monarchy-succession"
+  ],
+  "legacyRoom": "trees/prep-trees-nary-tree-diameter",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type NaryNode struct {\n\tVal      int\n\tChildren []*NaryNode\n}\n\nfunc getHeight(root *NaryNode) int {\n\tif root == nil {\n\t\treturn -1\n\t}\n\tmaxChild := -1\n\tfor _, child := range root.Children {\n\t\tif h := getHeight(child); h > maxChild {\n\t\t\tmaxChild = h\n\t\t}\n\t}\n\treturn maxChild + 1\n}\n\nfunc getDiameter(root *NaryNode) int {\n\tif root == nil {\n\t\treturn 0\n\t}\n\tmax1, max2 := -1, -1\n\tfor _, child := range root.Children {\n\t\th := getHeight(child)\n\t\tif h > max1 {\n\t\t\tmax2 = max1\n\t\t\tmax1 = h\n\t\t} else if h > max2 {\n\t\t\tmax2 = h\n\t\t}\n\t}\n\tdiameter := 0\n\tif max1 >= 0 && max2 >= 0 {\n\t\tdiameter = max1 + max2 + 2\n\t} else if max1 >= 0 {\n\t\tdiameter = max1 + 1\n\t}\n\tfor _, child := range root.Children {\n\t\tif d := getDiameter(child); d > diameter {\n\t\t\tdiameter = d\n\t\t}\n\t}\n\treturn diameter\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List, Optional\n\nclass NaryNode:\n    def __init__(self, val: int, children: Optional[List[\"NaryNode\"]] = None):\n        self.val = val\n        self.children = children if children is not None else []\n\ndef get_height(root: Optional[NaryNode]) -> int:\n    if root is None:\n        return -1\n    max_child = -1\n    for child in root.children:\n        h = get_height(child)\n        if h > max_child:\n            max_child = h\n    return max_child + 1\n\ndef get_diameter(root: Optional[NaryNode]) -> int:\n    if root is None:\n        return 0\n    max1, max2 = -1, -1\n    for child in root.children:\n        h = get_height(child)\n        if h > max1:\n            max2 = max1\n            max1 = h\n        elif h > max2:\n            max2 = h\n    diameter = 0\n    if max1 >= 0 and max2 >= 0:\n        diameter = max1 + max2 + 2\n    elif max1 >= 0:\n        diameter = max1 + 1\n    for child in root.children:\n        d = get_diameter(child)\n        if d > diameter:\n            diameter = d\n    return diameter"
+  }
+ },
+ {
+  "id": "prep-trees-nary-tree-distance-of-two-nodes",
+  "title": "N-ary tree distance of two nodes",
+  "difficulty": "Hard",
+  "course": "Trees",
+  "topic": "Trees",
+  "tags": [
+   "tree",
+   "bfs"
+  ],
+  "pattern": "LCA + level distance BFS",
+  "summary": "Distance = depth(a) + depth(b) measured down from their LCA",
+  "brief": {
+   "statements": [
+    "Given the root of an n-ary tree whose node labels are unique, and two nodes a and b in it identified by their labels, return the number of edges on the path between a and b.",
+    "Distance = depth(a) + depth(b) measured down from their LCA."
+   ],
+   "recipe": "find LCA; levelDistance(lca,a) + levelDistance(lca,b)",
+   "equation": "Distance = depth(a) + depth(b)"
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "guard-empty",
+   "dequeue",
+   "node-struct"
+  ],
+  "similar": [
+   "prep-trees-nary-tree-level-order",
+   "prep-trees-level-order",
+   "prep-trees-print-side-view",
+   "prep-trees-binary-tree-zigzag-level-order-traversal",
+   "prep-trees-serialize-and-deserialize"
+  ],
+  "legacyRoom": "trees/prep-trees-nary-tree-distance-of-two-nodes",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type NaryNode struct {\n\tVal      int\n\tChildren []*NaryNode\n}\n\nfunc findLowestCommonAncestor(root, a, b *NaryNode) *NaryNode {\n\tif root == nil {\n\t\treturn nil\n\t}\n\tif root == a || root == b {\n\t\treturn root\n\t}\n\tvar found *NaryNode\n\tcount := 0\n\tfor _, child := range root.Children {\n\t\tlca := findLowestCommonAncestor(child, a, b)\n\t\tif lca != nil {\n\t\t\tcount++\n\t\t\tfound = lca\n\t\t}\n\t}\n\tif count >= 2 {\n\t\treturn root\n\t}\n\treturn found\n}\n\nfunc levelDistance(root, target *NaryNode) int {\n\tif root == target {\n\t\treturn 0\n\t}\n\tlevel := 0\n\tfrontier := root.Children\n\tfor len(frontier) > 0 {\n\t\tlevel++\n\t\tnext := make([]*NaryNode, 0)\n\t\tfor _, node := range frontier {\n\t\t\tif node == target {\n\t\t\t\treturn level\n\t\t\t}\n\t\t\tnext = append(next, node.Children...)\n\t\t}\n\t\tfrontier = next\n\t}\n\treturn -1\n}\n\nfunc findDistanceOfTwoNodes(root, a, b *NaryNode) int {\n\tlca := findLowestCommonAncestor(root, a, b)\n\treturn levelDistance(lca, a) + levelDistance(lca, b)\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List, Optional\n\nclass NaryNode:\n    def __init__(self, val: int, children: Optional[List[\"NaryNode\"]] = None):\n        self.val = val\n        self.children = children if children is not None else []\n\ndef find_lowest_common_ancestor(\n    root: Optional[NaryNode], a: Optional[NaryNode], b: Optional[NaryNode]\n) -> Optional[NaryNode]:\n    if root is None:\n        return None\n    if root is a or root is b:\n        return root\n    found = None\n    count = 0\n    for child in root.children:\n        lca = find_lowest_common_ancestor(child, a, b)\n        if lca is not None:\n            count += 1\n            found = lca\n    if count >= 2:\n        return root\n    return found\n\ndef level_distance(root: Optional[NaryNode], target: Optional[NaryNode]) -> int:\n    if root is target:\n        return 0\n    level = 0\n    frontier = list(root.children) if root is not None else []\n    while len(frontier) > 0:\n        level += 1\n        nxt: List[NaryNode] = []\n        for node in frontier:\n            if node is target:\n                return level\n            nxt.extend(node.children)\n        frontier = nxt\n    return -1\n\ndef find_distance_of_two_nodes(\n    root: Optional[NaryNode], a: Optional[NaryNode], b: Optional[NaryNode]\n) -> int:\n    lca = find_lowest_common_ancestor(root, a, b)\n    return level_distance(lca, a) + level_distance(lca, b)"
+  }
+ },
+ {
+  "id": "prep-trees-nary-tree-height",
+  "title": "N-ary tree height",
+  "difficulty": "Medium",
+  "course": "Trees",
+  "topic": "Trees",
+  "tags": [
+   "tree",
+   "dfs"
+  ],
+  "pattern": "N-ary tree DFS height",
+  "summary": "Height = 1 + the tallest child subtree",
+  "brief": {
+   "statements": [
+    "Given the root of an N-ary tree, return its height: the number of nodes on the longest path from the root down to a leaf (0 for an empty tree).",
+    "Height = 1 + the tallest child subtree."
+   ],
+   "recipe": "nil -> 0; return 1 + max(getHeight(child))",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(h)",
+  "echoes": [
+   "guard-empty",
+   "dequeue",
+   "enqueue",
+   "node-struct"
+  ],
+  "similar": [
+   "prep-trees-binary-tree-right-side-view",
+   "prep-trees-binary-tree-maximum-path-sum",
+   "prep-trees-longest-path-with-different-adjacent-characters",
+   "prep-trees-find-leaves-of-binary-tree",
+   "prep-trees-convert-binary-search-tree-to-sorted-doubly-linked-list"
+  ],
+  "legacyRoom": "trees/prep-trees-nary-tree-height",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type NaryNode struct {\n\tVal      int\n\tChildren []*NaryNode\n}\n\nfunc getHeight(root *NaryNode) int {\n\tif root == nil {\n\t\treturn 0\n\t}\n\theight := 0\n\tfor _, child := range root.Children {\n\t\tif h := getHeight(child); h > height {\n\t\t\theight = h\n\t\t}\n\t}\n\treturn height + 1\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List, Optional\n\nclass NaryNode:\n    def __init__(self, val: int = 0, children: Optional[List[\"NaryNode\"]] = None):\n        self.val = val\n        self.children = children if children is not None else []\n\ndef get_height(root: Optional[NaryNode]) -> int:\n    if root is None:\n        return 0\n    height = 0\n    for child in root.children:\n        h = get_height(child)\n        if h > height:\n            height = h\n    return height + 1"
+  }
+ },
+ {
+  "id": "prep-trees-nary-tree-level-order",
+  "title": "N-ary tree level order",
+  "difficulty": "Medium",
+  "course": "Trees",
+  "topic": "Trees",
+  "tags": [
+   "tree",
+   "bfs"
+  ],
+  "pattern": "N-ary BFS level order",
+  "summary": "Process the whole frontier, gathering all children into the next level",
+  "brief": {
+   "statements": [
+    "Given an n-ary tree as a list of nodes (node 0 is the root; each node has a value and an ordered list of child indices), return its level-order traversal: a list of levels from top to bottom, each holding that level's values from left to right. An empty tree has no levels (the reference returns null).",
+    "Process the whole frontier, gathering all children into the next level."
+   ],
+   "recipe": "row = frontier vals; next frontier = all children",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "guard-empty",
+   "dequeue",
+   "enqueue",
+   "node-struct"
+  ],
+  "similar": [
+   "prep-trees-nary-tree-distance-of-two-nodes",
+   "prep-trees-level-order",
+   "prep-trees-serialize-and-deserialize",
+   "prep-trees-binary-tree-zigzag-level-order-traversal",
+   "prep-trees-print-side-view"
+  ],
+  "legacyRoom": "trees/prep-trees-nary-tree-level-order",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type NaryNode struct {\n\tVal      int\n\tChildren []*NaryNode\n}\n\nfunc levelOrder(root *NaryNode) [][]int {\n\tif root == nil {\n\t\treturn nil\n\t}\n\tres := make([][]int, 0)\n\tlevel := []*NaryNode{root}\n\tfor len(level) > 0 {\n\t\trow := make([]int, len(level))\n\t\tnext := make([]*NaryNode, 0)\n\t\tfor i, node := range level {\n\t\t\trow[i] = node.Val\n\t\t\tnext = append(next, node.Children...)\n\t\t}\n\t\tres = append(res, row)\n\t\tlevel = next\n\t}\n\treturn res\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List, Optional\n\nclass NaryNode:\n    def __init__(self, val: int = 0, children: Optional[List[\"NaryNode\"]] = None):\n        self.val = val\n        self.children = children if children is not None else []\n\ndef level_order(root: Optional[NaryNode]) -> Optional[List[List[int]]]:\n    if root is None:\n        return None\n    res: List[List[int]] = []\n    level: List[NaryNode] = [root]\n    while len(level) > 0:\n        row = [0] * len(level)\n        nxt: List[NaryNode] = []\n        for i, node in enumerate(level):\n            row[i] = node.val\n            nxt.extend(node.children)\n        res.append(row)\n        level = nxt\n    return res"
+  }
+ },
+ {
+  "id": "prep-trees-nary-tree-lowest-common-ancestor",
+  "title": "Find lowest common ancestor",
+  "difficulty": "Medium",
+  "course": "Trees",
+  "topic": "Trees",
+  "tags": [
+   "tree"
+  ],
+  "pattern": "N-ary tree LCA post-order",
+  "summary": "A target answers with itself; otherwise the node where two different children each return a hit is the LCA",
+  "brief": {
+   "statements": [
+    "Given the root of an N-ary tree and two nodes a and b that are both in it, return their lowest common ancestor: the deepest node that has both a and b as descendants, where a node counts as a descendant of itself.",
+    "A target answers with itself; otherwise the node where two different children each return a hit is the LCA."
+   ],
+   "recipe": "target -> return it at once; else count child hits: >=2 -> this node; ==1 -> propagate that hit",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(h)",
+  "echoes": [
+   "guard-empty",
+   "dequeue",
+   "enqueue",
+   "node-struct"
+  ],
+  "similar": [
+   "prep-trees-flip-tree",
+   "prep-trees-get-diameter",
+   "prep-trees-find-kth-largest-in-bst",
+   "prep-trees-lowest-common-ancestor-of-a-binary-tree"
+  ],
+  "legacyRoom": "trees/prep-trees-nary-tree-lowest-common-ancestor",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type NaryNode struct {\n\tVal      int\n\tChildren []*NaryNode\n}\n\nfunc findLowestCommonAncestor(root, a, b *NaryNode) *NaryNode {\n\tif root == nil {\n\t\treturn nil\n\t}\n\tif root == a || root == b {\n\t\treturn root\n\t}\n\tvar found *NaryNode\n\tcount := 0\n\tfor _, child := range root.Children {\n\t\tlca := findLowestCommonAncestor(child, a, b)\n\t\tif lca != nil {\n\t\t\tcount++\n\t\t\tfound = lca\n\t\t}\n\t}\n\tif count >= 2 {\n\t\treturn root\n\t}\n\treturn found\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List, Optional\n\nclass NaryNode:\n    def __init__(self, val: int = 0, children: Optional[List[\"NaryNode\"]] = None):\n        self.val = val\n        self.children = children if children is not None else []\n\ndef find_lowest_common_ancestor(\n    root: Optional[NaryNode], a: Optional[NaryNode], b: Optional[NaryNode]\n) -> Optional[NaryNode]:\n    if root is None:\n        return None\n    if root is a or root is b:\n        return root\n    found: Optional[NaryNode] = None\n    count = 0\n    for child in root.children:\n        lca = find_lowest_common_ancestor(child, a, b)\n        if lca is not None:\n            count += 1\n            found = lca\n    if count >= 2:\n        return root\n    return found"
+  }
+ },
+ {
+  "id": "prep-trees-nary-tree-monarchy-succession",
+  "title": "Monarchy succession order",
+  "difficulty": "Hard",
+  "course": "Trees",
+  "topic": "Trees",
+  "tags": [
+   "tree"
+  ],
+  "pattern": "Tree build + iterative pre-order",
+  "summary": "Parse parent->children lines into a map, then iterative pre-order of names",
+  "brief": {
+   "statements": [
+    "Given lines where each line is a parent's name followed by their children's names in birth order (the first line starts with the monarch, and every other person is listed as a child exactly once), return the order of succession: the monarch, then each child's entire line of descent in birth order — a preorder walk of the family tree.",
+    "Parse parent->children lines into a map, then iterative pre-order of names."
+   ],
+   "recipe": "buildMonarchyMap -> pre-order stack (push successors reversed)",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "guard-empty",
+   "dequeue",
+   "enqueue"
+  ],
+  "similar": [
+   "prep-trees-nary-tree-traversal-iteratively",
+   "prep-trees-binary-tree-traversal-iteratively",
+   "prep-trees-binary-search-tree-iterator",
+   "prep-trees-nary-tree-diameter",
+   "prep-trees-binary-tree-vertical-order-traversal"
+  ],
+  "legacyRoom": "trees/prep-trees-nary-tree-monarchy-succession",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type Member struct {\n\tName       string\n\tSuccessors []*Member\n}\n\ntype Monarchy struct {\n\tmembers map[string]*Member\n\tking    *Member\n}\n\nfunc buildMonarchyMap(lines []string) *Monarchy {\n\tm := &Monarchy{members: make(map[string]*Member)}\n\tfor _, line := range lines {\n\t\tparts := splitFields(line)\n\t\tif len(parts) < 2 {\n\t\t\tcontinue\n\t\t}\n\t\tparentName := parts[0]\n\t\tif m.members[parentName] == nil {\n\t\t\tm.members[parentName] = &Member{Name: parentName}\n\t\t}\n\t\tif m.king == nil {\n\t\t\tm.king = m.members[parentName]\n\t\t}\n\t\tfor i := 1; i < len(parts); i++ {\n\t\t\tchildName := parts[i]\n\t\t\tif m.members[childName] == nil {\n\t\t\t\tm.members[childName] = &Member{Name: childName}\n\t\t\t}\n\t\t\tm.members[parentName].Successors = append(m.members[parentName].Successors, m.members[childName])\n\t\t}\n\t}\n\treturn m\n}\n\nfunc splitFields(s string) []string {\n\tout := make([]string, 0)\n\tcur := \"\"\n\tfor _, ch := range s {\n\t\tif ch == ' ' || ch == '\\t' {\n\t\t\tif cur != \"\" {\n\t\t\t\tout = append(out, cur)\n\t\t\t\tcur = \"\"\n\t\t\t}\n\t\t} else {\n\t\t\tcur += string(ch)\n\t\t}\n\t}\n\tif cur != \"\" {\n\t\tout = append(out, cur)\n\t}\n\treturn out\n}\n\nfunc monarchySuccessionOrder(lines []string) []string {\n\tm := buildMonarchyMap(lines)\n\tif m.king == nil {\n\t\treturn nil\n\t}\n\treturn preorderSuccessors(m.king)\n}\n\nfunc preorderSuccessors(root *Member) []string {\n\tif root == nil {\n\t\treturn nil\n\t}\n\tres := make([]string, 0)\n\tstack := []*Member{root}\n\tfor len(stack) > 0 {\n\t\tcurr := stack[len(stack)-1]\n\t\tstack = stack[:len(stack)-1]\n\t\tres = append(res, curr.Name)\n\t\tfor i := len(curr.Successors) - 1; i >= 0; i-- {\n\t\t\tstack = append(stack, curr.Successors[i])\n\t\t}\n\t}\n\treturn res\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List, Optional, Dict\n\nclass Member:\n    def __init__(self, name: str):\n        self.name = name\n        self.successors: List[\"Member\"] = []\n\nclass Monarchy:\n    def __init__(self):\n        self.members: Dict[str, Member] = {}\n        self.king: Optional[Member] = None\n\ndef split_fields(s: str) -> List[str]:\n    out: List[str] = []\n    cur = \"\"\n    for ch in s:  # Go `range` over string iterates code points; only ' '/'\\t' split\n        if ch == \" \" or ch == \"\\t\":\n            if cur != \"\":\n                out.append(cur)\n                cur = \"\"\n        else:\n            cur += ch\n    if cur != \"\":\n        out.append(cur)\n    return out\n\ndef build_monarchy_map(lines: List[str]) -> Monarchy:\n    m = Monarchy()\n    for line in lines:\n        parts = split_fields(line)\n        if len(parts) < 2:\n            continue\n        parent_name = parts[0]\n        if m.members.get(parent_name) is None:\n            m.members[parent_name] = Member(parent_name)\n        if m.king is None:\n            m.king = m.members[parent_name]\n        for i in range(1, len(parts)):\n            child_name = parts[i]\n            if m.members.get(child_name) is None:\n                m.members[child_name] = Member(child_name)\n            m.members[parent_name].successors.append(m.members[child_name])\n    return m\n\ndef preorder_successors(root: Optional[Member]) -> Optional[List[str]]:\n    if root is None:\n        return None\n    res: List[str] = []\n    stack: List[Member] = [root]\n    while stack:\n        curr = stack.pop()\n        res.append(curr.name)\n        for i in range(len(curr.successors) - 1, -1, -1):\n            stack.append(curr.successors[i])\n    return res\n\ndef monarchy_succession_order(lines: List[str]) -> Optional[List[str]]:\n    m = build_monarchy_map(lines)\n    if m.king is None:\n        return None\n    return preorder_successors(m.king)"
+  }
+ },
+ {
+  "id": "prep-trees-nary-tree-traversal-iteratively",
+  "title": "N-ary tree traversal iteratively",
+  "difficulty": "Medium",
+  "course": "Trees",
+  "topic": "Trees",
+  "tags": [
+   "tree",
+   "stack"
+  ],
+  "pattern": "N-ary iterative pre/post-order with stack",
+  "summary": "Pre-order: pop, emit, push children reversed; post-order: prepend value",
+  "brief": {
+   "statements": [
+    "Given the root of an n-ary tree (the tests list nodes as {val, children} with child indices, node 0 being the root), return its preorder traversal — each node's value before the values of its subtrees, children taken left to right — computed iteratively rather than recursively.",
+    "Pre-order: pop, emit, push children reversed; post-order: prepend value."
+   ],
+   "recipe": "pre: pop->emit->push reversed kids; post: prepend value on pop",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "guard-empty",
+   "dequeue",
+   "enqueue",
+   "node-struct",
+   "trie-descend"
+  ],
+  "similar": [
+   "prep-trees-binary-tree-traversal-iteratively",
+   "prep-trees-binary-search-tree-iterator",
+   "prep-trees-nary-tree-monarchy-succession"
+  ],
+  "legacyRoom": "trees/prep-trees-nary-tree-traversal-iteratively",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type NaryNode struct {\n\tVal      int\n\tChildren []*NaryNode\n}\n\nfunc naryTreeTraversalIteratively(root *NaryNode) []int {\n\treturn preOrderIter(root)\n}\n\nfunc preOrderIter(root *NaryNode) []int {\n\tif root == nil {\n\t\treturn nil\n\t}\n\tres := make([]int, 0)\n\tstack := []*NaryNode{root}\n\tfor len(stack) > 0 {\n\t\tcurr := stack[len(stack)-1]\n\t\tstack = stack[:len(stack)-1]\n\t\tres = append(res, curr.Val)\n\t\tfor i := len(curr.Children) - 1; i >= 0; i-- {\n\t\t\tstack = append(stack, curr.Children[i])\n\t\t}\n\t}\n\treturn res\n}\n\nfunc postOrderIter(root *NaryNode) []int {\n\tif root == nil {\n\t\treturn nil\n\t}\n\tres := make([]int, 0)\n\tstack := []*NaryNode{root}\n\tfor len(stack) > 0 {\n\t\tcurr := stack[len(stack)-1]\n\t\tstack = stack[:len(stack)-1]\n\t\tres = append([]int{curr.Val}, res...)\n\t\tfor _, child := range curr.Children {\n\t\t\tstack = append(stack, child)\n\t\t}\n\t}\n\treturn res\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "class NaryNode:\n    def __init__(self, val: int = 0, children=None):\n        self.val = val\n        self.children = children or []\n\ndef nary_tree_traversal_iteratively(root: NaryNode | None) -> list[int]:\n    if root is None:\n        return []\n    result, stack = [], [root]\n    while stack:\n        node = stack.pop()\n        result.append(node.val)\n        stack.extend(reversed(node.children))\n    return result"
+  }
+ },
+ {
+  "id": "prep-trees-path-sum-to-k",
+  "title": "Path sum to K",
+  "difficulty": "Medium",
+  "course": "Trees",
+  "topic": "Trees",
+  "tags": [
+   "tree"
+  ],
+  "pattern": "Prefix sum on tree",
+  "summary": "Running root-to-node sum; need an ancestor prefix equal to sum-k",
+  "brief": {
+   "statements": [
+    "Given the root of a binary tree and an integer k, return the number of downward paths whose node values sum to k. A path may start and end at any nodes, including a single node, but must run from parent to child.",
+    "Running root-to-node sum; need an ancestor prefix equal to sum-k."
+   ],
+   "recipe": "cnt[0]=1; ans+=cnt[sum-k]; cnt[sum]++; undo on return",
+   "equation": "ans += cnt[sum - k]"
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "guard-empty",
+   "node-struct",
+   "hashmap-count",
+   "prefix-sum"
+  ],
+  "similar": [
+   "prep-trees-lowest-common-ancestor-of-a-binary-tree",
+   "prep-trees-binary-tree-vertical-order-traversal",
+   "prep-trees-print-vertical",
+   "prep-trees-populate-next-pointers-to-right",
+   "prep-trees-vertical-order-traversal-of-a-binary-tree"
+  ],
+  "legacyRoom": "trees/prep-trees-path-sum-to-k",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type TreeNode struct {\n\tVal         int\n\tLeft, Right *TreeNode\n}\n\nfunc pathSumToK(root *TreeNode, k int) int {\n\tcnt := map[int]int{0: 1}\n\tans := 0\n\tvar dfs func(*TreeNode, int)\n\tdfs = func(node *TreeNode, sum int) {\n\t\tif node == nil {\n\t\t\treturn\n\t\t}\n\t\tsum += node.Val\n\t\tans += cnt[sum-k]\n\t\tcnt[sum]++\n\t\tdfs(node.Left, sum)\n\t\tdfs(node.Right, sum)\n\t\tcnt[sum]--\n\t}\n\tdfs(root, 0)\n\treturn ans\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "class TreeNode:\n    def __init__(self, val: int = 0, left=None, right=None):\n        self.val, self.left, self.right = val, left, right\n\ndef path_sum_to_k(root, target: int) -> int:\n    prefix = {0: 1}\n\n    def visit(node, total: int) -> int:\n        if node is None:\n            return 0\n        total += node.val\n        count = prefix.get(total - target, 0)\n        prefix[total] = prefix.get(total, 0) + 1\n        count += visit(node.left, total) + visit(node.right, total)\n        prefix[total] -= 1\n        return count\n    return visit(root, 0)"
+  }
+ }
+]

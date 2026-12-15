@@ -1,0 +1,65 @@
+{
+  "id": "prep-trees-binary-search-tree-iterator",
+  "setting": "stairwell-landing",
+  "kit": "badger",
+  "settingLine": "Blue lighthouse stairwell with a five-node BST board and finished iterator output.",
+  "anchor": {
+    "owner": "badger",
+    "beacon": null,
+    "performer": null,
+    "action": "Badger lifts the final stack plate after yielding 3,7,9,15,20 in sorted order.",
+    "face": "Determination — brows down and in, lids narrowed, lower lip over a set jaw, head low, weight on the front paw."
+  },
+  "support": [
+    {
+      "owner": null,
+      "beacon": null,
+      "performer": "bruno",
+      "doing": "the depth-scale body on the landing below — full height, boot on the first step, palm on that landing's rail, a flight above his head and one under his feet",
+      "face": "Measuring stillness — chin lifted, gaze running up the well, palm flat on the rail, mouth closed, feet square"
+    }
+  ],
+  "cast": [
+    "bruno",
+    "leo"
+  ],
+  "witness": {
+    "human": "leo",
+    "doing": "two paces in on the side wall at the near edge, a ledger of counted tiles under one arm",
+    "face": "Small startle — head tipped back at the folding landing, brows up, lips parted, glasses slid to his nose tip"
+  },
+  "null_marker": null,
+  "data": "BST [7,3,15,null,null,9,20]; iterator yields [3,7,9,15,20], then HasNext is false.",
+  "modifiers": [],
+  "props": [],
+  "turn": "The stack holds paused landings.",
+  "oddity": "Behind Badger the landing folds flat into a plate and lays itself on the tower; ahead, the top plate unfolds into the next landing.",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "medium",
+    "light": "one cold pool from a lamp deep at the bottom of the well, long shadows climbing the whitewash",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(1) amortized"
+  },
+  "trap": "Flatten the whole tree into a list up front — O(n) memory for a walk that only ever needs the landings you paused on.",
+  "probe": {
+    "room": "blue stairwell with BST 7 / 3,15 / 9,20",
+    "who": "a miner badger lifting the top plate and swinging into the right-hand flight",
+    "impossible": "the stack emptying exactly as the sorted iterator result completes",
+    "means": "push the whole left spine; next() pops the top, pushes the left spine of its right child, returns its value"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/stairwell-landing/badger/prep-trees-binary-search-tree-iterator/variants/room-extended.png",
+      "sha256": "dfb485a4412b24cddddb03e293331ba7678230421dc2ceb3ab5827134dae41fe",
+      "bytes": 2494906,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/trees/prep-trees-binary-search-tree-iterator/extended.14c0a4b5da1d.webp",
+      "optimizedSha256": "14c0a4b5da1dd9222da14b4b15b9438c0c095ce5cdbbe139994d9b0f59a6433e"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "prep-stacks-queues-calculate-infix",
+  "setting": "plate-tower",
+  "kit": "buffer",
+  "settingLine": "Plate Tower arithmetic workshop with separate multiplication and addition stations.",
+  "anchor": {
+    "owner": "buffer",
+    "beacon": null,
+    "performer": null,
+    "action": "The multiplication station finishes first, then the addition station displays 14.",
+    "face": "Focused on the active worked-example state, with hands and gaze directed toward the next verified step."
+  },
+  "support": [],
+  "cast": [
+    "ben"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "The expression is 2+3*4. Multiplication 3*4 yields 12 before addition 2+12 yields 14.",
+  "modifiers": [],
+  "props": [],
+  "turn": "pending times beats arriving plus",
+  "oddity": "A higher-precedence multiplication plate feeds 12 into the final 2+12 plate.",
+  "tone": {
+    "register": "comic chaos",
+    "intensity": "theatrical",
+    "light": "Warm room light with the input, active state, and output legible at thumbnail scale.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "apply each operator the moment it arrives, left to right, ignoring precedence.",
+  "probe": {
+    "room": "Plate Tower arithmetic workshop with separate multiplication and addition stations.",
+    "who": "The multiplication station finishes first, then the addition station displays 14.",
+    "impossible": "A higher-precedence multiplication plate feeds 12 into the final 2+12 plate.",
+    "means": "apply multiplication before addition to evaluate the expression as 14"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/plate-tower/buffer/prep-stacks-queues-calculate-infix/variants/room-extended.png",
+      "sha256": "52ba6fcb78fdc3b31a3ba91e26f8a88e4ba71699d4a7e8165c614ae9d7d250f5",
+      "bytes": 2678814,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/stacks-queues/calculate-infix/extended.8a2386ddb0ce.webp",
+      "optimizedSha256": "8a2386ddb0ce33691ec2e3ec989ee83371690b278f0050371575a96fdadac73f"
+    }
+  ]
+}

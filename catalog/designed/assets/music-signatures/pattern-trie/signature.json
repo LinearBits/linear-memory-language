@@ -1,0 +1,59 @@
+{
+  "$schema": "../signature.schema.json",
+  "schemaVersion": 1,
+  "patternId": "pattern-trie",
+  "displayName": "Trie",
+  "scope": "course",
+  "source": {
+    "collection": "pattern-memory-scenes",
+    "memorySceneId": "trie",
+    "palace": "algorithms-house",
+    "semanticCue": "shared prefix drawers branch to marked word endings"
+  },
+  "sceneAssetIds": [
+    "nesting-drawers",
+    "trie-closed-box-end-of-word"
+  ],
+  "signature": {
+    "tempo": {
+      "bpm": 90,
+      "unit": "quarter"
+    },
+    "meter": "3/4",
+    "bars": 4,
+    "tonality": {
+      "tonic": "G",
+      "mode": "lydian"
+    },
+    "motif": {
+      "notation": "scale-degree",
+      "degrees": ["1", "2", "3", "5", "6", "5", "7", "5"],
+      "durations": ["q", "e", "s", "s", "s", "s", "s", "s"]
+    },
+    "leadTimbre": "harp and breathy clarinet",
+    "arrangement": "Bar 1 states the hook, bar 2 repeats it, bar 3 applies the semantic variation, and bar 4 resolves to the tonic for a seamless return to bar 1; keep the melody foregrounded with no more than four sparse layers.",
+    "semanticMapping": "each bar shares the 1-2-3 prefix then takes a different branch ending"
+  },
+  "generation": {
+    "promptFile": "prompt.md",
+    "negativePrompt": "No vocals, speech, lyrics, named artists, song or franchise imitation, recognizable existing melody, copyrighted samples, harsh retro-game beeps, alarms, trailer drums, cinematic risers, sudden impacts, dense ambience, long reverb, tempo drift, key change, fade-in, fade-out, silence pad, or audible loop seam."
+  },
+  "render": {
+    "seamlessLoop": true,
+    "sampleRateHz": 48000,
+    "bitDepth": 24,
+    "integratedLufs": -18,
+    "truePeakDbtp": -1,
+    "formats": ["wav", "ogg", "mp3"],
+    "reservedFiles": {
+      "motifMidi": "motif.mid",
+      "master": "loop-master.wav",
+      "web": "loop.ogg",
+      "fallback": "loop.mp3"
+    }
+  },
+  "bindings": {
+    "problemIds": []
+  },
+  "status": "designed"
+}

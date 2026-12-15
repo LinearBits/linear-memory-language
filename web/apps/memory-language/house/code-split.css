@@ -1,0 +1,868 @@
+/*
+ * Code split: two solutions joined where they do the same thing. A shared
+ * part is tinted in both panes and tied across the gutter by a ribbon; each
+ * part has its own tone so crossing ribbons (a block that moved) stay
+ * traceable. Hosts: the Similar dialog's stage and the Memory Rooms compare
+ * stage. Colours resolve from the Memory House tokens both hosts declare.
+ */
+
+.code-split {
+  container: code-split / inline-size;
+  --split-link-0: #2dd4bf;
+  --split-link-1: #a78bfa;
+  --split-link-2: #f5a524;
+  --split-link-3: #38bdf8;
+  --split-link-4: #fb7185;
+  --split-link-5: #a3e635;
+  --split-gutter: clamp(2.6rem, 6cqi, 4.75rem);
+  --split-on-tone: #0b0f12;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 0.65rem;
+  min-width: 0;
+  min-height: 0;
+  animation: code-split-rise 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* bar */
+
+.code-split__bar {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.1rem;
+  min-width: 0;
+}
+
+.code-split__score {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 0;
+  margin-inline-end: auto;
+}
+
+.code-split__dial {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+}
+
+.code-split__ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  rotate: -90deg;
+}
+
+.code-split__ring-track,
+.code-split__ring-fill {
+  fill: none;
+  stroke-width: 3.5;
+}
+
+.code-split__ring-track {
+  stroke: color-mix(in srgb, var(--mroom-ink) 11%, transparent);
+}
+
+.code-split__ring-fill {
+  stroke: var(--mroom-accent);
+  stroke-linecap: round;
+  transition: stroke-dasharray 700ms var(--mroom-ease);
+  animation: psim-ring-in 900ms var(--mroom-ease) both;
+}
+
+/* Draws in from empty to the attribute's value on every new pair. */
+@keyframes psim-ring-in {
+  from {
+    stroke-dasharray: 0 100;
+  }
+}
+
+.code-split__dial[data-band='mid'] .code-split__ring-fill {
+  stroke: color-mix(in oklab, var(--mroom-accent) 55%, var(--split-link-3));
+}
+
+.code-split__dial[data-band='low'] .code-split__ring-fill {
+  stroke: color-mix(in srgb, var(--mroom-ink) 45%, transparent);
+}
+
+.code-split__pct {
+  position: relative;
+  font-size: 0.86rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.code-split__pct small {
+  margin-inline-start: 0.04em;
+  color: var(--mroom-ink-3);
+  font-size: 0.6rem;
+  font-weight: 650;
+}
+
+.code-split__verdict {
+  display: grid;
+  gap: 0.08rem;
+  min-width: 0;
+}
+
+.code-split__verdict strong {
+  font-size: 0.92rem;
+  font-weight: 680;
+  line-height: 1.2;
+}
+
+.code-split__verdict small {
+  overflow: hidden;
+  color: var(--mroom-ink-2);
+  font-size: 0.74rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.code-split__verdict:has(.code-split__spin) {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.code-split__spin {
+  width: 1rem;
+  height: 1rem;
+  color: var(--mroom-accent-ink);
+  animation: code-split-spin 900ms linear infinite;
+}
+
+.code-split__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  margin: 0;
+  padding: 0;
+  color: var(--mroom-ink-2);
+  font-size: 0.72rem;
+  list-style: none;
+}
+
+.code-split__legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  cursor: help;
+}
+
+.code-split__legend li > span {
+  width: 0.95rem;
+  height: 0.6rem;
+  border-radius: 0.2rem;
+  background: color-mix(in srgb, var(--mroom-ink) 42%, transparent);
+}
+
+.code-split__legend li[data-strength='close'] > span {
+  border: 1px solid color-mix(in srgb, var(--mroom-ink) 50%, transparent);
+  background: color-mix(in srgb, var(--mroom-ink) 16%, transparent);
+}
+
+.code-split__legend li[data-strength='idea'] > span {
+  border: 1px dashed color-mix(in srgb, var(--mroom-ink) 60%, transparent);
+  background: transparent;
+}
+
+.code-split__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.code-split__langs {
+  display: inline-flex;
+  gap: 0.1rem;
+  padding: 0.15rem;
+  border: 1px solid var(--mroom-edge);
+  border-radius: 0.6rem;
+}
+
+.code-split__langs button,
+.code-split__tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 1.85rem;
+  padding: 0 0.6rem;
+  border: 1px solid transparent;
+  border-radius: 0.45rem;
+  background: transparent;
+  color: var(--mroom-ink-2);
+  font: inherit;
+  font-size: 0.74rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background 140ms ease,
+    color 140ms ease,
+    border-color 140ms ease;
+}
+
+.code-split__langs button {
+  min-height: 1.55rem;
+  padding: 0 0.5rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+}
+
+.code-split__tool {
+  border-color: var(--mroom-edge);
+  border-radius: 999px;
+}
+
+.code-split__langs button:hover,
+.code-split__tool:hover {
+  color: var(--mroom-ink);
+  background: color-mix(in srgb, var(--mroom-ink) 6%, transparent);
+}
+
+.code-split__langs button[aria-pressed='true'],
+.code-split__tool[aria-pressed='true'] {
+  border-color: color-mix(in srgb, var(--mroom-accent) 45%, transparent);
+  background: var(--mroom-accent-soft);
+  color: var(--mroom-ink);
+}
+
+.code-split__langs button:focus-visible,
+.code-split__tool:focus-visible,
+.code-split__part:focus-visible,
+.code-split__scroll:focus-visible {
+  outline: 2px solid var(--mroom-accent-ink);
+  outline-offset: 2px;
+}
+
+.code-split__scroll:focus-visible {
+  outline-offset: -2px;
+}
+
+.code-split__tool svg {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+.code-split__note {
+  flex: none;
+  margin: 0;
+  color: var(--mroom-warn-ink);
+  font-size: 0.76rem;
+}
+
+/* split */
+
+.code-split__split {
+  position: relative;
+  display: grid;
+  flex: 1 1 auto;
+  grid-template-columns: minmax(0, var(--split-left, 1fr)) var(--split-gutter) minmax(
+      0,
+      var(--split-right, 1fr)
+    );
+  min-width: 0;
+  min-height: 14rem;
+}
+
+.code-split__gutter {
+  background: radial-gradient(
+    ellipse 40% 50% at 50% 50%,
+    color-mix(in srgb, var(--mroom-ink) 4%, transparent),
+    transparent
+  );
+}
+
+.code-split__pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--mroom-edge);
+  border-radius: var(--mroom-radius);
+  background: var(--mroom-surface);
+}
+
+.code-split__pane-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'side meta'
+    'title meta';
+  align-items: center;
+  column-gap: 0.7rem;
+  padding: 0.5rem 0.8rem 0.55rem;
+  border-bottom: 1px solid var(--mroom-edge);
+  background: color-mix(in srgb, var(--mroom-surface-2) 55%, transparent);
+}
+
+.code-split__pane-side {
+  grid-area: side;
+  color: var(--mroom-ink-3);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.code-split__pane-title {
+  grid-area: title;
+  margin: 0;
+  overflow: hidden;
+  font-size: 0.88rem;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.code-split__pane-meta {
+  display: flex;
+  grid-area: meta;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.code-split__pane-cover {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--mroom-ink-2);
+  font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.code-split__pane-bar {
+  position: relative;
+  width: 2.6rem;
+  height: 0.3rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--mroom-ink) 12%, transparent);
+}
+
+.code-split__pane-bar > span {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  border-radius: inherit;
+  background: var(--mroom-accent);
+  transition: inline-size 600ms var(--mroom-ease);
+  animation: psim-bar-in 900ms var(--mroom-ease) both;
+}
+
+@keyframes psim-bar-in {
+  from {
+    inline-size: 0;
+  }
+}
+
+.code-split__pane-lang {
+  color: var(--mroom-ink-3);
+  font-size: 0.66rem;
+  letter-spacing: 0.05em;
+}
+
+.code-split__scroll {
+  --node-fs: 0.66rem;
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.code-split__sheet {
+  position: relative;
+  padding-block: 0.5rem 2rem;
+}
+
+.code-split__sheet .highlighted-code.piece-code,
+.code-split__sheet .highlighted-code {
+  position: relative;
+  z-index: 1;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  font-size: 0.66rem;
+}
+
+.code-split__sheet .piece-code-line {
+  padding-inline: 0.55rem 1.9rem;
+}
+
+.code-split__bands {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.code-split__band,
+.code-split__gap {
+  position: absolute;
+  inset-inline: 0;
+  transition:
+    background-color 160ms ease,
+    opacity 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.code-split__band {
+  --split-wash: 11%;
+  background: color-mix(in srgb, var(--split-tone) var(--split-wash), transparent);
+}
+
+/* The edge that faces the gutter carries the tone, where the ribbon lands. */
+.code-split__pane[data-side='left'] .code-split__band {
+  box-shadow: inset -3px 0 0 color-mix(in srgb, var(--split-tone) 75%, transparent);
+}
+
+.code-split__pane[data-side='right'] .code-split__band {
+  box-shadow: inset 3px 0 0 color-mix(in srgb, var(--split-tone) 75%, transparent);
+}
+
+.code-split__band[data-strength='close'] {
+  --split-wash: 8%;
+}
+
+/* Same idea, different code: an outline, never a hatch — hatching means "a
+   line only this side has". */
+.code-split__band[data-strength='idea'] {
+  --split-wash: 5%;
+  border-block: 1px dashed color-mix(in srgb, var(--split-tone) 65%, transparent);
+}
+
+.code-split__band[data-state='hot'],
+.code-split__band[data-state='active'] {
+  --split-wash: 22%;
+}
+
+.code-split__pane[data-side='left'] .code-split__band[data-state='active'] {
+  box-shadow:
+    inset -3px 0 0 var(--split-tone),
+    inset 0 0 0 1px color-mix(in srgb, var(--split-tone) 55%, transparent);
+}
+
+.code-split__pane[data-side='right'] .code-split__band[data-state='active'] {
+  box-shadow:
+    inset 3px 0 0 var(--split-tone),
+    inset 0 0 0 1px color-mix(in srgb, var(--split-tone) 55%, transparent);
+}
+
+.code-split__band[data-state='dim'],
+.code-split__gap[data-state='dim'] {
+  opacity: 0.32;
+}
+
+/* A comparable line inside a shared part that the other side lacks. */
+.code-split__gap {
+  z-index: 1;
+  background: repeating-linear-gradient(
+    -45deg,
+    color-mix(in srgb, var(--mroom-warn) 20%, transparent) 0 3px,
+    transparent 3px 7px
+  );
+}
+
+.code-split__tag {
+  position: absolute;
+  top: 0.2rem;
+  inset-inline-end: 0.45rem;
+  display: grid;
+  place-items: center;
+  min-width: 1.05rem;
+  height: 1.05rem;
+  padding-inline: 0.2rem;
+  border-radius: 0.35rem;
+  background: var(--split-tone);
+  color: var(--split-on-tone);
+  font: 700 0.6rem/1 var(--mroom-mono);
+  opacity: 0.85;
+}
+
+.code-split__band[data-strength='idea'] .code-split__tag {
+  border: 1px dashed var(--split-tone);
+  background: var(--mroom-surface);
+  color: color-mix(in oklab, var(--split-tone) 60%, var(--mroom-ink));
+}
+
+.code-split__band[data-state='active'] .code-split__tag,
+.code-split__band[data-state='hot'] .code-split__tag {
+  opacity: 1;
+}
+
+.code-split__sheet:has(.code-split__band) {
+  cursor: pointer;
+}
+
+.code-split__edges {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.code-split__ribbon {
+  cursor: pointer;
+  pointer-events: visiblePainted;
+  transition: opacity 160ms ease;
+}
+
+.code-split__ribbon path {
+  fill: color-mix(in srgb, var(--split-tone) 20%, transparent);
+  stroke: color-mix(in srgb, var(--split-tone) 62%, transparent);
+  stroke-width: 1;
+  transition:
+    fill 160ms ease,
+    stroke 160ms ease;
+}
+
+.code-split__ribbon rect {
+  fill: var(--split-tone);
+}
+
+.code-split__ribbon[data-strength='close'] path {
+  fill: color-mix(in srgb, var(--split-tone) 13%, transparent);
+}
+
+.code-split__ribbon[data-strength='idea'] path {
+  fill: color-mix(in srgb, var(--split-tone) 6%, transparent);
+  stroke-dasharray: 4 3;
+}
+
+.code-split__ribbon[data-state='hot'] path,
+.code-split__ribbon[data-state='active'] path {
+  fill: color-mix(in srgb, var(--split-tone) 36%, transparent);
+  stroke: var(--split-tone);
+  stroke-width: 1.5;
+}
+
+.code-split__ribbon[data-off='true'] {
+  opacity: 0.45;
+}
+
+.code-split__ribbon[data-state='dim'] {
+  opacity: 0.18;
+}
+
+.code-split__skeleton {
+  display: grid;
+  align-content: start;
+  gap: 0.7rem;
+  padding: 1rem 0.9rem;
+}
+
+.code-split__skeleton span {
+  height: 0.6rem;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--mroom-ink) 7%, transparent) 30%,
+    color-mix(in srgb, var(--mroom-ink) 14%, transparent) 50%,
+    color-mix(in srgb, var(--mroom-ink) 7%, transparent) 70%
+  );
+  background-size: 300% 100%;
+  animation: psim-shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes psim-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+
+.code-split__status {
+  margin: 0;
+  padding: 1.6rem 1rem;
+  color: var(--mroom-ink-3);
+  font-size: 0.84rem;
+}
+
+.code-split__status--locked {
+  display: grid;
+  justify-items: start;
+  gap: 0.6rem;
+}
+
+.code-split__status--locked p {
+  margin: 0;
+}
+
+.code-split__retry {
+  border: 1px solid var(--mroom-edge);
+  border-radius: 0.5rem;
+  padding: 0.2rem 0.55rem;
+  background: transparent;
+  color: var(--mroom-ink-2);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* parts */
+
+.code-split__parts {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.8rem;
+  min-width: 0;
+}
+
+.code-split__part-list {
+  display: flex;
+  flex: 1 1 auto;
+  gap: 0.4rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0.15rem;
+  overflow-x: auto;
+  list-style: none;
+  scrollbar-width: thin;
+}
+
+.code-split__part {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 17rem;
+  padding: 0.32rem 0.7rem 0.32rem 0.36rem;
+  border: 1px solid var(--mroom-edge);
+  border-radius: 0.65rem;
+  background: var(--mroom-surface);
+  color: var(--mroom-ink);
+  font: inherit;
+  text-align: start;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    border-color 140ms ease,
+    background 140ms ease,
+    opacity 140ms ease,
+    transform 140ms ease;
+}
+
+.code-split__part[data-state='hot'],
+.code-split__part[aria-pressed='true'] {
+  border-color: color-mix(in srgb, var(--split-tone) 60%, transparent);
+  background: color-mix(in srgb, var(--split-tone) 10%, var(--mroom-surface));
+}
+
+.code-split__part[aria-pressed='true'] {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--split-tone) 45%, transparent) inset;
+}
+
+.code-split__part[data-state='dim'] {
+  opacity: 0.6;
+}
+
+.code-split__part-n {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 0.45rem;
+  background: var(--split-tone);
+  color: var(--split-on-tone);
+  font: 700 0.7rem/1 var(--mroom-mono);
+}
+
+.code-split__part[data-strength='idea'] .code-split__part-n {
+  border: 1px dashed var(--split-tone);
+  background: transparent;
+  color: color-mix(in oklab, var(--split-tone) 60%, var(--mroom-ink));
+}
+
+.code-split__part-body {
+  display: grid;
+  min-width: 0;
+}
+
+.code-split__part-label {
+  overflow: hidden;
+  font-size: 0.78rem;
+  font-weight: 620;
+  text-overflow: ellipsis;
+}
+
+.code-split__part-lines {
+  color: var(--mroom-ink-3);
+  font: 0.64rem/1.3 var(--mroom-mono);
+}
+
+.code-split__keys {
+  flex: none;
+  margin: 0;
+  color: var(--mroom-ink-3);
+  font-size: 0.66rem;
+}
+
+.code-split__keys kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.1rem;
+  padding: 0 0.25rem;
+  margin-inline-end: 0.15rem;
+  border: 1px solid var(--mroom-edge);
+  border-radius: 0.3rem;
+  font: 600 0.62rem/1.4 var(--mroom-mono);
+}
+
+.code-split__none {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.8rem;
+  margin: 0;
+  color: var(--mroom-ink-2);
+  font-size: 0.8rem;
+}
+
+.code-split__none button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid color-mix(in srgb, var(--mroom-accent) 45%, transparent);
+  border-radius: 999px;
+  background: var(--mroom-accent-soft);
+  color: var(--mroom-ink);
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.code-split__none svg {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+@keyframes code-split-rise {
+  from {
+    opacity: 0;
+    translate: 0 0.4rem;
+  }
+}
+
+@keyframes code-split-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+/* Before a second problem is picked. */
+.code-split[data-paired='false'] .code-split__split {
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: clamp(0.7rem, 1.4vw, 1.2rem);
+}
+
+.code-split__pane--empty {
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  border-style: dashed;
+  color: var(--mroom-ink-3);
+  font-size: 0.86rem;
+  text-align: center;
+}
+
+.code-split__pane--empty p {
+  max-width: 22rem;
+  margin: 0;
+}
+
+/* A host's own caption (the Memory Rooms plaque) in place of name + title. */
+.code-split__pane-caption {
+  grid-row: 1 / span 2;
+  grid-column: 1;
+  min-width: 0;
+}
+
+.code-split__pane-caption .mroom-page__caption {
+  min-width: 0;
+}
+
+.code-split__pane-caption h3 {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 650;
+}
+
+.code-split__pane-caption .mroom-page__turn {
+  margin: 0.12rem 0 0;
+  font-size: 0.76rem;
+}
+
+/* Stacked: no gutter to bridge, so the numbered tags carry the pairing. */
+@container code-split (max-width: 700px) {
+  .code-split__split {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(2, minmax(10rem, 1fr));
+    gap: 0.6rem;
+  }
+
+  .code-split__gutter,
+  .code-split__edges {
+    display: none;
+  }
+
+  .code-split[data-paired='false'] .code-split__split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .code-split__legend,
+  .code-split__keys {
+    display: none;
+  }
+
+  /* Icon-only on narrow stages, but still named for assistive tech. */
+  .code-split__tool span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .code-split,
+  .code-split__skeleton span,
+  .code-split__spin,
+  .code-split__ring-fill,
+  .code-split__pane-bar > span {
+    animation: none;
+  }
+
+  .code-split__band,
+  .code-split__gap,
+  .code-split__ribbon,
+  .code-split__ribbon path,
+  .code-split__part,
+  .code-split__ring-fill,
+  .code-split__pane-bar > span {
+    transition: none;
+  }
+}

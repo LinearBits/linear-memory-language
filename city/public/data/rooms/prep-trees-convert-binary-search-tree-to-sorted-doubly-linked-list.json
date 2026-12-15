@@ -1,0 +1,73 @@
+{
+  "id": "prep-trees-convert-binary-search-tree-to-sorted-doubly-linked-list",
+  "setting": "stairwell-landing",
+  "kit": "badger",
+  "settingLine": "Shipyard stairwell with exact five-node BST and five-link circular list boards.",
+  "anchor": {
+    "owner": "badger",
+    "beacon": null,
+    "performer": null,
+    "action": "Badger walks the BST in order while the last link closes back to the first.",
+    "face": "Determination — brows down and in, lids narrowed, lower lip over a set jaw, head low, weight on the back paw."
+  },
+  "support": [
+    {
+      "owner": null,
+      "beacon": "re-link",
+      "performer": "link",
+      "doing": "clipping the landing's niche tile onto the live link with two clips, one up and one down, the graded finished chain hanging behind him down the well",
+      "face": "Live-link calm — brows level, lids relaxed, closed-mouth smile, both hands steady on the live link, unhurried shoulders"
+    },
+    {
+      "owner": null,
+      "beacon": null,
+      "performer": "prof-quest",
+      "doing": "the depth-scale body on the lowest landing — full height, boot on the first step, palm on the rail, a flight above his head and one under his feet",
+      "face": "Flustered scramble — knees bent, arms juggling his pack, mouth open, goggles slid down, body turned to the self-closing chain"
+    }
+  ],
+  "cast": [
+    "link",
+    "prof-quest"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "BST [4,2,5,1,3] → circular doubly linked list 1⇄2⇄3⇄4⇄5⇄1; head=1.",
+  "modifiers": [
+    {
+      "name": "sorting",
+      "where": "the hanging chain is graded down its length, each link larger than the one above it"
+    }
+  ],
+  "props": [],
+  "turn": "Last clips back to first.",
+  "oddity": "The chain's far end rises through the well by itself and clips into its own first link, closing a ring around the empty stairwell.",
+  "tone": {
+    "register": "warm triumph",
+    "intensity": "medium",
+    "light": "golden late light down the well, dust motes over the hanging chain, chins lifted",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "Collect the nodes into an array first and stitch afterwards — the in-order walk already hands you the previous node.",
+  "probe": {
+    "room": "shipyard stairwell with five-node BST and circular list boards",
+    "who": "a miner badger backing out of a left flight while a boy clips each tile onto the live link",
+    "impossible": "the sorted chain linking tail 5 back to head 1 in both directions",
+    "means": "in-order DFS; clip last.right to node and node.left to last, keep last; at the end join last and first"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/stairwell-landing/badger/prep-trees-convert-binary-search-tree-to-sorted-doubly-linked-list/variants/room-extended.png",
+      "sha256": "dacd407803ffe879f70b85e1b258d3e0aad29a7be5c0dd8dc5b693b202aba09d",
+      "bytes": 2445241,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/trees/prep-trees-convert-binary-search-tree-to-sorted-doubly-linked-list/extended.2f2ef79bbf1b.webp",
+      "optimizedSha256": "2f2ef79bbf1bc2b7add9954e31afdb260f7fed75696be15ff6e867b05578b853"
+    }
+  ]
+}

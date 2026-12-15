@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "path": "content/memory-language/grammar.md",
+    "version": "v2.16",
+    "sha256": "387aca6ffc1abbacc37c624897de1053319be5142f8098de16762f4dbee7b79d"
+  },
+  "id": "independent-copy",
+  "name": "Independent copy",
+  "meaning": "changing one independently stored object leaves its separate copy unchanged",
+  "observation": "Tya stretches one soft clay star by a point while a separate matching star stands intact beside it. A wide clear gap separates their material, and the untouched star retains the same distinctive scalloped point as the original shape.",
+  "inference": "these are separate objects; the visible mutation affects only the one being held.",
+  "hops": 2,
+  "code": "Make a separate copy of the state shown; mutating the original does not mutate that copied state.",
+  "when": "The reference contrasts separate object storage with aliasing, or deliberately copies the pictured mutable value before changing it. Authoring limits: The air gap, matching starting form and unchanged copy must be visible. shared-handle has one continuous mutable object. This scene proves independence only for the displayed state; it cannot prove that a shallow copy's nested references are independent or that every possible descendant was deeply copied.",
+  "guard": "Show two separate matching objects with a clear air gap; only the held object changes, unlike one continuous shared body.",
+  "budget": "One existing human; both clay objects form one comparison DATA group. Their separation must remain visible without another workstation or participant.",
+  "prompt": "Handcrafted 1:12 miniature diorama stop-motion still, 4:3, deep focus, warm clay workshop, one soft light. Canonical Tya, small girl with high ponytail and pink hoodie over T tee, uses both hands to stretch ONE soft clay star by its scalloped point. Beside it, a SECOND matching clay star with the same distinctive scalloped point remains perfectly intact on the bench. Keep a wide, plainly visible air gap between the two objects; no material or handles join them. Tya's brows lift, her closed mouth curves slightly, head tilts toward the stubbornly unchanged second star, shoulders rotate toward it while hands hold only the first. The stretched and untouched silhouettes must read immediately. No cords, minions, third star, arrows or text beyond canonical costume text.",
+  "question": "Why does the neighboring star keep its shape when the first is stretched?",
+  "hint": "Trace whether any shared material connects the changed object to its neighbor.",
+  "nearMiss": "Two references to the same mutable object",
+  "nearMissRequires": "one shared body connecting both views or grips; here two distinct objects remain separated by open air",
+  "family": "inference",
+  "path": "memory-language/inference-cues/independent-copy",
+  "spec": "memory-language/inference-cues/independent-copy/spec.json",
+  "promptPath": "memory-language/inference-cues/independent-copy/prompt.md",
+  "sheet": "memory-language/inference-cues/independent-copy/sheet.png",
+  "artKey": "inference/independent-copy",
+  "characterReferences": [
+    "memory-language/characters/tya/sheet.png"
+  ]
+}

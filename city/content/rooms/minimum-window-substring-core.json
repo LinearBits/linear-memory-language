@@ -1,0 +1,70 @@
+{
+  "id": "minimum-window-substring-core",
+  "setting": "compositor-bench",
+  "kit": "sliding-window",
+  "settingLine": "School stage-prop workshop bench, one long tile rail down its length, a flat type case lying beside it.",
+  "anchor": {
+    "owner": null,
+    "beacon": "sliding-window",
+    "performer": "ness",
+    "action": "Ness holds the wooden sliding frame around only index-4 C, index-5 B, and index-6 A; Buffer waits beside the last C tile.",
+    "face": "Doubting lean-in — brows drawn hard, lips parted, head craned low toward the tugging type case, one hand still on the upright."
+  },
+  "support": [
+    {
+      "owner": "buffer",
+      "beacon": null,
+      "performer": null,
+      "doing": "laying the next letter tile at the rail's right end, tile footprints along the bench behind him",
+      "face": "Unbothered serenity — half-lidded eyes, tiny smile, deliberate hands, chin level, weight even"
+    }
+  ],
+  "cast": [
+    "ness"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "Nine ordered source tiles A,D,B,E,C,B,A,N,C at indices 0..8 and target characters A,B,C. The smallest complete window is indices 4..6, exactly C,B,A, length 3, output CBA.",
+  "modifiers": [
+    {
+      "name": "frequency counting",
+      "where": "the flat wooden type case on the bench, identical tiles stacked in three compartments, every other compartment present and empty"
+    }
+  ],
+  "props": [
+    {
+      "id": "string-type-case",
+      "where": "the fixed-grid type case standing in for the [128] frequency array — every compartment present, most of them empty"
+    }
+  ],
+  "turn": "Shrink left while still valid.",
+  "oddity": "The frame locks around the three-letter CBA window as the A, B and C type-case compartments pull inward together.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "medium",
+    "light": "Warm even wash raking in past the doorway at forty-five degrees, sawdust hanging over the rail",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n + m)"
+  },
+  "trap": "Test every substring of s against t — the window is exactly what removes that nested loop.",
+  "probe": {
+    "room": "the stage-prop workshop bench with its long tile rail and flat type case",
+    "who": "Ness holding a frame around three tiles CBA at indices 4..6, with Buffer near the final C",
+    "impossible": "the three required type-case compartments locking the frame over CBA",
+    "means": "expand right until every needed character is covered, then shrink left while the window still qualifies"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/compositor-bench/sliding-window/minimum-window-substring-core/variants/room-extended.png",
+      "sha256": "3cd68bbd38538fffc9986fe4dd149836e3269d841ba923a1280446b634aa66ea",
+      "bytes": 2583398,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/sliding-window/minimum-window-substring/extended.0c1c59687a95.webp",
+      "optimizedSha256": "0c1c59687a95adac977c0fca00b69563e993dbb4e25119ffaf6b3ac25e77bc86"
+    }
+  ]
+}

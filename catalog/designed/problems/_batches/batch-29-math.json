@@ -1,0 +1,508 @@
+[
+ {
+  "id": "powx-n-core",
+  "title": "Pow(x, n)",
+  "difficulty": "Easy",
+  "course": "Math",
+  "topic": "Foundation",
+  "tags": [
+   "math"
+  ],
+  "pattern": "Binary Exponentiation",
+  "summary": "Read exponent bits from least significant upward: multiply on set bits, square the base each step, halve the exponent, and invert the base for a negative power.",
+  "brief": {
+   "statements": [
+    "Given a real number x and an integer n (−2³¹ ≤ n ≤ 2³¹−1, possibly negative), return x raised to the power n.",
+    "Read exponent bits from least significant upward: multiply on set bits, square the base each step, halve the exponent, and invert the base for a negative power."
+   ],
+   "recipe": "invert for a negative exponent; multiply on set bits; square the base; halve the exponent",
+   "equation": null
+  },
+  "timeComplexity": "O(log n)",
+  "spaceComplexity": "O(1)",
+  "echoes": [],
+  "similar": [],
+  "legacyRoom": "math/pow-x-n",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func myPow(x float64, n int) float64 {\n\tN := int64(n)\n\tif N < 0 {\n\t\tx = 1 / x\n\t\tN = -N\n\t}\n\tres := 1.0\n\tfor N > 0 {\n\t\tif N%2 == 1 {\n\t\t\tres *= x\n\t\t}\n\t\tx *= x\n\t\tN /= 2\n\t}\n\treturn res\n}\n"
+  },
+  "portSolution": null
+ },
+ {
+  "id": "prep-math-add-binary",
+  "title": "Add binary",
+  "difficulty": "Medium",
+  "course": "Math",
+  "topic": "Math",
+  "tags": [
+   "math",
+   "string"
+  ],
+  "pattern": "Binary string addition",
+  "summary": "Add right-to-left with a carry bit (base 2)",
+  "brief": {
+   "statements": [
+    "Given two binary strings a and b (only '0' and '1', no leading zeros except \"0\" itself), return their sum as a binary string.",
+    "Add right-to-left with a carry bit (base 2)."
+   ],
+   "recipe": "sum=a+b+carry; bit=sum%2; carry=sum/2; reverse",
+   "equation": "sum = a + b+carry"
+  },
+  "timeComplexity": "O(max(len))",
+  "spaceComplexity": "O(max(len))",
+  "echoes": [
+   "swap",
+   "two-pointer-move",
+   "carry-digit"
+  ],
+  "similar": [
+   "prep-math-add-two-big-string-numbers",
+   "prep-math-multiply-strings",
+   "prep-math-power-x-of-y"
+  ],
+  "legacyRoom": "math/add-binary",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func addBinary(a string, b string) string {\n\ti, j := len(a)-1, len(b)-1\n\tcarry := 0\n\tvar out []byte\n\tfor i >= 0 || j >= 0 || carry > 0 {\n\t\tsum := carry\n\t\tif i >= 0 {\n\t\t\tsum += int(a[i] - '0')\n\t\t\ti--\n\t\t}\n\t\tif j >= 0 {\n\t\t\tsum += int(b[j] - '0')\n\t\t\tj--\n\t\t}\n\t\tout = append(out, byte('0'+sum%2))\n\t\tcarry = sum / 2\n\t}\n\tfor l, r := 0, len(out)-1; l < r; l, r = l+1, r-1 {\n\t\tout[l], out[r] = out[r], out[l]\n\t}\n\treturn string(out)\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def addBinary(a: str, b: str) -> str:\n    ab = a.encode('utf-8')\n    bb = b.encode('utf-8')\n    i, j = len(ab) - 1, len(bb) - 1\n    carry = 0\n    out = bytearray()\n    while i >= 0 or j >= 0 or carry > 0:\n        s = carry\n        if i >= 0:\n            s += ab[i] - ord('0')\n            i -= 1\n        if j >= 0:\n            s += bb[j] - ord('0')\n            j -= 1\n        out.append(ord('0') + s % 2)\n        carry = s // 2\n    out.reverse()\n    return out.decode('utf-8')"
+  }
+ },
+ {
+  "id": "prep-math-add-two-big-string-numbers",
+  "title": "Add two big string numbers",
+  "difficulty": "Medium",
+  "course": "Math",
+  "topic": "Math",
+  "tags": [
+   "math",
+   "string"
+  ],
+  "pattern": "Big integer string addition",
+  "summary": "Same as binary add, but base 10",
+  "brief": {
+   "statements": [
+    "Given two non-negative integers a and b as decimal digit strings (no leading zeros except \"0\" itself), return their sum as a decimal string without converting the whole strings to built-in integers.",
+    "Same as binary add, but base 10."
+   ],
+   "recipe": "sum=a+b+carry; digit=sum%10; carry=sum/10; reverse",
+   "equation": "sum = a + b+carry"
+  },
+  "timeComplexity": "O(max(len))",
+  "spaceComplexity": "O(max(len))",
+  "echoes": [
+   "running-best",
+   "window-slide",
+   "swap",
+   "binary-search-init",
+   "prefix-sum",
+   "two-pointer-move",
+   "carry-digit"
+  ],
+  "similar": [
+   "prep-math-add-binary",
+   "prep-math-multiply-strings"
+  ],
+  "legacyRoom": "math/add-big-strings",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func addTwoBigStringNumbers(a string, b string) string {\n\ti, j := len(a)-1, len(b)-1\n\tcarry := 0\n\tvar out []byte\n\tfor i >= 0 || j >= 0 || carry > 0 {\n\t\tsum := carry\n\t\tif i >= 0 {\n\t\t\tsum += int(a[i] - '0')\n\t\t\ti--\n\t\t}\n\t\tif j >= 0 {\n\t\t\tsum += int(b[j] - '0')\n\t\t\tj--\n\t\t}\n\t\tout = append(out, byte('0'+sum%10))\n\t\tcarry = sum / 10\n\t}\n\tfor l, r := 0, len(out)-1; l < r; l, r = l+1, r-1 {\n\t\tout[l], out[r] = out[r], out[l]\n\t}\n\treturn string(out)\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def add_two_big_string_numbers(a: str, b: str) -> str:\n    i, j = len(a) - 1, len(b) - 1\n    carry = 0\n    out = []\n    while i >= 0 or j >= 0 or carry > 0:\n        s = carry\n        if i >= 0:\n            s += ord(a[i]) - ord(\"0\")\n            i -= 1\n        if j >= 0:\n            s += ord(b[j]) - ord(\"0\")\n            j -= 1\n        out.append(chr(ord(\"0\") + s % 10))\n        carry = s // 10\n    out.reverse()\n    return \"\".join(out)"
+  }
+ },
+ {
+  "id": "prep-math-base-26-encoding",
+  "title": "Base 26 encoding",
+  "difficulty": "Easy",
+  "course": "Math",
+  "topic": "Math",
+  "tags": [
+   "math"
+  ],
+  "pattern": "Bijective base-26 encoding",
+  "summary": "Excel columns: A=1..Z=26, then AA; decrement before each mod",
+  "brief": {
+   "statements": [
+    "Given a positive integer n, return its Excel column title (1 → \"A\", 26 → \"Z\", 27 → \"AA\", 28 → \"AB\").",
+    "Excel columns: A=1..Z=26, then AA; decrement before each mod."
+   ],
+   "recipe": "while n>0: n--; out+='A'+n%26; n/=26; reverse",
+   "equation": "out += 'A'+n % 26"
+  },
+  "timeComplexity": "O(log n)",
+  "spaceComplexity": "O(log n)",
+  "echoes": [
+   "swap",
+   "binary-search-init"
+  ],
+  "similar": [],
+  "legacyRoom": "math/base-encoding",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func base26Encoding(n int) string {\n\tif n <= 0 {\n\t\treturn \"\"\n\t}\n\tvar out []byte\n\tfor n > 0 {\n\t\tn--\n\t\tout = append(out, byte('A'+n%26))\n\t\tn /= 26\n\t}\n\tfor l, r := 0, len(out)-1; l < r; l, r = l+1, r-1 {\n\t\tout[l], out[r] = out[r], out[l]\n\t}\n\treturn string(out)\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def base26_encoding(n: int) -> str:\n    if n <= 0:\n        return \"\"\n    out = bytearray()\n    while n > 0:\n        n -= 1\n        out.append(ord('A') + n % 26)\n        n //= 26\n    out.reverse()\n    return out.decode('ascii')"
+  }
+ },
+ {
+  "id": "prep-math-basic-calculator-ii",
+  "title": "Basic Calculator II",
+  "difficulty": "Medium",
+  "course": "Math",
+  "topic": "Math",
+  "tags": [
+   "math",
+   "stack"
+  ],
+  "pattern": "Stack",
+  "summary": "Parse integers and arithmetic operators in one pass, resolving multiplication and division before summing terms.",
+  "brief": {
+   "statements": [
+    "Given a string s holding a valid expression of non-negative integers, '+', '-', '*', '/' and spaces (no parentheses), return its value; integer division truncates toward zero.",
+    "Parse integers and arithmetic operators in one pass, resolving multiplication and division before summing terms."
+   ],
+   "recipe": "scan each number and preceding operator; push signed terms for +/-, fold */ into the stack top, then sum the stack",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "enqueue",
+   "prefix-sum"
+  ],
+  "similar": [
+   "prep-stacks-queues-simplify-path",
+   "prep-design-design-an-expression-tree-with-evaluate-function",
+   "prep-design-exclusive-time-of-functions",
+   "imp-69-longest-valid-parentheses",
+   "prep-stacks-queues-basic-calculator"
+  ],
+  "legacyRoom": "math/basic-calculator",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func calculate(s string) int {\n\tvar stack []int\n\tnum := 0\n\top := byte('+')\n\tfor i := 0; i <= len(s); i++ {\n\t\tif i < len(s) && s[i] == ' ' {\n\t\t\tcontinue\n\t\t}\n\t\tif i < len(s) && s[i] >= '0' && s[i] <= '9' {\n\t\t\tnum = num*10 + int(s[i]-'0')\n\t\t\tcontinue\n\t\t}\n\t\tswitch op {\n\t\tcase '+':\n\t\t\tstack = append(stack, num)\n\t\tcase '-':\n\t\t\tstack = append(stack, -num)\n\t\tcase '*':\n\t\t\tstack[len(stack)-1] *= num\n\t\tcase '/':\n\t\t\tstack[len(stack)-1] /= num\n\t\t}\n\t\tnum = 0\n\t\tif i < len(s) {\n\t\t\top = s[i]\n\t\t}\n\t}\n\tres := 0\n\tfor _, v := range stack {\n\t\tres += v\n\t}\n\treturn res\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def _trunc_div(a: int, b: int) -> int:\n    # The problem truncates toward zero; Python's // floors, so emulate it.\n    q = abs(a) // abs(b)\n    return -q if (a < 0) != (b < 0) else q\n\ndef calculate(s: str) -> int:\n    stack = []\n    num = 0\n    op = \"+\"\n    n = len(s)\n    for i in range(n + 1):\n        if i < n and s[i] == \" \":\n            continue\n        if i < n and \"0\" <= s[i] <= \"9\":\n            num = num * 10 + (ord(s[i]) - ord(\"0\"))\n            continue\n        if op == \"+\":\n            stack.append(num)\n        elif op == \"-\":\n            stack.append(-num)\n        elif op == \"*\":\n            stack[-1] = stack[-1] * num\n        elif op == \"/\":\n            stack[-1] = _trunc_div(stack[-1], num)\n        num = 0\n        if i < n:\n            op = s[i]\n    return sum(stack)"
+  }
+ },
+ {
+  "id": "prep-math-cinema-seat-allocation",
+  "title": "Cinema Seat Allocation",
+  "difficulty": "Medium",
+  "course": "Math",
+  "topic": "Math",
+  "tags": [
+   "math",
+   "bitmask"
+  ],
+  "pattern": "Bitmask per Row",
+  "summary": "Represent each reserved row as a seat bitmask; test the left, middle, and right four-seat blocks, starting from two families per untouched row.",
+  "brief": {
+   "statements": [
+    "A cinema has n rows of ten seats numbered 1–10, with aisles after seats 3 and 7. Given n and the reserved seats as [row, seat] pairs, return the maximum number of four-person families that can be seated in four free adjacent seats of one row, where an aisle may only split a family two and two (so the usable blocks are 2–5, 4–7 and 6–9).",
+    "Represent each reserved row as a seat bitmask; test the left, middle, and right four-seat blocks, starting from two families per untouched row."
+   ],
+   "recipe": "start with two families per untouched row; for each reserved-row bitmask, count free left and right blocks, or the middle block if neither outer block fits",
+   "equation": null
+  },
+  "timeComplexity": "O(reservations)",
+  "spaceComplexity": "O(reserved rows)",
+  "echoes": [],
+  "similar": [
+   "imp-72-maximum-and-sum-of-array",
+   "prep-strings-count-words-obtained-after-adding-a-letter",
+   "imp-37-maximum-length-of-a-concatenated-string-with-uni",
+   "imp-79-partition-array-into-two-arrays-to-minimize-sum-",
+   "prep-math-is-strobogrammatic-number"
+  ],
+  "legacyRoom": "math/cinema-seat-allocation",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func maxNumberOfFamilies(n int, reservedSeats [][]int) int {\n\trows := map[int]int{}\n\tfor _, r := range reservedSeats {\n\t\trows[r[0]] |= 1 << r[1]\n\t}\n\tres := 2 * n\n\tfor _, mask := range rows {\n\t\tleft := mask&0b0000111100 == 0\n\t\tmid := mask&0b0011110000 == 0\n\t\tright := mask&0b1111000000 == 0\n\t\tif left && right {\n\t\t} else if left || mid || right {\n\t\t\tres--\n\t\t} else {\n\t\t\tres -= 2\n\t\t}\n\t}\n\treturn res\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\ndef maxNumberOfFamilies(n: int, reservedSeats: List[List[int]]) -> int:\n    rows = {}\n    for r in reservedSeats:\n        rows[r[0]] = rows.get(r[0], 0) | (1 << r[1])\n    res = 2 * n\n    for mask in rows.values():\n        left = (mask & 0b0000111100) == 0\n        mid = (mask & 0b0011110000) == 0\n        right = (mask & 0b1111000000) == 0\n        if left and right:\n            pass\n        elif left or mid or right:\n            res -= 1\n        else:\n            res -= 2\n    return res"
+  }
+ },
+ {
+  "id": "prep-math-convert-decimal-to-base-n",
+  "title": "Convert decimal to base N",
+  "difficulty": "Easy",
+  "course": "Math",
+  "topic": "Math",
+  "tags": [
+   "math"
+  ],
+  "pattern": "Base conversion repeated divmod",
+  "summary": "Repeated divmod; collect remainders, then reverse",
+  "brief": {
+   "statements": [
+    "Given an integer n and a base between 2 and 16, return n written in that base using the digits 0–9 and A–F, with a leading '-' when n is negative and \"0\" when n is 0.",
+    "Repeated divmod; collect remainders, then reverse."
+   ],
+   "recipe": "out+=digits[n%base]; n/=base; reverse",
+   "equation": "out += digits[n % base]"
+  },
+  "timeComplexity": "O(log n)",
+  "spaceComplexity": "O(log n)",
+  "echoes": [
+   "swap",
+   "binary-search-init"
+  ],
+  "similar": [
+   "prep-math-convert-string-to-integer"
+  ],
+  "legacyRoom": "math/convert-base",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func convertDecimalToBaseN(n int, base int) string {\n\tif n == 0 {\n\t\treturn \"0\"\n\t}\n\tconst digits = \"0123456789ABCDEF\"\n\tneg := n < 0\n\tif neg {\n\t\tn = -n\n\t}\n\tvar out []byte\n\tfor n > 0 {\n\t\tout = append(out, digits[n%base])\n\t\tn /= base\n\t}\n\tif neg {\n\t\tout = append(out, '-')\n\t}\n\tfor l, r := 0, len(out)-1; l < r; l, r = l+1, r-1 {\n\t\tout[l], out[r] = out[r], out[l]\n\t}\n\treturn string(out)\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def convert_decimal_to_base_n(n: int, base: int) -> str:\n    if n == 0:\n        return \"0\"\n    digits = \"0123456789ABCDEF\"\n    neg = n < 0\n    if neg:\n        n = -n\n    out = []\n    while n > 0:\n        out.append(digits[n % base])\n        n //= base\n    if neg:\n        out.append('-')\n    out.reverse()\n    return ''.join(out)"
+  }
+ },
+ {
+  "id": "prep-math-convert-integer-to-roman-numeral",
+  "title": "Convert Integer to Roman Numeral",
+  "difficulty": "Easy",
+  "course": "Math",
+  "topic": "Math",
+  "tags": [
+   "math",
+   "greedy"
+  ],
+  "pattern": "Greedy roman numeral",
+  "summary": "Greedily subtract the largest symbol value that fits",
+  "brief": {
+   "statements": [
+    "Given an integer num between 1 and 3999, return its standard Roman numeral (symbols I, V, X, L, C, D, M, with the subtractive forms IV, IX, XL, XC, CD and CM).",
+    "Greedily subtract the largest symbol value that fits."
+   ],
+   "recipe": "values/symbols incl 900,400,90,40,9,4; while num>=v emit symbol",
+   "equation": null
+  },
+  "timeComplexity": "O(1)",
+  "spaceComplexity": "O(1)",
+  "echoes": [],
+  "similar": [
+   "prep-math-multiply-string-numbers",
+   "prep-strings-text-justification"
+  ],
+  "legacyRoom": "math/integer-to-roman",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "// Pattern: Greedy roman numeral | Time: O(1) | Space: O(1)\nimport (\n\t\"strings\"\n)\n\nfunc convertIntegerToRomanNumeral(num int) string {\n\tvalues := []int{1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1}\n\tsymbols := []string{\"M\", \"CM\", \"D\", \"CD\", \"C\", \"XC\", \"L\", \"XL\", \"X\", \"IX\", \"V\", \"IV\", \"I\"}\n\tvar out strings.Builder\n\tfor i, v := range values {\n\t\tfor num >= v {\n\t\t\tout.WriteString(symbols[i])\n\t\t\tnum -= v\n\t\t}\n\t}\n\treturn out.String()\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def convert_integer_to_roman_numeral(num: int) -> str:\n    values = [1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1]\n    symbols = [\"M\", \"CM\", \"D\", \"CD\", \"C\", \"XC\", \"L\", \"XL\", \"X\", \"IX\", \"V\", \"IV\", \"I\"]\n    out = []\n    for i, v in enumerate(values):\n        while num >= v:\n            out.append(symbols[i])\n            num -= v\n    return \"\".join(out)"
+  }
+ },
+ {
+  "id": "prep-math-convert-string-to-integer",
+  "title": "Convert string to integer",
+  "difficulty": "Medium",
+  "course": "Math",
+  "topic": "Math",
+  "tags": [
+   "math"
+  ],
+  "pattern": "atoi parse with overflow guard",
+  "summary": "Skip spaces, read sign, consume digits, clamp on overflow",
+  "brief": {
+   "statements": [
+    "Given a string s, return the 32-bit signed integer it begins with: skip leading spaces, read at most one '+' or '-', read digits up to the first non-digit, and clamp the value to [−2³¹, 2³¹ − 1]; return 0 if no digit is read.",
+    "Skip spaces, read sign, consume digits, clamp on overflow."
+   ],
+   "recipe": "guard result>(max-digit)/10 -> clamp; result=result*10+digit",
+   "equation": "result = result * 10 + digit"
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "echoes": [],
+  "similar": [
+   "prep-math-convert-decimal-to-base-n",
+   "prep-math-count-set-bits-in-number",
+   "prep-math-factorial-number"
+  ],
+  "legacyRoom": "math/string-to-integer",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func convertStringToInteger(s string) int {\n\ti, n := 0, len(s)\n\tfor i < n && s[i] == ' ' {\n\t\ti++\n\t}\n\tif i == n {\n\t\treturn 0\n\t}\n\tsign := 1\n\tif s[i] == '-' {\n\t\tsign = -1\n\t\ti++\n\t} else if s[i] == '+' {\n\t\ti++\n\t}\n\tconst maxInt = 1<<31 - 1\n\tconst minInt = -1 << 31\n\tresult := 0\n\tfor i < n && s[i] >= '0' && s[i] <= '9' {\n\t\tdigit := int(s[i] - '0')\n\t\tif result > (maxInt-digit)/10 {\n\t\t\tif sign == 1 {\n\t\t\t\treturn maxInt\n\t\t\t}\n\t\t\treturn minInt\n\t\t}\n\t\tresult = result*10 + digit\n\t\ti++\n\t}\n\treturn sign * result\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def convert_string_to_integer(s: str) -> int:\n    i, n = 0, len(s)\n    while i < n and s[i] == \" \":\n        i += 1\n    if i == n:\n        return 0\n    sign = 1\n    if s[i] == \"-\":\n        sign = -1\n        i += 1\n    elif s[i] == \"+\":\n        i += 1\n    max_int = (1 << 31) - 1\n    min_int = -(1 << 31)\n    result = 0\n    while i < n and \"0\" <= s[i] <= \"9\":\n        digit = ord(s[i]) - ord(\"0\")\n        if result > (max_int - digit) // 10:\n            return max_int if sign == 1 else min_int\n        result = result * 10 + digit\n        i += 1\n    return sign * result"
+  }
+ },
+ {
+  "id": "prep-math-count-set-bits-in-number",
+  "title": "Count set bits in number",
+  "difficulty": "Easy",
+  "course": "Math",
+  "topic": "Math",
+  "tags": [
+   "math"
+  ],
+  "pattern": "Brian Kernighan bit count",
+  "summary": "n & (n-1) drops the lowest 1 each iteration",
+  "brief": {
+   "statements": [
+    "Given an integer n, return the number of 1 bits in its binary representation; a negative n is counted in its 64-bit two's-complement form (so -1 has 64).",
+    "n & (n-1) drops the lowest 1 each iteration."
+   ],
+   "recipe": "count=0; while n!=0 { n&=n-1; count++ }",
+   "equation": null
+  },
+  "timeComplexity": "O(bits set)",
+  "spaceComplexity": "O(1)",
+  "echoes": [],
+  "similar": [
+   "prep-math-is-odd-number",
+   "prep-math-fibonacci-number",
+   "prep-math-factorial-number",
+   "prep-math-convert-string-to-integer"
+  ],
+  "legacyRoom": "math/count-set-bits",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func countSetBitsInNumber(n int) int {\n\tcount := 0\n\tfor n != 0 {\n\t\tn &= n - 1\n\t\tcount++\n\t}\n\treturn count\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "MASK64 = 0xFFFFFFFFFFFFFFFF\n\ndef count_set_bits_in_number(n: int) -> int:\n    # A negative n counts its 64-bit two's-complement bits (-1 -> 64).\n    # Python ints are unbounded, so mask first or -1 never reaches 0.\n    n &= MASK64\n    count = 0\n    while n != 0:\n        n &= n - 1\n        count += 1\n    return count"
+  }
+ },
+ {
+  "id": "prep-math-factorial-number",
+  "title": "Factorial number",
+  "difficulty": "Easy",
+  "course": "Math",
+  "topic": "Math",
+  "tags": [
+   "math"
+  ],
+  "pattern": "Iterative factorial",
+  "summary": "Multiply 1..n into an accumulator",
+  "brief": {
+   "statements": [
+    "Given an integer n ≤ 20, return n!, the product of the integers 1 through n (with 0! = 1), or 0 when n is negative.",
+    "Multiply 1..n into an accumulator."
+   ],
+   "recipe": "result=1; for i=2..n result*=i",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "echoes": [],
+  "similar": [
+   "prep-math-fibonacci-number",
+   "prep-math-count-set-bits-in-number",
+   "prep-math-find-missing-number",
+   "prep-math-convert-string-to-integer"
+  ],
+  "legacyRoom": "math/factorial-number",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func factorialNumber(n int) int {\n\tif n < 0 {\n\t\treturn 0\n\t}\n\tresult := 1\n\tfor i := 2; i <= n; i++ {\n\t\tresult *= i\n\t}\n\treturn result\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def factorial_number(n):\n    MASK = (1 << 64) - 1\n    if n < 0:\n        return 0\n    result = 1\n    for i in range(2, n + 1):\n        result *= i\n        result &= MASK\n        if result >= (1 << 63):\n            result -= (1 << 64)\n    return result"
+  }
+ },
+ {
+  "id": "prep-math-fibonacci-number",
+  "title": "Fibonacci number",
+  "difficulty": "Easy",
+  "course": "Math",
+  "topic": "Math",
+  "tags": [
+   "math"
+  ],
+  "pattern": "Fibonacci iterative",
+  "summary": "Slide the pair (a,b) -> (b, a+b)",
+  "brief": {
+   "statements": [
+    "Given an integer n with 0 ≤ n ≤ 92, return the Fibonacci number F(n), where F(0) = 0, F(1) = 1 and F(n) = F(n−1) + F(n−2).",
+    "Slide the pair (a,b) -> (b, a+b)."
+   ],
+   "recipe": "prev,cur=0,1; cur=prev+cur; n<=1 return n",
+   "equation": "cur = prev + cur"
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "memo-hit"
+  ],
+  "similar": [
+   "prep-math-factorial-number",
+   "prep-math-find-single-number",
+   "prep-math-count-set-bits-in-number",
+   "prep-math-find-missing-number",
+   "imp-58-climbing-stairs"
+  ],
+  "legacyRoom": "math/fibonacci-number",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func fibonacciNumber(n int) int {\n\tif n <= 1 {\n\t\treturn n\n\t}\n\tprev, cur := 0, 1\n\tfor i := 2; i <= n; i++ {\n\t\tprev, cur = cur, prev+cur\n\t}\n\treturn cur\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def fibonacci_number(n: int) -> int:\n    if n <= 1:\n        return n\n    prev, cur = 0, 1\n    for _ in range(2, n + 1):\n        prev, cur = cur, prev + cur\n    return cur"
+  }
+ },
+ {
+  "id": "prep-math-find-missing-number",
+  "title": "Find missing number",
+  "difficulty": "Easy",
+  "course": "Math",
+  "topic": "Math",
+  "tags": [
+   "math"
+  ],
+  "pattern": "Gauss sum XOR trick",
+  "summary": "XOR all indices and values with n; everything cancels but the gap",
+  "brief": {
+   "statements": [
+    "Given an array nums of n distinct integers taken from the range 0..n, return the one number in that range that does not appear in nums.",
+    "XOR all indices and values with n; everything cancels but the gap."
+   ],
+   "recipe": "xorAll=n; xorAll ^= i ^ v for each",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "xor-fold"
+  ],
+  "similar": [
+   "prep-math-find-single-number",
+   "prep-math-random-number-not-in-array",
+   "prep-math-random-number",
+   "prep-math-factorial-number",
+   "prep-math-fibonacci-number"
+  ],
+  "legacyRoom": "math/missing-number",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func findMissingNumber(nums []int) int {\n\tn := len(nums)\n\txorAll := n\n\tfor i, v := range nums {\n\t\txorAll ^= i ^ v\n\t}\n\treturn xorAll\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\ndef find_missing_number(nums: List[int]) -> int:\n    n = len(nums)\n    xor_all = n\n    for i, v in enumerate(nums):\n        xor_all ^= i ^ v\n    return xor_all\n"
+  }
+ }
+]

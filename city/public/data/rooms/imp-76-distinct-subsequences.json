@@ -1,0 +1,77 @@
+{
+  "id": "imp-76-distinct-subsequences",
+  "setting": "compositor-bench",
+  "kit": "big-head",
+  "settingLine": "Bindery bench: two parallel tile rails, one long and one short, under a rack of jar shelves; brick walls.",
+  "anchor": {
+    "owner": null,
+    "beacon": "big-head",
+    "performer": "dex",
+    "action": "Bottom-up body — face/head and chest about 50% canonical scale, waist-to-sole lower body exactly three times waist-to-crown upper part and visibly dominant; pointing with both hands between the source and target rails at the three source b positions.",
+    "face": "Calm upward build: brows level, mouth closed, gaze on the next state; weight grounded through one foot at the base or earlier state."
+  },
+  "support": [
+    {
+      "owner": "buffer",
+      "beacon": null,
+      "performer": null,
+      "doing": "steadying the upper source rail with letters R A B B B I T",
+      "face": "Unbothered serenity — half-lidded eyes, tiny smile, deliberate hands, the tile held perfectly level"
+    },
+    {
+      "owner": "buffer",
+      "beacon": null,
+      "performer": null,
+      "doing": "steadying the lower target rail with letters R A B B I T",
+      "face": "Unbothered serenity — half-lidded eyes, tiny smile, deliberate hands, head level, weight even"
+    }
+  ],
+  "cast": [
+    "dex"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "The source rail reads r a b b b i t and the target rail reads r a b b i t; choosing two of the three source b tiles gives exactly 3 distinct subsequences.",
+  "modifiers": [],
+  "props": [],
+  "turn": "Skip it, or use it.",
+  "oddity": "Three source b tiles glow while golden choices branch toward the two target b slots beneath them.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "medium",
+    "light": "Even cool workshop wash from the door side; paper dust in the air; steady flat light on both rails.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(m*n)"
+  },
+  "trap": "Generate every subsequence of the source and compare each to the target — exponential for a two-term table.",
+  "probe": {
+    "room": "the bindery bench with a long rail and a short rail under jar shelves",
+    "who": "the bottom-up performer with a 50%-scale face/chest over a visibly dominant 3:1 waist-down body; a big-headed wizard boy between the rails, two tortoises holding up matching tiles",
+    "impossible": "three source b tiles glowing and branching toward two target b slots",
+    "means": "carry the count down from the row above, and add the diagonal when the two tiles match"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-visual-cue",
+      "sourcePath": "art/rooms/problems/compositor-bench/big-head/imp-76-distinct-subsequences/variants/room-visual-cue-example-fixed.png",
+      "sha256": "3c3d0ae4555f3050969196f3bc4e302a56c57cf3db639f741af3c2fb16a89965",
+      "bytes": 2426373,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/dynamic-programming/distinct-subsequences/visual-cue.eecca7a96626.webp",
+      "optimizedSha256": "eecca7a96626123e31a5a6d09f7ec4faa67cf435a9cb07b93388da1a8c2317b6"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-alternate-visual-cue-v2-6",
+      "sourcePath": "art/rooms/problems/compositor-bench/big-head/imp-76-distinct-subsequences/variants/room-visual-cue-v2.6.png",
+      "sha256": "a65ee34ad46f10d2be1a2b10b848dcde06e82e5df1c8ede1502bb7356580f3fd",
+      "bytes": 2290324,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/dynamic-programming/distinct-subsequences/alternate/visual-cue-v2.6.90a8652e3fe9.webp",
+      "optimizedSha256": "90a8652e3fe91767f74155b2179fd5d683f5e26dcb2eed5abc249c2ef8e230d7"
+    }
+  ]
+}

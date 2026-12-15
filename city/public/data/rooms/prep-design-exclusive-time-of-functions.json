@@ -1,0 +1,53 @@
+{
+  "id": "prep-design-exclusive-time-of-functions",
+  "setting": "workshop-bench",
+  "kit": "open-machine",
+  "settingLine": "A deep, walkable design workshop holds a tick track beside a nested call-stack tray inside one open bench machine.",
+  "anchor": {
+    "owner": null,
+    "beacon": "open-machine",
+    "performer": "link",
+    "action": "Link, with goggles on his hair, green jacket, and chains clipped to his belt, works fixed controls inside the open machine without holding chains.",
+    "face": "Link watches the inclusive end tick before releasing the stack.",
+    "face_note": null
+  },
+  "support": [],
+  "cast": [
+    "link"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "staged input: {   \"n\": 2,   \"logs\": [\"0:start:0\", \"1:start:2\", \"1:end:5\", \"0:end:6\"] }; output: [3, 4].",
+  "modifiers": [],
+  "props": [],
+  "turn": "Stack pop returns paused function",
+  "oddity": "A compact call-stack tray places 1 over paused 0. Link's release control pops 1 so 0 resumes at tick 6. Output cups show 0 → 3 and 1 → 4 as individual numerals.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "medium",
+    "light": "One task lamp lights the actor and changing miniature state across a deep, walkable workshop.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(logs)"
+  },
+  "trap": "Charge each function the whole span between its own start and end — the nested child's time double-counted.",
+  "probe": {
+    "room": "the deep design workshop with its tick track beside a nested call-stack tray",
+    "who": "Link, with goggles on his hair, green jacket, and chains clipped to his belt, works fixed controls inside the open machine without holding chains.",
+    "impossible": "A compact call-stack tray places 1 over paused 0. Link's release control pops 1 so 0 resumes at tick 6. Output cups show 0 → 3 and 1 → 4 as individual numerals.",
+    "means": "keep a stack of function ids and the previous timestamp; on start, charge the elapsed span to the stack top then push; on end, charge the span plus one to the popped id"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-visual-cue",
+      "sourcePath": "art/rooms/problems/workshop-bench/open-machine/prep-design-exclusive-time-of-functions/variants/room-grammar-v2-15-review.png",
+      "sha256": "4eb10a357571cd65326bcb32e3b1ea587129c2245ef493d812fdab4149f6f490",
+      "bytes": 2490583,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/design/exclusive-time-of-functions/visual-cue.a402ded0ff52.webp",
+      "optimizedSha256": "a402ded0ff5259884a4c9313f129dd13a64f71bc521b9233a5c3b3fed806bdf8"
+    }
+  ]
+}

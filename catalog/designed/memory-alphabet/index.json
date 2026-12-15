@@ -1,0 +1,374 @@
+{
+  "schemaVersion": 1,
+  "templateId": "classic",
+  "visualStandard": "d-drum",
+  "visualStandardSha256": "ca6ad1eb43ef6d485dd88c13aad01666e5d9487815c7232a7e05855d93e9ddc6",
+  "imageContract": {
+    "width": 1376,
+    "height": 768,
+    "format": "png",
+    "colorModel": "RGB"
+  },
+  "scenes": [
+    {
+      "id": "n0-ring",
+      "letter": "0",
+      "object": "Ring",
+      "character": "bruno",
+      "address": "Entrance hall · Doorway",
+      "interaction": "Bruno spins a body-sized ring so violently that it lifts him sideways and scrapes a circular trail.",
+      "image": "n0-ring/room.png",
+      "prompt": "n0-ring/prompt.md"
+    },
+    {
+      "id": "n1-candle",
+      "letter": "1",
+      "object": "Candle",
+      "character": "tya",
+      "address": "Entrance hall · Left shelf",
+      "interaction": "Tya's full-force breath bends the giant candle flame, sprays wax, and slides her backward.",
+      "image": "n1-candle/room.png",
+      "prompt": "n1-candle/prompt.md"
+    },
+    {
+      "id": "n2-tya-twins",
+      "letter": "2",
+      "object": "Twin Tya sisters",
+      "character": "leo",
+      "address": "Entrance hall · Back window",
+      "interaction": "Leo braces between two Tyas pulling a taut ribbon until the stuck window bursts open and throws all three back.",
+      "image": "n2-tya-twins/room.png",
+      "prompt": "n2-tya-twins/prompt.md"
+    },
+    {
+      "id": "n3-heart",
+      "letter": "3",
+      "object": "Heart",
+      "character": "bruno",
+      "address": "Entrance hall · Coat stand",
+      "interaction": "Bruno smashes a giant ceramic heart, bending its stand and launching a small golden spare heart.",
+      "image": "n3-heart/room.png",
+      "prompt": "n3-heart/prompt.md"
+    },
+    {
+      "id": "n4-door",
+      "letter": "4",
+      "object": "Door",
+      "character": "bruno",
+      "address": "Entrance hall · Center table",
+      "interaction": "Bruno yanks open a stiff door rising through the center table and releases a gust that strips the table.",
+      "image": "n4-door/room.png",
+      "prompt": "n4-door/prompt.md"
+    },
+    {
+      "id": "n5-hand",
+      "letter": "5",
+      "object": "Hand",
+      "character": "link",
+      "address": "Entrance hall · Front rug",
+      "interaction": "Link high-fives a spring-loaded giant hand and the aligned impact launches him backward.",
+      "image": "n5-hand/room.png",
+      "prompt": "n5-hand/prompt.md"
+    },
+    {
+      "id": "n6-snail",
+      "letter": "6",
+      "object": "Snail",
+      "character": "leo",
+      "address": "Kitchen · Doorway",
+      "interaction": "Leo tickles a giant snail into a rolling recoil and clings to its shell while skidding through slime.",
+      "image": "n6-snail/room.png",
+      "prompt": "n6-snail/prompt.md"
+    },
+    {
+      "id": "n7-axe",
+      "letter": "7",
+      "object": "Axe",
+      "character": "tya",
+      "address": "Kitchen · Left shelf",
+      "interaction": "Tya embeds an oversized axe in a log and the split kicks both halves and stacked kindling apart.",
+      "image": "n7-axe/room.png",
+      "prompt": "n7-axe/prompt.md"
+    },
+    {
+      "id": "n8-hourglass",
+      "letter": "8",
+      "object": "Hourglass",
+      "character": "leo",
+      "address": "Kitchen · Back window",
+      "interaction": "Leo cranks a human-sized hourglass through its balance point and the sand surge throws him backward.",
+      "image": "n8-hourglass/room.png",
+      "prompt": "n8-hourglass/prompt.md"
+    },
+    {
+      "id": "n9-umbrella",
+      "letter": "9",
+      "object": "Umbrella",
+      "character": "tya",
+      "address": "Kitchen · Kitchen counter",
+      "interaction": "Tya snaps a giant umbrella open indoors, sweeping the counter and lifting herself by its handle.",
+      "image": "n9-umbrella/room.png",
+      "prompt": "n9-umbrella/prompt.md"
+    },
+    {
+      "id": "a-anchor",
+      "letter": "A",
+      "object": "Anchor",
+      "character": "link",
+      "address": "Kitchen · Center table",
+      "interaction": "Link hauls a snagged anchor through the table, splitting the wood and launching dishes.",
+      "image": "a-anchor/room.png",
+      "prompt": "a-anchor/prompt.md"
+    },
+    {
+      "id": "b-bell",
+      "letter": "B",
+      "object": "Bell",
+      "character": "leo",
+      "address": "Kitchen · Front rug",
+      "interaction": "Leo swings from a giant bell rope as its clapper blasts the hanging pans.",
+      "image": "b-bell/room.png",
+      "prompt": "b-bell/prompt.md"
+    },
+    {
+      "id": "c-cat",
+      "letter": "C",
+      "object": "Cat",
+      "character": "tya",
+      "address": "Living room · Doorway",
+      "interaction": "A giant cat charges after a toy and drags Tya across the doorway rug.",
+      "image": "c-cat/room.png",
+      "prompt": "c-cat/prompt.md"
+    },
+    {
+      "id": "d-drum",
+      "letter": "D",
+      "object": "Drum",
+      "character": "ness",
+      "address": "Living room · Left shelf",
+      "interaction": "Ness strikes a real drum kit so hard that one head splits and the kit recoils.",
+      "image": "d-drum/room.png",
+      "prompt": "d-drum/prompt.md"
+    },
+    {
+      "id": "e-egg",
+      "letter": "E",
+      "object": "Egg",
+      "character": "leo",
+      "address": "Living room · Back window",
+      "interaction": "Leo cracks a giant egg and a yolk wave knocks him into the curtain.",
+      "image": "e-egg/room.png",
+      "prompt": "e-egg/prompt.md"
+    },
+    {
+      "id": "f-feather",
+      "letter": "F",
+      "object": "Feather",
+      "character": "link",
+      "address": "Living room · Fireplace",
+      "interaction": "Link fans the fireplace with a huge feather and recoils from the resulting fireball.",
+      "image": "f-feather/room.png",
+      "prompt": "f-feather/prompt.md"
+    },
+    {
+      "id": "g-guitar",
+      "letter": "G",
+      "object": "Guitar",
+      "character": "bruno",
+      "address": "Living room · Center table",
+      "interaction": "Bruno throws a crushing chord and the snapped guitar string whips into his beard.",
+      "image": "g-guitar/room.png",
+      "prompt": "g-guitar/prompt.md"
+    },
+    {
+      "id": "h-hammer",
+      "letter": "H",
+      "object": "Hammer",
+      "character": "bruno",
+      "address": "Living room · Front rug",
+      "interaction": "Bruno drives a giant hammer into a floorboard, tenting the rug and lifting the sofa.",
+      "image": "h-hammer/room.png",
+      "prompt": "h-hammer/prompt.md"
+    },
+    {
+      "id": "i-ice-cream",
+      "letter": "I",
+      "object": "Ice cream",
+      "character": "tya",
+      "address": "Study · Doorway",
+      "interaction": "Tya catches a toppling human-sized cone and is buried by its soft-serve avalanche.",
+      "image": "i-ice-cream/room.png",
+      "prompt": "i-ice-cream/prompt.md"
+    },
+    {
+      "id": "j-jar",
+      "letter": "J",
+      "object": "Jar",
+      "character": "buffer",
+      "address": "Study · Left shelf",
+      "interaction": "Buffer shoulder-checks a giant jar and its marble landslide curls around his shell.",
+      "image": "j-jar/room.png",
+      "prompt": "j-jar/prompt.md"
+    },
+    {
+      "id": "k-key",
+      "letter": "K",
+      "object": "Key",
+      "character": "buffer",
+      "address": "Study · Back window",
+      "interaction": "Buffer turns an enormous window key with his whole body and the opening shutters unleash a gale.",
+      "image": "k-key/room.png",
+      "prompt": "k-key/prompt.md"
+    },
+    {
+      "id": "l-leaf",
+      "letter": "L",
+      "object": "Leaf",
+      "character": "buffer",
+      "address": "Study · Writing desk",
+      "interaction": "Buffer cranks a huge leaf through a press until its veins burst pigment across the desk.",
+      "image": "l-leaf/room.png",
+      "prompt": "l-leaf/prompt.md"
+    },
+    {
+      "id": "m-moon",
+      "letter": "M",
+      "object": "Moon lamp",
+      "character": "tya",
+      "address": "Study · Center table",
+      "interaction": "Tya jumps on the moon lamp switch and its spring-loaded crescent launches her above the table.",
+      "image": "m-moon/room.png",
+      "prompt": "m-moon/prompt.md"
+    },
+    {
+      "id": "n-nut",
+      "letter": "N",
+      "object": "Nut",
+      "character": "leo",
+      "address": "Study · Front rug",
+      "interaction": "Leo cracks a giant walnut and the freed kernel springs into his glasses.",
+      "image": "n-nut/room.png",
+      "prompt": "n-nut/prompt.md"
+    },
+    {
+      "id": "o-octopus",
+      "letter": "O",
+      "object": "Octopus",
+      "character": "leo",
+      "address": "Bedroom · Doorway",
+      "interaction": "Leo drags an octopus while its arms suction to the frame and one steals his glasses.",
+      "image": "o-octopus/room.png",
+      "prompt": "o-octopus/prompt.md"
+    },
+    {
+      "id": "p-piano",
+      "letter": "P",
+      "object": "Piano",
+      "character": "leo",
+      "address": "Bedroom · Left shelf",
+      "interaction": "Leo pounds a thunderous chord that throws open the piano lid and launches its keys and hammers.",
+      "image": "p-piano/room.png",
+      "prompt": "p-piano/prompt.md"
+    },
+    {
+      "id": "q-quill",
+      "letter": "Q",
+      "object": "Quill",
+      "character": "buffer",
+      "address": "Bedroom · Back window",
+      "interaction": "A gust catches Buffer's enormous quill and drags him across parchment in one sweeping ink arc.",
+      "image": "q-quill/room.png",
+      "prompt": "q-quill/prompt.md"
+    },
+    {
+      "id": "r-rocket",
+      "letter": "R",
+      "object": "Rocket",
+      "character": "tya",
+      "address": "Bedroom · Bed",
+      "interaction": "Rocket ignition drags Tya through the blankets and tears through the bed canopy.",
+      "image": "r-rocket/room.png",
+      "prompt": "r-rocket/prompt.md"
+    },
+    {
+      "id": "s-sword",
+      "letter": "S",
+      "object": "Sword",
+      "character": "leo",
+      "address": "Bedroom · Center table",
+      "interaction": "Leo cleaves a thick block and embeds the oversized sword into the table as the halves slide apart.",
+      "image": "s-sword/room.png",
+      "prompt": "s-sword/prompt.md"
+    },
+    {
+      "id": "t-trophy",
+      "letter": "T",
+      "object": "Trophy",
+      "character": "tya",
+      "address": "Bedroom · Front rug",
+      "interaction": "Tya pries open a giant trophy and spring-loaded medals and confetti lift her from the rug.",
+      "image": "t-trophy/room.png",
+      "prompt": "t-trophy/prompt.md"
+    },
+    {
+      "id": "u-ufo",
+      "letter": "U",
+      "object": "UFO toy",
+      "character": "tya",
+      "address": "Attic · Doorway",
+      "interaction": "Tya slams the UFO button and clings to the frame as its tractor beam lifts the attic around her.",
+      "image": "u-ufo/room.png",
+      "prompt": "u-ufo/prompt.md"
+    },
+    {
+      "id": "v-volcano",
+      "letter": "V",
+      "object": "Volcano",
+      "character": "bruno",
+      "address": "Attic · Left shelf",
+      "interaction": "Bruno seals the erupting crater until pressure blasts the cap upward and covers his beard in foam.",
+      "image": "v-volcano/room.png",
+      "prompt": "v-volcano/prompt.md"
+    },
+    {
+      "id": "w-whale",
+      "letter": "W",
+      "object": "Whale",
+      "character": "leo",
+      "address": "Attic · Back window",
+      "interaction": "Leo pushes a whale back through the window while its blowhole drenches the rafters and his glasses.",
+      "image": "w-whale/room.png",
+      "prompt": "w-whale/prompt.md"
+    },
+    {
+      "id": "x-xylophone",
+      "letter": "X",
+      "object": "Xylophone",
+      "character": "ness",
+      "address": "Attic · Old trunk",
+      "interaction": "Ness strikes a xylophone bar that seesaws open the old trunk and launches its contents.",
+      "image": "x-xylophone/room.png",
+      "prompt": "x-xylophone/prompt.md"
+    },
+    {
+      "id": "y-yoyo",
+      "letter": "Y",
+      "object": "Yo-yo",
+      "character": "ness",
+      "address": "Attic · Center table",
+      "interaction": "Ness's body-sized yo-yo wraps the table leg and recoils, dragging the table as she slides back.",
+      "image": "y-yoyo/room.png",
+      "prompt": "y-yoyo/prompt.md"
+    },
+    {
+      "id": "z-zap",
+      "letter": "Z",
+      "object": "Zigzag bridge",
+      "character": "link",
+      "address": "Attic · Front rug",
+      "interaction": "Link stomps the hinged zigzag bridge and hangs from its rail as it accordion-folds beneath him.",
+      "image": "z-zap/room.png",
+      "prompt": "z-zap/prompt.md"
+    }
+  ]
+}

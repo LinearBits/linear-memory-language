@@ -1,0 +1,4070 @@
+{
+  "schemaVersion": 1,
+  "rooms": [
+    {
+      "itemId": "prep-arrays-two-sum",
+      "roomId": "problem-alternate-book",
+      "sourceImagePath": "problems/key-cabinet/magnifying-glass/prep-arrays-two-sum/variants/room-book.png"
+    },
+    {
+      "itemId": "two-sum-sorted",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/long-arms/two-sum-sorted/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "two-sum-sorted",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/long-arms/two-sum-sorted/room.png"
+    },
+    {
+      "itemId": "two-sum-sorted",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/pantry-run/long-arms/two-sum-sorted/variants/room-extended.png"
+    },
+    {
+      "itemId": "two-sum-sorted",
+      "roomId": "problem-alternate-visual-cue-draft",
+      "sourceImagePath": "problems/pantry-run/long-arms/two-sum-sorted/variants/room-visual-cue-draft.png"
+    },
+    {
+      "itemId": "two-sum-sorted",
+      "roomId": "problem-alternate-visual-cue-edit-2",
+      "sourceImagePath": "problems/pantry-run/long-arms/two-sum-sorted/variants/room-visual-cue-edit-2.png"
+    },
+    {
+      "itemId": "two-sum-sorted",
+      "roomId": "problem-alternate-visual-cue-edit-3",
+      "sourceImagePath": "problems/pantry-run/long-arms/two-sum-sorted/variants/room-visual-cue-edit-3.png"
+    },
+    {
+      "itemId": "max-subarray-sum-k",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/sliding-window/max-subarray-sum-k/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "max-subarray-sum-k",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/sliding-window/max-subarray-sum-k/room.png"
+    },
+    {
+      "itemId": "max-subarray-sum-k",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/pantry-run/sliding-window/max-subarray-sum-k/variants/room-extended.png"
+    },
+    {
+      "itemId": "max-subarray-sum-k",
+      "roomId": "problem-alternate-visual-cue-draft",
+      "sourceImagePath": "problems/pantry-run/sliding-window/max-subarray-sum-k/variants/room-visual-cue-draft.png"
+    },
+    {
+      "itemId": "max-subarray-sum-k",
+      "roomId": "problem-alternate-visual-cue-edit-1",
+      "sourceImagePath": "problems/pantry-run/sliding-window/max-subarray-sum-k/variants/room-visual-cue-edit-1.png"
+    },
+    {
+      "itemId": "max-subarray-sum-k",
+      "roomId": "problem-alternate-visual-cue-edit-3",
+      "sourceImagePath": "problems/pantry-run/sliding-window/max-subarray-sum-k/variants/room-visual-cue-edit-3.png"
+    },
+    {
+      "itemId": "max-subarray-sum-k",
+      "roomId": "problem-alternate-visual-cue-edit-4",
+      "sourceImagePath": "problems/pantry-run/sliding-window/max-subarray-sum-k/variants/room-visual-cue-edit-4.png"
+    },
+    {
+      "itemId": "longest-substring",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/compositor-bench/sliding-window/longest-substring/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "longest-substring",
+      "roomId": "problem",
+      "sourceImagePath": "problems/compositor-bench/sliding-window/longest-substring/room.png"
+    },
+    {
+      "itemId": "longest-substring",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/compositor-bench/sliding-window/longest-substring/variants/room-extended.png"
+    },
+    {
+      "itemId": "longest-substring",
+      "roomId": "problem-alternate-visual-cue-edit-1",
+      "sourceImagePath": "problems/compositor-bench/sliding-window/longest-substring/variants/room-visual-cue-edit-1.png"
+    },
+    {
+      "itemId": "bubble-sort",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/height-lineup/bubble-sort/variants/room-visual-cue-example-fixed.png"
+    },
+    {
+      "itemId": "bubble-sort",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/height-lineup/bubble-sort/room.png"
+    },
+    {
+      "itemId": "bubble-sort",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/pantry-run/height-lineup/bubble-sort/variants/room-extended.png"
+    },
+    {
+      "itemId": "bubble-sort",
+      "roomId": "problem-alternate-visual-cue",
+      "sourceImagePath": "problems/pantry-run/height-lineup/bubble-sort/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "selection-sort",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/height-lineup/selection-sort/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "selection-sort",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/height-lineup/selection-sort/room.png"
+    },
+    {
+      "itemId": "insertion-sort",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/height-lineup/insertion-sort/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "insertion-sort",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/height-lineup/insertion-sort/room.png"
+    },
+    {
+      "itemId": "merge-sort",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/minions/merge-sort/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "merge-sort",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/minions/merge-sort/room.png"
+    },
+    {
+      "itemId": "quick-sort",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/minions/quick-sort/room.png"
+    },
+    {
+      "itemId": "quick-sort",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/pantry-run/minions/quick-sort/variants/room-extended.png"
+    },
+    {
+      "itemId": "quick-sort",
+      "roomId": "problem-alternate-visual-cue-v2-6",
+      "sourceImagePath": "problems/pantry-run/minions/quick-sort/variants/room-visual-cue-v2.6.png"
+    },
+    {
+      "itemId": "quick-sort",
+      "roomId": "problem-alternate-visual-cue",
+      "sourceImagePath": "problems/pantry-run/minions/quick-sort/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "heap-sort",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/trophy-shelf/shelf-rank/heap-sort/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "heap-sort",
+      "roomId": "problem",
+      "sourceImagePath": "problems/trophy-shelf/shelf-rank/heap-sort/room.png"
+    },
+    {
+      "itemId": "prep-arrays-find-duplicate-and-missing",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/byte-switches/prep-arrays-find-duplicate-and-missing/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-arrays-find-duplicate-and-missing",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/byte-switches/prep-arrays-find-duplicate-and-missing/room.png"
+    },
+    {
+      "itemId": "prep-arrays-find-duplicate-and-missing",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/pantry-run/byte-switches/prep-arrays-find-duplicate-and-missing/variants/room-extended.png"
+    },
+    {
+      "itemId": "prep-arrays-find-duplicate-and-missing",
+      "roomId": "problem-alternate-visual-cue-edit-1",
+      "sourceImagePath": "problems/pantry-run/byte-switches/prep-arrays-find-duplicate-and-missing/variants/room-visual-cue-edit-1.png"
+    },
+    {
+      "itemId": "prep-arrays-find-duplicate-number",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/two-walkers/prep-arrays-find-duplicate-number/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-arrays-find-duplicate-number",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/two-walkers/prep-arrays-find-duplicate-number/room.png"
+    },
+    {
+      "itemId": "prep-arrays-find-intersection-of-two-sorted",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/two-windows/prep-arrays-find-intersection-of-two-sorted/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-arrays-find-intersection-of-two-sorted",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/two-windows/prep-arrays-find-intersection-of-two-sorted/room.png"
+    },
+    {
+      "itemId": "prep-arrays-find-majority-element",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/magnifying-glass/prep-arrays-find-majority-element/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-arrays-find-majority-element",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/magnifying-glass/prep-arrays-find-majority-element/room.png"
+    },
+    {
+      "itemId": "prep-arrays-find-majority-element",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/pantry-run/magnifying-glass/prep-arrays-find-majority-element/variants/room-extended.png"
+    },
+    {
+      "itemId": "prep-arrays-find-majority-element",
+      "roomId": "problem-alternate-visual-cue-draft",
+      "sourceImagePath": "problems/pantry-run/magnifying-glass/prep-arrays-find-majority-element/variants/room-visual-cue-draft.png"
+    },
+    {
+      "itemId": "prep-arrays-find-majority-element",
+      "roomId": "problem-alternate-visual-cue-edit-1",
+      "sourceImagePath": "problems/pantry-run/magnifying-glass/prep-arrays-find-majority-element/variants/room-visual-cue-edit-1.png"
+    },
+    {
+      "itemId": "prep-arrays-jump-game",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/greedy-grab/prep-arrays-jump-game/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-arrays-jump-game",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/greedy-grab/prep-arrays-jump-game/room.png"
+    },
+    {
+      "itemId": "prep-arrays-jump-game",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/pantry-run/greedy-grab/prep-arrays-jump-game/variants/room-extended.png"
+    },
+    {
+      "itemId": "prep-arrays-max-product-of-subarray",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/rolled-sheet/prep-arrays-max-product-of-subarray/variants/room-visual-cue-example-fixed.png"
+    },
+    {
+      "itemId": "prep-arrays-max-product-of-subarray",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/rolled-sheet/prep-arrays-max-product-of-subarray/room.png"
+    },
+    {
+      "itemId": "prep-arrays-max-product-of-subarray",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/pantry-run/rolled-sheet/prep-arrays-max-product-of-subarray/variants/room-extended.png"
+    },
+    {
+      "itemId": "prep-arrays-max-product-of-subarray",
+      "roomId": "problem-alternate-visual-cue-v2-6",
+      "sourceImagePath": "problems/pantry-run/rolled-sheet/prep-arrays-max-product-of-subarray/variants/room-visual-cue-v2.6.png"
+    },
+    {
+      "itemId": "prep-arrays-max-profit-selling-stocks",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/rolled-sheet/prep-arrays-max-profit-selling-stocks/variants/room-visual-cue-example-fixed.png"
+    },
+    {
+      "itemId": "prep-arrays-max-profit-selling-stocks",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/rolled-sheet/prep-arrays-max-profit-selling-stocks/room.png"
+    },
+    {
+      "itemId": "prep-arrays-max-profit-selling-stocks",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/pantry-run/rolled-sheet/prep-arrays-max-profit-selling-stocks/variants/room-extended.png"
+    },
+    {
+      "itemId": "prep-arrays-max-profit-selling-stocks",
+      "roomId": "problem-alternate-visual-cue-v2-6",
+      "sourceImagePath": "problems/pantry-run/rolled-sheet/prep-arrays-max-profit-selling-stocks/variants/room-visual-cue-v2.6.png"
+    },
+    {
+      "itemId": "prep-arrays-max-rectangle-in-histogram",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/taller-arrival/prep-arrays-max-rectangle-in-histogram/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-arrays-max-rectangle-in-histogram",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/taller-arrival/prep-arrays-max-rectangle-in-histogram/room.png"
+    },
+    {
+      "itemId": "prep-arrays-max-sum-of-subarray-size-k",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/sliding-window/prep-arrays-max-sum-of-subarray-size-k/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-arrays-max-sum-of-subarray-size-k",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/sliding-window/prep-arrays-max-sum-of-subarray-size-k/room.png"
+    },
+    {
+      "itemId": "prep-arrays-max-sum-of-subarray-size-k",
+      "roomId": "problem-alternate-visual-cue-draft",
+      "sourceImagePath": "problems/pantry-run/sliding-window/prep-arrays-max-sum-of-subarray-size-k/variants/room-visual-cue-draft.png"
+    },
+    {
+      "itemId": "prep-arrays-max-sum-of-subarray-size-k",
+      "roomId": "problem-alternate-visual-cue-edit-1",
+      "sourceImagePath": "problems/pantry-run/sliding-window/prep-arrays-max-sum-of-subarray-size-k/variants/room-visual-cue-edit-1.png"
+    },
+    {
+      "itemId": "prep-arrays-max-sum-of-subarray-size-k",
+      "roomId": "problem-alternate-visual-cue-edit-2",
+      "sourceImagePath": "problems/pantry-run/sliding-window/prep-arrays-max-sum-of-subarray-size-k/variants/room-visual-cue-edit-2.png"
+    },
+    {
+      "itemId": "prep-arrays-max-sum-of-subarray-size-k",
+      "roomId": "problem-alternate-visual-cue-edit-3",
+      "sourceImagePath": "problems/pantry-run/sliding-window/prep-arrays-max-sum-of-subarray-size-k/variants/room-visual-cue-edit-3.png"
+    },
+    {
+      "itemId": "prep-arrays-merge-two-sorted-arrays",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/two-windows/prep-arrays-merge-two-sorted-arrays/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-arrays-merge-two-sorted-arrays",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/two-windows/prep-arrays-merge-two-sorted-arrays/room.png"
+    },
+    {
+      "itemId": "prep-arrays-merge-two-sorted-arrays",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/pantry-run/two-windows/prep-arrays-merge-two-sorted-arrays/variants/room-extended.png"
+    },
+    {
+      "itemId": "prep-arrays-move-all-zeros-to-end",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/long-arms/prep-arrays-move-all-zeros-to-end/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-arrays-move-all-zeros-to-end",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/long-arms/prep-arrays-move-all-zeros-to-end/room.png"
+    },
+    {
+      "itemId": "prep-arrays-move-all-zeros-to-end",
+      "roomId": "problem-alternate-visual-cue-draft",
+      "sourceImagePath": "problems/pantry-run/long-arms/prep-arrays-move-all-zeros-to-end/variants/room-visual-cue-draft.png"
+    },
+    {
+      "itemId": "prep-arrays-move-all-zeros-to-end",
+      "roomId": "problem-alternate-visual-cue-edit-1",
+      "sourceImagePath": "problems/pantry-run/long-arms/prep-arrays-move-all-zeros-to-end/variants/room-visual-cue-edit-1.png"
+    },
+    {
+      "itemId": "prep-arrays-next-permutation",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/long-arms/prep-arrays-next-permutation/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-arrays-next-permutation",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/long-arms/prep-arrays-next-permutation/room.png"
+    },
+    {
+      "itemId": "prep-arrays-remove-duplicates-in-place",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/long-arms/prep-arrays-remove-duplicates-in-place/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-arrays-remove-duplicates-in-place",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/long-arms/prep-arrays-remove-duplicates-in-place/room.png"
+    },
+    {
+      "itemId": "prep-arrays-remove-duplicates-in-place",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/pantry-run/long-arms/prep-arrays-remove-duplicates-in-place/variants/room-extended.png"
+    },
+    {
+      "itemId": "prep-arrays-remove-duplicates-in-place",
+      "roomId": "problem-alternate-visual-cue-edit-1",
+      "sourceImagePath": "problems/pantry-run/long-arms/prep-arrays-remove-duplicates-in-place/variants/room-visual-cue-edit-1.png"
+    },
+    {
+      "itemId": "prep-arrays-reverse-array",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/long-arms/prep-arrays-reverse-array/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-arrays-reverse-array",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/long-arms/prep-arrays-reverse-array/room.png"
+    },
+    {
+      "itemId": "prep-arrays-reverse-array",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/pantry-run/long-arms/prep-arrays-reverse-array/variants/room-extended.png"
+    },
+    {
+      "itemId": "prep-arrays-reverse-array",
+      "roomId": "problem-alternate-visual-cue-draft",
+      "sourceImagePath": "problems/pantry-run/long-arms/prep-arrays-reverse-array/variants/room-visual-cue-draft.png"
+    },
+    {
+      "itemId": "prep-arrays-reverse-array",
+      "roomId": "problem-alternate-visual-cue-edit-1",
+      "sourceImagePath": "problems/pantry-run/long-arms/prep-arrays-reverse-array/variants/room-visual-cue-edit-1.png"
+    },
+    {
+      "itemId": "prep-arrays-rotate-array",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/long-arms/prep-arrays-rotate-array/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-arrays-rotate-array",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/long-arms/prep-arrays-rotate-array/room.png"
+    },
+    {
+      "itemId": "prep-arrays-rotate-array",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/pantry-run/long-arms/prep-arrays-rotate-array/variants/room-extended.png"
+    },
+    {
+      "itemId": "prep-arrays-rotate-array",
+      "roomId": "problem-alternate-visual-cue-edit-1",
+      "sourceImagePath": "problems/pantry-run/long-arms/prep-arrays-rotate-array/variants/room-visual-cue-edit-1.png"
+    },
+    {
+      "itemId": "prep-arrays-self-exclude-product",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/two-end-vessels/prep-arrays-self-exclude-product/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-arrays-self-exclude-product",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/two-end-vessels/prep-arrays-self-exclude-product/room.png"
+    },
+    {
+      "itemId": "prep-arrays-self-exclude-product",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/pantry-run/two-end-vessels/prep-arrays-self-exclude-product/variants/room-extended.png"
+    },
+    {
+      "itemId": "prep-arrays-self-exclude-product",
+      "roomId": "problem-alternate-visual-cue-edit-1",
+      "sourceImagePath": "problems/pantry-run/two-end-vessels/prep-arrays-self-exclude-product/variants/room-visual-cue-edit-1.png"
+    },
+    {
+      "itemId": "prep-arrays-self-exclude-product",
+      "roomId": "problem-alternate-visual-cue-edit-2",
+      "sourceImagePath": "problems/pantry-run/two-end-vessels/prep-arrays-self-exclude-product/variants/room-visual-cue-edit-2.png"
+    },
+    {
+      "itemId": "prep-arrays-task-scheduler",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/key-cabinet/chalk-pair/prep-arrays-task-scheduler/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-arrays-task-scheduler",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/key-cabinet/chalk-pair/prep-arrays-task-scheduler/variants/room-extended.png"
+    },
+    {
+      "itemId": "prep-arrays-trap-most-water",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/long-arms/prep-arrays-trap-most-water/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-arrays-trap-most-water",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/long-arms/prep-arrays-trap-most-water/room.png"
+    },
+    {
+      "itemId": "prep-arrays-trap-rain-water",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/long-arms/prep-arrays-trap-rain-water/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-arrays-trap-rain-water",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/long-arms/prep-arrays-trap-rain-water/room.png"
+    },
+    {
+      "itemId": "prep-arrays-trap-rain-water",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/pantry-run/long-arms/prep-arrays-trap-rain-water/variants/room-extended.png"
+    },
+    {
+      "itemId": "n-queens",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/tiled-floor/sad-return/n-queens/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "subsets",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/badger/subsets/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-27-combinations",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/badger/imp-27-combinations/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-28-combination-of-subset-strings",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/compositor-bench/badger/imp-28-combination-of-subset-strings/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-29-combination-sum-ii",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/badger/imp-29-combination-sum-ii/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-30-decode-numbers",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/key-cabinet/badger/imp-30-decode-numbers/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-31-expression-add-operators",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/compositor-bench/badger/imp-31-expression-add-operators/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-32-generate-binary-strings",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/gear-machine/badger/imp-32-generate-binary-strings/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-33-strobogrammatic-number-ii",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/compositor-bench/badger/imp-33-strobogrammatic-number-ii/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-34-generate-parentheses",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/compositor-bench/badger/imp-34-generate-parentheses/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-36-letter-combinations-of-a-phone-number",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/badger/imp-36-letter-combinations-of-a-phone-number/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-37-maximum-length-of-a-concatenated-string-with-uni",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/badger/imp-37-maximum-length-of-a-concatenated-string-with-uni/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-38-nested-list-weight-sum",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/stairwell-landing/badger/imp-38-nested-list-weight-sum/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-39-different-ways-to-add-parentheses",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/minions/imp-39-different-ways-to-add-parentheses/variants/room-visual-cue-example-fixed.png"
+    },
+    {
+      "itemId": "imp-39-different-ways-to-add-parentheses",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/minions/imp-39-different-ways-to-add-parentheses/room.png"
+    },
+    {
+      "itemId": "imp-39-different-ways-to-add-parentheses",
+      "roomId": "problem-alternate-visual-cue",
+      "sourceImagePath": "problems/pantry-run/minions/imp-39-different-ways-to-add-parentheses/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-40-restore-ip-addresses",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/compositor-bench/sad-return/imp-40-restore-ip-addresses/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-40-restore-ip-addresses",
+      "roomId": "problem",
+      "sourceImagePath": "problems/compositor-bench/sad-return/imp-40-restore-ip-addresses/room.png"
+    },
+    {
+      "itemId": "imp-41-permutations",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/badger/imp-41-permutations/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-42-cartesian-product-of-multiple-arrays",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/key-cabinet/badger/imp-42-cartesian-product-of-multiple-arrays/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-43-permutations",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/compositor-bench/badger/imp-43-permutations/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-44-word-search",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/partition-maze/badger/imp-44-word-search/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-45-word-search-ii",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/partition-maze/badger/imp-45-word-search-ii/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "climbing-stairs",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/big-head/climbing-stairs/room.png"
+    },
+    {
+      "itemId": "climbing-stairs",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/pantry-run/big-head/climbing-stairs/variants/room-extended.png"
+    },
+    {
+      "itemId": "climbing-stairs",
+      "roomId": "problem-alternate-visual-cue",
+      "sourceImagePath": "problems/pantry-run/big-head/climbing-stairs/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "edit-distance",
+      "roomId": "problem",
+      "sourceImagePath": "problems/tiled-floor/big-head/edit-distance/room.png"
+    },
+    {
+      "itemId": "edit-distance",
+      "roomId": "problem-alternate-visual-cue",
+      "sourceImagePath": "problems/tiled-floor/big-head/edit-distance/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-57-check-if-an-original-string-exists-given-two-enc",
+      "roomId": "problem",
+      "sourceImagePath": "problems/compositor-bench/big-head/imp-57-check-if-an-original-string-exists-given-two-enc/room.png"
+    },
+    {
+      "itemId": "imp-57-check-if-an-original-string-exists-given-two-enc",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/compositor-bench/big-head/imp-57-check-if-an-original-string-exists-given-two-enc/variants/room-extended.png"
+    },
+    {
+      "itemId": "imp-57-check-if-an-original-string-exists-given-two-enc",
+      "roomId": "problem-alternate-visual-cue",
+      "sourceImagePath": "problems/compositor-bench/big-head/imp-57-check-if-an-original-string-exists-given-two-enc/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-59-coin-change",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/big-head/imp-59-coin-change/room.png"
+    },
+    {
+      "itemId": "imp-59-coin-change",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/pantry-run/big-head/imp-59-coin-change/variants/room-extended.png"
+    },
+    {
+      "itemId": "imp-59-coin-change",
+      "roomId": "problem-alternate-visual-cue",
+      "sourceImagePath": "problems/pantry-run/big-head/imp-59-coin-change/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-60-coin-change-ii",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/big-head/imp-60-coin-change-ii/variants/room-visual-cue-example-fixed.png"
+    },
+    {
+      "itemId": "imp-60-coin-change-ii",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/big-head/imp-60-coin-change-ii/room.png"
+    },
+    {
+      "itemId": "imp-60-coin-change-ii",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/pantry-run/big-head/imp-60-coin-change-ii/variants/room-extended.png"
+    },
+    {
+      "itemId": "imp-60-coin-change-ii",
+      "roomId": "problem-alternate-visual-cue-v2-6-draft",
+      "sourceImagePath": "problems/pantry-run/big-head/imp-60-coin-change-ii/variants/room-visual-cue-v2.6-draft.png"
+    },
+    {
+      "itemId": "imp-60-coin-change-ii",
+      "roomId": "problem-alternate-visual-cue-v2-6",
+      "sourceImagePath": "problems/pantry-run/big-head/imp-60-coin-change-ii/variants/room-visual-cue-v2.6.png"
+    },
+    {
+      "itemId": "imp-60-coin-change-ii",
+      "roomId": "problem-alternate-visual-cue",
+      "sourceImagePath": "problems/pantry-run/big-head/imp-60-coin-change-ii/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-62-filling-bookcase-shelves",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/big-head/imp-62-filling-bookcase-shelves/room.png"
+    },
+    {
+      "itemId": "imp-62-filling-bookcase-shelves",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/pantry-run/big-head/imp-62-filling-bookcase-shelves/variants/room-extended.png"
+    },
+    {
+      "itemId": "imp-62-filling-bookcase-shelves",
+      "roomId": "problem-alternate-visual-cue",
+      "sourceImagePath": "problems/pantry-run/big-head/imp-62-filling-bookcase-shelves/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-63-0-1-knapsack",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/big-head/imp-63-0-1-knapsack/room.png"
+    },
+    {
+      "itemId": "imp-63-0-1-knapsack",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/pantry-run/big-head/imp-63-0-1-knapsack/variants/room-extended.png"
+    },
+    {
+      "itemId": "imp-63-0-1-knapsack",
+      "roomId": "problem-alternate-visual-cue",
+      "sourceImagePath": "problems/pantry-run/big-head/imp-63-0-1-knapsack/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-64-perfect-squares",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/big-head/imp-64-perfect-squares/room.png"
+    },
+    {
+      "itemId": "imp-64-perfect-squares",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/pantry-run/big-head/imp-64-perfect-squares/variants/room-extended.png"
+    },
+    {
+      "itemId": "imp-65-longest-common-subsequence",
+      "roomId": "problem",
+      "sourceImagePath": "problems/tiled-floor/big-head/imp-65-longest-common-subsequence/room.png"
+    },
+    {
+      "itemId": "imp-65-longest-common-subsequence",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/tiled-floor/big-head/imp-65-longest-common-subsequence/variants/room-extended.png"
+    },
+    {
+      "itemId": "imp-65-longest-common-subsequence",
+      "roomId": "problem-alternate-visual-cue",
+      "sourceImagePath": "problems/tiled-floor/big-head/imp-65-longest-common-subsequence/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-66-longest-increasing-subsequence",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/too-hot-too-cold/imp-66-longest-increasing-subsequence/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-66-longest-increasing-subsequence",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/too-hot-too-cold/imp-66-longest-increasing-subsequence/room.png"
+    },
+    {
+      "itemId": "imp-67-longest-palindromic-subsequence",
+      "roomId": "problem",
+      "sourceImagePath": "problems/compositor-bench/big-head/imp-67-longest-palindromic-subsequence/room.png"
+    },
+    {
+      "itemId": "imp-67-longest-palindromic-subsequence",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/compositor-bench/big-head/imp-67-longest-palindromic-subsequence/variants/room-extended.png"
+    },
+    {
+      "itemId": "imp-67-longest-palindromic-subsequence",
+      "roomId": "problem-alternate-visual-cue",
+      "sourceImagePath": "problems/compositor-bench/big-head/imp-67-longest-palindromic-subsequence/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-68-longest-string-chain",
+      "roomId": "problem",
+      "sourceImagePath": "problems/key-cabinet/big-head/imp-68-longest-string-chain/room.png"
+    },
+    {
+      "itemId": "imp-68-longest-string-chain",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/key-cabinet/big-head/imp-68-longest-string-chain/variants/room-extended.png"
+    },
+    {
+      "itemId": "imp-68-longest-string-chain",
+      "roomId": "problem-alternate-visual-cue",
+      "sourceImagePath": "problems/key-cabinet/big-head/imp-68-longest-string-chain/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-69-longest-valid-parentheses",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/plate-tower/buffer/imp-69-longest-valid-parentheses/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-69-longest-valid-parentheses",
+      "roomId": "problem",
+      "sourceImagePath": "problems/plate-tower/buffer/imp-69-longest-valid-parentheses/room.png"
+    },
+    {
+      "itemId": "imp-70-maximal-rectangle",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/big-head/imp-70-maximal-rectangle/variants/room-visual-cue-example-fixed.png"
+    },
+    {
+      "itemId": "imp-70-maximal-rectangle",
+      "roomId": "problem-alternate-visual-cue-v2-6",
+      "sourceImagePath": "problems/pantry-run/big-head/imp-70-maximal-rectangle/variants/room-visual-cue-v2.6.png"
+    },
+    {
+      "itemId": "imp-70-maximal-rectangle",
+      "roomId": "problem-alternate-visual-cue",
+      "sourceImagePath": "problems/pantry-run/big-head/imp-70-maximal-rectangle/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-71-maximal-square",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/tiled-floor/big-head/imp-71-maximal-square/variants/room-visual-cue-example-fixed.png"
+    },
+    {
+      "itemId": "imp-71-maximal-square",
+      "roomId": "problem-alternate-visual-cue-v2-6",
+      "sourceImagePath": "problems/tiled-floor/big-head/imp-71-maximal-square/variants/room-visual-cue-v2.6.png"
+    },
+    {
+      "itemId": "imp-71-maximal-square",
+      "roomId": "problem-alternate-visual-cue",
+      "sourceImagePath": "problems/tiled-floor/big-head/imp-71-maximal-square/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-72-maximum-and-sum-of-array",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/badger/imp-72-maximum-and-sum-of-array/room.png"
+    },
+    {
+      "itemId": "imp-72-maximum-and-sum-of-array",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/pantry-run/badger/imp-72-maximum-and-sum-of-array/variants/room-extended.png"
+    },
+    {
+      "itemId": "imp-72-maximum-and-sum-of-array",
+      "roomId": "problem-alternate-visual-cue",
+      "sourceImagePath": "problems/pantry-run/badger/imp-72-maximum-and-sum-of-array/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-73-maximum-number-of-points-with-cost",
+      "roomId": "problem",
+      "sourceImagePath": "problems/tiled-floor/big-head/imp-73-maximum-number-of-points-with-cost/room.png"
+    },
+    {
+      "itemId": "imp-73-maximum-number-of-points-with-cost",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/tiled-floor/big-head/imp-73-maximum-number-of-points-with-cost/variants/room-extended.png"
+    },
+    {
+      "itemId": "imp-73-maximum-number-of-points-with-cost",
+      "roomId": "problem-alternate-visual-cue",
+      "sourceImagePath": "problems/tiled-floor/big-head/imp-73-maximum-number-of-points-with-cost/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-74-minimum-path-sum",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/tiled-floor/big-head/imp-74-minimum-path-sum/variants/room-extended.png"
+    },
+    {
+      "itemId": "imp-74-minimum-path-sum",
+      "roomId": "problem-alternate-visual-cue",
+      "sourceImagePath": "problems/tiled-floor/big-head/imp-74-minimum-path-sum/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-75-minimum-deletions-to-make-string-balanced",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/compositor-bench/rolled-sheet/imp-75-minimum-deletions-to-make-string-balanced/variants/room-visual-cue-example-fixed.png"
+    },
+    {
+      "itemId": "imp-75-minimum-deletions-to-make-string-balanced",
+      "roomId": "problem-alternate-visual-cue",
+      "sourceImagePath": "problems/compositor-bench/rolled-sheet/imp-75-minimum-deletions-to-make-string-balanced/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-76-distinct-subsequences",
+      "roomId": "problem",
+      "sourceImagePath": "problems/compositor-bench/big-head/imp-76-distinct-subsequences/room.png"
+    },
+    {
+      "itemId": "imp-76-distinct-subsequences",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/compositor-bench/big-head/imp-76-distinct-subsequences/variants/room-extended.png"
+    },
+    {
+      "itemId": "imp-76-distinct-subsequences",
+      "roomId": "problem-alternate-visual-cue",
+      "sourceImagePath": "problems/compositor-bench/big-head/imp-76-distinct-subsequences/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-77-unique-paths",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/big-head/imp-77-unique-paths/room.png"
+    },
+    {
+      "itemId": "imp-77-unique-paths",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/pantry-run/big-head/imp-77-unique-paths/variants/room-extended.png"
+    },
+    {
+      "itemId": "imp-77-unique-paths",
+      "roomId": "problem-alternate-visual-cue",
+      "sourceImagePath": "problems/pantry-run/big-head/imp-77-unique-paths/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-78-decode-ways",
+      "roomId": "problem",
+      "sourceImagePath": "problems/compositor-bench/rolled-sheet/imp-78-decode-ways/room.png"
+    },
+    {
+      "itemId": "imp-78-decode-ways",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/compositor-bench/rolled-sheet/imp-78-decode-ways/variants/room-extended.png"
+    },
+    {
+      "itemId": "imp-78-decode-ways",
+      "roomId": "problem-alternate-visual-cue",
+      "sourceImagePath": "problems/compositor-bench/rolled-sheet/imp-78-decode-ways/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-79-partition-array-into-two-arrays-to-minimize-sum-",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/too-hot-too-cold/imp-79-partition-array-into-two-arrays-to-minimize-sum-/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-79-partition-array-into-two-arrays-to-minimize-sum-",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/too-hot-too-cold/imp-79-partition-array-into-two-arrays-to-minimize-sum-/room.png"
+    },
+    {
+      "itemId": "imp-79-partition-array-into-two-arrays-to-minimize-sum-",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/pantry-run/too-hot-too-cold/imp-79-partition-array-into-two-arrays-to-minimize-sum-/variants/room-extended.png"
+    },
+    {
+      "itemId": "imp-80-race-car",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/partition-maze/gigabyte/imp-80-race-car/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-81-range-sum-query-2d-immutable",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/tiled-floor/magnifying-glass/imp-81-range-sum-query-2d-immutable/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-82-regular-expression-matching",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/compositor-bench/big-head/imp-82-regular-expression-matching/variants/room-visual-cue-v2.6.png"
+    },
+    {
+      "itemId": "imp-82-regular-expression-matching",
+      "roomId": "problem-alternate-visual-cue",
+      "sourceImagePath": "problems/compositor-bench/big-head/imp-82-regular-expression-matching/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-83-sentence-screen-fitting",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/compositor-bench/sliding-window/imp-83-sentence-screen-fitting/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-84-student-attendance-record-ii",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/rolled-sheet/imp-84-student-attendance-record-ii/variants/room-visual-cue-example-fixed.png"
+    },
+    {
+      "itemId": "imp-84-student-attendance-record-ii",
+      "roomId": "problem-alternate-visual-cue-v2-6",
+      "sourceImagePath": "problems/pantry-run/rolled-sheet/imp-84-student-attendance-record-ii/variants/room-visual-cue-v2.6.png"
+    },
+    {
+      "itemId": "imp-84-student-attendance-record-ii",
+      "roomId": "problem-alternate-visual-cue",
+      "sourceImagePath": "problems/pantry-run/rolled-sheet/imp-84-student-attendance-record-ii/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-85-valid-palindrome-iii",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/compositor-bench/big-head/imp-85-valid-palindrome-iii/variants/room-visual-cue-example-fixed.png"
+    },
+    {
+      "itemId": "imp-85-valid-palindrome-iii",
+      "roomId": "problem-alternate-visual-cue-v2-6",
+      "sourceImagePath": "problems/compositor-bench/big-head/imp-85-valid-palindrome-iii/variants/room-visual-cue-v2.6.png"
+    },
+    {
+      "itemId": "imp-85-valid-palindrome-iii",
+      "roomId": "problem-alternate-visual-cue",
+      "sourceImagePath": "problems/compositor-bench/big-head/imp-85-valid-palindrome-iii/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "interval-scheduling",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/hotel-booking-board/greedy-grab/interval-scheduling/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "interval-scheduling",
+      "roomId": "problem",
+      "sourceImagePath": "problems/hotel-booking-board/greedy-grab/interval-scheduling/room.png"
+    },
+    {
+      "itemId": "merge-intervals-core",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/hotel-booking-board/booking-board/merge-intervals-core/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "merge-intervals-core",
+      "roomId": "problem",
+      "sourceImagePath": "problems/hotel-booking-board/booking-board/merge-intervals-core/room.png"
+    },
+    {
+      "itemId": "prep-intervals-count-intervals-range",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/hotel-booking-board/booking-board/prep-intervals-count-intervals-range/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-intervals-count-intervals-range",
+      "roomId": "problem",
+      "sourceImagePath": "problems/hotel-booking-board/booking-board/prep-intervals-count-intervals-range/room.png"
+    },
+    {
+      "itemId": "prep-intervals-distance-of-nearest-stores",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/magnifying-glass/prep-intervals-distance-of-nearest-stores/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-intervals-distance-of-nearest-stores",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/magnifying-glass/prep-intervals-distance-of-nearest-stores/room.png"
+    },
+    {
+      "itemId": "prep-intervals-draw-skyline",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/hotel-booking-board/booking-board/prep-intervals-draw-skyline/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-intervals-draw-skyline",
+      "roomId": "problem",
+      "sourceImagePath": "problems/hotel-booking-board/booking-board/prep-intervals-draw-skyline/room.png"
+    },
+    {
+      "itemId": "prep-intervals-insert-interval",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/hotel-booking-board/booking-board/prep-intervals-insert-interval/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-intervals-insert-interval",
+      "roomId": "problem",
+      "sourceImagePath": "problems/hotel-booking-board/booking-board/prep-intervals-insert-interval/room.png"
+    },
+    {
+      "itemId": "prep-intervals-is-overlapped",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/hotel-booking-board/chalk-pair/prep-intervals-is-overlapped/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-intervals-is-overlapped",
+      "roomId": "problem",
+      "sourceImagePath": "problems/hotel-booking-board/chalk-pair/prep-intervals-is-overlapped/room.png"
+    },
+    {
+      "itemId": "prep-intervals-is-square",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/key-cabinet/magnifying-glass/prep-intervals-is-square/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-intervals-is-square",
+      "roomId": "problem",
+      "sourceImagePath": "problems/key-cabinet/magnifying-glass/prep-intervals-is-square/room.png"
+    },
+    {
+      "itemId": "prep-intervals-meeting-rooms-ii",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/hotel-booking-board/booking-board/prep-intervals-meeting-rooms-ii/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-intervals-meeting-rooms-ii",
+      "roomId": "problem",
+      "sourceImagePath": "problems/hotel-booking-board/booking-board/prep-intervals-meeting-rooms-ii/room.png"
+    },
+    {
+      "itemId": "prep-intervals-schedule-meetings",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/hotel-booking-board/booking-board/prep-intervals-schedule-meetings/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-intervals-schedule-meetings",
+      "roomId": "problem",
+      "sourceImagePath": "problems/hotel-booking-board/booking-board/prep-intervals-schedule-meetings/room.png"
+    },
+    {
+      "itemId": "prep-intervals-weighted-job-scheduler",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/hotel-booking-board/big-head/prep-intervals-weighted-job-scheduler/variants/room-visual-cue-example-fixed.png"
+    },
+    {
+      "itemId": "prep-intervals-weighted-job-scheduler",
+      "roomId": "problem",
+      "sourceImagePath": "problems/hotel-booking-board/big-head/prep-intervals-weighted-job-scheduler/room.png"
+    },
+    {
+      "itemId": "prep-intervals-weighted-job-scheduler",
+      "roomId": "problem-alternate-visual-cue-v2-6",
+      "sourceImagePath": "problems/hotel-booking-board/big-head/prep-intervals-weighted-job-scheduler/variants/room-visual-cue-v2.6.png"
+    },
+    {
+      "itemId": "prep-intervals-weighted-job-scheduler",
+      "roomId": "problem-alternate-visual-cue",
+      "sourceImagePath": "problems/hotel-booking-board/big-head/prep-intervals-weighted-job-scheduler/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "lru-cache-core",
+      "roomId": "problem",
+      "sourceImagePath": "problems/workshop-bench/open-machine/lru-cache-core/room.png"
+    },
+    {
+      "itemId": "prep-design-amount-of-new-area-painted-each-day",
+      "roomId": "problem",
+      "sourceImagePath": "problems/workshop-bench/open-machine/prep-design-amount-of-new-area-painted-each-day/room.png"
+    },
+    {
+      "itemId": "prep-design-amount-of-new-area-painted-each-day",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/workshop-bench/open-machine/prep-design-amount-of-new-area-painted-each-day/variants/room-extended.png"
+    },
+    {
+      "itemId": "prep-design-design-in-memory-file-system",
+      "roomId": "problem",
+      "sourceImagePath": "problems/workshop-bench/open-machine/prep-design-design-in-memory-file-system/room.png"
+    },
+    {
+      "itemId": "prep-design-design-in-memory-file-system",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/workshop-bench/open-machine/prep-design-design-in-memory-file-system/variants/room-extended.png"
+    },
+    {
+      "itemId": "prep-design-design-parking-system",
+      "roomId": "problem",
+      "sourceImagePath": "problems/workshop-bench/open-machine/prep-design-design-parking-system/room.png"
+    },
+    {
+      "itemId": "prep-design-design-parking-system",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/workshop-bench/open-machine/prep-design-design-parking-system/variants/room-extended.png"
+    },
+    {
+      "itemId": "prep-design-design-tic-tac-toe",
+      "roomId": "problem",
+      "sourceImagePath": "problems/workshop-bench/open-machine/prep-design-design-tic-tac-toe/room.png"
+    },
+    {
+      "itemId": "prep-design-design-tic-tac-toe",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/workshop-bench/open-machine/prep-design-design-tic-tac-toe/variants/room-extended.png"
+    },
+    {
+      "itemId": "prep-design-detect-squares",
+      "roomId": "problem",
+      "sourceImagePath": "problems/workshop-bench/open-machine/prep-design-detect-squares/room.png"
+    },
+    {
+      "itemId": "prep-design-detect-squares",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/workshop-bench/open-machine/prep-design-detect-squares/variants/room-extended.png"
+    },
+    {
+      "itemId": "prep-design-dictionary-and-spell",
+      "roomId": "problem",
+      "sourceImagePath": "problems/workshop-bench/open-machine/prep-design-dictionary-and-spell/room.png"
+    },
+    {
+      "itemId": "prep-design-dictionary-and-spell",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/workshop-bench/open-machine/prep-design-dictionary-and-spell/variants/room-extended.png"
+    },
+    {
+      "itemId": "prep-design-dot-product-of-two-sparse-vectors",
+      "roomId": "problem",
+      "sourceImagePath": "problems/workshop-bench/open-machine/prep-design-dot-product-of-two-sparse-vectors/room.png"
+    },
+    {
+      "itemId": "prep-design-dot-product-of-two-sparse-vectors",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/workshop-bench/open-machine/prep-design-dot-product-of-two-sparse-vectors/variants/room-extended.png"
+    },
+    {
+      "itemId": "prep-design-exclusive-time-of-functions",
+      "roomId": "problem",
+      "sourceImagePath": "problems/workshop-bench/open-machine/prep-design-exclusive-time-of-functions/room.png"
+    },
+    {
+      "itemId": "prep-design-exclusive-time-of-functions",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/workshop-bench/open-machine/prep-design-exclusive-time-of-functions/variants/room-extended.png"
+    },
+    {
+      "itemId": "prep-design-design-an-expression-tree-with-evaluate-function",
+      "roomId": "problem",
+      "sourceImagePath": "problems/workshop-bench/open-machine/prep-design-design-an-expression-tree-with-evaluate-function/room.png"
+    },
+    {
+      "itemId": "prep-design-design-an-expression-tree-with-evaluate-function",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/workshop-bench/open-machine/prep-design-design-an-expression-tree-with-evaluate-function/variants/room-extended.png"
+    },
+    {
+      "itemId": "prep-design-find-median-from-data-stream",
+      "roomId": "problem",
+      "sourceImagePath": "problems/workshop-bench/open-machine/prep-design-find-median-from-data-stream/room.png"
+    },
+    {
+      "itemId": "prep-design-find-median-from-data-stream",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/workshop-bench/open-machine/prep-design-find-median-from-data-stream/variants/room-extended.png"
+    },
+    {
+      "itemId": "prep-design-find-servers-that-handled-most-number-of-requests",
+      "roomId": "problem",
+      "sourceImagePath": "problems/workshop-bench/open-machine/prep-design-find-servers-that-handled-most-number-of-requests/room.png"
+    },
+    {
+      "itemId": "prep-design-find-servers-that-handled-most-number-of-requests",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/workshop-bench/open-machine/prep-design-find-servers-that-handled-most-number-of-requests/variants/room-extended.png"
+    },
+    {
+      "itemId": "prep-design-guess-the-word",
+      "roomId": "problem",
+      "sourceImagePath": "problems/workshop-bench/open-machine/prep-design-guess-the-word/room.png"
+    },
+    {
+      "itemId": "prep-design-guess-the-word",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/workshop-bench/open-machine/prep-design-guess-the-word/variants/room-extended.png"
+    },
+    {
+      "itemId": "prep-design-insert-delete-getrandom-o1",
+      "roomId": "problem",
+      "sourceImagePath": "problems/workshop-bench/open-machine/prep-design-insert-delete-getrandom-o1/room.png"
+    },
+    {
+      "itemId": "prep-design-insert-delete-getrandom-o1",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/workshop-bench/open-machine/prep-design-insert-delete-getrandom-o1/variants/room-extended.png"
+    },
+    {
+      "itemId": "prep-design-load-balancer",
+      "roomId": "problem",
+      "sourceImagePath": "problems/workshop-bench/open-machine/prep-design-load-balancer/room.png"
+    },
+    {
+      "itemId": "prep-design-load-balancer",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/workshop-bench/open-machine/prep-design-load-balancer/variants/room-extended.png"
+    },
+    {
+      "itemId": "prep-design-log-analyzer",
+      "roomId": "problem",
+      "sourceImagePath": "problems/workshop-bench/open-machine/prep-design-log-analyzer/room.png"
+    },
+    {
+      "itemId": "prep-design-log-analyzer",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/workshop-bench/open-machine/prep-design-log-analyzer/variants/room-extended.png"
+    },
+    {
+      "itemId": "prep-design-logger-rate-limiter",
+      "roomId": "problem",
+      "sourceImagePath": "problems/workshop-bench/open-machine/prep-design-logger-rate-limiter/room.png"
+    },
+    {
+      "itemId": "prep-design-logger-rate-limiter",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/workshop-bench/open-machine/prep-design-logger-rate-limiter/variants/room-extended.png"
+    },
+    {
+      "itemId": "prep-design-meeting-rooms-iii",
+      "roomId": "problem",
+      "sourceImagePath": "problems/workshop-bench/open-machine/prep-design-meeting-rooms-iii/room.png"
+    },
+    {
+      "itemId": "prep-design-meeting-rooms-iii",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/workshop-bench/open-machine/prep-design-meeting-rooms-iii/variants/room-extended.png"
+    },
+    {
+      "itemId": "prep-design-my-calendar-i",
+      "roomId": "problem",
+      "sourceImagePath": "problems/workshop-bench/open-machine/prep-design-my-calendar-i/room.png"
+    },
+    {
+      "itemId": "prep-design-my-calendar-i",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/workshop-bench/open-machine/prep-design-my-calendar-i/variants/room-extended.png"
+    },
+    {
+      "itemId": "prep-design-phone-directory",
+      "roomId": "problem",
+      "sourceImagePath": "problems/workshop-bench/open-machine/prep-design-phone-directory/room.png"
+    },
+    {
+      "itemId": "prep-design-phone-directory",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/workshop-bench/open-machine/prep-design-phone-directory/variants/room-extended.png"
+    },
+    {
+      "itemId": "prep-design-random-pick-index",
+      "roomId": "problem",
+      "sourceImagePath": "problems/workshop-bench/open-machine/prep-design-random-pick-index/room.png"
+    },
+    {
+      "itemId": "prep-design-random-pick-index",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/workshop-bench/open-machine/prep-design-random-pick-index/variants/room-extended.png"
+    },
+    {
+      "itemId": "prep-design-random-pick-with-weight",
+      "roomId": "problem",
+      "sourceImagePath": "problems/workshop-bench/open-machine/prep-design-random-pick-with-weight/room.png"
+    },
+    {
+      "itemId": "prep-design-random-pick-with-weight",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/workshop-bench/open-machine/prep-design-random-pick-with-weight/variants/room-extended.png"
+    },
+    {
+      "itemId": "prep-design-range-module",
+      "roomId": "problem",
+      "sourceImagePath": "problems/workshop-bench/open-machine/prep-design-range-module/room.png"
+    },
+    {
+      "itemId": "prep-design-range-module",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/workshop-bench/open-machine/prep-design-range-module/variants/room-extended.png"
+    },
+    {
+      "itemId": "prep-design-read-n-characters-given-read4-ii-call-multiple-times",
+      "roomId": "problem",
+      "sourceImagePath": "problems/workshop-bench/open-machine/prep-design-read-n-characters-given-read4-ii-call-multiple-times/room.png"
+    },
+    {
+      "itemId": "prep-design-read-n-characters-given-read4-ii-call-multiple-times",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/workshop-bench/open-machine/prep-design-read-n-characters-given-read4-ii-call-multiple-times/variants/room-extended.png"
+    },
+    {
+      "itemId": "prep-design-rle-iterator",
+      "roomId": "problem",
+      "sourceImagePath": "problems/workshop-bench/open-machine/prep-design-rle-iterator/room.png"
+    },
+    {
+      "itemId": "prep-design-rle-iterator",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/workshop-bench/open-machine/prep-design-rle-iterator/variants/room-extended.png"
+    },
+    {
+      "itemId": "prep-design-sequentially-ordinal-rank-tracker",
+      "roomId": "problem",
+      "sourceImagePath": "problems/workshop-bench/open-machine/prep-design-sequentially-ordinal-rank-tracker/room.png"
+    },
+    {
+      "itemId": "prep-design-sequentially-ordinal-rank-tracker",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/workshop-bench/open-machine/prep-design-sequentially-ordinal-rank-tracker/variants/room-extended.png"
+    },
+    {
+      "itemId": "prep-design-snapshot-array",
+      "roomId": "problem",
+      "sourceImagePath": "problems/workshop-bench/open-machine/prep-design-snapshot-array/room.png"
+    },
+    {
+      "itemId": "prep-design-snapshot-array",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/workshop-bench/open-machine/prep-design-snapshot-array/variants/room-extended.png"
+    },
+    {
+      "itemId": "prep-design-stock-price-fluctuation",
+      "roomId": "problem",
+      "sourceImagePath": "problems/workshop-bench/open-machine/prep-design-stock-price-fluctuation/room.png"
+    },
+    {
+      "itemId": "prep-design-stock-price-fluctuation",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/workshop-bench/open-machine/prep-design-stock-price-fluctuation/variants/room-extended.png"
+    },
+    {
+      "itemId": "prep-design-tiny-url",
+      "roomId": "problem",
+      "sourceImagePath": "problems/workshop-bench/open-machine/prep-design-tiny-url/room.png"
+    },
+    {
+      "itemId": "prep-design-tiny-url",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/workshop-bench/open-machine/prep-design-tiny-url/variants/room-extended.png"
+    },
+    {
+      "itemId": "prep-design-version-control-snapshot",
+      "roomId": "problem",
+      "sourceImagePath": "problems/workshop-bench/open-machine/prep-design-version-control-snapshot/room.png"
+    },
+    {
+      "itemId": "prep-design-version-control-snapshot",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/workshop-bench/open-machine/prep-design-version-control-snapshot/variants/room-extended.png"
+    },
+    {
+      "itemId": "valid-palindrome-core",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/compositor-bench/buffer/valid-palindrome-core/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "valid-palindrome-core",
+      "roomId": "problem",
+      "sourceImagePath": "problems/compositor-bench/buffer/valid-palindrome-core/room.png"
+    },
+    {
+      "itemId": "prep-strings-count-words-obtained-after-adding-a-letter",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/key-cabinet/byte-switches/prep-strings-count-words-obtained-after-adding-a-letter/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-strings-count-words-obtained-after-adding-a-letter",
+      "roomId": "problem",
+      "sourceImagePath": "problems/key-cabinet/byte-switches/prep-strings-count-words-obtained-after-adding-a-letter/room.png"
+    },
+    {
+      "itemId": "prep-strings-custom-sort-string",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/compositor-bench/buffer/prep-strings-custom-sort-string/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-strings-custom-sort-string",
+      "roomId": "problem",
+      "sourceImagePath": "problems/compositor-bench/buffer/prep-strings-custom-sort-string/room.png"
+    },
+    {
+      "itemId": "prep-strings-find-all-subset-words",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/key-cabinet/magnifying-glass/prep-strings-find-all-subset-words/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-strings-find-all-subset-words",
+      "roomId": "problem",
+      "sourceImagePath": "problems/key-cabinet/magnifying-glass/prep-strings-find-all-subset-words/room.png"
+    },
+    {
+      "itemId": "prep-strings-find-anagram-substring-indices",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/compositor-bench/sliding-window/prep-strings-find-anagram-substring-indices/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-strings-find-anagram-substring-indices",
+      "roomId": "problem",
+      "sourceImagePath": "problems/compositor-bench/sliding-window/prep-strings-find-anagram-substring-indices/room.png"
+    },
+    {
+      "itemId": "prep-strings-find-and-replace-in-string",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/compositor-bench/buffer/prep-strings-find-and-replace-in-string/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-strings-find-and-replace-in-string",
+      "roomId": "problem",
+      "sourceImagePath": "problems/compositor-bench/buffer/prep-strings-find-and-replace-in-string/room.png"
+    },
+    {
+      "itemId": "prep-strings-find-first-unique-character",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/key-cabinet/magnifying-glass/prep-strings-find-first-unique-character/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-strings-find-first-unique-character",
+      "roomId": "problem",
+      "sourceImagePath": "problems/key-cabinet/magnifying-glass/prep-strings-find-first-unique-character/room.png"
+    },
+    {
+      "itemId": "prep-strings-find-repeated-substrings-size-k",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/compositor-bench/sliding-window/prep-strings-find-repeated-substrings-size-k/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-strings-find-repeated-substrings-size-k",
+      "roomId": "problem",
+      "sourceImagePath": "problems/compositor-bench/sliding-window/prep-strings-find-repeated-substrings-size-k/room.png"
+    },
+    {
+      "itemId": "prep-strings-group-anagrams",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/key-cabinet/magnifying-glass/prep-strings-group-anagrams/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-strings-group-anagrams",
+      "roomId": "problem",
+      "sourceImagePath": "problems/key-cabinet/magnifying-glass/prep-strings-group-anagrams/room.png"
+    },
+    {
+      "itemId": "prep-strings-group-shifted-strings",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/key-cabinet/chalk-pair/prep-strings-group-shifted-strings/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-strings-group-shifted-strings",
+      "roomId": "problem",
+      "sourceImagePath": "problems/key-cabinet/chalk-pair/prep-strings-group-shifted-strings/room.png"
+    },
+    {
+      "itemId": "prep-strings-is-anagram",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/compositor-bench/buffer/prep-strings-is-anagram/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-strings-is-anagram",
+      "roomId": "problem",
+      "sourceImagePath": "problems/compositor-bench/buffer/prep-strings-is-anagram/room.png"
+    },
+    {
+      "itemId": "prep-strings-is-isomorphic",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/compositor-bench/buffer/prep-strings-is-isomorphic/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-strings-is-isomorphic",
+      "roomId": "problem",
+      "sourceImagePath": "problems/compositor-bench/buffer/prep-strings-is-isomorphic/room.png"
+    },
+    {
+      "itemId": "prep-strings-longest-common-prefix",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/compositor-bench/buffer/prep-strings-longest-common-prefix/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-strings-longest-common-prefix",
+      "roomId": "problem",
+      "sourceImagePath": "problems/compositor-bench/buffer/prep-strings-longest-common-prefix/room.png"
+    },
+    {
+      "itemId": "prep-strings-longest-happy-string",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/compositor-bench/greedy-grab/prep-strings-longest-happy-string/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-strings-longest-happy-string",
+      "roomId": "problem",
+      "sourceImagePath": "problems/compositor-bench/greedy-grab/prep-strings-longest-happy-string/room.png"
+    },
+    {
+      "itemId": "prep-strings-longest-palindromic-substring",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/compositor-bench/buffer/prep-strings-longest-palindromic-substring/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-strings-longest-palindromic-substring",
+      "roomId": "problem",
+      "sourceImagePath": "problems/compositor-bench/buffer/prep-strings-longest-palindromic-substring/room.png"
+    },
+    {
+      "itemId": "prep-strings-longest-substring-with-unique",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/compositor-bench/sliding-window/prep-strings-longest-substring-with-unique/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-strings-longest-substring-with-unique",
+      "roomId": "problem",
+      "sourceImagePath": "problems/compositor-bench/sliding-window/prep-strings-longest-substring-with-unique/room.png"
+    },
+    {
+      "itemId": "prep-strings-min-insertions-to-form-palin",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/compositor-bench/big-head/prep-strings-min-insertions-to-form-palin/variants/room-visual-cue-v2.6.png"
+    },
+    {
+      "itemId": "prep-strings-min-insertions-to-form-palin",
+      "roomId": "problem-alternate-visual-cue",
+      "sourceImagePath": "problems/compositor-bench/big-head/prep-strings-min-insertions-to-form-palin/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-strings-min-window-substring",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/compositor-bench/sliding-window/prep-strings-min-window-substring/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-strings-min-window-substring",
+      "roomId": "problem",
+      "sourceImagePath": "problems/compositor-bench/sliding-window/prep-strings-min-window-substring/room.png"
+    },
+    {
+      "itemId": "prep-strings-minimum-add-to-make-parentheses-valid",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/compositor-bench/buffer/prep-strings-minimum-add-to-make-parentheses-valid/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-strings-minimum-add-to-make-parentheses-valid",
+      "roomId": "problem",
+      "sourceImagePath": "problems/compositor-bench/buffer/prep-strings-minimum-add-to-make-parentheses-valid/room.png"
+    },
+    {
+      "itemId": "prep-strings-minimum-remove-to-make-valid-parentheses",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/compositor-bench/buffer/prep-strings-minimum-remove-to-make-valid-parentheses/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-strings-minimum-remove-to-make-valid-parentheses",
+      "roomId": "problem",
+      "sourceImagePath": "problems/compositor-bench/buffer/prep-strings-minimum-remove-to-make-valid-parentheses/room.png"
+    },
+    {
+      "itemId": "prep-strings-minimum-time-difference",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/buffer/prep-strings-minimum-time-difference/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-strings-minimum-time-difference",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/buffer/prep-strings-minimum-time-difference/room.png"
+    },
+    {
+      "itemId": "prep-strings-minimum-time-to-make-rope-colorful",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/compositor-bench/greedy-grab/prep-strings-minimum-time-to-make-rope-colorful/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-strings-minimum-time-to-make-rope-colorful",
+      "roomId": "problem",
+      "sourceImagePath": "problems/compositor-bench/greedy-grab/prep-strings-minimum-time-to-make-rope-colorful/room.png"
+    },
+    {
+      "itemId": "prep-strings-number-of-matching-subsequences",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/key-cabinet/buffer/prep-strings-number-of-matching-subsequences/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-strings-number-of-matching-subsequences",
+      "roomId": "problem",
+      "sourceImagePath": "problems/key-cabinet/buffer/prep-strings-number-of-matching-subsequences/room.png"
+    },
+    {
+      "itemId": "prep-strings-number-of-steps-to-reduce-a-number-in-binary-representation",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/compositor-bench/buffer/prep-strings-number-of-steps-to-reduce-a-number-in-binary-representation/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-strings-number-of-steps-to-reduce-a-number-in-binary-representation",
+      "roomId": "problem",
+      "sourceImagePath": "problems/compositor-bench/buffer/prep-strings-number-of-steps-to-reduce-a-number-in-binary-representation/room.png"
+    },
+    {
+      "itemId": "prep-strings-ransom-note",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/key-cabinet/buffer/prep-strings-ransom-note/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-strings-ransom-note",
+      "roomId": "problem",
+      "sourceImagePath": "problems/key-cabinet/buffer/prep-strings-ransom-note/room.png"
+    },
+    {
+      "itemId": "prep-strings-reverse-words",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/compositor-bench/buffer/prep-strings-reverse-words/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-strings-reverse-words",
+      "roomId": "problem",
+      "sourceImagePath": "problems/compositor-bench/buffer/prep-strings-reverse-words/room.png"
+    },
+    {
+      "itemId": "prep-strings-reverse-words-in-a-string",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/compositor-bench/buffer/prep-strings-reverse-words-in-a-string/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-strings-reverse-words-in-a-string",
+      "roomId": "problem",
+      "sourceImagePath": "problems/compositor-bench/buffer/prep-strings-reverse-words-in-a-string/room.png"
+    },
+    {
+      "itemId": "prep-strings-rotate-string",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/compositor-bench/buffer/prep-strings-rotate-string/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-strings-rotate-string",
+      "roomId": "problem",
+      "sourceImagePath": "problems/compositor-bench/buffer/prep-strings-rotate-string/room.png"
+    },
+    {
+      "itemId": "prep-strings-run-length-encoding",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/compositor-bench/buffer/prep-strings-run-length-encoding/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-strings-run-length-encoding",
+      "roomId": "problem",
+      "sourceImagePath": "problems/compositor-bench/buffer/prep-strings-run-length-encoding/room.png"
+    },
+    {
+      "itemId": "prep-strings-shortest-subarray-contains-all",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/sliding-window/prep-strings-shortest-subarray-contains-all/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-strings-shortest-subarray-contains-all",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/sliding-window/prep-strings-shortest-subarray-contains-all/room.png"
+    },
+    {
+      "itemId": "prep-strings-shortest-way-to-form-string",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/compositor-bench/buffer/prep-strings-shortest-way-to-form-string/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-strings-shortest-way-to-form-string",
+      "roomId": "problem",
+      "sourceImagePath": "problems/compositor-bench/buffer/prep-strings-shortest-way-to-form-string/room.png"
+    },
+    {
+      "itemId": "prep-strings-strings-differ-by-one-character",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/compositor-bench/buffer/prep-strings-strings-differ-by-one-character/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-strings-strings-differ-by-one-character",
+      "roomId": "problem",
+      "sourceImagePath": "problems/compositor-bench/buffer/prep-strings-strings-differ-by-one-character/room.png"
+    },
+    {
+      "itemId": "prep-strings-sum-of-prefix-scores-of-strings",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/nesting-drawers/buffer/prep-strings-sum-of-prefix-scores-of-strings/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-strings-sum-of-prefix-scores-of-strings",
+      "roomId": "problem",
+      "sourceImagePath": "problems/nesting-drawers/buffer/prep-strings-sum-of-prefix-scores-of-strings/room.png"
+    },
+    {
+      "itemId": "prep-strings-swap-adjacent-in-lr-string",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/compositor-bench/buffer/prep-strings-swap-adjacent-in-lr-string/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-strings-swap-adjacent-in-lr-string",
+      "roomId": "problem",
+      "sourceImagePath": "problems/compositor-bench/buffer/prep-strings-swap-adjacent-in-lr-string/room.png"
+    },
+    {
+      "itemId": "prep-strings-swap-even-odd",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/compositor-bench/buffer/prep-strings-swap-even-odd/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-strings-swap-even-odd",
+      "roomId": "problem",
+      "sourceImagePath": "problems/compositor-bench/buffer/prep-strings-swap-even-odd/room.png"
+    },
+    {
+      "itemId": "prep-strings-text-justification",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/compositor-bench/greedy-grab/prep-strings-text-justification/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-strings-text-justification",
+      "roomId": "problem",
+      "sourceImagePath": "problems/compositor-bench/greedy-grab/prep-strings-text-justification/room.png"
+    },
+    {
+      "itemId": "prep-strings-valid-number",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/compositor-bench/buffer/prep-strings-valid-number/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-strings-valid-number",
+      "roomId": "problem",
+      "sourceImagePath": "problems/compositor-bench/buffer/prep-strings-valid-number/room.png"
+    },
+    {
+      "itemId": "prep-strings-word-break",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/compositor-bench/big-head/prep-strings-word-break/variants/room-visual-cue-v2.6.png"
+    },
+    {
+      "itemId": "prep-strings-word-break",
+      "roomId": "problem-alternate-visual-cue",
+      "sourceImagePath": "problems/compositor-bench/big-head/prep-strings-word-break/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-strings-word-wrap",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/big-head/prep-strings-word-wrap/room.png"
+    },
+    {
+      "itemId": "prep-strings-word-wrap",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/pantry-run/big-head/prep-strings-word-wrap/variants/room-extended.png"
+    },
+    {
+      "itemId": "frequency-counts-core",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/key-cabinet/magnifying-glass/frequency-counts-core/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "frequency-counts-core",
+      "roomId": "problem",
+      "sourceImagePath": "problems/key-cabinet/magnifying-glass/frequency-counts-core/room.png"
+    },
+    {
+      "itemId": "prep-hash-maps-find-k-closest-to-center",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/magnifying-glass/prep-hash-maps-find-k-closest-to-center/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-hash-maps-find-k-closest-to-center",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/magnifying-glass/prep-hash-maps-find-k-closest-to-center/room.png"
+    },
+    {
+      "itemId": "prep-hash-maps-find-kth-largest",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/too-hot-too-cold/prep-hash-maps-find-kth-largest/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-hash-maps-find-kth-largest",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/too-hot-too-cold/prep-hash-maps-find-kth-largest/room.png"
+    },
+    {
+      "itemId": "prep-hash-maps-find-kth-largest",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/pantry-run/too-hot-too-cold/prep-hash-maps-find-kth-largest/variants/room-extended.png"
+    },
+    {
+      "itemId": "prep-hash-maps-find-most-popular-cost-books",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/key-cabinet/magnifying-glass/prep-hash-maps-find-most-popular-cost-books/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-hash-maps-find-most-popular-cost-books",
+      "roomId": "problem",
+      "sourceImagePath": "problems/key-cabinet/magnifying-glass/prep-hash-maps-find-most-popular-cost-books/room.png"
+    },
+    {
+      "itemId": "prep-hash-maps-find-top-k-frequent-elements",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/magnifying-glass/prep-hash-maps-find-top-k-frequent-elements/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-hash-maps-find-top-k-frequent-elements",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/magnifying-glass/prep-hash-maps-find-top-k-frequent-elements/room.png"
+    },
+    {
+      "itemId": "prep-hash-maps-find-top-k-tweet-words-in-last",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/key-cabinet/buffer/prep-hash-maps-find-top-k-tweet-words-in-last/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-hash-maps-find-top-k-tweet-words-in-last",
+      "roomId": "problem",
+      "sourceImagePath": "problems/key-cabinet/buffer/prep-hash-maps-find-top-k-tweet-words-in-last/room.png"
+    },
+    {
+      "itemId": "prep-hash-maps-find-x-to-make-array-sum-to-k",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/too-hot-too-cold/prep-hash-maps-find-x-to-make-array-sum-to-k/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-hash-maps-find-x-to-make-array-sum-to-k",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/too-hot-too-cold/prep-hash-maps-find-x-to-make-array-sum-to-k/room.png"
+    },
+    {
+      "itemId": "prep-hash-maps-find-x-to-make-array-sum-to-k",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/pantry-run/too-hot-too-cold/prep-hash-maps-find-x-to-make-array-sum-to-k/variants/room-extended.png"
+    },
+    {
+      "itemId": "prep-hash-maps-find-year-with-most-population",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/hotel-booking-board/booking-board/prep-hash-maps-find-year-with-most-population/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-hash-maps-find-year-with-most-population",
+      "roomId": "problem",
+      "sourceImagePath": "problems/hotel-booking-board/booking-board/prep-hash-maps-find-year-with-most-population/room.png"
+    },
+    {
+      "itemId": "prep-hash-maps-object-as-key",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/key-cabinet/magnifying-glass/prep-hash-maps-object-as-key/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-hash-maps-object-as-key",
+      "roomId": "problem",
+      "sourceImagePath": "problems/key-cabinet/magnifying-glass/prep-hash-maps-object-as-key/room.png"
+    },
+    {
+      "itemId": "prep-hash-maps-remove-duplicate-contacts",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/key-cabinet/family-table/prep-hash-maps-remove-duplicate-contacts/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-hash-maps-remove-duplicate-contacts",
+      "roomId": "problem",
+      "sourceImagePath": "problems/key-cabinet/family-table/prep-hash-maps-remove-duplicate-contacts/room.png"
+    },
+    {
+      "itemId": "prep-hash-maps-sort-pairs",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/key-cabinet/magnifying-glass/prep-hash-maps-sort-pairs/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-hash-maps-sort-pairs",
+      "roomId": "problem",
+      "sourceImagePath": "problems/key-cabinet/magnifying-glass/prep-hash-maps-sort-pairs/room.png"
+    },
+    {
+      "itemId": "reverse-linked-list",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/chain-workshop/re-link/reverse-linked-list/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "reverse-linked-list",
+      "roomId": "problem",
+      "sourceImagePath": "problems/chain-workshop/re-link/reverse-linked-list/room.png"
+    },
+    {
+      "itemId": "reverse-linked-list",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/chain-workshop/re-link/reverse-linked-list/variants/room-extended.png"
+    },
+    {
+      "itemId": "linked-list-cycle",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/chain-workshop/two-walkers/linked-list-cycle/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "linked-list-cycle",
+      "roomId": "problem",
+      "sourceImagePath": "problems/chain-workshop/two-walkers/linked-list-cycle/room.png"
+    },
+    {
+      "itemId": "linked-list-cycle",
+      "roomId": "problem-alternate-v2-5-review",
+      "sourceImagePath": "problems/chain-workshop/two-walkers/linked-list-cycle/variants/room-v2.5-review.png"
+    },
+    {
+      "itemId": "prep-linked-lists-add-two-numbers",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/chain-workshop/re-link/prep-linked-lists-add-two-numbers/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-linked-lists-add-two-numbers",
+      "roomId": "problem",
+      "sourceImagePath": "problems/chain-workshop/re-link/prep-linked-lists-add-two-numbers/room.png"
+    },
+    {
+      "itemId": "prep-linked-lists-copy-list-with-random-pointer",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/chain-workshop/re-link/prep-linked-lists-copy-list-with-random-pointer/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-linked-lists-copy-list-with-random-pointer",
+      "roomId": "problem",
+      "sourceImagePath": "problems/chain-workshop/re-link/prep-linked-lists-copy-list-with-random-pointer/room.png"
+    },
+    {
+      "itemId": "prep-linked-lists-copy-list-with-random-pointer",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/chain-workshop/re-link/prep-linked-lists-copy-list-with-random-pointer/variants/room-extended.png"
+    },
+    {
+      "itemId": "prep-linked-lists-deep-copy-random-pointers",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/key-cabinet/big-head/prep-linked-lists-deep-copy-random-pointers/variants/room-visual-cue-example-fixed.png"
+    },
+    {
+      "itemId": "prep-linked-lists-deep-copy-random-pointers",
+      "roomId": "problem",
+      "sourceImagePath": "problems/key-cabinet/big-head/prep-linked-lists-deep-copy-random-pointers/room.png"
+    },
+    {
+      "itemId": "prep-linked-lists-deep-copy-random-pointers",
+      "roomId": "problem-alternate-visual-cue",
+      "sourceImagePath": "problems/key-cabinet/big-head/prep-linked-lists-deep-copy-random-pointers/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-linked-lists-delete-every-kth-node-in-dll",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/chain-workshop/re-link/prep-linked-lists-delete-every-kth-node-in-dll/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-linked-lists-delete-every-kth-node-in-dll",
+      "roomId": "problem",
+      "sourceImagePath": "problems/chain-workshop/re-link/prep-linked-lists-delete-every-kth-node-in-dll/room.png"
+    },
+    {
+      "itemId": "prep-linked-lists-delete-every-kth-node-in-dll",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/chain-workshop/re-link/prep-linked-lists-delete-every-kth-node-in-dll/variants/room-extended.png"
+    },
+    {
+      "itemId": "prep-linked-lists-delete-node",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/chain-workshop/re-link/prep-linked-lists-delete-node/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-linked-lists-delete-node",
+      "roomId": "problem",
+      "sourceImagePath": "problems/chain-workshop/re-link/prep-linked-lists-delete-node/room.png"
+    },
+    {
+      "itemId": "prep-linked-lists-delete-node",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/chain-workshop/re-link/prep-linked-lists-delete-node/variants/room-extended.png"
+    },
+    {
+      "itemId": "prep-linked-lists-detect-loop",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/chain-workshop/two-walkers/prep-linked-lists-detect-loop/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-linked-lists-detect-loop",
+      "roomId": "problem",
+      "sourceImagePath": "problems/chain-workshop/two-walkers/prep-linked-lists-detect-loop/room.png"
+    },
+    {
+      "itemId": "prep-linked-lists-find-intersection-of-two-lists",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/chain-workshop/two-windows/prep-linked-lists-find-intersection-of-two-lists/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-linked-lists-find-intersection-of-two-lists",
+      "roomId": "problem",
+      "sourceImagePath": "problems/chain-workshop/two-windows/prep-linked-lists-find-intersection-of-two-lists/room.png"
+    },
+    {
+      "itemId": "prep-linked-lists-find-node",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/chain-workshop/magnifying-glass/prep-linked-lists-find-node/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-linked-lists-find-node",
+      "roomId": "problem",
+      "sourceImagePath": "problems/chain-workshop/magnifying-glass/prep-linked-lists-find-node/room.png"
+    },
+    {
+      "itemId": "prep-linked-lists-flatten-doubly-linked-list",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/chain-workshop/badger/prep-linked-lists-flatten-doubly-linked-list/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-linked-lists-flatten-doubly-linked-list",
+      "roomId": "problem",
+      "sourceImagePath": "problems/chain-workshop/badger/prep-linked-lists-flatten-doubly-linked-list/room.png"
+    },
+    {
+      "itemId": "prep-linked-lists-insert-into-a-sorted-circular-linked-list",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/chain-workshop/re-link/prep-linked-lists-insert-into-a-sorted-circular-linked-list/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-linked-lists-insert-into-a-sorted-circular-linked-list",
+      "roomId": "problem",
+      "sourceImagePath": "problems/chain-workshop/re-link/prep-linked-lists-insert-into-a-sorted-circular-linked-list/room.png"
+    },
+    {
+      "itemId": "prep-linked-lists-insert-into-a-sorted-circular-linked-list",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/chain-workshop/re-link/prep-linked-lists-insert-into-a-sorted-circular-linked-list/variants/room-extended.png"
+    },
+    {
+      "itemId": "prep-linked-lists-last-men-standing",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/chain-workshop/re-link/prep-linked-lists-last-men-standing/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-linked-lists-last-men-standing",
+      "roomId": "problem",
+      "sourceImagePath": "problems/chain-workshop/re-link/prep-linked-lists-last-men-standing/room.png"
+    },
+    {
+      "itemId": "prep-linked-lists-merge-k-sorted-lists",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/chain-workshop/minions/prep-linked-lists-merge-k-sorted-lists/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-linked-lists-merge-k-sorted-lists",
+      "roomId": "problem",
+      "sourceImagePath": "problems/chain-workshop/minions/prep-linked-lists-merge-k-sorted-lists/room.png"
+    },
+    {
+      "itemId": "prep-linked-lists-merge-two-sorted-lists",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/chain-workshop/re-link/prep-linked-lists-merge-two-sorted-lists/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-linked-lists-merge-two-sorted-lists",
+      "roomId": "problem",
+      "sourceImagePath": "problems/chain-workshop/re-link/prep-linked-lists-merge-two-sorted-lists/room.png"
+    },
+    {
+      "itemId": "prep-linked-lists-print-from-end",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/chain-workshop/gear-nest/prep-linked-lists-print-from-end/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-linked-lists-print-from-end",
+      "roomId": "problem",
+      "sourceImagePath": "problems/chain-workshop/gear-nest/prep-linked-lists-print-from-end/room.png"
+    },
+    {
+      "itemId": "prep-linked-lists-reverse-linked-list",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/chain-workshop/re-link/prep-linked-lists-reverse-linked-list/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-linked-lists-reverse-linked-list",
+      "roomId": "problem",
+      "sourceImagePath": "problems/chain-workshop/re-link/prep-linked-lists-reverse-linked-list/room.png"
+    },
+    {
+      "itemId": "prep-linked-lists-reverse-nodes-in-k-group",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/chain-workshop/re-link/prep-linked-lists-reverse-nodes-in-k-group/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-linked-lists-reverse-nodes-in-k-group",
+      "roomId": "problem",
+      "sourceImagePath": "problems/chain-workshop/re-link/prep-linked-lists-reverse-nodes-in-k-group/room.png"
+    },
+    {
+      "itemId": "prep-linked-lists-sort-linked-list",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/chain-workshop/minions/prep-linked-lists-sort-linked-list/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-linked-lists-sort-linked-list",
+      "roomId": "problem",
+      "sourceImagePath": "problems/chain-workshop/minions/prep-linked-lists-sort-linked-list/room.png"
+    },
+    {
+      "itemId": "validate-parentheses-core",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/plate-tower/buffer/validate-parentheses-core/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "validate-parentheses-core",
+      "roomId": "problem",
+      "sourceImagePath": "problems/plate-tower/buffer/validate-parentheses-core/room.png"
+    },
+    {
+      "itemId": "prep-stacks-queues-basic-calculator",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/plate-tower/buffer/prep-stacks-queues-basic-calculator/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-stacks-queues-basic-calculator",
+      "roomId": "problem",
+      "sourceImagePath": "problems/plate-tower/buffer/prep-stacks-queues-basic-calculator/room.png"
+    },
+    {
+      "itemId": "prep-stacks-queues-buildings-with-an-ocean-view",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/magnifying-glass/prep-stacks-queues-buildings-with-an-ocean-view/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-stacks-queues-buildings-with-an-ocean-view",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/magnifying-glass/prep-stacks-queues-buildings-with-an-ocean-view/room.png"
+    },
+    {
+      "itemId": "prep-stacks-queues-calculate-infix",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/plate-tower/buffer/prep-stacks-queues-calculate-infix/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-stacks-queues-calculate-infix",
+      "roomId": "problem",
+      "sourceImagePath": "problems/plate-tower/buffer/prep-stacks-queues-calculate-infix/room.png"
+    },
+    {
+      "itemId": "prep-stacks-queues-calculate-postfix",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/plate-tower/magnifying-glass/prep-stacks-queues-calculate-postfix/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-stacks-queues-calculate-postfix",
+      "roomId": "problem",
+      "sourceImagePath": "problems/plate-tower/magnifying-glass/prep-stacks-queues-calculate-postfix/room.png"
+    },
+    {
+      "itemId": "prep-stacks-queues-decode-string",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/compositor-bench/buffer/prep-stacks-queues-decode-string/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-stacks-queues-decode-string",
+      "roomId": "problem",
+      "sourceImagePath": "problems/compositor-bench/buffer/prep-stacks-queues-decode-string/room.png"
+    },
+    {
+      "itemId": "prep-stacks-queues-find-max-in-sliding-window",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/taller-arrival/prep-stacks-queues-find-max-in-sliding-window/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-stacks-queues-find-max-in-sliding-window",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/taller-arrival/prep-stacks-queues-find-max-in-sliding-window/room.png"
+    },
+    {
+      "itemId": "prep-stacks-queues-find-moving-average-in-sliding",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/conveyor-slot/magnifying-glass/prep-stacks-queues-find-moving-average-in-sliding/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-stacks-queues-find-moving-average-in-sliding",
+      "roomId": "problem",
+      "sourceImagePath": "problems/conveyor-slot/magnifying-glass/prep-stacks-queues-find-moving-average-in-sliding/room.png"
+    },
+    {
+      "itemId": "prep-stacks-queues-implement-queue-with-max",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/ticket-hallway/taller-arrival/prep-stacks-queues-implement-queue-with-max/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-stacks-queues-implement-queue-with-max",
+      "roomId": "problem",
+      "sourceImagePath": "problems/ticket-hallway/taller-arrival/prep-stacks-queues-implement-queue-with-max/room.png"
+    },
+    {
+      "itemId": "prep-stacks-queues-implement-stack-with-min",
+      "roomId": "problem",
+      "sourceImagePath": "problems/plate-tower/magnifying-glass/prep-stacks-queues-implement-stack-with-min/room.png"
+    },
+    {
+      "itemId": "prep-stacks-queues-infix-to-postfix",
+      "roomId": "problem",
+      "sourceImagePath": "problems/plate-tower/buffer/prep-stacks-queues-infix-to-postfix/room.png"
+    },
+    {
+      "itemId": "prep-stacks-queues-prefix-to-postfix",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/plate-tower/buffer/prep-stacks-queues-prefix-to-postfix/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-stacks-queues-prefix-to-postfix",
+      "roomId": "problem",
+      "sourceImagePath": "problems/plate-tower/buffer/prep-stacks-queues-prefix-to-postfix/room.png"
+    },
+    {
+      "itemId": "prep-stacks-queues-simplify-path",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/plate-tower/buffer/prep-stacks-queues-simplify-path/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-stacks-queues-simplify-path",
+      "roomId": "problem",
+      "sourceImagePath": "problems/plate-tower/buffer/prep-stacks-queues-simplify-path/room.png"
+    },
+    {
+      "itemId": "prep-stacks-queues-trapping-rain-water",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/long-arms/prep-stacks-queues-trapping-rain-water/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-stacks-queues-trapping-rain-water",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/long-arms/prep-stacks-queues-trapping-rain-water/room.png"
+    },
+    {
+      "itemId": "tree-traversals",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/stairwell-landing/badger/tree-traversals/variants/room-visual-cue-example-fixed.png"
+    },
+    {
+      "itemId": "tree-traversals",
+      "roomId": "problem",
+      "sourceImagePath": "problems/stairwell-landing/badger/tree-traversals/room.png"
+    },
+    {
+      "itemId": "tree-traversals",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/stairwell-landing/badger/tree-traversals/variants/room-extended.png"
+    },
+    {
+      "itemId": "tree-traversals",
+      "roomId": "problem-alternate-visual-cue",
+      "sourceImagePath": "problems/stairwell-landing/badger/tree-traversals/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "trie",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/nesting-drawers/buffer/trie/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "trie",
+      "roomId": "problem",
+      "sourceImagePath": "problems/nesting-drawers/buffer/trie/room.png"
+    },
+    {
+      "itemId": "prep-trees-binary-search-tree-iterator",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/stairwell-landing/badger/prep-trees-binary-search-tree-iterator/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-trees-binary-search-tree-iterator",
+      "roomId": "problem",
+      "sourceImagePath": "problems/stairwell-landing/badger/prep-trees-binary-search-tree-iterator/room.png"
+    },
+    {
+      "itemId": "prep-trees-binary-tree-maximum-path-sum",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/stairwell-landing/badger/prep-trees-binary-tree-maximum-path-sum/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-trees-binary-tree-maximum-path-sum",
+      "roomId": "problem",
+      "sourceImagePath": "problems/stairwell-landing/badger/prep-trees-binary-tree-maximum-path-sum/room.png"
+    },
+    {
+      "itemId": "prep-trees-binary-tree-right-side-view",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/stairwell-landing/badger/prep-trees-binary-tree-right-side-view/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-trees-binary-tree-traversal-iteratively",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/stairwell-landing/badger/prep-trees-binary-tree-traversal-iteratively/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-trees-binary-tree-traversal-iteratively",
+      "roomId": "problem",
+      "sourceImagePath": "problems/stairwell-landing/badger/prep-trees-binary-tree-traversal-iteratively/room.png"
+    },
+    {
+      "itemId": "prep-trees-binary-tree-vertical-order-traversal",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/stairwell-landing/gigabyte/prep-trees-binary-tree-vertical-order-traversal/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-trees-binary-tree-vertical-order-traversal",
+      "roomId": "problem",
+      "sourceImagePath": "problems/stairwell-landing/gigabyte/prep-trees-binary-tree-vertical-order-traversal/room.png"
+    },
+    {
+      "itemId": "prep-trees-binary-tree-zigzag-level-order-traversal",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/stairwell-landing/gigabyte/prep-trees-binary-tree-zigzag-level-order-traversal/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-trees-binary-tree-zigzag-level-order-traversal",
+      "roomId": "problem",
+      "sourceImagePath": "problems/stairwell-landing/gigabyte/prep-trees-binary-tree-zigzag-level-order-traversal/room.png"
+    },
+    {
+      "itemId": "prep-trees-convert-binary-search-tree-to-sorted-doubly-linked-list",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/stairwell-landing/badger/prep-trees-convert-binary-search-tree-to-sorted-doubly-linked-list/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-trees-convert-binary-search-tree-to-sorted-doubly-linked-list",
+      "roomId": "problem",
+      "sourceImagePath": "problems/stairwell-landing/badger/prep-trees-convert-binary-search-tree-to-sorted-doubly-linked-list/room.png"
+    },
+    {
+      "itemId": "prep-trees-convert-binary-tree-to-doubly",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/chain-workshop/re-link/prep-trees-convert-binary-tree-to-doubly/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-trees-convert-binary-tree-to-doubly",
+      "roomId": "problem",
+      "sourceImagePath": "problems/chain-workshop/re-link/prep-trees-convert-binary-tree-to-doubly/room.png"
+    },
+    {
+      "itemId": "prep-trees-convert-sorted-array-to-bst",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/stairwell-landing/minions/prep-trees-convert-sorted-array-to-bst/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-trees-convert-sorted-array-to-bst",
+      "roomId": "problem",
+      "sourceImagePath": "problems/stairwell-landing/minions/prep-trees-convert-sorted-array-to-bst/room.png"
+    },
+    {
+      "itemId": "prep-trees-convert-sorted-linked-list-to-bst",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/chain-workshop/minions/prep-trees-convert-sorted-linked-list-to-bst/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-trees-convert-sorted-linked-list-to-bst",
+      "roomId": "problem",
+      "sourceImagePath": "problems/chain-workshop/minions/prep-trees-convert-sorted-linked-list-to-bst/room.png"
+    },
+    {
+      "itemId": "prep-trees-count-good-nodes-in-binary-tree",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/stairwell-landing/badger/prep-trees-count-good-nodes-in-binary-tree/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-trees-count-good-nodes-in-binary-tree",
+      "roomId": "problem",
+      "sourceImagePath": "problems/stairwell-landing/badger/prep-trees-count-good-nodes-in-binary-tree/room.png"
+    },
+    {
+      "itemId": "prep-trees-find-distance-of-two-nodes",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/stairwell-landing/badger/prep-trees-find-distance-of-two-nodes/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-trees-find-distance-of-two-nodes",
+      "roomId": "problem",
+      "sourceImagePath": "problems/stairwell-landing/badger/prep-trees-find-distance-of-two-nodes/room.png"
+    },
+    {
+      "itemId": "prep-trees-nary-tree-distance-of-two-nodes",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/stairwell-landing/gigabyte/prep-trees-nary-tree-distance-of-two-nodes/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-trees-nary-tree-distance-of-two-nodes",
+      "roomId": "problem",
+      "sourceImagePath": "problems/stairwell-landing/gigabyte/prep-trees-nary-tree-distance-of-two-nodes/room.png"
+    },
+    {
+      "itemId": "prep-trees-find-kth-largest-in-bst",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/stairwell-landing/badger/prep-trees-find-kth-largest-in-bst/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-trees-find-kth-largest-in-bst",
+      "roomId": "problem",
+      "sourceImagePath": "problems/stairwell-landing/badger/prep-trees-find-kth-largest-in-bst/room.png"
+    },
+    {
+      "itemId": "prep-trees-find-leaves-of-binary-tree",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/stairwell-landing/badger/prep-trees-find-leaves-of-binary-tree/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-trees-find-leaves-of-binary-tree",
+      "roomId": "problem",
+      "sourceImagePath": "problems/stairwell-landing/badger/prep-trees-find-leaves-of-binary-tree/room.png"
+    },
+    {
+      "itemId": "prep-trees-nary-tree-lowest-common-ancestor",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/stairwell-landing/badger/prep-trees-nary-tree-lowest-common-ancestor/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-trees-nary-tree-lowest-common-ancestor",
+      "roomId": "problem",
+      "sourceImagePath": "problems/stairwell-landing/badger/prep-trees-nary-tree-lowest-common-ancestor/room.png"
+    },
+    {
+      "itemId": "prep-trees-flip-tree",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/stairwell-landing/badger/prep-trees-flip-tree/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-trees-flip-tree",
+      "roomId": "problem",
+      "sourceImagePath": "problems/stairwell-landing/badger/prep-trees-flip-tree/room.png"
+    },
+    {
+      "itemId": "prep-trees-get-diameter",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/stairwell-landing/badger/prep-trees-get-diameter/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-trees-get-diameter",
+      "roomId": "problem",
+      "sourceImagePath": "problems/stairwell-landing/badger/prep-trees-get-diameter/room.png"
+    },
+    {
+      "itemId": "prep-trees-nary-tree-diameter",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/stairwell-landing/badger/prep-trees-nary-tree-diameter/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-trees-nary-tree-diameter",
+      "roomId": "problem",
+      "sourceImagePath": "problems/stairwell-landing/badger/prep-trees-nary-tree-diameter/room.png"
+    },
+    {
+      "itemId": "prep-trees-get-height",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/stairwell-landing/badger/prep-trees-get-height/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-trees-get-height",
+      "roomId": "problem",
+      "sourceImagePath": "problems/stairwell-landing/badger/prep-trees-get-height/room.png"
+    },
+    {
+      "itemId": "prep-trees-nary-tree-height",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/stairwell-landing/badger/prep-trees-nary-tree-height/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-trees-nary-tree-height",
+      "roomId": "problem",
+      "sourceImagePath": "problems/stairwell-landing/badger/prep-trees-nary-tree-height/room.png"
+    },
+    {
+      "itemId": "prep-trees-inorder-successor-in-bst",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/stairwell-landing/split-staircase/prep-trees-inorder-successor-in-bst/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-trees-inorder-successor-in-bst",
+      "roomId": "problem",
+      "sourceImagePath": "problems/stairwell-landing/split-staircase/prep-trees-inorder-successor-in-bst/room.png"
+    },
+    {
+      "itemId": "prep-trees-is-balanced",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/stairwell-landing/badger/prep-trees-is-balanced/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-trees-is-balanced",
+      "roomId": "problem",
+      "sourceImagePath": "problems/stairwell-landing/badger/prep-trees-is-balanced/room.png"
+    },
+    {
+      "itemId": "prep-trees-is-bst",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/stairwell-landing/badger/prep-trees-is-bst/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-trees-is-bst",
+      "roomId": "problem",
+      "sourceImagePath": "problems/stairwell-landing/badger/prep-trees-is-bst/room.png"
+    },
+    {
+      "itemId": "prep-trees-is-complete",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/stairwell-landing/gigabyte/prep-trees-is-complete/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-trees-is-complete",
+      "roomId": "problem",
+      "sourceImagePath": "problems/stairwell-landing/gigabyte/prep-trees-is-complete/room.png"
+    },
+    {
+      "itemId": "prep-trees-is-subtree",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/stairwell-landing/badger/prep-trees-is-subtree/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-trees-is-subtree",
+      "roomId": "problem",
+      "sourceImagePath": "problems/stairwell-landing/badger/prep-trees-is-subtree/room.png"
+    },
+    {
+      "itemId": "prep-trees-is-symmetric",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/stairwell-landing/badger/prep-trees-is-symmetric/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-trees-is-symmetric",
+      "roomId": "problem",
+      "sourceImagePath": "problems/stairwell-landing/badger/prep-trees-is-symmetric/room.png"
+    },
+    {
+      "itemId": "prep-trees-level-order",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/stairwell-landing/gigabyte/prep-trees-level-order/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-trees-level-order",
+      "roomId": "problem",
+      "sourceImagePath": "problems/stairwell-landing/gigabyte/prep-trees-level-order/room.png"
+    },
+    {
+      "itemId": "prep-trees-nary-tree-level-order",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/stairwell-landing/gigabyte/prep-trees-nary-tree-level-order/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-trees-nary-tree-level-order",
+      "roomId": "problem",
+      "sourceImagePath": "problems/stairwell-landing/gigabyte/prep-trees-nary-tree-level-order/room.png"
+    },
+    {
+      "itemId": "prep-trees-longest-path-with-different-adjacent-characters",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/stairwell-landing/badger/prep-trees-longest-path-with-different-adjacent-characters/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-trees-longest-path-with-different-adjacent-characters",
+      "roomId": "problem",
+      "sourceImagePath": "problems/stairwell-landing/badger/prep-trees-longest-path-with-different-adjacent-characters/room.png"
+    },
+    {
+      "itemId": "prep-trees-lowest-common-ancestor-of-a-binary-tree",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/stairwell-landing/badger/prep-trees-lowest-common-ancestor-of-a-binary-tree/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-trees-lowest-common-ancestor-of-a-binary-tree",
+      "roomId": "problem",
+      "sourceImagePath": "problems/stairwell-landing/badger/prep-trees-lowest-common-ancestor-of-a-binary-tree/room.png"
+    },
+    {
+      "itemId": "prep-trees-lowest-common-ancestor-of-a-binary-tree-iii",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/stairwell-landing/two-windows/prep-trees-lowest-common-ancestor-of-a-binary-tree-iii/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-trees-lowest-common-ancestor-of-a-binary-tree-iii",
+      "roomId": "problem",
+      "sourceImagePath": "problems/stairwell-landing/two-windows/prep-trees-lowest-common-ancestor-of-a-binary-tree-iii/room.png"
+    },
+    {
+      "itemId": "prep-trees-nary-tree-monarchy-succession",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/stairwell-landing/badger/prep-trees-nary-tree-monarchy-succession/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-trees-nary-tree-monarchy-succession",
+      "roomId": "problem",
+      "sourceImagePath": "problems/stairwell-landing/badger/prep-trees-nary-tree-monarchy-succession/room.png"
+    },
+    {
+      "itemId": "prep-trees-nary-tree-traversal-iteratively",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/stairwell-landing/badger/prep-trees-nary-tree-traversal-iteratively/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-trees-nary-tree-traversal-iteratively",
+      "roomId": "problem",
+      "sourceImagePath": "problems/stairwell-landing/badger/prep-trees-nary-tree-traversal-iteratively/room.png"
+    },
+    {
+      "itemId": "prep-trees-path-sum-to-k",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/stairwell-landing/badger/prep-trees-path-sum-to-k/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-trees-path-sum-to-k",
+      "roomId": "problem",
+      "sourceImagePath": "problems/stairwell-landing/badger/prep-trees-path-sum-to-k/room.png"
+    },
+    {
+      "itemId": "prep-trees-populate-next-pointers-to-right",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/stairwell-landing/gigabyte/prep-trees-populate-next-pointers-to-right/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-trees-populate-next-pointers-to-right",
+      "roomId": "problem",
+      "sourceImagePath": "problems/stairwell-landing/gigabyte/prep-trees-populate-next-pointers-to-right/room.png"
+    },
+    {
+      "itemId": "prep-trees-print-all-root-to-leaf-paths",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/stairwell-landing/badger/prep-trees-print-all-root-to-leaf-paths/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-trees-print-all-root-to-leaf-paths",
+      "roomId": "problem",
+      "sourceImagePath": "problems/stairwell-landing/badger/prep-trees-print-all-root-to-leaf-paths/room.png"
+    },
+    {
+      "itemId": "prep-trees-print-leaves",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/stairwell-landing/badger/prep-trees-print-leaves/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-trees-print-leaves",
+      "roomId": "problem",
+      "sourceImagePath": "problems/stairwell-landing/badger/prep-trees-print-leaves/room.png"
+    },
+    {
+      "itemId": "prep-trees-print-side-view",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/stairwell-landing/gigabyte/prep-trees-print-side-view/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-trees-print-side-view",
+      "roomId": "problem",
+      "sourceImagePath": "problems/stairwell-landing/gigabyte/prep-trees-print-side-view/room.png"
+    },
+    {
+      "itemId": "prep-trees-print-vertical",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/stairwell-landing/gigabyte/prep-trees-print-vertical/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-trees-print-vertical",
+      "roomId": "problem",
+      "sourceImagePath": "problems/stairwell-landing/gigabyte/prep-trees-print-vertical/room.png"
+    },
+    {
+      "itemId": "prep-trees-recover-binary-search-tree",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/stairwell-landing/badger/prep-trees-recover-binary-search-tree/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-trees-recover-binary-search-tree",
+      "roomId": "problem",
+      "sourceImagePath": "problems/stairwell-landing/badger/prep-trees-recover-binary-search-tree/room.png"
+    },
+    {
+      "itemId": "prep-trees-serialize-and-deserialize",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/stairwell-landing/gigabyte/prep-trees-serialize-and-deserialize/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-trees-serialize-and-deserialize",
+      "roomId": "problem",
+      "sourceImagePath": "problems/stairwell-landing/gigabyte/prep-trees-serialize-and-deserialize/room.png"
+    },
+    {
+      "itemId": "prep-trees-serialize-and-deserialize-binary-tree",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/stairwell-landing/badger/prep-trees-serialize-and-deserialize-binary-tree/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-trees-serialize-and-deserialize-binary-tree",
+      "roomId": "problem",
+      "sourceImagePath": "problems/stairwell-landing/badger/prep-trees-serialize-and-deserialize-binary-tree/room.png"
+    },
+    {
+      "itemId": "prep-trees-step-by-step-directions-from-a-binary-tree-node-to-another",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/stairwell-landing/badger/prep-trees-step-by-step-directions-from-a-binary-tree-node-to-another/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-trees-step-by-step-directions-from-a-binary-tree-node-to-another",
+      "roomId": "problem",
+      "sourceImagePath": "problems/stairwell-landing/badger/prep-trees-step-by-step-directions-from-a-binary-tree-node-to-another/room.png"
+    },
+    {
+      "itemId": "prep-trees-sum-of-nodes",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/stairwell-landing/badger/prep-trees-sum-of-nodes/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-trees-sum-of-nodes",
+      "roomId": "problem",
+      "sourceImagePath": "problems/stairwell-landing/badger/prep-trees-sum-of-nodes/room.png"
+    },
+    {
+      "itemId": "prep-trees-vertical-order-traversal-of-a-binary-tree",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/stairwell-landing/gigabyte/prep-trees-vertical-order-traversal-of-a-binary-tree/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-trees-vertical-order-traversal-of-a-binary-tree",
+      "roomId": "problem",
+      "sourceImagePath": "problems/stairwell-landing/gigabyte/prep-trees-vertical-order-traversal-of-a-binary-tree/room.png"
+    },
+    {
+      "itemId": "trie-methods-core",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/nesting-drawers/magnifying-glass/trie-methods-core/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "trie-methods-core",
+      "roomId": "problem",
+      "sourceImagePath": "problems/nesting-drawers/magnifying-glass/trie-methods-core/room.png"
+    },
+    {
+      "itemId": "prep-tries-find-distinct-palindromic-sub",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/nesting-drawers/badger/prep-tries-find-distinct-palindromic-sub/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-tries-find-distinct-palindromic-sub",
+      "roomId": "problem",
+      "sourceImagePath": "problems/nesting-drawers/badger/prep-tries-find-distinct-palindromic-sub/room.png"
+    },
+    {
+      "itemId": "prep-tries-longest-repeated-substring",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/compositor-bench/buffer/prep-tries-longest-repeated-substring/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-tries-longest-repeated-substring",
+      "roomId": "problem",
+      "sourceImagePath": "problems/compositor-bench/buffer/prep-tries-longest-repeated-substring/room.png"
+    },
+    {
+      "itemId": "heap-operations",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/trophy-shelf/shelf-rank/heap-operations/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "heap-operations",
+      "roomId": "problem",
+      "sourceImagePath": "problems/trophy-shelf/shelf-rank/heap-operations/room.png"
+    },
+    {
+      "itemId": "sorted-matrix-search-core",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/tiled-floor/long-arms/sorted-matrix-search-core/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "sorted-matrix-search-core",
+      "roomId": "problem",
+      "sourceImagePath": "problems/tiled-floor/long-arms/sorted-matrix-search-core/room.png"
+    },
+    {
+      "itemId": "prep-matrices-battleships-in-a-board",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/tiled-floor/tile-march/prep-matrices-battleships-in-a-board/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-matrices-battleships-in-a-board",
+      "roomId": "problem",
+      "sourceImagePath": "problems/tiled-floor/tile-march/prep-matrices-battleships-in-a-board/room.png"
+    },
+    {
+      "itemId": "prep-matrices-check-if-word-can-be-placed-in-crossword",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/tiled-floor/buffer/prep-matrices-check-if-word-can-be-placed-in-crossword/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-matrices-check-if-word-can-be-placed-in-crossword",
+      "roomId": "problem",
+      "sourceImagePath": "problems/tiled-floor/buffer/prep-matrices-check-if-word-can-be-placed-in-crossword/room.png"
+    },
+    {
+      "itemId": "prep-matrices-diagonal-traverse",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/tiled-floor/tile-march/prep-matrices-diagonal-traverse/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-matrices-diagonal-traverse",
+      "roomId": "problem",
+      "sourceImagePath": "problems/tiled-floor/tile-march/prep-matrices-diagonal-traverse/room.png"
+    },
+    {
+      "itemId": "prep-matrices-fill-rows-and-columns-with-1s",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/tiled-floor/tile-march/prep-matrices-fill-rows-and-columns-with-1s/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-matrices-fill-rows-and-columns-with-1s",
+      "roomId": "problem",
+      "sourceImagePath": "problems/tiled-floor/tile-march/prep-matrices-fill-rows-and-columns-with-1s/room.png"
+    },
+    {
+      "itemId": "prep-matrices-find-path-between-cells",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/partition-maze/badger/prep-matrices-find-path-between-cells/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-matrices-find-path-between-cells",
+      "roomId": "problem",
+      "sourceImagePath": "problems/partition-maze/badger/prep-matrices-find-path-between-cells/room.png"
+    },
+    {
+      "itemId": "prep-matrices-find-path-between-cells",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/partition-maze/badger/prep-matrices-find-path-between-cells/variants/room-extended.png"
+    },
+    {
+      "itemId": "prep-matrices-longest-increasing-path",
+      "roomId": "problem",
+      "sourceImagePath": "problems/partition-maze/big-head/prep-matrices-longest-increasing-path/room.png"
+    },
+    {
+      "itemId": "prep-matrices-longest-increasing-path",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/partition-maze/big-head/prep-matrices-longest-increasing-path/variants/room-extended.png"
+    },
+    {
+      "itemId": "prep-matrices-longest-increasing-path",
+      "roomId": "problem-alternate-visual-cue",
+      "sourceImagePath": "problems/partition-maze/big-head/prep-matrices-longest-increasing-path/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-matrices-longest-increasing-path-in-a-matrix",
+      "roomId": "problem",
+      "sourceImagePath": "problems/partition-maze/big-head/prep-matrices-longest-increasing-path-in-a-matrix/room.png"
+    },
+    {
+      "itemId": "prep-matrices-longest-increasing-path-in-a-matrix",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/partition-maze/big-head/prep-matrices-longest-increasing-path-in-a-matrix/variants/room-extended.png"
+    },
+    {
+      "itemId": "prep-matrices-longest-increasing-path-in-a-matrix",
+      "roomId": "problem-alternate-visual-cue-v2-6",
+      "sourceImagePath": "problems/partition-maze/big-head/prep-matrices-longest-increasing-path-in-a-matrix/variants/room-visual-cue-v2.6.png"
+    },
+    {
+      "itemId": "prep-matrices-longest-increasing-path-in-a-matrix",
+      "roomId": "problem-alternate-visual-cue",
+      "sourceImagePath": "problems/partition-maze/big-head/prep-matrices-longest-increasing-path-in-a-matrix/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-matrices-longest-line-of-consecutive-one-in-matrix",
+      "roomId": "problem",
+      "sourceImagePath": "problems/tiled-floor/big-head/prep-matrices-longest-line-of-consecutive-one-in-matrix/room.png"
+    },
+    {
+      "itemId": "prep-matrices-longest-line-of-consecutive-one-in-matrix",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/tiled-floor/big-head/prep-matrices-longest-line-of-consecutive-one-in-matrix/variants/room-extended.png"
+    },
+    {
+      "itemId": "prep-matrices-longest-line-of-consecutive-one-in-matrix",
+      "roomId": "problem-alternate-visual-cue",
+      "sourceImagePath": "problems/tiled-floor/big-head/prep-matrices-longest-line-of-consecutive-one-in-matrix/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-matrices-max-region",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/partition-maze/badger/prep-matrices-max-region/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-matrices-max-region",
+      "roomId": "problem",
+      "sourceImagePath": "problems/partition-maze/badger/prep-matrices-max-region/room.png"
+    },
+    {
+      "itemId": "prep-matrices-max-region",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/partition-maze/badger/prep-matrices-max-region/variants/room-extended.png"
+    },
+    {
+      "itemId": "prep-matrices-min-distance-of-meeting-point",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/long-arms/prep-matrices-min-distance-of-meeting-point/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-matrices-min-distance-of-meeting-point",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/long-arms/prep-matrices-min-distance-of-meeting-point/room.png"
+    },
+    {
+      "itemId": "prep-matrices-nearest-bikes",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/tiled-floor/magnifying-glass/prep-matrices-nearest-bikes/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-matrices-nearest-bikes",
+      "roomId": "problem",
+      "sourceImagePath": "problems/tiled-floor/magnifying-glass/prep-matrices-nearest-bikes/room.png"
+    },
+    {
+      "itemId": "prep-matrices-print-matrix-in-spiral-order",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/tiled-floor/tile-march/prep-matrices-print-matrix-in-spiral-order/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-matrices-print-matrix-in-spiral-order",
+      "roomId": "problem",
+      "sourceImagePath": "problems/tiled-floor/tile-march/prep-matrices-print-matrix-in-spiral-order/room.png"
+    },
+    {
+      "itemId": "prep-matrices-remove-all-ones-with-row-and-column-flips",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/tiled-floor/two-windows/prep-matrices-remove-all-ones-with-row-and-column-flips/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-matrices-remove-all-ones-with-row-and-column-flips",
+      "roomId": "problem",
+      "sourceImagePath": "problems/tiled-floor/two-windows/prep-matrices-remove-all-ones-with-row-and-column-flips/room.png"
+    },
+    {
+      "itemId": "prep-matrices-rotate-matrix-by-90-degrees",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/tiled-floor/chalk-pair/prep-matrices-rotate-matrix-by-90-degrees/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-matrices-rotate-matrix-by-90-degrees",
+      "roomId": "problem",
+      "sourceImagePath": "problems/tiled-floor/chalk-pair/prep-matrices-rotate-matrix-by-90-degrees/room.png"
+    },
+    {
+      "itemId": "prep-matrices-search-a-2d-matrix-ii",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/tiled-floor/long-arms/prep-matrices-search-a-2d-matrix-ii/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-matrices-search-a-2d-matrix-ii",
+      "roomId": "problem",
+      "sourceImagePath": "problems/tiled-floor/long-arms/prep-matrices-search-a-2d-matrix-ii/room.png"
+    },
+    {
+      "itemId": "prep-matrices-spiral-matrix",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/tiled-floor/tile-march/prep-matrices-spiral-matrix/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-matrices-spiral-matrix",
+      "roomId": "problem",
+      "sourceImagePath": "problems/tiled-floor/tile-march/prep-matrices-spiral-matrix/room.png"
+    },
+    {
+      "itemId": "prep-matrices-word-search-on-board",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/partition-maze/badger/prep-matrices-word-search-on-board/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-matrices-word-search-on-board",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/partition-maze/badger/prep-matrices-word-search-on-board/variants/room-extended.png"
+    },
+    {
+      "itemId": "department-salaries-core",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/magnifying-glass/department-salaries-core/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "department-salaries-core",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/magnifying-glass/department-salaries-core/room.png"
+    },
+    {
+      "itemId": "is-bipartite",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/partition-maze/gigabyte/is-bipartite/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "number-of-islands",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/partition-maze/badger/number-of-islands/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "topological-sort",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/bike-stand/badger/topological-sort/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "course-schedule",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/bike-stand/gigabyte/course-schedule/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "course-schedule",
+      "roomId": "problem",
+      "sourceImagePath": "problems/bike-stand/gigabyte/course-schedule/room.png"
+    },
+    {
+      "itemId": "course-schedule",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/bike-stand/gigabyte/course-schedule/variants/room-extended.png"
+    },
+    {
+      "itemId": "dijkstra",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/lantern-corridors/lamp-carrier/dijkstra/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "union-find",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/detective-corkboard/shortest-rope/union-find/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-0-01-bfs-shortest-reach",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/partition-maze/gigabyte/imp-0-01-bfs-shortest-reach/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-0-02-clone-graph",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/partition-maze/badger/imp-0-02-clone-graph/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-0-03-find-shortest-path-with-bfs",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/partition-maze/gigabyte/imp-0-03-find-shortest-path-with-bfs/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-0-03-find-shortest-path-with-bfs",
+      "roomId": "problem-alternate-book-four-nodes",
+      "sourceImagePath": "problems/partition-maze/gigabyte/imp-0-03-find-shortest-path-with-bfs/variants/room-book-four-nodes.png"
+    },
+    {
+      "itemId": "imp-0-04-graph-traversal",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/partition-maze/badger/imp-0-04-graph-traversal/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-0-05-has-path-from-source-to-destination",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/partition-maze/gigabyte/imp-0-05-has-path-from-source-to-destination/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-0-06-print-all-paths-from-source-to-destination",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/partition-maze/badger/imp-0-06-print-all-paths-from-source-to-destination/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-0-07-shortest-distance-from-all-buildings",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/tiled-floor/gigabyte/imp-0-07-shortest-distance-from-all-buildings/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-1-subset-component",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/badger/imp-1-subset-component/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-2-alien-dictionary",
+      "roomId": "problem",
+      "sourceImagePath": "problems/bike-stand/gigabyte/imp-2-alien-dictionary/room.png"
+    },
+    {
+      "itemId": "imp-3-remove-invalid-parentheses",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/compositor-bench/gigabyte/imp-3-remove-invalid-parentheses/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-3-remove-invalid-parentheses",
+      "roomId": "problem",
+      "sourceImagePath": "problems/compositor-bench/gigabyte/imp-3-remove-invalid-parentheses/room.png"
+    },
+    {
+      "itemId": "imp-4-floyd-city-of-blinding-lights",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/tiled-floor/big-head/imp-4-floyd-city-of-blinding-lights/variants/room-visual-cue-example-fixed.png"
+    },
+    {
+      "itemId": "imp-4-floyd-city-of-blinding-lights",
+      "roomId": "problem-alternate-visual-cue-v2-6",
+      "sourceImagePath": "problems/tiled-floor/big-head/imp-4-floyd-city-of-blinding-lights/variants/room-visual-cue-v2.6.png"
+    },
+    {
+      "itemId": "imp-4-floyd-city-of-blinding-lights",
+      "roomId": "problem-alternate-visual-cue",
+      "sourceImagePath": "problems/tiled-floor/big-head/imp-4-floyd-city-of-blinding-lights/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-5-swim-in-rising-water",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/trophy-shelf/shelf-rank/imp-5-swim-in-rising-water/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-5-swim-in-rising-water",
+      "roomId": "problem",
+      "sourceImagePath": "problems/trophy-shelf/shelf-rank/imp-5-swim-in-rising-water/room.png"
+    },
+    {
+      "itemId": "imp-8-merging-communities",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/detective-corkboard/family-table/imp-8-merging-communities/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-9-similar-string-groups",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/compositor-bench/family-table/imp-9-similar-string-groups/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-10-word-ladder",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/compositor-bench/gigabyte/imp-10-word-ladder/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-11-shortest-path-in-a-grid-with-obstacles-eliminati",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/partition-maze/gigabyte/imp-11-shortest-path-in-a-grid-with-obstacles-eliminati/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-12-shortest-path-in-binary-matrix",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/partition-maze/gigabyte/imp-12-shortest-path-in-binary-matrix/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-12-shortest-path-in-binary-matrix",
+      "roomId": "problem",
+      "sourceImagePath": "problems/partition-maze/gigabyte/imp-12-shortest-path-in-binary-matrix/room.png"
+    },
+    {
+      "itemId": "imp-13-robot-room-cleaner",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/partition-maze/badger/imp-13-robot-room-cleaner/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-14-the-earliest-moment-when-everyone-become-friends",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/detective-corkboard/family-table/imp-14-the-earliest-moment-when-everyone-become-friends/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-15-find-all-possible-recipes-from-given-supplies",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/bike-stand/gigabyte/imp-15-find-all-possible-recipes-from-given-supplies/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-16-detonate-the-maximum-bombs",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/partition-maze/badger/imp-16-detonate-the-maximum-bombs/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-17-maximal-network-rank",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/detective-corkboard/magnifying-glass/imp-17-maximal-network-rank/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-17-maximal-network-rank",
+      "roomId": "problem",
+      "sourceImagePath": "problems/detective-corkboard/magnifying-glass/imp-17-maximal-network-rank/room.png"
+    },
+    {
+      "itemId": "imp-18-number-of-good-paths",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/detective-corkboard/family-table/imp-18-number-of-good-paths/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-19-maximum-score-of-a-node-sequence",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/trophy-shelf/shelf-rank/imp-19-maximum-score-of-a-node-sequence/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-22-find-degree-of-vertex",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/detective-corkboard/magnifying-glass/imp-22-find-degree-of-vertex/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-23-detect-cycle",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/partition-maze/badger/imp-23-detect-cycle/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-25-critical-connections-in-a-network",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/stairwell-landing/badger/imp-25-critical-connections-in-a-network/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "binary-search",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/too-hot-too-cold/binary-search/variants/room-visual-cue-example-fixed.png"
+    },
+    {
+      "itemId": "binary-search",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/too-hot-too-cold/binary-search/room.png"
+    },
+    {
+      "itemId": "binary-search",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/pantry-run/too-hot-too-cold/binary-search/variants/room-extended.png"
+    },
+    {
+      "itemId": "binary-search",
+      "roomId": "problem-alternate-v2",
+      "sourceImagePath": "problems/pantry-run/too-hot-too-cold/binary-search/variants/room-v2.png"
+    },
+    {
+      "itemId": "binary-search",
+      "roomId": "problem-alternate-visual-cue",
+      "sourceImagePath": "problems/pantry-run/too-hot-too-cold/binary-search/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "binary-search-recursive",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/gear-machine/gear-nest/binary-search-recursive/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "binary-search-recursive",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/gear-machine/gear-nest/binary-search-recursive/variants/room-extended.png"
+    },
+    {
+      "itemId": "imp-46-search-in-rotated-sorted-array",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/too-hot-too-cold/imp-46-search-in-rotated-sorted-array/variants/room-visual-cue-example-fixed.png"
+    },
+    {
+      "itemId": "imp-46-search-in-rotated-sorted-array",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/too-hot-too-cold/imp-46-search-in-rotated-sorted-array/room.png"
+    },
+    {
+      "itemId": "imp-46-search-in-rotated-sorted-array",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/pantry-run/too-hot-too-cold/imp-46-search-in-rotated-sorted-array/variants/room-extended.png"
+    },
+    {
+      "itemId": "imp-46-search-in-rotated-sorted-array",
+      "roomId": "problem-alternate-v2",
+      "sourceImagePath": "problems/pantry-run/too-hot-too-cold/imp-46-search-in-rotated-sorted-array/variants/room-v2.png"
+    },
+    {
+      "itemId": "imp-46-search-in-rotated-sorted-array",
+      "roomId": "problem-alternate-visual-cue",
+      "sourceImagePath": "problems/pantry-run/too-hot-too-cold/imp-46-search-in-rotated-sorted-array/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-47-maximum-length-of-ribbon-cut",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/too-hot-too-cold/imp-47-maximum-length-of-ribbon-cut/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-47-maximum-length-of-ribbon-cut",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/too-hot-too-cold/imp-47-maximum-length-of-ribbon-cut/room.png"
+    },
+    {
+      "itemId": "imp-47-maximum-length-of-ribbon-cut",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/pantry-run/too-hot-too-cold/imp-47-maximum-length-of-ribbon-cut/variants/room-extended.png"
+    },
+    {
+      "itemId": "imp-48-find-smallest-letter-greater-than-target",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/compositor-bench/too-hot-too-cold/imp-48-find-smallest-letter-greater-than-target/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-49-kth-largest-element-in-an-array",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/gear-nest/imp-49-kth-largest-element-in-an-array/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-50-find-right-interval",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/hotel-booking-board/too-hot-too-cold/imp-50-find-right-interval/variants/room-visual-cue-v2.6.png"
+    },
+    {
+      "itemId": "imp-50-find-right-interval",
+      "roomId": "problem",
+      "sourceImagePath": "problems/hotel-booking-board/too-hot-too-cold/imp-50-find-right-interval/room.png"
+    },
+    {
+      "itemId": "imp-50-find-right-interval",
+      "roomId": "problem-alternate-visual-cue",
+      "sourceImagePath": "problems/hotel-booking-board/too-hot-too-cold/imp-50-find-right-interval/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-51-missing-number-in-arithmetic-progression",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/too-hot-too-cold/imp-51-missing-number-in-arithmetic-progression/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-51-missing-number-in-arithmetic-progression",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/too-hot-too-cold/imp-51-missing-number-in-arithmetic-progression/room.png"
+    },
+    {
+      "itemId": "imp-52-missing-number",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/chalk-pair/imp-52-missing-number/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-53-find-first-and-last-position-of-element-in-sorte",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/too-hot-too-cold/imp-53-find-first-and-last-position-of-element-in-sorte/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-53-find-first-and-last-position-of-element-in-sorte",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/too-hot-too-cold/imp-53-find-first-and-last-position-of-element-in-sorte/room.png"
+    },
+    {
+      "itemId": "imp-54-find-peak-element",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/too-hot-too-cold/imp-54-find-peak-element/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-54-find-peak-element",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/too-hot-too-cold/imp-54-find-peak-element/room.png"
+    },
+    {
+      "itemId": "imp-55-leftmost-column-with-at-least-a-one",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/tiled-floor/tile-march/imp-55-leftmost-column-with-at-least-a-one/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "imp-56-squares-of-a-sorted-array",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/long-arms/imp-56-squares-of-a-sorted-array/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "minimum-window-substring-core",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/compositor-bench/sliding-window/minimum-window-substring-core/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "minimum-window-substring-core",
+      "roomId": "problem",
+      "sourceImagePath": "problems/compositor-bench/sliding-window/minimum-window-substring-core/room.png"
+    },
+    {
+      "itemId": "three-sum-core",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/long-arms/three-sum-core/room.png"
+    },
+    {
+      "itemId": "three-sum-core",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/pantry-run/long-arms/three-sum-core/variants/room-extended.png"
+    },
+    {
+      "itemId": "three-sum-core",
+      "roomId": "problem-alternate-visual-cue",
+      "sourceImagePath": "problems/pantry-run/long-arms/three-sum-core/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-sorting-equal-sum-arrays-with-minimum-number-of-operations",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/greedy-grab/prep-sorting-equal-sum-arrays-with-minimum-number-of-operations/room.png"
+    },
+    {
+      "itemId": "prep-sorting-equal-sum-arrays-with-minimum-number-of-operations",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/pantry-run/greedy-grab/prep-sorting-equal-sum-arrays-with-minimum-number-of-operations/variants/room-extended.png"
+    },
+    {
+      "itemId": "prep-sorting-equal-sum-arrays-with-minimum-number-of-operations",
+      "roomId": "problem-alternate-visual-cue",
+      "sourceImagePath": "problems/pantry-run/greedy-grab/prep-sorting-equal-sum-arrays-with-minimum-number-of-operations/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-sorting-max-chunks-to-make-sorted-ii",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/taller-arrival/prep-sorting-max-chunks-to-make-sorted-ii/variants/room-visual-cue-example-fixed.png"
+    },
+    {
+      "itemId": "prep-sorting-max-chunks-to-make-sorted-ii",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/taller-arrival/prep-sorting-max-chunks-to-make-sorted-ii/room.png"
+    },
+    {
+      "itemId": "prep-sorting-max-chunks-to-make-sorted-ii",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/pantry-run/taller-arrival/prep-sorting-max-chunks-to-make-sorted-ii/variants/room-extended.png"
+    },
+    {
+      "itemId": "prep-sorting-max-chunks-to-make-sorted-ii",
+      "roomId": "problem-alternate-visual-cue",
+      "sourceImagePath": "problems/pantry-run/taller-arrival/prep-sorting-max-chunks-to-make-sorted-ii/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-sorting-minimum-deletions-to-make-character-frequencies-unique",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/compositor-bench/buffer/prep-sorting-minimum-deletions-to-make-character-frequencies-unique/variants/room-visual-cue-example-fixed.png"
+    },
+    {
+      "itemId": "prep-sorting-minimum-deletions-to-make-character-frequencies-unique",
+      "roomId": "problem",
+      "sourceImagePath": "problems/compositor-bench/buffer/prep-sorting-minimum-deletions-to-make-character-frequencies-unique/room.png"
+    },
+    {
+      "itemId": "prep-sorting-minimum-deletions-to-make-character-frequencies-unique",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/compositor-bench/buffer/prep-sorting-minimum-deletions-to-make-character-frequencies-unique/variants/room-extended.png"
+    },
+    {
+      "itemId": "prep-sorting-minimum-deletions-to-make-character-frequencies-unique",
+      "roomId": "problem-alternate-visual-cue",
+      "sourceImagePath": "problems/compositor-bench/buffer/prep-sorting-minimum-deletions-to-make-character-frequencies-unique/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-sorting-sort-integers-by-the-power-value",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/gear-machine/big-head/prep-sorting-sort-integers-by-the-power-value/variants/room-visual-cue-v2.6.png"
+    },
+    {
+      "itemId": "prep-sorting-sort-integers-by-the-power-value",
+      "roomId": "problem",
+      "sourceImagePath": "problems/gear-machine/big-head/prep-sorting-sort-integers-by-the-power-value/room.png"
+    },
+    {
+      "itemId": "prep-sorting-sort-integers-by-the-power-value",
+      "roomId": "problem-alternate-visual-cue",
+      "sourceImagePath": "problems/gear-machine/big-head/prep-sorting-sort-integers-by-the-power-value/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-sorting-the-number-of-weak-characters-in-the-game",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/magnifying-glass/prep-sorting-the-number-of-weak-characters-in-the-game/variants/room-visual-cue-example-fixed.png"
+    },
+    {
+      "itemId": "prep-sorting-the-number-of-weak-characters-in-the-game",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/magnifying-glass/prep-sorting-the-number-of-weak-characters-in-the-game/room.png"
+    },
+    {
+      "itemId": "prep-sorting-the-number-of-weak-characters-in-the-game",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/pantry-run/magnifying-glass/prep-sorting-the-number-of-weak-characters-in-the-game/variants/room-extended.png"
+    },
+    {
+      "itemId": "prep-sorting-the-number-of-weak-characters-in-the-game",
+      "roomId": "problem-alternate-visual-cue",
+      "sourceImagePath": "problems/pantry-run/magnifying-glass/prep-sorting-the-number-of-weak-characters-in-the-game/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-sorting-top-k-frequent-elements",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/greedy-grab/prep-sorting-top-k-frequent-elements/variants/room-visual-cue-v2.6.png"
+    },
+    {
+      "itemId": "prep-sorting-top-k-frequent-elements",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/greedy-grab/prep-sorting-top-k-frequent-elements/room.png"
+    },
+    {
+      "itemId": "prep-sorting-top-k-frequent-elements",
+      "roomId": "problem-alternate-visual-cue",
+      "sourceImagePath": "problems/pantry-run/greedy-grab/prep-sorting-top-k-frequent-elements/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "subarray-sum-k-core",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/key-cabinet/magnifying-glass/subarray-sum-k-core/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "subarray-sum-k-core",
+      "roomId": "problem",
+      "sourceImagePath": "problems/key-cabinet/magnifying-glass/subarray-sum-k-core/room.png"
+    },
+    {
+      "itemId": "prep-prefix-sum-array-manipulation",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/rolled-sheet/prep-prefix-sum-array-manipulation/variants/room-visual-cue-example-fixed.png"
+    },
+    {
+      "itemId": "prep-prefix-sum-array-manipulation",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/rolled-sheet/prep-prefix-sum-array-manipulation/room.png"
+    },
+    {
+      "itemId": "prep-prefix-sum-array-manipulation",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/pantry-run/rolled-sheet/prep-prefix-sum-array-manipulation/variants/room-extended.png"
+    },
+    {
+      "itemId": "prep-prefix-sum-array-manipulation",
+      "roomId": "problem-alternate-visual-cue",
+      "sourceImagePath": "problems/pantry-run/rolled-sheet/prep-prefix-sum-array-manipulation/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-prefix-sum-continuous-subarray-sum",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/key-cabinet/chalk-pair/prep-prefix-sum-continuous-subarray-sum/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-prefix-sum-continuous-subarray-sum",
+      "roomId": "problem",
+      "sourceImagePath": "problems/key-cabinet/chalk-pair/prep-prefix-sum-continuous-subarray-sum/room.png"
+    },
+    {
+      "itemId": "powx-n-core",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/gear-machine/gear-nest/powx-n-core/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "powx-n-core",
+      "roomId": "problem",
+      "sourceImagePath": "problems/gear-machine/gear-nest/powx-n-core/room.png"
+    },
+    {
+      "itemId": "prep-math-add-binary",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/compositor-bench/buffer/prep-math-add-binary/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-math-add-binary",
+      "roomId": "problem",
+      "sourceImagePath": "problems/compositor-bench/buffer/prep-math-add-binary/room.png"
+    },
+    {
+      "itemId": "prep-math-add-two-big-string-numbers",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/compositor-bench/buffer/prep-math-add-two-big-string-numbers/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-math-add-two-big-string-numbers",
+      "roomId": "problem",
+      "sourceImagePath": "problems/compositor-bench/buffer/prep-math-add-two-big-string-numbers/room.png"
+    },
+    {
+      "itemId": "prep-math-base-26-encoding",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/compositor-bench/chalk-pair/prep-math-base-26-encoding/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-math-base-26-encoding",
+      "roomId": "problem",
+      "sourceImagePath": "problems/compositor-bench/chalk-pair/prep-math-base-26-encoding/room.png"
+    },
+    {
+      "itemId": "prep-math-basic-calculator-ii",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/plate-tower/buffer/prep-math-basic-calculator-ii/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-math-basic-calculator-ii",
+      "roomId": "problem",
+      "sourceImagePath": "problems/plate-tower/buffer/prep-math-basic-calculator-ii/room.png"
+    },
+    {
+      "itemId": "prep-math-cinema-seat-allocation",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/key-cabinet/byte-switches/prep-math-cinema-seat-allocation/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-math-cinema-seat-allocation",
+      "roomId": "problem",
+      "sourceImagePath": "problems/key-cabinet/byte-switches/prep-math-cinema-seat-allocation/room.png"
+    },
+    {
+      "itemId": "prep-math-convert-decimal-to-base-n",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/magnifying-glass/prep-math-convert-decimal-to-base-n/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-math-convert-decimal-to-base-n",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/magnifying-glass/prep-math-convert-decimal-to-base-n/room.png"
+    },
+    {
+      "itemId": "prep-math-convert-string-to-integer",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/compositor-bench/buffer/prep-math-convert-string-to-integer/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-math-convert-string-to-integer",
+      "roomId": "problem",
+      "sourceImagePath": "problems/compositor-bench/buffer/prep-math-convert-string-to-integer/room.png"
+    },
+    {
+      "itemId": "prep-math-count-set-bits-in-number",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/byte-switches/prep-math-count-set-bits-in-number/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-math-count-set-bits-in-number",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/byte-switches/prep-math-count-set-bits-in-number/room.png"
+    },
+    {
+      "itemId": "prep-math-convert-integer-to-roman-numeral",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/greedy-grab/prep-math-convert-integer-to-roman-numeral/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-math-convert-integer-to-roman-numeral",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/greedy-grab/prep-math-convert-integer-to-roman-numeral/room.png"
+    },
+    {
+      "itemId": "prep-math-factorial-number",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/chalk-pair/prep-math-factorial-number/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-math-factorial-number",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/chalk-pair/prep-math-factorial-number/room.png"
+    },
+    {
+      "itemId": "prep-math-fibonacci-number",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/rolled-sheet/prep-math-fibonacci-number/room.png"
+    },
+    {
+      "itemId": "prep-math-fibonacci-number",
+      "roomId": "problem-extended",
+      "sourceImagePath": "problems/pantry-run/rolled-sheet/prep-math-fibonacci-number/variants/room-extended.png"
+    },
+    {
+      "itemId": "prep-math-fibonacci-number",
+      "roomId": "problem-alternate-visual-cue",
+      "sourceImagePath": "problems/pantry-run/rolled-sheet/prep-math-fibonacci-number/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-math-find-missing-number",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/byte-switches/prep-math-find-missing-number/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-math-find-missing-number",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/byte-switches/prep-math-find-missing-number/room.png"
+    },
+    {
+      "itemId": "prep-math-find-single-number",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/byte-switches/prep-math-find-single-number/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-math-find-single-number",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/byte-switches/prep-math-find-single-number/room.png"
+    },
+    {
+      "itemId": "prep-math-fizzbuzz",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/compositor-bench/chalk-pair/prep-math-fizzbuzz/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-math-fizzbuzz",
+      "roomId": "problem",
+      "sourceImagePath": "problems/compositor-bench/chalk-pair/prep-math-fizzbuzz/room.png"
+    },
+    {
+      "itemId": "prep-math-hamming-distance",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/byte-switches/prep-math-hamming-distance/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-math-hamming-distance",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/byte-switches/prep-math-hamming-distance/room.png"
+    },
+    {
+      "itemId": "prep-math-integer-to-english-words",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/compositor-bench/chalk-pair/prep-math-integer-to-english-words/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-math-integer-to-english-words",
+      "roomId": "problem",
+      "sourceImagePath": "problems/compositor-bench/chalk-pair/prep-math-integer-to-english-words/room.png"
+    },
+    {
+      "itemId": "prep-math-is-binary",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/byte-switches/prep-math-is-binary/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-math-is-binary",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/byte-switches/prep-math-is-binary/room.png"
+    },
+    {
+      "itemId": "prep-math-is-odd-number",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/byte-switches/prep-math-is-odd-number/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-math-is-odd-number",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/byte-switches/prep-math-is-odd-number/room.png"
+    },
+    {
+      "itemId": "prep-math-is-palindromic-number",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/long-arms/prep-math-is-palindromic-number/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-math-is-palindromic-number",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/long-arms/prep-math-is-palindromic-number/room.png"
+    },
+    {
+      "itemId": "prep-math-is-strobogrammatic-number",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/compositor-bench/buffer/prep-math-is-strobogrammatic-number/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-math-is-strobogrammatic-number",
+      "roomId": "problem",
+      "sourceImagePath": "problems/compositor-bench/buffer/prep-math-is-strobogrammatic-number/room.png"
+    },
+    {
+      "itemId": "prep-math-k-closest-points-to-origin",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/magnifying-glass/prep-math-k-closest-points-to-origin/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-math-k-closest-points-to-origin",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/magnifying-glass/prep-math-k-closest-points-to-origin/room.png"
+    },
+    {
+      "itemId": "prep-math-log-two",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/byte-switches/prep-math-log-two/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-math-log-two",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/byte-switches/prep-math-log-two/room.png"
+    },
+    {
+      "itemId": "prep-math-maximum-number-of-visible-points",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/sliding-window/prep-math-maximum-number-of-visible-points/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-math-maximum-number-of-visible-points",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/sliding-window/prep-math-maximum-number-of-visible-points/room.png"
+    },
+    {
+      "itemId": "prep-math-maximum-split-of-positive-even-integers",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/greedy-grab/prep-math-maximum-split-of-positive-even-integers/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-math-maximum-split-of-positive-even-integers",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/greedy-grab/prep-math-maximum-split-of-positive-even-integers/room.png"
+    },
+    {
+      "itemId": "prep-math-maximum-swap",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/greedy-grab/prep-math-maximum-swap/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-math-maximum-swap",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/greedy-grab/prep-math-maximum-swap/room.png"
+    },
+    {
+      "itemId": "prep-math-minimum-cost-to-set-cooking-time",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/chalk-pair/prep-math-minimum-cost-to-set-cooking-time/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-math-minimum-cost-to-set-cooking-time",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/chalk-pair/prep-math-minimum-cost-to-set-cooking-time/room.png"
+    },
+    {
+      "itemId": "prep-math-minimum-moves-to-equal-array-elements",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/chalk-pair/prep-math-minimum-moves-to-equal-array-elements/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-math-minimum-moves-to-equal-array-elements",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/chalk-pair/prep-math-minimum-moves-to-equal-array-elements/room.png"
+    },
+    {
+      "itemId": "prep-math-multiply-string-numbers",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/compositor-bench/buffer/prep-math-multiply-string-numbers/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-math-multiply-string-numbers",
+      "roomId": "problem",
+      "sourceImagePath": "problems/compositor-bench/buffer/prep-math-multiply-string-numbers/room.png"
+    },
+    {
+      "itemId": "prep-math-multiply-strings",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/compositor-bench/buffer/prep-math-multiply-strings/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-math-multiply-strings",
+      "roomId": "problem",
+      "sourceImagePath": "problems/compositor-bench/buffer/prep-math-multiply-strings/room.png"
+    },
+    {
+      "itemId": "prep-math-next-greater-element-iii",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/long-arms/prep-math-next-greater-element-iii/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-math-next-greater-element-iii",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/long-arms/prep-math-next-greater-element-iii/room.png"
+    },
+    {
+      "itemId": "prep-math-power-two",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/byte-switches/prep-math-power-two/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-math-power-two",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/byte-switches/prep-math-power-two/room.png"
+    },
+    {
+      "itemId": "prep-math-power-x-of-y",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/byte-switches/prep-math-power-x-of-y/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-math-power-x-of-y",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/byte-switches/prep-math-power-x-of-y/room.png"
+    },
+    {
+      "itemId": "prep-math-prime-number",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/chalk-pair/prep-math-prime-number/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-math-prime-number",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/chalk-pair/prep-math-prime-number/room.png"
+    },
+    {
+      "itemId": "prep-math-random-number",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/shuffled-deck/prep-math-random-number/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-math-random-number",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/shuffled-deck/prep-math-random-number/room.png"
+    },
+    {
+      "itemId": "prep-math-random-number-not-in-array",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/key-cabinet/shuffled-deck/prep-math-random-number-not-in-array/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-math-random-number-not-in-array",
+      "roomId": "problem",
+      "sourceImagePath": "problems/key-cabinet/shuffled-deck/prep-math-random-number-not-in-array/room.png"
+    },
+    {
+      "itemId": "prep-math-reverse-number",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/chalk-pair/prep-math-reverse-number/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-math-reverse-number",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/chalk-pair/prep-math-reverse-number/room.png"
+    },
+    {
+      "itemId": "prep-math-square-root",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/too-hot-too-cold/prep-math-square-root/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-math-square-root",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/too-hot-too-cold/prep-math-square-root/room.png"
+    },
+    {
+      "itemId": "prep-math-sum-of-digits",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/chalk-pair/prep-math-sum-of-digits/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-math-sum-of-digits",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/chalk-pair/prep-math-sum-of-digits/room.png"
+    },
+    {
+      "itemId": "file-line-iterator-core",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/conveyor-slot/magnifying-glass/file-line-iterator-core/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "file-line-iterator-core",
+      "roomId": "problem",
+      "sourceImagePath": "problems/conveyor-slot/magnifying-glass/file-line-iterator-core/room.png"
+    },
+    {
+      "itemId": "prep-streams-io-add-spaces-around-parentheses-in",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/compositor-bench/buffer/prep-streams-io-add-spaces-around-parentheses-in/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-streams-io-add-spaces-around-parentheses-in",
+      "roomId": "problem",
+      "sourceImagePath": "problems/compositor-bench/buffer/prep-streams-io-add-spaces-around-parentheses-in/room.png"
+    },
+    {
+      "itemId": "prep-streams-io-binary-tree-in-order-iterator",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/stairwell-landing/badger/prep-streams-io-binary-tree-in-order-iterator/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-streams-io-binary-tree-in-order-iterator",
+      "roomId": "problem",
+      "sourceImagePath": "problems/stairwell-landing/badger/prep-streams-io-binary-tree-in-order-iterator/room.png"
+    },
+    {
+      "itemId": "prep-streams-io-check-palindrome-in-stream",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/compositor-bench/buffer/prep-streams-io-check-palindrome-in-stream/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-streams-io-check-palindrome-in-stream",
+      "roomId": "problem",
+      "sourceImagePath": "problems/compositor-bench/buffer/prep-streams-io-check-palindrome-in-stream/room.png"
+    },
+    {
+      "itemId": "prep-streams-io-clean-directories-recursively",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/nesting-drawers/badger/prep-streams-io-clean-directories-recursively/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-streams-io-clean-directories-recursively",
+      "roomId": "problem",
+      "sourceImagePath": "problems/nesting-drawers/badger/prep-streams-io-clean-directories-recursively/room.png"
+    },
+    {
+      "itemId": "prep-streams-io-count-words-in-file",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/compositor-bench/buffer/prep-streams-io-count-words-in-file/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-streams-io-count-words-in-file",
+      "roomId": "problem",
+      "sourceImagePath": "problems/compositor-bench/buffer/prep-streams-io-count-words-in-file/room.png"
+    },
+    {
+      "itemId": "prep-streams-io-find-files-size-larger-than-5m",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/stairwell-landing/badger/prep-streams-io-find-files-size-larger-than-5m/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-streams-io-find-files-size-larger-than-5m",
+      "roomId": "problem",
+      "sourceImagePath": "problems/stairwell-landing/badger/prep-streams-io-find-files-size-larger-than-5m/room.png"
+    },
+    {
+      "itemId": "prep-streams-io-find-kth-largest-in-stream",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/trophy-shelf/shelf-rank/prep-streams-io-find-kth-largest-in-stream/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-streams-io-find-kth-largest-in-stream",
+      "roomId": "problem",
+      "sourceImagePath": "problems/trophy-shelf/shelf-rank/prep-streams-io-find-kth-largest-in-stream/room.png"
+    },
+    {
+      "itemId": "prep-streams-io-find-median-in-stream",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/trophy-shelf/shelf-rank/prep-streams-io-find-median-in-stream/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-streams-io-find-median-in-stream",
+      "roomId": "problem",
+      "sourceImagePath": "problems/trophy-shelf/shelf-rank/prep-streams-io-find-median-in-stream/room.png"
+    },
+    {
+      "itemId": "prep-streams-io-merge-k-sorted-streams-in-one",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/trophy-shelf/shelf-rank/prep-streams-io-merge-k-sorted-streams-in-one/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-streams-io-merge-k-sorted-streams-in-one",
+      "roomId": "problem",
+      "sourceImagePath": "problems/trophy-shelf/shelf-rank/prep-streams-io-merge-k-sorted-streams-in-one/room.png"
+    },
+    {
+      "itemId": "prep-streams-io-rate-limiter-iterator",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/workshop-bench/open-machine/prep-streams-io-rate-limiter-iterator/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-streams-io-rate-limiter-iterator",
+      "roomId": "problem",
+      "sourceImagePath": "problems/workshop-bench/open-machine/prep-streams-io-rate-limiter-iterator/room.png"
+    },
+    {
+      "itemId": "prep-streams-io-reverse-content-of-file-in-place",
+      "roomId": "problem-visual-cue",
+      "sourceImagePath": "problems/pantry-run/long-arms/prep-streams-io-reverse-content-of-file-in-place/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-streams-io-reverse-content-of-file-in-place",
+      "roomId": "problem",
+      "sourceImagePath": "problems/pantry-run/long-arms/prep-streams-io-reverse-content-of-file-in-place/room.png"
+    }
+  ]
+}

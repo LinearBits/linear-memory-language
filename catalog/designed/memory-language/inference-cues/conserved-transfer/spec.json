@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "path": "web/content/big-o-city-release/grammar.md",
+    "version": "v2.19",
+    "sha256": "98d050be090ad0cb430671aa100a657a7425636f47c3bfc2deeb3dc5fbd300d2"
+  },
+  "id": "conserved-transfer",
+  "name": "Conserved transfer",
+  "meaning": "a transfer redistributes a quantity while preserving its total",
+  "observation": "Tya moves one solid piece of clay from the belly of one simple clay figure into the other figure's belly. The donor's fresh cavity matches the transferred piece exactly, and every visible scrap stays on the closed work tray.",
+  "inference": "the receiver gains the same clay the donor loses; distribution changes while the combined amount stays constant.",
+  "hops": 2,
+  "code": "Transfer delta with a' = a - delta and b' = b + delta, so a' + b' = a + b, under the reference's domain and no-loss assumptions.",
+  "when": "The reference relies on a conserved sum, balanced exchange or redistribution within a closed modeled system. Authoring limits: Show equal loss and gain as the same transferred material, without hidden sources or discarded scraps. Do not infer that each individual value stays constant, or that floating-point arithmetic, real-world transfers and external fees conserve exactly without assumptions. These plain clay figurines are objects, never extra cast humans or minions.",
+  "guard": "The donor's missing cavity exactly matches the single piece entering the receiver; no extra material or discarded scraps appear.",
+  "budget": "One existing human; the two clay figures, matching cavity and transferred piece form one DATA group. A shallow work tray contains the transfer but is not an accumulation vessel.",
+  "prompt": "handcrafted 1:12 miniature diorama stop-motion still, 4:3, deep focus, warm clay workshop, one soft light. Canonical Tya, high ponytail and pink hoodie over T tee, moves ONE chunky clay piece from the belly of one simple featureless clay figurine into the belly of another. The donor has a large fresh scalloped cavity that EXACTLY matches the piece still visible between Tya's hands and the receiver's new belly. Both figurines stand on the same shallow plain work tray; no scraps or outside clay exist. Tya's brows lift, eyes follow the transferred lump, lips form a small closed smile, shoulders turn with her hands and weight shifts toward the receiver. The paired hollow and bulge carry the joke. No scales, measuring marks, extra people, arrows or text beyond canonical costume text.",
+  "question": "What stays unchanged while one belly shrinks and the other grows?",
+  "hint": "Match the missing material to the very same piece entering the other figure.",
+  "nearMiss": "Increasing the total amount by creating new material",
+  "nearMissRequires": "a new external source or material appearing without a matching loss; this receiver gains the same piece missing from the donor",
+  "family": "inference",
+  "path": "memory-language/inference-cues/conserved-transfer",
+  "spec": "memory-language/inference-cues/conserved-transfer/spec.json",
+  "promptPath": "memory-language/inference-cues/conserved-transfer/prompt.md",
+  "sheet": "memory-language/inference-cues/conserved-transfer/sheet.png",
+  "artKey": "inference/conserved-transfer",
+  "characterReferences": [
+    "memory-language/characters/tya/sheet.png"
+  ]
+}

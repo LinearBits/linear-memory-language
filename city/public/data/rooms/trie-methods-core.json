@@ -1,0 +1,69 @@
+{
+  "id": "trie-methods-core",
+  "setting": "nesting-drawers",
+  "kit": "magnifying-glass",
+  "settingLine": "Cold municipal archive hall, tiled floor, its far wall tiny nesting drawers from skirting to ceiling.",
+  "anchor": {
+    "owner": null,
+    "beacon": "magnifying-glass",
+    "performer": "h",
+    "action": "H holds a magnifying glass over the terminal star at app while a second star glows at apple; Buffer watches the five operations in order.",
+    "face": "Measured double-take — brows up, mouth closed, head and chest turned to the re-nesting drawer, one hand paused on the lens."
+  },
+  "support": [
+    {
+      "owner": "buffer",
+      "beacon": null,
+      "performer": null,
+      "doing": "laying a letter tile into the next inner drawer, a trail of tile footprints along the archive floor",
+      "face": "Unbothered serenity — half-lidded eyes, tiny smile, deliberate hands, chin level, weight even"
+    }
+  ],
+  "cast": [
+    "h"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "The shared drawer path is a→p→p*→l→e*, with terminal stars after complete words app and apple only. The ap prefix has no terminal; search(app)=true, search(ap)=false, startsWith(app)=true.",
+  "modifiers": [],
+  "props": [
+    {
+      "id": "trie-closed-box-end-of-word",
+      "where": "gold terminal stars after app and apple on the shared drawer path"
+    },
+    {
+      "id": "cross-empty-slot",
+      "where": "the ap prefix drawer has no terminal star, so search(ap) is false"
+    }
+  ],
+  "turn": "Shared prefix means shared drawers.",
+  "oddity": "The two terminal stars light up at different depths on one shared drawer path, while the earlier ap drawer stays unmarked.",
+  "tone": {
+    "register": "hushed wonder",
+    "intensity": "theatrical",
+    "light": "Cool dim hall where the opened drawer under the lens is the room's only bright thing",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(L) per insert, search or prefix query"
+  },
+  "trap": "Keep the words in a list and rescan them for every prefix — the shared drawers are what make it one descent.",
+  "probe": {
+    "room": "the cold archive hall with its wall of tiny nesting drawers",
+    "who": "H inspecting the app terminal star with a magnifying glass while Buffer watches",
+    "impossible": "two complete-word stars glowing at different depths of one shared path",
+    "means": "insert and search follow one edge per character; only the final end-of-word star makes search true, while startsWith needs only the path"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/nesting-drawers/magnifying-glass/trie-methods-core/variants/room-extended.png",
+      "sha256": "ef0e58fb34a392d470ec53990e389b3a8ec29cd3581981517130a4888500891f",
+      "bytes": 2401140,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/tries/trie-methods-core/extended.91ab7d53acd4.webp",
+      "optimizedSha256": "91ab7d53acd4ad0d9f7ea9f81330b2f60dc4f26b86feaa32c9953361805b1d3e"
+    }
+  ]
+}

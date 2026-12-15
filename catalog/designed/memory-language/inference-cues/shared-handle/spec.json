@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "path": "web/content/big-o-city-release/grammar.md",
+    "version": "v2.19",
+    "sha256": "98d050be090ad0cb430671aa100a657a7425636f47c3bfc2deeb3dc5fbd300d2"
+  },
+  "id": "shared-handle",
+  "name": "Shared handle",
+  "meaning": "two references aliasing one mutable object, so a mutation is visible through both",
+  "observation": "Tya and Ben each grip a different broad handle molded into one continuous squishy clay ring. Tya's pull stretches the same ring all the way to Ben's handle; the unbroken material and one distinctive scalloped dent are visible between them. Ben keeps his donut safely in his other hand and leans back from the stretch.",
+  "inference": "both handles belong to the same object; changing it through one handle changes what the other holder sees.",
+  "hops": 2,
+  "code": "b = a; mutate a; b observes the same mutation because a and b refer to one object.",
+  "when": "Object identity, references, shared mutable state or a shallow-copy pitfall is part of the reference explanation. Authoring limits: Show one continuous object with two attachment points, not two lookalike copies or a cord tying different objects. Handles are physical grips, never pointer arrows. No claim about threads, locks, ownership transfer, returned promises or deep-copy semantics beyond the shared object actually shown.",
+  "guard": "Both handles belong to one continuous mutable body; two separate lookalikes or a connecting rope do not prove aliasing.",
+  "budget": "Two existing human participants cost two characters and elements; the single object and its integral handles are one DATA group. No duplicate bodies or additional prop vocabulary.",
+  "prompt": "handcrafted 1:12 miniature diorama stop-motion still, 4:3, deep focus, bright human-scale workshop, one soft light. Canonical Tya with high ponytail and pink hoodie over T tee grips one broad handle of ONE continuous squishy clay ring. Canonical Ben, broad kid in navy hoodie with badge, grips its other integral handle with his free hand and keeps his pink donut in the other. Tya's one pull comically stretches the same visible unbroken ring into Ben's grip; one scalloped dent stays visible on the shared material. Tya looks intent; Ben leans back, mouth open toward the stretching ring. No second ring, ropes, arrows, gears, labels or text beyond canonical costume text.",
+  "question": "Why does the pull reach the other person's grip immediately?",
+  "hint": "Trace the material between the two handles without lifting your eyes from it.",
+  "nearMiss": "Two independent copies",
+  "nearMissRequires": "two separate objects with no shared material; this scene shows a single continuous body joining both grips",
+  "family": "inference",
+  "path": "memory-language/inference-cues/shared-handle",
+  "spec": "memory-language/inference-cues/shared-handle/spec.json",
+  "promptPath": "memory-language/inference-cues/shared-handle/prompt.md",
+  "sheet": "memory-language/inference-cues/shared-handle/sheet.png",
+  "artKey": "inference/shared-handle",
+  "characterReferences": [
+    "memory-language/characters/tya/sheet.png",
+    "memory-language/characters/ben/sheet.png"
+  ]
+}

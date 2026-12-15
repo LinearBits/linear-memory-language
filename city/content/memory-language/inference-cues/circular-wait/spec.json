@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "path": "content/memory-language/grammar.md",
+    "version": "v2.16",
+    "sha256": "387aca6ffc1abbacc37c624897de1053319be5142f8098de16762f4dbee7b79d"
+  },
+  "id": "circular-wait",
+  "name": "Circular wait",
+  "meaning": "deadlock caused by each blocked worker holding a resource that the other needs",
+  "observation": "Ness grips the only wooden mallet while her cloth-cutting task needs Bruno's shears. Bruno grips those shears while his raised peg needs Ness's mallet. Each free hand reaches for the other's still-clenched tool; both unfinished tasks remain within reach on their shared bench.",
+  "inference": "each worker keeps the resource needed by the other and waits for the other's resource; neither task can advance while both keep holding.",
+  "hops": 2,
+  "code": "Worker A holds resource X and waits for Y while worker B holds Y and waits for X; with exclusive resources and no release or preemption, both remain blocked.",
+  "when": "The reference trace actually contains exclusive resource ownership and a closed wait cycle, rather than ordinary contention or a merely slow task. Authoring limits: Both held resources, both pending needs and both refused releases must be visible. One busy tool with one waiter is exclusive-access, not deadlock. This cue identifies a blocking cycle; it does not choose an unshown remedy, prove general deadlock freedom, or encode Floyd cycle detection. No circular footprints, chains or pointer arrows.",
+  "guard": "Show both exclusive tools held, both opposite tools needed, both tasks unfinished, and neither grip releasing; one holder plus a waiter is insufficient.",
+  "budget": "Exactly two necessary human participants cost two characters and elements; their two tools and visibly unfinished tasks form one relationship DATA group on existing furniture. A third existing participant is permitted only with a defined evidence role.",
+  "prompt": "Handcrafted 1:12 miniature diorama stop-motion still, 4:3, deep focus, warm workshop, one soft light. Canonical Ness, dark curls, black jacket, gold badge, firmly grips the ONLY wooden mallet; directly before her is cloth with one broad unfinished cut. Canonical Bruno, bald muscular man with beard and black UNO tee, firmly grips the ONLY blunt shears; directly before him is a wooden peg visibly protruding from its hole. Ness's free open hand reaches toward his shears while Bruno's free open hand reaches toward her mallet. Both tool-holding fists stay stubbornly closed and far apart, neither tool touches a task. Both lean forward with pinched brows and closed flat mouths, eyes on the unavailable tool. Show both tasks clearly. No chains, clocks, footprints, arrows, extra tools or text beyond canonical costume text.",
+  "question": "Why can neither worker finish even though both necessary tools are here?",
+  "hint": "Follow what each fist holds, then what that person's other hand is waiting for.",
+  "nearMiss": "Ordinary waiting for one shared tool",
+  "nearMissRequires": "one holder able to finish and release the resource; here each holder also waits on the other, completing the blocking cycle",
+  "family": "inference",
+  "path": "memory-language/inference-cues/circular-wait",
+  "spec": "memory-language/inference-cues/circular-wait/spec.json",
+  "promptPath": "memory-language/inference-cues/circular-wait/prompt.md",
+  "sheet": "memory-language/inference-cues/circular-wait/sheet.png",
+  "artKey": "inference/circular-wait",
+  "characterReferences": [
+    "memory-language/characters/ness/sheet.png",
+    "memory-language/characters/bruno/sheet.png"
+  ]
+}

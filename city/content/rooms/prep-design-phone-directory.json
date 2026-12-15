@@ -1,0 +1,52 @@
+{
+  "id": "prep-design-phone-directory",
+  "setting": "workshop-bench",
+  "kit": "open-machine",
+  "settingLine": "A deep, walkable design workshop holds a digit-drawer trie with terminal name pouches inside one open bench machine.",
+  "anchor": {
+    "owner": null,
+    "beacon": "open-machine",
+    "performer": "dex",
+    "action": "Dex, purple-haired in his rune coat, operates fixed side controls inside the open cabinet while watching the shared prefix.",
+    "face": "Dex watches the shared digit prefix yield two ordered suggestions."
+  },
+  "support": [],
+  "cast": [
+    "dex"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "staged input: {   \"ops\": [     {\"kind\": \"add\", \"number\": \"123\", \"name\": \"Alice\"},     {\"kind\": \"add\", \"number\": \"124\", \"name\": \"Bob\"},     {\"kind\": \"lookup\", \"number\": \"123\"},     {\"kind\": \"suggest\", \"prefix\": \"12\"}   ] }; output: Alice; [Alice, Bob].",
+  "modifiers": [],
+  "props": [],
+  "turn": "Shared prefix yields ordered names",
+  "oddity": "A separate direct lookup rack highlights 123 and yields A. The suggestion tray at prefix 12 holds A then B. Each pouch carries only a permitted single-letter shorthand; full names stay in problem content.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "theatrical",
+    "light": "One task lamp lights the actor and changing miniature state across a deep, walkable workshop.",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(d) add, O(p + k) suggest, O(1) lookup"
+  },
+  "trap": "Scan every contact and re-sort the matches on each suggestion instead of descending the stored digit trie.",
+  "probe": {
+    "room": "the deep design workshop with its digit-drawer trie with terminal name pouches",
+    "who": "Dex, purple-haired in his rune coat, operates fixed side controls inside the open cabinet while watching the shared prefix.",
+    "impossible": "A separate direct lookup rack highlights 123 and yields A. The suggestion tray at prefix 12 holds A then B. Each pouch carries only a permitted single-letter shorthand; full names stay in problem content.",
+    "means": "store each name pouch along its number's digit path; descend the prefix and return the names already held at its final hook"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-visual-cue",
+      "sourcePath": "art/rooms/problems/workshop-bench/open-machine/prep-design-phone-directory/variants/room-grammar-v2-15-review.png",
+      "sha256": "fd2c90f1425cde3d62f5bcbab93bf91046777967e23e8e3e2a39a2362d3f20c9",
+      "bytes": 2231192,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/design/phone-directory/visual-cue.2aa38ca8bf40.webp",
+      "optimizedSha256": "2aa38ca8bf40d3804ee70ac87eaba4ba892b6478e3a568fa66b19bbe7c41cfb6"
+    }
+  ]
+}

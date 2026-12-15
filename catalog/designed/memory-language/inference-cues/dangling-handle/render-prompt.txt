@@ -1,0 +1,11 @@
+Use case: stylized-concept.
+Asset type: finished customer-facing Memory Language rule-study illustration.
+Input images: supplied character model sheets are identity and costume references only; DO NOT reproduce the reference sheet layout, captions, multiple poses, or a character lineup. Create one new unified scene.
+Composition: landscape 4:3 single cinematic image, rich spatial depth, camera close enough that the physical proof occupies the foreground and reads at small card size. Keep all required evidence inside a safe margin. High-end expressive feature-animation 3D render, soft tactile materials, clearly separated silhouettes, warm polished lighting. No title, caption, watermark, border, inset, explanatory diagram, or labels.
+Canonical scene contract:
+Handcrafted 1:12 miniature diorama stop-motion still, 4:3, deep focus, warm human-scale entry room, one soft light. Canonical H, the tallest dad in the cast, navy shirt and gold star badge on a chain, has confidently lifted only a detached suitcase handle. Its two broken mounting stubs visibly match torn openings in the collapsed unusable suitcase lying below; the case and its contents remain fully on the floor. Keep a broad air gap between the raised handle and ruined case. H's brows are raised, mouth closed and flat, head and chest turned down toward the fallen target, one hand paused high and weight shifted onto his heels. The useless handle is the whole joke. No intact second suitcase, magical floating contents, pointer arrows, labels or text.
+Physical proof to preserve exactly:
+H raises a detached suitcase handle whose broken mounting stubs match the torn holes in a collapsed suitcase below. His lifting hand holds only the handle while the ruined case and its contents remain on the floor.
+Guard:
+The detached handle and destroyed target connection must both be visible. A still-live but outdated result is stale-answer. Do not generalize manual-memory dangling pointers to strong references in garbage-collected systems, or claim every stale handle causes a crash. Broken transport alone is not an algorithm until its lifetime relation is supplied.
+Do not write conceptual or programming labels in the image. The humor comes from the visible physical consequence and the character's expressive pose.

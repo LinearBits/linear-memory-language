@@ -1,0 +1,68 @@
+{
+  "id": "linked-list-cycle",
+  "setting": "chain-workshop",
+  "kit": "two-walkers",
+  "settingLine": "Chain workshop with four numbered plaques and a return chain from value 4 to value 2.",
+  "anchor": {
+    "owner": null,
+    "beacon": "two-walkers",
+    "performer": "ness, bruno",
+    "action": "Ness and Bruno circle under the exact 3→2→0→4 chain, whose final link reconnects to the node at index 1.",
+    "face": "Ness: been-here-before, brows up, mouth slightly open, weight caught on the back foot; Bruno: long stride, eyes on her back, mouth closed."
+  },
+  "support": [],
+  "cast": [
+    "ness",
+    "bruno",
+    "leo"
+  ],
+  "witness": {
+    "human": "leo",
+    "doing": "one pace in on the side wall, a coil of chain in his arms, body turned up to the glowing weld overhead",
+    "face": "caught thinking: brows up, mouth flattened, finger to chin, head and shoulders tipped toward the glowing weld, weight rocked back"
+  },
+  "null_marker": null,
+  "data": "values=[3,2,0,4], loopAt=1. The 4 node points back to value 2; the list has a cycle, so output true.",
+  "modifiers": [],
+  "props": [],
+  "turn": "Fast laps slow, they meet",
+  "oddity": "the weld where the chain closes on its earlier link glows faintly — the only glow in the room, directly above Ness's stopped boot.",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "subtle",
+    "light": "cool door-side wash along the chain, long floor shadows, still air; the weld's faint glow the one warm point",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "mark every visited node in a set — correct, but it spends the memory the two pointers avoid.",
+  "probe": {
+    "room": "chain workshop with four plaques and an arrow looping from 4 to 2",
+    "who": "a girl stopped on her own footprint, a big bearded man a lap behind with double-length strides, a small boy with a coil of chain",
+    "impossible": "the last chain link bending back to the second node",
+    "means": "slow one step, fast two; if they ever meet there is a cycle; fast reaching the open end means none"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/chain-workshop/two-walkers/linked-list-cycle/variants/room-extended.png",
+      "sha256": "66fc883b5d3a0585c88505a03b38c6f6214801f98ba9eb2687edeb34ba3e312b",
+      "bytes": 2413106,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/linked-lists/linked-list-cycle/extended.f11a0b504467.webp",
+      "optimizedSha256": "f11a0b5044673796925c8a15a373ed23f9e121940bbb0ff03014ce3854e0b5e9"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-alternate-v2-5-review-v1",
+      "sourcePath": "art/rooms/problems/chain-workshop/two-walkers/linked-list-cycle/variants/room-v2.5-review-v1.png",
+      "sha256": "5b863b33666f17b02c9e02b316fd360cd365702474228b916d6f0b894a801316",
+      "bytes": 2337743,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/linked-lists/linked-list-cycle/alternate/v2.5-review-v1.f60f121f80af.webp",
+      "optimizedSha256": "f60f121f80af49e4628d45eeedbb290113ee8209d65c793bb4c5162f8180cd50"
+    }
+  ]
+}

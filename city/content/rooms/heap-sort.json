@@ -1,0 +1,59 @@
+{
+  "id": "heap-sort",
+  "setting": "trophy-shelf",
+  "kit": "shelf-rank",
+  "settingLine": "A deep walkable trophy cellar with one front-facing connected honey-oak sorting table: a straight six-slot rear input rail and a lower action rack whose five active heap slots form a 1–2–2 parent-child tree beside one attached fixed tail slot.",
+  "anchor": {
+    "owner": null,
+    "beacon": "shelf-rank",
+    "performer": "h",
+    "action": "After heapifying [5,2,8,1,9,3] to [9,5,8,1,2,3], H drives 8 into the new root as the first extraction fixes 9 in the attached tail, leaving [8,5,3,1,2,9].",
+    "face": "Gatekeeper’s appraisal: brows drawn, chin tucked, eyes on the new root 8, one hand driving its landing while the other braces the table."
+  },
+  "support": [],
+  "cast": [
+    "h",
+    "ness",
+    "tya"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "The rear brass INPUT rail shows exactly [5,2,8,1,9,3]. The front brass ACTION tableau shows exactly [8,5,3,1,2,9] after the first extraction: active five-slot max heap in breadth-first order with root 8, children 5 and 3, grandchildren 1 and 2; the sixth attached tail slot holds fixed gold 9 behind a divider. Parent values exceed their children, but the active heap is not globally sorted. The intermediate built heap [9,5,8,1,2,3] and eventual final [1,2,3,5,8,9] belong in the explanation, not as extra visible rows. Ness and shorter Tya stand grounded behind the right side in the Sorting height order.",
+  "modifiers": [
+    {
+      "name": "sorting",
+      "where": "the first five ACTION sockets are the shrinking in-place max heap, joined on one continuous base to fixed tail 9; Ness is taller at screen-left and Tya shorter at screen-right"
+    }
+  ],
+  "props": [],
+  "turn": "largest leaves; new root sifts",
+  "oddity": "A gold impact arc runs from H’s hand above input 8 into the ACTION root 8 and curls to the locked gold 9 tail, while the five-node heap shelf and tail remain one uninterrupted piece of the same array.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "theatrical",
+    "light": "warm hanging-lamp wash through the root-and-tail impact, with a clear near table, middle aisle, and receding far shelves",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n log n)"
+  },
+  "trap": null,
+  "probe": {
+    "room": "the deep trophy cellar with one shared INPUT/ACTION table and an attached five-node heap plus tail",
+    "who": "H presses the replacement root while grounded Ness and shorter Tya watch from behind the right side",
+    "impossible": "the new root 8 and fixed tail 9 flare along one connected heap-and-array base",
+    "means": "build a max heap in place; swap root 9 to the last slot, shrink the active heap, sift 3 down so 8 becomes root; repeat"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/trophy-shelf/shelf-rank/heap-sort/variants/room-audit-scene-texture-v1.png",
+      "sha256": "c2d6e3297055cdb063d51373633b689e17d7960b6c4149b7eb892f81cdeaa3b3",
+      "bytes": 2383102,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/sorting/heap-sort/extended.3752ebc71993.webp",
+      "optimizedSha256": "3752ebc719939abfd2aea29423b6e7954ecc8dbd755bb43b93943be5ece8d601"
+    }
+  ]
+}

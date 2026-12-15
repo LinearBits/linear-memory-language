@@ -1,0 +1,987 @@
+{
+  "batch": 10,
+  "mode": "extended",
+  "images": 20,
+  "jobs": [
+    {
+      "setting": "pantry-run",
+      "kit": "magnifying-glass",
+      "roomId": "prep-hash-maps-find-top-k-frequent-elements",
+      "outputName": "pantry-run__magnifying-glass__prep-hash-maps-find-top-k-frequent-elements__extended.png",
+      "destination": "problems/pantry-run/magnifying-glass/prep-hash-maps-find-top-k-frequent-elements/variants/room-extended.png",
+      "parentImage": "problems/pantry-run/magnifying-glass/prep-hash-maps-find-top-k-frequent-elements/room.png",
+      "parentSha256": "710bbd55ea605f9b25317b6b8090d9e587b6c98b452296f5c31f525dab1fe92c",
+      "sourcePrompt": "problems/pantry-run/magnifying-glass/prep-hash-maps-find-top-k-frequent-elements/prompt.md",
+      "references": [
+        {
+          "id": "parent-prep-hash-maps-find-top-k-frequent-elements",
+          "category": "parents"
+        },
+        {
+          "id": "pantry-run",
+          "category": "settings"
+        },
+        {
+          "id": "magnifying-glass",
+          "category": "beacons"
+        },
+        {
+          "id": "dex",
+          "category": "characters"
+        },
+        {
+          "id": "ben",
+          "category": "characters"
+        },
+        {
+          "id": "pigeonhole-bucket-rack",
+          "category": "props"
+        },
+        {
+          "id": "map-bare-tag-vs-keyed-tag",
+          "category": "props"
+        },
+        {
+          "id": "output-bench",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "pantry-run",
+      "kit": "magnifying-glass",
+      "roomId": "prep-intervals-distance-of-nearest-stores",
+      "outputName": "pantry-run__magnifying-glass__prep-intervals-distance-of-nearest-stores__extended.png",
+      "destination": "problems/pantry-run/magnifying-glass/prep-intervals-distance-of-nearest-stores/variants/room-extended.png",
+      "parentImage": "problems/pantry-run/magnifying-glass/prep-intervals-distance-of-nearest-stores/room.png",
+      "parentSha256": "4f94d674566482b217fc0542a28b960e318d524854ad3531005e431fe7e53511",
+      "sourcePrompt": "problems/pantry-run/magnifying-glass/prep-intervals-distance-of-nearest-stores/prompt.md",
+      "references": [
+        {
+          "id": "parent-prep-intervals-distance-of-nearest-stores",
+          "category": "parents"
+        },
+        {
+          "id": "pantry-run",
+          "category": "settings"
+        },
+        {
+          "id": "magnifying-glass",
+          "category": "beacons"
+        },
+        {
+          "id": "prof-quest",
+          "category": "characters"
+        },
+        {
+          "id": "ness",
+          "category": "characters"
+        },
+        {
+          "id": "high-water-peg",
+          "category": "props"
+        },
+        {
+          "id": "output-bench",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "pantry-run",
+      "kit": "magnifying-glass",
+      "roomId": "prep-math-convert-decimal-to-base-n",
+      "outputName": "pantry-run__magnifying-glass__prep-math-convert-decimal-to-base-n__extended.png",
+      "destination": "problems/pantry-run/magnifying-glass/prep-math-convert-decimal-to-base-n/variants/room-extended.png",
+      "parentImage": "problems/pantry-run/magnifying-glass/prep-math-convert-decimal-to-base-n/room.png",
+      "parentSha256": "b4558627c2b23e2326f0bc7a3fefc84ae3b6e66fb13f49a0c93c706ee470631a",
+      "sourcePrompt": "problems/pantry-run/magnifying-glass/prep-math-convert-decimal-to-base-n/prompt.md",
+      "references": [
+        {
+          "id": "parent-prep-math-convert-decimal-to-base-n",
+          "category": "parents"
+        },
+        {
+          "id": "pantry-run",
+          "category": "settings"
+        },
+        {
+          "id": "magnifying-glass",
+          "category": "beacons"
+        },
+        {
+          "id": "prof-quest",
+          "category": "characters"
+        },
+        {
+          "id": "output-bench",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "pantry-run",
+      "kit": "magnifying-glass",
+      "roomId": "prep-math-k-closest-points-to-origin",
+      "outputName": "pantry-run__magnifying-glass__prep-math-k-closest-points-to-origin__extended.png",
+      "destination": "problems/pantry-run/magnifying-glass/prep-math-k-closest-points-to-origin/variants/room-extended.png",
+      "parentImage": "problems/pantry-run/magnifying-glass/prep-math-k-closest-points-to-origin/room.png",
+      "parentSha256": "514dfb0b62be441ef7cc49821e36f5f65ec7086d81d5fef1b2c6c96e42d0ddc0",
+      "sourcePrompt": "problems/pantry-run/magnifying-glass/prep-math-k-closest-points-to-origin/prompt.md",
+      "references": [
+        {
+          "id": "parent-prep-math-k-closest-points-to-origin",
+          "category": "parents"
+        },
+        {
+          "id": "pantry-run",
+          "category": "settings"
+        },
+        {
+          "id": "magnifying-glass",
+          "category": "beacons"
+        },
+        {
+          "id": "prof-quest",
+          "category": "characters"
+        },
+        {
+          "id": "link",
+          "category": "characters"
+        },
+        {
+          "id": "lashed-pair",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "pantry-run",
+      "kit": "magnifying-glass",
+      "roomId": "prep-sorting-the-number-of-weak-characters-in-the-game",
+      "outputName": "pantry-run__magnifying-glass__prep-sorting-the-number-of-weak-characters-in-the-game__extended.png",
+      "destination": "problems/pantry-run/magnifying-glass/prep-sorting-the-number-of-weak-characters-in-the-game/variants/room-extended.png",
+      "parentImage": "problems/pantry-run/magnifying-glass/prep-sorting-the-number-of-weak-characters-in-the-game/room.png",
+      "parentSha256": "5592392d74a64973690583ff4fee2acf1a06eb1e7a99110f0116caa98faa5be0",
+      "sourcePrompt": "problems/pantry-run/magnifying-glass/prep-sorting-the-number-of-weak-characters-in-the-game/prompt.md",
+      "references": [
+        {
+          "id": "parent-prep-sorting-the-number-of-weak-characters-in-the-game",
+          "category": "parents"
+        },
+        {
+          "id": "pantry-run",
+          "category": "settings"
+        },
+        {
+          "id": "magnifying-glass",
+          "category": "beacons"
+        },
+        {
+          "id": "prof-quest",
+          "category": "characters"
+        },
+        {
+          "id": "high-water-peg",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "pantry-run",
+      "kit": "magnifying-glass",
+      "roomId": "prep-stacks-queues-buildings-with-an-ocean-view",
+      "outputName": "pantry-run__magnifying-glass__prep-stacks-queues-buildings-with-an-ocean-view__extended.png",
+      "destination": "problems/pantry-run/magnifying-glass/prep-stacks-queues-buildings-with-an-ocean-view/variants/room-extended.png",
+      "parentImage": "problems/pantry-run/magnifying-glass/prep-stacks-queues-buildings-with-an-ocean-view/room.png",
+      "parentSha256": "414a44e004abf6a78b310ea14526b912f75c7121033ff5821a4285ac31fc4977",
+      "sourcePrompt": "problems/pantry-run/magnifying-glass/prep-stacks-queues-buildings-with-an-ocean-view/prompt.md",
+      "references": [
+        {
+          "id": "parent-prep-stacks-queues-buildings-with-an-ocean-view",
+          "category": "parents"
+        },
+        {
+          "id": "pantry-run",
+          "category": "settings"
+        },
+        {
+          "id": "magnifying-glass",
+          "category": "beacons"
+        },
+        {
+          "id": "ness",
+          "category": "characters"
+        },
+        {
+          "id": "high-water-peg",
+          "category": "props"
+        },
+        {
+          "id": "output-bench",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "pantry-run",
+      "kit": "big-head",
+      "roomId": "climbing-stairs",
+      "outputName": "pantry-run__big-head__climbing-stairs__extended.png",
+      "destination": "problems/pantry-run/big-head/climbing-stairs/variants/room-extended.png",
+      "parentImage": "problems/pantry-run/big-head/climbing-stairs/room.png",
+      "parentSha256": "88eed3be5d69d799d0e26fa7e7063748a55803702c0c89174606a896a3e0de3b",
+      "sourcePrompt": "problems/pantry-run/big-head/climbing-stairs/prompt.md",
+      "references": [
+        {
+          "id": "parent-climbing-stairs",
+          "category": "parents"
+        },
+        {
+          "id": "pantry-run",
+          "category": "settings"
+        },
+        {
+          "id": "big-head",
+          "category": "beacons"
+        },
+        {
+          "id": "leo",
+          "category": "characters"
+        },
+        {
+          "id": "bruno",
+          "category": "characters"
+        },
+        {
+          "id": "cross-empty-slot",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "pantry-run",
+      "kit": "big-head",
+      "roomId": "imp-59-coin-change",
+      "outputName": "pantry-run__big-head__imp-59-coin-change__extended.png",
+      "destination": "problems/pantry-run/big-head/imp-59-coin-change/variants/room-extended.png",
+      "parentImage": "problems/pantry-run/big-head/imp-59-coin-change/room.png",
+      "parentSha256": "fcf6c420c0ae14e41e51d6113392b2c0d452ca6b1fac9c47972eca4b157a7720",
+      "sourcePrompt": "problems/pantry-run/big-head/imp-59-coin-change/prompt.md",
+      "references": [
+        {
+          "id": "parent-imp-59-coin-change",
+          "category": "parents"
+        },
+        {
+          "id": "pantry-run",
+          "category": "settings"
+        },
+        {
+          "id": "big-head",
+          "category": "beacons"
+        },
+        {
+          "id": "ness",
+          "category": "characters"
+        },
+        {
+          "id": "tya",
+          "category": "characters"
+        },
+        {
+          "id": "open-lids-behind",
+          "category": "props"
+        },
+        {
+          "id": "skipped-lid",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "pantry-run",
+      "kit": "big-head",
+      "roomId": "imp-60-coin-change-ii",
+      "outputName": "pantry-run__big-head__imp-60-coin-change-ii__extended.png",
+      "destination": "problems/pantry-run/big-head/imp-60-coin-change-ii/variants/room-extended.png",
+      "parentImage": "problems/pantry-run/big-head/imp-60-coin-change-ii/room.png",
+      "parentSha256": "97f04cd55a3dc62fab11fe27619e6aa778e75af8760836405b4169043841f2eb",
+      "sourcePrompt": "problems/pantry-run/big-head/imp-60-coin-change-ii/prompt.md",
+      "references": [
+        {
+          "id": "parent-imp-60-coin-change-ii",
+          "category": "parents"
+        },
+        {
+          "id": "pantry-run",
+          "category": "settings"
+        },
+        {
+          "id": "big-head",
+          "category": "beacons"
+        },
+        {
+          "id": "leo",
+          "category": "characters"
+        },
+        {
+          "id": "bruno",
+          "category": "characters"
+        },
+        {
+          "id": "open-lids-behind",
+          "category": "props"
+        },
+        {
+          "id": "skipped-lid",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "pantry-run",
+      "kit": "big-head",
+      "roomId": "imp-62-filling-bookcase-shelves",
+      "outputName": "pantry-run__big-head__imp-62-filling-bookcase-shelves__extended.png",
+      "destination": "problems/pantry-run/big-head/imp-62-filling-bookcase-shelves/variants/room-extended.png",
+      "parentImage": "problems/pantry-run/big-head/imp-62-filling-bookcase-shelves/room.png",
+      "parentSha256": "a14f7ff18b8ece6102808a8261cbcfcdb1788f72d8e2537e203567df008631fa",
+      "sourcePrompt": "problems/pantry-run/big-head/imp-62-filling-bookcase-shelves/prompt.md",
+      "references": [
+        {
+          "id": "parent-imp-62-filling-bookcase-shelves",
+          "category": "parents"
+        },
+        {
+          "id": "pantry-run",
+          "category": "settings"
+        },
+        {
+          "id": "big-head",
+          "category": "beacons"
+        },
+        {
+          "id": "tya",
+          "category": "characters"
+        },
+        {
+          "id": "h",
+          "category": "characters"
+        },
+        {
+          "id": "high-water-peg",
+          "category": "props"
+        },
+        {
+          "id": "lidded-run-ahead",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "pantry-run",
+      "kit": "big-head",
+      "roomId": "imp-63-0-1-knapsack",
+      "outputName": "pantry-run__big-head__imp-63-0-1-knapsack__extended.png",
+      "destination": "problems/pantry-run/big-head/imp-63-0-1-knapsack/variants/room-extended.png",
+      "parentImage": "problems/pantry-run/big-head/imp-63-0-1-knapsack/room.png",
+      "parentSha256": "e0d38012f277000070ae4255bb2fb08426b1520b6113dd771127a6534ddb97f4",
+      "sourcePrompt": "problems/pantry-run/big-head/imp-63-0-1-knapsack/prompt.md",
+      "references": [
+        {
+          "id": "parent-imp-63-0-1-knapsack",
+          "category": "parents"
+        },
+        {
+          "id": "pantry-run",
+          "category": "settings"
+        },
+        {
+          "id": "big-head",
+          "category": "beacons"
+        },
+        {
+          "id": "bruno",
+          "category": "characters"
+        },
+        {
+          "id": "leo",
+          "category": "characters"
+        },
+        {
+          "id": "lashed-pair",
+          "category": "props"
+        },
+        {
+          "id": "high-water-peg",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "pantry-run",
+      "kit": "big-head",
+      "roomId": "imp-64-perfect-squares",
+      "outputName": "pantry-run__big-head__imp-64-perfect-squares__extended.png",
+      "destination": "problems/pantry-run/big-head/imp-64-perfect-squares/variants/room-extended.png",
+      "parentImage": "problems/pantry-run/big-head/imp-64-perfect-squares/room.png",
+      "parentSha256": "5d7563dbe15608522efd6dca236f2d9827eb24149604581cc5df50ce31c03ca0",
+      "sourcePrompt": "problems/pantry-run/big-head/imp-64-perfect-squares/prompt.md",
+      "references": [
+        {
+          "id": "parent-imp-64-perfect-squares",
+          "category": "parents"
+        },
+        {
+          "id": "pantry-run",
+          "category": "settings"
+        },
+        {
+          "id": "big-head",
+          "category": "beacons"
+        },
+        {
+          "id": "prof-quest",
+          "category": "characters"
+        },
+        {
+          "id": "dex",
+          "category": "characters"
+        },
+        {
+          "id": "open-lids-behind",
+          "category": "props"
+        },
+        {
+          "id": "high-water-peg",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "pantry-run",
+      "kit": "big-head",
+      "roomId": "imp-70-maximal-rectangle",
+      "outputName": "pantry-run__big-head__imp-70-maximal-rectangle__extended.png",
+      "destination": "problems/pantry-run/big-head/imp-70-maximal-rectangle/variants/room-extended.png",
+      "parentImage": "problems/pantry-run/big-head/imp-70-maximal-rectangle/room.png",
+      "parentSha256": "b4bd3d3f471d286b66e7b27843b5e9d0049adf71f461f33226e859f92840d7ee",
+      "sourcePrompt": "problems/pantry-run/big-head/imp-70-maximal-rectangle/prompt.md",
+      "references": [
+        {
+          "id": "parent-imp-70-maximal-rectangle",
+          "category": "parents"
+        },
+        {
+          "id": "pantry-run",
+          "category": "settings"
+        },
+        {
+          "id": "big-head",
+          "category": "beacons"
+        },
+        {
+          "id": "tya",
+          "category": "characters"
+        },
+        {
+          "id": "taller-arrival",
+          "category": "beacons"
+        },
+        {
+          "id": "h",
+          "category": "characters"
+        },
+        {
+          "id": "ben",
+          "category": "characters"
+        },
+        {
+          "id": "high-water-peg",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "pantry-run",
+      "kit": "big-head",
+      "roomId": "imp-77-unique-paths",
+      "outputName": "pantry-run__big-head__imp-77-unique-paths__extended.png",
+      "destination": "problems/pantry-run/big-head/imp-77-unique-paths/variants/room-extended.png",
+      "parentImage": "problems/pantry-run/big-head/imp-77-unique-paths/room.png",
+      "parentSha256": "1c42b84cf654ef6af72bb9285b92b6db41e8f8afb8830686d7cd3d26ca8348dc",
+      "sourcePrompt": "problems/pantry-run/big-head/imp-77-unique-paths/prompt.md",
+      "references": [
+        {
+          "id": "parent-imp-77-unique-paths",
+          "category": "parents"
+        },
+        {
+          "id": "pantry-run",
+          "category": "settings"
+        },
+        {
+          "id": "big-head",
+          "category": "beacons"
+        },
+        {
+          "id": "tya",
+          "category": "characters"
+        },
+        {
+          "id": "prof-quest",
+          "category": "characters"
+        },
+        {
+          "id": "open-lids-behind",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "pantry-run",
+      "kit": "big-head",
+      "roomId": "prep-strings-word-wrap",
+      "outputName": "pantry-run__big-head__prep-strings-word-wrap__extended.png",
+      "destination": "problems/pantry-run/big-head/prep-strings-word-wrap/variants/room-extended.png",
+      "parentImage": "problems/pantry-run/big-head/prep-strings-word-wrap/room.png",
+      "parentSha256": "e0bbfa15334a0fb4f1729bf8f286d58c9910e56befaa84d9744fd6e708802f54",
+      "sourcePrompt": "problems/pantry-run/big-head/prep-strings-word-wrap/prompt.md",
+      "references": [
+        {
+          "id": "parent-prep-strings-word-wrap",
+          "category": "parents"
+        },
+        {
+          "id": "pantry-run",
+          "category": "settings"
+        },
+        {
+          "id": "big-head",
+          "category": "beacons"
+        },
+        {
+          "id": "tya",
+          "category": "characters"
+        },
+        {
+          "id": "buffer",
+          "category": "characters"
+        },
+        {
+          "id": "h",
+          "category": "characters"
+        },
+        {
+          "id": "output-bench",
+          "category": "props"
+        },
+        {
+          "id": "high-water-peg",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "plate-tower",
+      "kit": "buffer",
+      "roomId": "imp-69-longest-valid-parentheses",
+      "outputName": "plate-tower__buffer__imp-69-longest-valid-parentheses__extended.png",
+      "destination": "problems/plate-tower/buffer/imp-69-longest-valid-parentheses/variants/room-extended.png",
+      "parentImage": "problems/plate-tower/buffer/imp-69-longest-valid-parentheses/room.png",
+      "parentSha256": "58c640eca87d345527959389a52f88ae53a5dec676e471c9c513aab8e1bf37be",
+      "sourcePrompt": "problems/plate-tower/buffer/imp-69-longest-valid-parentheses/prompt.md",
+      "references": [
+        {
+          "id": "parent-imp-69-longest-valid-parentheses",
+          "category": "parents"
+        },
+        {
+          "id": "plate-tower",
+          "category": "settings"
+        },
+        {
+          "id": "buffer",
+          "category": "characters"
+        },
+        {
+          "id": "link",
+          "category": "characters"
+        },
+        {
+          "id": "high-water-peg",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "plate-tower",
+      "kit": "buffer",
+      "roomId": "prep-math-basic-calculator-ii",
+      "outputName": "plate-tower__buffer__prep-math-basic-calculator-ii__extended.png",
+      "destination": "problems/plate-tower/buffer/prep-math-basic-calculator-ii/variants/room-extended.png",
+      "parentImage": "problems/plate-tower/buffer/prep-math-basic-calculator-ii/room.png",
+      "parentSha256": "1ea9d8ffc940ab476dadea2ac58f2acf21f9fcbd757ff9637e01fafefbd59f7e",
+      "sourcePrompt": "problems/plate-tower/buffer/prep-math-basic-calculator-ii/prompt.md",
+      "references": [
+        {
+          "id": "parent-prep-math-basic-calculator-ii",
+          "category": "parents"
+        },
+        {
+          "id": "plate-tower",
+          "category": "settings"
+        },
+        {
+          "id": "buffer",
+          "category": "characters"
+        },
+        {
+          "id": "h",
+          "category": "characters"
+        },
+        {
+          "id": "spacer-blanks",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "plate-tower",
+      "kit": "buffer",
+      "roomId": "prep-stacks-queues-basic-calculator",
+      "outputName": "plate-tower__buffer__prep-stacks-queues-basic-calculator__extended.png",
+      "destination": "problems/plate-tower/buffer/prep-stacks-queues-basic-calculator/variants/room-extended.png",
+      "parentImage": "problems/plate-tower/buffer/prep-stacks-queues-basic-calculator/room.png",
+      "parentSha256": "0647c6c24df93dfe83c5faf2313f176479b36f426fbadf68d5758077567e6af2",
+      "sourcePrompt": "problems/plate-tower/buffer/prep-stacks-queues-basic-calculator/prompt.md",
+      "references": [
+        {
+          "id": "parent-prep-stacks-queues-basic-calculator",
+          "category": "parents"
+        },
+        {
+          "id": "plate-tower",
+          "category": "settings"
+        },
+        {
+          "id": "buffer",
+          "category": "characters"
+        },
+        {
+          "id": "leo",
+          "category": "characters"
+        },
+        {
+          "id": "spacer-blanks",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "plate-tower",
+      "kit": "buffer",
+      "roomId": "prep-stacks-queues-calculate-infix",
+      "outputName": "plate-tower__buffer__prep-stacks-queues-calculate-infix__extended.png",
+      "destination": "problems/plate-tower/buffer/prep-stacks-queues-calculate-infix/variants/room-extended.png",
+      "parentImage": "problems/plate-tower/buffer/prep-stacks-queues-calculate-infix/room.png",
+      "parentSha256": "ba23f69b03e6a2e112fdd331c546bf95c4b921d0487d2b50a8537144d9d9be81",
+      "sourcePrompt": "problems/plate-tower/buffer/prep-stacks-queues-calculate-infix/prompt.md",
+      "references": [
+        {
+          "id": "parent-prep-stacks-queues-calculate-infix",
+          "category": "parents"
+        },
+        {
+          "id": "plate-tower",
+          "category": "settings"
+        },
+        {
+          "id": "buffer",
+          "category": "characters"
+        },
+        {
+          "id": "ben",
+          "category": "characters"
+        },
+        {
+          "id": "spacer-blanks",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "plate-tower",
+      "kit": "buffer",
+      "roomId": "prep-stacks-queues-infix-to-postfix",
+      "outputName": "plate-tower__buffer__prep-stacks-queues-infix-to-postfix__extended.png",
+      "destination": "problems/plate-tower/buffer/prep-stacks-queues-infix-to-postfix/variants/room-extended.png",
+      "parentImage": "problems/plate-tower/buffer/prep-stacks-queues-infix-to-postfix/room.png",
+      "parentSha256": "c19304dc39bb67c817eeda50f9f76386e3297e5098e3891fd84ec62abaa05e76",
+      "sourcePrompt": "problems/plate-tower/buffer/prep-stacks-queues-infix-to-postfix/prompt.md",
+      "references": [
+        {
+          "id": "parent-prep-stacks-queues-infix-to-postfix",
+          "category": "parents"
+        },
+        {
+          "id": "plate-tower",
+          "category": "settings"
+        },
+        {
+          "id": "buffer",
+          "category": "characters"
+        },
+        {
+          "id": "tya",
+          "category": "characters"
+        },
+        {
+          "id": "spacer-blanks",
+          "category": "props"
+        },
+        {
+          "id": "output-bench",
+          "category": "props"
+        },
+        {
+          "id": "cross-empty-slot",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    }
+  ]
+}

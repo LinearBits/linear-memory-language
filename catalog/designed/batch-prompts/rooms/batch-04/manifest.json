@@ -1,0 +1,910 @@
+{
+  "batch": 4,
+  "images": 20,
+  "jobs": [
+    {
+      "setting": "compositor-bench",
+      "kit": "buffer",
+      "roomId": "prep-strings-strings-differ-by-one-character",
+      "outputName": "compositor-bench__buffer__prep-strings-strings-differ-by-one-character.png",
+      "destination": "problems/compositor-bench/buffer/prep-strings-strings-differ-by-one-character/room.png",
+      "sourcePrompt": "problems/compositor-bench/buffer/prep-strings-strings-differ-by-one-character/prompt.md",
+      "references": [
+        {
+          "id": "compositor-bench",
+          "category": "settings"
+        },
+        {
+          "id": "buffer",
+          "category": "characters"
+        },
+        {
+          "id": "tya",
+          "category": "characters"
+        },
+        {
+          "id": "map-bare-tag-vs-keyed-tag",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "compositor-bench",
+      "kit": "buffer",
+      "roomId": "prep-strings-swap-adjacent-in-lr-string",
+      "outputName": "compositor-bench__buffer__prep-strings-swap-adjacent-in-lr-string.png",
+      "destination": "problems/compositor-bench/buffer/prep-strings-swap-adjacent-in-lr-string/room.png",
+      "sourcePrompt": "problems/compositor-bench/buffer/prep-strings-swap-adjacent-in-lr-string/prompt.md",
+      "references": [
+        {
+          "id": "compositor-bench",
+          "category": "settings"
+        },
+        {
+          "id": "buffer",
+          "category": "characters"
+        },
+        {
+          "id": "ben",
+          "category": "characters"
+        },
+        {
+          "id": "spacer-blanks",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "compositor-bench",
+      "kit": "buffer",
+      "roomId": "prep-strings-swap-even-odd",
+      "outputName": "compositor-bench__buffer__prep-strings-swap-even-odd.png",
+      "destination": "problems/compositor-bench/buffer/prep-strings-swap-even-odd/room.png",
+      "sourcePrompt": "problems/compositor-bench/buffer/prep-strings-swap-even-odd/prompt.md",
+      "references": [
+        {
+          "id": "compositor-bench",
+          "category": "settings"
+        },
+        {
+          "id": "buffer",
+          "category": "characters"
+        },
+        {
+          "id": "prof-quest",
+          "category": "characters"
+        },
+        {
+          "id": "under-arm-temp",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "compositor-bench",
+      "kit": "buffer",
+      "roomId": "prep-strings-valid-number",
+      "outputName": "compositor-bench__buffer__prep-strings-valid-number.png",
+      "destination": "problems/compositor-bench/buffer/prep-strings-valid-number/room.png",
+      "sourcePrompt": "problems/compositor-bench/buffer/prep-strings-valid-number/prompt.md",
+      "references": [
+        {
+          "id": "compositor-bench",
+          "category": "settings"
+        },
+        {
+          "id": "buffer",
+          "category": "characters"
+        },
+        {
+          "id": "bruno",
+          "category": "characters"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "compositor-bench",
+      "kit": "buffer",
+      "roomId": "prep-tries-longest-repeated-substring",
+      "outputName": "compositor-bench__buffer__prep-tries-longest-repeated-substring.png",
+      "destination": "problems/compositor-bench/buffer/prep-tries-longest-repeated-substring/room.png",
+      "sourcePrompt": "problems/compositor-bench/buffer/prep-tries-longest-repeated-substring/prompt.md",
+      "references": [
+        {
+          "id": "compositor-bench",
+          "category": "settings"
+        },
+        {
+          "id": "buffer",
+          "category": "characters"
+        },
+        {
+          "id": "bruno",
+          "category": "characters"
+        },
+        {
+          "id": "high-water-peg",
+          "category": "props"
+        },
+        {
+          "id": "adjacent-hands",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "compositor-bench",
+      "kit": "buffer",
+      "roomId": "valid-palindrome-core",
+      "outputName": "compositor-bench__buffer__valid-palindrome-core.png",
+      "destination": "problems/compositor-bench/buffer/valid-palindrome-core/room.png",
+      "sourcePrompt": "problems/compositor-bench/buffer/valid-palindrome-core/prompt.md",
+      "references": [
+        {
+          "id": "compositor-bench",
+          "category": "settings"
+        },
+        {
+          "id": "buffer",
+          "category": "characters"
+        },
+        {
+          "id": "bruno",
+          "category": "characters"
+        },
+        {
+          "id": "spacer-blanks",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "workshop-bench",
+      "kit": "open-machine",
+      "roomId": "lru-cache-core",
+      "outputName": "workshop-bench__open-machine__lru-cache-core.png",
+      "destination": "problems/workshop-bench/open-machine/lru-cache-core/room.png",
+      "sourcePrompt": "problems/workshop-bench/open-machine/lru-cache-core/prompt.md",
+      "references": [
+        {
+          "id": "workshop-bench",
+          "category": "settings"
+        },
+        {
+          "id": "open-machine",
+          "category": "beacons"
+        },
+        {
+          "id": "prof-quest",
+          "category": "characters"
+        },
+        {
+          "id": "bench-slot-lever-lip",
+          "category": "props"
+        },
+        {
+          "id": "map-bare-tag-vs-keyed-tag",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "workshop-bench",
+      "kit": "open-machine",
+      "roomId": "prep-design-amount-of-new-area-painted-each-day",
+      "outputName": "workshop-bench__open-machine__prep-design-amount-of-new-area-painted-each-day.png",
+      "destination": "problems/workshop-bench/open-machine/prep-design-amount-of-new-area-painted-each-day/room.png",
+      "sourcePrompt": "problems/workshop-bench/open-machine/prep-design-amount-of-new-area-painted-each-day/prompt.md",
+      "references": [
+        {
+          "id": "workshop-bench",
+          "category": "settings"
+        },
+        {
+          "id": "open-machine",
+          "category": "beacons"
+        },
+        {
+          "id": "bruno",
+          "category": "characters"
+        },
+        {
+          "id": "family-table",
+          "category": "beacons"
+        },
+        {
+          "id": "leo",
+          "category": "characters"
+        },
+        {
+          "id": "bench-slot-lever-lip",
+          "category": "props"
+        },
+        {
+          "id": "output-bench",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "workshop-bench",
+      "kit": "open-machine",
+      "roomId": "prep-design-design-an-expression-tree-with-evaluate-function",
+      "outputName": "workshop-bench__open-machine__prep-design-design-an-expression-tree-with-evaluate-function.png",
+      "destination": "problems/workshop-bench/open-machine/prep-design-design-an-expression-tree-with-evaluate-function/room.png",
+      "sourcePrompt": "problems/workshop-bench/open-machine/prep-design-design-an-expression-tree-with-evaluate-function/prompt.md",
+      "references": [
+        {
+          "id": "workshop-bench",
+          "category": "settings"
+        },
+        {
+          "id": "open-machine",
+          "category": "beacons"
+        },
+        {
+          "id": "link",
+          "category": "characters"
+        },
+        {
+          "id": "badger",
+          "category": "characters"
+        },
+        {
+          "id": "bench-slot-lever-lip",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "workshop-bench",
+      "kit": "open-machine",
+      "roomId": "prep-design-design-in-memory-file-system",
+      "outputName": "workshop-bench__open-machine__prep-design-design-in-memory-file-system.png",
+      "destination": "problems/workshop-bench/open-machine/prep-design-design-in-memory-file-system/room.png",
+      "sourcePrompt": "problems/workshop-bench/open-machine/prep-design-design-in-memory-file-system/prompt.md",
+      "references": [
+        {
+          "id": "workshop-bench",
+          "category": "settings"
+        },
+        {
+          "id": "open-machine",
+          "category": "beacons"
+        },
+        {
+          "id": "ness",
+          "category": "characters"
+        },
+        {
+          "id": "buffer",
+          "category": "characters"
+        },
+        {
+          "id": "spacer-blanks",
+          "category": "props"
+        },
+        {
+          "id": "trie-closed-box-end-of-word",
+          "category": "props"
+        },
+        {
+          "id": "bench-slot-lever-lip",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "workshop-bench",
+      "kit": "open-machine",
+      "roomId": "prep-design-design-parking-system",
+      "outputName": "workshop-bench__open-machine__prep-design-design-parking-system.png",
+      "destination": "problems/workshop-bench/open-machine/prep-design-design-parking-system/room.png",
+      "sourcePrompt": "problems/workshop-bench/open-machine/prep-design-design-parking-system/prompt.md",
+      "references": [
+        {
+          "id": "workshop-bench",
+          "category": "settings"
+        },
+        {
+          "id": "open-machine",
+          "category": "beacons"
+        },
+        {
+          "id": "tya",
+          "category": "characters"
+        },
+        {
+          "id": "ben",
+          "category": "characters"
+        },
+        {
+          "id": "bench-slot-lever-lip",
+          "category": "props"
+        },
+        {
+          "id": "cross-empty-slot",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "workshop-bench",
+      "kit": "open-machine",
+      "roomId": "prep-design-design-tic-tac-toe",
+      "outputName": "workshop-bench__open-machine__prep-design-design-tic-tac-toe.png",
+      "destination": "problems/workshop-bench/open-machine/prep-design-design-tic-tac-toe/room.png",
+      "sourcePrompt": "problems/workshop-bench/open-machine/prep-design-design-tic-tac-toe/prompt.md",
+      "references": [
+        {
+          "id": "workshop-bench",
+          "category": "settings"
+        },
+        {
+          "id": "open-machine",
+          "category": "beacons"
+        },
+        {
+          "id": "dex",
+          "category": "characters"
+        },
+        {
+          "id": "bench-slot-lever-lip",
+          "category": "props"
+        },
+        {
+          "id": "checker-chip-state",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "workshop-bench",
+      "kit": "open-machine",
+      "roomId": "prep-design-detect-squares",
+      "outputName": "workshop-bench__open-machine__prep-design-detect-squares.png",
+      "destination": "problems/workshop-bench/open-machine/prep-design-detect-squares/room.png",
+      "sourcePrompt": "problems/workshop-bench/open-machine/prep-design-detect-squares/prompt.md",
+      "references": [
+        {
+          "id": "workshop-bench",
+          "category": "settings"
+        },
+        {
+          "id": "open-machine",
+          "category": "beacons"
+        },
+        {
+          "id": "h",
+          "category": "characters"
+        },
+        {
+          "id": "null-doorway",
+          "category": "beacons"
+        },
+        {
+          "id": "bruno",
+          "category": "characters"
+        },
+        {
+          "id": "mr-null",
+          "category": "characters"
+        },
+        {
+          "id": "map-bare-tag-vs-keyed-tag",
+          "category": "props"
+        },
+        {
+          "id": "bench-slot-lever-lip",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "workshop-bench",
+      "kit": "open-machine",
+      "roomId": "prep-design-dictionary-and-spell",
+      "outputName": "workshop-bench__open-machine__prep-design-dictionary-and-spell.png",
+      "destination": "problems/workshop-bench/open-machine/prep-design-dictionary-and-spell/room.png",
+      "sourcePrompt": "problems/workshop-bench/open-machine/prep-design-dictionary-and-spell/prompt.md",
+      "references": [
+        {
+          "id": "workshop-bench",
+          "category": "settings"
+        },
+        {
+          "id": "open-machine",
+          "category": "beacons"
+        },
+        {
+          "id": "leo",
+          "category": "characters"
+        },
+        {
+          "id": "badger",
+          "category": "characters"
+        },
+        {
+          "id": "buffer",
+          "category": "characters"
+        },
+        {
+          "id": "trie-closed-box-end-of-word",
+          "category": "props"
+        },
+        {
+          "id": "cross-empty-slot",
+          "category": "props"
+        },
+        {
+          "id": "bench-slot-lever-lip",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "workshop-bench",
+      "kit": "open-machine",
+      "roomId": "prep-design-dot-product-of-two-sparse-vectors",
+      "outputName": "workshop-bench__open-machine__prep-design-dot-product-of-two-sparse-vectors.png",
+      "destination": "problems/workshop-bench/open-machine/prep-design-dot-product-of-two-sparse-vectors/room.png",
+      "sourcePrompt": "problems/workshop-bench/open-machine/prep-design-dot-product-of-two-sparse-vectors/prompt.md",
+      "references": [
+        {
+          "id": "workshop-bench",
+          "category": "settings"
+        },
+        {
+          "id": "open-machine",
+          "category": "beacons"
+        },
+        {
+          "id": "tya",
+          "category": "characters"
+        },
+        {
+          "id": "map-bare-tag-vs-keyed-tag",
+          "category": "props"
+        },
+        {
+          "id": "bare-hook",
+          "category": "props"
+        },
+        {
+          "id": "bench-slot-lever-lip",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "workshop-bench",
+      "kit": "open-machine",
+      "roomId": "prep-design-exclusive-time-of-functions",
+      "outputName": "workshop-bench__open-machine__prep-design-exclusive-time-of-functions.png",
+      "destination": "problems/workshop-bench/open-machine/prep-design-exclusive-time-of-functions/room.png",
+      "sourcePrompt": "problems/workshop-bench/open-machine/prep-design-exclusive-time-of-functions/prompt.md",
+      "references": [
+        {
+          "id": "workshop-bench",
+          "category": "settings"
+        },
+        {
+          "id": "open-machine",
+          "category": "beacons"
+        },
+        {
+          "id": "link",
+          "category": "characters"
+        },
+        {
+          "id": "buffer",
+          "category": "characters"
+        },
+        {
+          "id": "spacer-blanks",
+          "category": "props"
+        },
+        {
+          "id": "output-bench",
+          "category": "props"
+        },
+        {
+          "id": "bench-slot-lever-lip",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "workshop-bench",
+      "kit": "open-machine",
+      "roomId": "prep-design-find-median-from-data-stream",
+      "outputName": "workshop-bench__open-machine__prep-design-find-median-from-data-stream.png",
+      "destination": "problems/workshop-bench/open-machine/prep-design-find-median-from-data-stream/room.png",
+      "sourcePrompt": "problems/workshop-bench/open-machine/prep-design-find-median-from-data-stream/prompt.md",
+      "references": [
+        {
+          "id": "workshop-bench",
+          "category": "settings"
+        },
+        {
+          "id": "open-machine",
+          "category": "beacons"
+        },
+        {
+          "id": "link",
+          "category": "characters"
+        },
+        {
+          "id": "shelf-rank",
+          "category": "beacons"
+        },
+        {
+          "id": "h",
+          "category": "characters"
+        },
+        {
+          "id": "two-mirrored-shelves-median",
+          "category": "props"
+        },
+        {
+          "id": "bench-slot-lever-lip",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "workshop-bench",
+      "kit": "open-machine",
+      "roomId": "prep-design-find-servers-that-handled-most-number-of-requests",
+      "outputName": "workshop-bench__open-machine__prep-design-find-servers-that-handled-most-number-of-requests.png",
+      "destination": "problems/workshop-bench/open-machine/prep-design-find-servers-that-handled-most-number-of-requests/room.png",
+      "sourcePrompt": "problems/workshop-bench/open-machine/prep-design-find-servers-that-handled-most-number-of-requests/prompt.md",
+      "references": [
+        {
+          "id": "workshop-bench",
+          "category": "settings"
+        },
+        {
+          "id": "open-machine",
+          "category": "beacons"
+        },
+        {
+          "id": "bruno",
+          "category": "characters"
+        },
+        {
+          "id": "shelf-rank",
+          "category": "beacons"
+        },
+        {
+          "id": "ness",
+          "category": "characters"
+        },
+        {
+          "id": "lazy-susan-ring-buffer",
+          "category": "props"
+        },
+        {
+          "id": "lashed-pair",
+          "category": "props"
+        },
+        {
+          "id": "bench-slot-lever-lip",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "workshop-bench",
+      "kit": "open-machine",
+      "roomId": "prep-design-guess-the-word",
+      "outputName": "workshop-bench__open-machine__prep-design-guess-the-word.png",
+      "destination": "problems/workshop-bench/open-machine/prep-design-guess-the-word/room.png",
+      "sourcePrompt": "problems/workshop-bench/open-machine/prep-design-guess-the-word/prompt.md",
+      "references": [
+        {
+          "id": "workshop-bench",
+          "category": "settings"
+        },
+        {
+          "id": "open-machine",
+          "category": "beacons"
+        },
+        {
+          "id": "dex",
+          "category": "characters"
+        },
+        {
+          "id": "buffer",
+          "category": "characters"
+        },
+        {
+          "id": "bench-slot-lever-lip",
+          "category": "props"
+        },
+        {
+          "id": "cross-empty-slot",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "workshop-bench",
+      "kit": "open-machine",
+      "roomId": "prep-design-insert-delete-getrandom-o1",
+      "outputName": "workshop-bench__open-machine__prep-design-insert-delete-getrandom-o1.png",
+      "destination": "problems/workshop-bench/open-machine/prep-design-insert-delete-getrandom-o1/room.png",
+      "sourcePrompt": "problems/workshop-bench/open-machine/prep-design-insert-delete-getrandom-o1/prompt.md",
+      "references": [
+        {
+          "id": "workshop-bench",
+          "category": "settings"
+        },
+        {
+          "id": "open-machine",
+          "category": "beacons"
+        },
+        {
+          "id": "tya",
+          "category": "characters"
+        },
+        {
+          "id": "shuffled-deck",
+          "category": "beacons"
+        },
+        {
+          "id": "leo",
+          "category": "characters"
+        },
+        {
+          "id": "map-bare-tag-vs-keyed-tag",
+          "category": "props"
+        },
+        {
+          "id": "under-arm-temp",
+          "category": "props"
+        },
+        {
+          "id": "bench-slot-lever-lip",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,482 @@
+[
+ {
+  "id": "prep-streams-io-add-spaces-around-parentheses-in",
+  "title": "Add Spaces Around Parentheses in a String",
+  "difficulty": "Medium",
+  "course": "Streams & I/O",
+  "topic": "Streams & I/O",
+  "tags": [
+   "design",
+   "string"
+  ],
+  "pattern": "String builder scan",
+  "summary": "Wrap each '(' and ')' with single spaces, collapsing runs",
+  "brief": {
+   "statements": [
+    "Given a string s, return it with every '(' and ')' set apart from its neighbours by exactly one space, every run of spaces reduced to one space, and no space at either end.",
+    "Wrap each '(' and ')' with single spaces, collapsing runs."
+   ],
+   "recipe": "on paren pad both sides; track prevSpace; trim ends",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "echoes": [],
+  "similar": [
+   "prep-streams-io-check-palindrome-in-stream"
+  ],
+  "legacyRoom": "streams-io/parenthesis-spacing",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "import (\n\t\"strings\"\n)\n\nfunc addSpacesAroundParenthesesIn(s string) string {\n\tvar out strings.Builder\n\tprevSpace := true\n\tfor i := 0; i < len(s); i++ {\n\t\tch := s[i]\n\t\tif ch == '(' || ch == ')' {\n\t\t\tif !prevSpace {\n\t\t\t\tout.WriteByte(' ')\n\t\t\t}\n\t\t\tout.WriteByte(ch)\n\t\t\tout.WriteByte(' ')\n\t\t\tprevSpace = true\n\t\t} else if ch == ' ' {\n\t\t\tif !prevSpace {\n\t\t\t\tout.WriteByte(' ')\n\t\t\t}\n\t\t\tprevSpace = true\n\t\t} else {\n\t\t\tout.WriteByte(ch)\n\t\t\tprevSpace = false\n\t\t}\n\t}\n\treturn strings.TrimSpace(out.String())\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def add_spaces_around_parentheses(text: str) -> str:\n    output = []\n    prev_space = True\n    for char in text:\n        if char in \"()\":\n            if not prev_space:\n                output.append(\" \")\n            output.extend((char, \" \"))\n            prev_space = True\n        elif char == \" \":\n            if not prev_space:\n                output.append(\" \")\n            prev_space = True\n        else:\n            output.append(char)\n            prev_space = False\n    return \"\".join(output).strip()"
+  }
+ },
+ {
+  "id": "prep-streams-io-binary-tree-in-order-iterator",
+  "title": "Binary tree in-order iterator",
+  "difficulty": "Easy",
+  "course": "Streams & I/O",
+  "topic": "Streams & I/O",
+  "tags": [
+   "design",
+   "stack"
+  ],
+  "pattern": "Iterative inorder with stack",
+  "summary": "Stack the left spine; next pops a node then dives right",
+  "brief": {
+   "statements": [
+    "Given the root of a binary tree, build an iterator whose next() returns the tree's values in in-order (left subtree, node, right subtree), one per call, and whose hasNext() reports whether any value remains.",
+    "Stack the left spine; next pops a node then dives right."
+   ],
+   "recipe": "ctor pushes lefts; next: pop, then push the right child's lefts",
+   "equation": null
+  },
+  "timeComplexity": "O(1) amortized",
+  "spaceComplexity": "O(h)",
+  "echoes": [
+   "guard-empty",
+   "dequeue",
+   "enqueue",
+   "node-struct"
+  ],
+  "similar": [
+   "prep-trees-binary-search-tree-iterator",
+   "prep-trees-binary-tree-traversal-iteratively",
+   "prep-stacks-queues-prefix-to-postfix",
+   "prep-design-design-an-expression-tree-with-evaluate-function",
+   "prep-design-exclusive-time-of-functions"
+  ],
+  "legacyRoom": "streams-io/binary-tree-inorder-iterator",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type treeNode struct {\n\tval   int\n\tleft  *treeNode\n\tright *treeNode\n}\n\ntype binaryTreeInOrderIterator struct {\n\tstack []*treeNode\n}\n\nfunc newBinaryTreeInOrderIterator(root *treeNode) *binaryTreeInOrderIterator {\n\tit := &binaryTreeInOrderIterator{}\n\tfor node := root; node != nil; node = node.left {\n\t\tit.stack = append(it.stack, node)\n\t}\n\treturn it\n}\n\nfunc (it *binaryTreeInOrderIterator) hasNext() bool {\n\treturn len(it.stack) > 0\n}\n\nfunc (it *binaryTreeInOrderIterator) next() int {\n\tnode := it.stack[len(it.stack)-1]\n\tit.stack = it.stack[:len(it.stack)-1]\n\tval := node.val\n\tfor node = node.right; node != nil; node = node.left {\n\t\tit.stack = append(it.stack, node)\n\t}\n\treturn val\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "class TreeNode:\n    def __init__(self, val: int = 0, left=None, right=None):\n        self.val, self.left, self.right = val, left, right\n\nclass BinaryTreeInOrderIterator:\n    def __init__(self, root):\n        self.stack = []\n        self._push_left(root)\n\n    def _push_left(self, node) -> None:\n        while node:\n            self.stack.append(node)\n            node = node.left\n\n    def has_next(self) -> bool:\n        return bool(self.stack)\n\n    def next(self) -> int:\n        node = self.stack.pop()\n        self._push_left(node.right)\n        return node.val"
+  }
+ },
+ {
+  "id": "prep-streams-io-check-palindrome-in-stream",
+  "title": "Check palindrome in stream",
+  "difficulty": "Medium",
+  "course": "Streams & I/O",
+  "topic": "Streams & I/O",
+  "tags": [
+   "design",
+   "string"
+  ],
+  "pattern": "Buffered mirror compare",
+  "summary": "Buffer the whole stream; every mirrored pair must match",
+  "brief": {
+   "statements": [
+    "Given a stream of characters delivered one at a time through letter(c), return whether the complete stream reads the same forwards and backwards, comparing characters exactly.",
+    "Buffer the whole stream; every mirrored pair must match."
+   ],
+   "recipe": "letter() buffers; isPalindrome(): left/right sweep inward, any mismatch -> false",
+   "equation": null
+  },
+  "timeComplexity": "O(n) total",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "window-slide",
+   "binary-search-init",
+   "two-pointer-move"
+  ],
+  "similar": [
+   "prep-streams-io-add-spaces-around-parentheses-in"
+  ],
+  "legacyRoom": "streams-io/stream-palindrome",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type palindromeStream struct {\n\tcharacters []byte\n}\n\nfunc newPalindromeStream() *palindromeStream {\n\treturn &palindromeStream{}\n}\n\nfunc (ps *palindromeStream) letter(ch byte) {\n\tps.characters = append(ps.characters, ch)\n}\n\nfunc (ps *palindromeStream) isPalindrome() bool {\n\tfor left, right := 0, len(ps.characters)-1; left < right; left, right = left+1, right-1 {\n\t\tif ps.characters[left] != ps.characters[right] {\n\t\t\treturn false\n\t\t}\n\t}\n\treturn true\n}\n\nfunc checkPalindromeInStream(chars []byte) bool {\n\tps := newPalindromeStream()\n\tfor _, ch := range chars {\n\t\tps.letter(ch)\n\t}\n\treturn ps.isPalindrome()\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "class PalindromeStream:\n    def __init__(self):\n        self.characters = []\n\n    def letter(self, char: str) -> None:\n        self.characters.append(char)\n\n    def is_palindrome(self) -> bool:\n        left, right = 0, len(self.characters) - 1\n        while left < right:\n            if self.characters[left] != self.characters[right]:\n                return False\n            left += 1\n            right -= 1\n        return True\n\ndef check_palindrome_in_stream(characters: str) -> bool:\n    stream = PalindromeStream()\n    for char in characters:\n        stream.letter(char)\n    return stream.is_palindrome()"
+  }
+ },
+ {
+  "id": "prep-streams-io-clean-directories-recursively",
+  "title": "Clean directories recursively",
+  "difficulty": "Medium",
+  "course": "Streams & I/O",
+  "topic": "Streams & I/O",
+  "tags": [
+   "design"
+  ],
+  "pattern": "Recursive directory walk",
+  "summary": "Recurse depth-first; delete each directory once it's empty",
+  "brief": {
+   "statements": [
+    "Given the path of a root directory, delete every directory in its tree, the root included, that is empty or becomes empty once its empty subdirectories are deleted; files are never deleted, and the answer is the tree left on disk.",
+    "Recurse depth-first; delete each directory once it's empty."
+   ],
+   "recipe": "recurse children; if no entries remain -> Remove(root)",
+   "equation": null
+  },
+  "timeComplexity": "O(entries log entries)",
+  "spaceComplexity": "O(entries)",
+  "echoes": [
+   "guard-empty",
+   "dequeue",
+   "sort-call"
+  ],
+  "similar": [
+   "prep-streams-io-find-files-size-larger-than-5m",
+   "prep-streams-io-count-words-in-file"
+  ],
+  "legacyRoom": "streams-io/clean-directories",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "import (\n\t\"os\"\n\t\"path/filepath\"\n)\n\nfunc cleanDirectoriesRecursively(root string) error {\n\tentries, err := os.ReadDir(root)\n\tif err != nil {\n\t\treturn err\n\t}\n\tfor _, e := range entries {\n\t\tif e.IsDir() {\n\t\t\tsub := filepath.Join(root, e.Name())\n\t\t\tif err := cleanDirectoriesRecursively(sub); err != nil {\n\t\t\t\treturn err\n\t\t\t}\n\t\t}\n\t}\n\tremaining, err := os.ReadDir(root)\n\tif err != nil {\n\t\treturn err\n\t}\n\tif len(remaining) == 0 {\n\t\treturn os.Remove(root)\n\t}\n\treturn nil\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "import os\n\ndef clean_directories_recursively(root: str) -> None:\n    with os.scandir(root) as entries:\n        subdirectories = [entry.path for entry in entries if entry.is_dir(follow_symlinks=False)]\n    for subdirectory in subdirectories:\n        clean_directories_recursively(subdirectory)\n    if not os.listdir(root):\n        os.rmdir(root)"
+  }
+ },
+ {
+  "id": "prep-streams-io-count-words-in-file",
+  "title": "Count words in file",
+  "difficulty": "Easy",
+  "course": "Streams & I/O",
+  "topic": "Streams & I/O",
+  "tags": [
+   "design"
+  ],
+  "pattern": "Scanner word tokenization",
+  "summary": "Scanner splits the file on whitespace; count each Scan() hit",
+  "brief": {
+   "statements": [
+    "Given the path of a text file, return the number of words in it, where a word is a maximal run of non-whitespace characters.",
+    "Scanner splits the file on whitespace; count each Scan() hit."
+   ],
+   "recipe": "bufio.ScanWords; ++ per Scan()",
+   "equation": null
+  },
+  "timeComplexity": "O(file size)",
+  "spaceComplexity": "O(longest word)",
+  "echoes": [],
+  "similar": [
+   "prep-streams-io-clean-directories-recursively",
+   "prep-streams-io-find-files-size-larger-than-5m",
+   "prep-streams-io-find-kth-largest-in-stream"
+  ],
+  "legacyRoom": "streams-io/count-words-in-file",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "import (\n\t\"bufio\"\n\t\"os\"\n)\n\nfunc countWordsInFile(path string) (int, error) {\n\tf, err := os.Open(path)\n\tif err != nil {\n\t\treturn 0, err\n\t}\n\tdefer f.Close()\n\tscanner := bufio.NewScanner(f)\n\tscanner.Split(bufio.ScanWords)\n\tcount := 0\n\tfor scanner.Scan() {\n\t\tcount++\n\t}\n\treturn count, scanner.Err()\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def count_words_in_file(path: str) -> int:\n    count = 0\n    in_word = False\n    with open(path, encoding=\"utf-8\") as source:\n        while chunk := source.read(4096):\n            for char in chunk:\n                if char.isspace():\n                    in_word = False\n                elif not in_word:\n                    in_word = True\n                    count += 1\n    return count"
+  }
+ },
+ {
+  "id": "prep-streams-io-find-files-size-larger-than-5m",
+  "title": "Find files size larger than 5M",
+  "difficulty": "Medium",
+  "course": "Streams & I/O",
+  "topic": "Streams & I/O",
+  "tags": [
+   "design"
+  ],
+  "pattern": "Filesystem walk with size filter",
+  "summary": "Walk every entry, skip directories, collect the paths of files over 5 MiB, then sort them",
+  "brief": {
+   "statements": [
+    "Given a directory tree (listed as entries with path, size in bytes and isDir; the first entry is the root directory), return the sorted paths of every file strictly larger than 5 MiB (5 × 1024 × 1024 = 5,242,880 bytes); directories are never counted.",
+    "Walk every entry, skip directories, collect the paths of files over 5 MiB, then sort them."
+   ],
+   "recipe": "filepath.Walk; skip dirs; keep Size()>5*1024*1024; sort.Strings(matches)",
+   "equation": null
+  },
+  "timeComplexity": "O(entries log entries)",
+  "spaceComplexity": "O(entries)",
+  "echoes": [
+   "sort-call"
+  ],
+  "similar": [
+   "prep-streams-io-clean-directories-recursively",
+   "prep-streams-io-find-kth-largest-in-stream",
+   "prep-streams-io-find-median-in-stream",
+   "prep-streams-io-count-words-in-file",
+   "prep-design-design-in-memory-file-system"
+  ],
+  "legacyRoom": "streams-io/large-files",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "import (\n\t\"os\"\n\t\"path/filepath\"\n\t\"sort\"\n)\n\nfunc findFilesSizeLargerThan5m(root string) ([]string, error) {\n\tconst limit = 5 * 1024 * 1024\n\tmatches := []string{}\n\terr := filepath.Walk(root, func(path string, info os.FileInfo, err error) error {\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\tif info.IsDir() {\n\t\t\treturn nil\n\t\t}\n\t\tif info.Size() > limit {\n\t\t\tmatches = append(matches, path)\n\t\t}\n\t\treturn nil\n\t})\n\tsort.Strings(matches)\n\treturn matches, err\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from pathlib import Path\n\ndef find_files_size_larger_than_5m(root: str) -> list[str]:\n    threshold = 5 * 1024 * 1024\n    return sorted(\n        str(path)\n        for path in Path(root).rglob(\"*\")\n        if path.is_file() and path.stat().st_size > threshold\n    )"
+  }
+ },
+ {
+  "id": "prep-streams-io-find-kth-largest-in-stream",
+  "title": "Find Kth largest in stream",
+  "difficulty": "Hard",
+  "course": "Streams & I/O",
+  "topic": "Streams & I/O",
+  "tags": [
+   "design"
+  ],
+  "pattern": "Min-heap size k",
+  "summary": "Min-heap of the k largest seen; its root is the kth largest",
+  "brief": {
+   "statements": [
+    "Given an integer k and an initial list of integers nums, build a stream object whose add(val) appends val and returns the kth largest value seen so far (duplicates count separately); at least k values are guaranteed to have been seen whenever add returns.",
+    "Min-heap of the k largest seen; its root is the kth largest."
+   ],
+   "recipe": "push val; if size>k popMin; answer is heap[0]",
+   "equation": null
+  },
+  "timeComplexity": "O(n log k)",
+  "spaceComplexity": "O(k)",
+  "echoes": [
+   "dequeue",
+   "enqueue",
+   "sort-call",
+   "window-slide",
+   "binary-search-init",
+   "binary-search-mid"
+  ],
+  "similar": [
+   "prep-streams-io-find-median-in-stream",
+   "prep-streams-io-merge-k-sorted-streams-in-one",
+   "prep-streams-io-find-files-size-larger-than-5m",
+   "prep-streams-io-count-words-in-file"
+  ],
+  "legacyRoom": "streams-io/kth-largest-stream",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type kthHeap struct {\n\tvals []int\n}\n\nfunc (h *kthHeap) push(v int) {\n\th.vals = append(h.vals, v)\n\ti := len(h.vals) - 1\n\tfor i > 0 {\n\t\tp := (i - 1) / 2\n\t\tif h.vals[p] <= h.vals[i] {\n\t\t\tbreak\n\t\t}\n\t\th.vals[p], h.vals[i] = h.vals[i], h.vals[p]\n\t\ti = p\n\t}\n}\n\nfunc (h *kthHeap) popMin() int {\n\ttop := h.vals[0]\n\tlast := h.vals[len(h.vals)-1]\n\th.vals = h.vals[:len(h.vals)-1]\n\tif len(h.vals) == 0 {\n\t\treturn top\n\t}\n\th.vals[0] = last\n\ti := 0\n\tfor {\n\t\tl, r := 2*i+1, 2*i+2\n\t\tsmallest := i\n\t\tif l < len(h.vals) && h.vals[l] < h.vals[smallest] {\n\t\t\tsmallest = l\n\t\t}\n\t\tif r < len(h.vals) && h.vals[r] < h.vals[smallest] {\n\t\t\tsmallest = r\n\t\t}\n\t\tif smallest == i {\n\t\t\tbreak\n\t\t}\n\t\th.vals[i], h.vals[smallest] = h.vals[smallest], h.vals[i]\n\t\ti = smallest\n\t}\n\treturn top\n}\n\nfunc findKthLargestInStream(k int, nums []int) func(int) int {\n\th := &kthHeap{}\n\tfor _, v := range nums {\n\t\th.push(v)\n\t\tif len(h.vals) > k {\n\t\t\th.popMin()\n\t\t}\n\t}\n\treturn func(v int) int {\n\t\th.push(v)\n\t\tif len(h.vals) > k {\n\t\t\th.popMin()\n\t\t}\n\t\treturn h.vals[0]\n\t}\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "import heapq\n\nclass KthLargest:\n    def __init__(self, k: int, nums: list[int]):\n        self.k, self.heap = k, list(nums)\n        heapq.heapify(self.heap)\n        while len(self.heap) > k:\n            heapq.heappop(self.heap)\n\n    def add(self, value: int) -> int:\n        heapq.heappush(self.heap, value)\n        if len(self.heap) > self.k:\n            heapq.heappop(self.heap)\n        return self.heap[0]"
+  }
+ },
+ {
+  "id": "prep-streams-io-find-median-in-stream",
+  "title": "Find median in stream",
+  "difficulty": "Hard",
+  "course": "Streams & I/O",
+  "topic": "Streams & I/O",
+  "tags": [
+   "design"
+  ],
+  "pattern": "Two heaps median",
+  "summary": "Max-heap holds the low half, min-heap the high half, kept balanced",
+  "brief": {
+   "statements": [
+    "Given a stream of integers that arrive one at a time, return after each arrival the median of all values seen so far: the middle value when the count is odd, the mean of the two middle values when it is even.",
+    "Max-heap holds the low half, min-heap the high half, kept balanced."
+   ],
+   "recipe": "push low, move its top to high, rebalance; median from the tops",
+   "equation": null
+  },
+  "timeComplexity": "O(log n) per add",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "dequeue",
+   "enqueue",
+   "sort-call",
+   "binary-search-mid"
+  ],
+  "similar": [
+   "prep-streams-io-find-kth-largest-in-stream",
+   "prep-streams-io-merge-k-sorted-streams-in-one",
+   "prep-streams-io-find-files-size-larger-than-5m",
+   "prep-streams-io-rate-limiter-iterator"
+  ],
+  "legacyRoom": "streams-io/median-stream",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type medianHeaps struct {\n\tlow  []int\n\thigh []int\n}\n\nfunc (m *medianHeaps) pushLow(v int) {\n\tm.low = append(m.low, v)\n\ti := len(m.low) - 1\n\tfor i > 0 {\n\t\tp := (i - 1) / 2\n\t\tif m.low[p] >= m.low[i] {\n\t\t\tbreak\n\t\t}\n\t\tm.low[p], m.low[i] = m.low[i], m.low[p]\n\t\ti = p\n\t}\n}\n\nfunc (m *medianHeaps) popLow() int {\n\ttop := m.low[0]\n\tlast := m.low[len(m.low)-1]\n\tm.low = m.low[:len(m.low)-1]\n\tif len(m.low) == 0 {\n\t\treturn top\n\t}\n\tm.low[0] = last\n\ti := 0\n\tfor {\n\t\tl, r := 2*i+1, 2*i+2\n\t\tlargest := i\n\t\tif l < len(m.low) && m.low[l] > m.low[largest] {\n\t\t\tlargest = l\n\t\t}\n\t\tif r < len(m.low) && m.low[r] > m.low[largest] {\n\t\t\tlargest = r\n\t\t}\n\t\tif largest == i {\n\t\t\tbreak\n\t\t}\n\t\tm.low[i], m.low[largest] = m.low[largest], m.low[i]\n\t\ti = largest\n\t}\n\treturn top\n}\n\nfunc (m *medianHeaps) pushHigh(v int) {\n\tm.high = append(m.high, v)\n\ti := len(m.high) - 1\n\tfor i > 0 {\n\t\tp := (i - 1) / 2\n\t\tif m.high[p] <= m.high[i] {\n\t\t\tbreak\n\t\t}\n\t\tm.high[p], m.high[i] = m.high[i], m.high[p]\n\t\ti = p\n\t}\n}\n\nfunc (m *medianHeaps) popHigh() int {\n\ttop := m.high[0]\n\tlast := m.high[len(m.high)-1]\n\tm.high = m.high[:len(m.high)-1]\n\tif len(m.high) == 0 {\n\t\treturn top\n\t}\n\tm.high[0] = last\n\ti := 0\n\tfor {\n\t\tl, r := 2*i+1, 2*i+2\n\t\tsmallest := i\n\t\tif l < len(m.high) && m.high[l] < m.high[smallest] {\n\t\t\tsmallest = l\n\t\t}\n\t\tif r < len(m.high) && m.high[r] < m.high[smallest] {\n\t\t\tsmallest = r\n\t\t}\n\t\tif smallest == i {\n\t\t\tbreak\n\t\t}\n\t\tm.high[i], m.high[smallest] = m.high[smallest], m.high[i]\n\t\ti = smallest\n\t}\n\treturn top\n}\n\nfunc (m *medianHeaps) peekLow() int  { return m.low[0] }\nfunc (m *medianHeaps) peekHigh() int { return m.high[0] }\n\nfunc findMedianInStream() func(int) float64 {\n\tm := &medianHeaps{}\n\treturn func(v int) float64 {\n\t\tm.pushLow(v)\n\t\tm.pushHigh(m.popLow())\n\t\tif len(m.low) < len(m.high) {\n\t\t\tm.pushLow(m.popHigh())\n\t\t}\n\t\tif len(m.low) > len(m.high) {\n\t\t\treturn float64(m.peekLow())\n\t\t}\n\t\treturn float64(m.peekLow()+m.peekHigh()) / 2\n\t}\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "import heapq\n\nclass MedianStream:\n    def __init__(self):\n        self.low, self.high = [], []\n\n    def add(self, value: int) -> float:\n        heapq.heappush(self.low, -value)\n        heapq.heappush(self.high, -heapq.heappop(self.low))\n        if len(self.high) > len(self.low):\n            heapq.heappush(self.low, -heapq.heappop(self.high))\n        if len(self.low) > len(self.high):\n            return float(-self.low[0])\n        return (-self.low[0] + self.high[0]) / 2"
+  }
+ },
+ {
+  "id": "prep-streams-io-merge-k-sorted-streams-in-one",
+  "title": "Merge K sorted streams in one",
+  "difficulty": "Hard",
+  "course": "Streams & I/O",
+  "topic": "Streams & I/O",
+  "tags": [
+   "design"
+  ],
+  "pattern": "K-way merge with min-heap",
+  "summary": "Min-heap holds each stream's head; pop min, push that stream's next",
+  "brief": {
+   "statements": [
+    "Given k streams (lists) of integers, each sorted in ascending order and possibly empty, return a single ascending list containing every value from all the streams, duplicates included.",
+    "Min-heap holds each stream's head; pop min, push that stream's next."
+   ],
+   "recipe": "seed heap with first of each; pop -> append -> push next from same stream",
+   "equation": null
+  },
+  "timeComplexity": "O(total * log k)",
+  "spaceComplexity": "O(k)",
+  "echoes": [
+   "guard-empty",
+   "dequeue",
+   "enqueue"
+  ],
+  "similar": [
+   "prep-streams-io-find-median-in-stream",
+   "prep-streams-io-find-kth-largest-in-stream",
+   "prep-streams-io-rate-limiter-iterator",
+   "prep-streams-io-reverse-content-of-file-in-place"
+  ],
+  "legacyRoom": "streams-io/merge-k-streams",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type streamItem struct {\n\tval    int\n\tstream int\n\tidx    int\n}\n\ntype mergeHeap struct {\n\titems []streamItem\n}\n\nfunc (h *mergeHeap) push(it streamItem) {\n\th.items = append(h.items, it)\n\ti := len(h.items) - 1\n\tfor i > 0 {\n\t\tp := (i - 1) / 2\n\t\tif h.items[p].val <= h.items[i].val {\n\t\t\tbreak\n\t\t}\n\t\th.items[p], h.items[i] = h.items[i], h.items[p]\n\t\ti = p\n\t}\n}\n\nfunc (h *mergeHeap) popMin() streamItem {\n\ttop := h.items[0]\n\tlast := h.items[len(h.items)-1]\n\th.items = h.items[:len(h.items)-1]\n\tif len(h.items) == 0 {\n\t\treturn top\n\t}\n\th.items[0] = last\n\ti := 0\n\tfor {\n\t\tl, r := 2*i+1, 2*i+2\n\t\tsmallest := i\n\t\tif l < len(h.items) && h.items[l].val < h.items[smallest].val {\n\t\t\tsmallest = l\n\t\t}\n\t\tif r < len(h.items) && h.items[r].val < h.items[smallest].val {\n\t\t\tsmallest = r\n\t\t}\n\t\tif smallest == i {\n\t\t\tbreak\n\t\t}\n\t\th.items[i], h.items[smallest] = h.items[smallest], h.items[i]\n\t\ti = smallest\n\t}\n\treturn top\n}\n\nfunc mergeKSortedStreamsInOne(streams [][]int) []int {\n\th := &mergeHeap{}\n\tfor si, s := range streams {\n\t\tif len(s) > 0 {\n\t\t\th.push(streamItem{val: s[0], stream: si, idx: 0})\n\t\t}\n\t}\n\tout := []int{}\n\tfor len(h.items) > 0 {\n\t\tit := h.popMin()\n\t\tout = append(out, it.val)\n\t\tnext := it.idx + 1\n\t\tif next < len(streams[it.stream]) {\n\t\t\th.push(streamItem{val: streams[it.stream][next], stream: it.stream, idx: next})\n\t\t}\n\t}\n\treturn out\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "import heapq\n\ndef merge_k_sorted_streams(streams: list[list[int]]) -> list[int]:\n    heap = [(stream[0], index, 0) for index, stream in enumerate(streams) if stream]\n    heapq.heapify(heap)\n    result = []\n    while heap:\n        value, stream_index, item_index = heapq.heappop(heap)\n        result.append(value)\n        item_index += 1\n        if item_index < len(streams[stream_index]):\n            heapq.heappush(heap, (streams[stream_index][item_index], stream_index, item_index))\n    return result"
+  }
+ },
+ {
+  "id": "prep-streams-io-rate-limiter-iterator",
+  "title": "Rate limiter iterator",
+  "difficulty": "Medium",
+  "course": "Streams & I/O",
+  "topic": "Streams & I/O",
+  "tags": [
+   "design"
+  ],
+  "pattern": "Token bucket rate limiter",
+  "summary": "Bucket refills tokens by elapsed time; spend one per item",
+  "brief": {
+   "statements": [
+    "Given a list of values, a refill rate r (tokens per second) and a burst capacity b, implement an iterator: hasNext() reports whether values remain, and next() returns the next value in order, first waiting as long as needed so that a token bucket is never overdrawn. The bucket starts full with b tokens, gains r tokens per elapsed second up to b, and each returned value spends one token.",
+    "Bucket refills tokens by elapsed time; spend one per item."
+   ],
+   "recipe": "tokens=min(burst, tokens+elapsed*rate); wait until tokens>=1",
+   "equation": "tokens = min(burst, tokens + elapsed * rate)"
+  },
+  "timeComplexity": "O(1) per item",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "guard-empty",
+   "running-best"
+  ],
+  "similar": [
+   "prep-streams-io-find-median-in-stream",
+   "prep-streams-io-merge-k-sorted-streams-in-one",
+   "prep-streams-io-reverse-content-of-file-in-place"
+  ],
+  "legacyRoom": "streams-io/rate-limiter-iterator",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "import (\n\t\"time\"\n)\n\ntype rateLimiterIterator struct {\n\tsource   []int\n\tindex    int\n\trate     float64\n\tburst    float64\n\ttokens   float64\n\tlastTime time.Time\n}\n\nfunc newRateLimiterIterator(source []int, ratePerSec float64, burst float64) *rateLimiterIterator {\n\treturn &rateLimiterIterator{\n\t\tsource:   source,\n\t\trate:     ratePerSec,\n\t\tburst:    burst,\n\t\ttokens:   burst,\n\t\tlastTime: time.Now(),\n\t}\n}\n\nfunc (it *rateLimiterIterator) refill() {\n\tnow := time.Now()\n\telapsed := now.Sub(it.lastTime).Seconds()\n\tit.tokens += elapsed * it.rate\n\tif it.tokens > it.burst {\n\t\tit.tokens = it.burst\n\t}\n\tit.lastTime = now\n}\n\nfunc (it *rateLimiterIterator) hasNext() bool {\n\treturn it.index < len(it.source)\n}\n\nfunc (it *rateLimiterIterator) next() (int, bool) {\n\tif !it.hasNext() {\n\t\treturn 0, false\n\t}\n\tfor {\n\t\tit.refill()\n\t\tif it.tokens >= 1 {\n\t\t\tit.tokens--\n\t\t\tval := it.source[it.index]\n\t\t\tit.index++\n\t\t\treturn val, true\n\t\t}\n\t\ttime.Sleep(time.Millisecond * 10)\n\t}\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "import time\n\nclass RateLimiterIterator:\n    def __init__(self, source: list[int], rate_per_second: float, burst: float):\n        self.source, self.index = source, 0\n        self.rate, self.capacity, self.tokens = rate_per_second, burst, burst\n        self.updated = time.monotonic()\n\n    def has_next(self) -> bool:\n        return self.index < len(self.source)\n\n    def next(self) -> int | None:\n        if not self.has_next():\n            return None\n        while True:\n            now = time.monotonic()\n            self.tokens = min(self.capacity, self.tokens + (now - self.updated) * self.rate)\n            self.updated = now\n            if self.tokens >= 1:\n                self.tokens -= 1\n                value = self.source[self.index]\n                self.index += 1\n                return value\n            time.sleep(0.01)"
+  }
+ },
+ {
+  "id": "prep-streams-io-reverse-content-of-file-in-place",
+  "title": "Reverse content of file in place",
+  "difficulty": "Easy",
+  "course": "Streams & I/O",
+  "topic": "Streams & I/O",
+  "tags": [
+   "design"
+  ],
+  "pattern": "In-place byte reversal",
+  "summary": "Read all bytes; swap ends toward the center; write back",
+  "brief": {
+   "statements": [
+    "Given the path of a file, reverse the order of its bytes and write the result back to that same file (a file holding \"hello\" ends up holding \"olleh\"); an empty file stays empty.",
+    "Read all bytes; swap ends toward the center; write back."
+   ],
+   "recipe": "ReadFile; reverse slice; WriteFile",
+   "equation": null
+  },
+  "timeComplexity": "O(file size)",
+  "spaceComplexity": "O(file size)",
+  "echoes": [
+   "window-slide",
+   "swap",
+   "two-pointer-move"
+  ],
+  "similar": [
+   "prep-streams-io-merge-k-sorted-streams-in-one",
+   "prep-streams-io-rate-limiter-iterator",
+   "prep-strings-reverse-words"
+  ],
+  "legacyRoom": "streams-io/reverse-file-in-place",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "import (\n\t\"os\"\n)\n\nfunc reverseContentOfFileInPlace(path string) error {\n\tdata, err := os.ReadFile(path)\n\tif err != nil {\n\t\treturn err\n\t}\n\tfor i, j := 0, len(data)-1; i < j; i, j = i+1, j-1 {\n\t\tdata[i], data[j] = data[j], data[i]\n\t}\n\treturn os.WriteFile(path, data, 0644)\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def reverse_content_of_file_in_place(path: str) -> None:\n    with open(path, \"rb\") as file:\n        data = bytearray(file.read())\n    left, right = 0, len(data) - 1\n    while left < right:\n        data[left], data[right] = data[right], data[left]\n        left += 1\n        right -= 1\n    with open(path, \"wb\") as file:\n        file.write(data)"
+  }
+ },
+ {
+  "id": "file-line-iterator-core",
+  "title": "File line iterator",
+  "difficulty": "Easy",
+  "course": "Streams & I/O",
+  "topic": "Foundation",
+  "tags": [
+   "design"
+  ],
+  "pattern": "Buffered line iterator",
+  "summary": "Buffered scanner parks one line per hasNext() and hands it over on next()",
+  "brief": {
+   "statements": [
+    "Given the path of a text file, build an iterator over its lines: hasNext() reports whether another line remains (asking twice must not skip one) and next() returns that line without its newline. Draining it returns every line in file order.",
+    "Buffered scanner parks one line per hasNext() and hands it over on next()."
+   ],
+   "recipe": "hasNext: if nothing is parked, parked=scanner.Scan(); next: clear parked, return scanner.Text()",
+   "equation": null
+  },
+  "timeComplexity": "O(file size)",
+  "spaceComplexity": "O(longest line)",
+  "echoes": [],
+  "similar": [],
+  "legacyRoom": "streams-io/file-line-iterator",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "import (\n\t\"bufio\"\n\t\"os\"\n)\n\ntype fileLineIterator struct {\n\tscanner *bufio.Scanner\n\tfile    *os.File\n\tparked  bool\n\terr     error\n}\n\nfunc newFileLineIterator(path string) (*fileLineIterator, error) {\n\tf, err := os.Open(path)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\treturn &fileLineIterator{scanner: bufio.NewScanner(f), file: f}, nil\n}\n\nfunc (it *fileLineIterator) hasNext() bool {\n\tif !it.parked {\n\t\tit.parked = it.scanner.Scan()\n\t\tit.err = it.scanner.Err()\n\t}\n\treturn it.parked\n}\n\nfunc (it *fileLineIterator) next() string {\n\tif !it.hasNext() {\n\t\tpanic(\"fileLineIterator: no line left\")\n\t}\n\tit.parked = false\n\treturn it.scanner.Text()\n}\n\nfunc (it *fileLineIterator) close() error {\n\tif it.file != nil {\n\t\treturn it.file.Close()\n\t}\n\treturn nil\n}\n"
+  },
+  "portSolution": null
+ }
+]

@@ -1,0 +1,52 @@
+{
+  "id": "prep-design-design-in-memory-file-system",
+  "setting": "workshop-bench",
+  "kit": "open-machine",
+  "settingLine": "A deep, walkable design workshop holds a nested path cabinet with a file leaf and append strips inside one open bench machine.",
+  "anchor": {
+    "owner": null,
+    "beacon": "open-machine",
+    "performer": "ness",
+    "action": "Ness, the dark-curled teen detective in a black jacket and gold badge, presses two fixed catches inside a single open cabinet while focusing on the appended amber strip.",
+    "face": "Ness focuses on the amber strip appended after the blue strip."
+  },
+  "support": [],
+  "cast": [
+    "ness"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "staged input: {   \"ops\": [     {\"kind\": \"mkdir\", \"path\": \"/a/b\"},     {\"kind\": \"add\", \"path\": \"/a/b/c\", \"content\": \"hello\"},     {\"kind\": \"add\", \"path\": \"/a/b/c\", \"content\": \" world\"},     {\"kind\": \"ls\", \"path\": \"/a/b\"},     {\"kind\": \"read\", \"path\": \"/a/b/c\"}   ] }; output: [   [\"c\"],   \"hello world\" ].",
+  "modifiers": [],
+  "props": [],
+  "turn": "Nested drawers append file contents",
+  "oddity": "The c leaf holds a blue five-mark content strip followed by an amber six-mark strip. The joined strips depict append order and the second content's leading space without placing forbidden prose on the image. A separate single c file slip on the output lip depicts the file's own name returned by ls.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "subtle",
+    "light": "One task lamp lights the actor and changing miniature state across a deep, walkable workshop.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(p + k log k) ls · O(p) mkdir · O(p + L) add/read"
+  },
+  "trap": "Keep one flat map from full path string to content — every mkdir and ls then rescans every key.",
+  "probe": {
+    "room": "the deep design workshop with its nested path cabinet with a file leaf and append strips",
+    "who": "Ness, the dark-curled teen detective in a black jacket and gold badge, presses two fixed catches inside a single open cabinet while focusing on the appended amber strip.",
+    "impossible": "The c leaf holds a blue five-mark content strip followed by an amber six-mark strip. The joined strips depict append order and the second content's leading space without placing forbidden prose on the image. A separate single c file slip on the output lip depicts the file's own name returned by ls.",
+    "means": "split the path on slash; walk or setdefault a child node per part; a file node holds appended content, a directory lists its children sorted"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-visual-cue",
+      "sourcePath": "art/rooms/problems/workshop-bench/open-machine/prep-design-design-in-memory-file-system/variants/room-grammar-v2-15-review-v2.png",
+      "sha256": "47b8746d0892ae9608d57ffb6dbcbfd29b2b643b0c531f3c6b4e3bd45c2e3a07",
+      "bytes": 2197904,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/design/design-in-memory-file-system/visual-cue.a958abeddbcd.webp",
+      "optimizedSha256": "a958abeddbcd602ea6b561ec031eb68fc354f993068b1e56c5d94400d8e81706"
+    }
+  ]
+}

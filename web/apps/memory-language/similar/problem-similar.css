@@ -1,0 +1,1173 @@
+/*
+ * Similar problems dialog: a rail of neighbours beside a stage that compares
+ * the open problem with the picked one. Colours come from the Memory House
+ * tokens (`.psim` is one of their hosts) so the code and room splits, which
+ * reuse the house's own comparison components, sit on the same surface.
+ */
+
+.memory-room-dialog-shell.psim-dialog {
+  width: min(88rem, 100%);
+  height: min(56rem, calc(100dvh - 1.7rem));
+  max-height: none;
+}
+
+.memory-room-dialog-shell.psim-dialog[data-presentation='expanded'] {
+  width: 100%;
+  height: calc(
+    100dvh - max(0.85rem, env(safe-area-inset-top)) - max(0.85rem, env(safe-area-inset-bottom))
+  );
+}
+
+.psim-dialog .memory-room-dialog-shell__body,
+.psim-dialog .memory-room-dialog-shell__primary {
+  overflow: hidden;
+}
+
+/* ---- header ---- */
+
+.psim-head {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.psim-head__eyebrow {
+  margin: 0;
+  color: color-mix(in srgb, var(--ink, #f3f5f4) 62%, transparent);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.psim-head__title {
+  margin: 0;
+  overflow: hidden;
+  font-size: 1.02rem;
+  font-weight: 650;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.psim-head__class {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  width: fit-content;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--memory-room-shell-accent);
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.psim-head__class svg {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+.psim-modes {
+  display: inline-flex;
+  gap: 0.15rem;
+  margin-inline-end: 0.35rem;
+  padding: 0.2rem;
+  border: 1px solid color-mix(in srgb, var(--border, #394149) 80%, transparent);
+  border-radius: 0.7rem;
+  background: color-mix(in srgb, var(--memory-room-shell-surface-2) 70%, transparent);
+}
+
+.psim-modes button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  min-height: 2rem;
+  padding: 0 0.7rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: color-mix(in srgb, var(--ink, #f3f5f4) 70%, transparent);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background 140ms ease,
+    color 140ms ease,
+    box-shadow 140ms ease;
+}
+
+.psim-modes button:hover {
+  color: var(--ink, #f3f5f4);
+  background: color-mix(in srgb, var(--ink, #f3f5f4) 7%, transparent);
+}
+
+.psim-modes button[aria-selected='true'] {
+  color: var(--memory-room-shell-accent);
+  background: color-mix(
+    in srgb,
+    var(--memory-room-shell-accent) 16%,
+    var(--memory-room-shell-surface)
+  );
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--memory-room-shell-accent) 40%, transparent) inset;
+}
+
+.psim-modes svg {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+/* ---- layout ---- */
+
+.psim {
+  display: grid;
+  grid-template-columns: clamp(15rem, 22vw, 19rem) minmax(0, 1fr);
+  height: 100%;
+  min-height: 0;
+  color: var(--mroom-ink);
+}
+
+/* ---- rail ---- */
+
+.psim-rail {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-right: 1px solid var(--mroom-edge);
+  background: color-mix(in srgb, var(--mroom-surface) 55%, transparent);
+}
+
+.psim-rail__list {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  align-content: start;
+  gap: 0.2rem;
+  margin: 0;
+  padding: 0.6rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+  scrollbar-width: thin;
+}
+
+.psim-rail__group {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+/* Shared code shape and same technique stay in their own blocks. */
+.psim-rail__group + .psim-rail__group {
+  margin-top: 0.45rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--mroom-edge);
+}
+
+.psim-rail__group-label {
+  margin: 0;
+  padding: 0 0.35rem;
+  color: var(--mroom-ink-3);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.psim-rail__group-list {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.psim-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.6rem 0.6rem 0.6rem 0.55rem;
+  border: 1px solid transparent;
+  border-radius: 0.65rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition:
+    background 140ms ease,
+    border-color 140ms ease;
+}
+
+.psim-row:hover {
+  background: color-mix(in srgb, var(--mroom-ink) 6%, transparent);
+}
+
+.psim-row[aria-current='true'] {
+  border-color: color-mix(in srgb, var(--mroom-accent) 42%, transparent);
+  background: var(--mroom-accent-soft);
+}
+
+.psim-row[aria-current='true']::before {
+  content: '';
+  position: absolute;
+  inset-block: 0.55rem;
+  inset-inline-start: -0.32rem;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--mroom-accent);
+}
+
+.psim-row:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--mroom-accent) 70%, white);
+  outline-offset: 1px;
+}
+
+.psim-row__n {
+  padding-top: 0.1rem;
+  color: var(--mroom-ink-3);
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.psim-row[aria-current='true'] .psim-row__n {
+  color: var(--mroom-accent-ink);
+}
+
+.psim-row__body {
+  display: grid;
+  gap: 0.28rem;
+  min-width: 0;
+}
+
+.psim-row__title {
+  overflow: hidden;
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.psim-row__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  color: var(--mroom-ink-2);
+  font-size: 0.72rem;
+}
+
+.psim-row__relation {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.psim-row__relation svg {
+  width: 0.8rem;
+  height: 0.8rem;
+}
+
+.psim-row__difficulty {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.66rem;
+  letter-spacing: 0.02em;
+}
+
+.psim-row__difficulty[data-difficulty='Easy'] {
+  color: color-mix(in oklab, var(--success, #34d399) 70%, var(--mroom-ink));
+}
+
+.psim-row__difficulty[data-difficulty='Medium'] {
+  color: color-mix(in oklab, var(--warning, #fbbf24) 70%, var(--mroom-ink));
+}
+
+.psim-row__difficulty[data-difficulty='Hard'] {
+  color: color-mix(in oklab, var(--destructive, #f87171) 70%, var(--mroom-ink));
+}
+
+.psim-row__marks {
+  padding-top: 0.1rem;
+  color: var(--mroom-ink-3);
+}
+
+.psim-row__marks svg {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.psim-row__marks [title='Has a memory room'] {
+  display: inline-grid;
+  width: 1.3rem;
+  height: 1.3rem;
+  place-items: center;
+  border-radius: 0.4rem;
+  background: var(--mroom-accent-soft);
+  color: var(--mroom-accent-ink);
+}
+
+.psim-rail__keys {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem;
+  margin: 0;
+  padding: 0.55rem 0.85rem 0.7rem;
+  border-top: 1px solid var(--mroom-edge);
+  color: var(--mroom-ink-3);
+  font-size: 0.68rem;
+}
+
+.psim-rail__keys kbd {
+  display: inline-grid;
+  min-width: 1.15rem;
+  height: 1.15rem;
+  place-items: center;
+  padding: 0 0.2rem;
+  border: 1px solid var(--mroom-edge-strong);
+  border-radius: 0.3rem;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.64rem;
+}
+
+/* ---- stage ---- */
+
+.psim-stage {
+  container: psim-stage / inline-size;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
+}
+
+.psim-stage__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  min-width: 0;
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid var(--mroom-edge);
+}
+
+.psim-stage__pair {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  margin: 0;
+  color: var(--mroom-ink-2);
+  font-size: 0.82rem;
+}
+
+.psim-stage__pair > span:not(.psim-stage__vs, .sr-only) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.psim-stage__pair > span:first-child {
+  color: var(--mroom-ink);
+  font-weight: 600;
+}
+
+.psim-stage__vs {
+  flex: 0 0 auto;
+  color: var(--mroom-accent-ink);
+}
+
+.psim-stage__body {
+  min-height: 0;
+  padding: clamp(0.8rem, 1.6vw, 1.25rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.psim-primary {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.4rem;
+  max-width: 22rem;
+  min-height: 2.1rem;
+  padding: 0 0.85rem;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--mroom-accent) 55%, transparent);
+  border-radius: 0.6rem;
+  background: var(--mroom-accent);
+  color: var(--mroom-on-accent);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform 140ms ease,
+    box-shadow 140ms ease;
+}
+
+.psim-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0.5rem 1.4rem -0.6rem color-mix(in srgb, var(--mroom-accent) 70%, transparent);
+}
+
+.psim-primary svg {
+  width: 0.9rem;
+  height: 0.9rem;
+  flex: 0 0 auto;
+}
+
+.psim-loading {
+  margin: 0;
+  padding: 2rem;
+  color: var(--mroom-ink-2);
+  text-align: center;
+}
+
+/* ---- overview ---- */
+
+.psim-ov {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(13rem, 17rem) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 0.9rem;
+  animation: psim-rise 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.psim-plate {
+  display: grid;
+  align-content: start;
+  gap: 0.8rem;
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--mroom-edge);
+  border-radius: var(--mroom-radius, 0.9rem);
+  background: var(--mroom-surface);
+}
+
+.psim-plate__head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.psim-plate__glyph {
+  display: grid;
+  width: 3.2rem;
+  height: 3.2rem;
+  place-items: center;
+  border-radius: 0.8rem;
+  background: var(--mroom-accent-soft);
+  color: var(--mroom-accent-ink);
+}
+
+.psim-plate__glyph svg {
+  width: 2.3rem;
+  height: 2.3rem;
+}
+
+.psim-plate__id {
+  display: grid;
+  gap: 0.12rem;
+  min-width: 0;
+}
+
+.psim-plate__side {
+  margin: 0;
+  color: var(--mroom-ink-3);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.psim-plate__title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.psim-plate__crumb {
+  margin: 0;
+  overflow: hidden;
+  color: var(--mroom-ink-2);
+  font-size: 0.74rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.psim-plate__facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.psim-fact {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 1.4rem;
+  padding: 0 0.5rem;
+  border: 1px solid var(--mroom-edge);
+  border-radius: 999px;
+  color: var(--mroom-ink-2);
+  font-size: 0.72rem;
+}
+
+.psim-fact svg {
+  width: 0.78rem;
+  height: 0.78rem;
+}
+
+.psim-fact[data-room='open'] {
+  border-color: color-mix(in srgb, var(--mroom-accent) 40%, transparent);
+  color: var(--mroom-accent-ink);
+}
+
+.psim-plate__summary {
+  margin: 0;
+  color: var(--mroom-ink-2);
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+.psim-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.psim-tags li {
+  padding: 0.12rem 0.5rem;
+  border-radius: 0.4rem;
+  background: color-mix(in srgb, var(--mroom-ink) 7%, transparent);
+  color: var(--mroom-ink-2);
+  font-size: 0.72rem;
+}
+
+.psim-tags li[data-shared='true'] {
+  background: var(--mroom-accent-soft);
+  color: var(--mroom-accent-ink);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--mroom-accent) 35%, transparent) inset;
+}
+
+.psim-spine {
+  position: relative;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.6rem;
+  padding: 1rem 0.5rem;
+  text-align: center;
+}
+
+.psim-spine::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset-block: 50%;
+  inset-inline: -0.9rem;
+  height: 0;
+  border-top: 1px dashed color-mix(in srgb, var(--mroom-accent) 45%, transparent);
+}
+
+.psim-spine__seal {
+  display: grid;
+  width: 3.4rem;
+  height: 3.4rem;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--mroom-accent) 55%, transparent);
+  border-radius: 50%;
+  background: color-mix(
+    in srgb,
+    var(--mroom-accent) 18%,
+    var(--memory-room-shell-surface, #151b20)
+  );
+  color: var(--mroom-accent-ink);
+  box-shadow: 0 0 0 0.4rem color-mix(in srgb, var(--mroom-accent) 8%, transparent);
+}
+
+.psim-spine__seal svg {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.psim-spine__relation {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 650;
+}
+
+.psim-spine__reason {
+  margin: 0;
+  color: var(--mroom-ink-2);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.psim-spine__inference {
+  width: 100%;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--mroom-edge);
+  border-radius: 0.6rem;
+  color: var(--mroom-ink-2);
+  font-size: 0.75rem;
+  line-height: 1.45;
+  text-align: start;
+}
+
+.psim-spine__inference summary {
+  color: var(--mroom-accent-ink);
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.psim-spine__inference p {
+  margin: 0.5rem 0 0;
+}
+
+.psim-spine__facts {
+  display: grid;
+  gap: 0.35rem;
+  width: 100%;
+  margin: 0.2rem 0 0;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--mroom-edge);
+  border-radius: 0.7rem;
+  background: var(--mroom-surface);
+  text-align: start;
+}
+
+.psim-spine__facts > div {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.5rem;
+  font-size: 0.74rem;
+}
+
+.psim-spine__facts dt {
+  color: var(--mroom-ink-3);
+}
+
+.psim-spine__facts dd {
+  margin: 0;
+  color: var(--mroom-ink);
+  text-align: end;
+}
+
+.psim-spine__next {
+  display: grid;
+  gap: 0.35rem;
+  width: 100%;
+}
+
+.psim-spine__next button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 2rem;
+  border: 1px solid var(--mroom-edge-strong);
+  border-radius: 0.55rem;
+  background: transparent;
+  color: var(--mroom-ink);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.psim-spine__next button:hover {
+  border-color: color-mix(in srgb, var(--mroom-accent) 50%, transparent);
+  background: var(--mroom-accent-soft);
+}
+
+.psim-spine__next svg {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+/* ---- rail filter + progress ---- */
+
+.psim-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding: 0.6rem 0.6rem 0;
+}
+
+.psim-filter button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  min-height: 1.75rem;
+  padding: 0 0.5rem;
+  border: 1px solid var(--mroom-edge);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--mroom-ink-2);
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.psim-filter button:hover {
+  color: var(--mroom-ink);
+  border-color: var(--mroom-edge-strong);
+}
+
+.psim-filter button[aria-pressed='true'] {
+  border-color: color-mix(in srgb, var(--mroom-accent) 50%, transparent);
+  background: var(--mroom-accent-soft);
+  color: var(--mroom-accent-ink);
+}
+
+.psim-filter button > span:last-child {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.75;
+}
+
+.psim-filter__split {
+  flex: 0 0 auto;
+  align-self: center;
+  width: 1px;
+  height: 1.1rem;
+  margin-inline: 0.1rem;
+  background: var(--mroom-edge-strong);
+}
+
+.psim-filter svg {
+  width: 0.8rem;
+  height: 0.8rem;
+}
+
+.psim-filter button:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--mroom-accent) 70%, white);
+  outline-offset: 1px;
+}
+
+.psim-row__n svg {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+[data-progress='solved'] > svg,
+svg[data-progress='solved'] {
+  color: color-mix(in oklab, var(--success, #34d399) 75%, var(--mroom-ink));
+}
+
+svg[data-progress='attempted'] {
+  color: color-mix(in oklab, var(--warning, #fbbf24) 75%, var(--mroom-ink));
+}
+
+.psim-fact[data-progress='solved'] {
+  border-color: color-mix(in srgb, var(--success, #34d399) 40%, transparent);
+  color: color-mix(in oklab, var(--success, #34d399) 60%, var(--mroom-ink));
+}
+
+/* ---- plate complexity ---- */
+
+.psim-plate__big-o {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  margin: 0;
+  padding: 0.5rem 0.65rem;
+  border-radius: 0.6rem;
+  background: color-mix(in srgb, var(--mroom-ink) 4%, transparent);
+}
+
+.psim-plate__big-o > div {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+
+.psim-plate__big-o dt {
+  color: var(--mroom-ink-3);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.psim-plate__big-o dd {
+  margin: 0;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.8rem;
+}
+
+.psim-spine__facts > div[data-same='true'] dd {
+  color: var(--mroom-accent-ink);
+}
+
+/* ---- approach split ---- */
+
+.psim-approach-wrap {
+  display: grid;
+  gap: 0.6rem;
+  animation: psim-rise 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.psim-approach {
+  overflow: hidden;
+  border: 1px solid var(--mroom-edge);
+  border-radius: var(--mroom-radius, 0.9rem);
+  background: var(--mroom-surface);
+}
+
+.psim-approach__row {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr) minmax(0, 1fr);
+  border-top: 1px solid var(--mroom-edge);
+}
+
+.psim-approach__row:first-child {
+  border-top: 0;
+}
+
+.psim-approach__row > * {
+  min-width: 0;
+  padding: 0.75rem 0.9rem;
+}
+
+.psim-approach__row > * + * {
+  border-left: 1px solid var(--mroom-edge);
+}
+
+.psim-approach__row--head {
+  position: sticky;
+  top: calc(-1 * clamp(0.8rem, 1.6vw, 1.25rem));
+  z-index: 1;
+  background: var(--mroom-surface-2);
+  font-size: 0.86rem;
+  font-weight: 650;
+}
+
+.psim-approach__row[data-same='true'] {
+  background: color-mix(in srgb, var(--mroom-accent) 7%, transparent);
+}
+
+.psim-approach__label {
+  display: grid;
+  align-content: start;
+  gap: 0.3rem;
+  color: var(--mroom-ink-3);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.psim-approach__same {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  width: fit-content;
+  padding: 0.05rem 0.4rem;
+  border-radius: 999px;
+  background: var(--mroom-accent-soft);
+  color: var(--mroom-accent-ink);
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.psim-approach__same svg {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+.psim-approach__cell {
+  color: var(--mroom-ink);
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+.psim-approach__cell p {
+  margin: 0;
+}
+
+.psim-approach__steps {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.psim-approach__bounds {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.78rem;
+}
+
+.psim-approach__steps li::marker {
+  color: var(--mroom-accent-ink);
+  font-weight: 700;
+}
+
+.psim-approach__empty {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--mroom-ink-3);
+}
+
+.psim-approach__empty svg {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.psim-approach__tools {
+  display: flex;
+  justify-content: flex-end;
+  margin: 0;
+}
+
+.psim-approach__tools button {
+  min-height: 2rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--mroom-edge-strong);
+  border-radius: 0.55rem;
+  background: transparent;
+  color: var(--mroom-ink);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@container psim-stage (max-width: 700px) {
+  .psim-stage[data-mode='rooms'] .mroom-compare__plates {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .psim-approach__row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .psim-approach__label {
+    grid-column: 1 / -1;
+    padding-bottom: 0;
+  }
+
+  .psim-approach__row > .psim-approach__cell:first-of-type {
+    border-left: 0;
+  }
+
+  .psim-approach__row--head > :first-child {
+    display: none;
+  }
+
+  .psim-approach__row--head > :nth-child(2) {
+    border-left: 0;
+  }
+}
+
+/* ---- notice ---- */
+
+.psim-notice {
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  max-width: 30rem;
+  margin: clamp(1rem, 6vh, 4rem) auto;
+  text-align: center;
+}
+
+.psim-notice__icon {
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--mroom-accent-soft);
+  color: var(--mroom-accent-ink);
+}
+
+.psim-notice__icon svg {
+  width: 1.3rem;
+  height: 1.3rem;
+}
+
+.psim-notice h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.psim-notice p {
+  margin: 0;
+  color: var(--mroom-ink-2);
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+@keyframes psim-rise {
+  from {
+    opacity: 0;
+    translate: 0 0.4rem;
+  }
+}
+
+@container psim-stage (max-width: 860px) {
+  .psim-ov {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .psim-spine {
+    order: -1;
+    grid-template-columns: auto minmax(0, 1fr);
+    justify-items: start;
+    text-align: start;
+    padding: 0;
+  }
+
+  .psim-spine::before {
+    content: none;
+  }
+
+  .psim-spine__seal {
+    grid-row: span 2;
+  }
+
+  .psim-spine__facts,
+  .psim-spine__next {
+    grid-column: 1 / -1;
+  }
+
+  .psim-spine__next {
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .psim {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .psim-filter {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+
+  .psim-rail {
+    border-right: 0;
+    border-bottom: 1px solid var(--mroom-edge);
+  }
+
+  /* One horizontal strip of rows across every relation group: a group's own
+     list stayed vertical and pushed the stage off the screen. */
+  .psim-rail__list {
+    display: flex;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+  }
+
+  .psim-rail__group,
+  .psim-rail__group-list {
+    display: flex;
+    flex: none;
+    gap: 0.3rem;
+  }
+
+  .psim-rail__group-label {
+    display: none;
+  }
+
+  .psim-rail__group-list > li {
+    flex: 0 0 min(15rem, 72vw);
+    scroll-snap-align: start;
+  }
+
+  .psim-rail__group + .psim-rail__group {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+    margin-left: 0.35rem;
+    padding-left: 0.7rem;
+    border-left: 1px solid var(--mroom-edge);
+  }
+
+  .psim-row[aria-current='true']::before,
+  .psim-rail__keys {
+    display: none;
+  }
+
+  .psim-modes span {
+    display: none;
+  }
+
+  .psim-dialog .memory-room-dialog-shell__chrome {
+    flex-wrap: wrap;
+  }
+
+  .psim-dialog .memory-room-dialog-shell__heading {
+    flex-basis: 100%;
+  }
+
+  .psim-dialog .memory-room-dialog-shell__actions {
+    flex: 1 1 auto;
+    justify-content: flex-end;
+  }
+
+  .psim-modes {
+    margin-inline-end: auto;
+  }
+
+  .psim-head__title {
+    font-size: 0.92rem;
+  }
+
+  .psim-stage__bar {
+    flex-wrap: wrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .psim-ov,
+  .psim-approach-wrap {
+    animation: none;
+  }
+
+  .psim-primary,
+  .psim-row,
+  .psim-modes button {
+    transition: none;
+  }
+}
+
+/* ---- code split ---- */
+
+/* The split itself is styled in memory-rooms/code-split.css. The stage stops scrolling
+   here: each pane is its own scroller, so the ribbons have a fixed frame. */
+.psim-stage[data-mode='code'] .psim-stage__body {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: clamp(0.6rem, 1.2vw, 0.95rem);
+}

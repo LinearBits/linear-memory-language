@@ -1,0 +1,52 @@
+{
+  "id": "prep-design-find-servers-that-handled-most-number-of-requests",
+  "setting": "workshop-bench",
+  "kit": "open-machine",
+  "settingLine": "A deep, walkable design workshop holds a three server hooks with busy-until tiles and handling tallies inside one open bench machine.",
+  "anchor": {
+    "owner": null,
+    "beacon": "open-machine",
+    "performer": "bruno",
+    "action": "Bruno, bald and bearded in the canonical black UNO shirt, works fixed controls inside the single open cabinet and reacts to the dropped fifth request.",
+    "face": "Bruno reacts to the fifth request being dropped when every server is busy."
+  },
+  "support": [],
+  "cast": [
+    "bruno"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "staged input: k=3, arrival=[1,2,3,4,5], load=[5,1,4,3,2]; output: [1].",
+  "modifiers": [],
+  "props": [],
+  "turn": "Next free server accepts eligible request",
+  "oddity": "The miniature machine has hooks 0,1,2, busy-until tiles 6,7,7, handling tallies 1,2,1, four accepted request coins and one red dropped coin. The output cup holds only 1.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "theatrical",
+    "light": "One task lamp lights the actor and changing miniature state across a deep, walkable workshop.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(k + n log k)"
+  },
+  "trap": "Walk all k servers from the request's own index on every arrival instead of keeping the free ones ordered.",
+  "probe": {
+    "room": "the deep design workshop with its three server hooks with busy-until tiles and handling tallies",
+    "who": "Bruno, bald and bearded in the canonical black UNO shirt, works fixed controls inside the single open cabinet and reacts to the dropped fifth request.",
+    "impossible": "The miniature machine has hooks 0,1,2, busy-until tiles 6,7,7, handling tallies 1,2,1, four accepted request coins and one red dropped coin. The output cup holds only 1.",
+    "means": "free the servers whose finish time has passed, take the next free hook going round, count each hook's takes, drop the request when none is free"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-visual-cue",
+      "sourcePath": "art/rooms/problems/workshop-bench/open-machine/prep-design-find-servers-that-handled-most-number-of-requests/variants/room-grammar-v2-15-review.png",
+      "sha256": "86ae83ef6139c165a8f09f199b166001f0ef255c2337d7505c9a1f57e878b187",
+      "bytes": 2392886,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/design/find-servers-that-handled-most-number-of-requests/visual-cue.5add4e02a463.webp",
+      "optimizedSha256": "5add4e02a4636173a1660ddcc7e68f3e3140bb2dab5d380f6c5227a091cf8ee2"
+    }
+  ]
+}

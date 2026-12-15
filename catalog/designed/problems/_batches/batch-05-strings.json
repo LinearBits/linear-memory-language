@@ -1,0 +1,549 @@
+[
+ {
+  "id": "prep-strings-longest-palindromic-substring",
+  "title": "Longest palindromic substring",
+  "difficulty": "Medium",
+  "course": "Strings",
+  "topic": "Strings",
+  "tags": [
+   "string"
+  ],
+  "pattern": "Expand center",
+  "summary": "Every index is a mirror center; grow outward while chars match",
+  "brief": {
+   "statements": [
+    "Given a string s, return the longest substring of s that is a palindrome (reads the same forwards and backwards); if several substrings share the maximum length, any one of them is accepted.",
+    "Every index is a mirror center; grow outward while chars match."
+   ],
+   "recipe": "expand(i,i) and expand(i,i+1); keep longest span",
+   "equation": null
+  },
+  "timeComplexity": "O(n^2)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "guard-empty",
+   "window-slide"
+  ],
+  "similar": [
+   "prep-strings-min-window-substring",
+   "prep-strings-longest-substring-with-unique",
+   "prep-strings-longest-common-prefix"
+  ],
+  "legacyRoom": "strings/longest-palindromic-substring",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func longestPalindromicSubstring(s string) string {\n\tstart, maxLen := 0, 0\n\texpand := func(l, r int) {\n\t\tfor l >= 0 && r < len(s) && s[l] == s[r] {\n\t\t\tl--\n\t\t\tr++\n\t\t}\n\t\tif r-l-1 > maxLen {\n\t\t\tmaxLen = r - l - 1\n\t\t\tstart = l + 1\n\t\t}\n\t}\n\tfor i := 0; i < len(s); i++ {\n\t\texpand(i, i)\n\t\texpand(i, i+1)\n\t}\n\treturn s[start : start+maxLen]\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def longest_palindromic_substring(s):\n    b = s.encode('utf-8')\n    n = len(b)\n    start, max_len = 0, 0\n\n    def expand(l, r):\n        nonlocal start, max_len\n        while l >= 0 and r < n and b[l] == b[r]:\n            l -= 1\n            r += 1\n        if r - l - 1 > max_len:\n            max_len = r - l - 1\n            start = l + 1\n    for i in range(n):\n        expand(i, i)\n        expand(i, i + 1)\n    return b[start:start + max_len].decode('utf-8')"
+  }
+ },
+ {
+  "id": "prep-strings-longest-substring-with-unique",
+  "title": "Longest substring with unique characters",
+  "difficulty": "Easy",
+  "course": "Strings",
+  "topic": "Strings",
+  "tags": [
+   "string"
+  ],
+  "pattern": "Sliding window",
+  "summary": "Window jumps its left edge past the last duplicate",
+  "brief": {
+   "statements": [
+    "Given a string s, return the length of the longest substring of s (a contiguous run of characters) that contains no repeated character.",
+    "Window jumps its left edge past the last duplicate."
+   ],
+   "recipe": "last[c]>=l -> l=last[c]+1; track r-l+1",
+   "equation": "l = last[c] + 1"
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "dequeue",
+   "running-best",
+   "window-slide"
+  ],
+  "similar": [
+   "prep-strings-min-window-substring",
+   "prep-strings-find-first-unique-character",
+   "prep-strings-shortest-subarray-contains-all",
+   "prep-strings-number-of-matching-subsequences",
+   "prep-strings-find-all-subset-words"
+  ],
+  "legacyRoom": "strings/longest-substring-with-unique",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func longestSubstringWithUnique(s string) int {\n\tlast := map[byte]int{}\n\tl, best := 0, 0\n\tfor r := 0; r < len(s); r++ {\n\t\tc := s[r]\n\t\tif idx, ok := last[c]; ok && idx >= l {\n\t\t\tl = idx + 1\n\t\t}\n\t\tlast[c] = r\n\t\tif r-l+1 > best {\n\t\t\tbest = r - l + 1\n\t\t}\n\t}\n\treturn best\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def longest_substring_with_unique(s):\n    b = s.encode('utf-8')\n    last = {}\n    l, best = 0, 0\n    for r in range(len(b)):\n        c = b[r]\n        if c in last and last[c] >= l:\n            l = last[c] + 1\n        last[c] = r\n        if r - l + 1 > best:\n            best = r - l + 1\n    return best"
+  }
+ },
+ {
+  "id": "prep-strings-min-insertions-to-form-palin",
+  "title": "Minimum Insertions to Form a Palindrome",
+  "difficulty": "Medium",
+  "course": "Strings",
+  "topic": "Strings",
+  "tags": [
+   "string"
+  ],
+  "pattern": "DP palindrome",
+  "summary": "Answer is n minus the longest palindromic subsequence",
+  "brief": {
+   "statements": [
+    "Given a string s, return the minimum number of characters that must be inserted (at any positions) to make s a palindrome.",
+    "Answer is n minus the longest palindromic subsequence."
+   ],
+   "recipe": "LPS interval DP; match -> +2 inside, else max(drop end); n-dp[0][n-1]",
+   "equation": null
+  },
+  "timeComplexity": "O(n^2)",
+  "spaceComplexity": "O(n^2)",
+  "echoes": [
+   "running-best",
+   "prefix-sum",
+   "dp-transition"
+  ],
+  "similar": [
+   "prep-strings-minimum-add-to-make-parentheses-valid",
+   "prep-strings-min-window-substring",
+   "imp-85-valid-palindrome-iii",
+   "imp-67-longest-palindromic-subsequence",
+   "imp-65-longest-common-subsequence"
+  ],
+  "legacyRoom": "strings/min-insertions-to-form-palin",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func minInsertionsToFormPalin(s string) int {\n\tn := len(s)\n\tif n == 0 {\n\t\treturn 0\n\t}\n\tdp := make([][]int, n)\n\tfor i := range dp {\n\t\tdp[i] = make([]int, n)\n\t\tdp[i][i] = 1\n\t}\n\tfor l := n - 2; l >= 0; l-- {\n\t\tfor r := l + 1; r < n; r++ {\n\t\t\tif s[l] == s[r] {\n\t\t\t\tdp[l][r] = dp[l+1][r-1] + 2\n\t\t\t} else {\n\t\t\t\tdp[l][r] = max(dp[l+1][r], dp[l][r-1])\n\t\t\t}\n\t\t}\n\t}\n\treturn n - dp[0][n-1]\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def min_insertions_to_form_palin(s):\n    b = s.encode('utf-8')\n    n = len(b)\n    if n == 0:\n        return 0\n    dp = [[0] * n for _ in range(n)]\n    for i in range(n):\n        dp[i][i] = 1\n    for l in range(n - 2, -1, -1):\n        for r in range(l + 1, n):\n            if b[l] == b[r]:\n                dp[l][r] = dp[l + 1][r - 1] + 2\n            else:\n                dp[l][r] = max(dp[l + 1][r], dp[l][r - 1])\n    return n - dp[0][n - 1]"
+  }
+ },
+ {
+  "id": "prep-strings-min-window-substring",
+  "title": "Min window substring",
+  "difficulty": "Medium",
+  "course": "Strings",
+  "topic": "Strings",
+  "tags": [
+   "string"
+  ],
+  "pattern": "Sliding window",
+  "summary": "Grow right until t is covered, then shrink left to smallest",
+  "brief": {
+   "statements": [
+    "Given strings s and t, return the shortest substring of s that contains every character of t, counting repeats (the leftmost one if several are equally short), or \"\" if no substring does.",
+    "Grow right until t is covered, then shrink left to smallest."
+   ],
+   "recipe": "need map; formed==required -> shrink l, record best",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "guard-empty",
+   "window-slide",
+   "hashmap-count"
+  ],
+  "similar": [
+   "prep-strings-longest-substring-with-unique",
+   "prep-strings-shortest-subarray-contains-all",
+   "prep-strings-find-all-subset-words",
+   "prep-strings-find-first-unique-character",
+   "prep-strings-ransom-note"
+  ],
+  "legacyRoom": "strings/min-window-substring",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func minWindowSubstring(s, t string) string {\n\tif len(t) == 0 {\n\t\treturn \"\"\n\t}\n\tneed := map[byte]int{}\n\tfor i := 0; i < len(t); i++ {\n\t\tneed[t[i]]++\n\t}\n\trequired := len(need)\n\tformed := 0\n\thave := map[byte]int{}\n\tl, bestL, bestLen := 0, 0, int(^uint(0)>>1)\n\tfor r := 0; r < len(s); r++ {\n\t\tc := s[r]\n\t\thave[c]++\n\t\tif cnt, ok := need[c]; ok && have[c] == cnt {\n\t\t\tformed++\n\t\t}\n\t\tfor formed == required && l <= r {\n\t\t\tif r-l+1 < bestLen {\n\t\t\t\tbestLen = r - l + 1\n\t\t\t\tbestL = l\n\t\t\t}\n\t\t\tleft := s[l]\n\t\t\thave[left]--\n\t\t\tif cnt, ok := need[left]; ok && have[left] < cnt {\n\t\t\t\tformed--\n\t\t\t}\n\t\t\tl++\n\t\t}\n\t}\n\tif bestLen == int(^uint(0)>>1) {\n\t\treturn \"\"\n\t}\n\treturn s[bestL : bestL+bestLen]\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def min_window_substring(s, t):\n    sb = s.encode('utf-8')\n    tb = t.encode('utf-8')\n    if len(tb) == 0:\n        return \"\"\n    need = {}\n    for i in range(len(tb)):\n        need[tb[i]] = need.get(tb[i], 0) + 1\n    required = len(need)\n    formed = 0\n    have = {}\n    INF = (1 << 63) - 1\n    l, best_l, best_len = 0, 0, INF\n    for r in range(len(sb)):\n        c = sb[r]\n        have[c] = have.get(c, 0) + 1\n        if c in need and have[c] == need[c]:\n            formed += 1\n        while formed == required and l <= r:\n            if r - l + 1 < best_len:\n                best_len = r - l + 1\n                best_l = l\n            left = sb[l]\n            have[left] -= 1\n            if left in need and have[left] < need[left]:\n                formed -= 1\n            l += 1\n    if best_len == INF:\n        return \"\"\n    return sb[best_l:best_l + best_len].decode('utf-8')"
+  }
+ },
+ {
+  "id": "prep-strings-minimum-add-to-make-parentheses-valid",
+  "title": "Minimum Add to Make Parentheses Valid",
+  "difficulty": "Easy",
+  "course": "Strings",
+  "topic": "Strings",
+  "tags": [
+   "string"
+  ],
+  "pattern": "Counter",
+  "summary": "Scan with an open-parenthesis balance and count unmatched closes plus leftover opens.",
+  "brief": {
+   "statements": [
+    "Given a string s of only '(' and ')', return the minimum number of parentheses that must be inserted (at any positions) to make s a valid parentheses string.",
+    "Scan with an open-parenthesis balance and count unmatched closes plus leftover opens."
+   ],
+   "recipe": "scan a balance; unmatched closes add immediately, and the remaining open balance adds at the end",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "dequeue",
+   "enqueue"
+  ],
+  "similar": [
+   "prep-strings-minimum-remove-to-make-valid-parentheses",
+   "prep-strings-min-insertions-to-form-palin",
+   "prep-strings-longest-substring-with-unique",
+   "prep-strings-min-window-substring"
+  ],
+  "legacyRoom": "strings/minimum-add-to-make-parentheses-valid",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func minAddToMakeValid(s string) int {\n\topen, close := 0, 0\n\tfor i := 0; i < len(s); i++ {\n\t\tif s[i] == '(' {\n\t\t\topen++\n\t\t} else if open > 0 {\n\t\t\topen--\n\t\t} else {\n\t\t\tclose++\n\t\t}\n\t}\n\treturn open + close\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def min_add_to_make_valid(s: str) -> int:\n    b = s.encode('utf-8')\n    open_ = 0\n    close = 0\n    for i in range(len(b)):\n        if b[i] == ord('('):\n            open_ += 1\n        elif open_ > 0:\n            open_ -= 1\n        else:\n            close += 1\n    return open_ + close"
+  }
+ },
+ {
+  "id": "prep-strings-minimum-remove-to-make-valid-parentheses",
+  "title": "Minimum Remove to Make Valid Parentheses",
+  "difficulty": "Medium",
+  "course": "Strings",
+  "topic": "Strings",
+  "tags": [
+   "string",
+   "stack"
+  ],
+  "pattern": "Stack of unmatched indices",
+  "summary": "Push indices of unmatched opening parentheses, mark unmatched closing parentheses immediately, then remove every marked or leftover-open position.",
+  "brief": {
+   "statements": [
+    "Given a string s of lowercase letters, '(' and ')', remove the minimum number of parentheses so that the result is a valid parentheses string, and return any such result.",
+    "Push indices of unmatched opening parentheses, mark unmatched closing parentheses immediately, then remove every marked or leftover-open position."
+   ],
+   "recipe": "stack unmatched opening indices, mark unmatched closing indices, then omit every marked position",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "dequeue",
+   "enqueue",
+   "swap",
+   "binary-search-init"
+  ],
+  "similar": [
+   "prep-strings-minimum-add-to-make-parentheses-valid",
+   "prep-stacks-queues-validate-parentheses"
+  ],
+  "legacyRoom": "strings/minimum-remove-to-make-valid-parentheses",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func minRemoveToMakeValid(s string) string {\n\tbuf := []byte(s)\n\tvar stack []int\n\tfor i := 0; i < len(buf); i++ {\n\t\tif buf[i] == '(' {\n\t\t\tstack = append(stack, i)\n\t\t} else if buf[i] == ')' {\n\t\t\tif len(stack) > 0 {\n\t\t\t\tstack = stack[:len(stack)-1]\n\t\t\t} else {\n\t\t\t\tbuf[i] = '*'\n\t\t\t}\n\t\t}\n\t}\n\tfor _, idx := range stack {\n\t\tbuf[idx] = '*'\n\t}\n\tres := make([]byte, 0, len(buf))\n\tfor _, b := range buf {\n\t\tif b != '*' {\n\t\t\tres = append(res, b)\n\t\t}\n\t}\n\treturn string(res)\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def min_remove_to_make_valid(s):\n    buf = bytearray(s.encode('utf-8'))\n    stack = []\n    for i in range(len(buf)):\n        if buf[i] == ord('('):\n            stack.append(i)\n        elif buf[i] == ord(')'):\n            if stack:\n                stack.pop()\n            else:\n                buf[i] = ord('*')\n    for idx in stack:\n        buf[idx] = ord('*')\n    res = bytearray()\n    for b in buf:\n        if b != ord('*'):\n            res.append(b)\n    return res.decode('utf-8')"
+  }
+ },
+ {
+  "id": "prep-strings-minimum-time-difference",
+  "title": "Minimum Time Difference",
+  "difficulty": "Medium",
+  "course": "Strings",
+  "topic": "Strings",
+  "tags": [
+   "string",
+   "sorting"
+  ],
+  "pattern": "Sort + Wrap-around",
+  "summary": "Convert each clock time to minutes, sort them on a 1440-minute circle, and compare adjacent gaps plus the midnight wrap-around.",
+  "brief": {
+   "statements": [
+    "Given a list of at least two 24-hour times in \"HH:MM\" format, return the minimum difference in minutes between any two of them, measured the shorter way around the clock (23:59 and 00:00 are 1 minute apart).",
+    "Convert each clock time to minutes, sort them on a 1440-minute circle, and compare adjacent gaps plus the midnight wrap-around."
+   ],
+   "recipe": "convert times to minutes, sort them, compare adjacent gaps, and include the midnight wrap-around gap",
+   "equation": null
+  },
+  "timeComplexity": "O(n log n)",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "guard-empty",
+   "sort-call",
+   "running-best"
+  ],
+  "similar": [
+   "prep-strings-longest-happy-string",
+   "prep-hash-maps-find-k-closest-to-center",
+   "prep-sorting-3sum",
+   "prep-sorting-the-number-of-weak-characters-in-the-game",
+   "prep-math-maximum-number-of-visible-points"
+  ],
+  "legacyRoom": "strings/minimum-time-difference",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "import \"sort\"\n\nfunc findMinDifference(timePoints []string) int {\n\tmins := make([]int, len(timePoints))\n\tfor i, tp := range timePoints {\n\t\tmins[i] = int(tp[0]-'0')*600 + int(tp[1]-'0')*60 + int(tp[3]-'0')*10 + int(tp[4]-'0')\n\t}\n\tsort.Ints(mins)\n\tres := 1440 - mins[len(mins)-1] + mins[0]\n\tfor i := 1; i < len(mins); i++ {\n\t\tif d := mins[i] - mins[i-1]; d < res {\n\t\t\tres = d\n\t\t}\n\t}\n\treturn res\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\ndef findMinDifference(timePoints: List[str]) -> int:\n    mins = [0] * len(timePoints)\n    for i, tp in enumerate(timePoints):\n        b = tp.encode(\"utf-8\")\n        mins[i] = (b[0] - ord(\"0\")) * 600 + (b[1] - ord(\"0\")) * 60 + (b[3] - ord(\"0\")) * 10 + (b[4] - ord(\"0\"))\n    mins.sort()\n    res = 1440 - mins[-1] + mins[0]\n    for i in range(1, len(mins)):\n        d = mins[i] - mins[i - 1]\n        if d < res:\n            res = d\n    return res"
+  }
+ },
+ {
+  "id": "prep-strings-minimum-time-to-make-rope-colorful",
+  "title": "Minimum Time to Make Rope Colorful",
+  "difficulty": "Medium",
+  "course": "Strings",
+  "topic": "Strings",
+  "tags": [
+   "string",
+   "greedy"
+  ],
+  "pattern": "Greedy (keep max in group)",
+  "summary": "Within each consecutive run of one color, keep the balloon with the greatest removal time and pay to remove every other balloon.",
+  "brief": {
+   "statements": [
+    "Given a string colors and an array neededTime of the same length, where balloon i has color colors[i] and takes neededTime[i] to remove, return the minimum total time to remove balloons so that no two adjacent remaining balloons share a color.",
+    "Within each consecutive run of one color, keep the balloon with the greatest removal time and pay to remove every other balloon."
+   ],
+   "recipe": "for each same-color run, pay its total removal time minus the largest time in that run",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "guard-empty",
+   "prefix-sum"
+  ],
+  "similar": [],
+  "legacyRoom": "strings/minimum-time-to-make-rope-colorful",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func minCost(colors string, neededTime []int) int {\n\tcost := 0\n\tmx, sum := neededTime[0], neededTime[0]\n\tfor i := 1; i < len(colors); i++ {\n\t\tif colors[i] == colors[i-1] {\n\t\t\tsum += neededTime[i]\n\t\t\tif neededTime[i] > mx {\n\t\t\t\tmx = neededTime[i]\n\t\t\t}\n\t\t} else {\n\t\t\tcost += sum - mx\n\t\t\tsum = neededTime[i]\n\t\t\tmx = neededTime[i]\n\t\t}\n\t}\n\tcost += sum - mx\n\treturn cost\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def minCost(colors, neededTime):\n    b = colors.encode('utf-8')\n    cost = 0\n    mx = sum_ = neededTime[0]\n    for i in range(1, len(b)):\n        if b[i] == b[i - 1]:\n            sum_ += neededTime[i]\n            if neededTime[i] > mx:\n                mx = neededTime[i]\n        else:\n            cost += sum_ - mx\n            sum_ = neededTime[i]\n            mx = neededTime[i]\n    cost += sum_ - mx\n    return cost"
+  }
+ },
+ {
+  "id": "prep-strings-number-of-matching-subsequences",
+  "title": "Number of Matching Subsequences",
+  "difficulty": "Medium",
+  "course": "Strings",
+  "topic": "Strings",
+  "tags": [
+   "string"
+  ],
+  "pattern": "Multi-pointer Buckets",
+  "summary": "Bucket every word cursor by its next required character; scanning s advances only the cursors waiting for the current character.",
+  "brief": {
+   "statements": [
+    "Given a string s and an array of non-empty words, return how many of the words are subsequences of s, counting duplicate words separately.",
+    "Bucket every word cursor by its next required character; scanning s advances only the cursors waiting for the current character."
+   ],
+   "recipe": "bucket each word cursor by its next needed character; scanning s advances only that bucket and counts finished cursors",
+   "equation": null
+  },
+  "timeComplexity": "O(|s| + Σ|word|)",
+  "spaceComplexity": "O(words)",
+  "echoes": [
+   "dequeue",
+   "node-struct",
+   "sort-call",
+   "window-slide",
+   "binary-search-mid"
+  ],
+  "similar": [
+   "prep-strings-ransom-note",
+   "prep-strings-find-first-unique-character",
+   "prep-strings-longest-substring-with-unique",
+   "prep-strings-find-all-subset-words",
+   "prep-strings-is-anagram"
+  ],
+  "legacyRoom": "strings/number-of-matching-subsequences",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type wordNode struct {\n\tword string\n\tidx  int\n}\n\nfunc numMatchingSubseq(s string, words []string) int {\n\tbuckets := map[byte][]wordNode{}\n\tfor _, w := range words {\n\t\tbuckets[w[0]] = append(buckets[w[0]], wordNode{w, 0})\n\t}\n\tcnt := 0\n\tfor i := 0; i < len(s); i++ {\n\t\tnodes := buckets[s[i]]\n\t\tdelete(buckets, s[i])\n\t\tfor _, nd := range nodes {\n\t\t\tnd.idx++\n\t\t\tif nd.idx == len(nd.word) {\n\t\t\t\tcnt++\n\t\t\t} else {\n\t\t\t\tbuckets[nd.word[nd.idx]] = append(buckets[nd.word[nd.idx]], nd)\n\t\t\t}\n\t\t}\n\t}\n\treturn cnt\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from collections import defaultdict\n\ndef num_matching_subseq(s, words):\n    sb = s.encode('utf-8')\n    wbs = [w.encode('utf-8') for w in words]\n    buckets = defaultdict(list)\n    for wb in wbs:\n        buckets[wb[0]].append((wb, 0))\n    cnt = 0\n    for i in range(len(sb)):\n        nodes = buckets.get(sb[i], [])\n        if sb[i] in buckets:\n            del buckets[sb[i]]\n        for wb, idx in nodes:\n            idx += 1\n            if idx == len(wb):\n                cnt += 1\n            else:\n                buckets[wb[idx]].append((wb, idx))\n    return cnt"
+  }
+ },
+ {
+  "id": "prep-strings-number-of-steps-to-reduce-a-number-in-binary-representation",
+  "title": "Number of Steps to Reduce a Number in Binary to One",
+  "difficulty": "Easy",
+  "course": "Strings",
+  "topic": "Strings",
+  "tags": [
+   "string"
+  ],
+  "pattern": "Right-to-Left with Carry",
+  "summary": "Scan the binary string right to left with a carry; an odd effective bit costs an increment and a division, while an even bit costs one division.",
+  "brief": {
+   "statements": [
+    "Given the binary representation s of a positive integer (no leading zeros), return the number of steps needed to reduce it to 1, where each step halves the number if it is even and adds 1 to it if it is odd.",
+    "Scan the binary string right to left with a carry; an odd effective bit costs an increment and a division, while an even bit costs one division."
+   ],
+   "recipe": "right-to-left with carry; odd effective bit: steps+=2, carry=1; even: steps++; add final carry",
+   "equation": "steps += 2"
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "dequeue",
+   "carry-digit"
+  ],
+  "similar": [
+   "prep-strings-swap-even-odd",
+   "prep-math-add-binary",
+   "prep-strings-number-of-matching-subsequences",
+   "prep-strings-ransom-note",
+   "prep-strings-reverse-words"
+  ],
+  "legacyRoom": "strings/reduce-binary-to-one",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func numSteps(s string) int {\n\tsteps, carry := 0, 0\n\tfor i := len(s) - 1; i > 0; i-- {\n\t\tval := int(s[i]-'0') + carry\n\t\tif val%2 == 1 {\n\t\t\tsteps += 2\n\t\t\tcarry = 1\n\t\t} else {\n\t\t\tsteps++\n\t\t}\n\t}\n\treturn steps + carry\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def num_steps(binary: str) -> int:\n    steps, carry = 0, 0\n    for index in range(len(binary) - 1, 0, -1):\n        bit = int(binary[index]) + carry\n        if bit == 1:\n            carry = 1\n            steps += 2\n        else:\n            steps += 1\n    return steps + carry"
+  }
+ },
+ {
+  "id": "prep-strings-ransom-note",
+  "title": "Ransom note",
+  "difficulty": "Easy",
+  "course": "Strings",
+  "topic": "Strings",
+  "tags": [
+   "string"
+  ],
+  "pattern": "Char frequency",
+  "summary": "Spend magazine letters to build the note",
+  "brief": {
+   "statements": [
+    "Given two strings note and magazine, return true if note can be spelled from the letters of magazine with each magazine letter used at most once; otherwise return false.",
+    "Spend magazine letters to build the note."
+   ],
+   "recipe": "count magazine; for each note char: 0 -> false else --",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "sort-call",
+   "hashmap-count"
+  ],
+  "similar": [
+   "prep-strings-find-first-unique-character",
+   "prep-strings-is-anagram",
+   "prep-strings-find-all-subset-words",
+   "prep-strings-is-isomorphic",
+   "prep-strings-min-window-substring"
+  ],
+  "legacyRoom": "strings/ransom-note",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func ransomNote(ransomNote, magazine string) bool {\n\tcnt := map[byte]int{}\n\tfor i := 0; i < len(magazine); i++ {\n\t\tcnt[magazine[i]]++\n\t}\n\tfor i := 0; i < len(ransomNote); i++ {\n\t\tc := ransomNote[i]\n\t\tif cnt[c] == 0 {\n\t\t\treturn false\n\t\t}\n\t\tcnt[c]--\n\t}\n\treturn true\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def ransom_note(ransom_note: str, magazine: str) -> bool:\n    mag = magazine.encode('utf-8')\n    note = ransom_note.encode('utf-8')\n    cnt = {}\n    for b in mag:\n        cnt[b] = cnt.get(b, 0) + 1\n    for b in note:\n        if cnt.get(b, 0) == 0:\n            return False\n        cnt[b] -= 1\n    return True"
+  }
+ },
+ {
+  "id": "prep-strings-reverse-words",
+  "title": "Reverse words",
+  "difficulty": "Medium",
+  "course": "Strings",
+  "topic": "Strings",
+  "tags": [
+   "string"
+  ],
+  "pattern": "Reverse in place",
+  "summary": "Reverse the whole string, then reverse each word back",
+  "brief": {
+   "statements": [
+    "Given a string s of words separated by spaces, return s with its words in reverse order and its leading and trailing spaces removed; each gap between two words keeps its width (\"a good day\" → \"day good a\").",
+    "Reverse the whole string, then reverse each word back."
+   ],
+   "recipe": "trim; rev(all); rev(each word span)",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "window-slide",
+   "swap",
+   "two-pointer-move"
+  ],
+  "similar": [
+   "prep-strings-reverse-words-in-a-string",
+   "prep-strings-number-of-steps-to-reduce-a-number-in-binary-representation",
+   "prep-strings-ransom-note",
+   "prep-strings-rotate-string",
+   "prep-streams-io-reverse-content-of-file-in-place"
+  ],
+  "legacyRoom": "strings/reverse-words",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func reverseWords(s string) string {\n\tb := []byte(s)\n\ttrim := func() {\n\t\tstart, end := 0, len(b)-1\n\t\tfor start <= end && b[start] == ' ' {\n\t\t\tstart++\n\t\t}\n\t\tfor end >= start && b[end] == ' ' {\n\t\t\tend--\n\t\t}\n\t\tb = b[start : end+1]\n\t}\n\ttrim()\n\trev := func(l, r int) {\n\t\tfor l < r {\n\t\t\tb[l], b[r] = b[r], b[l]\n\t\t\tl++\n\t\t\tr--\n\t\t}\n\t}\n\trev(0, len(b)-1)\n\ti := 0\n\tfor i < len(b) {\n\t\tj := i\n\t\tfor j < len(b) && b[j] != ' ' {\n\t\t\tj++\n\t\t}\n\t\trev(i, j-1)\n\t\ti = j + 1\n\t}\n\treturn string(b)\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def reverse_words(s):\n    b = bytearray(s.encode('utf-8'))\n    start, end = 0, len(b) - 1\n    while start <= end and b[start] == ord(' '):\n        start += 1\n    while end >= start and b[end] == ord(' '):\n        end -= 1\n    b = b[start:end + 1]\n\n    def rev(l, r):\n        while l < r:\n            b[l], b[r] = b[r], b[l]\n            l += 1\n            r -= 1\n    rev(0, len(b) - 1)\n    i = 0\n    n = len(b)\n    while i < n:\n        j = i\n        while j < n and b[j] != ord(' '):\n            j += 1\n        rev(i, j - 1)\n        i = j + 1\n    return b.decode('utf-8')"
+  }
+ },
+ {
+  "id": "prep-strings-reverse-words-in-a-string",
+  "title": "Reverse Words in a String",
+  "difficulty": "Easy",
+  "course": "Strings",
+  "topic": "Strings",
+  "tags": [
+   "string"
+  ],
+  "pattern": "Split + Reverse",
+  "summary": "Split on whitespace, reverse the resulting word list, and join it with single spaces.",
+  "brief": {
+   "statements": [
+    "Given a string s of words separated by one or more spaces (possibly with leading or trailing spaces), return its words in reverse order joined by single spaces, with no spaces at either end.",
+    "Split on whitespace, reverse the resulting word list, and join it with single spaces."
+   ],
+   "recipe": "split on whitespace, reverse the word list, and join it with single spaces",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "window-slide",
+   "swap",
+   "binary-search-init"
+  ],
+  "similar": [
+   "prep-strings-reverse-words",
+   "prep-strings-ransom-note",
+   "prep-strings-rotate-string",
+   "prep-strings-run-length-encoding"
+  ],
+  "legacyRoom": "strings/reverse-words-in-a-string",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "import \"strings\"\n\nfunc reverseWords(s string) string {\n\twords := strings.Fields(s)\n\tfor l, r := 0, len(words)-1; l < r; l, r = l+1, r-1 {\n\t\twords[l], words[r] = words[r], words[l]\n\t}\n\treturn strings.Join(words, \" \")\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def reverse_words(s: str) -> str:\n    words = s.split()\n    words.reverse()\n    return \" \".join(words)"
+  }
+ }
+]

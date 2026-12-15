@@ -1,0 +1,80 @@
+{
+  "id": "prep-strings-word-break",
+  "setting": "compositor-bench",
+  "kit": "big-head",
+  "settingLine": "Library-alcove compositor's bench, book-lined walls, a row of small jars above the tile rail, the key-cabinet pegboard nested at its end",
+  "anchor": {
+    "owner": null,
+    "beacon": "big-head",
+    "performer": "dex",
+    "action": "Head twice canon, one finger resting on the pebbled jar above cut four, the other hand dropping a pebble into the jar above cut eight",
+    "face": "Calm already-know-it: brows level, lids half-lowered, small closed smile, head tilted to the earlier jar, finger resting on it, weight even"
+  },
+  "support": [
+    {
+      "owner": "buffer",
+      "beacon": null,
+      "performer": null,
+      "doing": "lifting the four tiles c o d e off the rail as one strip toward the cabinet hook where an identical word rail hangs — the dictionary hit",
+      "face": "Unbothered serenity: half-lidded eyes, tiny smile, head tilted to the hook, the tile strip held level in both hands, weight even"
+    }
+  ],
+  "cast": [
+    "dex",
+    "link"
+  ],
+  "witness": {
+    "human": "link",
+    "doing": "one pace inside on the side wall, a pouch of pebbles in one hand, flinching from the bridging tiles",
+    "face": "Wince: shoulders up, teeth showing, head turned to the pebble sitting in two jars, flinching lean-back"
+  },
+  "null_marker": null,
+  "data": "Rail l e e t c o d e with a jar above each cut; pebbles in jars zero and four; dictionary rails leet and code hung on the cabinet hooks",
+  "modifiers": [],
+  "props": [
+    {
+      "id": "map-bare-tag-vs-keyed-tag",
+      "where": "a SET — the dictionary word rails hang alone on their hooks, nothing beneath"
+    }
+  ],
+  "turn": "Reachable cut plus dictionary word",
+  "oddity": "Dex's dropping pebble still sits in jar four under his finger — one pebble in both jars, the four tiles between stood up on edge as a bridge",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "medium",
+    "light": "Warm even reading-lamp wash along the rail and jars, the alcove quiet, paper-dust in the air",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n³)"
+  },
+  "trap": "Recurse on every split with no table — the exponential retry of the same suffixes.",
+  "probe": {
+    "room": "the library alcove bench with jars above the rail",
+    "who": "a big-headed wizard boy with a finger on an earlier jar dropping a pebble into a later one, a tortoise holding a strip of tiles to a hook, a goggled boy wincing",
+    "impossible": "one pebble sitting in two jars at once, tiles standing up as a bridge between them",
+    "means": "dp[0] true; dp[i] true if some j has dp[j] true and s[j:i] in the word set"
+  },
+  "images": [
+    {
+      "role": "parent",
+      "roomId": "problem",
+      "sourcePath": "art/rooms/problems/compositor-bench/big-head/prep-strings-word-break/room.png",
+      "sha256": "4066537a2e92aad69b196e0b2a698b58395e9205a9033d73fadc3c05cf9d85c0",
+      "bytes": 1565124,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/strings/word-break.1734e3f82423.webp",
+      "optimizedSha256": "1734e3f824237ff98a5af9f52e5d6e6bb64ba288be288a65b3b97c71e3ccb6a1"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/compositor-bench/big-head/prep-strings-word-break/variants/room-extended.png",
+      "sha256": "5605380baa2be30cf33e9ca958eff0036036d3c93ceaaa0dd297c155668ab68a",
+      "bytes": 1695526,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/strings/word-break/extended.b32bef67968c.webp",
+      "optimizedSha256": "b32bef67968c1ddec658077a2add53da51f13c770d74ac9905ec4af57382c824"
+    }
+  ]
+}

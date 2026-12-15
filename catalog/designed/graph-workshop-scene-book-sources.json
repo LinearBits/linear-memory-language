@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "assets": [
+    {
+      "sourcePath": "web/public/assets/scene-book/alien-dictionary-zero-indegree-w-wheel-v3.webp",
+      "logicalPath": "scene-book/alien-dictionary-zero-indegree-w-wheel-v3.webp",
+      "sha256": "e516572af6f8e9ef2c4c402c513d1e9999a3bca5098962802a8e1f8e31b91c83",
+      "itemIds": ["imp-2-alien-dictionary"]
+    },
+    {
+      "sourcePath": "web/public/assets/scene-book/alien-dictionary-dfs-finish-f-second-solution-v3.webp",
+      "logicalPath": "scene-book/alien-dictionary-dfs-finish-f-second-solution-v3.webp",
+      "sha256": "af3f17422ab6fdd89e113fd7c867440d74cff1bed9c0d04bb049a65fbe0524d5",
+      "itemIds": ["imp-2-alien-dictionary"]
+    },
+    {
+      "sourcePath": "web/public/assets/scene-book/course-schedule-zero-indegree-course-zero-v2.webp",
+      "logicalPath": "scene-book/course-schedule-zero-indegree-course-zero-v2.webp",
+      "sha256": "3f5e2b43e6851b1da0c4b196aca50aca9faab796a285614f9a2b785c3b0fed7d",
+      "itemIds": ["course-schedule"]
+    },
+    {
+      "sourcePath": "web/public/assets/scene-book/course-schedule-dfs-finish-four-second-solution-v2.webp",
+      "logicalPath": "scene-book/course-schedule-dfs-finish-four-second-solution-v2.webp",
+      "sha256": "625f687634e9439985be6fcc5d1a1388f86312e8c72d4bbbf5d9be4b24ea7860",
+      "itemIds": ["course-schedule"]
+    },
+    {
+      "sourcePath": "web/public/assets/scene-book/shortest-distance-all-buildings-three-house-total-seven-v3.webp",
+      "logicalPath": "scene-book/shortest-distance-all-buildings-three-house-total-seven-v3.webp",
+      "sha256": "47952125a7d44901afc84531370e08039eaad580fcfd17de54253309da4e1f57",
+      "itemIds": ["imp-0-07-shortest-distance-from-all-buildings"]
+    },
+    {
+      "sourcePath": "web/public/assets/scene-book/shortest-distance-all-buildings-progressive-mark-second-solution-v3.webp",
+      "logicalPath": "scene-book/shortest-distance-all-buildings-progressive-mark-second-solution-v3.webp",
+      "sha256": "edb8e4f6fc28a5aa3764eb202d1c872e8a395389857b89a2920a60c0f51add7a",
+      "itemIds": ["imp-0-07-shortest-distance-from-all-buildings"]
+    },
+    {
+      "sourcePath": "web/public/assets/scene-book/recipes-given-supplies-bread-becomes-supply-v3.webp",
+      "logicalPath": "scene-book/recipes-given-supplies-bread-becomes-supply-v3.webp",
+      "sha256": "9e85cd7506525ebd28e07d427922568580b3b2f856bb44b2df01cc8f32df9aa8",
+      "itemIds": ["imp-15-find-all-possible-recipes-from-given-supplies"]
+    },
+    {
+      "sourcePath": "web/public/assets/scene-book/recipes-given-supplies-fixed-point-scan-second-solution-v2.webp",
+      "logicalPath": "scene-book/recipes-given-supplies-fixed-point-scan-second-solution-v2.webp",
+      "sha256": "4db0d852985ef22d21826f3215e0a5eda6e9e0a8a8045567e786b0b6971f31c8",
+      "itemIds": ["imp-15-find-all-possible-recipes-from-given-supplies"]
+    }
+  ]
+}

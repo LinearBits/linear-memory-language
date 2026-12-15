@@ -1,0 +1,441 @@
+[
+ {
+  "id": "imp-57-check-if-an-original-string-exists-given-two-enc",
+  "title": "Check if An Original String Exists Given Two Encoded Strings",
+  "difficulty": "Hard",
+  "course": "Dynamic Programming",
+  "topic": "Reference problems",
+  "tags": [
+   "dynamic-programming",
+   "string"
+  ],
+  "pattern": "Memoized DFS (i, j, diff)",
+  "summary": "Parse digit runs on either side; reconcile diff with letter consumption",
+  "brief": {
+   "statements": [
+    "A lowercase original string is encoded by splitting it into non-empty pieces and replacing any of those pieces with their lengths written in decimal. Given two encoded strings s1 and s2 (lowercase letters and digits 1–9), return true if some original string could be encoded as both, otherwise false.",
+    "Parse digit runs on either side; reconcile diff with letter consumption."
+   ],
+   "recipe": "Memoized DFS (i, j, diff); Parse digit runs on either side; reconcile diff with letter consumption",
+   "equation": null
+  },
+  "timeComplexity": "O(m·n·2000)",
+  "spaceComplexity": "O(m·n·2000)",
+  "echoes": [
+   "guard-empty",
+   "dequeue",
+   "enqueue",
+   "visited-mark",
+   "memo-hit"
+  ],
+  "similar": [
+   "imp-17-maximal-network-rank",
+   "imp-80-race-car",
+   "imp-72-maximum-and-sum-of-array",
+   "prep-strings-find-first-unique-character",
+   "prep-strings-is-anagram"
+  ],
+  "legacyRoom": "dynamic-programming/original-string-exists",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func possiblyEquals(s1 string, s2 string) bool {\n\tm, n := len(s1), len(s2)\n\tmemo := map[[3]int]bool{}\n\treturn btPossiblyEquals(s1, s2, 0, 0, 0, m, n, memo)\n}\n\nfunc btPossiblyEquals(s1, s2 string, i, j, diff, m, n int, memo map[[3]int]bool) bool {\n\tif i == m && j == n {\n\t\treturn diff == 0\n\t}\n\tk := [3]int{i, j, diff}\n\tif v, ok := memo[k]; ok {\n\t\treturn v\n\t}\n\tres := false\n\tif i < m && s1[i] >= '0' && s1[i] <= '9' {\n\t\tnum := 0\n\t\tfor p := i; p < m && s1[p] >= '0' && s1[p] <= '9'; p++ {\n\t\t\tnum = num*10 + int(s1[p]-'0')\n\t\t\tif btPossiblyEquals(s1, s2, p+1, j, diff+num, m, n, memo) {\n\t\t\t\tres = true\n\t\t\t\tbreak\n\t\t\t}\n\t\t}\n\t} else if j < n && s2[j] >= '0' && s2[j] <= '9' {\n\t\tnum := 0\n\t\tfor p := j; p < n && s2[p] >= '0' && s2[p] <= '9'; p++ {\n\t\t\tnum = num*10 + int(s2[p]-'0')\n\t\t\tif btPossiblyEquals(s1, s2, i, p+1, diff-num, m, n, memo) {\n\t\t\t\tres = true\n\t\t\t\tbreak\n\t\t\t}\n\t\t}\n\t} else if diff > 0 && j < n {\n\t\tif s2[j] >= 'a' && s2[j] <= 'z' {\n\t\t\tres = btPossiblyEquals(s1, s2, i, j+1, diff-1, m, n, memo)\n\t\t}\n\t} else if diff < 0 && i < m {\n\t\tif s1[i] >= 'a' && s1[i] <= 'z' {\n\t\t\tres = btPossiblyEquals(s1, s2, i+1, j, diff+1, m, n, memo)\n\t\t}\n\t} else if diff == 0 && i < m && j < n {\n\t\tif s1[i] >= 'a' && s1[i] <= 'z' && s2[j] >= 'a' && s2[j] <= 'z' {\n\t\t\tres = s1[i] == s2[j] && btPossiblyEquals(s1, s2, i+1, j+1, 0, m, n, memo)\n\t\t}\n\t}\n\tmemo[k] = res\n\treturn res\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from functools import lru_cache\n\ndef possibly_equals(s1: str, s2: str) -> bool:\n    m, n = len(s1), len(s2)\n    memo = {}\n\n    def bt(i: int, j: int, diff: int) -> bool:\n        if i == m and j == n:\n            return diff == 0\n        key = (i, j, diff)\n        if key in memo:\n            return memo[key]\n        res = False\n        if i < m and s1[i].isdigit():\n            num = 0\n            p = i\n            while p < m and s1[p].isdigit():\n                num = num * 10 + (ord(s1[p]) - ord('0'))\n                if bt(p + 1, j, diff + num):\n                    res = True\n                    break\n                p += 1\n        elif j < n and s2[j].isdigit():\n            num = 0\n            p = j\n            while p < n and s2[p].isdigit():\n                num = num * 10 + (ord(s2[p]) - ord('0'))\n                if bt(i, p + 1, diff - num):\n                    res = True\n                    break\n                p += 1\n        elif diff > 0 and j < n:\n            if 'a' <= s2[j] <= 'z':\n                res = bt(i, j + 1, diff - 1)\n        elif diff < 0 and i < m:\n            if 'a' <= s1[i] <= 'z':\n                res = bt(i + 1, j, diff + 1)\n        elif diff == 0 and i < m and j < n:\n            if 'a' <= s1[i] <= 'z' and 'a' <= s2[j] <= 'z':\n                res = s1[i] == s2[j] and bt(i + 1, j + 1, 0)\n        memo[key] = res\n        return res\n    return bt(0, 0, 0)"
+  }
+ },
+ {
+  "id": "imp-59-coin-change",
+  "title": "Coin Change",
+  "difficulty": "Medium",
+  "course": "Dynamic Programming",
+  "topic": "Reference problems",
+  "tags": [
+   "dynamic-programming",
+   "breadth-first-search"
+  ],
+  "pattern": "Unbounded knapsack / min coins DP",
+  "summary": "Fill amounts 1..n; each coin reaches back from a-c",
+  "brief": {
+   "statements": [
+    "Given an array coins of positive denominations, each usable any number of times, and an integer amount, return the fewest coins that add up to exactly amount, or −1 if no combination does (amount 0 needs 0 coins).",
+    "Fill amounts 1..n; each coin reaches back from a-c."
+   ],
+   "recipe": "Unbounded knapsack / min coins DP; Fill amounts 1..n; each coin reaches back from a-c",
+   "equation": null
+  },
+  "timeComplexity": "O(amount * len(coins))",
+  "spaceComplexity": "O(amount)",
+  "echoes": [
+   "memo-hit",
+   "dp-transition"
+  ],
+  "similar": [
+   "imp-80-race-car",
+   "imp-0-01-bfs-shortest-reach",
+   "imp-0-03-find-shortest-path-with-bfs",
+   "prep-trees-binary-tree-vertical-order-traversal",
+   "prep-trees-binary-tree-zigzag-level-order-traversal"
+  ],
+  "legacyRoom": "dynamic-programming/coin-change",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func coinChange(coins []int, amount int) int {\n\tconst inf = 1 << 30\n\tdp := make([]int, amount+1)\n\tfor i := 1; i <= amount; i++ {\n\t\tdp[i] = inf\n\t}\n\tfor a := 1; a <= amount; a++ {\n\t\tfor _, c := range coins {\n\t\t\tif c <= a && dp[a-c]+1 < dp[a] {\n\t\t\t\tdp[a] = dp[a-c] + 1\n\t\t\t}\n\t\t}\n\t}\n\tif dp[amount] == inf {\n\t\treturn -1\n\t}\n\treturn dp[amount]\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\ndef coin_change(coins: List[int], amount: int) -> int:\n    INF = 1 << 30\n    dp = [0] * (amount + 1)\n    for i in range(1, amount + 1):\n        dp[i] = INF\n    for a in range(1, amount + 1):\n        for c in coins:\n            if c <= a and dp[a - c] + 1 < dp[a]:\n                dp[a] = dp[a - c] + 1\n    if dp[amount] == INF:\n        return -1\n    return dp[amount]"
+  }
+ },
+ {
+  "id": "imp-60-coin-change-ii",
+  "title": "Coin Change II",
+  "difficulty": "Medium",
+  "course": "Dynamic Programming",
+  "topic": "Reference problems",
+  "tags": [
+   "dynamic-programming"
+  ],
+  "pattern": "Unbounded knapsack / count ways DP",
+  "summary": "dp[0]=1; for each coin, unbounded add dp[i-coin]",
+  "brief": {
+   "statements": [
+    "Given an integer amount and an array coins of distinct positive denominations, each usable any number of times, return the number of distinct combinations of coins (order ignored) that add up to exactly amount; amount 0 has exactly one combination, the empty one.",
+    "dp[0]=1; for each coin, unbounded add dp[i-coin]."
+   ],
+   "recipe": "Unbounded knapsack / count ways DP; dp[0]=1; for each coin, unbounded add dp[i-coin]",
+   "equation": null
+  },
+  "timeComplexity": "O(amount * len(coins))",
+  "spaceComplexity": "O(amount)",
+  "echoes": [
+   "guard-empty",
+   "memo-hit"
+  ],
+  "similar": [
+   "imp-59-coin-change",
+   "imp-63-0-1-knapsack",
+   "imp-62-filling-bookcase-shelves"
+  ],
+  "legacyRoom": "dynamic-programming/coin-change-ii",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func makeChange(n int, coins []int) int64 {\n\tif n < 0 {\n\t\treturn 0\n\t}\n\tif n == 0 {\n\t\treturn 1\n\t}\n\tif len(coins) == 0 {\n\t\treturn 0\n\t}\n\tdp := make([]int64, n+1)\n\tdp[0] = 1\n\tfor _, coin := range coins {\n\t\tfor i := coin; i <= n; i++ {\n\t\t\tdp[i] += dp[i-coin]\n\t\t}\n\t}\n\treturn dp[n]\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\ndef make_change(n: int, coins: List[int]) -> int:\n    if n < 0:\n        return 0\n    if n == 0:\n        return 1\n    if len(coins) == 0:\n        return 0\n    dp = [0] * (n + 1)\n    dp[0] = 1\n    for coin in coins:\n        for i in range(coin, n + 1):\n            dp[i] += dp[i - coin]\n    return dp[n]"
+  }
+ },
+ {
+  "id": "imp-62-filling-bookcase-shelves",
+  "title": "Filling Bookcase Shelves",
+  "difficulty": "Hard",
+  "course": "Dynamic Programming",
+  "topic": "Reference problems",
+  "tags": [
+   "dynamic-programming"
+  ],
+  "pattern": "Bottom-Up DP",
+  "summary": "Try each shelf start j..i; dp[i] = min height ending at book i",
+  "brief": {
+   "statements": [
+    "Given books[i] = [thicknessᵢ, heightᵢ] and an integer shelfWidth, place the books on shelves in their given order, each shelf holding books of total thickness at most shelfWidth and standing as tall as its tallest book; return the minimum possible total height of the bookcase.",
+    "Try each shelf start j..i; dp[i] = min height ending at book i."
+   ],
+   "recipe": "Bottom-Up DP; Try each shelf start j..i; dp[i] = min height ending at book i",
+   "equation": null
+  },
+  "timeComplexity": "O(n²)",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "running-best",
+   "window-slide",
+   "prefix-sum",
+   "dp-transition"
+  ],
+  "similar": [
+   "imp-63-0-1-knapsack",
+   "imp-59-coin-change",
+   "imp-64-perfect-squares",
+   "imp-65-longest-common-subsequence",
+   "imp-67-longest-palindromic-subsequence"
+  ],
+  "legacyRoom": "dynamic-programming/filling-bookcase-shelves",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func minHeightShelves(books [][]int, shelfWidth int) int {\n\tn := len(books)\n\tdp := make([]int, n+1)\n\tfor i := 1; i <= n; i++ {\n\t\tdp[i] = 1 << 30\n\t}\n\tfor i := 1; i <= n; i++ {\n\t\tw, h := 0, 0\n\t\tfor j := i; j >= 1; j-- {\n\t\t\tw += books[j-1][0]\n\t\t\tif w > shelfWidth {\n\t\t\t\tbreak\n\t\t\t}\n\t\t\tif books[j-1][1] > h {\n\t\t\t\th = books[j-1][1]\n\t\t\t}\n\t\t\tif dp[j-1]+h < dp[i] {\n\t\t\t\tdp[i] = dp[j-1] + h\n\t\t\t}\n\t\t}\n\t}\n\treturn dp[n]\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\ndef minHeightShelves(books: List[List[int]], shelfWidth: int) -> int:\n    n = len(books)\n    dp = [0] * (n + 1)\n    for i in range(1, n + 1):\n        dp[i] = 1 << 30\n    for i in range(1, n + 1):\n        w, h = 0, 0\n        for j in range(i, 0, -1):\n            w += books[j - 1][0]\n            if w > shelfWidth:\n                break\n            if books[j - 1][1] > h:\n                h = books[j - 1][1]\n            if dp[j - 1] + h < dp[i]:\n                dp[i] = dp[j - 1] + h\n    return dp[n]"
+  }
+ },
+ {
+  "id": "imp-63-0-1-knapsack",
+  "title": "0/1 Knapsack",
+  "difficulty": "Medium",
+  "course": "Dynamic Programming",
+  "topic": "Reference problems",
+  "tags": [
+   "dynamic-programming"
+  ],
+  "pattern": "0/1 Knapsack",
+  "summary": "Each item used once; sweep capacity right-to-left",
+  "brief": {
+   "statements": [
+    "Given arrays weights and values describing n items and an integer capacity, return the maximum total value of a subset of the items whose total weight is at most capacity, using each item at most once.",
+    "Each item used once; sweep capacity right-to-left."
+   ],
+   "recipe": "0/1 Knapsack; Each item used once; sweep capacity right-to-left",
+   "equation": null
+  },
+  "timeComplexity": "O(n * capacity)",
+  "spaceComplexity": "O(capacity)",
+  "echoes": [
+   "running-best",
+   "memo-hit",
+   "dp-transition"
+  ],
+  "similar": [
+   "imp-65-longest-common-subsequence",
+   "imp-62-filling-bookcase-shelves",
+   "imp-64-perfect-squares",
+   "imp-67-longest-palindromic-subsequence",
+   "imp-76-distinct-subsequences"
+  ],
+  "legacyRoom": "dynamic-programming/zero-one-knapsack",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func knapsack(weights []int, values []int, capacity int) int {\n\tdp := make([]int, capacity+1)\n\tfor i := range weights {\n\t\tw, v := weights[i], values[i]\n\t\tfor c := capacity; c >= w; c-- {\n\t\t\tif dp[c-w]+v > dp[c] {\n\t\t\t\tdp[c] = dp[c-w] + v\n\t\t\t}\n\t\t}\n\t}\n\treturn dp[capacity]\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\ndef knapsack(weights: List[int], values: List[int], capacity: int) -> int:\n    dp = [0] * (capacity + 1)\n    for i in range(len(weights)):\n        w, v = weights[i], values[i]\n        for c in range(capacity, w - 1, -1):\n            if dp[c - w] + v > dp[c]:\n                dp[c] = dp[c - w] + v\n    return dp[capacity]"
+  }
+ },
+ {
+  "id": "imp-64-perfect-squares",
+  "title": "Perfect Squares",
+  "difficulty": "Medium",
+  "course": "Dynamic Programming",
+  "topic": "Reference problems",
+  "tags": [
+   "dynamic-programming",
+   "math"
+  ],
+  "pattern": "DP least perfect squares",
+  "summary": "For each i, peel off some square j*j as the last term",
+  "brief": {
+   "statements": [
+    "Given an integer n, return the least number of perfect squares (1, 4, 9, 16 and so on, each usable any number of times) that sum to n.",
+    "For each i, peel off some square j*j as the last term."
+   ],
+   "recipe": "DP least perfect squares; For each i, peel off some square j*j as the last term",
+   "equation": null
+  },
+  "timeComplexity": "O(n * sqrt(n))",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "dequeue",
+   "enqueue",
+   "visited-mark",
+   "dp-transition"
+  ],
+  "similar": [
+   "imp-62-filling-bookcase-shelves",
+   "imp-63-0-1-knapsack",
+   "imp-65-longest-common-subsequence",
+   "imp-66-longest-increasing-subsequence",
+   "imp-71-maximal-square"
+  ],
+  "legacyRoom": "dynamic-programming/perfect-squares",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func leastSquareNumbersSumToK(n int) int {\n\tdp := make([]int, n+1)\n\tfor i := 1; i <= n; i++ {\n\t\tdp[i] = i\n\t\tfor j := 1; j*j <= i; j++ {\n\t\t\tif dp[i-j*j]+1 < dp[i] {\n\t\t\t\tdp[i] = dp[i-j*j] + 1\n\t\t\t}\n\t\t}\n\t}\n\treturn dp[n]\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def least_square_numbers_sum_to_k(n: int) -> int:\n    dp = [0] * (n + 1)\n    for i in range(1, n + 1):\n        dp[i] = i\n        j = 1\n        while j * j <= i:\n            if dp[i - j * j] + 1 < dp[i]:\n                dp[i] = dp[i - j * j] + 1\n            j += 1\n    return dp[n]"
+  }
+ },
+ {
+  "id": "imp-65-longest-common-subsequence",
+  "title": "Longest Common Subsequence",
+  "difficulty": "Medium",
+  "course": "Dynamic Programming",
+  "topic": "Reference problems",
+  "tags": [
+   "dynamic-programming",
+   "string"
+  ],
+  "pattern": "2D DP longest common subsequence",
+  "summary": "Match extends the diagonal by 1; else carry max(up,left)",
+  "brief": {
+   "statements": [
+    "Given two strings text1 and text2, return the length of their longest common subsequence: the longest sequence of characters that appears in both strings in the same relative order, not necessarily contiguously (0 if they share no character).",
+    "Match extends the diagonal by 1; else carry max(up,left)."
+   ],
+   "recipe": "2D DP longest common subsequence; Match extends the diagonal by 1; else carry max(up,left)",
+   "equation": null
+  },
+  "timeComplexity": "O(m*n)",
+  "spaceComplexity": "O(m*n)",
+  "echoes": [
+   "running-best",
+   "memo-hit",
+   "dp-transition"
+  ],
+  "similar": [
+   "imp-67-longest-palindromic-subsequence",
+   "imp-76-distinct-subsequences",
+   "imp-63-0-1-knapsack",
+   "imp-85-valid-palindrome-iii",
+   "imp-61-edit-distance"
+  ],
+  "legacyRoom": "dynamic-programming/longest-common-subsequence",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func longestCommonSequence(text1 string, text2 string) int {\n\tm, n := len(text1), len(text2)\n\tdp := make([][]int, m+1)\n\tfor i := range dp {\n\t\tdp[i] = make([]int, n+1)\n\t}\n\tfor i := 1; i <= m; i++ {\n\t\tfor j := 1; j <= n; j++ {\n\t\t\tif text1[i-1] == text2[j-1] {\n\t\t\t\tdp[i][j] = dp[i-1][j-1] + 1\n\t\t\t} else {\n\t\t\t\tdp[i][j] = max(dp[i-1][j], dp[i][j-1])\n\t\t\t}\n\t\t}\n\t}\n\treturn dp[m][n]\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def longest_common_sequence(text1, text2):\n    a = text1.encode('utf-8')\n    b = text2.encode('utf-8')\n    m, n = len(a), len(b)\n    dp = [[0] * (n + 1) for _ in range(m + 1)]\n    for i in range(1, m + 1):\n        for j in range(1, n + 1):\n            if a[i - 1] == b[j - 1]:\n                dp[i][j] = dp[i - 1][j - 1] + 1\n            else:\n                dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])\n    return dp[m][n]"
+  }
+ },
+ {
+  "id": "imp-66-longest-increasing-subsequence",
+  "title": "Longest Increasing Subsequence",
+  "difficulty": "Medium",
+  "course": "Dynamic Programming",
+  "topic": "Reference problems",
+  "tags": [
+   "dynamic-programming",
+   "binary-search"
+  ],
+  "pattern": "LIS patience sorting / binary search",
+  "summary": "tails[i] = smallest tail of LIS length i+1",
+  "brief": {
+   "statements": [
+    "Given an integer array nums, return the length of its longest strictly increasing subsequence — elements taken in their original order, not necessarily adjacent.",
+    "tails[i] = smallest tail of LIS length i+1."
+   ],
+   "recipe": "LIS patience sorting / binary search; tails[i] = smallest tail of LIS length i+1",
+   "equation": null
+  },
+  "timeComplexity": "O(n log n)",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "guard-empty",
+   "running-best",
+   "binary-search-init",
+   "binary-search-mid",
+   "dp-transition"
+  ],
+  "similar": [
+   "imp-65-longest-common-subsequence",
+   "imp-67-longest-palindromic-subsequence",
+   "imp-68-longest-string-chain",
+   "imp-64-perfect-squares",
+   "imp-85-valid-palindrome-iii"
+  ],
+  "legacyRoom": "dynamic-programming/longest-increasing-subsequence",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func longestIncreasingSubsequence(nums []int) int {\n\ttails := []int{}\n\tfor _, x := range nums {\n\t\tlow, high := 0, len(tails)\n\t\tfor low < high {\n\t\t\tmid := low + (high-low)/2\n\t\t\tif tails[mid] < x {\n\t\t\t\tlow = mid + 1\n\t\t\t} else {\n\t\t\t\thigh = mid\n\t\t\t}\n\t\t}\n\t\tif low == len(tails) {\n\t\t\ttails = append(tails, x)\n\t\t} else {\n\t\t\ttails[low] = x\n\t\t}\n\t}\n\treturn len(tails)\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def longest_increasing_subsequence(nums):\n    tails = []\n    for x in nums:\n        low, high = 0, len(tails)\n        while low < high:\n            mid = low + (high - low) // 2\n            if tails[mid] < x:\n                low = mid + 1\n            else:\n                high = mid\n        if low == len(tails):\n            tails.append(x)\n        else:\n            tails[low] = x\n    return len(tails)"
+  }
+ },
+ {
+  "id": "imp-67-longest-palindromic-subsequence",
+  "title": "Longest Palindromic Subsequence",
+  "difficulty": "Hard",
+  "course": "Dynamic Programming",
+  "topic": "Reference problems",
+  "tags": [
+   "dynamic-programming",
+   "string"
+  ],
+  "pattern": "Interval DP palindromic subsequence",
+  "summary": "Expand intervals outward; matching ends add 2 to the inside",
+  "brief": {
+   "statements": [
+    "Given a string s, return the length of its longest palindromic subsequence: the longest sequence of its characters, kept in their original order but not necessarily adjacent, that reads the same forwards and backwards.",
+    "Expand intervals outward; matching ends add 2 to the inside."
+   ],
+   "recipe": "Interval DP palindromic subsequence; Expand intervals outward; matching ends add 2 to the inside",
+   "equation": null
+  },
+  "timeComplexity": "O(n²)",
+  "spaceComplexity": "O(n²)",
+  "echoes": [
+   "running-best",
+   "memo-hit",
+   "dp-transition"
+  ],
+  "similar": [
+   "imp-65-longest-common-subsequence",
+   "imp-85-valid-palindrome-iii",
+   "imp-76-distinct-subsequences",
+   "imp-66-longest-increasing-subsequence",
+   "imp-63-0-1-knapsack"
+  ],
+  "legacyRoom": "dynamic-programming/longest-palindromic-subsequence",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func longestPalindromicSubsequence(s string) int {\n\tn := len(s)\n\tdp := make([][]int, n)\n\tfor i := range dp {\n\t\tdp[i] = make([]int, n)\n\t\tdp[i][i] = 1\n\t}\n\tfor length := 2; length <= n; length++ {\n\t\tfor i := 0; i+length-1 < n; i++ {\n\t\t\tj := i + length - 1\n\t\t\tif s[i] == s[j] {\n\t\t\t\tdp[i][j] = dp[i+1][j-1] + 2\n\t\t\t} else {\n\t\t\t\tdp[i][j] = max(dp[i+1][j], dp[i][j-1])\n\t\t\t}\n\t\t}\n\t}\n\treturn dp[0][n-1]\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def longest_palindromic_subsequence(s):\n    b = s.encode('utf-8')\n    n = len(b)\n    if n == 0:\n        return 0\n    dp = [[0] * n for _ in range(n)]\n    for i in range(n):\n        dp[i][i] = 1\n    for length in range(2, n + 1):\n        i = 0\n        while i + length - 1 < n:\n            j = i + length - 1\n            if b[i] == b[j]:\n                dp[i][j] = dp[i + 1][j - 1] + 2\n            else:\n                dp[i][j] = max(dp[i + 1][j], dp[i][j - 1])\n            i += 1\n    return dp[0][n - 1]"
+  }
+ },
+ {
+  "id": "imp-68-longest-string-chain",
+  "title": "Longest String Chain",
+  "difficulty": "Medium",
+  "course": "Dynamic Programming",
+  "topic": "Reference problems",
+  "tags": [
+   "dynamic-programming",
+   "hash-table"
+  ],
+  "pattern": "Sort by length + DP map",
+  "summary": "For each word, try removing one char to find predecessor in dp",
+  "brief": {
+   "statements": [
+    "Given an array of words, return the length of the longest word chain, in which each word is the previous word with exactly one letter inserted anywhere, the other letters keeping their order. A single word is a chain of length 1.",
+    "For each word, try removing one char to find predecessor in dp."
+   ],
+   "recipe": "Sort by length + DP map; For each word, try removing one char to find predecessor in dp",
+   "equation": null
+  },
+  "timeComplexity": "O(n log n + n·L²)",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "sort-call",
+   "running-best",
+   "window-slide",
+   "memo-hit",
+   "dp-transition"
+  ],
+  "similar": [
+   "imp-17-maximal-network-rank",
+   "imp-0-02-clone-graph",
+   "imp-67-longest-palindromic-subsequence"
+  ],
+  "legacyRoom": "dynamic-programming/longest-string-chain",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "import \"sort\"\n\nfunc longestStrChain(words []string) int {\n\tsort.Slice(words, func(i, j int) bool { return len(words[i]) < len(words[j]) })\n\tdp := map[string]int{}\n\tres := 1\n\tfor _, w := range words {\n\t\tdp[w] = 1\n\t\tfor i := 0; i < len(w); i++ {\n\t\t\tpred := w[:i] + w[i+1:]\n\t\t\tif v, ok := dp[pred]; ok && v+1 > dp[w] {\n\t\t\t\tdp[w] = v + 1\n\t\t\t}\n\t\t}\n\t\tif dp[w] > res {\n\t\t\tres = dp[w]\n\t\t}\n\t}\n\treturn res\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\ndef longest_str_chain(words: List[str]) -> int:\n    words = sorted(words, key=len)\n    dp = {}\n    res = 1\n    for w in words:\n        dp[w] = 1\n        for i in range(len(w)):\n            pred = w[:i] + w[i + 1:]\n            v = dp.get(pred)\n            if v is not None and v + 1 > dp[w]:\n                dp[w] = v + 1\n        if dp[w] > res:\n            res = dp[w]\n    return res"
+  }
+ }
+]

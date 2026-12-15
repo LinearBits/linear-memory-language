@@ -1,0 +1,250 @@
+/* ==========================================================================
+   Memory Language — the Big O City field grammar (docs/memory-room-grammar.md),
+   rendered as a page. A committed dark-green "field guide" look, independent of
+   the app theme (like the Pattern Verse page): all tokens are local to this root.
+   ========================================================================== */
+
+.memlang-page {
+  /* palette */
+  --ml-bg: #0a0f0c;
+  --ml-bg2: #0d1410;
+  --ml-panel: #111a14;
+  --ml-panel2: #141f18;
+  --ml-panel3: #182419;
+  --ml-line: rgba(180, 220, 195, 0.1);
+  --ml-line2: rgba(180, 220, 195, 0.16);
+  --ml-ink: #e9f2ec;
+  --ml-mut: #93a89b;
+  /* ≥4.5:1 on every panel background — this token carries the page's smallest text. */
+  --ml-dim: #74907f;
+  --ml-green: #3ddc84;
+  --ml-green-deep: rgba(61, 220, 132, 0.12);
+  --ml-amber: #f0b23e;
+  --ml-red: #e5604f;
+  --ml-violet: #b48df2;
+  --ml-teal: #4fc8c4;
+  --ml-pink: #ef8fb4;
+  --ml-blue: #6aa6f5;
+  --ml-slate: #9aa7b5;
+  --ml-hot-ink: #08130c;
+  --ml-green-light: #8ce6b4;
+  --ml-red-light: #f0907f;
+  /* type */
+  --ml-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --ml-sans: var(--sans, ui-sans-serif, system-ui, sans-serif);
+  --ml-mono: var(--mono, ui-monospace, Menlo, monospace);
+
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  color-scheme: dark;
+  background:
+    radial-gradient(120% 70% at 80% -10%, rgba(61, 220, 132, 0.08), transparent 55%),
+    radial-gradient(70% 50% at 0% 100%, rgba(79, 200, 196, 0.06), transparent 60%), var(--ml-bg);
+  color: var(--ml-ink);
+  font-family: var(--ml-sans);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+.memlang-page *,
+.memlang-page *::before,
+.memlang-page *::after {
+  box-sizing: border-box;
+}
+
+.memlang-page a {
+  color: var(--ml-green-light);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(140, 230, 180, 0.35);
+}
+.memlang-page a:hover {
+  border-bottom-color: var(--ml-green);
+}
+.memlang-ref {
+  font-family: var(--ml-mono);
+  font-size: 0.92em;
+  white-space: nowrap;
+}
+
+.memlang-page :focus-visible {
+  outline: 2px solid var(--ml-green);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* ------------------------------------------------------------- prose */
+.memlang-p {
+  margin: 0;
+}
+.memlang-p b,
+.memlang-list b,
+.memlang-table b,
+.memlang-quote b {
+  color: var(--ml-ink);
+  font-weight: 650;
+}
+.memlang-code {
+  font-family: var(--ml-mono);
+  font-size: 0.88em;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: rgba(79, 200, 196, 0.1);
+  color: var(--ml-teal);
+}
+.memlang-h4 {
+  margin: 22px 0 8px;
+  font-family: var(--ml-serif);
+  font-size: 18px;
+  color: var(--ml-ink);
+}
+.memlang-list {
+  margin: 0;
+  padding-left: 22px;
+  list-style: disc;
+}
+ol.memlang-list {
+  list-style: decimal;
+}
+.memlang-list li::marker {
+  color: var(--ml-green);
+  font-family: var(--ml-mono);
+  font-size: 0.9em;
+}
+.memlang-list li + li {
+  margin-top: 8px;
+}
+.memlang-list .memlang-list {
+  margin-top: 8px;
+}
+.memlang-list--check {
+  list-style: none;
+  padding-left: 0;
+}
+.memlang-check {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  gap: 8px;
+}
+.memlang-check-box {
+  color: var(--ml-green);
+  font-size: 15px;
+  line-height: 1.4;
+}
+.memlang-quote {
+  margin: 0;
+  padding: 12px 18px;
+  border-left: 3px solid var(--ml-green);
+  background: var(--ml-panel);
+  border-radius: 0 12px 12px 0;
+  font-family: var(--ml-serif);
+  font-size: 17px;
+  color: var(--ml-ink);
+}
+.memlang-pre {
+  margin: 0;
+  padding: 16px 18px;
+  border-radius: 12px;
+  border: 1px solid var(--ml-line);
+  background: #07100a;
+  overflow-x: auto;
+  font-family: var(--ml-mono);
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ml-green-light);
+  tab-size: 2;
+}
+.memlang-pre[data-lang]::before {
+  content: attr(data-lang);
+  display: block;
+  margin-bottom: 8px;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ml-dim);
+}
+.memlang-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--ml-line);
+  border-radius: 12px;
+  background: var(--ml-panel);
+}
+.memlang-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.memlang-table th,
+.memlang-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--ml-line);
+  vertical-align: top;
+  text-align: left;
+  min-width: 140px;
+}
+.memlang-table th {
+  font-family: var(--ml-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ml-dim);
+  background: rgba(0, 0, 0, 0.2);
+  position: sticky;
+  top: 0;
+}
+.memlang-table tr:last-child td {
+  border-bottom: 0;
+}
+
+/* ------------------------------------------------------------- route gate */
+
+.memlang-page-gate {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.memlang-page-gate > .memlang-page {
+  flex: 1;
+  min-height: 0;
+}
+
+/* Admin navigation to the private authoring review. */
+.memlang-admin-switch {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  background: #0d1410;
+  border-bottom: 1px solid rgba(180, 220, 195, 0.16);
+  color-scheme: dark;
+}
+.memlang-admin-switch-badge {
+  margin-right: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(240, 178, 62, 0.14);
+  color: var(--dojo-skin-gold);
+  font: 600 11px/1.4 var(--mono, ui-monospace, Menlo, monospace);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.memlang-admin-switch a {
+  padding: 5px 12px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--dojo-skin-sage-muted);
+  font: 500 13px/1.4 var(--sans, ui-sans-serif, system-ui, sans-serif);
+  text-decoration: none;
+}
+.memlang-admin-switch a:hover {
+  color: var(--dojo-skin-sage-pale);
+}
+.memlang-admin-switch a:focus-visible {
+  outline: 2px solid #3ddc84;
+  outline-offset: 2px;
+}

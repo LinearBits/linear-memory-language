@@ -1,0 +1,63 @@
+{
+  "id": "prep-math-is-palindromic-number",
+  "setting": "pantry-run",
+  "kit": "long-arms",
+  "settingLine": "Larder corridor: one shallow run of four digit bins receding toward the light, a bare tally shelf above.",
+  "anchor": {
+    "owner": null,
+    "beacon": "long-arms",
+    "performer": "bruno",
+    "action": "Arms three times canon spanning the run, a flat hand on each end bin, head turned to the right hand about to move.",
+    "face": "Stretched concentration: brows raised, lips pressed, head and eyes turned to the hand about to move, the other hand anchored, weight square.",
+    "beacon_note": null
+  },
+  "support": [],
+  "cast": [
+    "bruno",
+    "prof-quest"
+  ],
+  "witness": {
+    "human": "prof-quest",
+    "doing": "one pace in on the side wall, backpack still on, both hands half-raised over the shrinking run",
+    "face": "Flustered scramble: brows up, lids wide, mouth open, knees bent, arms juggling, goggles and gaze turned to the bins disappearing"
+  },
+  "null_marker": null,
+  "data": "Four numeral tiles standing in the bins — 1, 2, 2, 1 — the two inner tiles almost touching.",
+  "modifiers": [
+    {
+      "name": "reversal",
+      "where": "the back half's tiles stand turned about in their bins, every face pointing back the way the run came"
+    }
+  ],
+  "props": [],
+  "turn": "Reversed half meets remaining front.",
+  "oddity": "Each digit his right hand lifts flies left and welds onto a mirror-number growing in his left palm; the run loses a bin each time.",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "subtle",
+    "light": "One low pool of lamplight at the corridor's deep end, long shadows thrown back along the bins.",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(log n)"
+  },
+  "trap": "Reversing the whole number and comparing — the overflow the half-reversal was written to avoid.",
+  "probe": {
+    "room": "the larder corridor with four digit bins",
+    "who": "a big bald man with arms stretched across the run, a hand on each end",
+    "impossible": "digits flying from his right hand to weld onto a mirror-number in his left, the run shrinking",
+    "means": "build the reversed back half while n > rev, then compare n == rev or n == rev // 10"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/pantry-run/long-arms/prep-math-is-palindromic-number/variants/room-extended.png",
+      "sha256": "2b4bf1b936a89b0ed5742ee4051de6509e89fd4c17f7a2c6bc6cb623fafb52b1",
+      "bytes": 1448829,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/math/palindromic-number/extended.622298f0f313.webp",
+      "optimizedSha256": "622298f0f313bd350ee9508dbfc7f8c9055b3a609f91ea9c6e7cb75ed0678a2c"
+    }
+  ]
+}

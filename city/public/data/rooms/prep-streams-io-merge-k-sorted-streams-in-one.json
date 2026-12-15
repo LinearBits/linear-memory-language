@@ -1,0 +1,57 @@
+{
+  "id": "prep-streams-io-merge-k-sorted-streams-in-one",
+  "setting": "trophy-shelf",
+  "kit": "shelf-rank",
+  "settingLine": "Trophy sorting room with three labeled source lanes, one current-head heap, and an output ribbon.",
+  "anchor": {
+    "owner": null,
+    "beacon": "shelf-rank",
+    "performer": "link",
+    "action": "Link pops minimum 1 and refills only lane A with 4 while Tya checks the full merged output.",
+    "face": "Focused on the active worked-example state, with hands and gaze directed toward the next verified step."
+  },
+  "support": [],
+  "cast": [
+    "link",
+    "tya"
+  ],
+  "witness": {
+    "human": "tya",
+    "doing": "Link pops minimum 1 and refills only lane A with 4 while Tya checks the full merged output.",
+    "face": "Attentive reaction directed toward the checked output."
+  },
+  "null_marker": null,
+  "data": "Source A is 1,4,7; B is 2,5,8; C is 3,6,9. After popping 1, current heap heads are A4,B2,C3.",
+  "modifiers": [],
+  "props": [],
+  "turn": "Pop smallest, refill its stream.",
+  "oddity": "Only one trophy head per lane enters the heap, yet the complete ribbon becomes 1 through 9 in sorted order.",
+  "tone": {
+    "register": "warm triumph",
+    "intensity": "medium",
+    "light": "Warm room light with the input, active state, and output legible at thumbnail scale.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(total * log k)"
+  },
+  "trap": "Concatenate every stream and sort at the end — you hold all of it in memory just to emit the first item.",
+  "probe": {
+    "room": "Trophy sorting room with three labeled source lanes, one current-head heap, and an output ribbon.",
+    "who": "Link pops minimum 1 and refills only lane A with 4 while Tya checks the full merged output.",
+    "impossible": "Only one trophy head per lane enters the heap, yet the complete ribbon becomes 1 through 9 in sorted order.",
+    "means": "seed heap with one head per stream; pop minimum, append it, then push the next item from that same stream"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/trophy-shelf/shelf-rank/prep-streams-io-merge-k-sorted-streams-in-one/variants/room-extended.png",
+      "sha256": "0971a862a8605fa4a4c026ef5b67233973f8fa1e2bab442936c7209c772e35a9",
+      "bytes": 2653824,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/streams-io/merge-k-streams/extended.e0b63e9c8a50.webp",
+      "optimizedSha256": "e0b63e9c8a50303830f2d97eb7c34ae2eb2dd5b62e7f573dcdee79fb6858c937"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "$schema": "../signature.schema.json",
+  "schemaVersion": 1,
+  "patternId": "pattern-two-pointers",
+  "displayName": "Two Pointers",
+  "scope": "course",
+  "source": {
+    "collection": "pattern-memory-scenes",
+    "memorySceneId": "two-pointers",
+    "palace": "algorithms-house",
+    "semanticCue": "two ends converge"
+  },
+  "sceneAssetIds": [
+    "long-arms",
+    "two-windows"
+  ],
+  "signature": {
+    "tempo": {
+      "bpm": 104,
+      "unit": "quarter"
+    },
+    "meter": "4/4",
+    "bars": 4,
+    "tonality": {
+      "tonic": "D",
+      "mode": "dorian"
+    },
+    "motif": {
+      "notation": "scale-degree",
+      "degrees": [
+        "1",
+        "8",
+        "2",
+        "7",
+        "3",
+        "6",
+        "4",
+        "5"
+      ],
+      "durations": [
+        "e",
+        "e",
+        "e",
+        "e",
+        "e",
+        "e",
+        "e",
+        "e"
+      ]
+    },
+    "leadTimbre": "two stereo marimbas",
+    "arrangement": "Two marimba voices stay in the foreground, supported only by a muted bass pulse and feather-light hand percussion, with no more than four layers.",
+    "semanticMapping": "alternating left/right notes move inward and meet centrally"
+  },
+  "generation": {
+    "promptFile": "prompt.md",
+    "negativePrompt": "No vocals, speech, lyrics, named artists, song or franchise imitation, recognizable existing melody, copyrighted samples, harsh retro-game beeps, alarms, trailer drums, cinematic risers, sudden impacts, dense ambience, long reverb, tempo drift, key change, fade-in, fade-out, silence pad, or audible loop seam."
+  },
+  "render": {
+    "seamlessLoop": true,
+    "sampleRateHz": 48000,
+    "bitDepth": 24,
+    "integratedLufs": -18,
+    "truePeakDbtp": -1,
+    "formats": [
+      "wav",
+      "ogg",
+      "mp3"
+    ],
+    "reservedFiles": {
+      "motifMidi": "motif.mid",
+      "master": "loop-master.wav",
+      "web": "loop.ogg",
+      "fallback": "loop.mp3"
+    }
+  },
+  "bindings": {
+    "problemIds": []
+  },
+  "status": "designed"
+}

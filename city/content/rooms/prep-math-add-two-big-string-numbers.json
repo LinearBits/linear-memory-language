@@ -1,0 +1,61 @@
+{
+  "id": "prep-math-add-two-big-string-numbers",
+  "setting": "compositor-bench",
+  "kit": "buffer",
+  "settingLine": "A ledger-house compositor bench holds a board with two aligned decimal input rows and one result row.",
+  "anchor": {
+    "owner": "buffer",
+    "beacon": null,
+    "performer": null,
+    "action": "Two buffer tortoises step left through 456 and 077, passing a one-unit carry across two columns.",
+    "face": "Unbothered serenity: lids half closed, tiny smile, hands steady on the tiles, neither tortoise looking up."
+  },
+  "support": [],
+  "cast": [
+    "link"
+  ],
+  "witness": {
+    "human": "link",
+    "doing": "mid-depth beside the counting tray, chains clipped at his belt, both hands lifted clear of the bench",
+    "face": "Wince: brows up and drawn, teeth bared to one side, shoulders hunched, hands raised, body turned to the flipping nines."
+  },
+  "null_marker": null,
+  "data": "The board shows 456 + 077 = 533 with the two carries of 1.",
+  "modifiers": [
+    {
+      "name": "reversal",
+      "where": "the counting tray of set tiles has been spun about on the bench so the digits face the right way"
+    }
+  ],
+  "props": [],
+  "turn": "nines cascade into fresh place",
+  "oddity": "A wave of nine tiles is flipping itself to zero, running left up the rail ahead of both tortoises' hands, each flip pushing the next.",
+  "tone": {
+    "register": "comic chaos",
+    "intensity": "theatrical",
+    "light": "Hard midday light through tall shutters, banded across the rails; dust kicked up around the toppling tiles.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(max(len))"
+  },
+  "trap": "Convert both strings to a 64-bit integer and add — the whole point is that the numbers do not fit.",
+  "probe": {
+    "room": "the ledger-house bench with aligned decimal rails",
+    "who": "two tortoises stepping left in step, one holding a nine",
+    "impossible": "one carried unit crossing each of two columns as the answer changes to 533",
+    "means": "add from the right: digit = sum % 10, carry = sum / 10, run while either rail or the carry survives, then reverse"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/compositor-bench/buffer/prep-math-add-two-big-string-numbers/variants/room-extended.png",
+      "sha256": "2be320ef03e6010a158b580c12f7c1a255f9eb092941775d8ae9509ab06e66d9",
+      "bytes": 2589982,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/math/add-big-strings/extended.d695e745c08f.webp",
+      "optimizedSha256": "d695e745c08f64185aff13ed53afdc7eeef4504522412f3fa577343f97a9cb39"
+    }
+  ]
+}

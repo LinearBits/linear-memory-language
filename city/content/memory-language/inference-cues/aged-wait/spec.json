@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "path": "content/memory-language/grammar.md",
+    "version": "v2.16",
+    "sha256": "387aca6ffc1abbacc37c624897de1053319be5142f8098de16762f4dbee7b79d"
+  },
+  "id": "aged-wait",
+  "name": "Aged wait",
+  "meaning": "a large elapsed interval during the pictured work or wait",
+  "observation": "A silver-curled detective rests her chin on her hand beside an unfinished wooden toy horse with two legs attached and the remaining legs on the bench. One large unframed print shows the same detective with younger dark curls, the same black jacket and gold badge, the same pose and the same unfinished horse.",
+  "inference": "the photograph and person are the same worker at two moments; a long interval has passed while this task remains unfinished.",
+  "hops": 2,
+  "code": "Read an elapsed-work or waiting interval from the reference trace; elapsed = finished_at - started_at only when those measurements are supplied.",
+  "when": "Elapsed work or waiting is part of the explanation and the reference scenario supplies a start and later state; use the age gap as qualitative exaggeration. Authoring limits: Age alone encodes nothing. Match the same person and task at both moments; never infer seconds, biological age, difficulty, space use, or a Big-O class. The room danger remains the sole asymptotic channel. The photograph is unframed and unstrung, never a graph node, cameo, minion or second live copy.",
+  "guard": "Match the same person, pose and unfinished task at both ages; an unframed photo proves elapsed time, never Big-O.",
+  "budget": "One existing human plus one photograph element; the unfinished task uses the existing DATA group. The comparison cannot replace the room danger or expand the seven-element cap.",
+  "prompt": "Handcrafted 1:12 miniature diorama stop-motion still, 4:3, deep focus, warm human-scale workshop, one soft light. Ness the teen detective has long dark curls, a black jacket and a gold lapel badge. Show one visibly older version of that same Ness with silver curls, wrinkles and the identical recognizable face, hairstyle silhouette and costume. She rests her chin on her hand with an amused patient closed smile beside an unfinished wooden toy horse: two legs attached, the remaining legs on the bench. One large unframed upright photo shows younger dark-haired Ness in the SAME pose with the SAME unfinished horse. The absurdly unchanged work makes the long delay funny. No text, numerals, clocks, diagrams, extra live characters or extra pictures.",
+  "question": "What does the matching younger photograph add to the unfinished scene?",
+  "hint": "Match the face, curls, badge and task in both places, then compare what changed.",
+  "nearMiss": "The algorithm's Big-O complexity",
+  "nearMissRequires": "evidence of how work grows across different input sizes; one person's before-and-after interval contains no such comparison",
+  "family": "inference",
+  "path": "memory-language/inference-cues/aged-wait",
+  "spec": "memory-language/inference-cues/aged-wait/spec.json",
+  "promptPath": "memory-language/inference-cues/aged-wait/prompt.md",
+  "sheet": "memory-language/inference-cues/aged-wait/sheet.png",
+  "artKey": "inference/aged-wait",
+  "characterReferences": [
+    "memory-language/characters/ness/sheet.png"
+  ]
+}

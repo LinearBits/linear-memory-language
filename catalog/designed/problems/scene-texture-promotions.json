@@ -1,0 +1,268 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-10-18",
+  "policy": "The reviewed scene-texture painting replaces the selected image in each listed Arrays room; the room id and logical path stay stable.",
+  "rooms": [
+    {
+      "itemId": "two-sum-sorted",
+      "roomId": "problem-alternate-visual-cue-edit-1",
+      "logicalPath": "memory-scenes/problems/arrays/two-sum-sorted/alternate/visual-cue-edit-1.webp",
+      "sourceImagePath": "problems/pantry-run/long-arms/two-sum-sorted/variants/room-audit-scene-texture-v2.png",
+      "sourceSha256": "e8a6cb8935d201bf84a150deae4240334249afa1371857d77f0eff5ebd9997c0",
+      "mnemonic": "Sorted [2,7,11,15] with target 9; inward pointers find 2+7 and return one-based positions [1,2].",
+      "replacedSourceImagePath": "problems/pantry-run/long-arms/two-sum-sorted/variants/room-visual-cue-edit-1.png"
+    },
+    {
+      "itemId": "max-subarray-sum-k",
+      "roomId": "problem-alternate-visual-cue-edit-2",
+      "logicalPath": "memory-scenes/problems/sliding-window/max-subarray-sum-k/alternate/visual-cue-edit-2.webp",
+      "sourceImagePath": "problems/pantry-run/sliding-window/max-subarray-sum-k/variants/room-audit-scene-texture-v1.png",
+      "sourceSha256": "5d7dc09e15793cf8c8307482f464d711d60c333ef17b7aa9ce3667a066db681e",
+      "mnemonic": "In [2,1,3,1] with k=3, the first window [2,1,3] makes best 6; sliding once gives 5.",
+      "replacedSourceImagePath": "problems/pantry-run/sliding-window/max-subarray-sum-k/variants/room-visual-cue-edit-2.png"
+    },
+    {
+      "itemId": "longest-substring",
+      "roomId": "problem-alternate-visual-cue-draft",
+      "logicalPath": "memory-scenes/problems/sliding-window/longest-substring/alternate/visual-cue-draft.webp",
+      "sourceImagePath": "problems/compositor-bench/sliding-window/longest-substring/variants/room-audit-scene-texture-v1.png",
+      "sourceSha256": "e587805924a99d9ed607582d90c73b07d6383f4825f47d2fe3e2ad263809d946",
+      "mnemonic": "In abcabcbb, the repeat a moves the left edge past the first a; the bca window keeps best length 3.",
+      "replacedSourceImagePath": "problems/compositor-bench/sliding-window/longest-substring/variants/room-visual-cue-draft.png"
+    },
+    {
+      "itemId": "bubble-sort",
+      "roomId": "problem-alternate-visual-cue-v2-6",
+      "logicalPath": "memory-scenes/problems/sorting/bubble-sort/alternate/visual-cue-v2.6.webp",
+      "sourceImagePath": "problems/pantry-run/height-lineup/bubble-sort/variants/room-audit-scene-texture-v1.png",
+      "sourceSha256": "3e51717e945bc6853dd6a344861779f931e4a61cd00d2a18c888c568e7861c04",
+      "mnemonic": "From [5,2,8,1,9,3], the first adjacent 5/2 swap makes ACTION [2,5,8,1,9,3].",
+      "replacedSourceImagePath": "problems/pantry-run/height-lineup/bubble-sort/variants/room-visual-cue-v2.6.png"
+    },
+    {
+      "itemId": "selection-sort",
+      "roomId": "problem-extended",
+      "logicalPath": "memory-scenes/problems/sorting/selection-sort/extended.webp",
+      "sourceImagePath": "problems/pantry-run/height-lineup/selection-sort/variants/room-audit-scene-texture-v1.png",
+      "sourceSha256": "3103aee03f8e70f6cf865bdf4def4ce97a57555467350f22138deec5d10f32ff",
+      "mnemonic": "From [5,2,8,1,9,3], selecting minimum 1 and swapping with first 5 makes ACTION [1,2,8,5,9,3].",
+      "replacedSourceImagePath": "problems/pantry-run/height-lineup/selection-sort/variants/room-extended.png"
+    },
+    {
+      "itemId": "insertion-sort",
+      "roomId": "problem-extended",
+      "logicalPath": "memory-scenes/problems/sorting/insertion-sort/extended.webp",
+      "sourceImagePath": "problems/pantry-run/height-lineup/insertion-sort/variants/room-audit-scene-texture-v2.png",
+      "sourceSha256": "9898d6d69a47d71bad9a18a155db2fc5766eaa9e9178b44e981e547d9f3bbd31",
+      "mnemonic": "From [5,2,8,1,9,3], inserting key 1 into the sorted prefix makes ACTION [1,2,5,8,9,3].",
+      "replacedSourceImagePath": "problems/pantry-run/height-lineup/insertion-sort/variants/room-extended.png"
+    },
+    {
+      "itemId": "merge-sort",
+      "roomId": "problem-extended",
+      "logicalPath": "memory-scenes/problems/sorting/merge-sort/extended.webp",
+      "sourceImagePath": "problems/pantry-run/minions/merge-sort/variants/room-audit-scene-texture-v1.png",
+      "sourceSha256": "6403dadc6757d2fe045ccb85c6b5c3bfe22f37d35af577833d5a48421991cd4d",
+      "mnemonic": "Bottom-up runs [1,2,5,8] and [3,9] merge: buffer [1,2] and held 3 mark the next choice.",
+      "replacedSourceImagePath": "problems/pantry-run/minions/merge-sort/variants/room-extended.png"
+    },
+    {
+      "itemId": "quick-sort",
+      "roomId": "problem-visual-cue",
+      "logicalPath": "memory-scenes/problems/sorting/quick-sort/visual-cue.webp",
+      "sourceImagePath": "problems/pantry-run/minions/quick-sort/variants/room-audit-scene-texture-v1.png",
+      "sourceSha256": "4575e1dc42da8d0fd551a3951d7e3199f6e328b4690e95a9e416b9904606c409",
+      "mnemonic": "Input [5,2,8,1,9,3,7] partitions around tail pivot 7 into [5,2,1,3,7,8,9]; only 7 is fixed.",
+      "replacedSourceImagePath": "problems/pantry-run/minions/quick-sort/variants/room-visual-cue-example-fixed.png"
+    },
+    {
+      "itemId": "heap-sort",
+      "roomId": "problem-extended",
+      "logicalPath": "memory-scenes/problems/sorting/heap-sort/extended.webp",
+      "sourceImagePath": "problems/trophy-shelf/shelf-rank/heap-sort/variants/room-audit-scene-texture-v1.png",
+      "sourceSha256": "c2d6e3297055cdb063d51373633b689e17d7960b6c4149b7eb892f81cdeaa3b3",
+      "mnemonic": "From [5,2,8,1,9,3], the first extraction leaves active heap [8,5,3,1,2] and fixed tail 9.",
+      "replacedSourceImagePath": "problems/trophy-shelf/shelf-rank/heap-sort/variants/room-extended.png"
+    },
+    {
+      "itemId": "prep-arrays-find-duplicate-and-missing",
+      "roomId": "problem-alternate-visual-cue-draft",
+      "logicalPath": "memory-scenes/problems/arrays/find-duplicate-and-missing/alternate/visual-cue-draft.webp",
+      "sourceImagePath": "problems/pantry-run/byte-switches/prep-arrays-find-duplicate-and-missing/variants/room-audit-scene-texture-v1.png",
+      "sourceSha256": "928b9f4de39f1eb247bd33b0fb1a157bcd35aefa38024200a8e17c565345a8c8",
+      "mnemonic": "Actual [1,2,2,4] leaves expected place 3 empty; the answer is duplicate 2 and missing 3.",
+      "replacedSourceImagePath": "problems/pantry-run/byte-switches/prep-arrays-find-duplicate-and-missing/variants/room-visual-cue-draft.png"
+    },
+    {
+      "itemId": "prep-arrays-find-duplicate-number",
+      "roomId": "problem-extended",
+      "logicalPath": "memory-scenes/problems/arrays/find-duplicate-number/extended.webp",
+      "sourceImagePath": "problems/pantry-run/two-walkers/prep-arrays-find-duplicate-number/variants/room-audit-scene-texture-v1.png",
+      "sourceSha256": "9d561e1e5cb2f555488f4bf4cd31374cf8c5710405476c6bd0ffeabb9a3e2184",
+      "mnemonic": "For [1,3,4,2,2], slow and fast walkers meet in the cycle, then meet again at duplicate value 2.",
+      "replacedSourceImagePath": "problems/pantry-run/two-walkers/prep-arrays-find-duplicate-number/variants/room-extended.png"
+    },
+    {
+      "itemId": "prep-arrays-find-intersection-of-two-sorted",
+      "roomId": "problem-extended",
+      "logicalPath": "memory-scenes/problems/arrays/find-intersection-of-two-sorted/extended.webp",
+      "sourceImagePath": "problems/pantry-run/two-windows/prep-arrays-find-intersection-of-two-sorted/variants/room-audit-scene-texture-v1.png",
+      "sourceSha256": "28fd7caecf8376a47cff692574c4f6fc591a27c5e9bb8a677f928de2d71080ca",
+      "mnemonic": "Sorted [1,2,2,4] and [2,2,3] match two separate 2 values, producing [2,2].",
+      "replacedSourceImagePath": "problems/pantry-run/two-windows/prep-arrays-find-intersection-of-two-sorted/variants/room-extended.png"
+    },
+    {
+      "itemId": "prep-arrays-find-majority-element",
+      "roomId": "problem-alternate-visual-cue-retry",
+      "logicalPath": "memory-scenes/problems/arrays/find-majority-element/alternate/visual-cue-retry.webp",
+      "sourceImagePath": "problems/pantry-run/magnifying-glass/prep-arrays-find-majority-element/variants/room-audit-scene-texture-v1.png",
+      "sourceSha256": "86370102a7d515da69791f4726fcdd8577f6ddd084f09f47fb81a2e9f814c3f7",
+      "mnemonic": "In [2,2,1,1,1,2,2], rival pairs cancel and candidate 2 survives with four of seven votes.",
+      "replacedSourceImagePath": "problems/pantry-run/magnifying-glass/prep-arrays-find-majority-element/variants/room-visual-cue-retry.png"
+    },
+    {
+      "itemId": "prep-arrays-jump-game",
+      "roomId": "problem-alternate-visual-cue-draft",
+      "logicalPath": "memory-scenes/problems/arrays/jump-game/alternate/visual-cue-draft.webp",
+      "sourceImagePath": "problems/pantry-run/high-water-peg/prep-arrays-jump-game/variants/room-audit-scene-texture-v1.png",
+      "sourceSha256": "703d286135091c2ff5b6d1390a8dea8de3336522b46419e85b088d948269e48f",
+      "mnemonic": "In [2,3,1,1,4], index 1 extends reach from 2 to final index 4; the answer is true.",
+      "replacedSourceImagePath": "problems/pantry-run/greedy-grab/prep-arrays-jump-game/variants/room-visual-cue-draft.png"
+    },
+    {
+      "itemId": "prep-arrays-max-product-of-subarray",
+      "roomId": "problem-alternate-visual-cue",
+      "logicalPath": "memory-scenes/problems/arrays/max-product-of-subarray/alternate/visual-cue.webp",
+      "sourceImagePath": "problems/pantry-run/rolled-sheet/prep-arrays-max-product-of-subarray/variants/room-audit-scene-texture-v2.png",
+      "sourceSha256": "03208bf1fc90fd60bc77c774c82f4f839a44d0047a42fab43874643bfd4b4dc7",
+      "mnemonic": "For [2,-3,-2,4], the two negatives flip high and low; the full contiguous product reaches 48.",
+      "replacedSourceImagePath": "problems/pantry-run/rolled-sheet/prep-arrays-max-product-of-subarray/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-arrays-max-profit-selling-stocks",
+      "roomId": "problem-alternate-visual-cue",
+      "logicalPath": "memory-scenes/problems/arrays/max-profit-selling-stocks/alternate/visual-cue.webp",
+      "sourceImagePath": "problems/pantry-run/rolled-sheet/prep-arrays-max-profit-selling-stocks/variants/room-audit-scene-texture-v1.png",
+      "sourceSha256": "4b53b809cd3a880b997bf125ae4325f9f036246ae7b9cf1492823e2c604d8c7a",
+      "mnemonic": "Across [7,1,5,3,6,4], buying at index 1 for 1 and selling at index 4 for 6 earns best profit 5.",
+      "replacedSourceImagePath": "problems/pantry-run/rolled-sheet/prep-arrays-max-profit-selling-stocks/variants/room-visual-cue.png"
+    },
+    {
+      "itemId": "prep-arrays-max-rectangle-in-histogram",
+      "roomId": "problem-extended",
+      "logicalPath": "memory-scenes/problems/arrays/max-rectangle-in-histogram/extended.webp",
+      "sourceImagePath": "problems/pantry-run/shorter-arrival/prep-arrays-max-rectangle-in-histogram/variants/room-audit-scene-texture-v1.png",
+      "sourceSha256": "017429896c5bb8dbf381773d38ce615af42b925feb944f936afd0d6a5a6a08ce",
+      "mnemonic": "In [2,1,5,6,2,3], arriving height 2 pops 6 then 5; height 5 across width 2 gives area 10.",
+      "replacedSourceImagePath": "problems/pantry-run/taller-arrival/prep-arrays-max-rectangle-in-histogram/variants/room-extended.png"
+    },
+    {
+      "itemId": "prep-arrays-max-sum-of-subarray-size-k",
+      "roomId": "problem-extended",
+      "logicalPath": "memory-scenes/problems/arrays/max-sum-of-subarray-size-k/extended.webp",
+      "sourceImagePath": "problems/pantry-run/sliding-window/prep-arrays-max-sum-of-subarray-size-k/variants/room-audit-scene-texture-v1.png",
+      "sourceSha256": "f43f84261a1c17921a94fa34e4422624b4c76f0d2457869a087ba205ece927c4",
+      "mnemonic": "In [2,1,5,1,3,2] with k=3, the [5,1,3] window at indices 2..4 reaches best sum 9.",
+      "replacedSourceImagePath": "problems/pantry-run/sliding-window/prep-arrays-max-sum-of-subarray-size-k/variants/room-extended.png"
+    },
+    {
+      "itemId": "prep-arrays-merge-two-sorted-arrays",
+      "roomId": "problem-alternate-visual-cue-draft",
+      "logicalPath": "memory-scenes/problems/arrays/merge-two-sorted-arrays/alternate/visual-cue-draft.webp",
+      "sourceImagePath": "problems/pantry-run/two-windows/prep-arrays-merge-two-sorted-arrays/variants/room-audit-scene-texture-v1.png",
+      "sourceSha256": "b2ae02bfeb50145cd46beecd6301a88678f88054cb5a8d02d2a21acafd33e77f",
+      "mnemonic": "Fill [1,2,3,_,_,_] backward with [2,5,6] to produce [1,2,2,3,5,6].",
+      "replacedSourceImagePath": "problems/pantry-run/two-windows/prep-arrays-merge-two-sorted-arrays/variants/room-visual-cue-draft.png"
+    },
+    {
+      "itemId": "prep-arrays-move-all-zeros-to-end",
+      "roomId": "problem-extended",
+      "logicalPath": "memory-scenes/problems/arrays/move-all-zeros-to-end/extended.webp",
+      "sourceImagePath": "problems/pantry-run/long-arms/prep-arrays-move-all-zeros-to-end/variants/room-audit-scene-texture-v1.png",
+      "sourceSha256": "99032d79625a6f47d8bdb6b622d3a42a5bfcfb1c0eb8411978d2df8dcecf0007",
+      "mnemonic": "Stable writes turn [0,1,0,3,12] into [1,3,12,0,0] while keeping nonzeros in order.",
+      "replacedSourceImagePath": "problems/pantry-run/long-arms/prep-arrays-move-all-zeros-to-end/variants/room-extended.png"
+    },
+    {
+      "itemId": "prep-arrays-next-permutation",
+      "roomId": "problem-extended",
+      "logicalPath": "memory-scenes/problems/arrays/next-permutation/extended.webp",
+      "sourceImagePath": "problems/pantry-run/long-arms/prep-arrays-next-permutation/variants/room-audit-scene-texture-v1.png",
+      "sourceSha256": "04539bbaf8fef52a9432be586877cd4bff004387825fb4e3c8a5f1ed1e43a932",
+      "mnemonic": "From [1,3,5,4,2], swap the pivot to reach [1,4,5,3,2], then reverse the suffix for [1,4,2,3,5].",
+      "replacedSourceImagePath": "problems/pantry-run/long-arms/prep-arrays-next-permutation/variants/room-extended.png"
+    },
+    {
+      "itemId": "prep-arrays-remove-duplicates-in-place",
+      "roomId": "problem-alternate-visual-cue-draft",
+      "logicalPath": "memory-scenes/problems/arrays/remove-duplicates-in-place/alternate/visual-cue-draft.webp",
+      "sourceImagePath": "problems/pantry-run/long-arms/prep-arrays-remove-duplicates-in-place/variants/room-audit-scene-texture-v2.png",
+      "sourceSha256": "595cfb218dde7227fc2087bbbba97b0f46ca7b7f496be8bd368d9942a7c7d600",
+      "mnemonic": "From [1,1,2,2,3], write the last 3 into slot three; retained prefix [1,2,3] has length 3.",
+      "replacedSourceImagePath": "problems/pantry-run/long-arms/prep-arrays-remove-duplicates-in-place/variants/room-visual-cue-draft.png"
+    },
+    {
+      "itemId": "prep-arrays-reverse-array",
+      "roomId": "problem-alternate-visual-cue-retry",
+      "logicalPath": "memory-scenes/problems/arrays/reverse-array/alternate/visual-cue-retry.webp",
+      "sourceImagePath": "problems/pantry-run/long-arms/prep-arrays-reverse-array/variants/room-audit-scene-texture-v1.png",
+      "sourceSha256": "57ac7e7656d69ff4b404c3e914b20d5d22fe1a20de47ea62d9e2cda153511764",
+      "mnemonic": "Swap inward through [1,2,3,4,5] until the same array reads [5,4,3,2,1].",
+      "replacedSourceImagePath": "problems/pantry-run/long-arms/prep-arrays-reverse-array/variants/room-visual-cue-retry.png"
+    },
+    {
+      "itemId": "prep-arrays-rotate-array",
+      "roomId": "problem-alternate-visual-cue-draft",
+      "logicalPath": "memory-scenes/problems/arrays/rotate-array/alternate/visual-cue-draft.webp",
+      "sourceImagePath": "problems/pantry-run/long-arms/prep-arrays-rotate-array/variants/room-audit-scene-texture-v1.png",
+      "sourceSha256": "1ddcfe02f3329c75bc3c233f3a472758fa8fba66d9260497b48482798e5917ab",
+      "mnemonic": "Reverse [1,2,3,4,5,6,7] in three parts for k=3; the live result is [5,6,7,1,2,3,4].",
+      "replacedSourceImagePath": "problems/pantry-run/long-arms/prep-arrays-rotate-array/variants/room-visual-cue-draft.png"
+    },
+    {
+      "itemId": "prep-arrays-self-exclude-product",
+      "roomId": "problem-alternate-visual-cue-draft",
+      "logicalPath": "memory-scenes/problems/arrays/self-exclude-product/alternate/visual-cue-draft.webp",
+      "sourceImagePath": "problems/pantry-run/two-end-vessels/prep-arrays-self-exclude-product/variants/room-audit-scene-texture-v2.png",
+      "sourceSha256": "bf833126223cd5865258de245785d1648c184ac19991252e490bc752ffa219d8",
+      "mnemonic": "For [1,2,3,4], prefix and suffix passes multiply everything except self into [24,12,8,6].",
+      "replacedSourceImagePath": "problems/pantry-run/two-end-vessels/prep-arrays-self-exclude-product/variants/room-visual-cue-draft.png"
+    },
+    {
+      "itemId": "prep-arrays-task-scheduler",
+      "roomId": "problem",
+      "logicalPath": "memory-scenes/problems/arrays/task-scheduler.webp",
+      "sourceImagePath": "problems/key-cabinet/chalk-pair/prep-arrays-task-scheduler/variants/room-audit-scene-texture-v1.png",
+      "sourceSha256": "8d6f75e7522df4d424d720f486927c21346cc4d04a1c3c0072891ad99da15dc0",
+      "mnemonic": "For [A,A,A,B,B,B] and cooldown 2, tied hottest tasks force [A,B,empty,A,B,empty,A,B].",
+      "replacedSourceImagePath": "problems/key-cabinet/chalk-pair/prep-arrays-task-scheduler/room.png"
+    },
+    {
+      "itemId": "prep-arrays-trap-most-water",
+      "roomId": "problem-extended",
+      "logicalPath": "memory-scenes/problems/arrays/trap-most-water/extended.webp",
+      "sourceImagePath": "problems/pantry-run/long-arms/prep-arrays-trap-most-water/variants/room-audit-scene-texture-v2.png",
+      "sourceSha256": "65fa7d7937ad8f767f51175a40102166d179b4e1b1e6f9de5adb980dd7ba18a1",
+      "mnemonic": "In [1,8,6,2,5,4,8,3], height-8 walls at indices 1 and 6 span width 5 for area 40.",
+      "replacedSourceImagePath": "problems/pantry-run/long-arms/prep-arrays-trap-most-water/variants/room-extended.png"
+    },
+    {
+      "itemId": "prep-arrays-trap-rain-water",
+      "roomId": "problem-alternate-visual-cue-draft",
+      "logicalPath": "memory-scenes/problems/arrays/trap-rain-water/alternate/visual-cue-draft.webp",
+      "sourceImagePath": "problems/pantry-run/long-arms/prep-arrays-trap-rain-water/variants/room-audit-scene-texture-v1.png",
+      "sourceSha256": "07b8887e241cad027dbcc9bdb7a3527b228c23e71dc71d477d26a2d3ef75b952",
+      "mnemonic": "In [4,2,0,3,2,5], the lower side maximum sets waterline 4 and the four interior slots trap 9 total.",
+      "replacedSourceImagePath": "problems/pantry-run/long-arms/prep-arrays-trap-rain-water/variants/room-visual-cue-draft.png"
+    },
+    {
+      "itemId": "prep-arrays-two-sum",
+      "roomId": "problem",
+      "logicalPath": "memory-scenes/problems/arrays/two-sum.webp",
+      "sourceImagePath": "problems/key-cabinet/magnifying-glass/prep-arrays-two-sum/variants/room-audit-scene-texture-v3.png",
+      "sourceSha256": "ac0a357fd24ad3683bfe31fbf5075eba38a66b4717484b29baf716d80016fd9c",
+      "mnemonic": "For unsorted [11,2,15,7] and target 9, stored 2 at index 1 meets arriving 7 at index 3 and returns zero-based indices [1,3].",
+      "replacedSourceImagePath": "problems/key-cabinet/magnifying-glass/prep-arrays-two-sum/variants/room-destiny.png"
+    }
+  ]
+}

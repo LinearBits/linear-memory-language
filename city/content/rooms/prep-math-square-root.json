@@ -1,0 +1,77 @@
+{
+  "id": "prep-math-square-root",
+  "setting": "pantry-run",
+  "kit": "too-hot-too-cold",
+  "settingLine": "Dairy cold-store corridor: a run of five identical bowls between two sliding partitions, low ceiling.",
+  "anchor": {
+    "owner": null,
+    "beacon": "too-hot-too-cold",
+    "performer": "h",
+    "action": "Bare palm on the third of five bowls — the middle of what is open — his other hand already sliding the hot half's partition shut",
+    "face": "too cold: leaning in, brows knotted, lips pursed, palm flat on the middle bowl, weight off the rejected half"
+  },
+  "support": [],
+  "cast": [
+    "h",
+    "leo"
+  ],
+  "witness": {
+    "human": "leo",
+    "doing": "one pace in on the side wall, a bowl lid held in both hands, body and gaze down at the floor grooves",
+    "face": "caught thinking: brows up, mouth flattened, finger to chin, head tipped toward the grooves cutting themselves, weight rocked back"
+  },
+  "null_marker": null,
+  "data": "Five bowls graded frost-rimed to steaming along the run; numeral tiles 16 at the near end and 4 on the peg.",
+  "modifiers": [
+    {
+      "name": "sorting",
+      "where": "the five bowls already graded frost to steam along the run — temperature is the value, nothing to read"
+    }
+  ],
+  "props": [
+    {
+      "id": "high-water-peg",
+      "where": "the sliding peg on the wall post at the last bowl that passed — the answer kept while the search goes on"
+    }
+  ],
+  "turn": "keep the last passing midpoint",
+  "oddity": "The bowl under his palm splits the corridor as he touches it — a fresh partition cutting itself into the floor, halving the run again.",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "medium",
+    "light": "one pool of light down the narrowing run deep inside, the discarded halves dim behind their partitions",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(log x)"
+  },
+  "trap": "Count upward from one until the square passes x — the whole climb the halving skips.",
+  "probe": {
+    "room": "the narrowing dairy cold-store between two sliding partitions",
+    "who": "a tall man with his palm on the middle bowl, the other hand shutting a partition, a small boy watching (H and Leo)",
+    "impossible": "a new partition cutting itself into the floor under his palm, halving the run again",
+    "means": "lo, hi over the candidates; if mid <= x/mid keep mid as the answer and raise lo, else drop hi"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/pantry-run/too-hot-too-cold/prep-math-square-root/variants/room-extended.png",
+      "sha256": "b475bbcff7bce1ba4b7e37a7568c0dcf11f05a9223e4a5994f79e6fe676d69a0",
+      "bytes": 1538574,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/math/square-root/extended.befea436e1e1.webp",
+      "optimizedSha256": "befea436e1e192c4658b6afecf2236ac120ea181a26ae8e15cb9189a1723f7c1"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-alternate-v2",
+      "sourcePath": "art/rooms/problems/pantry-run/too-hot-too-cold/prep-math-square-root/variants/room-v2.png",
+      "sha256": "d656fb7e597c6d0b7c793f62870e0995e996a67c5f3d0b4ce8d16a8a7d540eeb",
+      "bytes": 1458619,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/math/square-root/alternate/v2.88dbee969338.webp",
+      "optimizedSha256": "88dbee969338e49ad671f76ad69e00cc3823617085a4fbd7deab554407325e08"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "prep-design-log-analyzer",
+  "setting": "workshop-bench",
+  "kit": "open-machine",
+  "settingLine": "A deep, walkable design workshop holds a first-token sorter and three level bins inside one open bench machine.",
+  "anchor": {
+    "owner": null,
+    "beacon": "open-machine",
+    "performer": "prof-quest",
+    "action": "Prof. Quest, white-haired with forehead goggles, khaki jacket, boots, and giant backpack, works fixed sorter controls at the open machine while examining the bins.",
+    "face": "Prof. Quest examines the counts in the normalized level bins."
+  },
+  "support": [],
+  "cast": [
+    "prof-quest"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "staged input: {   \"lines\": [\"INFO: started\", \"WARN: slow query\", \"ERROR: timeout\", \"INFO: retry ok\"] }; output: TOTAL=4, INFO=2, WARN=1, ERROR=1.",
+  "modifiers": [],
+  "props": [],
+  "turn": "First token routes each log slip",
+  "oddity": "The small rubbed-off ink dots suggest stripping a trailing colon from the first token; the level key is normalized before counting. The full message body never needs storage in this design.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "medium",
+    "light": "One task lamp lights the actor and changing miniature state across a deep, walkable workshop.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(total characters)"
+  },
+  "trap": "Store every raw line and re-scan the whole log each time a report is asked for.",
+  "probe": {
+    "room": "the deep design workshop with its first-token sorter and three level bins",
+    "who": "Prof. Quest, white-haired with forehead goggles, khaki jacket, boots, and giant backpack, works fixed sorter controls at the open machine while examining the bins.",
+    "impossible": "The small rubbed-off ink dots suggest stripping a trailing colon from the first token; the level key is normalized before counting. The full message body never needs storage in this design.",
+    "means": "split on the blanks, upper-case the first field, strip its colon, add one to that key's count"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-visual-cue",
+      "sourcePath": "art/rooms/problems/workshop-bench/open-machine/prep-design-log-analyzer/variants/room-grammar-v2-15-review.png",
+      "sha256": "68050c0475cb0a839d6c617282e137aa222fcc49e9734d09a3178fb05344b017",
+      "bytes": 2359335,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/design/log-analyzer/visual-cue.0e927117b8cc.webp",
+      "optimizedSha256": "0e927117b8ccc30ffbbe8bcd59a8641f9f02700c9dd61d1524382748b98fd97e"
+    }
+  ]
+}

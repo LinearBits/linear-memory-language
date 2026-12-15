@@ -1,0 +1,74 @@
+{
+  "id": "prep-strings-is-anagram",
+  "setting": "compositor-bench",
+  "kit": "buffer",
+  "settingLine": "Whitewashed compositor workroom with two seven-letter rails, a pegboard, and a green result plaque.",
+  "anchor": {
+    "owner": "buffer",
+    "beacon": null,
+    "performer": null,
+    "action": "Two tortoises compare the exact ANAGRAM and NAGARAM rails, whose letter counts cancel.",
+    "face": "First tortoise: unbothered serenity — half-lidded, tiny smile, deliberate hands, step matched to his twin."
+  },
+  "support": [
+    {
+      "owner": "buffer",
+      "beacon": null,
+      "performer": null,
+      "doing": "The second tortoise checks the NAGARAM rail beside the ANAGRAM rail.",
+      "face": "Static gag: eyes fully closed mid-blink while the hand lifts the tag perfectly level — still serene."
+    }
+  ],
+  "cast": [
+    "link"
+  ],
+  "witness": {
+    "human": "link",
+    "doing": "one pace in on the side wall, a tray of blank tags against his chest, flinching from the dissolving tag",
+    "face": "Wince: shoulders up, teeth showing, head turned to the tag dissolving in the second tortoise's hand, flinching lean-back."
+  },
+  "null_marker": null,
+  "data": "s=\"anagram\", t=\"nagaram\": both contain A three times and N, G, R, M once; every count cancels and the result is true.",
+  "modifiers": [
+    {
+      "name": "frequency counting",
+      "where": "identical tags stacked per letter hook — one hung per s tile, one lifted per t tile"
+    }
+  ],
+  "props": [
+    {
+      "id": "map-bare-tag-vs-keyed-tag",
+      "where": "COUNTER: identical tags stacked per letter hook; the pair's hang and lift are the ++ and --"
+    }
+  ],
+  "turn": "Adds and removes cancel out",
+  "oddity": "Every counter tag vanishes as matching letter counts cancel, leaving a green TRUE plaque.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "subtle",
+    "light": "flat even north light over the whitewashed room, both rails evenly lit, still air",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "Sort both strings and compare — n log n for what one counter settles in n.",
+  "probe": {
+    "room": "the whitewashed workroom with ANAGRAM and NAGARAM rails",
+    "who": "two tortoises comparing equal letter counts while Link watches",
+    "impossible": "counter tags disappearing as the matching letters cancel",
+    "means": "lengths equal first; one pass: +1 for s[i], -1 for t[i]; anagram if every count is zero"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/compositor-bench/buffer/prep-strings-is-anagram/variants/room-extended.png",
+      "sha256": "19810959f4b3d752872b0729af507711259032f246748612e8bfd9ca07f2ca4a",
+      "bytes": 2324576,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/strings/is-anagram/extended.15e551e8a10d.webp",
+      "optimizedSha256": "15e551e8a10d48785ae2d0d517809459c2d80e9639c86e5a09d31d1533c0f0b7"
+    }
+  ]
+}

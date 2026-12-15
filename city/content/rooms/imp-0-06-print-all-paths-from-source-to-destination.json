@@ -1,0 +1,80 @@
+{
+  "id": "imp-0-06-print-all-paths-from-source-to-destination",
+  "setting": "partition-maze",
+  "kit": "badger",
+  "settingLine": "Library maze of low shelving units over a graph plan, one door, a floor basket at the far gate.",
+  "anchor": {
+    "owner": "badger",
+    "beacon": null,
+    "performer": null,
+    "action": "At source 0 with pickaxe mid-swing, exploring each directed branch; three completed path strips collect at destination 5.",
+    "face": "Determination — brows down and in, lids narrowed, lower lip over a set jaw, head low, shoulders driving, headlamp on the floor."
+  },
+  "support": [
+    {
+      "owner": null,
+      "beacon": "sad-return",
+      "performer": "leo",
+      "doing": "trudging back out of an exhausted aisle along his own out-and-back prints, the cell behind him opening again",
+      "face": "Failure — brows drawn in and up at the centre, lids heavy, mouth flat, head down, shoulders dropped, palms turned out and empty, walking"
+    }
+  ],
+  "cast": [
+    "leo",
+    "bruno"
+  ],
+  "witness": {
+    "human": "bruno",
+    "doing": "one pace in beside the shelving, an armful of books against his hip, chest turned to the peeling strips",
+    "face": "Protective frown — brows down, mouth pressed tight, stance widened, weight dropped, chest turned to the strips lifting off the floor"
+  },
+  "null_marker": null,
+  "data": "Room data: directed nodes 0..5 and exactly seven arrows 0→1, 0→2, 1→3, 2→3, 2→4, 3→5, 4→5. From source 0 to destination 5 the three simple paths are [0,1,3,5], [0,2,3,5], and [0,2,4,5]; one paper strip records each.",
+  "modifiers": [
+    {
+      "name": "visited",
+      "where": "only nodes in the current DFS path stay marked; Leo's returning steps show a branch un-marked for the next path"
+    }
+  ],
+  "props": [],
+  "turn": "snapshot at the end, backtrack",
+  "oddity": "Each completed path peels itself off the trench floor as a paper strip and folds into the basket at the gate.",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "subtle",
+    "light": "Single lamp pool over the far gate, long shelf shadows reaching back toward the door.",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(V!)"
+  },
+  "trap": "Marking a cell visited once and never un-marking it — most of the paths are never printed.",
+  "probe": {
+    "room": "the library maze of low shelving with a basket at the far gate",
+    "who": "a miner badger trenching an aisle, a small boy trudging back empty-handed from another",
+    "impossible": "finished paths peeling off the floor as paper strips and folding themselves into the basket",
+    "means": "DFS pushes each node onto the path, copies the path at the destination, then pops it and un-marks on the way back"
+  },
+  "images": [
+    {
+      "role": "parent",
+      "roomId": "problem",
+      "sourcePath": "art/rooms/problems/partition-maze/badger/imp-0-06-print-all-paths-from-source-to-destination/room.png",
+      "sha256": "22749ba64685d598d38271fd4223b9ceabb9dec0ec8ab221350c4cb7a6ef50e2",
+      "bytes": 1428724,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/graphs/imp-0-06-print-all-paths-from-source-to-destination.ae3d8819ca7b.webp",
+      "optimizedSha256": "ae3d8819ca7ba0442bd48e5a4351d08e78744afa2bdd643996701941d05b3d2e"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/partition-maze/badger/imp-0-06-print-all-paths-from-source-to-destination/variants/room-extended.png",
+      "sha256": "8605b6874b74da972b5e6b85ed394349ddd2d01ed49ac43772238a43b662be0e",
+      "bytes": 1529797,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/graphs/imp-0-06-print-all-paths-from-source-to-destination/extended.5009dc2320b4.webp",
+      "optimizedSha256": "5009dc2320b44f88bdd208f25d5a7506f5621ebfa3d941bd1fa2b2f0b84144e8"
+    }
+  ]
+}

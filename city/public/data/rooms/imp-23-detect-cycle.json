@@ -1,0 +1,85 @@
+{
+  "id": "imp-23-detect-cycle",
+  "setting": "partition-maze",
+  "kit": "badger",
+  "settingLine": "Flooded brick cellar: waist-high iron panels laid over the plan, one stair door, a low vaulted ceiling.",
+  "anchor": {
+    "owner": "badger",
+    "beacon": null,
+    "performer": null,
+    "action": "Pickaxe mid-swing into the next open cell, trench behind him running into a closed loop of itself, one dead-end trench chalk-Xed aside.",
+    "face": "Determination — brows down and in, lids narrowed, lower lip out over a set jaw, head low, weight driving onto the front paw."
+  },
+  "support": [
+    {
+      "owner": null,
+      "beacon": "looping-footprints",
+      "performer": "bruno",
+      "doing": "stopped mid-stride on a closed ring of his own prints, his fresh boot landing inside an older print",
+      "face": "Been here before — brows up, mouth slightly open, head down at the old print under his boot, weight caught back."
+    }
+  ],
+  "cast": [
+    "bruno",
+    "leo"
+  ],
+  "witness": {
+    "human": "leo",
+    "doing": "a pace inside on the side wall, a lantern hooked over his arm",
+    "face": "Caught thinking — brows up, mouth flattened, finger to chin, head and shoulders tipped toward the tightening ring, weight rocked back."
+  },
+  "null_marker": null,
+  "data": "staged five-node directed graph has edges 0→1, 1→2, 2→0, 2→3, 3→4. The 0→1→2→0 loop makes cycle=true; the 2→3→4 tail has no return edge.",
+  "modifiers": [
+    {
+      "name": "visited",
+      "where": "Badger's trench and the darkened panels behind him; the cell he is still inside wears its chip standing on edge"
+    }
+  ],
+  "props": [
+    {
+      "id": "checker-chip-state",
+      "where": "the numbered floor chips patterned like the plan, one standing on edge for a cell still being visited"
+    }
+  ],
+  "turn": "A gray node closes the loop.",
+  "oddity": "Bruno's fresh print lands inside an older one and the whole ring of prints pulls tight like a drawstring around Badger's trench.",
+  "tone": {
+    "register": "comic chaos",
+    "intensity": "theatrical",
+    "light": "Cold light from the stair door raking low across the water-sheened floor; short hard shadows off the iron panels.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(V+E)"
+  },
+  "trap": "Call every visited node a cycle, even when it is fully finished and no longer on the DFS stack.",
+  "probe": {
+    "room": "a flooded brick cellar mazed with waist-high iron panels",
+    "who": "a miner badger trenching ahead while a big bearded man stands stopped on a ring of prints",
+    "impossible": "the ring of footprints pulling tight like a drawstring around the trench",
+    "means": "for this directed graph, DFS detects a cycle when an edge returns to a node still on the recursion stack, as 2→0 does."
+  },
+  "images": [
+    {
+      "role": "parent",
+      "roomId": "problem",
+      "sourcePath": "art/rooms/problems/partition-maze/badger/imp-23-detect-cycle/room.png",
+      "sha256": "53794de4a5a7c8d6ed67360dbd964b27a8b5805ffc1169eb4b124078f2fdd30e",
+      "bytes": 1606588,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/graphs/imp-23-detect-cycle.5711304182d0.webp",
+      "optimizedSha256": "5711304182d06c40dd8d702b4a126a9198b04003d3d91773557387802e381986"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/partition-maze/badger/imp-23-detect-cycle/variants/room-extended.png",
+      "sha256": "e89f49656e3a29947a3d079973e701980a3b0726ae65a7b3676c9c92e51a5602",
+      "bytes": 1557606,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/graphs/imp-23-detect-cycle/extended.95e69d911024.webp",
+      "optimizedSha256": "95e69d911024bf6fde3c20085dd081fec4896793a31217d86c4ec0f276954af8"
+    }
+  ]
+}

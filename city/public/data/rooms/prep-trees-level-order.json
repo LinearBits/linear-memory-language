@@ -1,0 +1,65 @@
+{
+  "id": "prep-trees-level-order",
+  "setting": "stairwell-landing",
+  "kit": "gigabyte",
+  "settingLine": "Whitewashed stairwell with a five-node tree board, three glowing level rings, and BFS result rows.",
+  "anchor": {
+    "owner": "gigabyte",
+    "beacon": null,
+    "performer": null,
+    "action": "Gigabyte sends rings across levels 0,1,2 while the result board records [3], [9,20], [15,7].",
+    "face": "Hunger-joy — mouth wide open in a grin, eyes crescent, belly forward, claws spread at the landing, rings spreading."
+  },
+  "support": [
+    {
+      "owner": null,
+      "beacon": null,
+      "performer": "bruno",
+      "doing": "Standing full height on the landing below, boot on its first step, palm flat on that landing's rail, a flight above his head and one below his feet",
+      "face": "Measuring stillness — full height, chin lifted, palm flat on the rail, gaze running up the well, weight even."
+    }
+  ],
+  "cast": [
+    "bruno",
+    "tya"
+  ],
+  "witness": {
+    "human": "tya",
+    "doing": "One pace inside on the side wall at the plate's near edge, a loose numeral tile held in both hands",
+    "face": "Shock — O-mouth, round eyes, whole body twisted toward the brass hoop clamped round the landing."
+  },
+  "null_marker": null,
+  "data": "Tree [3,9,20,null,null,15,7]; level-order result [[3],[9,20],[15,7]].",
+  "modifiers": [],
+  "props": [],
+  "turn": "one whole level per snapshot",
+  "oddity": "The ring Gigabyte just raised has hardened into a brass hoop around exactly this landing's nodes and will not widen until the last leaves.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "medium",
+    "light": "Warm even wash from the doorway behind the viewer, spilling down the well, dust hanging still in the air.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "Drain the queue in one flat pass — without capturing the level size first, the rows fuse into a single list.",
+  "probe": {
+    "room": "stairwell with root 3, children 9 and 20, and 20 children 15 and 7",
+    "who": "a teal lizard just landed, one ripple ring lifting a whole row of treads",
+    "impossible": "each glowing ring covering precisely one full tree level",
+    "means": "queue the root; each round take exactly the current level's count of nodes, then push their children"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/stairwell-landing/gigabyte/prep-trees-level-order/variants/room-extended.png",
+      "sha256": "3740cbddbb9813ab18af18d7baec8855675a62fdcaead8d7d4d60736951e8055",
+      "bytes": 2706154,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/trees/prep-trees-level-order/extended.d73e35c741eb.webp",
+      "optimizedSha256": "d73e35c741eb32a98e70eb28f39fc246fef607e32c778ce02881f54c955962c2"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+.mroom-structure-reference {
+  /* Embedded, it is a caption plate over the room art: one fixed dark palette in
+     every theme, like the art beneath it. */
+  --mroom-ref-plate-edge: rgba(227, 193, 131, 0.8);
+  --mroom-ref-plate-ground: rgba(39, 29, 20, 0.94);
+  --mroom-ref-plate-ink: #fff2d7;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: 0.45rem;
+  padding: 0.38rem 0.52rem;
+  border: 1px solid var(--mroom-edge);
+  border-radius: 0.65rem;
+  background: var(--mroom-plate-ground);
+  color: var(--mroom-ink-2);
+  font-size: 0.68rem;
+}
+
+.mroom-structure-reference > span {
+  grid-column: 1 / -1;
+  font-weight: 700;
+}
+
+.mroom-structure-reference figure {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+  text-transform: capitalize;
+}
+
+.mroom-structure-reference img {
+  width: 100%;
+  aspect-ratio: 1376 / 768;
+  border-radius: 0.28rem;
+  object-fit: contain;
+}
+
+.mroom-structure-reference[data-compact='true'] {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
+}
+
+.mroom-structure-reference[data-embedded='true'] {
+  position: absolute;
+  z-index: 3;
+  right: 2%;
+  bottom: 2%;
+  width: clamp(9rem, 26%, 15rem);
+  grid-template-columns: repeat(auto-fit, minmax(3rem, 1fr));
+  gap: 0.2rem;
+  padding: 0.3rem;
+  border-color: var(--mroom-ref-plate-edge);
+  background: var(--mroom-ref-plate-ground);
+  color: var(--mroom-ref-plate-ink);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.42);
+  pointer-events: none;
+}
+
+.mroom-structure-reference[data-embedded='true'] > span {
+  font-size: 0.6rem;
+}
+
+.mroom-structure-reference[data-embedded='true'] figure {
+  gap: 0.1rem;
+}
+
+.mroom-structure-reference[data-embedded='true'] img {
+  width: 100%;
+  height: auto;
+  max-height: 3.5rem;
+  aspect-ratio: 1376 / 768;
+  object-fit: contain;
+}
+
+.mroom-structure-reference[data-embedded='true'] figcaption {
+  font-size: 0.55rem;
+  line-height: 1.1;
+}

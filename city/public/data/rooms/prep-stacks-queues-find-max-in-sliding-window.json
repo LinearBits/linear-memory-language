@@ -1,0 +1,54 @@
+{
+  "id": "prep-stacks-queues-find-max-in-sliding-window",
+  "setting": "pantry-run",
+  "kit": "taller-arrival",
+  "settingLine": "Pantry window room with a six-tile input shelf and four separate three-tile trays.",
+  "anchor": {
+    "owner": null,
+    "beacon": "taller-arrival",
+    "performer": null,
+    "action": "The four window trays each identify their own largest value.",
+    "face": "Focused on the active worked-example state, with hands and gaze directed toward the next verified step."
+  },
+  "support": [],
+  "cast": [
+    "h",
+    "link",
+    "bruno"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "Input indices 0..5 hold 1,3,-1,-3,5,3; the four windows [1,3,-1], [3,-1,-3], [-1,-3,5], [-3,5,3] have maxima 3,3,5,5.",
+  "modifiers": [],
+  "props": [],
+  "turn": "shorter before taller never wins",
+  "oddity": "Overlapping source ranges become four separate trays so no block belongs to an incorrect window.",
+  "tone": {
+    "register": "comic chaos",
+    "intensity": "theatrical",
+    "light": "Warm room light with the input, active state, and output legible at thumbnail scale.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "rescan all k values for every window — the k-times-n double loop.",
+  "probe": {
+    "room": "Pantry window room with a six-tile input shelf and four separate three-tile trays.",
+    "who": "The four window trays each identify their own largest value.",
+    "impossible": "Overlapping source ranges become four separate trays so no block belongs to an incorrect window.",
+    "means": "maintain decreasing candidates while the size-three window moves, yielding [3,3,5,5]"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/pantry-run/taller-arrival/prep-stacks-queues-find-max-in-sliding-window/variants/room-extended.png",
+      "sha256": "b995ac8c725670e9040a5bc008abef2e687892cb6f2bae8fe9472a86e3c8b102",
+      "bytes": 2728196,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/stacks-queues/find-max-in-sliding-window/extended.7b42b3caf2b3.webp",
+      "optimizedSha256": "7b42b3caf2b32439c2bfa352edb8a00f25f8d4b50760c906311de46a5b62619d"
+    }
+  ]
+}

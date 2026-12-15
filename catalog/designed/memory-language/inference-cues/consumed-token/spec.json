@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "path": "web/content/big-o-city-release/grammar.md",
+    "version": "v2.19",
+    "sha256": "98d050be090ad0cb430671aa100a657a7425636f47c3bfc2deeb3dc5fbd300d2"
+  },
+  "id": "consumed-token",
+  "name": "Consumed token",
+  "meaning": "a permission that becomes unusable after one successful redemption",
+  "observation": "Ness holds the two matching torn halves of a stiff wooden admission tab at a whole-tab-shaped entrance slot. The delivered clay prize already rests in the outlet below; neither separate half spans the slot's two widely spaced contact catches.",
+  "inference": "the completed redemption consumed the tab's usable whole form; its remnants cannot authorize another redemption.",
+  "hops": 2,
+  "code": "Accept a token only while it is unspent, then consume it as part of successful redemption; later attempts with that token fail the unspent check. Use the reference's atomic mechanism when concurrent redemption is possible.",
+  "when": "The reference implements a one-use capability, redemption code, nonce or permission whose spent state is checked on every attempt. Authoring limits: Show completed redemption, matching spent remnants and the unmet whole-token requirement. An ordinary reusable key or merely broken object is insufficient. This depicts the one-use contract, not the atomic mechanism, authentication strength, expiry or resistance to copied physical credentials. The tab is no hash-map numbered tag or booking-board brass key.",
+  "guard": "Show a completed redemption, matching spent halves and a whole-token slot neither half can satisfy; an ordinary reusable key is insufficient.",
+  "budget": "One existing human; the two token halves and delivered result form one relationship DATA group. The whole-tab slot and outlet belong to existing setting furniture or cost one mechanism element.",
+  "prompt": "handcrafted 1:12 miniature diorama stop-motion still, 4:3, deep focus, warm human-scale workshop, one soft light. Canonical Ness, long dark curls, black jacket, gold lapel badge, holds two visibly matching jagged halves of ONE thick plain wooden tab, one half in each hand. In front of her, a whole-tab-shaped admission slot has two broad catches at opposite ends; neither separated half can bridge them. One completed clay prize already rests in the outlet below, showing the tab was redeemed. Ness's brows lift, mouth stays flat and closed, shoulders sink and gaze follows the useless halves toward the too-wide slot. Show the break and required whole shape large. No printed ticket, numbers, keys, arrows, coins, extra people or text.",
+  "question": "Why can these pieces no longer authorize another prize?",
+  "hint": "Match the torn edges, then compare either piece with the whole shape required by the slot.",
+  "nearMiss": "A reusable permission that stays valid after use",
+  "nearMissRequires": "an intact credential still satisfying the acceptance condition after redemption; these spent halves no longer meet it",
+  "family": "inference",
+  "path": "memory-language/inference-cues/consumed-token",
+  "spec": "memory-language/inference-cues/consumed-token/spec.json",
+  "promptPath": "memory-language/inference-cues/consumed-token/prompt.md",
+  "sheet": "memory-language/inference-cues/consumed-token/sheet.png",
+  "artKey": "inference/consumed-token",
+  "characterReferences": [
+    "memory-language/characters/ness/sheet.png"
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "id": "prep-strings-is-isomorphic",
+  "setting": "compositor-bench",
+  "kit": "buffer",
+  "settingLine": "Narrow galley compositor's bench: two parallel three-tile rails under hanging lamps, a tag-and-pouch pegboard nested on the end wall.",
+  "anchor": {
+    "owner": "buffer",
+    "beacon": null,
+    "performer": null,
+    "action": "Two tortoises compare the E G G and A D D rails against consistent mapping cards on the pegboard.",
+    "face": "First tortoise: static gag — eyes fully closed mid-blink while the hand holds the tethered o tile perfectly level, still serene."
+  },
+  "support": [
+    {
+      "owner": "buffer",
+      "beacon": null,
+      "performer": null,
+      "doing": "The second tortoise presents the A D D rail and its reverse mapping cards.",
+      "face": "Unbothered serenity: half-lidded, tiny smile, deliberate hands."
+    }
+  ],
+  "cast": [
+    "bruno"
+  ],
+  "witness": {
+    "human": "bruno",
+    "doing": "mid-depth beside the pegboard, a coil of spare cord over his shoulder, chest turned to the taut cord",
+    "face": "Protective frown: brows down, mouth pressed tight, stance widened, weight dropped, chest turned to the taut cord."
+  },
+  "null_marker": null,
+  "data": "s=\"egg\", t=\"add\": e→a and g→d; reverse a→e and d→g. Every position respects both maps, so the result is true.",
+  "modifiers": [],
+  "props": [
+    {
+      "id": "map-bare-tag-vs-keyed-tag",
+      "where": "MAP: each hook's tag with a pouch holding its partner tile, hung in both directions — m1 and m2"
+    }
+  ],
+  "turn": "Each letter keeps one partner",
+  "oddity": "Mapping beams connect the two word rails to the consistent two-way cards, with no conflict.",
+  "tone": {
+    "register": "comic chaos",
+    "intensity": "theatrical",
+    "light": "hard swinging lamp-pools, the cord's shadow slicing across both rails, the galley ends dark",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "Map only s to t and forget the reverse — badc versus baba slips through until the second map exists.",
+  "probe": {
+    "room": "the narrow galley bench with two rails and a pouch pegboard at the end",
+    "who": "two tortoises comparing EGG and ADD while Bruno watches the mapping board",
+    "impossible": "mapping beams holding steady across both directions without contradiction",
+    "means": "two maps, s to t and t to s; at each position both must agree or be unset; any conflict returns false"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/compositor-bench/buffer/prep-strings-is-isomorphic/variants/room-extended.png",
+      "sha256": "d6c9c4818b6dd561f55bb59ce9ee2ffbe4bd946578a94d8ab1978166afd2390e",
+      "bytes": 2413260,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/strings/is-isomorphic/extended.83ddffc49e51.webp",
+      "optimizedSha256": "83ddffc49e5108589c5e4321275b8eb7efff9f0d2dd27ae45b983a1a1ce96a12"
+    }
+  ]
+}

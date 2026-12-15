@@ -1,0 +1,59 @@
+{
+  "$schema": "../signature.schema.json",
+  "schemaVersion": 1,
+  "patternId": "pattern-linked-list-reversal",
+  "displayName": "Reverse a Linked List",
+  "scope": "course",
+  "source": {
+    "collection": "pattern-memory-scenes",
+    "memorySceneId": "reverse-linked-list",
+    "palace": "algorithms-house",
+    "semanticCue": "each saved next link lets the chain reverse safely"
+  },
+  "sceneAssetIds": [
+    "re-link",
+    "carabiner-saved-next"
+  ],
+  "signature": {
+    "tempo": {
+      "bpm": 100,
+      "unit": "quarter"
+    },
+    "meter": "4/4",
+    "bars": 4,
+    "tonality": {
+      "tonic": "D",
+      "mode": "harmonic minor"
+    },
+    "motif": {
+      "notation": "scale-degree",
+      "degrees": ["1", "2", "3", "5", "5", "3", "2", "1"],
+      "durations": ["e", "s", "s", "q", "e", "s", "s", "q"]
+    },
+    "leadTimbre": "nylon guitar and dry reverse-pluck accent",
+    "arrangement": "Bar 1 states the hook, bar 2 repeats it, bar 3 applies the semantic variation, and bar 4 resolves to the tonic for a seamless return to bar 1; keep the melody foregrounded with no more than four sparse layers.",
+    "semanticMapping": "second half is an exact retrograde so the links audibly turn back"
+  },
+  "generation": {
+    "promptFile": "prompt.md",
+    "negativePrompt": "No vocals, speech, lyrics, named artists, song or franchise imitation, recognizable existing melody, copyrighted samples, harsh retro-game beeps, alarms, trailer drums, cinematic risers, sudden impacts, dense ambience, long reverb, tempo drift, key change, fade-in, fade-out, silence pad, or audible loop seam."
+  },
+  "render": {
+    "seamlessLoop": true,
+    "sampleRateHz": 48000,
+    "bitDepth": 24,
+    "integratedLufs": -18,
+    "truePeakDbtp": -1,
+    "formats": ["wav", "ogg", "mp3"],
+    "reservedFiles": {
+      "motifMidi": "motif.mid",
+      "master": "loop-master.wav",
+      "web": "loop.ogg",
+      "fallback": "loop.mp3"
+    }
+  },
+  "bindings": {
+    "problemIds": []
+  },
+  "status": "designed"
+}

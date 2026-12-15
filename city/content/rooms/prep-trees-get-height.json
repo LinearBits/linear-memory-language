@@ -1,0 +1,56 @@
+{
+  "id": "prep-trees-get-height",
+  "setting": "stairwell-landing",
+  "kit": "badger",
+  "settingLine": "Split stairwell with a measuring post and a three-level five-node binary tree board.",
+  "anchor": {
+    "owner": "badger",
+    "beacon": null,
+    "performer": null,
+    "action": "Badger compares branch depths and marks the third level as the longest root-to-leaf path.",
+    "face": "Determination: brows down and in, lids narrowed, lower lip pushed over a set jaw, head low, shoulders driving, pickaxe mid-swing."
+  },
+  "support": [],
+  "cast": [
+    "h"
+  ],
+  "witness": {
+    "human": "h",
+    "doing": "full height on the middle landing, palm flat on its rail, one flight above his head and one below his boots",
+    "face": "Measured double-take: brows up, mouth closed, head and chest turned to the growing post, chin lifted, one hand paused on the rail."
+  },
+  "null_marker": null,
+  "data": "Tree [3,9,20,null,null,15,7]; height is 3 nodes/levels.",
+  "modifiers": [],
+  "props": [],
+  "turn": "One more than the taller",
+  "oddity": "The taller basket's pebbles pour themselves into the measuring post, which grows a fresh notch above Badger's head as he lifts it.",
+  "tone": {
+    "register": "hushed wonder",
+    "intensity": "theatrical",
+    "light": "cool dimness; the notched post's own soft glow is the room's only source, the flights below fading to black",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": null,
+  "probe": {
+    "room": "stairwell with root 3, children 9 and 20, leaves 15 and 7 under 20",
+    "who": "a miner badger climbing out of the deeper flight, a tall man measuring the well beside him",
+    "impossible": "the measurement post rising to exactly three levels",
+    "means": "recurse both children, take the larger returned height and add one; an empty flight returns zero"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/stairwell-landing/badger/prep-trees-get-height/variants/room-extended.png",
+      "sha256": "89fd33c6170bc4066d49a4851e5f32f4ed4c27ed4098f0141d33ac007c5f33d2",
+      "bytes": 2396058,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/trees/prep-trees-get-height/extended.b76100d496e0.webp",
+      "optimizedSha256": "b76100d496e074da1b749142fcf2a57a2aff75ea3f12594cdf68b78f26e4b448"
+    }
+  ]
+}

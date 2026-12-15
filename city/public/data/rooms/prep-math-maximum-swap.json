@@ -1,0 +1,57 @@
+{
+  "id": "prep-math-maximum-swap",
+  "setting": "pantry-run",
+  "kit": "greedy-grab",
+  "settingLine": "A digit workshop has two four-tile rows and one single-swap board.",
+  "anchor": {
+    "owner": null,
+    "beacon": "greedy-grab",
+    "performer": "dex",
+    "action": "A child points from top-row 2736 to bottom-row 7236 across one arrow joining 2 and 7.",
+    "face": "Decisive grab: brows high, eyes on the tile in hand, open grin, chest out, weight forward, gap left in the run."
+  },
+  "support": [],
+  "cast": [
+    "dex",
+    "prof-quest"
+  ],
+  "witness": {
+    "human": "prof-quest",
+    "doing": "one pace in on the side wall, backpack on, both hands half-raised toward the front locker",
+    "face": "Flustered scramble: brows up, lids wide, mouth open, knees bent, arms juggling, goggles turned to the digit printing itself into the front locker"
+  },
+  "null_marker": null,
+  "data": "Input 2736, swap 2↔7, output 7236; top tiles 2,7,3,6 and bottom tiles 7,2,3,6.",
+  "modifiers": [],
+  "props": [],
+  "turn": "Swap the last-largest digit forward.",
+  "oddity": "The seven he lifted has already printed itself into the front locker, and the two under his arm is fading out of everywhere it stood.",
+  "tone": {
+    "register": "comic chaos",
+    "intensity": "theatrical",
+    "light": "Hard raking wash from beside the doorway, a stack of empty trays toppling behind him, dust kicked up.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(log n)"
+  },
+  "trap": "Swapping in the first larger digit you meet instead of the last place that digit occurs — the later copy buys the bigger number.",
+  "probe": {
+    "room": "the digit workshop with two four-tile rows",
+    "who": "a wizard boy with a digit tile closed in one hand, another tucked under his arm",
+    "impossible": "the leading 2 and later 7 trading positions while 3 and 6 remain fixed",
+    "means": "record each digit's last position, then swap the earliest digit for the largest bigger digit that occurs later"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/pantry-run/greedy-grab/prep-math-maximum-swap/variants/room-extended.png",
+      "sha256": "e2a68bf01df75bcc6182752eb36fc7ccf7e23fde3772d0766cc2eb5c5d1b274c",
+      "bytes": 2827733,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/math/maximum-swap/extended.01ab2b68213e.webp",
+      "optimizedSha256": "01ab2b68213e1b5a14412393599e63014c232268c6d94407139d5c7c964809b0"
+    }
+  ]
+}

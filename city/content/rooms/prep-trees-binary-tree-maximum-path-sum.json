@@ -1,0 +1,65 @@
+{
+  "id": "prep-trees-binary-tree-maximum-path-sum",
+  "setting": "stairwell-landing",
+  "kit": "badger",
+  "settingLine": "Basalt stairwell with a five-node tree board and glowing best-path calculation.",
+  "anchor": {
+    "owner": "badger",
+    "beacon": null,
+    "performer": null,
+    "action": "Badger identifies the 15→20→7 path inside the right subtree and records its sum 42.",
+    "face": "Determination — brows down and in, lids narrowed, lower lip over a set jaw, head low, weight on the front paw."
+  },
+  "support": [
+    {
+      "owner": null,
+      "beacon": null,
+      "performer": "ness",
+      "doing": "the depth-scale body one landing down — full height, boot on the first step, palm on the rail, a flight above her head and one below her feet",
+      "face": "Measuring stillness — chin lifted, gaze running up the well, palm flat on the rail, mouth closed, feet square"
+    }
+  ],
+  "cast": [
+    "ness",
+    "dex"
+  ],
+  "witness": {
+    "human": "dex",
+    "doing": "mid-depth beside the niche tiles on the near side wall, coat sleeves pushed back",
+    "face": "Eureka wonder — eyes and mouth round, arms lifted, hands open, chin up, body turned to the rising ropes"
+  },
+  "null_marker": null,
+  "data": "Tree [-10,9,20,null,null,15,7]; maximum path uses 15+20+7=42.",
+  "modifiers": [],
+  "props": [],
+  "turn": "Return one side, count both.",
+  "oddity": "Two glowing ropes rise from the flights below, cross inside the landing's niche, and only the longer one climbs past the rail alone.",
+  "tone": {
+    "register": "hushed wonder",
+    "intensity": "theatrical",
+    "light": "cool dimness; the crossing ropes' own glow deep in the well is the room's single primary source",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "Compute a path sum separately from every node — the post-order return already carries each subtree's best gain up once.",
+  "probe": {
+    "room": "stairwell with tree -10 / 9,20 / 15,7",
+    "who": "a miner badger climbing out of a trenched flight, pickaxe into the landing floor",
+    "impossible": "only the 15→20→7 path illuminating while the maximum changes to 42",
+    "means": "post-order: take each child's gain, floor it at zero, score node plus both, return node plus the better one"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/stairwell-landing/badger/prep-trees-binary-tree-maximum-path-sum/variants/room-extended.png",
+      "sha256": "c840d0ecf63041b88843a4e3fd96a0db35641310cd4f7c1d70d593a23198f2fe",
+      "bytes": 2711190,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/trees/prep-trees-binary-tree-maximum-path-sum/extended.74bec5d2a6ac.webp",
+      "optimizedSha256": "74bec5d2a6ac76f5fd685da7d161a297f00c35e99fdcf572f64601a19503986d"
+    }
+  ]
+}

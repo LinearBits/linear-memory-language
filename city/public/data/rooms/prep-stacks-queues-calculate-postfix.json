@@ -1,0 +1,52 @@
+{
+  "id": "prep-stacks-queues-calculate-postfix",
+  "setting": "plate-tower",
+  "kit": "magnifying-glass",
+  "settingLine": "Plate Tower postfix workbench with a five-token conveyor and two calculation stations.",
+  "anchor": {
+    "owner": null,
+    "beacon": "magnifying-glass",
+    "performer": null,
+    "action": "Five tokens feed the first addition and second multiplication stations in order.",
+    "face": "Focused on the active worked-example state, with hands and gaze directed toward the next verified step."
+  },
+  "support": [],
+  "cast": [
+    "prof-quest"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "The tokens 2,1,+,3,* evaluate as 2+1=3, then 3*3=9.",
+  "modifiers": [],
+  "props": [],
+  "turn": "operator folds top two into one",
+  "oddity": "The intermediate 3 is reused with the later 3 to produce 9.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "medium",
+    "light": "Warm room light with the input, active state, and output legible at thumbnail scale.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": null,
+  "probe": {
+    "room": "Plate Tower postfix workbench with a five-token conveyor and two calculation stations.",
+    "who": "Five tokens feed the first addition and second multiplication stations in order.",
+    "impossible": "The intermediate 3 is reused with the later 3 to produce 9.",
+    "means": "push operands; each operator pops two values and pushes its result, leaving 9"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/plate-tower/magnifying-glass/prep-stacks-queues-calculate-postfix/variants/room-extended.png",
+      "sha256": "5c8c1508e37fd79372a50b44ce06c8984f4d144ce56a3830218b84bfa88f3a7a",
+      "bytes": 2770073,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/stacks-queues/calculate-postfix/extended.c344f42f1737.webp",
+      "optimizedSha256": "c344f42f1737160682adfe778e1d37ca90f8253d7ee721ddbee72a5a25c75303"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "id": "prep-strings-group-anagrams",
+  "setting": "key-cabinet",
+  "kit": "magnifying-glass",
+  "settingLine": "Vaulted entry hall: three output bins sit before the pouch pegboard and a flat type case.",
+  "anchor": {
+    "owner": null,
+    "beacon": "magnifying-glass",
+    "performer": "leo",
+    "action": "Leo inspects the three anagram bins: EAT/TEA/ATE, TAN/NAT, and BAT alone.",
+    "face": "Detail fascination: leaning in, lens an inch from the pouch, head craned over it, lids wide, mouth slightly open, weight on the toes."
+  },
+  "support": [
+    {
+      "owner": "buffer",
+      "beacon": null,
+      "performer": null,
+      "doing": "Buffer rests beside the completed BAT bin after sorting all six word cards.",
+      "face": "Unbothered serenity: half-lidded, tiny smile, deliberate hands."
+    }
+  ],
+  "cast": [
+    "leo",
+    "dex"
+  ],
+  "witness": {
+    "human": "dex",
+    "doing": "mid-depth beside the three bins, looking at TAN and NAT joining each other",
+    "face": "Sheepish oops: shoulders to ears, half-smile, eyes down at the tangle of shared tiles under the lens."
+  },
+  "null_marker": null,
+  "data": "Six input words EAT, TEA, TAN, ATE, NAT, BAT sort into exactly three groups: [EAT,TEA,ATE], [TAN,NAT], and [BAT].",
+  "modifiers": [
+    {
+      "name": "frequency counting",
+      "where": "the piles in the type case — each word's 26 counts"
+    }
+  ],
+  "props": [
+    {
+      "id": "map-bare-tag-vs-keyed-tag",
+      "where": "MAP: a tag stamped with the type case's filled-compartment pattern, a pouch beneath holding the group's word strips"
+    },
+    {
+      "id": "string-type-case",
+      "where": "flat type case on the side table: the 26 counts that become each word's key"
+    }
+  ],
+  "turn": "Same letter counts, same hook",
+  "oddity": "Word cards slide themselves into three bins according to their shared letter-count signature.",
+  "tone": {
+    "register": "hushed wonder",
+    "intensity": "theatrical",
+    "light": "cool dimness, the lens-lit tag and pouch the room's one glowing focus, the vault lost in shadow",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(n·k)"
+  },
+  "trap": "Compare every pair of words for anagram-hood — quadratic pairs instead of one key per word.",
+  "probe": {
+    "room": "the vaulted hall with three anagram bins before a pouch pegboard",
+    "who": "Leo checking the first bin with a lens, Dex watching the TAN/NAT pair, and Buffer beside BAT",
+    "impossible": "six word cards sorting themselves by the same 26-letter count signature",
+    "means": "count each word's letters into 26 slots; that count is the key; append the word to its key's list"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/key-cabinet/magnifying-glass/prep-strings-group-anagrams/variants/room-extended.png",
+      "sha256": "5317370d9a9a3a310355f4c190a807d3ebb38fd566807f24f3b1778f74d522f8",
+      "bytes": 2426603,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/strings/group-anagrams/extended.28886fae11e1.webp",
+      "optimizedSha256": "28886fae11e14e43e90bc97e9a503ad8e65e8991be632080e48915114ca1ad46"
+    }
+  ]
+}

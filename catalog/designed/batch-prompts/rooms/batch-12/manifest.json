@@ -1,0 +1,854 @@
+{
+  "batch": 12,
+  "images": 20,
+  "jobs": [
+    {
+      "setting": "trophy-shelf",
+      "kit": "shelf-rank",
+      "roomId": "imp-19-maximum-score-of-a-node-sequence",
+      "outputName": "trophy-shelf__shelf-rank__imp-19-maximum-score-of-a-node-sequence.png",
+      "destination": "problems/trophy-shelf/shelf-rank/imp-19-maximum-score-of-a-node-sequence/room.png",
+      "sourcePrompt": "problems/trophy-shelf/shelf-rank/imp-19-maximum-score-of-a-node-sequence/prompt.md",
+      "references": [
+        {
+          "id": "trophy-shelf",
+          "category": "settings"
+        },
+        {
+          "id": "shelf-rank",
+          "category": "beacons"
+        },
+        {
+          "id": "link",
+          "category": "characters"
+        },
+        {
+          "id": "tya",
+          "category": "characters"
+        },
+        {
+          "id": "lashed-pair",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "trophy-shelf",
+      "kit": "shelf-rank",
+      "roomId": "imp-5-swim-in-rising-water",
+      "outputName": "trophy-shelf__shelf-rank__imp-5-swim-in-rising-water.png",
+      "destination": "problems/trophy-shelf/shelf-rank/imp-5-swim-in-rising-water/room.png",
+      "sourcePrompt": "problems/trophy-shelf/shelf-rank/imp-5-swim-in-rising-water/prompt.md",
+      "references": [
+        {
+          "id": "trophy-shelf",
+          "category": "settings"
+        },
+        {
+          "id": "shelf-rank",
+          "category": "beacons"
+        },
+        {
+          "id": "ness",
+          "category": "characters"
+        },
+        {
+          "id": "ben",
+          "category": "characters"
+        },
+        {
+          "id": "lashed-pair",
+          "category": "props"
+        },
+        {
+          "id": "checker-chip-state",
+          "category": "props"
+        },
+        {
+          "id": "high-water-peg",
+          "category": "props"
+        },
+        {
+          "id": "skirting-bounds",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "trophy-shelf",
+      "kit": "shelf-rank",
+      "roomId": "prep-streams-io-find-kth-largest-in-stream",
+      "outputName": "trophy-shelf__shelf-rank__prep-streams-io-find-kth-largest-in-stream.png",
+      "destination": "problems/trophy-shelf/shelf-rank/prep-streams-io-find-kth-largest-in-stream/room.png",
+      "sourcePrompt": "problems/trophy-shelf/shelf-rank/prep-streams-io-find-kth-largest-in-stream/prompt.md",
+      "references": [
+        {
+          "id": "trophy-shelf",
+          "category": "settings"
+        },
+        {
+          "id": "shelf-rank",
+          "category": "beacons"
+        },
+        {
+          "id": "dex",
+          "category": "characters"
+        },
+        {
+          "id": "h",
+          "category": "characters"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "trophy-shelf",
+      "kit": "shelf-rank",
+      "roomId": "prep-streams-io-find-median-in-stream",
+      "outputName": "trophy-shelf__shelf-rank__prep-streams-io-find-median-in-stream.png",
+      "destination": "problems/trophy-shelf/shelf-rank/prep-streams-io-find-median-in-stream/room.png",
+      "sourcePrompt": "problems/trophy-shelf/shelf-rank/prep-streams-io-find-median-in-stream/prompt.md",
+      "references": [
+        {
+          "id": "trophy-shelf",
+          "category": "settings"
+        },
+        {
+          "id": "shelf-rank",
+          "category": "beacons"
+        },
+        {
+          "id": "bruno",
+          "category": "characters"
+        },
+        {
+          "id": "leo",
+          "category": "characters"
+        },
+        {
+          "id": "two-mirrored-shelves-median",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "trophy-shelf",
+      "kit": "shelf-rank",
+      "roomId": "prep-streams-io-merge-k-sorted-streams-in-one",
+      "outputName": "trophy-shelf__shelf-rank__prep-streams-io-merge-k-sorted-streams-in-one.png",
+      "destination": "problems/trophy-shelf/shelf-rank/prep-streams-io-merge-k-sorted-streams-in-one/room.png",
+      "sourcePrompt": "problems/trophy-shelf/shelf-rank/prep-streams-io-merge-k-sorted-streams-in-one/prompt.md",
+      "references": [
+        {
+          "id": "trophy-shelf",
+          "category": "settings"
+        },
+        {
+          "id": "shelf-rank",
+          "category": "beacons"
+        },
+        {
+          "id": "link",
+          "category": "characters"
+        },
+        {
+          "id": "tya",
+          "category": "characters"
+        },
+        {
+          "id": "lashed-pair",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "compositor-bench",
+      "kit": "big-head",
+      "roomId": "imp-57-check-if-an-original-string-exists-given-two-enc",
+      "outputName": "compositor-bench__big-head__imp-57-check-if-an-original-string-exists-given-two-enc.png",
+      "destination": "problems/compositor-bench/big-head/imp-57-check-if-an-original-string-exists-given-two-enc/room.png",
+      "sourcePrompt": "problems/compositor-bench/big-head/imp-57-check-if-an-original-string-exists-given-two-enc/prompt.md",
+      "references": [
+        {
+          "id": "compositor-bench",
+          "category": "settings"
+        },
+        {
+          "id": "big-head",
+          "category": "beacons"
+        },
+        {
+          "id": "dex",
+          "category": "characters"
+        },
+        {
+          "id": "buffer",
+          "category": "characters"
+        },
+        {
+          "id": "cross-empty-slot",
+          "category": "props"
+        },
+        {
+          "id": "spacer-blanks",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "compositor-bench",
+      "kit": "big-head",
+      "roomId": "imp-67-longest-palindromic-subsequence",
+      "outputName": "compositor-bench__big-head__imp-67-longest-palindromic-subsequence.png",
+      "destination": "problems/compositor-bench/big-head/imp-67-longest-palindromic-subsequence/room.png",
+      "sourcePrompt": "problems/compositor-bench/big-head/imp-67-longest-palindromic-subsequence/prompt.md",
+      "references": [
+        {
+          "id": "compositor-bench",
+          "category": "settings"
+        },
+        {
+          "id": "big-head",
+          "category": "beacons"
+        },
+        {
+          "id": "tya",
+          "category": "characters"
+        },
+        {
+          "id": "buffer",
+          "category": "characters"
+        },
+        {
+          "id": "cross-empty-slot",
+          "category": "props"
+        },
+        {
+          "id": "spacer-blanks",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "compositor-bench",
+      "kit": "big-head",
+      "roomId": "imp-76-distinct-subsequences",
+      "outputName": "compositor-bench__big-head__imp-76-distinct-subsequences.png",
+      "destination": "problems/compositor-bench/big-head/imp-76-distinct-subsequences/room.png",
+      "sourcePrompt": "problems/compositor-bench/big-head/imp-76-distinct-subsequences/prompt.md",
+      "references": [
+        {
+          "id": "compositor-bench",
+          "category": "settings"
+        },
+        {
+          "id": "big-head",
+          "category": "beacons"
+        },
+        {
+          "id": "dex",
+          "category": "characters"
+        },
+        {
+          "id": "buffer",
+          "category": "characters"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "compositor-bench",
+      "kit": "big-head",
+      "roomId": "imp-82-regular-expression-matching",
+      "outputName": "compositor-bench__big-head__imp-82-regular-expression-matching.png",
+      "destination": "problems/compositor-bench/big-head/imp-82-regular-expression-matching/room.png",
+      "sourcePrompt": "problems/compositor-bench/big-head/imp-82-regular-expression-matching/prompt.md",
+      "references": [
+        {
+          "id": "compositor-bench",
+          "category": "settings"
+        },
+        {
+          "id": "big-head",
+          "category": "beacons"
+        },
+        {
+          "id": "tya",
+          "category": "characters"
+        },
+        {
+          "id": "badger",
+          "category": "characters"
+        },
+        {
+          "id": "buffer",
+          "category": "characters"
+        },
+        {
+          "id": "cross-empty-slot",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "compositor-bench",
+      "kit": "big-head",
+      "roomId": "imp-85-valid-palindrome-iii",
+      "outputName": "compositor-bench__big-head__imp-85-valid-palindrome-iii.png",
+      "destination": "problems/compositor-bench/big-head/imp-85-valid-palindrome-iii/room.png",
+      "sourcePrompt": "problems/compositor-bench/big-head/imp-85-valid-palindrome-iii/prompt.md",
+      "references": [
+        {
+          "id": "compositor-bench",
+          "category": "settings"
+        },
+        {
+          "id": "big-head",
+          "category": "beacons"
+        },
+        {
+          "id": "ness",
+          "category": "characters"
+        },
+        {
+          "id": "buffer",
+          "category": "characters"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "compositor-bench",
+      "kit": "big-head",
+      "roomId": "prep-strings-min-insertions-to-form-palin",
+      "outputName": "compositor-bench__big-head__prep-strings-min-insertions-to-form-palin.png",
+      "destination": "problems/compositor-bench/big-head/prep-strings-min-insertions-to-form-palin/room.png",
+      "sourcePrompt": "problems/compositor-bench/big-head/prep-strings-min-insertions-to-form-palin/prompt.md",
+      "references": [
+        {
+          "id": "compositor-bench",
+          "category": "settings"
+        },
+        {
+          "id": "big-head",
+          "category": "beacons"
+        },
+        {
+          "id": "tya",
+          "category": "characters"
+        },
+        {
+          "id": "buffer",
+          "category": "characters"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "compositor-bench",
+      "kit": "big-head",
+      "roomId": "prep-strings-word-break",
+      "outputName": "compositor-bench__big-head__prep-strings-word-break.png",
+      "destination": "problems/compositor-bench/big-head/prep-strings-word-break/room.png",
+      "sourcePrompt": "problems/compositor-bench/big-head/prep-strings-word-break/prompt.md",
+      "references": [
+        {
+          "id": "compositor-bench",
+          "category": "settings"
+        },
+        {
+          "id": "big-head",
+          "category": "beacons"
+        },
+        {
+          "id": "dex",
+          "category": "characters"
+        },
+        {
+          "id": "buffer",
+          "category": "characters"
+        },
+        {
+          "id": "link",
+          "category": "characters"
+        },
+        {
+          "id": "map-bare-tag-vs-keyed-tag",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "hotel-booking-board",
+      "kit": "booking-board",
+      "roomId": "merge-intervals-core",
+      "outputName": "hotel-booking-board__booking-board__merge-intervals-core.png",
+      "destination": "problems/hotel-booking-board/booking-board/merge-intervals-core/room.png",
+      "sourcePrompt": "problems/hotel-booking-board/booking-board/merge-intervals-core/prompt.md",
+      "references": [
+        {
+          "id": "hotel-booking-board",
+          "category": "settings"
+        },
+        {
+          "id": "booking-board",
+          "category": "beacons"
+        },
+        {
+          "id": "link",
+          "category": "characters"
+        },
+        {
+          "id": "ben",
+          "category": "characters"
+        },
+        {
+          "id": "board-loose-slat-tray",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "hotel-booking-board",
+      "kit": "booking-board",
+      "roomId": "prep-hash-maps-find-year-with-most-population",
+      "outputName": "hotel-booking-board__booking-board__prep-hash-maps-find-year-with-most-population.png",
+      "destination": "problems/hotel-booking-board/booking-board/prep-hash-maps-find-year-with-most-population/room.png",
+      "sourcePrompt": "problems/hotel-booking-board/booking-board/prep-hash-maps-find-year-with-most-population/prompt.md",
+      "references": [
+        {
+          "id": "hotel-booking-board",
+          "category": "settings"
+        },
+        {
+          "id": "booking-board",
+          "category": "beacons"
+        },
+        {
+          "id": "tya",
+          "category": "characters"
+        },
+        {
+          "id": "board-loose-slat-tray",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "hotel-booking-board",
+      "kit": "booking-board",
+      "roomId": "prep-intervals-count-intervals-range",
+      "outputName": "hotel-booking-board__booking-board__prep-intervals-count-intervals-range.png",
+      "destination": "problems/hotel-booking-board/booking-board/prep-intervals-count-intervals-range/room.png",
+      "sourcePrompt": "problems/hotel-booking-board/booking-board/prep-intervals-count-intervals-range/prompt.md",
+      "references": [
+        {
+          "id": "hotel-booking-board",
+          "category": "settings"
+        },
+        {
+          "id": "booking-board",
+          "category": "beacons"
+        },
+        {
+          "id": "tya",
+          "category": "characters"
+        },
+        {
+          "id": "h",
+          "category": "characters"
+        },
+        {
+          "id": "board-loose-slat-tray",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "hotel-booking-board",
+      "kit": "booking-board",
+      "roomId": "prep-intervals-draw-skyline",
+      "outputName": "hotel-booking-board__booking-board__prep-intervals-draw-skyline.png",
+      "destination": "problems/hotel-booking-board/booking-board/prep-intervals-draw-skyline/room.png",
+      "sourcePrompt": "problems/hotel-booking-board/booking-board/prep-intervals-draw-skyline/prompt.md",
+      "references": [
+        {
+          "id": "hotel-booking-board",
+          "category": "settings"
+        },
+        {
+          "id": "booking-board",
+          "category": "beacons"
+        },
+        {
+          "id": "h",
+          "category": "characters"
+        },
+        {
+          "id": "leo",
+          "category": "characters"
+        },
+        {
+          "id": "board-loose-slat-tray",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "hotel-booking-board",
+      "kit": "booking-board",
+      "roomId": "prep-intervals-insert-interval",
+      "outputName": "hotel-booking-board__booking-board__prep-intervals-insert-interval.png",
+      "destination": "problems/hotel-booking-board/booking-board/prep-intervals-insert-interval/room.png",
+      "sourcePrompt": "problems/hotel-booking-board/booking-board/prep-intervals-insert-interval/prompt.md",
+      "references": [
+        {
+          "id": "hotel-booking-board",
+          "category": "settings"
+        },
+        {
+          "id": "booking-board",
+          "category": "beacons"
+        },
+        {
+          "id": "ness",
+          "category": "characters"
+        },
+        {
+          "id": "bruno",
+          "category": "characters"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "hotel-booking-board",
+      "kit": "booking-board",
+      "roomId": "prep-intervals-meeting-rooms-ii",
+      "outputName": "hotel-booking-board__booking-board__prep-intervals-meeting-rooms-ii.png",
+      "destination": "problems/hotel-booking-board/booking-board/prep-intervals-meeting-rooms-ii/room.png",
+      "sourcePrompt": "problems/hotel-booking-board/booking-board/prep-intervals-meeting-rooms-ii/prompt.md",
+      "references": [
+        {
+          "id": "hotel-booking-board",
+          "category": "settings"
+        },
+        {
+          "id": "booking-board",
+          "category": "beacons"
+        },
+        {
+          "id": "bruno",
+          "category": "characters"
+        },
+        {
+          "id": "tya",
+          "category": "characters"
+        },
+        {
+          "id": "board-loose-slat-tray",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "hotel-booking-board",
+      "kit": "booking-board",
+      "roomId": "prep-intervals-schedule-meetings",
+      "outputName": "hotel-booking-board__booking-board__prep-intervals-schedule-meetings.png",
+      "destination": "problems/hotel-booking-board/booking-board/prep-intervals-schedule-meetings/room.png",
+      "sourcePrompt": "problems/hotel-booking-board/booking-board/prep-intervals-schedule-meetings/prompt.md",
+      "references": [
+        {
+          "id": "hotel-booking-board",
+          "category": "settings"
+        },
+        {
+          "id": "booking-board",
+          "category": "beacons"
+        },
+        {
+          "id": "dex",
+          "category": "characters"
+        },
+        {
+          "id": "link",
+          "category": "characters"
+        },
+        {
+          "id": "board-loose-slat-tray",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "tiled-floor",
+      "kit": "big-head",
+      "roomId": "edit-distance",
+      "outputName": "tiled-floor__big-head__edit-distance.png",
+      "destination": "problems/tiled-floor/big-head/edit-distance/room.png",
+      "sourcePrompt": "problems/tiled-floor/big-head/edit-distance/prompt.md",
+      "references": [
+        {
+          "id": "tiled-floor",
+          "category": "settings"
+        },
+        {
+          "id": "big-head",
+          "category": "beacons"
+        },
+        {
+          "id": "link",
+          "category": "characters"
+        },
+        {
+          "id": "buffer",
+          "category": "characters"
+        },
+        {
+          "id": "checker-chip-state",
+          "category": "props"
+        },
+        {
+          "id": "skirting-bounds",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "prep-design-stock-price-fluctuation",
+  "setting": "workshop-bench",
+  "kit": "open-machine",
+  "settingLine": "A deep, walkable design workshop holds a timestamp price ledger beside max and min jars inside one open bench machine.",
+  "anchor": {
+    "owner": null,
+    "beacon": "open-machine",
+    "performer": "dex",
+    "action": "Dex, purple-haired in a purple robe, operates two fixed controls at the open machine and reads the three output windows.",
+    "face": "Dex reads the current, maximum, and minimum output windows."
+  },
+  "support": [],
+  "cast": [
+    "dex"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "staged input: {   \"ops\": [     {\"kind\": \"update\", \"timestamp\": 1, \"price\": 10},     {\"kind\": \"update\", \"timestamp\": 2, \"price\": 5},     {\"kind\": \"maximum\"},     {\"kind\": \"minimum\"},     {\"kind\": \"current\"}   ] }; output: [10, 5, 5].",
+  "modifiers": [],
+  "props": [],
+  "turn": "Ledger invalidates stale price tops",
+  "oddity": "The red max jar and blue min jar hold price/timestamp slips, checked against the ledger before returning a top slip. A corrected price can leave a stale slip in either jar until it reaches the top.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "theatrical",
+    "light": "One task lamp lights the actor and changing miniature state across a deep, walkable workshop.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(log n) update · O(log n) amortized min/max"
+  },
+  "trap": "Rescan every timestamp to find the extreme on each query — O(n) work instead of checking the lazy heap top against the timestamp ledger.",
+  "probe": {
+    "room": "the deep design workshop with its timestamp price ledger beside max and min jars",
+    "who": "Dex, purple-haired in a purple robe, operates two fixed controls at the open machine and reads the three output windows.",
+    "impossible": "The red max jar and blue min jar hold price/timestamp slips, checked against the ledger before returning a top slip. A corrected price can leave a stale slip in either jar until it reaches the top.",
+    "means": "the timestamp map is the truth; each update adds a slip to the max and min heaps, and each query discards stale heap tops until the map confirms one"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-visual-cue",
+      "sourcePath": "art/rooms/problems/workshop-bench/open-machine/prep-design-stock-price-fluctuation/variants/room-grammar-v2-15-review.png",
+      "sha256": "267d7c62e17636be9722b4a55e02477e60529438ea5fddafed4bcb71dc507ad2",
+      "bytes": 2433383,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/design/stock-price-fluctuation/visual-cue.10a94b4ef6b1.webp",
+      "optimizedSha256": "10a94b4ef6b1cb4dac429b771fe022a6aad0dcdb6461d9640625d4dea1a0d1e4"
+    }
+  ]
+}

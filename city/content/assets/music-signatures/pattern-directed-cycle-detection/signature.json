@@ -1,0 +1,43 @@
+{
+  "$schema": "../signature.schema.json",
+  "schemaVersion": 1,
+  "patternId": "pattern-directed-cycle-detection",
+  "displayName": "Directed Graph Cycle Detection",
+  "scope": "supplemental",
+  "source": {
+    "collection": "pattern-memory-scenes",
+    "memorySceneId": "directed-cycle-detection",
+    "palace": "algorithms-house",
+    "semanticCue": "The phrase walks an active path, returns to degree 2 as a back edge, and flashes the tritone warning before tonic resolution; it stays distinct from the fast and slow pointer orbit."
+  },
+  "sceneAssetIds": ["badger", "looping-footprints", "null-doorway"],
+  "signature": {
+    "tempo": {"bpm": 112, "unit": "quarter"},
+    "meter": "5/4",
+    "bars": 4,
+    "tonality": {"tonic": "F", "mode": "aeolian"},
+    "motif": {
+      "notation": "scale-degree",
+      "degrees": ["1", "2", "b3", "5", "4", "b6", "2", "#4"],
+      "durations": ["e", "e", "e", "e", "q", "e", "e", "q"]
+    },
+    "leadTimbre": "taut pizzicato violin and glass warning pulse",
+    "arrangement": "Bar 1 states the hook clearly; bar 2 repeats it; bar 3 performs the semantic variation; bar 4 resolves to the tonic and loops seamlessly into bar 1.",
+    "semanticMapping": "The phrase walks an active path, returns to degree 2 as a back edge, and flashes the tritone warning before tonic resolution; it stays distinct from the fast and slow pointer orbit."
+  },
+  "generation": {
+    "promptFile": "prompt.md",
+    "negativePrompt": "No vocals, speech, lyrics, named artists, song or franchise imitation, recognizable existing melody, copyrighted samples, harsh retro-game beeps, alarms, trailer drums, cinematic risers, sudden impacts, dense ambience, long reverb, tempo drift, key change, fade-in, fade-out, silence pad, or audible loop seam."
+  },
+  "render": {
+    "seamlessLoop": true,
+    "sampleRateHz": 48000,
+    "bitDepth": 24,
+    "integratedLufs": -18,
+    "truePeakDbtp": -1,
+    "formats": ["wav", "ogg", "mp3"],
+    "reservedFiles": {"motifMidi": "motif.mid", "master": "loop-master.wav", "web": "loop.ogg", "fallback": "loop.mp3"}
+  },
+  "bindings": {"problemIds": []},
+  "status": "designed"
+}

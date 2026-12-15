@@ -1,0 +1,59 @@
+{
+  "$schema": "../signature.schema.json",
+  "schemaVersion": 1,
+  "patternId": "pattern-cycle-detection",
+  "displayName": "Fast & Slow Pointers",
+  "scope": "course",
+  "source": {
+    "collection": "pattern-memory-scenes",
+    "memorySceneId": "fast-slow-pointers",
+    "palace": "algorithms-house",
+    "semanticCue": "slow and fast walkers meet on a closed loop"
+  },
+  "sceneAssetIds": [
+    "two-walkers",
+    "looping-footprints"
+  ],
+  "signature": {
+    "tempo": {
+      "bpm": 120,
+      "unit": "quarter"
+    },
+    "meter": "6/8",
+    "bars": 4,
+    "tonality": {
+      "tonic": "F",
+      "mode": "mixolydian"
+    },
+    "motif": {
+      "notation": "scale-degree",
+      "degrees": ["1", "5", "2", "3", "4", "5", "6", "8"],
+      "durations": ["q", "e", "s", "s", "s", "s", "s", "s"]
+    },
+    "leadTimbre": "handpan and claves",
+    "arrangement": "Bar 1 states the hook, bar 2 repeats it, bar 3 applies the semantic variation, and bar 4 resolves to the tonic for a seamless return to bar 1; keep the melody foregrounded with no more than four sparse layers.",
+    "semanticMapping": "slow long pulse and fast short ticks orbit, meeting on bar-4 downbeat"
+  },
+  "generation": {
+    "promptFile": "prompt.md",
+    "negativePrompt": "No vocals, speech, lyrics, named artists, song or franchise imitation, recognizable existing melody, copyrighted samples, harsh retro-game beeps, alarms, trailer drums, cinematic risers, sudden impacts, dense ambience, long reverb, tempo drift, key change, fade-in, fade-out, silence pad, or audible loop seam."
+  },
+  "render": {
+    "seamlessLoop": true,
+    "sampleRateHz": 48000,
+    "bitDepth": 24,
+    "integratedLufs": -18,
+    "truePeakDbtp": -1,
+    "formats": ["wav", "ogg", "mp3"],
+    "reservedFiles": {
+      "motifMidi": "motif.mid",
+      "master": "loop-master.wav",
+      "web": "loop.ogg",
+      "fallback": "loop.mp3"
+    }
+  },
+  "bindings": {
+    "problemIds": []
+  },
+  "status": "designed"
+}

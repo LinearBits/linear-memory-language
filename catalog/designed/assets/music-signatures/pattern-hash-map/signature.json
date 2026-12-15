@@ -1,0 +1,81 @@
+{
+  "$schema": "../signature.schema.json",
+  "schemaVersion": 1,
+  "patternId": "pattern-hash-map",
+  "displayName": "Hash Map",
+  "scope": "course",
+  "source": {
+    "collection": "pattern-memory-scenes",
+    "memorySceneId": "hash-map",
+    "palace": "algorithms-house",
+    "semanticCue": "a key gets an immediate compartment answer"
+  },
+  "sceneAssetIds": [
+    "key-cabinet",
+    "magnifying-glass"
+  ],
+  "signature": {
+    "tempo": {
+      "bpm": 118,
+      "unit": "quarter"
+    },
+    "meter": "4/4",
+    "bars": 4,
+    "tonality": {
+      "tonic": "F",
+      "mode": "aeolian"
+    },
+    "motif": {
+      "notation": "scale-degree",
+      "degrees": [
+        "1",
+        "5",
+        "3",
+        "1",
+        "2",
+        "6",
+        "5",
+        "1"
+      ],
+      "durations": [
+        "e",
+        "q",
+        "s",
+        "s",
+        "e",
+        "e",
+        "e",
+        "e"
+      ]
+    },
+    "leadTimbre": "woodblock and muted bass pluck",
+    "arrangement": "A dry woodblock key-call and immediate muted bass-pluck answer lead over a minimal pulse and one quiet harmonic bed, with no more than four layers.",
+    "semanticMapping": "a short key-call gets an immediate matching-compartment answer"
+  },
+  "generation": {
+    "promptFile": "prompt.md",
+    "negativePrompt": "No vocals, speech, lyrics, named artists, song or franchise imitation, recognizable existing melody, copyrighted samples, harsh retro-game beeps, alarms, trailer drums, cinematic risers, sudden impacts, dense ambience, long reverb, tempo drift, key change, fade-in, fade-out, silence pad, or audible loop seam."
+  },
+  "render": {
+    "seamlessLoop": true,
+    "sampleRateHz": 48000,
+    "bitDepth": 24,
+    "integratedLufs": -18,
+    "truePeakDbtp": -1,
+    "formats": [
+      "wav",
+      "ogg",
+      "mp3"
+    ],
+    "reservedFiles": {
+      "motifMidi": "motif.mid",
+      "master": "loop-master.wav",
+      "web": "loop.ogg",
+      "fallback": "loop.mp3"
+    }
+  },
+  "bindings": {
+    "problemIds": []
+  },
+  "status": "designed"
+}

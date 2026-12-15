@@ -1,0 +1,52 @@
+{
+  "id": "prep-linked-lists-copy-list-with-random-pointer",
+  "setting": "chain-workshop",
+  "kit": "re-link",
+  "settingLine": "Dim chain workshop with two detached complete four-node chains and a random-index card.",
+  "anchor": {
+    "owner": null,
+    "beacon": "re-link",
+    "performer": "h",
+    "action": "H checks the original and copied 7→13→11→10 rows, with no cross-row link.",
+    "face": "measured double-take: brows up, mouth closed, head and chest turned to the self-tying cord, chin lifted, one hand paused mid-clip, weight back."
+  },
+  "support": [],
+  "cast": [
+    "h"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "Original values [7,13,11,10], random indices [null,0,3,2]. A detached copy has the same four values and internal pointer pattern.",
+  "modifiers": [],
+  "props": [],
+  "turn": "Copy hangs right after original",
+  "oddity": "the copy link in his hands sprouts a cord that snakes along the chain and ties itself to the link just after its original's cord-end.",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "medium",
+    "light": "one pool of lamplight on the live link and its cords, the far chain fading into dimness, still dusty air",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "a hash map from original to copy — works, but spends the memory the interleaving avoids.",
+  "probe": {
+    "room": "the workshop with detached ORIGINAL and COPY four-node chains",
+    "who": "H pointing at the cloned chain",
+    "impossible": "all four copy links separating cleanly while retaining their random-index map",
+    "means": "three passes: hang a copy after each original; copy.random = original.random.next; then unweave the two chains"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-alternate-v2",
+      "sourcePath": "art/rooms/problems/chain-workshop/re-link/prep-linked-lists-copy-list-with-random-pointer/variants/room-v2.png",
+      "sha256": "14aca306b684c74fae4ce63dda3c75e690223a679845140941d07a05757b9ed1",
+      "bytes": 1377452,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/linked-lists/copy-list-with-random-pointer/alternate/v2.fe9f3dc76168.webp",
+      "optimizedSha256": "fe9f3dc76168fb079854c681eb7b176d5a8213f34d6261e1207647fd574a13cd"
+    }
+  ]
+}

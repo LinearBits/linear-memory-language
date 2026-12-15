@@ -1,0 +1,402 @@
+[
+ {
+  "id": "prep-matrices-max-region",
+  "title": "Max region",
+  "difficulty": "Hard",
+  "course": "Matrices",
+  "topic": "Matrices",
+  "tags": [
+   "grid",
+   "dfs"
+  ],
+  "pattern": "8-direction DFS region size",
+  "summary": "Flood fill including diagonals; track the largest component",
+  "brief": {
+   "statements": [
+    "Given an m × n binary matrix mat, return the number of cells in its largest region of 1s, where two 1s are in the same region if they touch horizontally, vertically or diagonally; return 0 if there is no 1.",
+    "Flood fill including diagonals; track the largest component."
+   ],
+   "recipe": "8 neighbors; area=1+sum(dfs); keep max",
+   "equation": "area = 1 + sum(dfs)"
+  },
+  "timeComplexity": "O(m·n)",
+  "spaceComplexity": "O(m·n)",
+  "echoes": [
+   "guard-empty",
+   "dequeue",
+   "enqueue",
+   "running-best",
+   "grid-dims",
+   "in-bounds",
+   "grid-dirs"
+  ],
+  "similar": [
+   "prep-matrices-longest-increasing-path-in-a-matrix",
+   "prep-matrices-find-path-between-cells",
+   "prep-matrices-longest-increasing-path",
+   "prep-matrices-longest-line-of-consecutive-one-in-matrix",
+   "prep-matrices-nearest-bikes"
+  ],
+  "legacyRoom": "matrices/max-region",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func maxRegion(mat [][]int) int {\n\tif len(mat) == 0 {\n\t\treturn 0\n\t}\n\tm, n := len(mat), len(mat[0])\n\tdirs := [8][2]int{{0, 1}, {1, 0}, {0, -1}, {-1, 0}, {1, 1}, {1, -1}, {-1, 1}, {-1, -1}}\n\tvar dfs func(int, int) int\n\tdfs = func(i, j int) int {\n\t\tif i < 0 || j < 0 || i >= m || j >= n || mat[i][j] != 1 {\n\t\t\treturn 0\n\t\t}\n\t\tmat[i][j] = 0\n\t\tarea := 1\n\t\tfor _, d := range dirs {\n\t\t\tarea += dfs(i+d[0], j+d[1])\n\t\t}\n\t\treturn area\n\t}\n\tbest := 0\n\tfor i := 0; i < m; i++ {\n\t\tfor j := 0; j < n; j++ {\n\t\t\tif mat[i][j] == 1 {\n\t\t\t\tif a := dfs(i, j); a > best {\n\t\t\t\t\tbest = a\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n\treturn best\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\ndef maxRegion(mat: List[List[int]]) -> int:\n    if len(mat) == 0:\n        return 0\n    m, n = len(mat), len(mat[0])\n    dirs = [(0, 1), (1, 0), (0, -1), (-1, 0), (1, 1), (1, -1), (-1, 1), (-1, -1)]\n\n    def dfs(i: int, j: int) -> int:\n        if i < 0 or j < 0 or i >= m or j >= n or mat[i][j] != 1:\n            return 0\n        mat[i][j] = 0\n        area = 1\n        for di, dj in dirs:\n            area += dfs(i + di, j + dj)\n        return area\n    best = 0\n    for i in range(m):\n        for j in range(n):\n            if mat[i][j] == 1:\n                a = dfs(i, j)\n                if a > best:\n                    best = a\n    return best"
+  }
+ },
+ {
+  "id": "prep-matrices-min-distance-of-meeting-point",
+  "title": "Min distance of meeting point",
+  "difficulty": "Medium",
+  "course": "Matrices",
+  "topic": "Matrices",
+  "tags": [
+   "grid"
+  ],
+  "pattern": "1D meeting point two pointers",
+  "summary": "Project points onto each axis; the optimal meeting line is the median",
+  "brief": {
+   "statements": [
+    "Given an m × n binary grid where each 1 marks a person’s home, return the minimum total Manhattan distance for all of them to walk to a single meeting cell, which may be any cell of the grid.",
+    "Project points onto each axis; the optimal meeting line is the median."
+   ],
+   "recipe": "sort coords; two pointers add a[hi]-a[lo] and step inward; sum both axes",
+   "equation": null
+  },
+  "timeComplexity": "O(m·n·log(m·n))",
+  "spaceComplexity": "O(m·n)",
+  "echoes": [
+   "guard-empty",
+   "sort-call",
+   "window-slide",
+   "binary-search-init",
+   "two-pointer-move"
+  ],
+  "similar": [
+   "prep-matrices-longest-line-of-consecutive-one-in-matrix",
+   "prep-matrices-nearest-bikes",
+   "prep-matrices-print-matrix-in-spiral-order",
+   "prep-matrices-battleships-in-a-board",
+   "prep-matrices-check-if-word-can-be-placed-in-crossword"
+  ],
+  "legacyRoom": "matrices/min-distance-of-meeting-point",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "import (\n\t\"sort\"\n)\n\ntype Point struct {\n\tX, Y int\n}\n\nfunc minDist1D(a []int) int {\n\tsort.Ints(a)\n\tlo, hi := 0, len(a)-1\n\tdist := 0\n\tfor lo < hi {\n\t\tdist += a[hi] - a[lo]\n\t\tlo++\n\t\thi--\n\t}\n\treturn dist\n}\n\nfunc minDistanceOfMeetingPoint(grid [][]int) int {\n\tvar rows, cols []int\n\tfor r := range grid {\n\t\tfor c, v := range grid[r] {\n\t\t\tif v == 1 {\n\t\t\t\trows = append(rows, r)\n\t\t\t\tcols = append(cols, c)\n\t\t\t}\n\t\t}\n\t}\n\treturn minDist1D(rows) + minDist1D(cols)\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\ndef min_dist_1d(a: List[int]) -> int:\n    a.sort()\n    lo, hi = 0, len(a) - 1\n    dist = 0\n    while lo < hi:\n        dist += a[hi] - a[lo]\n        lo += 1\n        hi -= 1\n    return dist\n\ndef min_distance_of_meeting_point(grid: List[List[int]]) -> int:\n    rows: List[int] = []\n    cols: List[int] = []\n    for r in range(len(grid)):\n        for c, v in enumerate(grid[r]):\n            if v == 1:\n                rows.append(r)\n                cols.append(c)\n    return min_dist_1d(rows) + min_dist_1d(cols)"
+  }
+ },
+ {
+  "id": "prep-matrices-nearest-bikes",
+  "title": "Nearest bikes",
+  "difficulty": "Hard",
+  "course": "Matrices",
+  "topic": "Matrices",
+  "tags": [
+   "grid"
+  ],
+  "pattern": "Nearest pair by Manhattan distance",
+  "summary": "Minimum Manhattan distance over every worker-bike pair",
+  "brief": {
+   "statements": [
+    "Given a grid of row strings where 'Y' marks a worker, 'X' marks a bike and '.' is an empty cell (with at least one worker and one bike), return the smallest Manhattan distance |Δrow| + |Δcolumn| between any worker and any bike.",
+    "Minimum Manhattan distance over every worker-bike pair."
+   ],
+   "recipe": "collect X/Y cells; best=min |dr|+|dc|",
+   "equation": "best = min | dr|+|dc|"
+  },
+  "timeComplexity": "O(m·n + W·B)",
+  "spaceComplexity": "O(W + B)",
+  "echoes": [
+   "guard-empty",
+   "dequeue",
+   "enqueue",
+   "grid-dims",
+   "in-bounds"
+  ],
+  "similar": [
+   "prep-matrices-print-matrix-in-spiral-order",
+   "prep-matrices-battleships-in-a-board",
+   "prep-matrices-check-if-word-can-be-placed-in-crossword",
+   "prep-matrices-word-search-on-board",
+   "prep-matrices-min-distance-of-meeting-point"
+  ],
+  "legacyRoom": "matrices/nearest-bikes",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type Position struct {\n\tR, C int\n}\n\nfunc absInt(x int) int {\n\tif x < 0 {\n\t\treturn -x\n\t}\n\treturn x\n}\n\nfunc manhattan(a, b Position) int {\n\treturn absInt(a.R-b.R) + absInt(a.C-b.C)\n}\n\nfunc nearestBikes(grid [][]byte) int {\n\tm, n := len(grid), len(grid[0])\n\tvar bikes, workers []Position\n\tfor r := 0; r < m; r++ {\n\t\tfor c := 0; c < n; c++ {\n\t\t\tswitch grid[r][c] {\n\t\t\tcase 'X':\n\t\t\t\tbikes = append(bikes, Position{r, c})\n\t\t\tcase 'Y':\n\t\t\t\tworkers = append(workers, Position{r, c})\n\t\t\t}\n\t\t}\n\t}\n\tbest := int(^uint(0) >> 1)\n\tfor _, w := range workers {\n\t\tfor _, b := range bikes {\n\t\t\tif d := manhattan(w, b); d < best {\n\t\t\t\tbest = d\n\t\t\t}\n\t\t}\n\t}\n\treturn best\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List, Tuple\n\ndef _abs_int(x: int) -> int:\n    return -x if x < 0 else x\n\ndef _manhattan(a: Tuple[int, int], b: Tuple[int, int]) -> int:\n    return _abs_int(a[0] - b[0]) + _abs_int(a[1] - b[1])\n\ndef nearest_bikes(grid: List[str]) -> int:\n    m = len(grid)\n    n = len(grid[0])\n    bikes: List[Tuple[int, int]] = []\n    workers: List[Tuple[int, int]] = []\n    for r in range(m):\n        row = grid[r]\n        for c in range(n):\n            ch = row[c]\n            if ch == 'X':\n                bikes.append((r, c))\n            elif ch == 'Y':\n                workers.append((r, c))\n    best = (1 << 63) - 1\n    for w in workers:\n        for b in bikes:\n            d = _manhattan(w, b)\n            if d < best:\n                best = d\n    return best"
+  }
+ },
+ {
+  "id": "prep-matrices-print-matrix-in-spiral-order",
+  "title": "Print matrix in spiral order",
+  "difficulty": "Hard",
+  "course": "Matrices",
+  "topic": "Matrices",
+  "tags": [
+   "grid"
+  ],
+  "pattern": "Spiral four-boundary shrink",
+  "summary": "Peel top row, right col, bottom row, left col; shrink the four bounds",
+  "brief": {
+   "statements": [
+    "Given an m × n integer matrix mat, return all of its elements in clockwise spiral order, starting at the top-left cell and heading right.",
+    "Peel top row, right col, bottom row, left col; shrink the four bounds."
+   ],
+   "recipe": "loop while bounds valid; shrink startR/endR/startC/endC each lap",
+   "equation": null
+  },
+  "timeComplexity": "O(m·n)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "guard-empty",
+   "grid-dims",
+   "in-bounds"
+  ],
+  "similar": [
+   "prep-matrices-nearest-bikes",
+   "prep-matrices-word-search-on-board",
+   "prep-matrices-check-if-word-can-be-placed-in-crossword",
+   "prep-matrices-battleships-in-a-board",
+   "prep-matrices-remove-all-ones-with-row-and-column-flips"
+  ],
+  "legacyRoom": "matrices/print-matrix-in-spiral-order",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func printMatrixInSpiralOrder(mat [][]int) []int {\n\tif len(mat) == 0 {\n\t\treturn nil\n\t}\n\tstartR, startC := 0, 0\n\tendR, endC := len(mat)-1, len(mat[0])-1\n\tvar res []int\n\tfor startR <= endR && startC <= endC {\n\t\tfor c := startC; c <= endC; c++ {\n\t\t\tres = append(res, mat[startR][c])\n\t\t}\n\t\tstartR++\n\t\tfor r := startR; r <= endR; r++ {\n\t\t\tres = append(res, mat[r][endC])\n\t\t}\n\t\tendC--\n\t\tif startR <= endR {\n\t\t\tfor c := endC; c >= startC; c-- {\n\t\t\t\tres = append(res, mat[endR][c])\n\t\t\t}\n\t\t\tendR--\n\t\t}\n\t\tif startC <= endC {\n\t\t\tfor r := endR; r >= startR; r-- {\n\t\t\t\tres = append(res, mat[r][startC])\n\t\t\t}\n\t\t\tstartC++\n\t\t}\n\t}\n\treturn res\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List, Optional\n\ndef printMatrixInSpiralOrder(mat: List[List[int]]) -> Optional[List[int]]:\n    if len(mat) == 0:\n        return None\n    startR, startC = 0, 0\n    endR, endC = len(mat) - 1, len(mat[0]) - 1\n    res: List[int] = []\n    while startR <= endR and startC <= endC:\n        for c in range(startC, endC + 1):\n            res.append(mat[startR][c])\n        startR += 1\n        for r in range(startR, endR + 1):\n            res.append(mat[r][endC])\n        endC -= 1\n        if startR <= endR:\n            for c in range(endC, startC - 1, -1):\n                res.append(mat[endR][c])\n            endR -= 1\n        if startC <= endC:\n            for r in range(endR, startR - 1, -1):\n                res.append(mat[r][startC])\n            startC += 1\n    return res"
+  }
+ },
+ {
+  "id": "prep-matrices-remove-all-ones-with-row-and-column-flips",
+  "title": "Remove All Ones With Row and Column Flips",
+  "difficulty": "Medium",
+  "course": "Matrices",
+  "topic": "Matrices",
+  "tags": [
+   "grid"
+  ],
+  "pattern": "Row Comparison (same or inverse of row 0)",
+  "summary": "Use row zero as a reference; every other row must be identical to it or its exact inverse for row and column flips to clear the grid.",
+  "brief": {
+   "statements": [
+    "Given an m × n binary matrix grid, where one operation flips every bit in a chosen row or a chosen column, return true if some sequence of operations can make every cell 0, otherwise false.",
+    "Use row zero as a reference; every other row must be identical to it or its exact inverse for row and column flips to clear the grid."
+   ],
+   "recipe": "use row zero as the template; every other row must equal it or its bitwise inverse",
+   "equation": null
+  },
+  "timeComplexity": "O(m·n)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "guard-empty"
+  ],
+  "similar": [
+   "prep-matrices-print-matrix-in-spiral-order",
+   "prep-matrices-nearest-bikes",
+   "prep-matrices-rotate-matrix-by-90-degrees",
+   "prep-matrices-search-a-2d-matrix-ii",
+   "prep-matrices-check-if-word-can-be-placed-in-crossword"
+  ],
+  "legacyRoom": "matrices/remove-all-ones-with-row-and-column-flips",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func removeOnes(grid [][]int) bool {\n\tn := len(grid[0])\n\tfor i := 1; i < len(grid); i++ {\n\t\tsame, inv := true, true\n\t\tfor j := 0; j < n; j++ {\n\t\t\tif grid[i][j] != grid[0][j] {\n\t\t\t\tsame = false\n\t\t\t}\n\t\t\tif grid[i][j] == grid[0][j] {\n\t\t\t\tinv = false\n\t\t\t}\n\t\t}\n\t\tif !same && !inv {\n\t\t\treturn false\n\t\t}\n\t}\n\treturn true\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\nclass Solution:\n    def removeOnes(self, grid: List[List[int]]) -> bool:\n        n = len(grid[0])\n        for i in range(1, len(grid)):\n            same, inv = True, True\n            for j in range(n):\n                if grid[i][j] != grid[0][j]:\n                    same = False\n                if grid[i][j] == grid[0][j]:\n                    inv = False\n            if not same and not inv:\n                return False\n        return True"
+  }
+ },
+ {
+  "id": "prep-matrices-rotate-matrix-by-90-degrees",
+  "title": "Rotate matrix by 90 degrees",
+  "difficulty": "Medium",
+  "course": "Matrices",
+  "topic": "Matrices",
+  "tags": [
+   "grid"
+  ],
+  "pattern": "Layer-by-layer 90° rotation",
+  "summary": "Rotate ring by ring with a 4-corner cyclic swap",
+  "brief": {
+   "statements": [
+    "Given an n × n integer matrix mat, rotate it 90 degrees clockwise in place; the modified mat is the answer.",
+    "Rotate ring by ring with a 4-corner cyclic swap."
+   ],
+   "recipe": "per ring: top <- left <- bottom <- right <- tmp",
+   "equation": null
+  },
+  "timeComplexity": "O(n²)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "swap",
+   "binary-search-init",
+   "two-pointer-move"
+  ],
+  "similar": [
+   "prep-matrices-print-matrix-in-spiral-order",
+   "prep-matrices-remove-all-ones-with-row-and-column-flips",
+   "prep-matrices-search-a-2d-matrix-ii",
+   "prep-matrices-battleships-in-a-board",
+   "prep-matrices-check-if-word-can-be-placed-in-crossword"
+  ],
+  "legacyRoom": "matrices/rotate-matrix-by-90-degrees",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func rotateMatrixBy90Degrees(mat [][]int) {\n\tn := len(mat)\n\tfor i := 0; i < n/2; i++ {\n\t\tfor j := i; j < n-i-1; j++ {\n\t\t\ttmp := mat[i][j]\n\t\t\tmat[i][j] = mat[n-j-1][i]\n\t\t\tmat[n-j-1][i] = mat[n-i-1][n-j-1]\n\t\t\tmat[n-i-1][n-j-1] = mat[j][n-i-1]\n\t\t\tmat[j][n-i-1] = tmp\n\t\t}\n\t}\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\ndef rotate_matrix_by_90_degrees(mat: List[List[int]]) -> None:\n    n = len(mat)\n    for i in range(n // 2):\n        for j in range(i, n - i - 1):\n            tmp = mat[i][j]\n            mat[i][j] = mat[n - j - 1][i]\n            mat[n - j - 1][i] = mat[n - i - 1][n - j - 1]\n            mat[n - i - 1][n - j - 1] = mat[j][n - i - 1]\n            mat[j][n - i - 1] = tmp"
+  }
+ },
+ {
+  "id": "prep-matrices-search-a-2d-matrix-ii",
+  "title": "Search a 2D Matrix II",
+  "difficulty": "Medium",
+  "course": "Matrices",
+  "topic": "Matrices",
+  "tags": [
+   "grid"
+  ],
+  "pattern": "Staircase Search",
+  "summary": "Start at the top-right cell: move left when the value is too large and down when it is too small.",
+  "brief": {
+   "statements": [
+    "Given an m × n integer matrix whose rows are sorted ascending left to right and whose columns are sorted ascending top to bottom, and an integer target, return true if target occurs in the matrix, otherwise false.",
+    "Start at the top-right cell: move left when the value is too large and down when it is too small."
+   ],
+   "recipe": "searches sorted matrix using staircase from top-right",
+   "equation": null
+  },
+  "timeComplexity": "O(m+n)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "guard-empty",
+   "window-slide",
+   "binary-search-init",
+   "binary-search-mid",
+   "grid-dims"
+  ],
+  "similar": [
+   "prep-matrices-word-search-on-board",
+   "prep-matrices-search-in-sorted-matrix",
+   "prep-matrices-remove-all-ones-with-row-and-column-flips",
+   "prep-matrices-rotate-matrix-by-90-degrees",
+   "prep-matrices-print-matrix-in-spiral-order"
+  ],
+  "legacyRoom": "matrices/search-a-2d-matrix-ii",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func searchMatrix(matrix [][]int, target int) bool {\n\tm, n := len(matrix), len(matrix[0])\n\tr, c := 0, n-1\n\tfor r < m && c >= 0 {\n\t\tif matrix[r][c] == target {\n\t\t\treturn true\n\t\t}\n\t\tif matrix[r][c] > target {\n\t\t\tc--\n\t\t} else {\n\t\t\tr++\n\t\t}\n\t}\n\treturn false\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\ndef searchMatrix(matrix: List[List[int]], target: int) -> bool:\n    m, n = len(matrix), len(matrix[0])\n    r, c = 0, n - 1\n    while r < m and c >= 0:\n        if matrix[r][c] == target:\n            return True\n        if matrix[r][c] > target:\n            c -= 1\n        else:\n            r += 1\n    return False"
+  }
+ },
+ {
+  "id": "prep-matrices-spiral-matrix",
+  "title": "Spiral Matrix",
+  "difficulty": "Hard",
+  "course": "Matrices",
+  "topic": "Matrices",
+  "tags": [
+   "grid",
+   "simulation"
+  ],
+  "pattern": "Boundary Simulation",
+  "summary": "Walk the top, right, bottom, and left borders in order, shrinking the four bounds after each completed side.",
+  "brief": {
+   "statements": [
+    "Given an m × n integer matrix, return all of its elements in clockwise spiral order, starting at the top-left cell and heading right.",
+    "Walk the top, right, bottom, and left borders in order, shrinking the four bounds after each completed side."
+   ],
+   "recipe": "walk top, right, bottom, and left borders, shrinking the four bounds after each side",
+   "equation": null
+  },
+  "timeComplexity": "O(m·n)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "guard-empty",
+   "window-slide",
+   "binary-search-init",
+   "two-pointer-move",
+   "grid-dims"
+  ],
+  "similar": [
+   "prep-matrices-diagonal-traverse",
+   "prep-matrices-print-matrix-in-spiral-order",
+   "prep-linked-lists-last-men-standing"
+  ],
+  "legacyRoom": "matrices/spiral-matrix",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func spiralOrder(matrix [][]int) []int {\n\tvar res []int\n\ttop, bot, left, right := 0, len(matrix)-1, 0, len(matrix[0])-1\n\tfor top <= bot && left <= right {\n\t\tfor c := left; c <= right; c++ {\n\t\t\tres = append(res, matrix[top][c])\n\t\t}\n\t\ttop++\n\t\tfor r := top; r <= bot; r++ {\n\t\t\tres = append(res, matrix[r][right])\n\t\t}\n\t\tright--\n\t\tif top <= bot {\n\t\t\tfor c := right; c >= left; c-- {\n\t\t\t\tres = append(res, matrix[bot][c])\n\t\t\t}\n\t\t\tbot--\n\t\t}\n\t\tif left <= right {\n\t\t\tfor r := bot; r >= top; r-- {\n\t\t\t\tres = append(res, matrix[r][left])\n\t\t\t}\n\t\t\tleft++\n\t\t}\n\t}\n\treturn res\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\ndef spiralOrder(matrix: List[List[int]]) -> List[int]:\n    res: List[int] = []\n    top, bot, left, right = 0, len(matrix) - 1, 0, len(matrix[0]) - 1\n    while top <= bot and left <= right:\n        for c in range(left, right + 1):\n            res.append(matrix[top][c])\n        top += 1\n        for r in range(top, bot + 1):\n            res.append(matrix[r][right])\n        right -= 1\n        if top <= bot:\n            for c in range(right, left - 1, -1):\n                res.append(matrix[bot][c])\n            bot -= 1\n        if left <= right:\n            for r in range(bot, top - 1, -1):\n                res.append(matrix[r][left])\n            left += 1\n    return res"
+  }
+ },
+ {
+  "id": "prep-matrices-word-search-on-board",
+  "title": "Word search on board",
+  "difficulty": "Hard",
+  "course": "Matrices",
+  "topic": "Matrices",
+  "tags": [
+   "grid"
+  ],
+  "pattern": "Backtracking word search",
+  "summary": "DFS from each cell matching the word index, marking and unmarking visited",
+  "brief": {
+   "statements": [
+    "Given an m × n grid of letters board and a string word, return true if word can be spelled along a path of horizontally or vertically adjacent cells that uses each cell at most once, otherwise false.",
+    "DFS from each cell matching the word index, marking and unmarking visited."
+   ],
+   "recipe": "idx==len -> true; mark, recurse 4-dir, unmark on fail",
+   "equation": null
+  },
+  "timeComplexity": "O(m·n·4^s)",
+  "spaceComplexity": "O(m·n)",
+  "echoes": [
+   "guard-empty",
+   "dequeue",
+   "enqueue",
+   "grid-dims",
+   "in-bounds",
+   "grid-dirs"
+  ],
+  "similar": [
+   "prep-matrices-check-if-word-can-be-placed-in-crossword",
+   "prep-matrices-battleships-in-a-board",
+   "prep-matrices-print-matrix-in-spiral-order",
+   "prep-matrices-nearest-bikes",
+   "imp-44-word-search"
+  ],
+  "legacyRoom": "matrices/word-search-on-board",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func wordSearchOnBoard(board [][]byte, word string) bool {\n\tm, n := len(board), len(board[0])\n\tvisited := make([][]bool, m)\n\tfor i := range visited {\n\t\tvisited[i] = make([]bool, n)\n\t}\n\tdirs := [][2]int{{0, 1}, {1, 0}, {0, -1}, {-1, 0}}\n\tvar dfs func(int, int, int) bool\n\tdfs = func(i, j, idx int) bool {\n\t\tif idx == len(word) {\n\t\t\treturn true\n\t\t}\n\t\tif i < 0 || j < 0 || i >= m || j >= n || visited[i][j] || board[i][j] != word[idx] {\n\t\t\treturn false\n\t\t}\n\t\tvisited[i][j] = true\n\t\tfor _, d := range dirs {\n\t\t\tif dfs(i+d[0], j+d[1], idx+1) {\n\t\t\t\treturn true\n\t\t\t}\n\t\t}\n\t\tvisited[i][j] = false\n\t\treturn false\n\t}\n\tfor i := 0; i < m; i++ {\n\t\tfor j := 0; j < n; j++ {\n\t\t\tif dfs(i, j, 0) {\n\t\t\t\treturn true\n\t\t\t}\n\t\t}\n\t}\n\treturn false\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\ndef word_search_on_board(board: List[bytes], word: bytes) -> bool:\n    m, n = len(board), len(board[0])\n    visited = [[False] * n for _ in range(m)]\n    dirs = [(0, 1), (1, 0), (0, -1), (-1, 0)]\n\n    def dfs(i: int, j: int, idx: int) -> bool:\n        if idx == len(word):\n            return True\n        if i < 0 or j < 0 or i >= m or j >= n or visited[i][j] or board[i][j] != word[idx]:\n            return False\n        visited[i][j] = True\n        for di, dj in dirs:\n            if dfs(i + di, j + dj, idx + 1):\n                return True\n        visited[i][j] = False\n        return False\n    for i in range(m):\n        for j in range(n):\n            if dfs(i, j, 0):\n                return True\n    return False"
+  }
+ }
+]

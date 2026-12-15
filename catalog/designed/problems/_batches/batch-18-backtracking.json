@@ -1,0 +1,404 @@
+[
+ {
+  "id": "imp-27-combinations",
+  "title": "Combinations",
+  "difficulty": "Easy",
+  "course": "Backtracking",
+  "topic": "Reference problems",
+  "tags": [
+   "backtracking"
+  ],
+  "pattern": "Combinations 1..n choose k",
+  "summary": "Build an increasing sequence; collect when length hits k",
+  "brief": {
+   "statements": [
+    "Given integers n and k, return all combinations of k distinct numbers chosen from 1 to n, each combination once, in any order.",
+    "Build an increasing sequence; collect when length hits k."
+   ],
+   "recipe": "Combinations 1..n choose k; Build an increasing sequence; collect when length hits k",
+   "equation": null
+  },
+  "timeComplexity": "O(k * C(n,k))",
+  "spaceComplexity": "O(k * C(n,k))",
+  "echoes": [
+   "dequeue",
+   "prefix-sum",
+   "path-snapshot"
+  ],
+  "similar": [
+   "imp-29-combination-sum-ii",
+   "imp-42-cartesian-product-of-multiple-arrays",
+   "imp-28-combination-of-subset-strings",
+   "imp-26-subsets"
+  ],
+  "legacyRoom": "backtracking/combinations",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func combinationNums(n, k int) [][]int {\n\tres := make([][]int, 0)\n\tbtComb(1, n, k, []int{}, &res)\n\treturn res\n}\n\nfunc btComb(idx, n, k int, path []int, res *[][]int) {\n\tif len(path) == k {\n\t\trow := make([]int, k)\n\t\tcopy(row, path)\n\t\t*res = append(*res, row)\n\t\treturn\n\t}\n\tfor num := idx; num <= n-(k-len(path))+1; num++ {\n\t\tbtComb(num+1, n, k, append(path, num), res)\n\t}\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\ndef combination_nums(n: int, k: int) -> List[List[int]]:\n    res: List[List[int]] = []\n    _bt_comb(1, n, k, [], res)\n    return res\n\ndef _bt_comb(idx: int, n: int, k: int, path: List[int], res: List[List[int]]) -> None:\n    if len(path) == k:\n        res.append(path[:])\n        return\n    for num in range(idx, n - (k - len(path)) + 2):\n        _bt_comb(num + 1, n, k, path + [num], res)"
+  }
+ },
+ {
+  "id": "imp-28-combination-of-subset-strings",
+  "title": "All Length-K Strings from a Character Set",
+  "difficulty": "Easy",
+  "course": "Backtracking",
+  "topic": "Reference problems",
+  "tags": [
+   "backtracking",
+   "string"
+  ],
+  "pattern": "k-length strings from charset with reuse",
+  "summary": "Extend path char by char until length k",
+  "brief": {
+   "statements": [
+    "Given a string chars of distinct characters and an integer k, return every string of length k made from those characters, with repetition allowed, in any order.",
+    "Extend path char by char until length k."
+   ],
+   "recipe": "k-length strings from charset with reuse; Extend path char by char until length k",
+   "equation": null
+  },
+  "timeComplexity": "O(k * s^k)",
+  "spaceComplexity": "O(k * s^k)",
+  "echoes": [
+   "guard-empty"
+  ],
+  "similar": [
+   "imp-27-combinations",
+   "imp-30-decode-numbers"
+  ],
+  "legacyRoom": "backtracking/subset-combinations",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func combinationSubsetStr(str string, k int) []string {\n\tres := make([]string, 0)\n\tbtSubsetStr([]byte(str), k, []byte{}, &res)\n\treturn res\n}\n\nfunc btSubsetStr(chars []byte, k int, path []byte, res *[]string) {\n\tif len(path) == k {\n\t\t*res = append(*res, string(path))\n\t\treturn\n\t}\n\tfor _, ch := range chars {\n\t\tbtSubsetStr(chars, k, append(path, ch), res)\n\t}\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\ndef combination_subset_str(s: str, k: int) -> List[str]:\n    res: List[str] = []\n    _bt_subset_str(list(s), k, [], res)\n    return res\n\ndef _bt_subset_str(chars: List[str], k: int, path: List[str], res: List[str]) -> None:\n    if len(path) == k:\n        res.append(\"\".join(path))\n        return\n    for ch in chars:\n        _bt_subset_str(chars, k, path + [ch], res)"
+  }
+ },
+ {
+  "id": "imp-29-combination-sum-ii",
+  "title": "Combination Sum II",
+  "difficulty": "Hard",
+  "course": "Backtracking",
+  "topic": "Reference problems",
+  "tags": [
+   "backtracking",
+   "array"
+  ],
+  "pattern": "Combination sum without reuse, skip duplicates",
+  "summary": "Sort; pick distinct items left-to-right; prune when target < a[i]",
+  "brief": {
+   "statements": [
+    "Given an array candidates of positive integers (values may repeat) and a positive integer target, return every distinct combination of candidates that sums to target, using each array element at most once and listing each combination once, in any order.",
+    "Sort; pick distinct items left-to-right; prune when target < a[i]."
+   ],
+   "recipe": "Combination sum without reuse, skip duplicates; Sort; pick distinct items left-to-right; prune when target < a[i]",
+   "equation": null
+  },
+  "timeComplexity": "O(n * 2^n)",
+  "spaceComplexity": "O(n * 2^n)",
+  "echoes": [
+   "dequeue",
+   "sort-call",
+   "path-snapshot"
+  ],
+  "similar": [
+   "imp-27-combinations",
+   "imp-42-cartesian-product-of-multiple-arrays",
+   "imp-26-subsets"
+  ],
+  "legacyRoom": "backtracking/combination-sum-ii",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "import (\n\t\"sort\"\n)\n\nfunc combinationSumK(a []int, target int) [][]int {\n\tsorted := make([]int, len(a))\n\tcopy(sorted, a)\n\tsort.Ints(sorted)\n\tres := make([][]int, 0)\n\tbtCombSum(sorted, 0, target, []int{}, &res)\n\treturn res\n}\n\nfunc btCombSum(a []int, idx, target int, path []int, res *[][]int) {\n\tif target < 0 {\n\t\treturn\n\t}\n\tif target == 0 {\n\t\trow := make([]int, len(path))\n\t\tcopy(row, path)\n\t\t*res = append(*res, row)\n\t\treturn\n\t}\n\tfor i := idx; i < len(a) && target >= a[i]; i++ {\n\t\tif i > idx && a[i] == a[i-1] {\n\t\t\tcontinue\n\t\t}\n\t\tbtCombSum(a, i+1, target-a[i], append(path, a[i]), res)\n\t}\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\ndef combination_sum_k(a: List[int], target: int) -> List[List[int]]:\n    sorted_a = sorted(a)\n    res: List[List[int]] = []\n    _bt_comb_sum(sorted_a, 0, target, [], res)\n    return res\n\ndef _bt_comb_sum(a: List[int], idx: int, target: int, path: List[int], res: List[List[int]]) -> None:\n    if target < 0:\n        return\n    if target == 0:\n        res.append(list(path))\n        return\n    i = idx\n    while i < len(a) and target >= a[i]:\n        if i > idx and a[i] == a[i - 1]:\n            i += 1\n            continue\n        _bt_comb_sum(a, i + 1, target - a[i], path + [a[i]], res)\n        i += 1"
+  }
+ },
+ {
+  "id": "imp-30-decode-numbers",
+  "title": "Decode Numbers",
+  "difficulty": "Medium",
+  "course": "Backtracking",
+  "topic": "Reference problems",
+  "tags": [
+   "backtracking",
+   "string"
+  ],
+  "pattern": "DFS decode with dictionary prefix matching",
+  "summary": "At each position try every dict key that matches the prefix",
+  "brief": {
+   "statements": [
+    "Given a string of digits, return every way to decode it into lowercase letters with the keys \"1\"→a through \"26\"→z (each key is one or two digits and none starts with 0), in any order — an empty list when no decoding exists.",
+    "At each position try every dict key that matches the prefix."
+   ],
+   "recipe": "DFS decode with dictionary prefix matching; At each position try every dict key that matches the prefix",
+   "equation": null
+  },
+  "timeComplexity": "O(s * 2^s)",
+  "spaceComplexity": "O(s * 2^s)",
+  "echoes": [
+   "guard-empty"
+  ],
+  "similar": [
+   "imp-42-cartesian-product-of-multiple-arrays",
+   "imp-31-expression-add-operators",
+   "imp-32-generate-binary-strings",
+   "imp-39-different-ways-to-add-parentheses",
+   "imp-28-combination-of-subset-strings"
+  ],
+  "legacyRoom": "backtracking/decode-numbers",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "import (\n\t\"strconv\"\n)\n\nfunc decodeNumbers(digits string, dict map[string]byte) []string {\n\tif dict == nil {\n\t\tdict = make(map[string]byte)\n\t\tfor i := 1; i <= 26; i++ {\n\t\t\tdict[strconv.Itoa(i)] = byte('a' + i - 1)\n\t\t}\n\t}\n\tres := make([]string, 0)\n\tbtDecode(digits, 0, \"\", dict, &res)\n\treturn res\n}\n\nfunc btDecode(s string, idx int, path string, dict map[string]byte, res *[]string) {\n\tif idx == len(s) {\n\t\t*res = append(*res, path)\n\t\treturn\n\t}\n\tfor key, ch := range dict {\n\t\tif idx+len(key) <= len(s) && s[idx:idx+len(key)] == key {\n\t\t\tbtDecode(s, idx+len(key), path+string(ch), dict, res)\n\t\t}\n\t}\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import Dict, List\n\ndef decode_numbers(digits: str, dict_map: Dict[str, str]) -> List[str]:\n    res: List[str] = []\n    _bt_decode(digits, 0, \"\", dict_map, res)\n    return res\n\ndef _bt_decode(s: str, idx: int, path: str, dict_map: Dict[str, str], res: List[str]) -> None:\n    if idx == len(s):\n        res.append(path)\n        return\n    for key, ch in dict_map.items():\n        if idx + len(key) <= len(s) and s[idx:idx + len(key)] == key:\n            _bt_decode(s, idx + len(key), path + ch, dict_map, res)"
+  }
+ },
+ {
+  "id": "imp-31-expression-add-operators",
+  "title": "Expression Add Operators",
+  "difficulty": "Hard",
+  "course": "Backtracking",
+  "topic": "Reference problems",
+  "tags": [
+   "backtracking",
+   "string"
+  ],
+  "pattern": "Backtracking with prevVal for * precedence",
+  "summary": "At each position try all splits of remaining digits as the next operand",
+  "brief": {
+   "statements": [
+    "Given a string num of digits and an integer target, return every expression made by putting '+', '-' or '*' (or nothing, which joins digits into one operand) between the digits that evaluates to target with the usual precedence; no operand may have a leading zero. Return them in any order.",
+    "At each position try all splits of remaining digits as the next operand."
+   ],
+   "recipe": "Backtracking with prevVal for * precedence; At each position try all splits of remaining digits as the next operand",
+   "equation": null
+  },
+  "timeComplexity": "O(n * 4^n)",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "prefix-sum"
+  ],
+  "similar": [
+   "imp-30-decode-numbers",
+   "imp-32-generate-binary-strings",
+   "imp-33-strobogrammatic-number-ii",
+   "imp-39-different-ways-to-add-parentheses"
+  ],
+  "legacyRoom": "backtracking/expression-add-operators",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "import \"strconv\"\n\nfunc addOperators(num string, target int) []string {\n\tres := []string{}\n\tbtAddOperators(num, target, 0, \"\", 0, 0, &res)\n\treturn res\n}\n\nfunc btAddOperators(num string, target, idx int, path string, eval, prev int, res *[]string) {\n\tif idx == len(num) {\n\t\tif eval == target {\n\t\t\t*res = append(*res, path)\n\t\t}\n\t\treturn\n\t}\n\tfor i := idx; i < len(num); i++ {\n\t\tif i > idx && num[idx] == '0' {\n\t\t\tbreak\n\t\t}\n\t\tsub := num[idx : i+1]\n\t\tval, _ := strconv.Atoi(sub)\n\t\tif idx == 0 {\n\t\t\tbtAddOperators(num, target, i+1, sub, val, val, res)\n\t\t} else {\n\t\t\tbtAddOperators(num, target, i+1, path+\"+\"+sub, eval+val, val, res)\n\t\t\tbtAddOperators(num, target, i+1, path+\"-\"+sub, eval-val, -val, res)\n\t\t\tbtAddOperators(num, target, i+1, path+\"*\"+sub, eval-prev+prev*val, prev*val, res)\n\t\t}\n\t}\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\ndef add_operators(num: str, target: int) -> List[str]:\n    res: List[str] = []\n    _bt_add_operators(num, target, 0, \"\", 0, 0, res)\n    return res\n\ndef _bt_add_operators(\n    num: str,\n    target: int,\n    idx: int,\n    path: str,\n    eval_: int,\n    prev: int,\n    res: List[str],\n) -> None:\n    if idx == len(num):\n        if eval_ == target:\n            res.append(path)\n        return\n    for i in range(idx, len(num)):\n        if i > idx and num[idx] == \"0\":\n            break\n        sub = num[idx : i + 1]\n        val = int(sub)\n        if idx == 0:\n            _bt_add_operators(num, target, i + 1, sub, val, val, res)\n        else:\n            _bt_add_operators(num, target, i + 1, path + \"+\" + sub, eval_ + val, val, res)\n            _bt_add_operators(num, target, i + 1, path + \"-\" + sub, eval_ - val, -val, res)\n            _bt_add_operators(\n                num, target, i + 1, path + \"*\" + sub, eval_ - prev + prev * val, prev * val, res\n            )"
+  }
+ },
+ {
+  "id": "imp-32-generate-binary-strings",
+  "title": "Generate Binary Strings",
+  "difficulty": "Easy",
+  "course": "Backtracking",
+  "topic": "Reference problems",
+  "tags": [
+   "backtracking",
+   "string"
+  ],
+  "pattern": "DFS generate binary strings",
+  "summary": "Branch by appending '0' or '1' until length n",
+  "brief": {
+   "statements": [
+    "Given an integer n, return all 2^n strings of length n that use only the characters '0' and '1', in any order.",
+    "Branch by appending '0' or '1' until length n."
+   ],
+   "recipe": "DFS generate binary strings; Branch by appending '0' or '1' until length n",
+   "equation": null
+  },
+  "timeComplexity": "O(n · 2^n)",
+  "spaceComplexity": "O(n · 2^n)",
+  "echoes": [],
+  "similar": [
+   "imp-34-generate-parentheses",
+   "imp-33-strobogrammatic-number-ii",
+   "imp-30-decode-numbers",
+   "imp-31-expression-add-operators"
+  ],
+  "legacyRoom": "backtracking/binary-strings",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func genBinStrings(n int) []string {\n\tres := make([]string, 0)\n\tbtBin(\"\", n, &res)\n\treturn res\n}\n\nfunc btBin(path string, n int, res *[]string) {\n\tif len(path) == n {\n\t\t*res = append(*res, path)\n\t\treturn\n\t}\n\tbtBin(path+\"0\", n, res)\n\tbtBin(path+\"1\", n, res)\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def gen_bin_strings(n):\n    res = []\n    _bt_bin(\"\", n, res)\n    return res\n\ndef _bt_bin(path, n, res):\n    if len(path) == n:\n        res.append(path)\n        return\n    _bt_bin(path + \"0\", n, res)\n    _bt_bin(path + \"1\", n, res)"
+  }
+ },
+ {
+  "id": "imp-33-strobogrammatic-number-ii",
+  "title": "Strobogrammatic Number II",
+  "difficulty": "Hard",
+  "course": "Backtracking",
+  "topic": "Reference problems",
+  "tags": [
+   "backtracking",
+   "string"
+  ],
+  "pattern": "Two-pointer strobogrammatic generation",
+  "summary": "Fill pairs from both ends with 00/11/88/69/96 (never 00 at the outer rim); middle gets 0/1/8 when odd",
+  "brief": {
+   "statements": [
+    "Given an integer n ≥ 1, return every strobogrammatic number of length n (it reads the same after a 180° turn), as strings in any order. A number may start with 0 only when n = 1.",
+    "Fill pairs from both ends with 00/11/88/69/96 (never 00 at the outer rim); middle gets 0/1/8 when odd."
+   ],
+   "recipe": "Two-pointer strobogrammatic generation; Fill pairs from both ends with 00/11/88/69/96 (never 00 at the outer rim); middle gets 0/1/8 when odd",
+   "equation": null
+  },
+  "timeComplexity": "O(n · 5^(n/2))",
+  "spaceComplexity": "O(n · 5^(n/2))",
+  "echoes": [],
+  "similar": [
+   "imp-32-generate-binary-strings",
+   "imp-34-generate-parentheses",
+   "imp-36-letter-combinations-of-a-phone-number",
+   "imp-31-expression-add-operators"
+  ],
+  "legacyRoom": "backtracking/strobogrammatic-number-ii",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func genStroboNums(n int) []string {\n\tres := make([]string, 0)\n\tif n == 0 {\n\t\treturn res\n\t}\n\tpath := make([]byte, n)\n\tbtStrobo(path, 0, n-1, &res)\n\treturn res\n}\n\nfunc btStrobo(path []byte, low, high int, res *[]string) {\n\tif low > high {\n\t\t*res = append(*res, string(path))\n\t\treturn\n\t}\n\tif low == high {\n\t\tfor _, c := range []byte{'0', '1', '8'} {\n\t\t\tpath[low] = c\n\t\t\t*res = append(*res, string(path))\n\t\t}\n\t\treturn\n\t}\n\tpairs := [][2]byte{{'0', '0'}, {'1', '1'}, {'8', '8'}, {'6', '9'}, {'9', '6'}}\n\tfor _, pair := range pairs {\n\t\tif low == 0 && pair[0] == '0' {\n\t\t\tcontinue\n\t\t}\n\t\tpath[low] = pair[0]\n\t\tpath[high] = pair[1]\n\t\tbtStrobo(path, low+1, high-1, res)\n\t}\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\ndef gen_strobo_nums(n: int) -> List[str]:\n    res: List[str] = []\n    if n == 0:\n        return res\n    path = ['\\0'] * n\n    _bt_strobo(path, 0, n - 1, res)\n    return res\n\ndef _bt_strobo(path: List[str], low: int, high: int, res: List[str]) -> None:\n    if low > high:\n        res.append(''.join(path))\n        return\n    if low == high:\n        for c in ['0', '1', '8']:\n            path[low] = c\n            res.append(''.join(path))\n        return\n    pairs = [('0', '0'), ('1', '1'), ('8', '8'), ('6', '9'), ('9', '6')]\n    for pair in pairs:\n        if low == 0 and pair[0] == '0':\n            continue\n        path[low] = pair[0]\n        path[high] = pair[1]\n        _bt_strobo(path, low + 1, high - 1, res)"
+  }
+ },
+ {
+  "id": "imp-34-generate-parentheses",
+  "title": "Generate Parentheses",
+  "difficulty": "Medium",
+  "course": "Backtracking",
+  "topic": "Reference problems",
+  "tags": [
+   "backtracking",
+   "string"
+  ],
+  "pattern": "Backtracking valid parentheses",
+  "summary": "Add '(' while open<n; add ')' while close<open",
+  "brief": {
+   "statements": [
+    "Given an integer n, return every string of n '(' and n ')' characters that is a well-formed (balanced) parentheses sequence, in any order.",
+    "Add '(' while open<n; add ')' while close<open."
+   ],
+   "recipe": "Backtracking valid parentheses; Add '(' while open<n; add ')' while close<open",
+   "equation": null
+  },
+  "timeComplexity": "O(n · C_n)",
+  "spaceComplexity": "O(n · C_n)",
+  "echoes": [],
+  "similar": [
+   "imp-32-generate-binary-strings",
+   "imp-33-strobogrammatic-number-ii",
+   "imp-36-letter-combinations-of-a-phone-number"
+  ],
+  "legacyRoom": "backtracking/generate-parentheses",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func genValidParen(n int) []string {\n\tres := make([]string, 0)\n\tbtParen(n, 0, 0, \"\", &res)\n\treturn res\n}\n\nfunc btParen(n, open, close int, path string, res *[]string) {\n\tif len(path) == 2*n {\n\t\t*res = append(*res, path)\n\t\treturn\n\t}\n\tif open < n {\n\t\tbtParen(n, open+1, close, path+\"(\", res)\n\t}\n\tif close < open {\n\t\tbtParen(n, open, close+1, path+\")\", res)\n\t}\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\ndef gen_valid_paren(n: int) -> List[str]:\n    res: List[str] = []\n    _bt_paren(n, 0, 0, \"\", res)\n    return res\n\ndef _bt_paren(n: int, open_: int, close_: int, path: str, res: List[str]) -> None:\n    if len(path) == 2 * n:\n        res.append(path)\n        return\n    if open_ < n:\n        _bt_paren(n, open_ + 1, close_, path + \"(\", res)\n    if close_ < open_:\n        _bt_paren(n, open_, close_ + 1, path + \")\", res)"
+  }
+ },
+ {
+  "id": "imp-36-letter-combinations-of-a-phone-number",
+  "title": "Letter Combinations of a Phone Number",
+  "difficulty": "Medium",
+  "course": "Backtracking",
+  "topic": "Reference problems",
+  "tags": [
+   "backtracking",
+   "string"
+  ],
+  "pattern": "Phone keypad letter combinations",
+  "summary": "Map each digit to letters; branch for every letter at every digit",
+  "brief": {
+   "statements": [
+    "Given a string digits made of the characters '2'–'9', return every letter string it could spell on a phone keypad (2 → abc, 3 → def, 4 → ghi, 5 → jkl, 6 → mno, 7 → pqrs, 8 → tuv, 9 → wxyz), in any order; if digits is empty, return an empty list.",
+    "Map each digit to letters; branch for every letter at every digit."
+   ],
+   "recipe": "Phone keypad letter combinations; Map each digit to letters; branch for every letter at every digit",
+   "equation": null
+  },
+  "timeComplexity": "O(s · 4^s)",
+  "spaceComplexity": "O(s · 4^s)",
+  "echoes": [
+   "guard-empty"
+  ],
+  "similar": [
+   "imp-33-strobogrammatic-number-ii",
+   "imp-34-generate-parentheses"
+  ],
+  "legacyRoom": "backtracking/phone-combinations",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "var phonePad = []string{\"0\", \"1\", \"abc\", \"def\", \"ghi\", \"jkl\", \"mno\", \"pqrs\", \"tuv\", \"wxyz\"}\n\nfunc letterCombinations(digits string) []string {\n\tif len(digits) == 0 {\n\t\treturn []string{}\n\t}\n\tres := make([]string, 0)\n\tbtLetters(digits, 0, \"\", &res)\n\treturn res\n}\n\nfunc btLetters(digits string, idx int, path string, res *[]string) {\n\tif idx == len(digits) {\n\t\t*res = append(*res, path)\n\t\treturn\n\t}\n\tletters := phonePad[digits[idx]-'0']\n\tfor i := 0; i < len(letters); i++ {\n\t\tbtLetters(digits, idx+1, path+string(letters[i]), res)\n\t}\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\nPHONE_PAD = [\"0\", \"1\", \"abc\", \"def\", \"ghi\", \"jkl\", \"mno\", \"pqrs\", \"tuv\", \"wxyz\"]\n\ndef letter_combinations(digits: str) -> List[str]:\n    if len(digits) == 0:\n        return []\n    res: List[str] = []\n    _bt_letters(digits, 0, \"\", res)\n    return res\n\ndef _bt_letters(digits: str, idx: int, path: str, res: List[str]) -> None:\n    if idx == len(digits):\n        res.append(path)\n        return\n    letters = PHONE_PAD[ord(digits[idx]) - ord(\"0\")]\n    for ch in letters:\n        _bt_letters(digits, idx + 1, path + ch, res)"
+  }
+ },
+ {
+  "id": "imp-37-maximum-length-of-a-concatenated-string-with-uni",
+  "title": "Maximum Length of a Concatenated String with Unique Characters",
+  "difficulty": "Hard",
+  "course": "Backtracking",
+  "topic": "Reference problems",
+  "tags": [
+   "backtracking",
+   "bitmask"
+  ],
+  "pattern": "Bitmask backtracking over unique strings",
+  "summary": "Each string as 26-bit mask; skip internal duplicates; include if no overlap",
+  "brief": {
+   "statements": [
+    "Given an array arr of lowercase strings, return the maximum length of a string formed by concatenating some of them (kept in their original order) whose characters are all distinct; return 0 if no string can be used.",
+    "Each string as 26-bit mask; skip internal duplicates; include if no overlap."
+   ],
+   "recipe": "Bitmask backtracking over unique strings; Each string as 26-bit mask; skip internal duplicates; include if no overlap",
+   "equation": null
+  },
+  "timeComplexity": "O(2^n)",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "running-best"
+  ],
+  "similar": [
+   "imp-72-maximum-and-sum-of-array",
+   "prep-strings-count-words-obtained-after-adding-a-letter",
+   "prep-math-cinema-seat-allocation",
+   "imp-79-partition-array-into-two-arrays-to-minimize-sum-"
+  ],
+  "legacyRoom": "backtracking/maximum-unique-concatenation",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "import \"math/bits\"\n\nfunc maxLength(arr []string) int {\n\tvar masks []uint\n\tfor _, s := range arr {\n\t\tmask := uint(0)\n\t\tdup := false\n\t\tfor i := 0; i < len(s); i++ {\n\t\t\tbit := uint(1) << (s[i] - 'a')\n\t\t\tif mask&bit > 0 {\n\t\t\t\tdup = true\n\t\t\t\tbreak\n\t\t\t}\n\t\t\tmask |= bit\n\t\t}\n\t\tif !dup {\n\t\t\tmasks = append(masks, mask)\n\t\t}\n\t}\n\tres := 0\n\tbtMaxLength(masks, 0, 0, &res)\n\treturn res\n}\n\nfunc btMaxLength(masks []uint, idx int, path uint, res *int) {\n\tcnt := bits.OnesCount(path)\n\tif cnt > *res {\n\t\t*res = cnt\n\t}\n\tfor i := idx; i < len(masks); i++ {\n\t\tif path&masks[i] == 0 {\n\t\t\tbtMaxLength(masks, i+1, path|masks[i], res)\n\t\t}\n\t}\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\ndef max_length(arr: List[str]) -> int:\n    masks: List[int] = []\n    for s in arr:\n        mask = 0\n        dup = False\n        for ch in s:\n            bit = 1 << (ord(ch) - ord('a'))\n            if mask & bit:\n                dup = True\n                break\n            mask |= bit\n        if not dup:\n            masks.append(mask)\n    res = [0]\n    _bt_max_length(masks, 0, 0, res)\n    return res[0]\n\ndef _bt_max_length(masks: List[int], idx: int, path: int, res: List[int]) -> None:\n    cnt = bin(path).count(\"1\")\n    if cnt > res[0]:\n        res[0] = cnt\n    for i in range(idx, len(masks)):\n        if path & masks[i] == 0:\n            _bt_max_length(masks, i + 1, path | masks[i], res)"
+  }
+ }
+]

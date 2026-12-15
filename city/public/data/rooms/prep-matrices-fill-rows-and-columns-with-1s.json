@@ -1,0 +1,53 @@
+{
+  "id": "prep-matrices-fill-rows-and-columns-with-1s",
+  "setting": "tiled-floor",
+  "kit": "tile-march",
+  "settingLine": "Before-and-after tiled floor centered on the only original one.",
+  "anchor": {
+    "owner": null,
+    "beacon": "tile-march",
+    "performer": null,
+    "action": "Mark row 1 and column 1 from the original matrix, then write the cross-shaped result.",
+    "face": "Focused on the active worked-example state, with hands and gaze directed toward the next verified step."
+  },
+  "support": [],
+  "cast": [
+    "link",
+    "bruno"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "The sole original 1 at (1,1) fills its row and column, creating rows 010 / 111 / 010.",
+  "modifiers": [],
+  "props": [],
+  "turn": "The border remembers for you.",
+  "oddity": "A single center seed becomes five ones without filling the four corners.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "medium",
+    "light": "Warm room light with the input, active state, and output legible at thumbnail scale.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(m·n)"
+  },
+  "trap": "Keep a set of rows and a set of columns, or copy the whole matrix — space the two border lanes already hold for free.",
+  "probe": {
+    "room": "Before-and-after tiled floor centered on the only original one.",
+    "who": "Mark row 1 and column 1 from the original matrix, then write the cross-shaped result.",
+    "impossible": "A single center seed becomes five ones without filling the four corners.",
+    "means": "collect original one rows and columns before applying changes"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/tiled-floor/tile-march/prep-matrices-fill-rows-and-columns-with-1s/variants/room-extended.png",
+      "sha256": "89d4b54b3657949ded9055e290c2bf9a1665e9d4ca834f9248c759a6abce57a0",
+      "bytes": 2376420,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/matrices/fill-rows-and-columns-with-1s/extended.f28e58c71ec0.webp",
+      "optimizedSha256": "f28e58c71ec021d6f6fee7e208b14ea47f2bd68d2b9c960d973266a55c27de0d"
+    }
+  ]
+}

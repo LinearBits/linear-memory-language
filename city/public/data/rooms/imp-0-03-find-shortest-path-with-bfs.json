@@ -1,0 +1,71 @@
+{
+  "id": "imp-0-03-find-shortest-path-with-bfs",
+  "setting": "partition-maze",
+  "kit": "gigabyte",
+  "settingLine": "Stone cellar maze, low mortared partitions over a graph plan, a lantern alcove at the far junction.",
+  "anchor": {
+    "owner": "gigabyte",
+    "beacon": null,
+    "performer": null,
+    "action": "Standing on source slab 0 as a green predecessor trail runs through 2 and 6 to destination 5 in three edges.",
+    "face": "Hunger-joy — grin wide, eyes crescent-happy, belly plate forward, claws spread on the landing slab, rings spreading outward."
+  },
+  "support": [],
+  "cast": [
+    "ness"
+  ],
+  "witness": {
+    "human": "ness",
+    "doing": "beside the mortared partition, one hand at her chin as she studies the green predecessor trail",
+    "face": "Doubting lean — brows up, head craned back, mouth open a slit, weight rocked onto the back heel, both eyes on the shortest path"
+  },
+  "null_marker": null,
+  "data": "Room data: seven nodes 0..6, undirected edges 0–1, 0–2, 1–3, 2–3, 2–6, 3–4, 4–5, 5–6. Source 0, destination 5. The highlighted shortest path is [0,2,6,5], three edges; the reverse predecessor chain is 5←6←2←0.",
+  "modifiers": [
+    {
+      "name": "visited",
+      "where": "the three edges 0–2, 2–6, 6–5 glow green as the recorded shortest predecessor trail"
+    }
+  ],
+  "props": [],
+  "turn": "walk back the parent trail",
+  "oddity": "The recorded predecessor trail glows backward from destination 5 through 6 and 2 to source 0, exposing the three-edge route.",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "medium",
+    "light": "One lantern pool deep at the destination alcove, cold shadow stretching back down the corridors.",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(V+E)"
+  },
+  "trap": "Reaching for depth-first search — it finds a path, but not the one with the fewest edges.",
+  "probe": {
+    "room": "the stone cellar maze with a lantern alcove at the far junction",
+    "who": "a teal lizard landed on the entrance slab, rings running to the lit alcove",
+    "impossible": "the green trail glows backward from 5 through 6 and 2 to 0",
+    "means": "BFS records predecessors and returns shortest path [0,2,6,5] after three edges"
+  },
+  "images": [
+    {
+      "role": "parent",
+      "roomId": "problem",
+      "sourcePath": "art/rooms/problems/partition-maze/gigabyte/imp-0-03-find-shortest-path-with-bfs/room.png",
+      "sha256": "22b20e3269ea36b578dc7584cad1dc1c997ea858e13adbbf11a4424fbe69ceb1",
+      "bytes": 1461008,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/graphs/imp-0-03-find-shortest-path-with-bfs.39da07057542.webp",
+      "optimizedSha256": "39da070575425b5431653b8eb33c586fcd06f92fe54b47ae5c67de623c44fd48"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/partition-maze/gigabyte/imp-0-03-find-shortest-path-with-bfs/variants/room-extended.png",
+      "sha256": "88c268e95322aa1be253df9f29673c910ecb41e5f7e978dc78fe25bede37da5b",
+      "bytes": 1492137,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/graphs/imp-0-03-find-shortest-path-with-bfs/extended.036df55d0307.webp",
+      "optimizedSha256": "036df55d030751edf6a2fe029af8334767d93ab93833b015d61c0ce99c8fa0f4"
+    }
+  ]
+}

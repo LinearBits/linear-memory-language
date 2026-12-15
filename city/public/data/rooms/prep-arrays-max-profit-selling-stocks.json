@@ -1,0 +1,57 @@
+{
+  "id": "prep-arrays-max-profit-selling-stocks",
+  "setting": "pantry-run",
+  "kit": "rolled-sheet",
+  "settingLine": "Walkable market-stall coin pantry with six fixed price crates under canvas, a neutral foreground rug, and a green route to a far opening.",
+  "anchor": {
+    "owner": null,
+    "beacon": "rolled-sheet",
+    "performer": "leo",
+    "action": "Leo carries only the live minimum price and best profit across [7,1,5,3,6,4]; a remembered one-coin tray follows him from price 1 to the later price 6, where the gain is 5.",
+    "face": "Calm upward build: brows level, lids half-lowered, small closed smile, compact head toward the next crate while one hand holds the two-mark sheet and the other drops a blank torn page without looking."
+  },
+  "support": [],
+  "cast": [
+    "leo",
+    "prof-quest"
+  ],
+  "witness": {
+    "human": "prof-quest",
+    "doing": "Quest holds a small payout stack beside the later price-6 crate and turns toward the impossible one-coin tray following Leo.",
+    "face": "Flustered double-take: wide eyes and open mouth aimed at the moving tray, shoulders pulled toward it while the coin gain stays in both hands."
+  },
+  "null_marker": null,
+  "data": "Six fixed day prices [7,1,5,3,6,4]. Buy at day index 1 for 1 and sell later at day index 4 for 6; maximum profit is 5. A separate moving memory tray is not a seventh input crate.",
+  "modifiers": [],
+  "props": [],
+  "turn": "cheapest buy follows behind you",
+  "oddity": "A separate wheeled brass memory tray carrying one coin rolls after Leo's heel, tethered by a curved trail to the fixed second price-1 crate as he reaches the later price-6 crate.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "subtle",
+    "light": "Warm even daylight through canvas, soft and shadowless, still morning air, the coins dull not shining.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "Check every buy-and-sell pair: the second loop that never needed to exist.",
+  "probe": {
+    "room": "the market coin pantry with a canvas wall",
+    "who": "Leo in huge glasses with a compact upper body and long bottom-heavy legs, one two-mark clipboard, and a bin of blank torn pages at his boot",
+    "impossible": "a copied one-coin minimum tray rolling after Leo while its original price-1 crate stays fixed in the six-price run",
+    "means": "one pass; minP = min(minP, p); best = max(best, p - minP)"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-alternate-visual-cue",
+      "sourcePath": "art/rooms/problems/pantry-run/rolled-sheet/prep-arrays-max-profit-selling-stocks/variants/room-audit-scene-texture-v1.png",
+      "sha256": "4b53b809cd3a880b997bf125ae4325f9f036246ae7b9cf1492823e2c604d8c7a",
+      "bytes": 2498399,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/arrays/max-profit-selling-stocks/alternate/visual-cue.2e6298a81a5b.webp",
+      "optimizedSha256": "2e6298a81a5b7bd5c2633399fe680a5efd1c32438015698b0774402748da54b8"
+    }
+  ]
+}

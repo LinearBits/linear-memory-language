@@ -1,0 +1,93 @@
+{
+  "id": "imp-29-combination-sum-ii",
+  "setting": "pantry-run",
+  "kit": "badger",
+  "settingLine": "Pantry: a sloping cellar shelf of graded bins, a wall scale at its end, a fork-riddled tunnel below.",
+  "anchor": {
+    "owner": "badger",
+    "beacon": null,
+    "performer": null,
+    "action": "Tunneling past the second bin's fork, pickaxe mid-swing into the next, the tunnel ahead open, baskets of jars unheld at finished ends.",
+    "face": "determination: brows down and in, lids narrowed, lower lip over set jaw, head low, shoulders forward, weight on the front paw"
+  },
+  "support": [
+    {
+      "owner": null,
+      "beacon": "barrier",
+      "performer": "ness",
+      "doing": "lowering a striped sawhorse across a duplicate fork beside the second one-pebble jar; an open unique fork remains",
+      "face": "firm refusal: brows level, mouth closed and firm, chin down, one hand lowering the bar, body already turning away"
+    }
+  ],
+  "cast": [
+    "ness",
+    "link"
+  ],
+  "witness": {
+    "human": "link",
+    "doing": "one pace in on the side wall at the plate's near edge, flinching back from the fork sealing itself shut",
+    "face": "wince: shoulders up, teeth showing, head turned to the sealing fork, flinching lean-back, weight off the front foot"
+  },
+  "null_marker": null,
+  "data": "Seven candidate jars in input order 10,1,2,7,6,1,5; target 8. Unique answers [1,1,6], [1,2,5], [1,7], [2,6]. The two 1 jars are distinct inputs, while duplicate result branches are skipped.",
+  "modifiers": [
+    {
+      "name": "sorting",
+      "where": "the bins already stand graded by pebble count along the sloping shelf — the order is handed over, nobody sorts"
+    },
+    {
+      "name": "duplicate detection",
+      "where": "the two identical one-pebble jars standing side by side in the graded run"
+    }
+  ],
+  "props": [
+    {
+      "id": "open-lids-behind",
+      "where": "bins behind Badger's current fork have their lids flipped up — indices already spent"
+    },
+    {
+      "id": "skipped-lid",
+      "where": "exactly one bin left lidded between the opened ones: the second twin, skipped so the same combination is not built twice"
+    }
+  ],
+  "turn": "sorted, skip twins, stop early",
+  "oddity": "The jars in the bins ahead swell as Badger's tunnel advances; the first jar too heavy for the scale seals its own fork shut.",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "medium",
+    "light": "one pool of lamplight over the wall scale, the graded shelf in long shadow, held-breath air, no draught",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(m * 2^n)"
+  },
+  "trap": "Building every subset and filtering those that sum to the target — sorting first lets the row be cut and the duplicate branches skipped.",
+  "probe": {
+    "room": "the cellar pantry with graded bins and a wall scale",
+    "who": "a miner badger tunneling under the bins, a teen detective lowering a striped bar across one fork, a goggled boy wincing",
+    "impossible": "jars swelling as the dig advances until one too heavy for the scale seals its own fork",
+    "means": "sort, walk the bins from the current index while the value still fits the remaining target, skip a value equal to its predecessor at the same depth, recurse with target minus the value"
+  },
+  "images": [
+    {
+      "role": "parent",
+      "roomId": "problem",
+      "sourcePath": "art/rooms/problems/pantry-run/badger/imp-29-combination-sum-ii/room.png",
+      "sha256": "b31b41209fca2c29374b228baae878d202e2853cf81e764bb33845fcf3ce739b",
+      "bytes": 1420175,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/backtracking/combination-sum-ii.ff4176cbc0ef.webp",
+      "optimizedSha256": "ff4176cbc0ef6bac30a9767df53497e1a44375b74f4b1524a6373f19a34178a0"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/pantry-run/badger/imp-29-combination-sum-ii/variants/room-extended.png",
+      "sha256": "8c6f2e5c3d9ac02697cacf91e86253b326c1325f2ad2c4e6c0e70211400ce127",
+      "bytes": 1463545,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/backtracking/combination-sum-ii/extended.c729d62c95c9.webp",
+      "optimizedSha256": "c729d62c95c9f3104cd836aaafbadf4247da6e4f3a051f4190a7fea1b9198524"
+    }
+  ]
+}

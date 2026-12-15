@@ -1,0 +1,53 @@
+{
+  "id": "prep-matrices-nearest-bikes",
+  "setting": "tiled-floor",
+  "kit": "magnifying-glass",
+  "settingLine": "Tiled floor with a person and two equally near bikes.",
+  "anchor": {
+    "owner": null,
+    "beacon": "magnifying-glass",
+    "performer": null,
+    "action": "Measure orthogonal steps to each bike and retain the minimum distance.",
+    "face": "Focused on the active worked-example state, with hands and gaze directed toward the next verified step."
+  },
+  "support": [],
+  "cast": [
+    "prof-quest",
+    "leo"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "Y is at (1,1), bikes X at (2,3) and (3,0). Both Manhattan distances are 3, so the minimum is 3.",
+  "modifiers": [],
+  "props": [],
+  "turn": "Rows plus columns, no diagonals.",
+  "oddity": "Two separate three-step routes make the tie visible on the exact four-by-four board.",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "medium",
+    "light": "Warm room light with the input, active state, and output legible at thumbnail scale.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(m·n)"
+  },
+  "trap": "Send a wavefront out from every worker — a whole search per person when the answer is one subtraction per pair.",
+  "probe": {
+    "room": "Tiled floor with a person and two equally near bikes.",
+    "who": "Measure orthogonal steps to each bike and retain the minimum distance.",
+    "impossible": "Two separate three-step routes make the tie visible on the exact four-by-four board.",
+    "means": "evaluate row distance plus column distance for each X and take the minimum"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/tiled-floor/magnifying-glass/prep-matrices-nearest-bikes/variants/room-extended.png",
+      "sha256": "29e87dab8c4bc0c066edfd394607d54754d87670a88862c9a1b2a01064c960ea",
+      "bytes": 2308817,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/matrices/nearest-bikes/extended.baec4ce892b4.webp",
+      "optimizedSha256": "baec4ce892b4dee93f87be3b7ce795b52e1bffa57d55bb0696d31f9559fdb834"
+    }
+  ]
+}

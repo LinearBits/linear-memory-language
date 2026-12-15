@@ -1,0 +1,43 @@
+{
+  "$schema": "../signature.schema.json",
+  "schemaVersion": 1,
+  "patternId": "pattern-backtracking",
+  "displayName": "Backtracking",
+  "scope": "course",
+  "source": {
+    "collection": "pattern-memory-scenes",
+    "memorySceneId": "backtracking",
+    "palace": "algorithms-house",
+    "semanticCue": "Advance four steps, retract two, then try a clearly different branch."
+  },
+  "sceneAssetIds": ["badger", "sad-return", "barrier"],
+  "signature": {
+    "tempo": {"bpm": 108, "unit": "quarter"},
+    "meter": "3/4",
+    "bars": 4,
+    "tonality": {"tonic": "C", "mode": "aeolian"},
+    "motif": {
+      "notation": "scale-degree",
+      "degrees": ["1", "2", "3", "4", "3", "2", "5", "6"],
+      "durations": ["e", "e", "e", "e", "s", "s", "s", "s"]
+    },
+    "leadTimbre": "pizzicato strings and bassoon",
+    "arrangement": "Bar 1 states the hook clearly; bar 2 repeats it; bar 3 performs the semantic variation; bar 4 resolves to the tonic and loops seamlessly into bar 1.",
+    "semanticMapping": "Advance four steps, retract two, then try a clearly different branch."
+  },
+  "generation": {
+    "promptFile": "prompt.md",
+    "negativePrompt": "No vocals, speech, lyrics, named artists, song or franchise imitation, recognizable existing melody, copyrighted samples, harsh retro-game beeps, alarms, trailer drums, cinematic risers, sudden impacts, dense ambience, long reverb, tempo drift, key change, fade-in, fade-out, silence pad, or audible loop seam."
+  },
+  "render": {
+    "seamlessLoop": true,
+    "sampleRateHz": 48000,
+    "bitDepth": 24,
+    "integratedLufs": -18,
+    "truePeakDbtp": -1,
+    "formats": ["wav", "ogg", "mp3"],
+    "reservedFiles": {"motifMidi": "motif.mid", "master": "loop-master.wav", "web": "loop.ogg", "fallback": "loop.mp3"}
+  },
+  "bindings": {"problemIds": []},
+  "status": "designed"
+}

@@ -1,0 +1,57 @@
+{
+  "id": "prep-math-is-binary",
+  "setting": "pantry-run",
+  "kit": "byte-switches",
+  "settingLine": "A wood-walled workshop has a plain eight-switch panel beside a power-of-two proof board.",
+  "anchor": {
+    "owner": null,
+    "beacon": "byte-switches",
+    "performer": "leo",
+    "action": "A boy points along the eight-switch row while one lever stands up and seven lie down.",
+    "face": "Methodical: brows level, lips pressed, one finger on the raised switch, arm along the row, eyes on that switch, head still."
+  },
+  "support": [],
+  "cast": [
+    "leo",
+    "dex"
+  ],
+  "witness": {
+    "human": "dex",
+    "doing": "two paces in on the side wall, both hands lifted from his coat, body turned to the closing lockers",
+    "face": "Wonder tipping into alarm: brows high, lids wide, mouth open, head thrown back, weight on the heels, eyes on the lockers slamming together"
+  },
+  "null_marker": null,
+  "data": "The board reads 8=00001000, 8 & 7=0, power of two=true; exactly one of eight switches is up.",
+  "modifiers": [],
+  "props": [],
+  "turn": "One bit set, nothing else.",
+  "oddity": "The eight-chip and seven-chip lockers swing shut against each other over his hand and empty themselves into the third locker, which stays bare.",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "medium",
+    "light": "One pool of lamplight deep on the switch row, long shadows running back down the locker wall.",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(1)"
+  },
+  "trap": "Looping to count the set bits when a single AND against n-1 already answers it — and forgetting the n > 0 guard.",
+  "probe": {
+    "room": "the workshop with one eight-switch panel and proof board",
+    "who": "a small boy in huge glasses holding one raised toggle, the rest flat",
+    "impossible": "only one of eight levers standing up while the bitwise AND with seven becomes zero",
+    "means": "n > 0 and n & (n - 1) == 0 — clearing the lowest set bit leaves nothing when only one bit is set"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/pantry-run/byte-switches/prep-math-is-binary/variants/room-extended.png",
+      "sha256": "b042772b9f1e73d590ae67f8b2bedfd628d117e586bb6a35554e746839201ac3",
+      "bytes": 2753030,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/math/is-binary/extended.6d0f3297b16d.webp",
+      "optimizedSha256": "6d0f3297b16df7f4092d86318e054454d89333b9c21e51b051c1e80fc5f51828"
+    }
+  ]
+}

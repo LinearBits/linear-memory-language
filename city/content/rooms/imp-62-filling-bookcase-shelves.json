@@ -1,0 +1,81 @@
+{
+  "id": "imp-62-filling-bookcase-shelves",
+  "setting": "pantry-run",
+  "kit": "big-head",
+  "settingLine": "A reading-room book-cubby run under a clerestory: oak bins in one line, brass shelf-posts, an adjustable overhead board.",
+  "anchor": {
+    "owner": null,
+    "beacon": "big-head",
+    "performer": "tya",
+    "action": "Bottom-up body — face/head and chest about 50% canonical scale, waist-to-sole lower body exactly three times waist-to-crown upper part and visibly dominant; pointing along the three book-shelf heights 1, 3 and 2 above seven ordered books.",
+    "face": "Calm upward build: brows level, mouth closed, gaze on the next state; weight grounded through one foot at the base or earlier state."
+  },
+  "support": [],
+  "cast": [
+    "tya",
+    "h"
+  ],
+  "witness": {
+    "human": "h",
+    "doing": "standing beside the shelves, one hand at his chin while observing their heights",
+    "face": "Measured recognition — brows raised, mouth closed, gaze on the shelf-height arrows"
+  },
+  "null_marker": null,
+  "data": "Seven books in order have width-height pairs (1,1), (2,3), (2,3), (1,1), (1,1), (1,1), (1,2); each shelf fits width 4, and the minimum total height is 6.",
+  "modifiers": [
+    {
+      "name": "prefix accumulation",
+      "where": "a graduated brass width-gauge in her free hand, its level climbing as each book joins the current shelf"
+    }
+  ],
+  "props": [
+    {
+      "id": "high-water-peg",
+      "where": "the shelf-height arrows 1, 3 and 2 that mark the tallest spine on each shelf"
+    },
+    {
+      "id": "lidded-run-ahead",
+      "where": "the next bin's lid stays shut where the width gauge overflows — the inner loop breaks there"
+    }
+  ],
+  "turn": "A shelf costs its tallest.",
+  "oddity": "Shelf-height arrows light up one, three and two beside the fixed groups of books, adding themselves to the result plaque 6.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "medium",
+    "light": "Cool even daylight from the clerestory washing the whole run door-side; dust drifting, no lamp lit.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n²)"
+  },
+  "trap": "Fill every shelf as full as it will go — a greedy shelf can trap a tall book and cost more total height.",
+  "probe": {
+    "room": "the reading-room book-cubby run under a clerestory",
+    "who": "the bottom-up performer with compact upper body over long grounded legs, a pink-hoodie girl pointing at three shelf heights and a tall man watching",
+    "impossible": "three shelf-height arrows lighting 1, 3 and 2 and adding themselves to the result plaque 6",
+    "means": "dp[i] = min over shelf starts j of dp[j-1] + the tallest book in j..i, while the width fits"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-visual-cue",
+      "sourcePath": "art/rooms/problems/pantry-run/big-head/imp-62-filling-bookcase-shelves/variants/room-visual-cue-example-fixed.png",
+      "sha256": "55cb37a54ef4315e769e9ef966d9049bf03c706ba122adfddb9b1662bbce36c6",
+      "bytes": 2320209,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/dynamic-programming/filling-bookcase-shelves/visual-cue.1af3d02ed273.webp",
+      "optimizedSha256": "1af3d02ed2735506fc064c8cf2a71fd845767b413954f24642f33c6021b88962"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-alternate-visual-cue-v2-6",
+      "sourcePath": "art/rooms/problems/pantry-run/big-head/imp-62-filling-bookcase-shelves/variants/room-visual-cue-v2.6.png",
+      "sha256": "00ca72f0dab183304e12094944f74a9ca29c0708f9735d5f00cd5d84e9bd204f",
+      "bytes": 2247943,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/dynamic-programming/filling-bookcase-shelves/alternate/visual-cue-v2.6.acb679c9bb02.webp",
+      "optimizedSha256": "acb679c9bb02e3309c518a4950e8f8eb21cf536d29f21c710b1bcc3a4135add6"
+    }
+  ]
+}

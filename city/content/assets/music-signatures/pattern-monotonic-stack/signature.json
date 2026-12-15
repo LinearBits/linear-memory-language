@@ -1,0 +1,81 @@
+{
+  "$schema": "../signature.schema.json",
+  "schemaVersion": 1,
+  "patternId": "pattern-monotonic-stack",
+  "displayName": "Monotonic Stack",
+  "scope": "course",
+  "source": {
+    "collection": "pattern-memory-scenes",
+    "memorySceneId": "monotonic-stack",
+    "palace": "algorithms-house",
+    "semanticCue": "stack upward, pop, then resume"
+  },
+  "sceneAssetIds": [
+    "taller-arrival",
+    "height-lineup"
+  ],
+  "signature": {
+    "tempo": {
+      "bpm": 108,
+      "unit": "quarter"
+    },
+    "meter": "4/4",
+    "bars": 4,
+    "tonality": {
+      "tonic": "A",
+      "mode": "aeolian"
+    },
+    "motif": {
+      "notation": "scale-degree",
+      "degrees": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "3",
+        "2",
+        "4",
+        "5"
+      ],
+      "durations": [
+        "e",
+        "e",
+        "q",
+        "s",
+        "s",
+        "e",
+        "e",
+        "e"
+      ]
+    },
+    "leadTimbre": "kalimba and rim click",
+    "arrangement": "Foreground kalimba and a precise rim click sit over a muted bass anchor and one quiet sustained layer, with no more than four layers.",
+    "semanticMapping": "notes stack upward, wrong-sized upper notes pop, then ascent resumes"
+  },
+  "generation": {
+    "promptFile": "prompt.md",
+    "negativePrompt": "No vocals, speech, lyrics, named artists, song or franchise imitation, recognizable existing melody, copyrighted samples, harsh retro-game beeps, alarms, trailer drums, cinematic risers, sudden impacts, dense ambience, long reverb, tempo drift, key change, fade-in, fade-out, silence pad, or audible loop seam."
+  },
+  "render": {
+    "seamlessLoop": true,
+    "sampleRateHz": 48000,
+    "bitDepth": 24,
+    "integratedLufs": -18,
+    "truePeakDbtp": -1,
+    "formats": [
+      "wav",
+      "ogg",
+      "mp3"
+    ],
+    "reservedFiles": {
+      "motifMidi": "motif.mid",
+      "master": "loop-master.wav",
+      "web": "loop.ogg",
+      "fallback": "loop.mp3"
+    }
+  },
+  "bindings": {
+    "problemIds": []
+  },
+  "status": "designed"
+}

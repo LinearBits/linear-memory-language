@@ -1,0 +1,52 @@
+{
+  "id": "prep-stacks-queues-trapping-rain-water",
+  "setting": "pantry-run",
+  "kit": "long-arms",
+  "settingLine": "Rainy pantry basin with six indexed columns and a height-four waterline.",
+  "anchor": {
+    "owner": null,
+    "beacon": "long-arms",
+    "performer": null,
+    "action": "Water fills the interior troughs up to the limiting left wall at height four.",
+    "face": "Focused on the active worked-example state, with hands and gaze directed toward the next verified step."
+  },
+  "support": [],
+  "cast": [
+    "tya"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "Heights by index are 0:4,1:2,2:0,3:3,4:2,5:5; trapped water by index is 0,2,4,1,2,0, total 9.",
+  "modifiers": [],
+  "props": [],
+  "turn": "The shorter side's max decides",
+  "oddity": "Four interior water-depth markers show 2,4,1,2, with no water over outer walls.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "medium",
+    "light": "Warm room light with the input, active state, and output legible at thumbnail scale.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "For every bar rescan left and right for its tallest neighbour — quadratic.",
+  "probe": {
+    "room": "Rainy pantry basin with six indexed columns and a height-four waterline.",
+    "who": "Water fills the interior troughs up to the limiting left wall at height four.",
+    "impossible": "Four interior water-depth markers show 2,4,1,2, with no water over outer walls.",
+    "means": "for each index use the smaller of its left and right maxima minus its height, summing 9"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/pantry-run/long-arms/prep-stacks-queues-trapping-rain-water/variants/room-extended.png",
+      "sha256": "94be303b28f5128743384b1db0786c6256d22afd68257963b34831ca1ee891b8",
+      "bytes": 2599978,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/stacks-queues/trapping-rain-water/extended.7dd8d896c9bb.webp",
+      "optimizedSha256": "7dd8d896c9bbd41c87d53da316334e16aec24b31404dcc64aaf4382eff9c2930"
+    }
+  ]
+}

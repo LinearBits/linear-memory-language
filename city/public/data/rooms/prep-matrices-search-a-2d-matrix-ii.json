@@ -1,0 +1,53 @@
+{
+  "id": "prep-matrices-search-a-2d-matrix-ii",
+  "setting": "tiled-floor",
+  "kit": "long-arms",
+  "settingLine": "Tiled-floor sorted matrix with a four-comparison stair path.",
+  "anchor": {
+    "owner": null,
+    "beacon": "long-arms",
+    "performer": null,
+    "action": "Eliminate a column or row after each comparison while retaining sortedness.",
+    "face": "Focused on the active worked-example state, with hands and gaze directed toward the next verified step."
+  },
+  "support": [],
+  "cast": [
+    "tya",
+    "bruno"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "Start top right at 11; 11>5 move left to 7; 7>5 move left to 4; 4<5 move down to 5 and succeed.",
+  "modifiers": [],
+  "props": [],
+  "turn": "From the corner, eliminate lines.",
+  "oddity": "The path makes the top-right 11 to target 5 staircase exact.",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "subtle",
+    "light": "Warm room light with the input, active state, and output legible at thumbnail scale.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(m+n)"
+  },
+  "trap": "Binary-search every row separately — one walk in from the corner costs m plus n, not m log n.",
+  "probe": {
+    "room": "Tiled-floor sorted matrix with a four-comparison stair path.",
+    "who": "Eliminate a column or row after each comparison while retaining sortedness.",
+    "impossible": "The path makes the top-right 11 to target 5 staircase exact.",
+    "means": "move left when value exceeds target and down when value is smaller"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/tiled-floor/long-arms/prep-matrices-search-a-2d-matrix-ii/variants/room-extended.png",
+      "sha256": "7f9653f7fd130ef1f098a3eedd12ad8fa242e397ce596c34477a73fb6f1e5870",
+      "bytes": 2839940,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/matrices/search-a-2d-matrix-ii/extended.adbc7f1aaf78.webp",
+      "optimizedSha256": "adbc7f1aaf78178f024af08095a99654c5d26f0a73a93c39917fed64766f3208"
+    }
+  ]
+}

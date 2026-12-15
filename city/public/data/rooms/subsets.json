@@ -1,0 +1,66 @@
+{
+  "id": "subsets",
+  "setting": "pantry-run",
+  "kit": "badger",
+  "settingLine": "A pantry bin run of three jars whose floor opens into a branching tunnel that forks at every depth.",
+  "anchor": {
+    "owner": "badger",
+    "beacon": null,
+    "performer": null,
+    "action": "Mid-tunnel in the still-open branch, pickaxe mid-swing; every finished fork behind him ends in a basket of gathered jars sitting unheld on the floor.",
+    "face": "Determination — brows down and in, lids narrowed, lower lip over a set jaw, head low, weight on the front paw, pickaxe mid-swing."
+  },
+  "support": [],
+  "cast": [
+    "tya"
+  ],
+  "witness": {
+    "human": "tya",
+    "doing": "one pace in on the side wall at the plate's near edge, a ladle in both hands",
+    "face": "Shock — O-mouth, round eyes, whole body twisted toward the doubled jars, weight back on the heels."
+  },
+  "null_marker": null,
+  "data": "Three input jars numbered 1, 2, 3. The eight outputs are [], [1], [2], [3], [1,2], [1,3], [2,3], [1,2,3].",
+  "modifiers": [],
+  "props": [],
+  "turn": "take it or skip it",
+  "oddity": "The baskets at the finished tunnel ends are filling with jars that are still standing in the pantry bins above.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "subtle",
+    "light": "Even warm wash from the pantry's high window into the tunnel mouths, quiet air, no deep shadow.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(2ⁿ · n)"
+  },
+  "trap": null,
+  "probe": {
+    "room": "the pantry bin run with a forking tunnel in its floor",
+    "who": "a miner badger tunneling a branching tunnel, a basket at every finished end",
+    "impossible": "jars standing in their bins and sitting in several baskets at once",
+    "means": "at each item take it or skip it, recurse both ways, and collect the path at every leaf"
+  },
+  "images": [
+    {
+      "role": "parent",
+      "roomId": "problem",
+      "sourcePath": "art/rooms/problems/pantry-run/badger/subsets/room.png",
+      "sha256": "db6efdc05d0dab122bc8ed9ef4d9622a23991bd88d0a9ea02628bfb6672165bf",
+      "bytes": 1506989,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/backtracking/subsets.64c7d9538be7.webp",
+      "optimizedSha256": "64c7d9538be71283853f9ca844edfbc7ff7a2ef7d6e9aae880c1c84afb4ce2b6"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/pantry-run/badger/subsets/variants/room-extended.png",
+      "sha256": "e029bfdc10c367f07c30db6d78faa7516003c99a182bdcadc0dbc7537f72bef3",
+      "bytes": 1605740,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/backtracking/subsets/extended.dd4049fae6cb.webp",
+      "optimizedSha256": "dd4049fae6cbfadb14b3c880064dfb2f9a7f54efa6c8da18cb00719043c39bb5"
+    }
+  ]
+}

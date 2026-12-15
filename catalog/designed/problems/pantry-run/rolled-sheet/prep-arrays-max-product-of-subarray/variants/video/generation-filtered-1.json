@@ -1,0 +1,23 @@
+{
+  "problemId": "prep-arrays-max-product-of-subarray",
+  "roomId": "problem-alternate-visual-cue",
+  "selectedLogicalPath": "memory-scenes/problems/arrays/max-product-of-subarray/alternate/visual-cue.webp",
+  "videoLogicalPath": "memory-scenes/problems/arrays/max-product-of-subarray/alternate/visual-cue.mp4",
+  "model": "veo-3.1-fast-generate-001",
+  "provider": "Google Vertex AI Veo",
+  "project": "linearpad-196120",
+  "createdAt": "2026-10-20T07:51:05.872891+00:00",
+  "reference": "reference.png",
+  "referenceSha256": "03208bf1fc90fd60bc77c774c82f4f839a44d0047a42fab43874643bfd4b4dc7",
+  "prompt": "prompt.md",
+  "promptSha256": "665a0228ad24ac2e2dc0726e65bf7d0799e2320e49296c5632bf8cc562094c70",
+  "firstAndLastFrameAreTheSameImage": true,
+  "durationSeconds": 6,
+  "aspectRatio": "16:9",
+  "resolution": "720p",
+  "publication": "draft preview; not selected or published",
+  "status": "failed",
+  "operation": "projects/linearpad-196120/locations/global/publishers/google/models/veo-3.1-fast-generate-001/operations/792494a3-b0da-4c25-9acf-42e69670ae64",
+  "attempt": 1,
+  "error": "No video returned; filtered count 1"
+}

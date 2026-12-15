@@ -1,0 +1,842 @@
+{
+  "batch": 9,
+  "images": 20,
+  "jobs": [
+    {
+      "setting": "pantry-run",
+      "kit": "byte-switches",
+      "roomId": "prep-math-find-single-number",
+      "outputName": "pantry-run__byte-switches__prep-math-find-single-number.png",
+      "destination": "problems/pantry-run/byte-switches/prep-math-find-single-number/room.png",
+      "sourcePrompt": "problems/pantry-run/byte-switches/prep-math-find-single-number/prompt.md",
+      "references": [
+        {
+          "id": "pantry-run",
+          "category": "settings"
+        },
+        {
+          "id": "byte-switches",
+          "category": "beacons"
+        },
+        {
+          "id": "dex",
+          "category": "characters"
+        },
+        {
+          "id": "ben",
+          "category": "characters"
+        },
+        {
+          "id": "open-lids-behind",
+          "category": "props"
+        },
+        {
+          "id": "cross-empty-slot",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "pantry-run",
+      "kit": "byte-switches",
+      "roomId": "prep-math-hamming-distance",
+      "outputName": "pantry-run__byte-switches__prep-math-hamming-distance.png",
+      "destination": "problems/pantry-run/byte-switches/prep-math-hamming-distance/room.png",
+      "sourcePrompt": "problems/pantry-run/byte-switches/prep-math-hamming-distance/prompt.md",
+      "references": [
+        {
+          "id": "pantry-run",
+          "category": "settings"
+        },
+        {
+          "id": "byte-switches",
+          "category": "beacons"
+        },
+        {
+          "id": "tya",
+          "category": "characters"
+        },
+        {
+          "id": "ness",
+          "category": "characters"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "pantry-run",
+      "kit": "byte-switches",
+      "roomId": "prep-math-is-binary",
+      "outputName": "pantry-run__byte-switches__prep-math-is-binary.png",
+      "destination": "problems/pantry-run/byte-switches/prep-math-is-binary/room.png",
+      "sourcePrompt": "problems/pantry-run/byte-switches/prep-math-is-binary/prompt.md",
+      "references": [
+        {
+          "id": "pantry-run",
+          "category": "settings"
+        },
+        {
+          "id": "byte-switches",
+          "category": "beacons"
+        },
+        {
+          "id": "leo",
+          "category": "characters"
+        },
+        {
+          "id": "dex",
+          "category": "characters"
+        },
+        {
+          "id": "cross-empty-slot",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "pantry-run",
+      "kit": "byte-switches",
+      "roomId": "prep-math-is-odd-number",
+      "outputName": "pantry-run__byte-switches__prep-math-is-odd-number.png",
+      "destination": "problems/pantry-run/byte-switches/prep-math-is-odd-number/room.png",
+      "sourcePrompt": "problems/pantry-run/byte-switches/prep-math-is-odd-number/prompt.md",
+      "references": [
+        {
+          "id": "pantry-run",
+          "category": "settings"
+        },
+        {
+          "id": "byte-switches",
+          "category": "beacons"
+        },
+        {
+          "id": "h",
+          "category": "characters"
+        },
+        {
+          "id": "tya",
+          "category": "characters"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "pantry-run",
+      "kit": "byte-switches",
+      "roomId": "prep-math-log-two",
+      "outputName": "pantry-run__byte-switches__prep-math-log-two.png",
+      "destination": "problems/pantry-run/byte-switches/prep-math-log-two/room.png",
+      "sourcePrompt": "problems/pantry-run/byte-switches/prep-math-log-two/prompt.md",
+      "references": [
+        {
+          "id": "pantry-run",
+          "category": "settings"
+        },
+        {
+          "id": "byte-switches",
+          "category": "beacons"
+        },
+        {
+          "id": "ness",
+          "category": "characters"
+        },
+        {
+          "id": "leo",
+          "category": "characters"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "pantry-run",
+      "kit": "byte-switches",
+      "roomId": "prep-math-power-two",
+      "outputName": "pantry-run__byte-switches__prep-math-power-two.png",
+      "destination": "problems/pantry-run/byte-switches/prep-math-power-two/room.png",
+      "sourcePrompt": "problems/pantry-run/byte-switches/prep-math-power-two/prompt.md",
+      "references": [
+        {
+          "id": "pantry-run",
+          "category": "settings"
+        },
+        {
+          "id": "byte-switches",
+          "category": "beacons"
+        },
+        {
+          "id": "h",
+          "category": "characters"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "pantry-run",
+      "kit": "byte-switches",
+      "roomId": "prep-math-power-x-of-y",
+      "outputName": "pantry-run__byte-switches__prep-math-power-x-of-y.png",
+      "destination": "problems/pantry-run/byte-switches/prep-math-power-x-of-y/room.png",
+      "sourcePrompt": "problems/pantry-run/byte-switches/prep-math-power-x-of-y/prompt.md",
+      "references": [
+        {
+          "id": "pantry-run",
+          "category": "settings"
+        },
+        {
+          "id": "byte-switches",
+          "category": "beacons"
+        },
+        {
+          "id": "ness",
+          "category": "characters"
+        },
+        {
+          "id": "chalk-pair",
+          "category": "beacons"
+        },
+        {
+          "id": "leo",
+          "category": "characters"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "key-cabinet",
+      "kit": "magnifying-glass",
+      "roomId": "frequency-counts-core",
+      "outputName": "key-cabinet__magnifying-glass__frequency-counts-core.png",
+      "destination": "problems/key-cabinet/magnifying-glass/frequency-counts-core/room.png",
+      "sourcePrompt": "problems/key-cabinet/magnifying-glass/frequency-counts-core/prompt.md",
+      "references": [
+        {
+          "id": "key-cabinet",
+          "category": "settings"
+        },
+        {
+          "id": "magnifying-glass",
+          "category": "beacons"
+        },
+        {
+          "id": "prof-quest",
+          "category": "characters"
+        },
+        {
+          "id": "map-bare-tag-vs-keyed-tag",
+          "category": "props"
+        },
+        {
+          "id": "bare-hook",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "key-cabinet",
+      "kit": "magnifying-glass",
+      "roomId": "prep-arrays-two-sum",
+      "outputName": "key-cabinet__magnifying-glass__prep-arrays-two-sum.png",
+      "destination": "problems/key-cabinet/magnifying-glass/prep-arrays-two-sum/room.png",
+      "sourcePrompt": "problems/key-cabinet/magnifying-glass/prep-arrays-two-sum/prompt.md",
+      "references": [
+        {
+          "id": "key-cabinet",
+          "category": "settings"
+        },
+        {
+          "id": "magnifying-glass",
+          "category": "beacons"
+        },
+        {
+          "id": "prof-quest",
+          "category": "characters"
+        },
+        {
+          "id": "map-bare-tag-vs-keyed-tag",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "key-cabinet",
+      "kit": "magnifying-glass",
+      "roomId": "prep-hash-maps-find-most-popular-cost-books",
+      "outputName": "key-cabinet__magnifying-glass__prep-hash-maps-find-most-popular-cost-books.png",
+      "destination": "problems/key-cabinet/magnifying-glass/prep-hash-maps-find-most-popular-cost-books/room.png",
+      "sourcePrompt": "problems/key-cabinet/magnifying-glass/prep-hash-maps-find-most-popular-cost-books/prompt.md",
+      "references": [
+        {
+          "id": "key-cabinet",
+          "category": "settings"
+        },
+        {
+          "id": "magnifying-glass",
+          "category": "beacons"
+        },
+        {
+          "id": "ness",
+          "category": "characters"
+        },
+        {
+          "id": "map-bare-tag-vs-keyed-tag",
+          "category": "props"
+        },
+        {
+          "id": "high-water-peg",
+          "category": "props"
+        },
+        {
+          "id": "output-bench",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "key-cabinet",
+      "kit": "magnifying-glass",
+      "roomId": "prep-hash-maps-object-as-key",
+      "outputName": "key-cabinet__magnifying-glass__prep-hash-maps-object-as-key.png",
+      "destination": "problems/key-cabinet/magnifying-glass/prep-hash-maps-object-as-key/room.png",
+      "sourcePrompt": "problems/key-cabinet/magnifying-glass/prep-hash-maps-object-as-key/prompt.md",
+      "references": [
+        {
+          "id": "key-cabinet",
+          "category": "settings"
+        },
+        {
+          "id": "magnifying-glass",
+          "category": "beacons"
+        },
+        {
+          "id": "link",
+          "category": "characters"
+        },
+        {
+          "id": "map-bare-tag-vs-keyed-tag",
+          "category": "props"
+        },
+        {
+          "id": "bare-hook",
+          "category": "props"
+        },
+        {
+          "id": "output-bench",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "key-cabinet",
+      "kit": "magnifying-glass",
+      "roomId": "prep-hash-maps-sort-pairs",
+      "outputName": "key-cabinet__magnifying-glass__prep-hash-maps-sort-pairs.png",
+      "destination": "problems/key-cabinet/magnifying-glass/prep-hash-maps-sort-pairs/room.png",
+      "sourcePrompt": "problems/key-cabinet/magnifying-glass/prep-hash-maps-sort-pairs/prompt.md",
+      "references": [
+        {
+          "id": "key-cabinet",
+          "category": "settings"
+        },
+        {
+          "id": "magnifying-glass",
+          "category": "beacons"
+        },
+        {
+          "id": "prof-quest",
+          "category": "characters"
+        },
+        {
+          "id": "map-bare-tag-vs-keyed-tag",
+          "category": "props"
+        },
+        {
+          "id": "bare-hook",
+          "category": "props"
+        },
+        {
+          "id": "output-bench",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "key-cabinet",
+      "kit": "magnifying-glass",
+      "roomId": "prep-intervals-is-square",
+      "outputName": "key-cabinet__magnifying-glass__prep-intervals-is-square.png",
+      "destination": "problems/key-cabinet/magnifying-glass/prep-intervals-is-square/room.png",
+      "sourcePrompt": "problems/key-cabinet/magnifying-glass/prep-intervals-is-square/prompt.md",
+      "references": [
+        {
+          "id": "key-cabinet",
+          "category": "settings"
+        },
+        {
+          "id": "magnifying-glass",
+          "category": "beacons"
+        },
+        {
+          "id": "leo",
+          "category": "characters"
+        },
+        {
+          "id": "h",
+          "category": "characters"
+        },
+        {
+          "id": "map-bare-tag-vs-keyed-tag",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "key-cabinet",
+      "kit": "magnifying-glass",
+      "roomId": "prep-strings-find-all-subset-words",
+      "outputName": "key-cabinet__magnifying-glass__prep-strings-find-all-subset-words.png",
+      "destination": "problems/key-cabinet/magnifying-glass/prep-strings-find-all-subset-words/room.png",
+      "sourcePrompt": "problems/key-cabinet/magnifying-glass/prep-strings-find-all-subset-words/prompt.md",
+      "references": [
+        {
+          "id": "key-cabinet",
+          "category": "settings"
+        },
+        {
+          "id": "magnifying-glass",
+          "category": "beacons"
+        },
+        {
+          "id": "ness",
+          "category": "characters"
+        },
+        {
+          "id": "buffer",
+          "category": "characters"
+        },
+        {
+          "id": "h",
+          "category": "characters"
+        },
+        {
+          "id": "map-bare-tag-vs-keyed-tag",
+          "category": "props"
+        },
+        {
+          "id": "bare-hook",
+          "category": "props"
+        },
+        {
+          "id": "output-bench",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "key-cabinet",
+      "kit": "magnifying-glass",
+      "roomId": "prep-strings-find-first-unique-character",
+      "outputName": "key-cabinet__magnifying-glass__prep-strings-find-first-unique-character.png",
+      "destination": "problems/key-cabinet/magnifying-glass/prep-strings-find-first-unique-character/room.png",
+      "sourcePrompt": "problems/key-cabinet/magnifying-glass/prep-strings-find-first-unique-character/prompt.md",
+      "references": [
+        {
+          "id": "key-cabinet",
+          "category": "settings"
+        },
+        {
+          "id": "magnifying-glass",
+          "category": "beacons"
+        },
+        {
+          "id": "prof-quest",
+          "category": "characters"
+        },
+        {
+          "id": "buffer",
+          "category": "characters"
+        },
+        {
+          "id": "ben",
+          "category": "characters"
+        },
+        {
+          "id": "map-bare-tag-vs-keyed-tag",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "key-cabinet",
+      "kit": "magnifying-glass",
+      "roomId": "prep-strings-group-anagrams",
+      "outputName": "key-cabinet__magnifying-glass__prep-strings-group-anagrams.png",
+      "destination": "problems/key-cabinet/magnifying-glass/prep-strings-group-anagrams/room.png",
+      "sourcePrompt": "problems/key-cabinet/magnifying-glass/prep-strings-group-anagrams/prompt.md",
+      "references": [
+        {
+          "id": "key-cabinet",
+          "category": "settings"
+        },
+        {
+          "id": "magnifying-glass",
+          "category": "beacons"
+        },
+        {
+          "id": "leo",
+          "category": "characters"
+        },
+        {
+          "id": "buffer",
+          "category": "characters"
+        },
+        {
+          "id": "dex",
+          "category": "characters"
+        },
+        {
+          "id": "map-bare-tag-vs-keyed-tag",
+          "category": "props"
+        },
+        {
+          "id": "string-type-case",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "key-cabinet",
+      "kit": "magnifying-glass",
+      "roomId": "subarray-sum-k-core",
+      "outputName": "key-cabinet__magnifying-glass__subarray-sum-k-core.png",
+      "destination": "problems/key-cabinet/magnifying-glass/subarray-sum-k-core/room.png",
+      "sourcePrompt": "problems/key-cabinet/magnifying-glass/subarray-sum-k-core/prompt.md",
+      "references": [
+        {
+          "id": "key-cabinet",
+          "category": "settings"
+        },
+        {
+          "id": "magnifying-glass",
+          "category": "beacons"
+        },
+        {
+          "id": "tya",
+          "category": "characters"
+        },
+        {
+          "id": "map-bare-tag-vs-keyed-tag",
+          "category": "props"
+        },
+        {
+          "id": "bare-hook",
+          "category": "props"
+        },
+        {
+          "id": "prefix-vessel-row",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "pantry-run",
+      "kit": "magnifying-glass",
+      "roomId": "department-salaries-core",
+      "outputName": "pantry-run__magnifying-glass__department-salaries-core.png",
+      "destination": "problems/pantry-run/magnifying-glass/department-salaries-core/room.png",
+      "sourcePrompt": "problems/pantry-run/magnifying-glass/department-salaries-core/prompt.md",
+      "references": [
+        {
+          "id": "pantry-run",
+          "category": "settings"
+        },
+        {
+          "id": "magnifying-glass",
+          "category": "beacons"
+        },
+        {
+          "id": "prof-quest",
+          "category": "characters"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "pantry-run",
+      "kit": "magnifying-glass",
+      "roomId": "prep-arrays-find-majority-element",
+      "outputName": "pantry-run__magnifying-glass__prep-arrays-find-majority-element.png",
+      "destination": "problems/pantry-run/magnifying-glass/prep-arrays-find-majority-element/room.png",
+      "sourcePrompt": "problems/pantry-run/magnifying-glass/prep-arrays-find-majority-element/prompt.md",
+      "references": [
+        {
+          "id": "pantry-run",
+          "category": "settings"
+        },
+        {
+          "id": "magnifying-glass",
+          "category": "beacons"
+        },
+        {
+          "id": "prof-quest",
+          "category": "characters"
+        },
+        {
+          "id": "link",
+          "category": "characters"
+        },
+        {
+          "id": "open-lids-behind",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "pantry-run",
+      "kit": "magnifying-glass",
+      "roomId": "prep-hash-maps-find-k-closest-to-center",
+      "outputName": "pantry-run__magnifying-glass__prep-hash-maps-find-k-closest-to-center.png",
+      "destination": "problems/pantry-run/magnifying-glass/prep-hash-maps-find-k-closest-to-center/room.png",
+      "sourcePrompt": "problems/pantry-run/magnifying-glass/prep-hash-maps-find-k-closest-to-center/prompt.md",
+      "references": [
+        {
+          "id": "pantry-run",
+          "category": "settings"
+        },
+        {
+          "id": "magnifying-glass",
+          "category": "beacons"
+        },
+        {
+          "id": "leo",
+          "category": "characters"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+Use case: stylized-concept.
+Asset type: finished customer-facing Memory Language rule-study illustration.
+Input images: supplied character model sheets are identity and costume references only; DO NOT reproduce the reference sheet layout, captions, multiple poses, or a character lineup. Create one new unified scene.
+Composition: landscape 4:3 single cinematic image, rich spatial depth, camera close enough that the physical proof occupies the foreground and reads at small card size. Keep all required evidence inside a safe margin. High-end expressive feature-animation 3D render, soft tactile materials, clearly separated silhouettes, warm polished lighting. No title, caption, watermark, border, inset, explanatory diagram, or labels.
+Canonical scene contract:
+Handcrafted 1:12 miniature diorama stop-motion still, 4:3, deep focus, warm human-scale workshop, one soft light. Canonical Ness, long dark curls, black jacket, gold lapel badge, holds two visibly matching jagged halves of ONE thick plain wooden tab, one half in each hand. In front of her, a whole-tab-shaped admission slot has two broad catches at opposite ends; neither separated half can bridge them. One completed clay prize already rests in the outlet below, showing the tab was redeemed. Ness's brows lift, mouth stays flat and closed, shoulders sink and gaze follows the useless halves toward the too-wide slot. Show the break and required whole shape large. No printed ticket, numbers, keys, arrows, coins, extra people or text.
+Physical proof to preserve exactly:
+Ness holds the two matching torn halves of a stiff wooden admission tab at a whole-tab-shaped entrance slot. The delivered clay prize already rests in the outlet below; neither separate half spans the slot's two widely spaced contact catches.
+Guard:
+Show completed redemption, matching spent remnants and the unmet whole-token requirement. An ordinary reusable key or merely broken object is insufficient. This depicts the one-use contract, not the atomic mechanism, authentication strength, expiry or resistance to copied physical credentials. The tab is no hash-map numbered tag or booking-board brass key.
+Do not write conceptual or programming labels in the image. The humor comes from the visible physical consequence and the character's expressive pose.

@@ -1,0 +1,80 @@
+{
+  "$schema": "../signature.schema.json",
+  "schemaVersion": 1,
+  "patternId": "pattern-binary-search",
+  "displayName": "Binary Search",
+  "scope": "course",
+  "source": {
+    "collection": "pattern-memory-scenes",
+    "memorySceneId": "binary-search",
+    "palace": "algorithms-house",
+    "semanticCue": "halve the search toward the midpoint"
+  },
+  "sceneAssetIds": [
+    "too-hot-too-cold"
+  ],
+  "signature": {
+    "tempo": {
+      "bpm": 92,
+      "unit": "quarter"
+    },
+    "meter": "4/4",
+    "bars": 4,
+    "tonality": {
+      "tonic": "B",
+      "mode": "phrygian"
+    },
+    "motif": {
+      "notation": "scale-degree",
+      "degrees": [
+        "1",
+        "8",
+        "5",
+        "3",
+        "4",
+        "5",
+        "4",
+        "1"
+      ],
+      "durations": [
+        "q",
+        "q",
+        "e",
+        "e",
+        "s",
+        "s",
+        "s",
+        "s"
+      ]
+    },
+    "leadTimbre": "pizzicato strings and dry click",
+    "arrangement": "Foreground pizzicato strings and a dry midpoint click sit over a minimal bass anchor and one restrained harmonic layer, with no more than four layers.",
+    "semanticMapping": "pitch intervals halve toward the midpoint and one side vanishes"
+  },
+  "generation": {
+    "promptFile": "prompt.md",
+    "negativePrompt": "No vocals, speech, lyrics, named artists, song or franchise imitation, recognizable existing melody, copyrighted samples, harsh retro-game beeps, alarms, trailer drums, cinematic risers, sudden impacts, dense ambience, long reverb, tempo drift, key change, fade-in, fade-out, silence pad, or audible loop seam."
+  },
+  "render": {
+    "seamlessLoop": true,
+    "sampleRateHz": 48000,
+    "bitDepth": 24,
+    "integratedLufs": -18,
+    "truePeakDbtp": -1,
+    "formats": [
+      "wav",
+      "ogg",
+      "mp3"
+    ],
+    "reservedFiles": {
+      "motifMidi": "motif.mid",
+      "master": "loop-master.wav",
+      "web": "loop.ogg",
+      "fallback": "loop.mp3"
+    }
+  },
+  "bindings": {
+    "problemIds": []
+  },
+  "status": "designed"
+}

@@ -1,0 +1,60 @@
+{
+  "id": "course-schedule",
+  "setting": "bike-stand",
+  "kit": "gigabyte",
+  "settingLine": "The bike assembly stand beneath a five-course prerequisite board matching the staged cycle example.",
+  "anchor": {
+    "owner": "gigabyte",
+    "beacon": null,
+    "performer": null,
+    "action": "His landing ripple raises the only schedulable course parts, 3 then 4, while the red 0–1–2 cycle remains tied down.",
+    "face": "Straining frustration: braced claws, brows knotted, mouth clamped with lips pulled back, whole body straining at the unliftable circle."
+  },
+  "support": [],
+  "cast": [],
+  "witness": null,
+  "null_marker": null,
+  "data": "Room data: five courses 0..4 with exactly four directed edges 0→1, 1→2, 2→0, and 3→4. The 0–1–2 prerequisite cycle blocks three courses; Kahn's queue processes only 3 then 4, so the result is null, not false.",
+  "modifiers": [
+    {
+      "name": "Visited or seen",
+      "where": "gold rings mark only finished courses 3 and 4; courses 0, 1, and 2 remain unmarked inside the red cycle"
+    }
+  ],
+  "props": [
+    {
+      "id": "edge-list-on-the-desk",
+      "where": "a clipped edge list exactly 0→1, 1→2, 2→0, 3→4, with no other prerequisite pairs"
+    }
+  ],
+  "turn": "Two finish; three stay locked",
+  "oddity": "The closed red 0→1→2→0 string loop refuses to lift after the separate 3→4 chain finishes.",
+  "tone": {
+    "register": "comic chaos",
+    "intensity": "theatrical",
+    "light": "Mid-crash workshop daylight, one bright shaft across the stand, dust kicked up along the passing ripple.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(V+E)"
+  },
+  "trap": "Return the two processed courses as a complete order, or return false, instead of detecting that three courses remain and returning null.",
+  "probe": {
+    "room": "the bike assembly stand beneath the five-course prerequisite board",
+    "who": "Gigabyte raises courses 3 and 4 with his ripple while the other three stay tied down",
+    "impossible": "the red 0→1→2→0 loop refuses to lift after the independent 3→4 chain finishes",
+    "means": "Kahn's queue processes only 3 then 4; 2 of 5 courses finish, so the cycle makes an order impossible and the answer is null"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-alternate-book-four-prereqs",
+      "sourcePath": "art/rooms/problems/bike-stand/gigabyte/course-schedule/variants/room-book-four-prereqs.png",
+      "sha256": "8a2e57aa36e432193f3dd8d284d3c87f4b0f8eacefee5093a5b00f2a1c4284b2",
+      "bytes": 1984834,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/graphs/course-schedule/alternate/book-four-prereqs.a21aae07d184.webp",
+      "optimizedSha256": "a21aae07d1845191a7774e0e89c7c05b47ef65b7fc3451862ab4a352d0f50eaf"
+    }
+  ]
+}

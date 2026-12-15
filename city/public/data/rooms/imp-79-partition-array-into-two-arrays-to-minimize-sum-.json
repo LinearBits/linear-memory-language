@@ -1,0 +1,84 @@
+{
+  "id": "imp-79-partition-array-into-two-arrays-to-minimize-sum-",
+  "setting": "pantry-run",
+  "kit": "too-hot-too-cold",
+  "settingLine": "A vaulted cellar pantry: one long run of identical bins with sliding wooden partitions dropped across it mid-run.",
+  "anchor": {
+    "owner": null,
+    "beacon": "too-hot-too-cold",
+    "performer": "bruno",
+    "action": "Bare hand between two tested trays: the left group 3 and 9 steams at sum 12, the right group 7 and 3 frosts at sum 10, and the gap plaque reads 2.",
+    "face": "Comparison recoil — head jerked back, brows up, mouth open, testing hand still on the steaming jar, weight off the rejected side."
+  },
+  "support": [
+    {
+      "owner": null,
+      "beacon": "byte-switches",
+      "performer": "link",
+      "doing": "pointing to one of exactly eight identical toggles in one horizontal row on the wall behind the number trays",
+      "face": "Methodical — brows level, lips pressed, eyes on that one switch, head still, arm steady along the row"
+    }
+  ],
+  "cast": [
+    "bruno",
+    "link",
+    "tya"
+  ],
+  "witness": {
+    "human": "tya",
+    "doing": "at the near end of the run, chin resting on her hands as she watches the compared trays",
+    "face": "Quick shock — brows shot up, round eyes, O-mouth, head back, body twisted toward the splitting jar"
+  },
+  "null_marker": null,
+  "data": "Four numeral tiles read 3, 9, 7, 3. Two equal-size groups are [3,9] and [7,3], with tray sums 12 and 10 and minimum difference 2.",
+  "modifiers": [
+    {
+      "name": "sorting",
+      "where": "the right-half sum jars stand already graded small to large along their bins"
+    },
+    {
+      "name": "partitioning",
+      "where": "a real divider stands mid-run, left-half bins on one side, right-half bins on the other"
+    }
+  ],
+  "props": [
+    {
+      "id": "two-end-vessels",
+      "where": "two contrasted trays, the left steaming at sum 12 and the right frosted at sum 10"
+    },
+    {
+      "id": "high-water-peg",
+      "where": "a result plaque below the trays at the smallest difference found, 2"
+    }
+  ],
+  "turn": "Halve it, binary-search the complement",
+  "oddity": "The left tray steams while the right tray frosts as their sums 12 and 10 settle around a two-point gap under Bruno’s comparing hand.",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "medium",
+    "light": "One cool pool of lamplight over the middle bins, the run's ends fading into cellar dark, dust hanging",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(n·2^n)"
+  },
+  "trap": "Enumerate all 2^n subsets of the whole array and compare every split, instead of enumerating each half alone.",
+  "probe": {
+    "room": "the cellar pantry bin run with sliding partitions",
+    "who": "a big bearded man with a bare hand on the steaming middle jar; a boy at a row of eight switches",
+    "impossible": "two equal-size number trays steaming and frosting around their two-point difference",
+    "means": "list every subset sum of each half, sort one side, binary-search it for the closest complement"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-alternate-v2",
+      "sourcePath": "art/rooms/problems/pantry-run/too-hot-too-cold/imp-79-partition-array-into-two-arrays-to-minimize-sum-/variants/room-v2.png",
+      "sha256": "b91e8bdd87ca3f5721b4a96d89038563a64e50f44b6d9e15bacf7f84b37925dc",
+      "bytes": 1428181,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/dynamic-programming/partition-array-minimize-sum-difference/alternate/v2.0c48f5207d9d.webp",
+      "optimizedSha256": "0c48f5207d9d37efb656e249c7bf0e61ac87e07de32d0e56b77dc2f18f8a9522"
+    }
+  ]
+}

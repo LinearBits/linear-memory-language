@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "path": "content/memory-language/grammar.md",
+    "version": "v2.16",
+    "sha256": "387aca6ffc1abbacc37c624897de1053319be5142f8098de16762f4dbee7b79d"
+  },
+  "id": "undo-checkpoint",
+  "name": "Undo checkpoint",
+  "meaning": "restoration of the recorded state that existed before a trial change",
+  "observation": "Ness presses one bent clay star back into a retained fitted mold with a matching scalloped point. A broad thumb-sized dent identifies the same altered star. A discarded bending jig beside it follows the star's trial bend; the reseated part has recovered its earlier contour, and the remaining bent point is next.",
+  "inference": "the fitted mold preserves the earlier state; reseating the same altered piece restores that checkpoint after the trial.",
+  "hops": 2,
+  "code": "before = snapshot(state); try the change; on rollback restore state from before, including every field the trial changed.",
+  "when": "The reference saves and restores state around an attempted change, such as rollback or a backtracking checkpoint. Authoring limits: The unchanged mold must visibly preserve the distinctive prior shape and the same altered piece must return to it. General repair or a new lookalike piece is not rollback. Existing sad-return still names a failed branch; this cue adds the recorded state needed to restore it, never another set of footprints. Do not imply that returning an object to its location restores hidden data.",
+  "guard": "The same distinctive altered piece re-enters its unchanged prior-state mold; a new replacement or merely returning to a location fails.",
+  "budget": "One existing human plus the altered piece as DATA; a separate retained mold costs one element if not already part of the setting. The trial jig belongs to the same staged DATA group.",
+  "prompt": "Handcrafted 1:12 miniature diorama stop-motion still, 4:3, deep focus, warm clay workshop, one soft light. Canonical Ness, teen detective with long dark curls, black jacket and gold lapel badge, presses ONE bent soft clay star back into its unchanged fitted mold. Show a large scalloped point matching the mold's contour and a broad thumb-sized dent identifying the same altered star. One reseated side has regained the mold's original contour; the final bent point is still outside. A discarded bending jig beside them visibly matches the attempted bend. Ness holds a closed relieved smile, shoulders relaxing as the stubborn point comically resists. No second star, new replacement, footprints, gears, labels, text or arrows.",
+  "question": "What lets the detective recover the shape from before the bend?",
+  "hint": "Compare the unchanged recess, its distinctive scalloped point, and the part being reseated.",
+  "nearMiss": "Replacement with a newly made lookalike",
+  "nearMissRequires": "a second newly made piece while the altered original stays separate; here the same distinctive bent piece is reseated in its unchanged prior-state mold",
+  "family": "inference",
+  "path": "memory-language/inference-cues/undo-checkpoint",
+  "spec": "memory-language/inference-cues/undo-checkpoint/spec.json",
+  "promptPath": "memory-language/inference-cues/undo-checkpoint/prompt.md",
+  "sheet": "memory-language/inference-cues/undo-checkpoint/sheet.png",
+  "artKey": "inference/undo-checkpoint",
+  "characterReferences": [
+    "memory-language/characters/ness/sheet.png"
+  ]
+}

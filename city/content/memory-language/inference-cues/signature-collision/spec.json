@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "path": "content/memory-language/grammar.md",
+    "version": "v2.16",
+    "sha256": "387aca6ffc1abbacc37c624897de1053319be5142f8098de16762f4dbee7b79d"
+  },
+  "id": "signature-collision",
+  "name": "Signature collision",
+  "meaning": "equal lookup signatures do not establish equality of the underlying keys",
+  "observation": "Leo opens two parcels with identical thick wrapping and the same large pressed scallop seal. One contains a banana and the other a small dumbbell; both same-looking exteriors remain unfolded beside their visibly different contents.",
+  "inference": "the outside signatures match while the underlying objects differ; matching signatures alone cannot prove equality.",
+  "hops": 2,
+  "code": "When hash(a) = hash(b), still compare the actual keys with the reference equality rule before treating a and b as the same key.",
+  "when": "The reference handles hash collisions or uses a non-unique fingerprint as a filter before exact equality checking. Authoring limits: Both identical signatures and genuinely different underlying keys must be visible. Different values stored under the same legitimate key are not a hash collision; here the revealed objects represent the keys being compared. No claim about cryptographic security, randomness or collision probability follows from this example. Duplicate twins alone encode the duplicate modifier, not this failed equivalence.",
+  "guard": "Equal outer signatures reveal different underlying keys; unlike duplicate twins, the actual objects differ despite their matching wrappers.",
+  "budget": "One existing human and one comparison DATA group containing the two wrappers and their revealed contents; no independent signature board or label.",
+  "prompt": "Handcrafted 1:12 miniature diorama stop-motion still, 4:3, deep focus, warm worktable, one soft light. Canonical Leo, eight-year-old with huge round glasses, olive jacket and oversized boots, has opened two plainly identical thick paper parcels. Each wrapper carries the SAME large embossed scalloped seal and stays spread around its contents. One reveals a banana and the other a small dumbbell, unmistakably different shapes; both wrappers and seals remain visible together. Leo holds one wrapper edge in each hand, head tilted between the mismatched contents, brows high, mouth flattened closed, shoulders pulled back and weight on his heels. Make the identical exteriors and unlike interiors equally prominent. No written addresses, numbers, arrows, extra parcels or people.",
+  "question": "Why do these matching outer signatures still need a closer comparison?",
+  "hint": "Compare the two seals, then compare the objects hidden beneath them.",
+  "nearMiss": "Matching signatures guarantee equal keys",
+  "nearMissRequires": "equality of the underlying keys under the actual comparison rule; their matching outer marks hide visibly different objects",
+  "family": "inference",
+  "path": "memory-language/inference-cues/signature-collision",
+  "spec": "memory-language/inference-cues/signature-collision/spec.json",
+  "promptPath": "memory-language/inference-cues/signature-collision/prompt.md",
+  "sheet": "memory-language/inference-cues/signature-collision/sheet.png",
+  "artKey": "inference/signature-collision",
+  "characterReferences": [
+    "memory-language/characters/leo/sheet.png"
+  ]
+}

@@ -1,0 +1,906 @@
+{
+  "batch": 1,
+  "images": 20,
+  "jobs": [
+    {
+      "setting": "stairwell-landing",
+      "kit": "badger",
+      "roomId": "imp-25-critical-connections-in-a-network",
+      "outputName": "stairwell-landing__badger__imp-25-critical-connections-in-a-network.png",
+      "destination": "problems/stairwell-landing/badger/imp-25-critical-connections-in-a-network/room.png",
+      "sourcePrompt": "problems/stairwell-landing/badger/imp-25-critical-connections-in-a-network/prompt.md",
+      "references": [
+        {
+          "id": "stairwell-landing",
+          "category": "settings"
+        },
+        {
+          "id": "badger",
+          "category": "characters"
+        },
+        {
+          "id": "h",
+          "category": "characters"
+        },
+        {
+          "id": "landing-niche-value",
+          "category": "props"
+        },
+        {
+          "id": "rail-end-cap",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "stairwell-landing",
+      "kit": "badger",
+      "roomId": "imp-38-nested-list-weight-sum",
+      "outputName": "stairwell-landing__badger__imp-38-nested-list-weight-sum.png",
+      "destination": "problems/stairwell-landing/badger/imp-38-nested-list-weight-sum/room.png",
+      "sourcePrompt": "problems/stairwell-landing/badger/imp-38-nested-list-weight-sum/prompt.md",
+      "references": [
+        {
+          "id": "stairwell-landing",
+          "category": "settings"
+        },
+        {
+          "id": "badger",
+          "category": "characters"
+        },
+        {
+          "id": "leo",
+          "category": "characters"
+        },
+        {
+          "id": "landing-niche-value",
+          "category": "props"
+        },
+        {
+          "id": "rail-end-cap",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "stairwell-landing",
+      "kit": "badger",
+      "roomId": "prep-streams-io-binary-tree-in-order-iterator",
+      "outputName": "stairwell-landing__badger__prep-streams-io-binary-tree-in-order-iterator.png",
+      "destination": "problems/stairwell-landing/badger/prep-streams-io-binary-tree-in-order-iterator/room.png",
+      "sourcePrompt": "problems/stairwell-landing/badger/prep-streams-io-binary-tree-in-order-iterator/prompt.md",
+      "references": [
+        {
+          "id": "stairwell-landing",
+          "category": "settings"
+        },
+        {
+          "id": "badger",
+          "category": "characters"
+        },
+        {
+          "id": "leo",
+          "category": "characters"
+        },
+        {
+          "id": "next-cells-plate-tower",
+          "category": "props"
+        },
+        {
+          "id": "rail-end-cap",
+          "category": "props"
+        },
+        {
+          "id": "landing-niche-value",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "stairwell-landing",
+      "kit": "badger",
+      "roomId": "prep-streams-io-find-files-size-larger-than-5m",
+      "outputName": "stairwell-landing__badger__prep-streams-io-find-files-size-larger-than-5m.png",
+      "destination": "problems/stairwell-landing/badger/prep-streams-io-find-files-size-larger-than-5m/room.png",
+      "sourcePrompt": "problems/stairwell-landing/badger/prep-streams-io-find-files-size-larger-than-5m/prompt.md",
+      "references": [
+        {
+          "id": "stairwell-landing",
+          "category": "settings"
+        },
+        {
+          "id": "badger",
+          "category": "characters"
+        },
+        {
+          "id": "link",
+          "category": "characters"
+        },
+        {
+          "id": "rail-end-cap",
+          "category": "props"
+        },
+        {
+          "id": "output-bench",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "stairwell-landing",
+      "kit": "badger",
+      "roomId": "prep-trees-binary-search-tree-iterator",
+      "outputName": "stairwell-landing__badger__prep-trees-binary-search-tree-iterator.png",
+      "destination": "problems/stairwell-landing/badger/prep-trees-binary-search-tree-iterator/room.png",
+      "sourcePrompt": "problems/stairwell-landing/badger/prep-trees-binary-search-tree-iterator/prompt.md",
+      "references": [
+        {
+          "id": "stairwell-landing",
+          "category": "settings"
+        },
+        {
+          "id": "badger",
+          "category": "characters"
+        },
+        {
+          "id": "leo",
+          "category": "characters"
+        },
+        {
+          "id": "next-cells-plate-tower",
+          "category": "props"
+        },
+        {
+          "id": "landing-niche-value",
+          "category": "props"
+        },
+        {
+          "id": "rail-end-cap",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "stairwell-landing",
+      "kit": "badger",
+      "roomId": "prep-trees-binary-tree-maximum-path-sum",
+      "outputName": "stairwell-landing__badger__prep-trees-binary-tree-maximum-path-sum.png",
+      "destination": "problems/stairwell-landing/badger/prep-trees-binary-tree-maximum-path-sum/room.png",
+      "sourcePrompt": "problems/stairwell-landing/badger/prep-trees-binary-tree-maximum-path-sum/prompt.md",
+      "references": [
+        {
+          "id": "stairwell-landing",
+          "category": "settings"
+        },
+        {
+          "id": "badger",
+          "category": "characters"
+        },
+        {
+          "id": "dex",
+          "category": "characters"
+        },
+        {
+          "id": "high-water-peg",
+          "category": "props"
+        },
+        {
+          "id": "landing-niche-value",
+          "category": "props"
+        },
+        {
+          "id": "rail-end-cap",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "stairwell-landing",
+      "kit": "badger",
+      "roomId": "prep-trees-binary-tree-right-side-view",
+      "outputName": "stairwell-landing__badger__prep-trees-binary-tree-right-side-view.png",
+      "destination": "problems/stairwell-landing/badger/prep-trees-binary-tree-right-side-view/room.png",
+      "sourcePrompt": "problems/stairwell-landing/badger/prep-trees-binary-tree-right-side-view/prompt.md",
+      "references": [
+        {
+          "id": "stairwell-landing",
+          "category": "settings"
+        },
+        {
+          "id": "badger",
+          "category": "characters"
+        },
+        {
+          "id": "ben",
+          "category": "characters"
+        },
+        {
+          "id": "landing-niche-value",
+          "category": "props"
+        },
+        {
+          "id": "rail-end-cap",
+          "category": "props"
+        },
+        {
+          "id": "cross-empty-slot",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "stairwell-landing",
+      "kit": "badger",
+      "roomId": "prep-trees-binary-tree-traversal-iteratively",
+      "outputName": "stairwell-landing__badger__prep-trees-binary-tree-traversal-iteratively.png",
+      "destination": "problems/stairwell-landing/badger/prep-trees-binary-tree-traversal-iteratively/room.png",
+      "sourcePrompt": "problems/stairwell-landing/badger/prep-trees-binary-tree-traversal-iteratively/prompt.md",
+      "references": [
+        {
+          "id": "stairwell-landing",
+          "category": "settings"
+        },
+        {
+          "id": "badger",
+          "category": "characters"
+        },
+        {
+          "id": "link",
+          "category": "characters"
+        },
+        {
+          "id": "next-cells-plate-tower",
+          "category": "props"
+        },
+        {
+          "id": "landing-niche-value",
+          "category": "props"
+        },
+        {
+          "id": "cross-empty-slot",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "stairwell-landing",
+      "kit": "badger",
+      "roomId": "prep-trees-convert-binary-search-tree-to-sorted-doubly-linked-list",
+      "outputName": "stairwell-landing__badger__prep-trees-convert-binary-search-tree-to-sorted-doubly-linked-list.png",
+      "destination": "problems/stairwell-landing/badger/prep-trees-convert-binary-search-tree-to-sorted-doubly-linked-list/room.png",
+      "sourcePrompt": "problems/stairwell-landing/badger/prep-trees-convert-binary-search-tree-to-sorted-doubly-linked-list/prompt.md",
+      "references": [
+        {
+          "id": "stairwell-landing",
+          "category": "settings"
+        },
+        {
+          "id": "badger",
+          "category": "characters"
+        },
+        {
+          "id": "re-link",
+          "category": "beacons"
+        },
+        {
+          "id": "link",
+          "category": "characters"
+        },
+        {
+          "id": "list-link-size-sorted",
+          "category": "props"
+        },
+        {
+          "id": "landing-niche-value",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "stairwell-landing",
+      "kit": "badger",
+      "roomId": "prep-trees-count-good-nodes-in-binary-tree",
+      "outputName": "stairwell-landing__badger__prep-trees-count-good-nodes-in-binary-tree.png",
+      "destination": "problems/stairwell-landing/badger/prep-trees-count-good-nodes-in-binary-tree/room.png",
+      "sourcePrompt": "problems/stairwell-landing/badger/prep-trees-count-good-nodes-in-binary-tree/prompt.md",
+      "references": [
+        {
+          "id": "stairwell-landing",
+          "category": "settings"
+        },
+        {
+          "id": "badger",
+          "category": "characters"
+        },
+        {
+          "id": "leo",
+          "category": "characters"
+        },
+        {
+          "id": "high-water-peg",
+          "category": "props"
+        },
+        {
+          "id": "landing-niche-value",
+          "category": "props"
+        },
+        {
+          "id": "rail-end-cap",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "stairwell-landing",
+      "kit": "badger",
+      "roomId": "prep-trees-find-distance-of-two-nodes",
+      "outputName": "stairwell-landing__badger__prep-trees-find-distance-of-two-nodes.png",
+      "destination": "problems/stairwell-landing/badger/prep-trees-find-distance-of-two-nodes/room.png",
+      "sourcePrompt": "problems/stairwell-landing/badger/prep-trees-find-distance-of-two-nodes/prompt.md",
+      "references": [
+        {
+          "id": "stairwell-landing",
+          "category": "settings"
+        },
+        {
+          "id": "badger",
+          "category": "characters"
+        },
+        {
+          "id": "sad-return",
+          "category": "beacons"
+        },
+        {
+          "id": "leo",
+          "category": "characters"
+        },
+        {
+          "id": "h",
+          "category": "characters"
+        },
+        {
+          "id": "landing-niche-value",
+          "category": "props"
+        },
+        {
+          "id": "rail-end-cap",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "stairwell-landing",
+      "kit": "badger",
+      "roomId": "prep-trees-find-kth-largest-in-bst",
+      "outputName": "stairwell-landing__badger__prep-trees-find-kth-largest-in-bst.png",
+      "destination": "problems/stairwell-landing/badger/prep-trees-find-kth-largest-in-bst/room.png",
+      "sourcePrompt": "problems/stairwell-landing/badger/prep-trees-find-kth-largest-in-bst/prompt.md",
+      "references": [
+        {
+          "id": "stairwell-landing",
+          "category": "settings"
+        },
+        {
+          "id": "badger",
+          "category": "characters"
+        },
+        {
+          "id": "barrier",
+          "category": "beacons"
+        },
+        {
+          "id": "ben",
+          "category": "characters"
+        },
+        {
+          "id": "bruno",
+          "category": "characters"
+        },
+        {
+          "id": "landing-niche-value",
+          "category": "props"
+        },
+        {
+          "id": "rail-end-cap",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "stairwell-landing",
+      "kit": "badger",
+      "roomId": "prep-trees-find-leaves-of-binary-tree",
+      "outputName": "stairwell-landing__badger__prep-trees-find-leaves-of-binary-tree.png",
+      "destination": "problems/stairwell-landing/badger/prep-trees-find-leaves-of-binary-tree/room.png",
+      "sourcePrompt": "problems/stairwell-landing/badger/prep-trees-find-leaves-of-binary-tree/prompt.md",
+      "references": [
+        {
+          "id": "stairwell-landing",
+          "category": "settings"
+        },
+        {
+          "id": "badger",
+          "category": "characters"
+        },
+        {
+          "id": "ness",
+          "category": "characters"
+        },
+        {
+          "id": "landing-niche-value",
+          "category": "props"
+        },
+        {
+          "id": "rail-end-cap",
+          "category": "props"
+        },
+        {
+          "id": "output-bench",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "stairwell-landing",
+      "kit": "badger",
+      "roomId": "prep-trees-flip-tree",
+      "outputName": "stairwell-landing__badger__prep-trees-flip-tree.png",
+      "destination": "problems/stairwell-landing/badger/prep-trees-flip-tree/room.png",
+      "sourcePrompt": "problems/stairwell-landing/badger/prep-trees-flip-tree/prompt.md",
+      "references": [
+        {
+          "id": "stairwell-landing",
+          "category": "settings"
+        },
+        {
+          "id": "badger",
+          "category": "characters"
+        },
+        {
+          "id": "landing-niche-value",
+          "category": "props"
+        },
+        {
+          "id": "rail-end-cap",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "stairwell-landing",
+      "kit": "badger",
+      "roomId": "prep-trees-get-diameter",
+      "outputName": "stairwell-landing__badger__prep-trees-get-diameter.png",
+      "destination": "problems/stairwell-landing/badger/prep-trees-get-diameter/room.png",
+      "sourcePrompt": "problems/stairwell-landing/badger/prep-trees-get-diameter/prompt.md",
+      "references": [
+        {
+          "id": "stairwell-landing",
+          "category": "settings"
+        },
+        {
+          "id": "badger",
+          "category": "characters"
+        },
+        {
+          "id": "bruno",
+          "category": "characters"
+        },
+        {
+          "id": "high-water-peg",
+          "category": "props"
+        },
+        {
+          "id": "landing-niche-value",
+          "category": "props"
+        },
+        {
+          "id": "rail-end-cap",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "stairwell-landing",
+      "kit": "badger",
+      "roomId": "prep-trees-get-height",
+      "outputName": "stairwell-landing__badger__prep-trees-get-height.png",
+      "destination": "problems/stairwell-landing/badger/prep-trees-get-height/room.png",
+      "sourcePrompt": "problems/stairwell-landing/badger/prep-trees-get-height/prompt.md",
+      "references": [
+        {
+          "id": "stairwell-landing",
+          "category": "settings"
+        },
+        {
+          "id": "badger",
+          "category": "characters"
+        },
+        {
+          "id": "h",
+          "category": "characters"
+        },
+        {
+          "id": "rail-end-cap",
+          "category": "props"
+        },
+        {
+          "id": "landing-niche-value",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "stairwell-landing",
+      "kit": "badger",
+      "roomId": "prep-trees-is-balanced",
+      "outputName": "stairwell-landing__badger__prep-trees-is-balanced.png",
+      "destination": "problems/stairwell-landing/badger/prep-trees-is-balanced/room.png",
+      "sourcePrompt": "problems/stairwell-landing/badger/prep-trees-is-balanced/prompt.md",
+      "references": [
+        {
+          "id": "stairwell-landing",
+          "category": "settings"
+        },
+        {
+          "id": "badger",
+          "category": "characters"
+        },
+        {
+          "id": "sad-return",
+          "category": "beacons"
+        },
+        {
+          "id": "dex",
+          "category": "characters"
+        },
+        {
+          "id": "prof-quest",
+          "category": "characters"
+        },
+        {
+          "id": "rail-end-cap",
+          "category": "props"
+        },
+        {
+          "id": "landing-niche-value",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "stairwell-landing",
+      "kit": "badger",
+      "roomId": "prep-trees-is-bst",
+      "outputName": "stairwell-landing__badger__prep-trees-is-bst.png",
+      "destination": "problems/stairwell-landing/badger/prep-trees-is-bst/room.png",
+      "sourcePrompt": "problems/stairwell-landing/badger/prep-trees-is-bst/prompt.md",
+      "references": [
+        {
+          "id": "stairwell-landing",
+          "category": "settings"
+        },
+        {
+          "id": "badger",
+          "category": "characters"
+        },
+        {
+          "id": "h",
+          "category": "characters"
+        },
+        {
+          "id": "landing-niche-value",
+          "category": "props"
+        },
+        {
+          "id": "rail-end-cap",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "stairwell-landing",
+      "kit": "badger",
+      "roomId": "prep-trees-is-subtree",
+      "outputName": "stairwell-landing__badger__prep-trees-is-subtree.png",
+      "destination": "problems/stairwell-landing/badger/prep-trees-is-subtree/room.png",
+      "sourcePrompt": "problems/stairwell-landing/badger/prep-trees-is-subtree/prompt.md",
+      "references": [
+        {
+          "id": "stairwell-landing",
+          "category": "settings"
+        },
+        {
+          "id": "badger",
+          "category": "characters"
+        },
+        {
+          "id": "sad-return",
+          "category": "beacons"
+        },
+        {
+          "id": "link",
+          "category": "characters"
+        },
+        {
+          "id": "ness",
+          "category": "characters"
+        },
+        {
+          "id": "landing-niche-value",
+          "category": "props"
+        },
+        {
+          "id": "rail-end-cap",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "stairwell-landing",
+      "kit": "badger",
+      "roomId": "prep-trees-is-symmetric",
+      "outputName": "stairwell-landing__badger__prep-trees-is-symmetric.png",
+      "destination": "problems/stairwell-landing/badger/prep-trees-is-symmetric/room.png",
+      "sourcePrompt": "problems/stairwell-landing/badger/prep-trees-is-symmetric/prompt.md",
+      "references": [
+        {
+          "id": "stairwell-landing",
+          "category": "settings"
+        },
+        {
+          "id": "badger",
+          "category": "characters"
+        },
+        {
+          "id": "prof-quest",
+          "category": "characters"
+        },
+        {
+          "id": "landing-niche-value",
+          "category": "props"
+        },
+        {
+          "id": "rail-end-cap",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    }
+  ]
+}

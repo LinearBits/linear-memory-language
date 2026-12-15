@@ -1,0 +1,63 @@
+{
+  "id": "prep-math-maximum-number-of-visible-points",
+  "setting": "pantry-run",
+  "kit": "sliding-window",
+  "settingLine": "A map-observation room has one coordinate grid and a brass rotating viewing frame.",
+  "anchor": {
+    "owner": null,
+    "beacon": "sliding-window",
+    "performer": "tya",
+    "action": "A girl turns the viewing frame over a 90-degree wedge containing all three red points.",
+    "face": "Leading-edge focus: brows level, eyes locked on the frame's leading edge, small closed-mouth smile, leaning in, a hand on each upright.",
+    "beacon_note": null
+  },
+  "support": [],
+  "cast": [
+    "tya",
+    "bruno"
+  ],
+  "witness": {
+    "human": "bruno",
+    "doing": "mid-depth beside the run, one hand flat on the brass post, chest turned to the seam under the frame",
+    "face": "Protective frown: brows down, mouth pressed tight, stance widened, weight dropped, head turned to the run closing into a ring"
+  },
+  "null_marker": null,
+  "data": "Location (1,1), angle 90°, input points (2,1),(2,2),(3,3), visible=3.",
+  "modifiers": [
+    {
+      "name": "sorting",
+      "where": "the angle-cards already graded by lean along the curved run, handed over in order"
+    }
+  ],
+  "props": [],
+  "turn": "Duplicate the circle, slide once.",
+  "oddity": "The run closes into a ring beneath her frame: the last card's lean continues into the first, and the frame crosses the seam unbroken.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "medium",
+    "light": "Warm even wash raking from beside the doorway across the curved run, sky-dust motes above the post.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n log n)"
+  },
+  "trap": "Comparing every pair of points against every other bearing — one sort and one window pass already finds the widest arc.",
+  "probe": {
+    "room": "the observation room with a coordinate grid and viewing frame",
+    "who": "a small girl with both hands on a window frame spanning four bins",
+    "impossible": "one rotating field-of-view wedge catching all three separate points",
+    "means": "sort the bearings, append each plus 360, slide a window of the view angle, keep the widest count and add the points at the location"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/pantry-run/sliding-window/prep-math-maximum-number-of-visible-points/variants/room-extended.png",
+      "sha256": "8fd86f9f3a86310865868be480d9bf08fe558e3f9504b5394b789ea5853111f6",
+      "bytes": 2627260,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/math/visible-points/extended.fdf7ab7dd61c.webp",
+      "optimizedSha256": "fdf7ab7dd61cab8a42dd3bb8c16d24ad92caaa509d366933be0524ce14a6032e"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "id": "prep-linked-lists-sort-linked-list",
+  "setting": "chain-workshop",
+  "kit": "minions",
+  "settingLine": "Blue-lit chain workshop with a four-node input, two half-list panels, and sorted output board.",
+  "anchor": {
+    "owner": null,
+    "beacon": "minions",
+    "performer": "bruno",
+    "action": "Bruno and two smaller copies sort the halves of 4→2→1→3 and merge to 1→2→3→4.",
+    "face": "receiving combiner: brows lifted, lips parted, chin level, arms out at waist height, palms up, weight centred on wide-planted feet"
+  },
+  "support": [
+    {
+      "owner": null,
+      "beacon": "minion-basket",
+      "performer": "bruno",
+      "doing": "a half-size Bruno, head-top at his waist, same tee and beard, returning laughing with a sorted graded half-chain held out in both hands at arm's length",
+      "face": "success: brows up, eyes crescent, mouth open wide, chin up, weight forward on the front foot"
+    },
+    {
+      "owner": null,
+      "beacon": "re-link",
+      "performer": "bruno",
+      "doing": "the other half-size copy, back to camera, head down, hands on the live link clipping the smaller of two heads onto an empty starter ring",
+      "face": "face hidden, head down, shoulders hunched to the work, hands steady on the live link"
+    }
+  ],
+  "cast": [
+    "bruno",
+    "leo"
+  ],
+  "witness": {
+    "human": "leo",
+    "doing": "one pace in on the side wall, hands clasped, head tipped up at the chain cutting itself again",
+    "face": "caught thinking: brows up, mouth flattened, finger to chin, head and shoulders tipped toward the self-parting chain, weight rocked back"
+  },
+  "null_marker": null,
+  "data": "Input [4,2,1,3], split [4,2] and [1,3], sort each half, merge to [1,2,3,4].",
+  "modifiers": [
+    {
+      "name": "partitioning",
+      "where": "the chain unclipped at its middle link, the two halves hung a gap apart on two hooks — the slow/fast cut"
+    }
+  ],
+  "props": [],
+  "turn": "cut the middle, merge back",
+  "oddity": "above Bruno's palms the chain keeps cutting itself at its middle link, each half parting again into halves, unclipping by no hand",
+  "tone": {
+    "register": "hushed wonder",
+    "intensity": "theatrical",
+    "light": "cool dim room, one pool from a deep lamp over the parting chain as the only source, slow motes, wide eyes",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(n log n)"
+  },
+  "trap": "copy the values into an array, sort it and write them back — O(n) extra space and no list surgery at all.",
+  "probe": {
+    "room": "workshop with input 4→2→1→3 and result 1→2→3→4",
+    "who": "Bruno receiving sorted halves from two smaller copies",
+    "impossible": "the chain cutting itself at the middle again and again above his palms",
+    "means": "cut at the middle with slow and fast, sort each half, merge by the smaller head onto a dummy"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/chain-workshop/minions/prep-linked-lists-sort-linked-list/variants/room-extended.png",
+      "sha256": "4a764256c5bd9e5a1ffd768cfe3ac96ac6e0188871533a1b5554c48e2e5a0b5d",
+      "bytes": 2732520,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/linked-lists/sort-linked-list/extended.df86f1733f96.webp",
+      "optimizedSha256": "df86f1733f9677cb6c36a5b20aa4af9184ce0d0b139ae334c5727108cdeb46bc"
+    }
+  ]
+}

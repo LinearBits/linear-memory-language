@@ -1,0 +1,57 @@
+{
+  "id": "prep-math-fibonacci-number",
+  "setting": "pantry-run",
+  "kit": "rolled-sheet",
+  "settingLine": "A potting shed run of open empty bins stands behind a clipboard and one isolated index tile.",
+  "anchor": {
+    "owner": null,
+    "beacon": "rolled-sheet",
+    "performer": "tya",
+    "action": "Tya holds the compact clipboard with 5 + 8 = 13; her small upper body sits above a visibly dominant, long-legged bottom-up silhouette.",
+    "face": "Calm already-know-it: brows level, lids half-lowered, small closed smile, head tilted to the sheet, one finger on the upper numeral."
+  },
+  "support": [],
+  "cast": [
+    "tya",
+    "ness"
+  ],
+  "witness": {
+    "human": "ness",
+    "doing": "mid-depth beside the bin run, one hand out over the bare bins, curls swung forward",
+    "face": "Investigative intent broken: brows drawn, mouth open, head craned at the sliding numerals, one hand out over the empty bins."
+  },
+  "null_marker": null,
+  "data": "An isolated floor tile shows n=7. The clipboard shows the two held values 5 and 8 and their transient sum 13; there is no sequence table.",
+  "modifiers": [],
+  "props": [],
+  "turn": "keep only the last two",
+  "oddity": "The sheet's two numerals slide by themselves — the upper falling into the lower's place while the lower swells into their sum, under her unmoving pen.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "subtle",
+    "light": "Even grey daylight through a dusty glass roof, almost no shadow anywhere; quiet, settled air.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "Recurse on n-1 and n-2 with no memo and the same subproblems are recomputed exponentially.",
+  "probe": {
+    "room": "the potting shed with open, empty bins and one clipboard",
+    "who": "a small girl with an oversized head holding a torso-sized clipboard",
+    "impossible": "the last two held values 5 and 8 producing 13 while the bins remain bare",
+    "means": "keep only prev and cur: cur becomes prev + cur, prev becomes the old cur — constant space, no table"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-visual-cue",
+      "sourcePath": "art/rooms/problems/pantry-run/rolled-sheet/prep-math-fibonacci-number/variants/room-visual-cue-v2.6.png",
+      "sha256": "9a3035e029ab2335ff132b7c4d2e12c5960176b9e1e530ee9cebae958b3caea7",
+      "bytes": 2468347,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/math/fibonacci-number/visual-cue.8f989d007aa1.webp",
+      "optimizedSha256": "8f989d007aa139d5040905a727cb60ffe85e6df1dfd8b93603a310471ebeebcd"
+    }
+  ]
+}

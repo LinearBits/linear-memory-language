@@ -1,0 +1,404 @@
+[
+ {
+  "id": "prep-design-random-pick-index",
+  "title": "Random Pick Index",
+  "difficulty": "Medium",
+  "course": "System Design",
+  "topic": "Design",
+  "tags": [
+   "design"
+  ],
+  "pattern": "Reservoir Sampling",
+  "summary": "Use reservoir sampling across target matches: on the jth match, replace the saved index with probability 1/j.",
+  "brief": {
+   "statements": [
+    "Given an integer array nums that may contain duplicates, answer repeated pick(target) calls: return an index i with nums[i] == target, chosen uniformly at random among all such indices. The target always occurs in nums.",
+    "Use reservoir sampling across target matches: on the jth match, replace the saved index with probability 1/j."
+   ],
+   "recipe": "on target match j, replace the saved index with probability 1/j",
+   "equation": null
+  },
+  "timeComplexity": "O(n) per pick",
+  "spaceComplexity": "O(1) extra",
+  "echoes": [],
+  "similar": [
+   "prep-design-random-pick-with-weight",
+   "prep-design-my-calendar-i",
+   "prep-design-range-module"
+  ],
+  "legacyRoom": "design/random-pick-index",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "import \"math/rand\"\n\ntype Solution struct{ nums []int }\n\nfunc Constructor(nums []int) Solution { return Solution{nums} }\n\nfunc (s *Solution) Pick(target int) int {\n\tres, cnt := -1, 0\n\tfor i, v := range s.nums {\n\t\tif v == target {\n\t\t\tcnt++\n\t\t\tif rand.Intn(cnt) == 0 {\n\t\t\t\tres = i\n\t\t\t}\n\t\t}\n\t}\n\treturn res\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "import random\n\nclass Solution:\n    def __init__(self, nums: list[int]):\n        self.nums = nums\n\n    def pick(self, target: int) -> int:\n        selected, seen = -1, 0\n        for index, value in enumerate(self.nums):\n            if value == target:\n                seen += 1\n                if random.randrange(seen) == 0:\n                    selected = index\n        return selected"
+  }
+ },
+ {
+  "id": "prep-design-random-pick-with-weight",
+  "title": "Random Pick with Weight",
+  "difficulty": "Easy",
+  "course": "System Design",
+  "topic": "Design",
+  "tags": [
+   "design"
+  ],
+  "pattern": "Prefix Weights + Binary Search",
+  "summary": "Build prefix weights and binary-search a random ticket to sample an index in proportion to its weight.",
+  "brief": {
+   "statements": [
+    "Given an array w of positive integers, implement pickIndex(), which returns a random index i in [0, w.length) with probability w[i] / sum(w).",
+    "Build prefix weights and binary-search a random ticket to sample an index in proportion to its weight."
+   ],
+   "recipe": "binary search finds the weighted winner",
+   "equation": null
+  },
+  "timeComplexity": "O(n) build · O(log n) pick",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "sort-call",
+   "prefix-sum",
+   "binary-search-mid"
+  ],
+  "similar": [
+   "prep-design-range-module",
+   "prep-design-snapshot-array",
+   "prep-design-design-in-memory-file-system",
+   "prep-design-random-pick-index",
+   "prep-design-meeting-rooms-iii"
+  ],
+  "legacyRoom": "design/random-pick-with-weight",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "import (\n\t\"math/rand\"\n\t\"sort\"\n)\n\ntype Solution struct{ prefix []int }\n\nfunc Constructor(w []int) Solution {\n\tp := make([]int, len(w))\n\tp[0] = w[0]\n\tfor i := 1; i < len(w); i++ {\n\t\tp[i] = p[i-1] + w[i]\n\t}\n\treturn Solution{p}\n}\n\nfunc (s *Solution) PickIndex() int {\n\ttarget := rand.Intn(s.prefix[len(s.prefix)-1]) + 1\n\treturn sort.SearchInts(s.prefix, target)\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "import bisect\nimport random\n\nclass Solution:\n    def __init__(self, weights: list[int]):\n        self.prefix = []\n        total = 0\n        for weight in weights:\n            total += weight\n            self.prefix.append(total)\n\n    def pick_index(self) -> int:\n        return bisect.bisect_left(self.prefix, random.randint(1, self.prefix[-1]))"
+  }
+ },
+ {
+  "id": "prep-design-range-module",
+  "title": "Range Module",
+  "difficulty": "Hard",
+  "course": "System Design",
+  "topic": "Design",
+  "tags": [
+   "design"
+  ],
+  "pattern": "Sorted Disjoint Intervals",
+  "summary": "Maintain sorted disjoint intervals to add, query, and remove tracked half-open ranges.",
+  "brief": {
+   "statements": [
+    "Implement RangeModule: addRange(left, right) starts tracking every real number in [left, right), queryRange(left, right) returns whether every number in [left, right) is currently tracked, and removeRange(left, right) stops tracking [left, right).",
+    "Maintain sorted disjoint intervals to add, query, and remove tracked half-open ranges."
+   ],
+   "recipe": "add merges touching overlaps; query binary-searches one covering interval; remove keeps left/right fragments",
+   "equation": null
+  },
+  "timeComplexity": "O(n) add/remove · O(log n) query",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "binary-search-mid"
+  ],
+  "similar": [
+   "prep-design-snapshot-array",
+   "prep-design-random-pick-with-weight"
+  ],
+  "legacyRoom": "design/range-module",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "import \"sort\"\n\ntype RangeModule struct{ intervals [][2]int }\n\nfunc Constructor() RangeModule { return RangeModule{} }\n\nfunc (rm *RangeModule) AddRange(left, right int) {\n\tvar merged [][2]int\n\ti, n := 0, len(rm.intervals)\n\tfor i < n && rm.intervals[i][1] < left {\n\t\tmerged = append(merged, rm.intervals[i])\n\t\ti++\n\t}\n\tfor i < n && rm.intervals[i][0] <= right {\n\t\tif rm.intervals[i][0] < left {\n\t\t\tleft = rm.intervals[i][0]\n\t\t}\n\t\tif rm.intervals[i][1] > right {\n\t\t\tright = rm.intervals[i][1]\n\t\t}\n\t\ti++\n\t}\n\tmerged = append(merged, [2]int{left, right})\n\tfor i < n {\n\t\tmerged = append(merged, rm.intervals[i])\n\t\ti++\n\t}\n\trm.intervals = merged\n}\n\nfunc (rm *RangeModule) QueryRange(left, right int) bool {\n\ti := sort.Search(len(rm.intervals), func(i int) bool { return rm.intervals[i][1] > left })\n\treturn i < len(rm.intervals) && rm.intervals[i][0] <= left && rm.intervals[i][1] >= right\n}\n\nfunc (rm *RangeModule) RemoveRange(left, right int) {\n\tvar result [][2]int\n\tfor _, iv := range rm.intervals {\n\t\tif iv[1] <= left || iv[0] >= right {\n\t\t\tresult = append(result, iv)\n\t\t} else {\n\t\t\tif iv[0] < left {\n\t\t\t\tresult = append(result, [2]int{iv[0], left})\n\t\t\t}\n\t\t\tif iv[1] > right {\n\t\t\t\tresult = append(result, [2]int{right, iv[1]})\n\t\t\t}\n\t\t}\n\t}\n\trm.intervals = result\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "class RangeModule:\n    def __init__(self):\n        self.intervals: list[list[int]] = []\n\n    def add_range(self, left: int, right: int) -> None:\n        result = []\n        for start, end in self.intervals:\n            if end < left:\n                result.append([start, end])\n            elif right < start:\n                result.append([left, right])\n                left, right = start, end\n            else:\n                left, right = min(left, start), max(right, end)\n        result.append([left, right])\n        self.intervals = result\n\n    def query_range(self, left: int, right: int) -> bool:\n        low, high = 0, len(self.intervals)\n        while low < high:\n            mid = low + (high - low) // 2\n            if self.intervals[mid][1] <= left:\n                low = mid + 1\n            else:\n                high = mid\n        return low < len(self.intervals) and self.intervals[low][0] <= left and right <= self.intervals[low][1]\n\n    def remove_range(self, left: int, right: int) -> None:\n        result = []\n        for start, end in self.intervals:\n            if end <= left or right <= start:\n                result.append([start, end])\n            else:\n                if start < left:\n                    result.append([start, left])\n                if right < end:\n                    result.append([right, end])\n        self.intervals = result"
+  }
+ },
+ {
+  "id": "prep-design-read-n-characters-given-read4-ii-call-multiple-times",
+  "title": "Read N Characters Given Read4 II - Call Multiple Times",
+  "difficulty": "Medium",
+  "course": "System Design",
+  "topic": "Design",
+  "tags": [
+   "design"
+  ],
+  "pattern": "Persistent read4 Buffer",
+  "summary": "Buffer unread characters across calls so repeated read requests neither lose nor duplicate read4 output.",
+  "brief": {
+   "statements": [
+    "Given read4(buf4), which reads up to 4 characters from a file into buf4 and returns how many it read (0 at the end of the file), implement read(buf, n) that copies up to n characters into buf and returns how many it copied; read may be called multiple times on the same file.",
+    "Drain the saved four-character buffer before refilling it, and retain any unused characters for the next Read call."
+   ],
+   "recipe": "drain leftovers; call read4 only when empty; copy up to n; preserve the unread suffix",
+   "equation": null
+  },
+  "timeComplexity": "O(n) per read",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "dequeue",
+   "running-best"
+  ],
+  "similar": [
+   "prep-design-random-pick-with-weight",
+   "prep-design-range-module",
+   "prep-design-rle-iterator",
+   "prep-design-sequentially-ordinal-rank-tracker"
+  ],
+  "legacyRoom": "design/read-n-characters-given-read4-ii-call-multiple-times",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "var read4 func(buf4 []byte) int\n\ntype Solution struct {\n\tbuf4   [4]byte\n\ti4, n4 int\n}\n\nfunc Constructor() Solution { return Solution{} }\n\nfunc (s *Solution) Read(buf []byte, n int) int {\n\ttotal := 0\n\tfor total < n {\n\t\tif s.i4 == s.n4 {\n\t\t\ts.n4 = read4(s.buf4[:])\n\t\t\ts.i4 = 0\n\t\t\tif s.n4 == 0 {\n\t\t\t\tbreak\n\t\t\t}\n\t\t}\n\t\tbuf[total] = s.buf4[s.i4]\n\t\ts.i4++\n\t\ttotal++\n\t}\n\treturn total\n}\n\nfunc solution(read4In func([]byte) int) func([]byte, int) int {\n\tread4 = read4In\n\ts := Constructor()\n\treturn s.Read\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "class Reader:\n    def __init__(self, read4):\n        self.read4 = read4\n        self.buffer, self.index = [], 0\n\n    def read(self, output: list[str], count: int) -> int:\n        written = 0\n        while written < count:\n            if self.index == len(self.buffer):\n                block = [\"\"] * 4\n                size = self.read4(block)\n                self.buffer, self.index = block[:size], 0\n                if size == 0:\n                    break\n            character = self.buffer[self.index]\n            if written < len(output):\n                output[written] = character\n            else:\n                output.append(character)\n            self.index += 1\n            written += 1\n        return written"
+  }
+ },
+ {
+  "id": "prep-design-rle-iterator",
+  "title": "RLE Iterator",
+  "difficulty": "Easy",
+  "course": "System Design",
+  "topic": "Design",
+  "tags": [
+   "design"
+  ],
+  "pattern": "Run-Length Cursor",
+  "summary": "Consume counts from run-length pairs and return the value covering each requested advance.",
+  "brief": {
+   "statements": [
+    "Given a run-length encoded array encoding, where encoding[2i] says how many times encoding[2i+1] repeats, implement next(n): consume the next n elements of the decoded sequence and return the last one consumed, or -1 if fewer than n elements remain (the sequence is then exhausted).",
+    "Consume counts from run-length pairs and return the value covering each requested advance."
+   ],
+   "recipe": "spend whole pairs while n exceeds their count (idx += 2); subtract the rest from the covering pair and return its value; -1 if the pairs run out",
+   "equation": "idx += 2)"
+  },
+  "timeComplexity": "O(r + calls) total",
+  "spaceComplexity": "O(1) extra",
+  "echoes": [],
+  "similar": [
+   "prep-design-range-module",
+   "prep-design-read-n-characters-given-read4-ii-call-multiple-times",
+   "prep-design-sequentially-ordinal-rank-tracker",
+   "prep-design-snapshot-array"
+  ],
+  "legacyRoom": "design/rle-iterator",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type RLEIterator struct {\n\tenc []int\n\tidx int\n}\n\nfunc Constructor(encoding []int) RLEIterator { return RLEIterator{enc: encoding} }\n\nfunc (it *RLEIterator) Next(n int) int {\n\tfor it.idx < len(it.enc) {\n\t\tif it.enc[it.idx] >= n {\n\t\t\tit.enc[it.idx] -= n\n\t\t\treturn it.enc[it.idx+1]\n\t\t}\n\t\tn -= it.enc[it.idx]\n\t\tit.idx += 2\n\t}\n\treturn -1\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "class RLEIterator:\n    def __init__(self, encoding: list[int]):\n        self.encoding, self.index = encoding, 0\n\n    def next(self, count: int) -> int:\n        while self.index < len(self.encoding) and count > self.encoding[self.index]:\n            count -= self.encoding[self.index]\n            self.index += 2\n        if self.index == len(self.encoding):\n            return -1\n        self.encoding[self.index] -= count\n        return self.encoding[self.index + 1]"
+  }
+ },
+ {
+  "id": "prep-design-sequentially-ordinal-rank-tracker",
+  "title": "Sequentially Ordinal Rank Tracker",
+  "difficulty": "Medium",
+  "course": "System Design",
+  "topic": "Design",
+  "tags": [
+   "design"
+  ],
+  "pattern": "Two Ordered Heaps",
+  "summary": "Maintain two ordered heaps so each query returns the next location by descending score and lexicographic name.",
+  "brief": {
+   "statements": [
+    "Implement SORTracker: add(name, score) records a scenic location, and get() returns the name of the i-th best location added so far, where i counts the get calls including this one; higher scores rank first and equal scores rank by the lexicographically smaller name.",
+    "Maintain two ordered heaps so each query returns the next location by descending score and lexicographic name."
+   ],
+   "recipe": "Add restores the rank boundary between two heaps; Get returns the boundary, then admits the best remaining candidate",
+   "equation": null
+  },
+  "timeComplexity": "O(log n) add · O(log n) get",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "swap"
+  ],
+  "similar": [
+   "prep-design-find-median-from-data-stream",
+   "prep-design-meeting-rooms-iii",
+   "prep-design-stock-price-fluctuation"
+  ],
+  "legacyRoom": "design/sequentially-ordinal-rank-tracker",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "import \"container/heap\"\n\ntype loc struct {\n\tname  string\n\tscore int\n}\n\nfunc betterLoc(a, b loc) bool {\n\tif a.score != b.score {\n\t\treturn a.score > b.score\n\t}\n\treturn a.name < b.name\n}\n\ntype selectedHeap []loc\n\nfunc (h selectedHeap) Len() int           { return len(h) }\nfunc (h selectedHeap) Less(i, j int) bool { return betterLoc(h[j], h[i]) }\nfunc (h selectedHeap) Swap(i, j int)      { h[i], h[j] = h[j], h[i] }\nfunc (h *selectedHeap) Push(x any)        { *h = append(*h, x.(loc)) }\nfunc (h *selectedHeap) Pop() any {\n\told := *h\n\tx := old[len(old)-1]\n\t*h = old[:len(old)-1]\n\treturn x\n}\n\ntype candidateHeap []loc\n\nfunc (h candidateHeap) Len() int           { return len(h) }\nfunc (h candidateHeap) Less(i, j int) bool { return betterLoc(h[i], h[j]) }\nfunc (h candidateHeap) Swap(i, j int)      { h[i], h[j] = h[j], h[i] }\nfunc (h *candidateHeap) Push(x any)        { *h = append(*h, x.(loc)) }\nfunc (h *candidateHeap) Pop() any {\n\told := *h\n\tx := old[len(old)-1]\n\t*h = old[:len(old)-1]\n\treturn x\n}\n\ntype SORTracker struct {\n\tselected   selectedHeap\n\tcandidates candidateHeap\n\tqueries    int\n}\n\nfunc Constructor() SORTracker {\n\tt := SORTracker{}\n\theap.Init(&t.selected)\n\theap.Init(&t.candidates)\n\treturn t\n}\n\nfunc (t *SORTracker) Add(name string, score int) {\n\tentry := loc{name: name, score: score}\n\tif t.selected.Len() < t.queries+1 {\n\t\theap.Push(&t.selected, entry)\n\t\treturn\n\t}\n\tif betterLoc(entry, t.selected[0]) {\n\t\tdisplaced := heap.Pop(&t.selected).(loc)\n\t\theap.Push(&t.selected, entry)\n\t\theap.Push(&t.candidates, displaced)\n\t\treturn\n\t}\n\theap.Push(&t.candidates, entry)\n}\n\nfunc (t *SORTracker) Get() string {\n\tname := t.selected[0].name\n\tt.queries++\n\tif t.candidates.Len() > 0 {\n\t\theap.Push(&t.selected, heap.Pop(&t.candidates).(loc))\n\t}\n\treturn name\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "import heapq\n\nclass _WorstFirst:\n    def __init__(self, name: str, score: int):\n        self.name = name\n        self.score = score\n\n    def __lt__(self, other: \"_WorstFirst\") -> bool:\n        if self.score != other.score:\n            return self.score < other.score\n        return self.name > other.name\n\nclass _BestFirst:\n    def __init__(self, name: str, score: int):\n        self.name = name\n        self.score = score\n\n    def __lt__(self, other: \"_BestFirst\") -> bool:\n        if self.score != other.score:\n            return self.score > other.score\n        return self.name < other.name\n\nclass SORTracker:\n    def __init__(self):\n        self.selected: list[_WorstFirst] = []\n        self.candidates: list[_BestFirst] = []\n        self.queries = 0\n\n    @staticmethod\n    def _better(name: str, score: int, other: _WorstFirst) -> bool:\n        return score > other.score or (score == other.score and name < other.name)\n\n    def add(self, name: str, score: int) -> None:\n        entry = _WorstFirst(name, score)\n        if len(self.selected) < self.queries + 1:\n            heapq.heappush(self.selected, entry)\n        elif self._better(name, score, self.selected[0]):\n            displaced = heapq.heapreplace(self.selected, entry)\n            heapq.heappush(self.candidates, _BestFirst(displaced.name, displaced.score))\n        else:\n            heapq.heappush(self.candidates, _BestFirst(name, score))\n\n    def get(self) -> str:\n        name = self.selected[0].name\n        self.queries += 1\n        if self.candidates:\n            candidate = heapq.heappop(self.candidates)\n            heapq.heappush(self.selected, _WorstFirst(candidate.name, candidate.score))\n        return name"
+  }
+ },
+ {
+  "id": "prep-design-snapshot-array",
+  "title": "Snapshot Array",
+  "difficulty": "Medium",
+  "course": "System Design",
+  "topic": "Design",
+  "tags": [
+   "design"
+  ],
+  "pattern": "Per-Index Version History + Binary Search",
+  "summary": "Record versioned writes per index and binary-search snapshot ids to read historical values.",
+  "brief": {
+   "statements": [
+    "Implement SnapshotArray(length), an array of length zeros with set(index, val), snap() — which takes a snapshot and returns its id (the number of earlier snap calls) — and get(index, snapId), which returns the value index held when snapshot snapId was taken.",
+    "Record versioned writes per index and binary-search snapshot ids to read historical values."
+   ],
+   "recipe": "Set overwrites a pair already stamped with the current snap; Get binary-searches the last stamp at or before the query",
+   "equation": null
+  },
+  "timeComplexity": "O(1) set/snap · O(log u) get",
+  "spaceComplexity": "O(n + u)",
+  "echoes": [
+   "sort-call",
+   "binary-search-mid"
+  ],
+  "similar": [
+   "prep-design-range-module",
+   "prep-design-random-pick-with-weight"
+  ],
+  "legacyRoom": "design/snapshot-array",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "import \"sort\"\n\ntype SnapshotArray struct {\n\tsnaps [][]([2]int)\n\tsid   int\n}\n\nfunc Constructor(length int) SnapshotArray {\n\ts := make([][]([2]int), length)\n\tfor i := range s {\n\t\ts[i] = [][2]int{{0, 0}}\n\t}\n\treturn SnapshotArray{snaps: s}\n}\n\nfunc (s *SnapshotArray) Set(index, val int) {\n\tarr := s.snaps[index]\n\tif arr[len(arr)-1][0] == s.sid {\n\t\tarr[len(arr)-1][1] = val\n\t} else {\n\t\ts.snaps[index] = append(arr, [2]int{s.sid, val})\n\t}\n}\n\nfunc (s *SnapshotArray) Snap() int { s.sid++; return s.sid - 1 }\n\nfunc (s *SnapshotArray) Get(index, snapId int) int {\n\tarr := s.snaps[index]\n\ti := sort.Search(len(arr), func(i int) bool { return arr[i][0] > snapId }) - 1\n\treturn arr[i][1]\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "import bisect\n\nclass SnapshotArray:\n    def __init__(self, length: int):\n        self.snapshots = [[(0, 0)] for _ in range(length)]\n        self.snap_id = 0\n\n    def set(self, index: int, value: int) -> None:\n        if self.snapshots[index][-1][0] == self.snap_id:\n            self.snapshots[index][-1] = (self.snap_id, value)\n        else:\n            self.snapshots[index].append((self.snap_id, value))\n\n    def snap(self) -> int:\n        self.snap_id += 1\n        return self.snap_id - 1\n\n    def get(self, index: int, snap_id: int) -> int:\n        position = bisect.bisect_right(self.snapshots[index], (snap_id, float(\"inf\"))) - 1\n        return self.snapshots[index][position][1]"
+  }
+ },
+ {
+  "id": "prep-design-stock-price-fluctuation",
+  "title": "Stock Price Fluctuation",
+  "difficulty": "Medium",
+  "course": "System Design",
+  "topic": "Design",
+  "tags": [
+   "design"
+  ],
+  "pattern": "Timestamp Map + Lazy Min/Max Heaps",
+  "summary": "Keep prices by timestamp plus lazy min/max heaps so corrections do not require deleting stale heap entries.",
+  "brief": {
+   "statements": [
+    "Given a stream of update(timestamp, price) records in which a repeated timestamp corrects its earlier price, implement current() — the price at the latest timestamp — and maximum() and minimum() — the highest and lowest current prices over all timestamps.",
+    "Keep prices by timestamp plus lazy min/max heaps so corrections do not require deleting stale heap entries."
+   ],
+   "recipe": "pop heap tops whose price the timestamp map no longer confirms; the first confirmed top is the answer",
+   "equation": null
+  },
+  "timeComplexity": "O(log n) update · O(log n) amortized min/max",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "dequeue",
+   "enqueue",
+   "sort-call",
+   "running-best",
+   "swap",
+   "hashmap-count"
+  ],
+  "similar": [
+   "prep-design-meeting-rooms-iii",
+   "prep-design-sequentially-ordinal-rank-tracker",
+   "prep-design-find-median-from-data-stream",
+   "prep-design-tiny-url",
+   "prep-design-version-control-snapshot"
+  ],
+  "legacyRoom": "design/stock-price-fluctuation",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "import \"container/heap\"\n\ntype maxPriceHeap [][2]int\n\nfunc (h maxPriceHeap) Len() int            { return len(h) }\nfunc (h maxPriceHeap) Less(i, j int) bool  { return h[i][0] > h[j][0] }\nfunc (h maxPriceHeap) Swap(i, j int)       { h[i], h[j] = h[j], h[i] }\nfunc (h *maxPriceHeap) Push(x interface{}) { *h = append(*h, x.([2]int)) }\nfunc (h *maxPriceHeap) Pop() interface{} {\n\told := *h\n\tx := old[len(old)-1]\n\t*h = old[:len(old)-1]\n\treturn x\n}\n\ntype minPriceHeap [][2]int\n\nfunc (h minPriceHeap) Len() int            { return len(h) }\nfunc (h minPriceHeap) Less(i, j int) bool  { return h[i][0] < h[j][0] }\nfunc (h minPriceHeap) Swap(i, j int)       { h[i], h[j] = h[j], h[i] }\nfunc (h *minPriceHeap) Push(x interface{}) { *h = append(*h, x.([2]int)) }\nfunc (h *minPriceHeap) Pop() interface{} {\n\told := *h\n\tx := old[len(old)-1]\n\t*h = old[:len(old)-1]\n\treturn x\n}\n\ntype StockPrice struct {\n\trecords    map[int]int\n\tlatestTime int\n\tmaxH       *maxPriceHeap\n\tminH       *minPriceHeap\n}\n\nfunc Constructor() StockPrice {\n\treturn StockPrice{records: map[int]int{}, maxH: &maxPriceHeap{}, minH: &minPriceHeap{}}\n}\n\nfunc (sp *StockPrice) Update(timestamp, price int) {\n\tsp.records[timestamp] = price\n\tif timestamp > sp.latestTime {\n\t\tsp.latestTime = timestamp\n\t}\n\theap.Push(sp.maxH, [2]int{price, timestamp})\n\theap.Push(sp.minH, [2]int{price, timestamp})\n}\n\nfunc (sp *StockPrice) Current() int { return sp.records[sp.latestTime] }\n\nfunc (sp *StockPrice) Maximum() int {\n\tfor (*sp.maxH)[0][0] != sp.records[(*sp.maxH)[0][1]] {\n\t\theap.Pop(sp.maxH)\n\t}\n\treturn (*sp.maxH)[0][0]\n}\n\nfunc (sp *StockPrice) Minimum() int {\n\tfor (*sp.minH)[0][0] != sp.records[(*sp.minH)[0][1]] {\n\t\theap.Pop(sp.minH)\n\t}\n\treturn (*sp.minH)[0][0]\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "import heapq\n\nclass StockPrice:\n    def __init__(self):\n        self.prices: dict[int, int] = {}\n        self.latest = 0\n        self.max_heap: list[tuple[int, int]] = []\n        self.min_heap: list[tuple[int, int]] = []\n\n    def update(self, timestamp: int, price: int) -> None:\n        self.prices[timestamp] = price\n        self.latest = max(self.latest, timestamp)\n        heapq.heappush(self.max_heap, (-price, timestamp))\n        heapq.heappush(self.min_heap, (price, timestamp))\n\n    def current(self) -> int:\n        return self.prices[self.latest]\n\n    def maximum(self) -> int:\n        while self.prices[self.max_heap[0][1]] != -self.max_heap[0][0]:\n            heapq.heappop(self.max_heap)\n        return -self.max_heap[0][0]\n\n    def minimum(self) -> int:\n        while self.prices[self.min_heap[0][1]] != self.min_heap[0][0]:\n            heapq.heappop(self.min_heap)\n        return self.min_heap[0][0]"
+  }
+ },
+ {
+  "id": "prep-design-tiny-url",
+  "title": "Tiny URL",
+  "difficulty": "Medium",
+  "course": "System Design",
+  "topic": "Design",
+  "tags": [
+   "design"
+  ],
+  "pattern": "Bijective tiny URL encode/decode",
+  "summary": "Counter -> base62 code; two maps wire short<->long both ways",
+  "brief": {
+   "statements": [
+    "Design a URL shortener built on a host: encode(longUrl) returns a short link host/<code> — the same link again if longUrl was already encoded — and decode(shortUrl) returns the original URL for a link that encode issued (nothing otherwise).",
+    "Counter -> base62 code; two maps wire short<->long both ways."
+   ],
+   "recipe": "encode: reuse toShort[long] or id++ -> base62 and store both maps; decode: toLong lookup",
+   "equation": null
+  },
+  "timeComplexity": "O(1)",
+  "spaceComplexity": "O(urls)",
+  "echoes": [
+   "swap",
+   "binary-search-init"
+  ],
+  "similar": [
+   "prep-design-version-control-snapshot",
+   "prep-design-detect-squares",
+   "prep-design-insert-delete-getrandom-o1",
+   "prep-design-logger-rate-limiter",
+   "prep-design-log-analyzer"
+  ],
+  "legacyRoom": "design/tiny-url",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "import \"strings\"\n\nfunc tinyUrlEncodeID(id int) string {\n\tconst digits = \"0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ\"\n\tif id == 0 {\n\t\treturn string(digits[0])\n\t}\n\tvar out []byte\n\tfor id > 0 {\n\t\tout = append(out, digits[id%62])\n\t\tid /= 62\n\t}\n\tfor l, r := 0, len(out)-1; l < r; l, r = l+1, r-1 {\n\t\tout[l], out[r] = out[r], out[l]\n\t}\n\treturn string(out)\n}\n\ntype tinyUrl struct {\n\tnextID  int\n\ttoShort map[string]string\n\ttoLong  map[string]string\n\tbase    string\n}\n\nfunc newTinyUrl(host string) *tinyUrl {\n\treturn &tinyUrl{\n\t\ttoShort: map[string]string{},\n\t\ttoLong:  map[string]string{},\n\t\tbase:    strings.TrimRight(host, \"/\"),\n\t}\n}\n\nfunc (t *tinyUrl) encode(longURL string) string {\n\tif short, ok := t.toShort[longURL]; ok {\n\t\treturn short\n\t}\n\tt.nextID++\n\tshort := t.base + \"/\" + tinyUrlEncodeID(t.nextID)\n\tt.toShort[longURL] = short\n\tt.toLong[short] = longURL\n\treturn short\n}\n\nfunc (t *tinyUrl) decode(shortURL string) (string, bool) {\n\tlongURL, ok := t.toLong[shortURL]\n\treturn longURL, ok\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "class TinyUrl:\n    digits = \"0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ\"\n\n    def __init__(self, host: str):\n        self.host, self.next_id = host.rstrip(\"/\"), 0\n        self.to_short, self.to_long = {}, {}\n\n    def encode(self, long_url: str) -> str:\n        if long_url in self.to_short:\n            return self.to_short[long_url]\n        self.next_id += 1\n        value, code = self.next_id, []\n        while value:\n            code.append(self.digits[value % 62])\n            value //= 62\n        short = self.host + \"/\" + \"\".join(reversed(code))\n        self.to_short[long_url] = short\n        self.to_long[short] = long_url\n        return short\n\n    def decode(self, short_url: str) -> str | None:\n        return self.to_long.get(short_url)"
+  }
+ },
+ {
+  "id": "prep-design-version-control-snapshot",
+  "title": "Version control snapshot",
+  "difficulty": "Medium",
+  "course": "System Design",
+  "topic": "Design",
+  "tags": [
+   "design"
+  ],
+  "pattern": "Copy-on-write version snapshots",
+  "summary": "Keep immutable map snapshots; each set clones the latest map, updates one key, and appends a version.",
+  "brief": {
+   "statements": [
+    "Implement VersionControl over a key-value map whose version 0 is empty: set(key, value) creates the next version (the latest map with key set to value), get(key, version) returns (value, true) if key has a value in that version and (0, false) if it does not or the version does not exist, and currentVersion() returns the latest version number.",
+    "Keep immutable map snapshots; each set clones the latest map, updates one key, and appends a version."
+   ],
+   "recipe": "clone latest map; update key; append snapshot; read history[version] directly",
+   "equation": null
+  },
+  "timeComplexity": "O(k) set · O(1) average get",
+  "spaceComplexity": "O(total keys stored across snapshots)",
+  "echoes": [],
+  "similar": [
+   "prep-design-tiny-url",
+   "prep-design-detect-squares",
+   "prep-design-insert-delete-getrandom-o1",
+   "prep-design-logger-rate-limiter",
+   "prep-design-log-analyzer"
+  ],
+  "legacyRoom": "design/version-control-snapshot",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type versionControlSnapshot struct {\n\thistory []map[string]int\n}\n\nfunc newVersionControlSnapshot() *versionControlSnapshot {\n\treturn &versionControlSnapshot{history: []map[string]int{{}}}\n}\n\nfunc (vc *versionControlSnapshot) set(key string, value int) {\n\tcur := make(map[string]int, len(vc.history[len(vc.history)-1])+1)\n\tfor k, v := range vc.history[len(vc.history)-1] {\n\t\tcur[k] = v\n\t}\n\tcur[key] = value\n\tvc.history = append(vc.history, cur)\n}\n\nfunc (vc *versionControlSnapshot) get(key string, version int) (int, bool) {\n\tif version < 0 || version >= len(vc.history) {\n\t\treturn 0, false\n\t}\n\tval, ok := vc.history[version][key]\n\treturn val, ok\n}\n\nfunc (vc *versionControlSnapshot) currentVersion() int {\n\treturn len(vc.history) - 1\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "class VersionControl:\n    def __init__(self):\n        self.history = [{}]\n\n    def set(self, key: str, value: int) -> None:\n        current = dict(self.history[-1])\n        current[key] = value\n        self.history.append(current)\n\n    def get(self, key: str, version: int) -> list:\n        if version < 0 or version >= len(self.history):\n            return [0, False]\n        snapshot = self.history[version]\n        if key in snapshot:\n            return [snapshot[key], True]\n        return [0, False]\n\n    def current_version(self) -> int:\n        return len(self.history) - 1"
+  }
+ }
+]

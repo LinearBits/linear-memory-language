@@ -1,0 +1,62 @@
+{
+  "id": "interval-scheduling",
+  "setting": "hotel-booking-board",
+  "kit": "greedy-grab",
+  "settingLine": "Seaside hotel front desk: a wooden booking board of ledges and grooves, brass key hooks at every row's end.",
+  "anchor": {
+    "owner": null,
+    "beacon": "greedy-grab",
+    "performer": "ben",
+    "action": "Ben lifts the earliest-finishing green slat [1,4], then points along the green [5,7] and [8,9] choices while Link watches.",
+    "face": "Decisive grab — brows high and relaxed, eyes on the slat in his fist, open grin, chest out, weight rocked forward."
+  },
+  "support": [],
+  "cast": [
+    "ben",
+    "link"
+  ],
+  "witness": {
+    "human": "link",
+    "doing": "two paces in along the side wall, both hands off the board, goggles pushed up on his hair",
+    "face": "Wince — one eye squeezed shut, teeth bared on one side, shoulders hunched toward the sliding slats"
+  },
+  "null_marker": null,
+  "data": "Six input slats sorted by finish time: [1,4],[3,5],[0,6],[5,7],[3,8],[8,9]. Greedy selects exactly [1,4],[5,7],[8,9] and rejects the three overlapping alternatives.",
+  "modifiers": [
+    {
+      "name": "sorting",
+      "where": "six booking slats stacked top-to-bottom by right endpoint 4,5,6,7,8,9"
+    }
+  ],
+  "props": [],
+  "turn": "Earliest finish leaves most room.",
+  "oddity": "Exactly three compatible booking slats turn green in finish-time order while the three conflicting slats flush red on the board.",
+  "tone": {
+    "register": "warm triumph",
+    "intensity": "medium",
+    "light": "Golden-hour wash entering past the doorway at forty-five degrees, dust motes and long slat shadows",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n log n)"
+  },
+  "trap": "Sort by start time, or by shortest duration — both keep an interval that swallows the rest of the day.",
+  "probe": {
+    "room": "the seaside hotel front desk and its wooden booking board",
+    "who": "Ben lifting [1,4] while Link watches three green accepted and three red rejected slats",
+    "impossible": "compatible slats turning green and overlapping alternatives turning red on their own",
+    "means": "sort by end time; take any interval whose start reaches the last end; update the last end"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/hotel-booking-board/greedy-grab/interval-scheduling/variants/room-extended.png",
+      "sha256": "9795d857f429ffb3e1d1d31c2741108c630b960af3cd59476829ef377f1d0598",
+      "bytes": 2481667,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/greedy/interval-scheduling/extended.1fc906b15023.webp",
+      "optimizedSha256": "1fc906b1502325f73bc39d7c56e2e3161504f390e0ed459f26d59f9ad805cae4"
+    }
+  ]
+}

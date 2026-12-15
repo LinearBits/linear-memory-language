@@ -1,0 +1,62 @@
+{
+  "id": "prep-arrays-trap-rain-water",
+  "setting": "pantry-run",
+  "kit": "long-arms",
+  "settingLine": "Walkable stone cistern pantry: exactly six equal open pine cubbies in one straight run, one numbered height marker per slot (zero is floor-level), a floor gutter, one skylight, and an open arch to a distinct far indoor hall.",
+  "anchor": {
+    "owner": null,
+    "beacon": "long-arms",
+    "performer": "leo",
+    "action": "Leo stands on a dry raised aisle behind the six-slot run. His continuous long arms stay horizontal at shoulder height, with flat hands on the equal-height rims of the end cubbies containing the left height-4 marker at index 0 and right height-5 marker at index 5. The lower left side maximum 4 sets the waterline for four interior pockets: 2,4,1,2 units, totaling 9.",
+    "face": "brows raised, lips pressed, head and eyes turned to the lower left height-4 hand while the right hand stays anchored; weight square on dry tile"
+  },
+  "support": [],
+  "cast": [
+    "leo",
+    "ness"
+  ],
+  "witness": {
+    "human": "ness",
+    "doing": "one pace in on a dry side tile, a bottle stopper in her fingers, body turned to the four interior rainwater pockets",
+    "face": "doubting lean: chin tucked, one eye slitted, cheek up, mouth pulled to one side, head turned to the indoor rain, weight on far hip"
+  },
+  "null_marker": null,
+  "data": "Learn Example 1 has exactly six heights [4,2,0,3,2,5], one small numeral on each of six equal slot plinths; the height-0 slot has no upright bar. The left height-4 and right height-5 boundary markers make leftMax=4 and rightMax=5; the lower maximum sets a common waterline at height 4. Only the four interior pockets contain 2,4,1,2 units, so a compact separate tile reads 2+4+1+2=9. The right height-5 marker rises above the waterline.",
+  "modifiers": [
+    {
+      "name": "running total or prefix accumulation",
+      "where": "one small graduated vessel on dry tile beside Ness, filled to the total 9; it remains separate from the four pockets and never sits in the run"
+    }
+  ],
+  "props": [],
+  "turn": "lower side-max decides the water",
+  "oddity": "rain falls only over the four interior slots; four transparent water pockets fill the gaps above their bars to a common height-4 waterline, leaving the right height-5 boundary marker visibly taller, while Leo's dry aisle stays separate behind the run",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "subtle",
+    "light": "one pale shaft from the skylight over the midground run, long shadows, a dry open arch to the far indoor hall, rain-hiss stillness; no second primary light",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "one near-flank boarded door stands ajar with tiny Destiny behind its leaf; its dim recess holds several small bar stands, each with two rulers searching left and right for a tallest neighbour: the wrong quadratic rescan",
+  "probe": {
+    "room": "a walkable stone cistern pantry with six height slots, a dry aisle, and a far indoor arch",
+    "who": "Leo's horizontal long arms touch the two end-cubby rims around boundary heights 4 and 5 while Ness watches from dry tile",
+    "impossible": "rain falls only over the four interior slots, whose separate pockets stop at the lower height-4 boundary without wetting Leo",
+    "means": "track leftMax and rightMax, process the side with the lower max, add max minus current height at each interior bar, and sum 2+4+1+2=9"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-alternate-visual-cue-draft",
+      "sourcePath": "art/rooms/problems/pantry-run/long-arms/prep-arrays-trap-rain-water/variants/room-audit-scene-texture-v1.png",
+      "sha256": "07b8887e241cad027dbcc9bdb7a3527b228c23e71dc71d477d26a2d3ef75b952",
+      "bytes": 2511633,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/arrays/trap-rain-water/alternate/visual-cue-draft.4f68bbd9ca0d.webp",
+      "optimizedSha256": "4f68bbd9ca0d2fa2b7a6378988fae6c498d57a9218f07cba57a02c32cf1373c2"
+    }
+  ]
+}

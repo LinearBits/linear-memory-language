@@ -1,0 +1,178 @@
+/*
+ * Memory Palaces façade drawings (PalacePortrait) on the featured banner and the
+ * gallery cards. Scoped under .erp-palaces; the banner and card rules in
+ * library.css size and scale them.
+ */
+
+.erp-palaces .palace-portrait {
+  --portrait-accent: #f1bd62;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 300px;
+  margin: auto;
+}
+
+.erp-palaces .palace-portrait[data-palace='array-city'] {
+  --portrait-accent: #72e4ee;
+}
+
+.erp-palaces .palace-portrait[data-palace='algorithms-house'] {
+  --portrait-accent: #f1bd62;
+}
+
+.erp-palaces .palace-portrait[data-palace='data-structures-cabin'] {
+  --portrait-accent: #91d9aa;
+}
+
+.erp-palaces .portrait-building {
+  position: absolute;
+  bottom: 43px;
+  left: 50%;
+  width: min(72%, 300px);
+  height: 142px;
+  border: 1px solid color-mix(in srgb, var(--portrait-accent) 55%, transparent);
+  border-radius: 8px 8px 3px 3px;
+  background:
+    linear-gradient(90deg, transparent 49.5%, rgba(255, 255, 255, 0.08) 50%, transparent 50.5%),
+    linear-gradient(180deg, color-mix(in srgb, var(--portrait-accent) 12%, #172037), #0f1629);
+  box-shadow: 0 0 48px color-mix(in srgb, var(--portrait-accent) 13%, transparent);
+  transform: translateX(-50%) perspective(500px) rotateX(2deg);
+}
+
+.erp-palaces .portrait-roof {
+  position: absolute;
+  top: -58px;
+  left: 50%;
+  width: 76%;
+  height: 76px;
+  border: 1px solid color-mix(in srgb, var(--portrait-accent) 42%, transparent);
+  background: linear-gradient(145deg, #202946, #0c1325);
+  clip-path: polygon(50% 0, 100% 78%, 88% 100%, 12% 100%, 0 78%);
+  transform: translateX(-50%);
+}
+
+.erp-palaces .portrait-tower {
+  position: absolute;
+  bottom: -1px;
+  width: 20%;
+  height: 178px;
+  border: 1px solid color-mix(in srgb, var(--portrait-accent) 42%, transparent);
+  background: linear-gradient(180deg, #1e2944, #10172a);
+}
+
+.erp-palaces .portrait-tower::before {
+  position: absolute;
+  top: -30px;
+  right: -1px;
+  left: -1px;
+  height: 31px;
+  border: inherit;
+  background: #151e35;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  content: '';
+}
+
+.erp-palaces .portrait-tower-left {
+  left: -7%;
+}
+
+.erp-palaces .portrait-tower-right {
+  right: -7%;
+}
+
+.erp-palaces .portrait-window,
+.erp-palaces .portrait-door {
+  position: absolute;
+  border: 1px solid color-mix(in srgb, var(--portrait-accent) 70%, white 10%);
+  background: color-mix(in srgb, var(--portrait-accent) 54%, transparent);
+  box-shadow: 0 0 15px color-mix(in srgb, var(--portrait-accent) 45%, transparent);
+}
+
+.erp-palaces .portrait-window {
+  top: 39px;
+  width: 25px;
+  height: 35px;
+  border-radius: 13px 13px 3px 3px;
+}
+
+.erp-palaces .portrait-window-one {
+  left: 19%;
+}
+
+.erp-palaces .portrait-window-two {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.erp-palaces .portrait-window-three {
+  right: 19%;
+}
+
+.erp-palaces .portrait-door {
+  bottom: 0;
+  left: 50%;
+  width: 38px;
+  height: 51px;
+  border-radius: 18px 18px 0 0;
+  transform: translateX(-50%);
+}
+
+.erp-palaces .portrait-path {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 100px;
+  height: 80px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--portrait-accent) 35%, transparent),
+    transparent 82%
+  );
+  clip-path: polygon(40% 0, 60% 0, 100% 100%, 0 100%);
+  transform: translateX(-50%);
+}
+
+.erp-palaces .portrait-orbit {
+  position: absolute;
+  top: 36px;
+  left: 50%;
+  border: 1px solid color-mix(in srgb, var(--portrait-accent) 25%, transparent);
+  border-radius: 50%;
+  transform: translateX(-50%) rotate(-9deg);
+}
+
+.erp-palaces .portrait-orbit-one {
+  width: 310px;
+  height: 160px;
+}
+
+.erp-palaces .portrait-orbit-two {
+  width: 220px;
+  height: 220px;
+  transform: translateX(-50%) rotate(28deg);
+}
+
+.erp-palaces .portrait-star {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--portrait-accent);
+  box-shadow: 0 0 12px var(--portrait-accent);
+}
+
+.erp-palaces .portrait-star-one {
+  top: 16%;
+  left: 19%;
+}
+
+.erp-palaces .portrait-star-two {
+  top: 23%;
+  right: 17%;
+}
+
+.erp-palaces .portrait-star-three {
+  top: 3%;
+  left: 57%;
+}

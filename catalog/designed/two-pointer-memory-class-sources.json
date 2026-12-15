@@ -1,0 +1,301 @@
+{
+  "schemaVersion": 1,
+  "assets": [
+    {
+      "sourcePath": "web/public/assets/two-pointer-memory-class/imp-56-squares-of-a-sorted-array.webp",
+      "logicalPath": "memory-room-classes/two-pointers/imp-56-squares-of-a-sorted-array.webp",
+      "sha256": "34b348cb20a6eef38d84527b687022c46fe6eec97fdc4eec2ee22c655b6dbab7",
+      "itemIds": [
+        "imp-56-squares-of-a-sorted-array"
+      ]
+    },
+    {
+      "sourcePath": "web/public/assets/two-pointer-memory-class/linked-list-cycle--identity-visited-set.webp",
+      "logicalPath": "memory-room-classes/two-pointers/linked-list-cycle--identity-visited-set.webp",
+      "sha256": "10e169fff3ee6f90a85596d509ad62682c1da86e992bd17c04c6542aa06f08bf",
+      "itemIds": [
+        "linked-list-cycle"
+      ]
+    },
+    {
+      "sourcePath": "web/public/assets/two-pointer-memory-class/linked-list-cycle.webp",
+      "logicalPath": "memory-room-classes/two-pointers/linked-list-cycle.webp",
+      "sha256": "b5c27100f3b775260016b5979ae7dba56d2a5b503dd2abfa4144501b3b695b37",
+      "itemIds": [
+        "linked-list-cycle"
+      ]
+    },
+    {
+      "sourcePath": "web/public/assets/two-pointer-memory-class/prep-arrays-find-duplicate-number--hash-set-lookup.webp",
+      "logicalPath": "memory-room-classes/two-pointers/prep-arrays-find-duplicate-number--hash-set-lookup.webp",
+      "sha256": "a086a4627ff424ac48124e0b758692238b31ca8c3c7b9da07d99a2953cfd786c",
+      "itemIds": [
+        "prep-arrays-find-duplicate-number"
+      ]
+    },
+    {
+      "sourcePath": "web/public/assets/two-pointer-memory-class/prep-arrays-find-duplicate-number.webp",
+      "logicalPath": "memory-room-classes/two-pointers/prep-arrays-find-duplicate-number.webp",
+      "sha256": "ea6e4b52f8b5a2247aa21d9e6a5a9976fedd8e9a3b7e1171b5267b089e5b0486",
+      "itemIds": [
+        "prep-arrays-find-duplicate-number"
+      ]
+    },
+    {
+      "sourcePath": "web/public/assets/two-pointer-memory-class/prep-arrays-find-intersection-of-two-sorted--frequency-counted-intersection.webp",
+      "logicalPath": "memory-room-classes/two-pointers/prep-arrays-find-intersection-of-two-sorted--frequency-counted-intersection.webp",
+      "sha256": "c54f0c54a58b1140a4a4a7eed3e3b7dd8b128de148aca9916e0a167d3f5b2061",
+      "itemIds": [
+        "prep-arrays-find-intersection-of-two-sorted"
+      ]
+    },
+    {
+      "sourcePath": "web/public/assets/two-pointer-memory-class/prep-arrays-find-intersection-of-two-sorted.webp",
+      "logicalPath": "memory-room-classes/two-pointers/prep-arrays-find-intersection-of-two-sorted.webp",
+      "sha256": "b4a3ee51f85ddc07e77ab3de602c8217beb6ccee46fde73bd5bc1a3974698a37",
+      "itemIds": [
+        "prep-arrays-find-intersection-of-two-sorted"
+      ]
+    },
+    {
+      "sourcePath": "web/public/assets/two-pointer-memory-class/prep-arrays-merge-two-sorted-arrays.webp",
+      "logicalPath": "memory-room-classes/two-pointers/prep-arrays-merge-two-sorted-arrays.webp",
+      "sha256": "d5f581ccb6f519bc57919cab930cf2250e6291073fdb0e9e8b71908400991cba",
+      "itemIds": [
+        "prep-arrays-merge-two-sorted-arrays"
+      ]
+    },
+    {
+      "sourcePath": "web/public/assets/two-pointer-memory-class/prep-arrays-move-all-zeros-to-end.webp",
+      "logicalPath": "memory-room-classes/two-pointers/prep-arrays-move-all-zeros-to-end.webp",
+      "sha256": "95a586eda88abdcab2de19fa1a5ca5f58681c7b93ced85b3ea6af67b3be4043d",
+      "itemIds": [
+        "prep-arrays-move-all-zeros-to-end"
+      ]
+    },
+    {
+      "sourcePath": "web/public/assets/two-pointer-memory-class/prep-arrays-next-permutation.webp",
+      "logicalPath": "memory-room-classes/two-pointers/prep-arrays-next-permutation.webp",
+      "sha256": "7e69780a8aba0baaf4b387981d3af3ce233dffa434333141ab20d3d63627d13f",
+      "itemIds": [
+        "prep-arrays-next-permutation"
+      ]
+    },
+    {
+      "sourcePath": "web/public/assets/two-pointer-memory-class/prep-arrays-remove-duplicates-in-place--seen-set-compaction.webp",
+      "logicalPath": "memory-room-classes/two-pointers/prep-arrays-remove-duplicates-in-place--seen-set-compaction.webp",
+      "sha256": "85ae096c1eb2f50e2da2fbfc1b3a454325ab86462f7d8e6383196ea23c0a2a23",
+      "itemIds": [
+        "prep-arrays-remove-duplicates-in-place"
+      ]
+    },
+    {
+      "sourcePath": "web/public/assets/two-pointer-memory-class/prep-arrays-remove-duplicates-in-place.webp",
+      "logicalPath": "memory-room-classes/two-pointers/prep-arrays-remove-duplicates-in-place.webp",
+      "sha256": "4535dcf9cd57e9dbb0911ff4773c8535d97dd09e6ae53e2b0c9b3a84ea62ed3a",
+      "itemIds": [
+        "prep-arrays-remove-duplicates-in-place"
+      ]
+    },
+    {
+      "sourcePath": "web/public/assets/two-pointer-memory-class/prep-arrays-reverse-array.webp",
+      "logicalPath": "memory-room-classes/two-pointers/prep-arrays-reverse-array.webp",
+      "sha256": "5417e1a93ff655c154d49c6946a34a4ba6ea7ab81113125d9ea442ffcd511ef8",
+      "itemIds": [
+        "prep-arrays-reverse-array"
+      ]
+    },
+    {
+      "sourcePath": "web/public/assets/two-pointer-memory-class/prep-arrays-rotate-array.webp",
+      "logicalPath": "memory-room-classes/two-pointers/prep-arrays-rotate-array.webp",
+      "sha256": "121092bdfee4cdc17cc7e7fb05960c7b1ea4ad7a8788daa31ce91b04a64bc470",
+      "itemIds": [
+        "prep-arrays-rotate-array"
+      ]
+    },
+    {
+      "sourcePath": "web/public/assets/two-pointer-memory-class/prep-arrays-trap-most-water.webp",
+      "logicalPath": "memory-room-classes/two-pointers/prep-arrays-trap-most-water.webp",
+      "sha256": "a7d72edcd664a8c657f8ee1947d9487bf909d0564624b83996b410e37490d95a",
+      "itemIds": [
+        "prep-arrays-trap-most-water"
+      ]
+    },
+    {
+      "sourcePath": "web/public/assets/two-pointer-memory-class/prep-arrays-trap-rain-water--monotonic-stack-basins.webp",
+      "logicalPath": "memory-room-classes/two-pointers/prep-arrays-trap-rain-water--monotonic-stack-basins.webp",
+      "sha256": "3805c32fbda3719503d18785caf0b28e88b6aacafd89a73a7d1664797a4415b4",
+      "itemIds": [
+        "prep-arrays-trap-rain-water"
+      ]
+    },
+    {
+      "sourcePath": "web/public/assets/two-pointer-memory-class/prep-arrays-trap-rain-water.webp",
+      "logicalPath": "memory-room-classes/two-pointers/prep-arrays-trap-rain-water.webp",
+      "sha256": "b31d19219de645b9fba8506be89eb138352e18ea06afdc225a5750a5783b61af",
+      "itemIds": [
+        "prep-arrays-trap-rain-water"
+      ]
+    },
+    {
+      "sourcePath": "web/public/assets/two-pointer-memory-class/prep-design-dot-product-of-two-sparse-vectors.webp",
+      "logicalPath": "memory-room-classes/two-pointers/prep-design-dot-product-of-two-sparse-vectors.webp",
+      "sha256": "a3ba5e159e078867e99d452e0b176ea260a40265ad176d6eb97d3ff996e71c10",
+      "itemIds": [
+        "prep-design-dot-product-of-two-sparse-vectors"
+      ]
+    },
+    {
+      "sourcePath": "web/public/assets/two-pointer-memory-class/prep-linked-lists-detect-loop--visited-node-set-v2.webp",
+      "logicalPath": "memory-room-classes/two-pointers/prep-linked-lists-detect-loop--visited-node-set-v2.webp",
+      "sha256": "3fe4b374b620546e04134900d54e316ee356af809c079394baa999688140f3b6",
+      "itemIds": [
+        "prep-linked-lists-detect-loop"
+      ]
+    },
+    {
+      "sourcePath": "web/public/assets/two-pointer-memory-class/prep-linked-lists-detect-loop.webp",
+      "logicalPath": "memory-room-classes/two-pointers/prep-linked-lists-detect-loop.webp",
+      "sha256": "7b5e37f8aa6e30f8a33f7f88b9ca7587ca2a772023376317bce8fea717d30fb3",
+      "itemIds": [
+        "prep-linked-lists-detect-loop"
+      ]
+    },
+    {
+      "sourcePath": "web/public/assets/two-pointer-memory-class/prep-linked-lists-find-intersection-of-two-lists--visited-node-set.webp",
+      "logicalPath": "memory-room-classes/two-pointers/prep-linked-lists-find-intersection-of-two-lists--visited-node-set.webp",
+      "sha256": "7cb3402ec715380ad9c7e6e32e58d4abc07936fbe3e179d14c46d01797eba7ef",
+      "itemIds": [
+        "prep-linked-lists-find-intersection-of-two-lists"
+      ]
+    },
+    {
+      "sourcePath": "web/public/assets/two-pointer-memory-class/prep-linked-lists-find-intersection-of-two-lists-v2.webp",
+      "logicalPath": "memory-room-classes/two-pointers/prep-linked-lists-find-intersection-of-two-lists-v2.webp",
+      "sha256": "94726b86f833ee99214eb8f52cee3d5ec345efdc2beeda2d684172d3fd2e6219",
+      "itemIds": [
+        "prep-linked-lists-find-intersection-of-two-lists"
+      ]
+    },
+    {
+      "sourcePath": "web/public/assets/two-pointer-memory-class/prep-linked-lists-merge-two-sorted-lists--recursive-merge.webp",
+      "logicalPath": "memory-room-classes/two-pointers/prep-linked-lists-merge-two-sorted-lists--recursive-merge.webp",
+      "sha256": "e545bc72818a0ee43f25b282428549219366b275813d2396b3fd4f4e9411eed5",
+      "itemIds": [
+        "prep-linked-lists-merge-two-sorted-lists"
+      ]
+    },
+    {
+      "sourcePath": "web/public/assets/two-pointer-memory-class/prep-linked-lists-merge-two-sorted-lists.webp",
+      "logicalPath": "memory-room-classes/two-pointers/prep-linked-lists-merge-two-sorted-lists.webp",
+      "sha256": "f403b474e1adcf1fe6c85d2df646591c0c463b4d727b823da709f59c99885172",
+      "itemIds": [
+        "prep-linked-lists-merge-two-sorted-lists"
+      ]
+    },
+    {
+      "sourcePath": "web/public/assets/two-pointer-memory-class/prep-math-is-strobogrammatic-number.webp",
+      "logicalPath": "memory-room-classes/two-pointers/prep-math-is-strobogrammatic-number.webp",
+      "sha256": "13c05eef72a6d57f8547db13f14402b0751141a8cbc7f97a207c6cea0ad970fa",
+      "itemIds": [
+        "prep-math-is-strobogrammatic-number"
+      ]
+    },
+    {
+      "sourcePath": "web/public/assets/two-pointer-memory-class/prep-streams-io-reverse-content-of-file-in-place.webp",
+      "logicalPath": "memory-room-classes/two-pointers/prep-streams-io-reverse-content-of-file-in-place.webp",
+      "sha256": "cd17657740397c61fdc386030c7ecf348edf27442b6a486549e859753fc120ba",
+      "itemIds": [
+        "prep-streams-io-reverse-content-of-file-in-place"
+      ]
+    },
+    {
+      "sourcePath": "web/public/assets/two-pointer-memory-class/prep-strings-is-palindrome--normalize-and-reverse.webp",
+      "logicalPath": "memory-room-classes/two-pointers/prep-strings-is-palindrome--normalize-and-reverse.webp",
+      "sha256": "76c1aa0e5d35565dc36c351ce033ebefa8625c8d4ae367f6b0f00258c3849310",
+      "itemIds": [
+        "prep-strings-is-palindrome"
+      ]
+    },
+    {
+      "sourcePath": "web/public/assets/two-pointer-memory-class/prep-strings-is-palindrome.webp",
+      "logicalPath": "memory-room-classes/two-pointers/prep-strings-is-palindrome.webp",
+      "sha256": "5043c7aed18a1ccb43191a49b91eb042b535e2e98be9312f45d96d370fa97555",
+      "itemIds": [
+        "prep-strings-is-palindrome"
+      ]
+    },
+    {
+      "sourcePath": "web/public/assets/two-pointer-memory-class/prep-strings-longest-palindromic-substring--dynamic-programming-table.webp",
+      "logicalPath": "memory-room-classes/two-pointers/prep-strings-longest-palindromic-substring--dynamic-programming-table.webp",
+      "sha256": "1d4f8e50b1815c576448a8f5512037bb537b6d997a1c19cd15e7fe334027aa48",
+      "itemIds": [
+        "prep-strings-longest-palindromic-substring"
+      ]
+    },
+    {
+      "sourcePath": "web/public/assets/two-pointer-memory-class/prep-strings-longest-palindromic-substring.webp",
+      "logicalPath": "memory-room-classes/two-pointers/prep-strings-longest-palindromic-substring.webp",
+      "sha256": "4962cd43a1fda5fbeade593c795d8599d93c25b1f324c3ded79dfb719f958bc8",
+      "itemIds": [
+        "prep-strings-longest-palindromic-substring"
+      ]
+    },
+    {
+      "sourcePath": "web/public/assets/two-pointer-memory-class/prep-strings-reverse-words-in-a-string.webp",
+      "logicalPath": "memory-room-classes/two-pointers/prep-strings-reverse-words-in-a-string.webp",
+      "sha256": "bbb9646037dcd61d20ead9c637adb1ee51bc1711c9984d7bcdcd02e5310e19c2",
+      "itemIds": [
+        "prep-strings-reverse-words-in-a-string"
+      ]
+    },
+    {
+      "sourcePath": "web/public/assets/two-pointer-memory-class/prep-strings-reverse-words.webp",
+      "logicalPath": "memory-room-classes/two-pointers/prep-strings-reverse-words.webp",
+      "sha256": "0002cbe088d42bede4d13123b9f7bf73071db4291d6241eca6593abd903cf39e",
+      "itemIds": [
+        "prep-strings-reverse-words"
+      ]
+    },
+    {
+      "sourcePath": "web/public/assets/two-pointer-memory-class/prep-strings-shortest-way-to-form-string--next-occurrence-table-v2.webp",
+      "logicalPath": "memory-room-classes/two-pointers/prep-strings-shortest-way-to-form-string--next-occurrence-table-v2.webp",
+      "sha256": "d378decd569a8ece07844db317b7576d934b0cdff480b1e3b1b63d5dfbbac33a",
+      "itemIds": [
+        "prep-strings-shortest-way-to-form-string"
+      ]
+    },
+    {
+      "sourcePath": "web/public/assets/two-pointer-memory-class/prep-strings-shortest-way-to-form-string.webp",
+      "logicalPath": "memory-room-classes/two-pointers/prep-strings-shortest-way-to-form-string.webp",
+      "sha256": "c40d1a3bac13ba42c9fa366128e70d619c31d9bfa2738852b0f0eb4446a181c6",
+      "itemIds": [
+        "prep-strings-shortest-way-to-form-string"
+      ]
+    },
+    {
+      "sourcePath": "web/public/assets/two-pointer-memory-class/prep-trees-lowest-common-ancestor-of-a-binary-tree-iii--ancestor-set.webp",
+      "logicalPath": "memory-room-classes/two-pointers/prep-trees-lowest-common-ancestor-of-a-binary-tree-iii--ancestor-set.webp",
+      "sha256": "cc3a1d0cbf464eced170bfaaf39523eab0cb4389b15098f75fe63bea48928374",
+      "itemIds": [
+        "prep-trees-lowest-common-ancestor-of-a-binary-tree-iii"
+      ]
+    },
+    {
+      "sourcePath": "web/public/assets/two-pointer-memory-class/prep-trees-lowest-common-ancestor-of-a-binary-tree-iii.webp",
+      "logicalPath": "memory-room-classes/two-pointers/prep-trees-lowest-common-ancestor-of-a-binary-tree-iii.webp",
+      "sha256": "254a8f58dfd4dfdd976808c819a24f6df845d5c9ebe6f2f3ead6874f2a6f75f7",
+      "itemIds": [
+        "prep-trees-lowest-common-ancestor-of-a-binary-tree-iii"
+      ]
+    },
+    {
+      "sourcePath": "web/public/assets/two-pointer-memory-class/two-sum-sorted.webp",
+      "logicalPath": "memory-room-classes/two-pointers/two-sum-sorted.webp",
+      "sha256": "1141ae4b345a129f0963915063dcbe4abd261971158afa7dfd82b32d8b0913de",
+      "itemIds": [
+        "two-sum-sorted"
+      ]
+    }
+  ]
+}

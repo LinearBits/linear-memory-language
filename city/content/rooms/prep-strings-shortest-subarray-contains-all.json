@@ -1,0 +1,65 @@
+{
+  "id": "prep-strings-shortest-subarray-contains-all",
+  "setting": "pantry-run",
+  "kit": "sliding-window",
+  "settingLine": "Stone cellar pantry, six numbered bins in one shelf run with a glowing movable frame around the final two.",
+  "anchor": {
+    "owner": null,
+    "beacon": "sliding-window",
+    "performer": "link",
+    "action": "Link holds the window frame around the final 4 and 3 bins, whose sum reaches target 7.",
+    "face": "Wince: shoulders up, teeth showing, head turned to the leaping pebbles, flinching lean-back, both hands still flat on the uprights"
+  },
+  "support": [
+    {
+      "owner": "buffer",
+      "beacon": null,
+      "performer": null,
+      "doing": "Buffer displays the best window length, 2, on a tile beside the shelf.",
+      "face": "unbothered serenity: half-lidded, tiny closed smile, deliberate hands, head level — he never reacts"
+    }
+  ],
+  "cast": [
+    "link"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "Six bins hold [2,3,1,2,4,3]. The target is 7; the shortest qualifying contiguous window is the final [4,3], with sum 4+3=7 and length 2.",
+  "modifiers": [
+    {
+      "name": "running total or prefix accumulation",
+      "where": "the graduated vessel hung from the frame's top bar, holding the pebbles of the bins inside the frame, a target line scratched on its glass"
+    }
+  ],
+  "props": [],
+  "turn": "Shrink while the sum holds",
+  "oddity": "The glowing frame slides itself to the final two bins and stops as 4+3 reaches the target 7.",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "medium",
+    "light": "Warm lamplight on the complete six-bin row, glowing frame, and output tile.",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "Sum every start-to-end pair with two nested loops — the quadratic everyone reaches for first.",
+  "probe": {
+    "room": "the stone cellar pantry with six bins and a glowing window frame",
+    "who": "Link holding the frame around the last 4 and 3, and Buffer showing length 2",
+    "impossible": "the frame sliding itself to the shortest qualifying two-bin window",
+    "means": "grow right; while the sum still reaches target, record the length and subtract the left bin"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/pantry-run/sliding-window/prep-strings-shortest-subarray-contains-all/variants/room-extended.png",
+      "sha256": "fd63baa8e9d7f3bb03cc86b4a315645404435fe2dc58d6c71dc6e9bfa019b6e6",
+      "bytes": 2517123,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/strings/shortest-subarray-contains-all/extended.df9990948359.webp",
+      "optimizedSha256": "df9990948359e27fbbfef98bc6576510db5d9153f8b54382debcf37a169b6fa3"
+    }
+  ]
+}

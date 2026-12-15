@@ -1,0 +1,52 @@
+{
+  "id": "prep-design-read-n-characters-given-read4-ii-call-multiple-times",
+  "setting": "workshop-bench",
+  "kit": "open-machine",
+  "settingLine": "A deep, walkable design workshop holds a four-slot read tin with saved letters and three output cups inside one open bench machine.",
+  "anchor": {
+    "owner": null,
+    "beacon": "open-machine",
+    "performer": "tya",
+    "action": "Tya, in her pink hoodie and T tee, works fixed tin-drain controls inside the open machine while watching the saved b,c.",
+    "face": "Tya watches b and c remain saved across read calls."
+  },
+  "support": [],
+  "cast": [
+    "tya"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "staged input: {   \"chunks\": [\"abc\"],   \"reads\": [1, 3, 1] }; output: [   {\"count\": 1, \"text\": \"a\"},   {\"count\": 2, \"text\": \"bc\"},   {\"count\": 0, \"text\": \"\"} ].",
+  "modifiers": [],
+  "props": [],
+  "turn": "Saved letters cross sequential read calls",
+  "oddity": "Three request coins read 1,3,1; three output cups show counts 1,2,0 with letter tiles a, bc, and none respectively.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "subtle",
+    "light": "One task lamp lights the actor and changing miniature state across a deep, walkable workshop.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n) per read"
+  },
+  "trap": "Call read4 fresh on every read and drop whatever the caller did not ask for — the next call silently loses those characters.",
+  "probe": {
+    "room": "the deep design workshop with its four-slot read tin with saved letters and three output cups",
+    "who": "Tya, in her pink hoodie and T tee, works fixed tin-drain controls inside the open machine while watching the saved b,c.",
+    "impossible": "Three request coins read 1,3,1; three output cups show counts 1,2,0 with letter tiles a, bc, and none respectively.",
+    "means": "drain the saved four-slot buffer first, refill it with read4 only when it is empty, copy up to n, and keep the unread suffix for next time"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-visual-cue",
+      "sourcePath": "art/rooms/problems/workshop-bench/open-machine/prep-design-read-n-characters-given-read4-ii-call-multiple-times/variants/room-grammar-v2-15-review.png",
+      "sha256": "27f84e47bf331fe169137db65b3169ebf04148743c14ae1dfac745b1037fea3c",
+      "bytes": 2378036,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/design/read-n-characters-given-read4-ii-call-multiple-times/visual-cue.da96d1b2bb18.webp",
+      "optimizedSha256": "da96d1b2bb18a094f3df01569c0ef9dbfabf71cc91d7478ad29c298c5d8ebc49"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "id": "prep-strings-reverse-words",
+  "setting": "compositor-bench",
+  "kit": "buffer",
+  "settingLine": "Sunlit compositor bench with three input word blocks and three reversed output word blocks.",
+  "anchor": {
+    "owner": "buffer",
+    "beacon": null,
+    "performer": null,
+    "action": "Buffer guides the exact three-word transformation from THE SKY IS to IS SKY THE.",
+    "face": "Unbothered serenity: lids half-lowered, tiny closed smile, head level over the slot, deliberate hands, weight even."
+  },
+  "support": [],
+  "cast": [
+    "ben"
+  ],
+  "witness": {
+    "human": "ben",
+    "doing": "one pace in on the side wall, donut in hand, head snapped toward the righting words",
+    "face": "Wide-eyed surprise: brows shot up, round eyes, mouth open, head and chest snapped toward the flipping word, weight back."
+  },
+  "null_marker": null,
+  "data": "Input string \"the sky is\" has three words. The complete output string is \"is sky the\" with word order reversed and letters intact.",
+  "modifiers": [
+    {
+      "name": "reversal",
+      "where": "the whole rail turned about — every tile facing back the way it came — then each word turned about again under his hands"
+    }
+  ],
+  "props": [
+    {
+      "id": "spacer-blanks",
+      "where": "the visible gaps between the three word blocks in each complete row"
+    }
+  ],
+  "turn": "reverse all, then each word",
+  "oddity": "A curved arrow carries the three blocks into reversed order while each block keeps its letters.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "subtle",
+    "light": "warm even sunlight across the bench, sleeves-rolled quiet, motes",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "split into a new list and join — the trick is two reversals in place with no second array",
+  "probe": {
+    "room": "the sunlit bench with INPUT and OUTPUT rows of three word blocks",
+    "who": "Buffer guiding the word reversal while Ben watches with his donut",
+    "impossible": "whole word blocks switching order while their internal letters remain untouched",
+    "means": "trim; reverse the whole array in place; then reverse each word span back"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/compositor-bench/buffer/prep-strings-reverse-words/variants/room-extended.png",
+      "sha256": "e69b349f1ff1b74565a83275bdffb9d5e9d4d0ff8e52745d2ccaec4d6c219db8",
+      "bytes": 2411901,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/strings/reverse-words/extended.f236121f136f.webp",
+      "optimizedSha256": "f236121f136f54b195d75e146e1fa864a675e3c2f5d9ae35c2e6140ff1e1c357"
+    }
+  ]
+}

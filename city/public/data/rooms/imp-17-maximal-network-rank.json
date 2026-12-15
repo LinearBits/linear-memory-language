@@ -1,0 +1,62 @@
+{
+  "id": "imp-17-maximal-network-rank",
+  "setting": "detective-corkboard",
+  "kit": "magnifying-glass",
+  "settingLine": "City-hall records room: marble floor, tall shuttered windows, a cork wall of town photos joined by taut string.",
+  "anchor": {
+    "owner": null,
+    "beacon": "magnifying-glass",
+    "performer": "prof-quest",
+    "action": "Dinner-plate lens an inch from the one string joining the two most-strung photos, brush paused in his other hand, desk pairs already pinned.",
+    "face": "Flustered scramble — knees bent, arms juggling, mouth open, goggles and eyes turned to the string untying itself under the lens."
+  },
+  "support": [],
+  "cast": [
+    "prof-quest"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "staged five-city roads: 0–1, 0–2, 1–2, 1–3, 3–4. City 0 has degree 2, city 1 degree 3, and their shared road counts once: rank 2+3−1=4.",
+  "modifiers": [
+    {
+      "name": "frequency counting",
+      "where": "the knot cluster at each photo's pin — more knots at the pin, higher degree"
+    }
+  ],
+  "props": [
+    {
+      "id": "edge-list-on-the-desk",
+      "where": "a loose stack of clipped photo pairs on the desk below, some already pinned up as strung photos"
+    }
+  ],
+  "turn": "Their shared road counts once.",
+  "oddity": "Under the lens the shared 0–1 road appears once even though it is counted in both city degrees.",
+  "tone": {
+    "register": "comic chaos",
+    "intensity": "medium",
+    "light": "Bright even door-side wash through the shutters, paper dust kicked up, hard short shadows on marble.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n²)"
+  },
+  "trap": "Add the two highest degrees and stop — the road they share has been counted twice.",
+  "probe": {
+    "room": "a marble city-hall records room with a corkboard of town photos",
+    "who": "an explorer inspecting the shared road between cities 0 and 1",
+    "impossible": "the shared road appears once when two degree counts are combined",
+    "means": "count each town's roads, then for every pair add the two counts and subtract one if a road joins them."
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/detective-corkboard/magnifying-glass/imp-17-maximal-network-rank/variants/room-extended.png",
+      "sha256": "4b9e5d4e2bfdb97287a4824a13b318d03ccdb02fa0903efafbf3360d9360aadf",
+      "bytes": 1668394,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/graphs/imp-17-maximal-network-rank/extended.7536de5b0b6c.webp",
+      "optimizedSha256": "7536de5b0b6c9b4f4d83c3b48ecfd12db948779847220f5a0191f513cb87c1fe"
+    }
+  ]
+}

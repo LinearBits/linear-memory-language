@@ -1,0 +1,72 @@
+{
+  "id": "prep-trees-nary-tree-height",
+  "setting": "stairwell-landing",
+  "kit": "badger",
+  "settingLine": "Wooden stairwell landing with an exact seven-node N-ary tree board and a three-level height plaque.",
+  "anchor": {
+    "owner": "badger",
+    "beacon": null,
+    "performer": null,
+    "action": "The miner badger points to the deepest leaf level and counts back up to root 1.",
+    "face": "Determination — pickaxe mid-swing, brows down and in, lids narrowed, lower lip over set jaw, head low, weight on front paw."
+  },
+  "support": [
+    {
+      "owner": null,
+      "beacon": "gear-nest",
+      "performer": null,
+      "doing": "Exposed meshed gears in the stairwell clock housing, each wheel driving one visibly smaller identical wheel, the innermost solid and stamped 1, untouched",
+      "face": null
+    },
+    {
+      "owner": null,
+      "beacon": null,
+      "performer": "ness",
+      "doing": "Standing full height on the landing above, boot on its first step, palm flat on that landing's rail, a flight rising over her head",
+      "face": "Measuring stillness — full height, chin lifted, palm flat on the rail, gaze running up the well, weight even."
+    }
+  ],
+  "cast": [
+    "ness",
+    "dex"
+  ],
+  "witness": {
+    "human": "dex",
+    "doing": "Two paces inside on the side wall at the plate's near edge, beside the heap of folded treads",
+    "face": "Sheepish oops — shoulders to ears, half-smile, eyes down at the folded treads heaped at the well's foot."
+  },
+  "null_marker": null,
+  "data": "Root 1 has children 2, 3, 6; 3 has children 4, 5; 6 has child 7. Height is 3 levels.",
+  "modifiers": [],
+  "props": [],
+  "turn": "one plus the tallest child",
+  "oddity": "Every flight Badger climbs out of folds flat behind him into one stacked tread, the well growing shorter at his back.",
+  "tone": {
+    "register": "hushed wonder",
+    "intensity": "medium",
+    "light": "Cool dimness where the folded treads stacking behind him hold the room's only pale source, the flights beyond dark.",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "Return 0 for a leaf instead of stopping at the empty child — the base case is where the off-by-one is set.",
+  "probe": {
+    "room": "wooden stairwell with a seven-node N-ary tree board",
+    "who": "a miner badger climbing out of the deepest flight, gears meshing in the clock housing",
+    "impossible": "the deepest third level resolves to a height of 3 on the plaque",
+    "means": "an empty child is 0; a node's height is one plus its tallest child's height"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/stairwell-landing/badger/prep-trees-nary-tree-height/variants/room-extended.png",
+      "sha256": "9d05ac1aaa5aefc0a0a62bb39f9cdf11c4d5226b7a2d9f0dc7fb195ed949bffa",
+      "bytes": 2571964,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/trees/prep-trees-nary-tree-height/extended.57a39a71e4da.webp",
+      "optimizedSha256": "57a39a71e4dae192d6ffe1bc8858cd0f9f7771113b3d0e9a5a7e5ccd7b5dbc35"
+    }
+  ]
+}

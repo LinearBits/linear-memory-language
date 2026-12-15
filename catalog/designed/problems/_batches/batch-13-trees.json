@@ -1,0 +1,504 @@
+[
+ {
+  "id": "prep-trees-find-distance-of-two-nodes",
+  "title": "Find distance of two nodes",
+  "difficulty": "Medium",
+  "course": "Trees",
+  "topic": "Trees",
+  "tags": [
+   "tree"
+  ],
+  "pattern": "LCA + heights",
+  "summary": "Distance = depth(p)+depth(q) measured down from their LCA",
+  "brief": {
+   "statements": [
+    "Given the root of a binary tree with unique values and two nodes p and q in it, identified by their values, return the number of edges on the path between p and q.",
+    "Distance = depth(p)+depth(q) measured down from their LCA."
+   ],
+   "recipe": "find LCA; sum depth from lca to each node",
+   "equation": "Distance = depth(p) + depth(q)"
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(h)",
+  "echoes": [
+   "guard-empty",
+   "dequeue",
+   "node-struct"
+  ],
+  "similar": [
+   "prep-trees-nary-tree-distance-of-two-nodes",
+   "prep-trees-find-kth-largest-in-bst"
+  ],
+  "legacyRoom": "trees/prep-trees-find-distance-of-two-nodes",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type TreeNode struct {\n\tVal         int\n\tLeft, Right *TreeNode\n}\n\nfunc findDistanceOfTwoNodes(root, p, q *TreeNode) int {\n\tlca := findLCA(root, p, q)\n\treturn depth(lca, p) + depth(lca, q)\n}\n\nfunc findLCA(root, p, q *TreeNode) *TreeNode {\n\tif root == nil || root == p || root == q {\n\t\treturn root\n\t}\n\tl := findLCA(root.Left, p, q)\n\tr := findLCA(root.Right, p, q)\n\tif l != nil && r != nil {\n\t\treturn root\n\t}\n\tif l != nil {\n\t\treturn l\n\t}\n\treturn r\n}\n\nfunc depth(root, target *TreeNode) int {\n\tif root == nil {\n\t\treturn -1\n\t}\n\tif root == target {\n\t\treturn 0\n\t}\n\td := depth(root.Left, target)\n\tif d >= 0 {\n\t\treturn d + 1\n\t}\n\td = depth(root.Right, target)\n\tif d >= 0 {\n\t\treturn d + 1\n\t}\n\treturn -1\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import Optional\n\nclass TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n\ndef findDistanceOfTwoNodes(root: Optional[TreeNode], p: Optional[TreeNode], q: Optional[TreeNode]) -> int:\n    lca = findLCA(root, p, q)\n    return depth(lca, p) + depth(lca, q)\n\ndef findLCA(root: Optional[TreeNode], p: Optional[TreeNode], q: Optional[TreeNode]) -> Optional[TreeNode]:\n    if root is None or root is p or root is q:\n        return root\n    l = findLCA(root.left, p, q)\n    r = findLCA(root.right, p, q)\n    if l is not None and r is not None:\n        return root\n    if l is not None:\n        return l\n    return r\n\ndef depth(root: Optional[TreeNode], target: Optional[TreeNode]) -> int:\n    if root is None:\n        return -1\n    if root is target:\n        return 0\n    d = depth(root.left, target)\n    if d >= 0:\n        return d + 1\n    d = depth(root.right, target)\n    if d >= 0:\n        return d + 1\n    return -1"
+  }
+ },
+ {
+  "id": "prep-trees-find-kth-largest-in-bst",
+  "title": "Find Kth largest in BST",
+  "difficulty": "Medium",
+  "course": "Trees",
+  "topic": "Trees",
+  "tags": [
+   "tree"
+  ],
+  "pattern": "Reverse inorder",
+  "summary": "Right-node-left visit lists values descending; stop at the kth",
+  "brief": {
+   "statements": [
+    "Given the root of a binary search tree with distinct values and an integer k with 1 ≤ k ≤ the number of nodes, return the kth largest value in the tree.",
+    "Right-node-left visit lists values descending; stop at the kth."
+   ],
+   "recipe": "dfs right; stop if k==0; k--; k==0 -> ans; dfs left",
+   "equation": null
+  },
+  "timeComplexity": "O(h+k)",
+  "spaceComplexity": "O(h)",
+  "echoes": [
+   "guard-empty",
+   "node-struct"
+  ],
+  "similar": [
+   "prep-trees-nary-tree-lowest-common-ancestor",
+   "prep-trees-find-distance-of-two-nodes",
+   "prep-trees-convert-sorted-linked-list-to-bst"
+  ],
+  "legacyRoom": "trees/prep-trees-find-kth-largest-in-bst",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type TreeNode struct {\n\tVal         int\n\tLeft, Right *TreeNode\n}\n\nfunc findKthLargestInBst(root *TreeNode, k int) int {\n\tans := 0\n\tvar dfs func(*TreeNode)\n\tdfs = func(node *TreeNode) {\n\t\tif node == nil || k == 0 {\n\t\t\treturn\n\t\t}\n\t\tdfs(node.Right)\n\t\tif k == 0 {\n\t\t\treturn\n\t\t}\n\t\tk--\n\t\tif k == 0 {\n\t\t\tans = node.Val\n\t\t\treturn\n\t\t}\n\t\tdfs(node.Left)\n\t}\n\tdfs(root)\n\treturn ans\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import Optional\n\nclass TreeNode:\n    def __init__(self, val: int = 0, left: \"Optional[TreeNode]\" = None, right: \"Optional[TreeNode]\" = None):\n        self.val = val\n        self.left = left\n        self.right = right\n\ndef find_kth_largest_in_bst(root: Optional[TreeNode], k: int) -> int:\n    ans = 0\n    state = {\"k\": k}\n\n    def dfs(node: Optional[TreeNode]) -> None:\n        if node is None or state[\"k\"] == 0:\n            return\n        dfs(node.right)\n        if state[\"k\"] == 0:\n            return\n        state[\"k\"] -= 1\n        if state[\"k\"] == 0:\n            nonlocal ans\n            ans = node.val\n            return\n        dfs(node.left)\n    dfs(root)\n    return ans"
+  }
+ },
+ {
+  "id": "prep-trees-find-leaves-of-binary-tree",
+  "title": "Find Leaves of Binary Tree",
+  "difficulty": "Medium",
+  "course": "Trees",
+  "topic": "Trees",
+  "tags": [
+   "tree",
+   "dfs"
+  ],
+  "pattern": "Height-based DFS",
+  "summary": "A node's \"height\" (distance to farthest leaf) determines which group it belongs to",
+  "brief": {
+   "statements": [
+    "Given the root of a binary tree, repeatedly remove all of its current leaves until the tree is empty, and return the values removed in each round as a list of lists, first round first; values within a round may be in any order, and an empty tree returns [].",
+    "A node's \"height\" (distance to farthest leaf) determines which group it belongs to."
+   ],
+   "recipe": "A node's \"height\" (distance to farthest leaf) determines which group it belongs to; Leaves have height 0, their parents height 1, etc.",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "guard-empty",
+   "node-struct"
+  ],
+  "similar": [
+   "prep-trees-binary-tree-maximum-path-sum",
+   "prep-trees-print-all-root-to-leaf-paths",
+   "prep-trees-nary-tree-height",
+   "prep-trees-binary-tree-right-side-view",
+   "prep-trees-convert-binary-search-tree-to-sorted-doubly-linked-list"
+  ],
+  "legacyRoom": "trees/prep-trees-find-leaves-of-binary-tree",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type TreeNode struct {\n\tVal   int\n\tLeft  *TreeNode\n\tRight *TreeNode\n}\n\nfunc findLeaves(root *TreeNode) [][]int {\n\tres := [][]int{}\n\tvar dfs func(node *TreeNode) int\n\tdfs = func(node *TreeNode) int {\n\t\tif node == nil {\n\t\t\treturn -1\n\t\t}\n\t\th := dfs(node.Left)\n\t\tif r := dfs(node.Right); r > h {\n\t\t\th = r\n\t\t}\n\t\th++\n\t\tif h == len(res) {\n\t\t\tres = append(res, []int{})\n\t\t}\n\t\tres[h] = append(res[h], node.Val)\n\t\treturn h\n\t}\n\tdfs(root)\n\treturn res\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List, Optional\n\nclass TreeNode:\n    def __init__(self, val: int = 0, left: 'Optional[TreeNode]' = None, right: 'Optional[TreeNode]' = None):\n        self.val = val\n        self.left = left\n        self.right = right\n\nclass Solution:\n    def findLeaves(self, root: Optional[TreeNode]) -> List[List[int]]:\n        res: List[List[int]] = []\n\n        def dfs(node: Optional[TreeNode]) -> int:\n            if node is None:\n                return -1\n            h = dfs(node.left)\n            r = dfs(node.right)\n            if r > h:\n                h = r\n            h += 1\n            if h == len(res):\n                res.append([])\n            res[h].append(node.val)\n            return h\n        dfs(root)\n        return res"
+  }
+ },
+ {
+  "id": "prep-trees-flip-tree",
+  "title": "Flip tree",
+  "difficulty": "Easy",
+  "course": "Trees",
+  "topic": "Trees",
+  "tags": [
+   "tree"
+  ],
+  "pattern": "Swap children",
+  "summary": "Invert by swapping left and right at every node",
+  "brief": {
+   "statements": [
+    "Given the root of a binary tree, mirror it in place by swapping the left and right children of every node, and return its root.",
+    "Invert by swapping left and right at every node."
+   ],
+   "recipe": "Left,Right = flip(Right),flip(Left)",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(h)",
+  "echoes": [
+   "guard-empty",
+   "dequeue",
+   "enqueue",
+   "node-struct"
+  ],
+  "similar": [
+   "prep-trees-nary-tree-lowest-common-ancestor",
+   "prep-trees-get-diameter",
+   "prep-trees-get-height"
+  ],
+  "legacyRoom": "trees/prep-trees-flip-tree",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type TreeNode struct {\n\tVal         int\n\tLeft, Right *TreeNode\n}\n\nfunc flipTree(root *TreeNode) *TreeNode {\n\tif root == nil {\n\t\treturn nil\n\t}\n\troot.Left, root.Right = flipTree(root.Right), flipTree(root.Left)\n\treturn root\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import Optional\n\nclass TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n\ndef flipTree(root: Optional[TreeNode]) -> Optional[TreeNode]:\n    if root is None:\n        return None\n    root.left, root.right = flipTree(root.right), flipTree(root.left)\n    return root\n"
+  }
+ },
+ {
+  "id": "prep-trees-get-diameter",
+  "title": "Get diameter",
+  "difficulty": "Medium",
+  "course": "Trees",
+  "topic": "Trees",
+  "tags": [
+   "tree"
+  ],
+  "pattern": "Post-order diameter",
+  "summary": "Longest path bends through a node = leftHeight + rightHeight",
+  "brief": {
+   "statements": [
+    "Given the root of a binary tree, return its diameter: the number of edges on the longest path between any two nodes (0 for an empty or single-node tree).",
+    "Longest path bends through a node = leftHeight + rightHeight."
+   ],
+   "recipe": "height dfs; best=max(best,L+R); return 1+max(L,R)",
+   "equation": "best = max(best, L + R)"
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(h)",
+  "echoes": [
+   "guard-empty",
+   "node-struct",
+   "running-best"
+  ],
+  "similar": [
+   "prep-trees-get-height",
+   "prep-trees-nary-tree-diameter",
+   "prep-trees-nary-tree-lowest-common-ancestor",
+   "prep-trees-flip-tree",
+   "prep-trees-inorder-successor-in-bst"
+  ],
+  "legacyRoom": "trees/prep-trees-get-diameter",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type TreeNode struct {\n\tVal         int\n\tLeft, Right *TreeNode\n}\n\nfunc getDiameter(root *TreeNode) int {\n\tbest := 0\n\tvar height func(*TreeNode) int\n\theight = func(node *TreeNode) int {\n\t\tif node == nil {\n\t\t\treturn 0\n\t\t}\n\t\tl := height(node.Left)\n\t\tr := height(node.Right)\n\t\tif l+r > best {\n\t\t\tbest = l + r\n\t\t}\n\t\tif l > r {\n\t\t\treturn l + 1\n\t\t}\n\t\treturn r + 1\n\t}\n\theight(root)\n\treturn best\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import Optional\n\nclass TreeNode:\n    def __init__(self, val: int = 0, left: \"Optional[TreeNode]\" = None, right: \"Optional[TreeNode]\" = None):\n        self.val = val\n        self.left = left\n        self.right = right\n\ndef get_diameter(root: Optional[TreeNode]) -> int:\n    best = 0\n\n    def height(node: Optional[TreeNode]) -> int:\n        nonlocal best\n        if node is None:\n            return 0\n        l = height(node.left)\n        r = height(node.right)\n        if l + r > best:\n            best = l + r\n        if l > r:\n            return l + 1\n        return r + 1\n    height(root)\n    return best"
+  }
+ },
+ {
+  "id": "prep-trees-get-height",
+  "title": "Get height",
+  "difficulty": "Easy",
+  "course": "Trees",
+  "topic": "Trees",
+  "tags": [
+   "tree"
+  ],
+  "pattern": "Post-order height",
+  "summary": "Height is 1 plus the taller child",
+  "brief": {
+   "statements": [
+    "Given the root of a binary tree, return its height: the number of nodes on the longest path from the root down to a leaf (0 for an empty tree).",
+    "Height is 1 plus the taller child."
+   ],
+   "recipe": "nil->0; return 1+max(L,R)",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(h)",
+  "echoes": [
+   "guard-empty",
+   "dequeue",
+   "enqueue",
+   "node-struct"
+  ],
+  "similar": [
+   "prep-trees-get-diameter",
+   "prep-trees-is-balanced",
+   "prep-trees-flip-tree",
+   "prep-trees-inorder-successor-in-bst",
+   "prep-trees-nary-tree-height"
+  ],
+  "legacyRoom": "trees/prep-trees-get-height",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type TreeNode struct {\n\tVal         int\n\tLeft, Right *TreeNode\n}\n\nfunc getHeight(root *TreeNode) int {\n\tif root == nil {\n\t\treturn 0\n\t}\n\tl := getHeight(root.Left)\n\tr := getHeight(root.Right)\n\tif l > r {\n\t\treturn l + 1\n\t}\n\treturn r + 1\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import Optional\n\nclass TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n\ndef get_height(root: Optional[TreeNode]) -> int:\n    if root is None:\n        return 0\n    l = get_height(root.left)\n    r = get_height(root.right)\n    if l > r:\n        return l + 1\n    return r + 1"
+  }
+ },
+ {
+  "id": "prep-trees-inorder-successor-in-bst",
+  "title": "Inorder Successor in BST",
+  "difficulty": "Medium",
+  "course": "Trees",
+  "topic": "Trees",
+  "tags": [
+   "tree"
+  ],
+  "pattern": "BST Walk",
+  "summary": "Walk from root: if `p.Val < curr.Val`, `curr` is a candidate → go left. Otherwise go right.",
+  "brief": {
+   "statements": [
+    "Given the root of a binary search tree with distinct values and a node p in it, return the node with the smallest value greater than p.val (p's in-order successor), or null if p holds the largest value.",
+    "Walk from root: if `p.Val < curr.Val`, `curr` is a candidate → go left. Otherwise go right."
+   ],
+   "recipe": "Walk from root. When `p.Val < curr.Val`, save `curr` as the successor candidate and go left; otherwise go right. The last saved candidate is the answer.",
+   "equation": null
+  },
+  "timeComplexity": "O(h)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "dequeue",
+   "enqueue",
+   "node-struct"
+  ],
+  "similar": [
+   "prep-trees-is-bst",
+   "prep-trees-get-diameter",
+   "prep-trees-get-height",
+   "prep-trees-is-balanced"
+  ],
+  "legacyRoom": "trees/prep-trees-inorder-successor-in-bst",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type TreeNode struct {\n\tVal   int\n\tLeft  *TreeNode\n\tRight *TreeNode\n}\n\nfunc inorderSuccessor(root *TreeNode, p *TreeNode) *TreeNode {\n\tvar res *TreeNode\n\tcur := root\n\tfor cur != nil {\n\t\tif p.Val < cur.Val {\n\t\t\tres = cur\n\t\t\tcur = cur.Left\n\t\t} else {\n\t\t\tcur = cur.Right\n\t\t}\n\t}\n\treturn res\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import Optional\n\nclass TreeNode:\n    def __init__(self, val: int = 0, left: 'Optional[TreeNode]' = None,\n                 right: 'Optional[TreeNode]' = None):\n        self.val = val\n        self.left = left\n        self.right = right\n\ndef inorderSuccessor(root: Optional[TreeNode], p: TreeNode) -> Optional[TreeNode]:\n    res: Optional[TreeNode] = None\n    cur = root\n    while cur is not None:\n        if p.val < cur.val:\n            res = cur\n            cur = cur.left\n        else:\n            cur = cur.right\n    return res"
+  }
+ },
+ {
+  "id": "prep-trees-is-balanced",
+  "title": "Is balanced",
+  "difficulty": "Medium",
+  "course": "Trees",
+  "topic": "Trees",
+  "tags": [
+   "tree"
+  ],
+  "pattern": "Balance check",
+  "summary": "Height-return doubles as a flag: -1 means imbalance found",
+  "brief": {
+   "statements": [
+    "Given the root of a binary tree, return true if it is height-balanced (at every node, the heights of the left and right subtrees differ by at most 1) and false otherwise. An empty tree is balanced.",
+    "Height-return doubles as a flag: -1 means imbalance found."
+   ],
+   "recipe": "child -1 or |L-R|>1 -> return -1",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(h)",
+  "echoes": [
+   "guard-empty",
+   "node-struct"
+  ],
+  "similar": [
+   "prep-trees-get-height",
+   "prep-trees-is-bst",
+   "prep-trees-inorder-successor-in-bst",
+   "prep-trees-is-complete"
+  ],
+  "legacyRoom": "trees/prep-trees-is-balanced",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type TreeNode struct {\n\tVal         int\n\tLeft, Right *TreeNode\n}\n\nfunc isBalanced(root *TreeNode) bool {\n\tvar check func(*TreeNode) int\n\tcheck = func(node *TreeNode) int {\n\t\tif node == nil {\n\t\t\treturn 0\n\t\t}\n\t\tl := check(node.Left)\n\t\tif l == -1 {\n\t\t\treturn -1\n\t\t}\n\t\tr := check(node.Right)\n\t\tif r == -1 {\n\t\t\treturn -1\n\t\t}\n\t\tif l-r > 1 || r-l > 1 {\n\t\t\treturn -1\n\t\t}\n\t\tif l > r {\n\t\t\treturn l + 1\n\t\t}\n\t\treturn r + 1\n\t}\n\treturn check(root) != -1\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import Optional\n\nclass TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n\ndef isBalanced(root: Optional[TreeNode]) -> bool:\n    def check(node: Optional[TreeNode]) -> int:\n        if node is None:\n            return 0\n        l = check(node.left)\n        if l == -1:\n            return -1\n        r = check(node.right)\n        if r == -1:\n            return -1\n        if l - r > 1 or r - l > 1:\n            return -1\n        if l > r:\n            return l + 1\n        return r + 1\n    return check(root) != -1"
+  }
+ },
+ {
+  "id": "prep-trees-is-bst",
+  "title": "Is BST",
+  "difficulty": "Medium",
+  "course": "Trees",
+  "topic": "Trees",
+  "tags": [
+   "tree"
+  ],
+  "pattern": "BST range check",
+  "summary": "Each node must sit inside an open (lo,hi) window narrowed on the way down",
+  "brief": {
+   "statements": [
+    "Given the root of a binary tree, return true if it is a valid binary search tree (every node's value is strictly greater than all values in its left subtree and strictly less than all values in its right subtree) and false otherwise. An empty tree is valid.",
+    "Each node must sit inside an open (lo,hi) window narrowed on the way down."
+   ],
+   "recipe": "left gets hi=node, right gets lo=node",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(h)",
+  "echoes": [
+   "guard-empty",
+   "dequeue",
+   "enqueue",
+   "node-struct"
+  ],
+  "similar": [
+   "prep-trees-inorder-successor-in-bst",
+   "prep-trees-is-subtree",
+   "prep-trees-is-balanced",
+   "prep-trees-is-complete"
+  ],
+  "legacyRoom": "trees/prep-trees-is-bst",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type TreeNode struct {\n\tVal         int\n\tLeft, Right *TreeNode\n}\n\nfunc isBst(root *TreeNode) bool {\n\tvar valid func(node *TreeNode, lo, hi *TreeNode) bool\n\tvalid = func(node *TreeNode, lo, hi *TreeNode) bool {\n\t\tif node == nil {\n\t\t\treturn true\n\t\t}\n\t\tif lo != nil && node.Val <= lo.Val {\n\t\t\treturn false\n\t\t}\n\t\tif hi != nil && node.Val >= hi.Val {\n\t\t\treturn false\n\t\t}\n\t\treturn valid(node.Left, lo, node) && valid(node.Right, node, hi)\n\t}\n\treturn valid(root, nil, nil)\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import Optional\n\nclass TreeNode:\n    def __init__(self, val: int = 0, left: \"Optional[TreeNode]\" = None, right: \"Optional[TreeNode]\" = None):\n        self.val = val\n        self.left = left\n        self.right = right\n\ndef is_bst(root: Optional[TreeNode]) -> bool:\n    def valid(node: Optional[TreeNode], lo: Optional[TreeNode], hi: Optional[TreeNode]) -> bool:\n        if node is None:\n            return True\n        if lo is not None and node.val <= lo.val:\n            return False\n        if hi is not None and node.val >= hi.val:\n            return False\n        return valid(node.left, lo, node) and valid(node.right, node, hi)\n    return valid(root, None, None)"
+  }
+ },
+ {
+  "id": "prep-trees-is-complete",
+  "title": "Is complete",
+  "difficulty": "Medium",
+  "course": "Trees",
+  "topic": "Trees",
+  "tags": [
+   "tree"
+  ],
+  "pattern": "Level order fill",
+  "summary": "BFS including nils; once a gap appears, no real node may follow",
+  "brief": {
+   "statements": [
+    "Given the root of a binary tree, return true if it is complete (every level except possibly the last is completely filled, and the last level's nodes are as far left as possible) and false otherwise. An empty tree is complete.",
+    "BFS including nils; once a gap appears, no real node may follow."
+   ],
+   "recipe": "queue with nils; nil sets end flag; real node after end -> false",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "guard-empty",
+   "dequeue",
+   "enqueue",
+   "node-struct"
+  ],
+  "similar": [
+   "prep-trees-is-bst",
+   "prep-trees-is-subtree",
+   "prep-trees-is-balanced",
+   "prep-trees-is-symmetric"
+  ],
+  "legacyRoom": "trees/prep-trees-is-complete",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type TreeNode struct {\n\tVal         int\n\tLeft, Right *TreeNode\n}\n\nfunc isComplete(root *TreeNode) bool {\n\tif root == nil {\n\t\treturn true\n\t}\n\tq := []*TreeNode{root}\n\tend := false\n\tfor len(q) > 0 {\n\t\tnode := q[0]\n\t\tq = q[1:]\n\t\tif node == nil {\n\t\t\tend = true\n\t\t} else {\n\t\t\tif end {\n\t\t\t\treturn false\n\t\t\t}\n\t\t\tq = append(q, node.Left, node.Right)\n\t\t}\n\t}\n\treturn true\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from collections import deque\nfrom typing import Optional\n\nclass TreeNode:\n    def __init__(self, val: int = 0, left: 'Optional[TreeNode]' = None,\n                 right: 'Optional[TreeNode]' = None):\n        self.val = val\n        self.left = left\n        self.right = right\n\ndef isComplete(root: Optional[TreeNode]) -> bool:\n    if root is None:\n        return True\n    q = deque([root])\n    end = False\n    while q:\n        node = q.popleft()\n        if node is None:\n            end = True\n        else:\n            if end:\n                return False\n            q.append(node.left)\n            q.append(node.right)\n    return True\n"
+  }
+ },
+ {
+  "id": "prep-trees-is-subtree",
+  "title": "Is subtree",
+  "difficulty": "Medium",
+  "course": "Trees",
+  "topic": "Trees",
+  "tags": [
+   "tree"
+  ],
+  "pattern": "Same tree check",
+  "summary": "At each node test whether sub matches starting here",
+  "brief": {
+   "statements": [
+    "Given the roots of two binary trees, root and sub, return true if some node of root has a subtree (the node and all its descendants) identical to sub in shape and values, and false otherwise. An empty sub is contained in every tree.",
+    "At each node test whether sub matches starting here."
+   ],
+   "recipe": "sameTree(root,sub) OR recurse left/right",
+   "equation": null
+  },
+  "timeComplexity": "O(n·m)",
+  "spaceComplexity": "O(h)",
+  "echoes": [
+   "guard-empty",
+   "node-struct"
+  ],
+  "similar": [
+   "prep-trees-is-symmetric",
+   "prep-trees-is-bst",
+   "prep-trees-is-complete"
+  ],
+  "legacyRoom": "trees/prep-trees-is-subtree",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type TreeNode struct {\n\tVal         int\n\tLeft, Right *TreeNode\n}\n\nfunc isSubtree(root, sub *TreeNode) bool {\n\tif root == nil {\n\t\treturn sub == nil\n\t}\n\tif sameTree(root, sub) {\n\t\treturn true\n\t}\n\treturn isSubtree(root.Left, sub) || isSubtree(root.Right, sub)\n}\n\nfunc sameTree(a, b *TreeNode) bool {\n\tif a == nil && b == nil {\n\t\treturn true\n\t}\n\tif a == nil || b == nil || a.Val != b.Val {\n\t\treturn false\n\t}\n\treturn sameTree(a.Left, b.Left) && sameTree(a.Right, b.Right)\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import Optional\n\nclass TreeNode:\n    def __init__(self, val: int = 0, left: 'Optional[TreeNode]' = None, right: 'Optional[TreeNode]' = None):\n        self.val = val\n        self.left = left\n        self.right = right\n\ndef isSubtree(root: Optional[TreeNode], sub: Optional[TreeNode]) -> bool:\n    if root is None:\n        return sub is None\n    if sameTree(root, sub):\n        return True\n    return isSubtree(root.left, sub) or isSubtree(root.right, sub)\n\ndef sameTree(a: Optional[TreeNode], b: Optional[TreeNode]) -> bool:\n    if a is None and b is None:\n        return True\n    if a is None or b is None or a.val != b.val:\n        return False\n    return sameTree(a.left, b.left) and sameTree(a.right, b.right)"
+  }
+ },
+ {
+  "id": "prep-trees-is-symmetric",
+  "title": "Is symmetric",
+  "difficulty": "Easy",
+  "course": "Trees",
+  "topic": "Trees",
+  "tags": [
+   "tree"
+  ],
+  "pattern": "Mirror compare",
+  "summary": "Fold the tree; left subtree must mirror the right",
+  "brief": {
+   "statements": [
+    "Given the root of a binary tree, return true if the tree is a mirror image of itself around its center (its left subtree mirrors its right subtree in shape and values) and false otherwise. An empty tree is symmetric.",
+    "Fold the tree; left subtree must mirror the right."
+   ],
+   "recipe": "mirror(a.Left,b.Right) && mirror(a.Right,b.Left)",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(h)",
+  "echoes": [
+   "guard-empty",
+   "dequeue",
+   "enqueue",
+   "node-struct"
+  ],
+  "similar": [
+   "prep-trees-is-subtree",
+   "prep-trees-is-complete"
+  ],
+  "legacyRoom": "trees/prep-trees-is-symmetric",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type TreeNode struct {\n\tVal         int\n\tLeft, Right *TreeNode\n}\n\nfunc isSymmetric(root *TreeNode) bool {\n\tvar mirror func(a, b *TreeNode) bool\n\tmirror = func(a, b *TreeNode) bool {\n\t\tif a == nil && b == nil {\n\t\t\treturn true\n\t\t}\n\t\tif a == nil || b == nil || a.Val != b.Val {\n\t\t\treturn false\n\t\t}\n\t\treturn mirror(a.Left, b.Right) && mirror(a.Right, b.Left)\n\t}\n\treturn mirror(root, root)\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import Optional\n\nclass TreeNode:\n    def __init__(self, val: int = 0, left: \"Optional[TreeNode]\" = None, right: \"Optional[TreeNode]\" = None):\n        self.val = val\n        self.left = left\n        self.right = right\n\ndef isSymmetric(root: Optional[TreeNode]) -> bool:\n    def mirror(a: Optional[TreeNode], b: Optional[TreeNode]) -> bool:\n        if a is None and b is None:\n            return True\n        if a is None or b is None or a.val != b.val:\n            return False\n        return mirror(a.left, b.right) and mirror(a.right, b.left)\n    return mirror(root, root)"
+  }
+ }
+]

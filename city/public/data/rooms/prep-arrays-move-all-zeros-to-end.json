@@ -1,0 +1,57 @@
+{
+  "id": "prep-arrays-move-all-zeros-to-end",
+  "setting": "pantry-run",
+  "kit": "long-arms",
+  "settingLine": "A deep whitewashed pantry with one five-cubby honey-pine rail across a waist-high table and a bright open passage beyond the receding shelves.",
+  "anchor": {
+    "owner": null,
+    "beacon": "long-arms",
+    "performer": "tya",
+    "action": "After copying 1 into the first cubby, Tya's trailing write hand marks cubby two while her read hand marks the original 3 in cubby four; a copy of 3 flies left into the write slot, with 12 still ahead.",
+    "face": "brows raised, lips pressed, head and eyes tracking the copy of 3 from her planted read hand toward her anchored write hand, weight square"
+  },
+  "support": [],
+  "cast": [
+    "tya",
+    "dex"
+  ],
+  "witness": {
+    "human": "dex",
+    "doing": "beside the table with one ladle, normal arms drawn close as he looks at the flying copy",
+    "face": "sheepish startled reaction: shoulders lifted, eyebrows high, mouth open, eyes fixed on the copied 3"
+  },
+  "null_marker": null,
+  "data": "Five original positions [0,1,0,3,12] are engraved along the same rail. Stable writes copy 1,3,12 to the front in that order, then zero-fill the tail: [1,3,12,0,0].",
+  "modifiers": [],
+  "props": [],
+  "turn": "non-zeros rake forward, zeros trail",
+  "oddity": "A glowing copy of jar 3 flies left into the second cubby while its source jar 3 remains in the fourth; the visible zero jar in the third cubby stays still.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "subtle",
+    "light": "warm light from the far open passage, faint dust in the deep whitewashed pantry, and one broad continuous green foliage route across the walkable floor",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "A cramped duplicate five-bin shelf inside the ajar boarded-door recess tempts building a second array of nonzeros and copying it back instead of writing in place.",
+  "probe": {
+    "room": "the deep whitewashed pantry with one five-cubby rail and a green floor route",
+    "who": "Tya behind the rail with long flat hands on write cubby two and read cubby four; Dex recoils beside her",
+    "impossible": "a copy of the 3 jar flies left while the original 3 and the zero jar remain in their cubbies",
+    "means": "read [0,1,0,3,12] once; copy each nonzero to the next write slot in order, then fill the remaining tail with zeros to get [1,3,12,0,0]"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/pantry-run/long-arms/prep-arrays-move-all-zeros-to-end/variants/room-audit-scene-texture-v1.png",
+      "sha256": "99032d79625a6f47d8bdb6b622d3a42a5bfcfb1c0eb8411978d2df8dcecf0007",
+      "bytes": 2511312,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/arrays/move-all-zeros-to-end/extended.a40353b7ad88.webp",
+      "optimizedSha256": "a40353b7ad889b023f7a875afe42012b3172597d4c2b992802e290ce649210e1"
+    }
+  ]
+}

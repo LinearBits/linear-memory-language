@@ -1,0 +1,57 @@
+{
+  "id": "prep-math-sum-of-digits",
+  "setting": "pantry-run",
+  "kit": "chalk-pair",
+  "settingLine": "A warm pantry classroom has one five-digit tile line and sum bowl.",
+  "anchor": {
+    "owner": null,
+    "beacon": "chalk-pair",
+    "performer": "tya",
+    "action": "A learner moves the 1 tile toward the sum bowl.",
+    "face": "shock: o-mouth, round eyes, whole body twisted toward the tiles pouring into her cup, chalk stalled"
+  },
+  "support": [],
+  "cast": [
+    "tya"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "n=12345; digit sum 1+2+3+4+5=15.",
+  "modifiers": [
+    {
+      "name": "running total",
+      "where": "the graduated cup in her free hand, the fill rising one step for every tile that leaves the run"
+    }
+  ],
+  "props": [],
+  "turn": "each digit drops, sum rises",
+  "oddity": "The tiles peel out of the bins one after another and pour into her cup, each emptied bin folding flat behind them.",
+  "tone": {
+    "register": "hushed wonder",
+    "intensity": "theatrical",
+    "light": "cool dim larder, the cup's fill the only glowing thing, deep in the room, air completely still",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(log n)"
+  },
+  "trap": "Print the number as text and add up its characters — a string pass where two operators would do.",
+  "probe": {
+    "room": "the pantry classroom with five digits above the bowl",
+    "who": "a small girl up on her toes chalking a digit row into a single 9, cup in her free hand (Tya, as cast)",
+    "impossible": "each digit peeling off the input and gathering into one total",
+    "means": "while n: total += n % 10; n //= 10 — strip the last digit, then shorten the number"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/pantry-run/chalk-pair/prep-math-sum-of-digits/variants/room-extended.png",
+      "sha256": "84d561ce5d49748575da32ed1cb9933a810512f2ab05add3ee8e0609f8bbc4da",
+      "bytes": 2835330,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/math/sum-digits/extended.3c6adab36a97.webp",
+      "optimizedSha256": "3c6adab36a9747d5c99d6b18137daeaf032c0d8cc6b2a1bbe86bf50230116c36"
+    }
+  ]
+}

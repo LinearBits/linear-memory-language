@@ -1,0 +1,288 @@
+[
+ {
+  "id": "prep-stacks-queues-implement-queue-with-max",
+  "title": "Implement queue with max",
+  "difficulty": "Medium",
+  "course": "Stacks & Queues",
+  "topic": "Stacks & queues",
+  "tags": [
+   "stack",
+   "queue"
+  ],
+  "pattern": "Queue + non-increasing max deque",
+  "summary": "A non-increasing deque shadows the queue; its front is always the max",
+  "brief": {
+   "statements": [
+    "Given a sequence of enqueue(val), dequeue() and max() operations on an initially empty queue, return in order the value returned by every dequeue() and max() call, using 0 when the queue is empty.",
+    "A non-increasing deque shadows the queue; its front is always the max."
+   ],
+   "recipe": "enqueue drops smaller tail; dequeue drops front if it leaves",
+   "equation": null
+  },
+  "timeComplexity": "O(1) amortized",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "guard-empty",
+   "dequeue",
+   "enqueue",
+   "running-best"
+  ],
+  "similar": [
+   "prep-stacks-queues-find-moving-average-in-sliding"
+  ],
+  "legacyRoom": "stacks-queues/implement-queue-with-max",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type QueueWithMax struct {\n\tqueue []int\n\tmaxDQ []int\n}\n\nfunc (q *QueueWithMax) Enqueue(val int) {\n\tq.queue = append(q.queue, val)\n\tfor len(q.maxDQ) > 0 && q.maxDQ[len(q.maxDQ)-1] < val {\n\t\tq.maxDQ = q.maxDQ[:len(q.maxDQ)-1]\n\t}\n\tq.maxDQ = append(q.maxDQ, val)\n}\n\nfunc (q *QueueWithMax) Dequeue() int {\n\tif len(q.queue) == 0 {\n\t\treturn 0\n\t}\n\tv := q.queue[0]\n\tq.queue = q.queue[1:]\n\tif len(q.maxDQ) > 0 && q.maxDQ[0] == v {\n\t\tq.maxDQ = q.maxDQ[1:]\n\t}\n\treturn v\n}\n\nfunc (q *QueueWithMax) Max() int {\n\tif len(q.maxDQ) == 0 {\n\t\treturn 0\n\t}\n\treturn q.maxDQ[0]\n}\n\nfunc implementQueueWithMax() *QueueWithMax {\n\treturn &QueueWithMax{}\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from collections import deque\n\nclass QueueWithMax:\n    def __init__(self):\n        self.queue = deque()\n        self.max_dq = deque()\n\n    def enqueue(self, val):\n        self.queue.append(val)\n        while self.max_dq and self.max_dq[-1] < val:\n            self.max_dq.pop()\n        self.max_dq.append(val)\n\n    def dequeue(self):\n        if not self.queue:\n            return 0\n        v = self.queue.popleft()\n        if self.max_dq and self.max_dq[0] == v:\n            self.max_dq.popleft()\n        return v\n\n    def max(self):\n        if not self.max_dq:\n            return 0\n        return self.max_dq[0]\n\ndef implement_queue_with_max():\n    return QueueWithMax()"
+  }
+ },
+ {
+  "id": "prep-stacks-queues-implement-stack-with-min",
+  "title": "Implement stack with min",
+  "difficulty": "Easy",
+  "course": "Stacks & Queues",
+  "topic": "Stacks & queues",
+  "tags": [
+   "stack"
+  ],
+  "pattern": "Stack whose nodes carry the running min",
+  "summary": "Each node carries the running min beside its value",
+  "brief": {
+   "statements": [
+    "Given a sequence of push(val), pop() and min() operations on an initially empty stack, return in order the value returned by every pop() and min() call, using 0 when the stack is empty.",
+    "Each node carries the running min beside its value."
+   ],
+   "recipe": "push min(val, top.min); Min() reads top.min",
+   "equation": null
+  },
+  "timeComplexity": "O(1) per op",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "guard-empty",
+   "dequeue",
+   "node-struct",
+   "running-best"
+  ],
+  "similar": [
+   "prep-stacks-queues-infix-to-postfix",
+   "prep-stacks-queues-prefix-to-postfix"
+  ],
+  "legacyRoom": "stacks-queues/implement-stack-with-min",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type minStackNode struct {\n\tval  int\n\tmin  int\n\tnext *minStackNode\n}\n\ntype MinStack struct {\n\ttop *minStackNode\n}\n\nfunc (s *MinStack) Push(val int) {\n\tm := val\n\tif s.top != nil && s.top.min < m {\n\t\tm = s.top.min\n\t}\n\ts.top = &minStackNode{val: val, min: m, next: s.top}\n}\n\nfunc (s *MinStack) Pop() int {\n\tif s.top == nil {\n\t\treturn 0\n\t}\n\tv := s.top.val\n\ts.top = s.top.next\n\treturn v\n}\n\nfunc (s *MinStack) Min() int {\n\tif s.top == nil {\n\t\treturn 0\n\t}\n\treturn s.top.min\n}\n\nfunc implementStackWithMin() *MinStack {\n\treturn &MinStack{}\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "class MinStack:\n    class _Node:\n        __slots__ = (\"val\", \"min\", \"next\")\n\n        def __init__(self, val, min_, nxt):\n            self.val = val\n            self.min = min_\n            self.next = nxt\n\n    def __init__(self):\n        self.top = None\n\n    def push(self, val):\n        m = val\n        if self.top is not None and self.top.min < m:\n            m = self.top.min\n        self.top = MinStack._Node(val, m, self.top)\n\n    def pop(self):\n        if self.top is None:\n            return 0\n        v = self.top.val\n        self.top = self.top.next\n        return v\n\n    def min(self):\n        if self.top is None:\n            return 0\n        return self.top.min\n\ndef implement_stack_with_min():\n    return MinStack()"
+  }
+ },
+ {
+  "id": "prep-stacks-queues-infix-to-postfix",
+  "title": "Infix to postfix",
+  "difficulty": "Medium",
+  "course": "Stacks & Queues",
+  "topic": "Stacks & queues",
+  "tags": [
+   "stack"
+  ],
+  "pattern": "Shunting-yard (no parens)",
+  "summary": "Operands flow straight to output; operators wait on a precedence stack",
+  "brief": {
+   "statements": [
+    "Given a string exp holding a valid infix expression of single-digit operands and the operators +, -, * and / (no parentheses; spaces may appear), return its postfix form without spaces, where * and / bind tighter than + and - and operators of equal precedence group left to right.",
+    "Operands flow straight to output; operators wait on a precedence stack."
+   ],
+   "recipe": "pop ops with prec>=cur before pushing cur; flush at end",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "guard-empty",
+   "dequeue"
+  ],
+  "similar": [
+   "prep-stacks-queues-prefix-to-postfix",
+   "prep-stacks-queues-implement-stack-with-min",
+   "prep-stacks-queues-simplify-path"
+  ],
+  "legacyRoom": "stacks-queues/infix-to-postfix",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func prec(c rune) int {\n\tswitch c {\n\tcase '+', '-':\n\t\treturn 1\n\tcase '*', '/':\n\t\treturn 2\n\tdefault:\n\t\treturn 0\n\t}\n}\n\nfunc infixToPostfix(exp string) string {\n\tvar out []byte\n\tvar ops []rune\n\tfor _, c := range exp {\n\t\tif c == ' ' {\n\t\t\tcontinue\n\t\t}\n\t\tif c >= '0' && c <= '9' {\n\t\t\tout = append(out, byte(c))\n\t\t} else {\n\t\t\tfor len(ops) > 0 && prec(ops[len(ops)-1]) >= prec(c) {\n\t\t\t\tout = append(out, byte(ops[len(ops)-1]))\n\t\t\t\tops = ops[:len(ops)-1]\n\t\t\t}\n\t\t\tops = append(ops, c)\n\t\t}\n\t}\n\tfor len(ops) > 0 {\n\t\tout = append(out, byte(ops[len(ops)-1]))\n\t\tops = ops[:len(ops)-1]\n\t}\n\treturn string(out)\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def prec(c):\n    if c in ('+', '-'):\n        return 1\n    if c in ('*', '/'):\n        return 2\n    return 0\n\ndef infixToPostfix(exp):\n    out = []\n    ops = []\n    for c in exp:\n        if c == ' ':\n            continue\n        if '0' <= c <= '9':\n            out.append(c)\n        else:\n            while ops and prec(ops[-1]) >= prec(c):\n                out.append(ops.pop())\n            ops.append(c)\n    while ops:\n        out.append(ops.pop())\n    return ''.join(out)"
+  }
+ },
+ {
+  "id": "prep-stacks-queues-prefix-to-postfix",
+  "title": "Prefix to postfix",
+  "difficulty": "Medium",
+  "course": "Stacks & Queues",
+  "topic": "Stacks & queues",
+  "tags": [
+   "stack"
+  ],
+  "pattern": "Reverse scan prefix stack",
+  "summary": "Scan right-to-left; an operator pops two operand strings",
+  "brief": {
+   "statements": [
+    "Given a string exp holding a valid prefix expression whose operands are single characters and whose operators are the binary +, -, * and / (spaces may appear and are ignored), return the same expression in postfix form without spaces.",
+    "Scan right-to-left; an operator pops two operand strings."
+   ],
+   "recipe": "operand push; operator -> push a+b+op",
+   "equation": null
+  },
+  "timeComplexity": "O(n²)",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "guard-empty",
+   "dequeue",
+   "enqueue"
+  ],
+  "similar": [
+   "prep-stacks-queues-infix-to-postfix",
+   "prep-stacks-queues-calculate-postfix",
+   "prep-stacks-queues-simplify-path",
+   "prep-stacks-queues-basic-calculator",
+   "prep-design-design-an-expression-tree-with-evaluate-function"
+  ],
+  "legacyRoom": "stacks-queues/prefix-to-postfix",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func isOp(c byte) bool {\n\treturn c == '+' || c == '-' || c == '*' || c == '/'\n}\n\nfunc prefixToPostfix(exp string) string {\n\tvar stack []string\n\tfor i := len(exp) - 1; i >= 0; i-- {\n\t\tc := exp[i]\n\t\tif c == ' ' {\n\t\t\tcontinue\n\t\t}\n\t\tif isOp(c) {\n\t\t\ta := stack[len(stack)-1]\n\t\t\tb := stack[len(stack)-2]\n\t\t\tstack = stack[:len(stack)-2]\n\t\t\tstack = append(stack, a+b+string(c))\n\t\t} else {\n\t\t\tstack = append(stack, string(c))\n\t\t}\n\t}\n\treturn stack[len(stack)-1]\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def prefix_to_postfix(expression: str) -> str:\n    stack = []\n    for ch in reversed(expression):\n        if ch == \" \":\n            continue\n        if ch in {\"+\", \"-\", \"*\", \"/\"}:\n            left, right = stack.pop(), stack.pop()\n            stack.append(left + right + ch)\n        else:\n            stack.append(ch)\n    return stack[-1]"
+  }
+ },
+ {
+  "id": "prep-stacks-queues-simplify-path",
+  "title": "Simplify Path",
+  "difficulty": "Medium",
+  "course": "Stacks & Queues",
+  "topic": "Stacks & queues",
+  "tags": [
+   "stack"
+  ],
+  "pattern": "Stack",
+  "summary": "Split by \"/\", iterate parts: skip empty and \".\", pop on \"..\", push otherwise",
+  "brief": {
+   "statements": [
+    "Given an absolute Unix-style path, return its simplified canonical path: a single leading slash followed by the remaining directory names separated by single slashes, where empty parts and \".\" are ignored and each \"..\" removes the previous name (doing nothing at the root).",
+    "Split by \"/\", iterate parts: skip empty and \".\", pop on \"..\", push otherwise."
+   ],
+   "recipe": "Split by \"/\", iterate parts: skip empty and \".\", pop on \"..\" unless the stack is empty, push otherwise; join the stack with \"/\" and prepend \"/\"",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "guard-empty",
+   "dequeue",
+   "enqueue"
+  ],
+  "similar": [
+   "prep-math-basic-calculator-ii",
+   "prep-design-design-an-expression-tree-with-evaluate-function",
+   "prep-design-exclusive-time-of-functions",
+   "imp-69-longest-valid-parentheses",
+   "prep-stacks-queues-prefix-to-postfix"
+  ],
+  "legacyRoom": "stacks-queues/simplify-path",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "import \"strings\"\n\nfunc simplifyPath(path string) string {\n\tvar stack []string\n\tfor _, part := range strings.Split(path, \"/\") {\n\t\tif part == \"\" || part == \".\" {\n\t\t\tcontinue\n\t\t}\n\t\tif part == \"..\" {\n\t\t\tif len(stack) > 0 {\n\t\t\t\tstack = stack[:len(stack)-1]\n\t\t\t}\n\t\t} else {\n\t\t\tstack = append(stack, part)\n\t\t}\n\t}\n\treturn \"/\" + strings.Join(stack, \"/\")\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def simplify_path(path: str) -> str:\n    stack = []\n    for part in path.split(\"/\"):\n        if part == \"\" or part == \".\":\n            continue\n        if part == \"..\":\n            if stack:\n                stack.pop()\n        else:\n            stack.append(part)\n    return \"/\" + \"/\".join(stack)"
+  }
+ },
+ {
+  "id": "prep-stacks-queues-trapping-rain-water",
+  "title": "Trapping Rain Water",
+  "difficulty": "Medium",
+  "course": "Stacks & Queues",
+  "topic": "Stacks & queues",
+  "tags": [
+   "stack"
+  ],
+  "pattern": "Two Pointers",
+  "summary": "Two pointers l = 0 and r = n − 1 close inward, tracking maxL and maxR",
+  "brief": {
+   "statements": [
+    "Given an array height of non-negative integers, where each bar has width 1, return the total units of rain water trapped between the bars.",
+    "Two pointers l = 0 and r = n − 1 close inward, tracking maxL and maxR."
+   ],
+   "recipe": "Two pointers l = 0, r = n − 1 with maxL and maxR; if height[l] < height[r], water at l is fixed by maxL → settle l, else settle r with maxR",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "guard-empty",
+   "dequeue",
+   "enqueue",
+   "running-best",
+   "window-slide",
+   "binary-search-init",
+   "two-pointer-move",
+   "mono-stack"
+  ],
+  "similar": [
+   "prep-arrays-trap-rain-water",
+   "prep-stacks-queues-buildings-with-an-ocean-view",
+   "prep-stacks-queues-find-max-in-sliding-window",
+   "prep-arrays-trap-most-water",
+   "prep-stacks-queues-prefix-to-postfix"
+  ],
+  "legacyRoom": "stacks-queues/trapping-rain-water",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func trap(height []int) int {\n\tl, r := 0, len(height)-1\n\tmaxL, maxR := 0, 0\n\twater := 0\n\tfor l < r {\n\t\tif height[l] < height[r] {\n\t\t\tif height[l] >= maxL {\n\t\t\t\tmaxL = height[l]\n\t\t\t} else {\n\t\t\t\twater += maxL - height[l]\n\t\t\t}\n\t\t\tl++\n\t\t} else {\n\t\t\tif height[r] >= maxR {\n\t\t\t\tmaxR = height[r]\n\t\t\t} else {\n\t\t\t\twater += maxR - height[r]\n\t\t\t}\n\t\t\tr--\n\t\t}\n\t}\n\treturn water\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\ndef trap(height: List[int]) -> int:\n    l, r = 0, len(height) - 1\n    max_l, max_r = 0, 0\n    water = 0\n    while l < r:\n        if height[l] < height[r]:\n            if height[l] >= max_l:\n                max_l = height[l]\n            else:\n                water += max_l - height[l]\n            l += 1\n        else:\n            if height[r] >= max_r:\n                max_r = height[r]\n            else:\n                water += max_r - height[r]\n            r -= 1\n    return water"
+  }
+ },
+ {
+  "id": "validate-parentheses-core",
+  "title": "Validate parentheses",
+  "difficulty": "Easy",
+  "course": "Stacks & Queues",
+  "topic": "Foundation",
+  "tags": [
+   "stack"
+  ],
+  "pattern": "Stack bracket matching",
+  "summary": "Push every open; each close must equal the stack top",
+  "brief": {
+   "statements": [
+    "Given a string s made only of the characters '(', ')', '[', ']', '{' and '}', return true if every closing bracket closes the most recent unclosed opening bracket of the same type and no opening bracket is left unclosed; otherwise return false.",
+    "Push every open; each close must equal the stack top."
+   ],
+   "recipe": "pairs map; mismatch/empty -> false; empty at end -> valid",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "echoes": [],
+  "similar": [],
+  "legacyRoom": "stacks-queues/validate-parentheses",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func validateParentheses(str string) bool {\n\tpairs := map[rune]rune{')': '(', ']': '[', '}': '{'}\n\tvar stack []rune\n\tfor _, c := range str {\n\t\tif c == '(' || c == '[' || c == '{' {\n\t\t\tstack = append(stack, c)\n\t\t} else if open, ok := pairs[c]; ok {\n\t\t\tif len(stack) == 0 || stack[len(stack)-1] != open {\n\t\t\t\treturn false\n\t\t\t}\n\t\t\tstack = stack[:len(stack)-1]\n\t\t}\n\t}\n\treturn len(stack) == 0\n}\n"
+  },
+  "portSolution": null
+ }
+]

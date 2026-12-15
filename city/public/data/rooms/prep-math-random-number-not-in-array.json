@@ -1,0 +1,57 @@
+{
+  "id": "prep-math-random-number-not-in-array",
+  "setting": "key-cabinet",
+  "kit": "shuffled-deck",
+  "settingLine": "A lockbox classroom has one seven-tile candidate row and a selected-value board.",
+  "anchor": {
+    "owner": null,
+    "beacon": "shuffled-deck",
+    "performer": "ness",
+    "action": "A green arrow lifts 4 while red crosses cover 1,3,5.",
+    "face": "blind draw: head fully turned from the deck, eyes shut, brows high, mouth a small round o, weight back"
+  },
+  "support": [],
+  "cast": [
+    "ness",
+    "bruno"
+  ],
+  "witness": {
+    "human": "bruno",
+    "doing": "two paces in beside the cabinet, one hand flat on the pegboard frame, chest and gaze turned to the hooks",
+    "face": "protective frown: brows down, mouth pressed tight, stance widened, weight dropped, chest turned to the closing hooks"
+  },
+  "null_marker": null,
+  "data": "maxVal6, blocked[1,3,5], seed2, pick4.",
+  "modifiers": [],
+  "props": [],
+  "turn": "count the free hooks first",
+  "oddity": "The hung tags slide sideways and the bare hooks close ranks into one unbroken line under her raised card, the gaps gone.",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "medium",
+    "light": "one lamp pool over the pegboard deep in the hall, corners dim, air still",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(n) worst case"
+  },
+  "trap": "Draw a number and draw again whenever it is blocked — the retries never end once the blocked list is dense.",
+  "probe": {
+    "room": "the lockbox classroom with seven numbered candidates",
+    "who": "a teen detective drawing blind, card high, boot at a bare hook, a big man watching (Ness and Bruno)",
+    "impossible": "a seeded draw skipping precisely the red-crossed tiles",
+    "means": "available = max + 1 - blocked; draw k in that count, then walk the free slots to the kth"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/key-cabinet/shuffled-deck/prep-math-random-number-not-in-array/variants/room-extended.png",
+      "sha256": "053f9410899b7da60a7156b53f5878f3a3ce29370d892d68568eb0198f4600b4",
+      "bytes": 2606339,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/math/random-exclusion/extended.6f18d3911d10.webp",
+      "optimizedSha256": "6f18d3911d10d12e9501aed2bab52614a8b7741136f61a9b626bc441dc2cdcdf"
+    }
+  ]
+}

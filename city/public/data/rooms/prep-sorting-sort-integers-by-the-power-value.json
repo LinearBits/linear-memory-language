@@ -1,0 +1,75 @@
+{
+  "id": "prep-sorting-sort-integers-by-the-power-value",
+  "setting": "gear-machine",
+  "kit": "big-head",
+  "settingLine": "Clock-tower works room: exposed meshing gears in the wall, a housing ledge of glass jars, an iron catwalk.",
+  "anchor": {
+    "owner": null,
+    "beacon": "big-head",
+    "performer": "tya",
+    "action": "Tiny-bodied, large-headed Tya points at the memo jars for 12..15 and the second sorted slot 13; the gear train reuses computed Collatz chain lengths.",
+    "face": "Calm already-know-it — brows level, lids half-lowered, small closed smile, head tilted to the earlier jar, finger already resting on it."
+  },
+  "support": [
+    {
+      "owner": null,
+      "beacon": "gear-nest",
+      "performer": null,
+      "doing": "each exposed wheel driving one visibly smaller identical wheel, the innermost solid and stamped 1 — untouched, unmanned",
+      "face": null
+    }
+  ],
+  "cast": [
+    "tya",
+    "ness"
+  ],
+  "witness": {
+    "human": "ness",
+    "doing": "crouched at the catwalk rail a pace inside the room, one hand flat on the iron",
+    "face": "Doubting lean — chin tucked, head turned to the jars, one eye narrowed to a slit with the cheek pushed up, mouth pulled aside"
+  },
+  "null_marker": null,
+  "data": "For lo=12, hi=15: Collatz powers are 12→9, 13→9, 14→17, 15→17. Sorting by (power,value) gives [12,13,14,15], and the second one-based item k=2 is 13.",
+  "modifiers": [
+    {
+      "name": "sorting",
+      "where": "the tray of weights already graded by chain length, ties settled by the smaller numeral standing nearer"
+    }
+  ],
+  "props": [
+    {
+      "id": "memo-jars-on-the-works",
+      "where": "glass jars along the machine's housing ledge, one per gear level, her finger on the full jar of the level being asked"
+    }
+  ],
+  "turn": "Remembered chains never walk twice.",
+  "oddity": "Every jar she reaches for fills itself from the jar beside it, the chain's whole answer arriving before the gears finish their turn.",
+  "tone": {
+    "register": "hushed wonder",
+    "intensity": "theatrical",
+    "light": "Cool dimness; the one full memo jar glows as the room's only source, throwing gear shadows up the housing.",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(n·C + n log n)"
+  },
+  "trap": "Walk every number's Collatz chain from scratch each time the comparator asks for its power.",
+  "probe": {
+    "room": "the clock-tower works with a ledge of glass jars beside the meshing gears",
+    "who": "a small girl with an oversized head, one finger on an already-full jar, setting the next one down",
+    "impossible": "each jar fills itself from its neighbour before the gears finish turning",
+    "means": "recurse the Collatz step but look the answer up in the memo first, then sort by power with value as the tie-break"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/gear-machine/big-head/prep-sorting-sort-integers-by-the-power-value/variants/room-extended.png",
+      "sha256": "ab01f791a6ef02bc4c280285e891c8519b9ef04e85bfe8eff5d858cc100b3a3d",
+      "bytes": 1733578,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/sorting/prep-sorting-sort-integers-by-the-power-value/extended.0678c48f604c.webp",
+      "optimizedSha256": "0678c48f604cad47f2c64bc8401ecd0ad69a0d90b244e27811d252c90dce2e11"
+    }
+  ]
+}

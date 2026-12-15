@@ -1,0 +1,241 @@
+.mlcg {
+  width: min(100%, 1440px);
+}
+
+.mlcg .mlqd-head-copy p {
+  margin: 4px 0 0;
+  color: var(--ml-mut);
+  font-size: 12.5px;
+}
+
+.mlcg-chapters {
+  margin-bottom: 2px;
+}
+
+.mlcg-spread {
+  gap: 14px;
+}
+
+.mlcg-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--ml-line2);
+  border-radius: 16px;
+  background: var(--ml-panel);
+}
+
+.mlcg-card-head {
+  min-height: 118px;
+  padding: 17px 18px 13px;
+  border-bottom: 1px solid var(--ml-line);
+  background: linear-gradient(115deg, rgba(79, 200, 196, 0.08), transparent 72%);
+}
+
+.mlcg-card-head h3 {
+  margin: 6px 0 5px;
+  color: var(--ml-ink);
+  font-family: var(--ml-serif);
+  font-size: clamp(20px, 1.7vw, 25px);
+  font-weight: 600;
+}
+
+.mlcg-card-head p {
+  margin: 0;
+  color: var(--ml-mut);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.mlcg-card-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  min-width: 0;
+}
+
+.mlcg-code,
+.mlcg-visual {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+  padding: 13px;
+}
+
+.mlcg-code {
+  border-right: 1px solid var(--ml-line);
+}
+
+.mlcg-visual {
+  align-self: start;
+}
+
+.mlcg-side-label {
+  color: var(--ml-green-light);
+  font: 700 10px var(--ml-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.mlcg-code-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: min(52vh, 520px);
+  overflow-y: auto;
+  padding-right: 4px;
+  scrollbar-color: var(--ml-green) transparent;
+  scrollbar-width: thin;
+}
+
+.mlcg-code-list:focus-visible {
+  outline: 2px solid var(--ml-green);
+  outline-offset: 2px;
+}
+
+.mlcg-code-sample {
+  flex: 0 0 auto;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--ml-line);
+  border-radius: 10px;
+  background: #090f0c;
+}
+
+.mlcg-code-sample-label {
+  display: block;
+  padding: 9px 10px 0;
+  color: var(--ml-green-light);
+  font: 700 10px var(--ml-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.mlcg-code-sample pre {
+  margin: 0;
+  padding: 8px 10px 10px;
+  color: var(--ml-ink);
+  font: 11.5px/1.55 var(--ml-mono);
+  tab-size: 2;
+  overflow-x: auto;
+  scrollbar-color: var(--ml-green) transparent;
+  scrollbar-width: thin;
+}
+
+.mlcg-code code {
+  white-space: pre;
+}
+
+.mlcg-note {
+  margin: 0;
+  color: var(--ml-dim);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.mlcg-visual figure {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--ml-line);
+  border-radius: 10px;
+  background: #0a0f0d;
+}
+
+.mlcg-visual figure > img {
+  width: 100%;
+  height: 240px;
+  object-fit: contain;
+}
+
+.mlcg-visual figure [data-content-mark] {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+}
+
+.mlcg-visual figcaption {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  min-height: 43px;
+  padding: 8px 10px;
+  border-top: 1px solid var(--ml-line);
+  color: var(--ml-ink);
+  font-size: 11.5px;
+  line-height: 1.35;
+}
+
+.mlcg-gallery {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+}
+
+.mlcg-gallery button {
+  flex: 0 0 auto;
+  width: 68px;
+  height: 46px;
+  padding: 2px;
+  border: 1px solid var(--ml-line2);
+  border-radius: 7px;
+  background: var(--ml-panel3);
+  cursor: pointer;
+}
+
+.mlcg-gallery button[aria-pressed='true'] {
+  border-color: var(--district-accent, var(--ml-green));
+}
+
+.mlcg-gallery button:focus-visible {
+  outline: 2px solid var(--ml-green);
+  outline-offset: 2px;
+}
+
+.mlcg-gallery img {
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.mlcg-dock {
+  max-width: min(240px, calc(100vw - 36px));
+}
+
+@media (max-width: 1060px) {
+  .mlcg-spread {
+    grid-template-columns: 1fr;
+  }
+
+  .mlcg-card-head {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 620px) {
+  .mlcg-card-body {
+    grid-template-columns: 1fr;
+  }
+
+  .mlcg-code {
+    border-right: 0;
+    border-bottom: 1px solid var(--ml-line);
+  }
+
+  .mlcg-code-list {
+    max-height: 55vh;
+  }
+
+  .mlcg-visual figure > img {
+    height: 210px;
+  }
+
+  .mlcg-foot .mlqd-position {
+    order: -1;
+    width: 100%;
+  }
+}

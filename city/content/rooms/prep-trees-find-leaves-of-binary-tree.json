@@ -1,0 +1,56 @@
+{
+  "id": "prep-trees-find-leaves-of-binary-tree",
+  "setting": "stairwell-landing",
+  "kit": "badger",
+  "settingLine": "Split stairwell with a five-node tree and three leaf-removal trays.",
+  "anchor": {
+    "owner": "badger",
+    "beacon": null,
+    "performer": null,
+    "action": "Badger places nodes 4,5,3 in the first tray, 2 in the next, and 1 in the last.",
+    "face": "Determination: brows down and in, lids narrowed, lower lip over a set jaw, head low, shoulders driving, pickaxe mid-swing."
+  },
+  "support": [],
+  "cast": [
+    "ness"
+  ],
+  "witness": {
+    "human": "ness",
+    "doing": "full height on the top landing, palm on its rail, one flight above her head and one below her boots",
+    "face": "Doubting lean: chin tucked, head turned to the climbing tiles, one eye narrowed with the cheek pushed up, mouth pulled to one side, weight back on the far hip."
+  },
+  "null_marker": null,
+  "data": "Tree [1,2,3,4,5] → leaf layers [[4,5,3],[2],[1]].",
+  "modifiers": [],
+  "props": [],
+  "turn": "Height names the leaf layer",
+  "oddity": "Every tile Badger frees floats up and settles into the tray whose number equals the flights still hanging below its landing.",
+  "tone": {
+    "register": "warm triumph",
+    "intensity": "medium",
+    "light": "low golden sun raking down the well from beside the doorway, dust motes turning slowly over the trays",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "Strip the leaves and re-walk the whole tree again for every layer instead of reading each node's height once.",
+  "probe": {
+    "room": "stairwell with tree 1 / 2,3 / 4,5 under 2",
+    "who": "a miner badger at the deepest capped landing, a teen detective standing full height above him",
+    "impossible": "each tree ring matching the tray for its removal layer",
+    "means": "one post-order pass; a node's height above the leaves is the index of the group it joins"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/stairwell-landing/badger/prep-trees-find-leaves-of-binary-tree/variants/room-extended.png",
+      "sha256": "5173b7073b9868bef1b6756e10ee2ada29813af27fc4d61f26768b280d7bb71d",
+      "bytes": 2782685,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/trees/prep-trees-find-leaves-of-binary-tree/extended.ca18f30644d0.webp",
+      "optimizedSha256": "ca18f30644d0f735fd86f690b50768a59aeff39f648e1b3db8cd64d60ed3bafa"
+    }
+  ]
+}

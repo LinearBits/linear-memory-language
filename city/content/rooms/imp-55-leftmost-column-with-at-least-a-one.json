@@ -1,0 +1,81 @@
+{
+  "id": "imp-55-leftmost-column-with-at-least-a-one",
+  "setting": "tiled-floor",
+  "kit": "tile-march",
+  "settingLine": "A tiled floor room, bold checkerboard out to a wooden skirting strip, entered from the far right corner.",
+  "anchor": {
+    "owner": null,
+    "beacon": "tile-march",
+    "performer": "bruno",
+    "action": "Bruno traces the top-right staircase left on 1 and down on 0 until column 1 is the leftmost marked column; Leo watches.",
+    "face": "Metronome determination: brows level, jaw set, mouth closed, eyes on the next tile only, arms swinging evenly, weight mid-stride."
+  },
+  "support": [],
+  "cast": [
+    "bruno",
+    "leo"
+  ],
+  "witness": {
+    "human": "leo",
+    "doing": "mid-depth at the floor's left edge, glasses pushed up, one boot against the skirting, gaze on the folding columns",
+    "face": "Shy wonder cracked open: brows high, eyes wide behind the glasses, mouth parted, head tipped back at the rising columns, hands frozen low."
+  },
+  "null_marker": null,
+  "data": "A 3-by-4 matrix has exact rows [0,0,0,1], [0,0,1,1], [0,1,1,1]. The leftmost marked column is index 1.",
+  "modifiers": [
+    {
+      "name": "sorting",
+      "where": "each row's marked tiles are packed to that row's right end, the rows handed over already in order"
+    }
+  ],
+  "props": [
+    {
+      "id": "skirting-bounds",
+      "where": "the plain wooden skirting strip a hand's width from every wall — the walk stops the moment it reaches it"
+    },
+    {
+      "id": "high-water-peg",
+      "where": "a sliding peg on the wall post level with the leftmost marked column he has reached so far"
+    }
+  ],
+  "turn": "Left on ones, down otherwise.",
+  "oddity": "Every column he steps left of folds up out of the floor and stands away like a turned page, so the room narrows behind his heel.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "medium",
+    "light": "Warm even wash raking in from beside the doorway, dust lifting where the columns rose, shadows short and readable.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(m+n)"
+  },
+  "trap": "Search every cell of the grid — one staircase walk from the top-right corner never revisits a row or a column.",
+  "probe": {
+    "room": "the checkerboard tiled floor with its wooden skirting strip",
+    "who": "a big bald man mid-stride, flipped dark tiles behind his heel, stepping left",
+    "impossible": "each column he leaves folding up out of the floor and standing away like a page",
+    "means": "start top-right; step left on a marked tile and record the column, step down on an unmarked one"
+  },
+  "images": [
+    {
+      "role": "parent",
+      "roomId": "problem",
+      "sourcePath": "art/rooms/problems/tiled-floor/tile-march/imp-55-leftmost-column-with-at-least-a-one/room.png",
+      "sha256": "10f711dcac8e1bd02e2bb4ed56fb15fe6ac0c0f4183854f5334414edad43626f",
+      "bytes": 1596243,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/binary-search/imp-55-leftmost-column-with-at-least-a-one.f9d3ed194bfb.webp",
+      "optimizedSha256": "f9d3ed194bfbd06a5a4f6ba9a5661b1c38ee2cf2408338d96acb5ca93dfbbcbd"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/tiled-floor/tile-march/imp-55-leftmost-column-with-at-least-a-one/variants/room-extended.png",
+      "sha256": "d33e2037bf292d66ea40b7faf2b632c37cd1219228c22fbef935e82dd7869a0c",
+      "bytes": 1592027,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/binary-search/imp-55-leftmost-column-with-at-least-a-one/extended.71dab0be0e59.webp",
+      "optimizedSha256": "71dab0be0e59787321edb00abb617c32df2d146d22bf3ba362e2ecfdbdd18d38"
+    }
+  ]
+}

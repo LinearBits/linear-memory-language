@@ -1,0 +1,430 @@
+[
+ {
+  "id": "prep-design-find-median-from-data-stream",
+  "title": "Find Median from Data Stream",
+  "difficulty": "Easy",
+  "course": "System Design",
+  "topic": "Design",
+  "tags": [
+   "design"
+  ],
+  "pattern": "Two Heaps",
+  "summary": "Balance a max-heap and min-heap so the stream median is available after every insertion.",
+  "brief": {
+   "statements": [
+    "Given a stream of integers nums, implement MedianFinder with addNum(num) and findMedian(); call findMedian after each addNum and return the list of medians, where an even count's median is the mean of its two middle values.",
+    "Balance a max-heap and min-heap so the stream median is available after every insertion."
+   ],
+   "recipe": "rebalance after every push; median is lo king or their handshake",
+   "equation": null
+  },
+  "timeComplexity": "O(log n) add · O(1) median",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "dequeue",
+   "enqueue",
+   "sort-call",
+   "swap",
+   "binary-search-mid"
+  ],
+  "similar": [
+   "prep-design-meeting-rooms-iii",
+   "prep-design-sequentially-ordinal-rank-tracker",
+   "prep-design-find-servers-that-handled-most-number-of-requests"
+  ],
+  "legacyRoom": "design/find-median-from-data-stream",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "import \"container/heap\"\n\ntype maxH []int\n\nfunc (h maxH) Len() int            { return len(h) }\nfunc (h maxH) Less(i, j int) bool  { return h[i] > h[j] }\nfunc (h maxH) Swap(i, j int)       { h[i], h[j] = h[j], h[i] }\nfunc (h *maxH) Push(x interface{}) { *h = append(*h, x.(int)) }\nfunc (h *maxH) Pop() interface{}   { old := *h; x := old[len(old)-1]; *h = old[:len(old)-1]; return x }\n\ntype minH []int\n\nfunc (h minH) Len() int            { return len(h) }\nfunc (h minH) Less(i, j int) bool  { return h[i] < h[j] }\nfunc (h minH) Swap(i, j int)       { h[i], h[j] = h[j], h[i] }\nfunc (h *minH) Push(x interface{}) { *h = append(*h, x.(int)) }\nfunc (h *minH) Pop() interface{}   { old := *h; x := old[len(old)-1]; *h = old[:len(old)-1]; return x }\n\ntype MedianFinder struct {\n\tlo maxH\n\thi minH\n}\n\nfunc Constructor() MedianFinder { return MedianFinder{} }\n\nfunc (m *MedianFinder) AddNum(num int) {\n\theap.Push(&m.lo, num)\n\theap.Push(&m.hi, heap.Pop(&m.lo))\n\tif m.hi.Len() > m.lo.Len() {\n\t\theap.Push(&m.lo, heap.Pop(&m.hi))\n\t}\n}\n\nfunc (m *MedianFinder) FindMedian() float64 {\n\tif m.lo.Len() > m.hi.Len() {\n\t\treturn float64(m.lo[0])\n\t}\n\treturn float64(m.lo[0]+m.hi[0]) / 2.0\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "import heapq\n\nclass MedianFinder:\n    def __init__(self):\n        self.low, self.high = [], []\n\n    def add_num(self, value: int) -> None:\n        heapq.heappush(self.low, -value)\n        heapq.heappush(self.high, -heapq.heappop(self.low))\n        if len(self.high) > len(self.low):\n            heapq.heappush(self.low, -heapq.heappop(self.high))\n\n    def find_median(self) -> float:\n        if len(self.low) > len(self.high):\n            return float(-self.low[0])\n        return (-self.low[0] + self.high[0]) / 2"
+  }
+ },
+ {
+  "id": "prep-design-find-servers-that-handled-most-number-of-requests",
+  "title": "Find Servers That Handled Most Number of Requests",
+  "difficulty": "Hard",
+  "course": "System Design",
+  "topic": "Design",
+  "tags": [
+   "design",
+   "heap"
+  ],
+  "pattern": "Busy Heap + Fenwick Available Set",
+  "summary": "A busy-time min-heap releases finished servers into a Fenwick tree of available ids; request i selects the first id at or after i mod k, wrapping around.",
+  "brief": {
+   "statements": [
+    "Given k servers numbered 0 to k-1 and requests with strictly increasing arrival times, where request i keeps its server busy from arrival[i] until arrival[i] + load[i] (the server is free again at that moment), send request i to the first free server at or after i mod k (wrapping around), or drop it if every server is busy; return the ids of all servers that handled the most requests, in any order.",
+    "A busy-time min-heap releases finished servers into a Fenwick tree of available ids; request i selects the first id at or after i mod k, wrapping around."
+   ],
+   "recipe": "release finished servers from the busy heap; use Fenwick prefix ranks from i%k with wraparound; count assignments",
+   "equation": null
+  },
+  "timeComplexity": "O(k + n log k)",
+  "spaceComplexity": "O(k)",
+  "echoes": [
+   "guard-empty",
+   "dequeue",
+   "enqueue",
+   "prefix-sum",
+   "running-best",
+   "swap",
+   "hashmap-count"
+  ],
+  "similar": [
+   "prep-design-find-median-from-data-stream",
+   "prep-design-meeting-rooms-iii",
+   "imp-6-find-shortest-path-with-dijkstra-s",
+   "prep-design-sequentially-ordinal-rank-tracker",
+   "prep-design-stock-price-fluctuation"
+  ],
+  "legacyRoom": "design/find-servers-that-handled-most-number-of-requests",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "import \"container/heap\"\n\ntype srvItem struct{ freeTime, id int }\ntype srvHeap []srvItem\n\nfunc (h srvHeap) Len() int            { return len(h) }\nfunc (h srvHeap) Less(i, j int) bool  { return h[i].freeTime < h[j].freeTime }\nfunc (h srvHeap) Swap(i, j int)       { h[i], h[j] = h[j], h[i] }\nfunc (h *srvHeap) Push(x interface{}) { *h = append(*h, x.(srvItem)) }\nfunc (h *srvHeap) Pop() interface{}   { old := *h; x := old[len(old)-1]; *h = old[:len(old)-1]; return x }\n\ntype srvFenwick struct{ tree []int }\n\nfunc newSrvFenwick(n int) *srvFenwick {\n\ttree := make([]int, n+1)\n\tfor i := 1; i <= n; i++ {\n\t\ttree[i] = i & -i\n\t}\n\treturn &srvFenwick{tree: tree}\n}\n\nfunc (f *srvFenwick) add(index, delta int) {\n\tfor i := index + 1; i < len(f.tree); i += i & -i {\n\t\tf.tree[i] += delta\n\t}\n}\n\nfunc (f *srvFenwick) prefix(end int) int {\n\ttotal := 0\n\tfor end > 0 {\n\t\ttotal += f.tree[end]\n\t\tend -= end & -end\n\t}\n\treturn total\n}\n\nfunc (f *srvFenwick) kth(order int) int {\n\tindex, step := 0, 1\n\tfor step<<1 < len(f.tree) {\n\t\tstep <<= 1\n\t}\n\tfor ; step > 0; step >>= 1 {\n\t\tnext := index + step\n\t\tif next < len(f.tree) && f.tree[next] < order {\n\t\t\tindex = next\n\t\t\torder -= f.tree[next]\n\t\t}\n\t}\n\treturn index\n}\n\nfunc busiestServers(k int, arrival []int, load []int) []int {\n\tif k <= 0 {\n\t\treturn []int{}\n\t}\n\tbusy := &srvHeap{}\n\tavailable := newSrvFenwick(k)\n\thandled := make([]int, k)\n\tfor i, arr := range arrival {\n\t\tfor busy.Len() > 0 && (*busy)[0].freeTime <= arr {\n\t\t\tserver := heap.Pop(busy).(srvItem)\n\t\t\tavailable.add(server.id, 1)\n\t\t}\n\t\ttotal := available.prefix(k)\n\t\tif total == 0 {\n\t\t\tcontinue\n\t\t}\n\t\tbeforeTarget := available.prefix(i % k)\n\t\torder := beforeTarget + 1\n\t\tif beforeTarget == total {\n\t\t\torder = 1\n\t\t}\n\t\tserver := available.kth(order)\n\t\tavailable.add(server, -1)\n\t\thandled[server]++\n\t\theap.Push(busy, srvItem{arr + load[i], server})\n\t}\n\tbest := 0\n\tfor _, count := range handled {\n\t\tif count > best {\n\t\t\tbest = count\n\t\t}\n\t}\n\tvar result []int\n\tfor server, count := range handled {\n\t\tif count == best {\n\t\t\tresult = append(result, server)\n\t\t}\n\t}\n\treturn result\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "import heapq\n\ndef busiest_servers(k: int, arrival: list[int], load: list[int]) -> list[int]:\n    tree = [0] + [i & -i for i in range(1, k + 1)]\n\n    def add(index: int, delta: int) -> None:\n        i = index + 1\n        while i < len(tree):\n            tree[i] += delta\n            i += i & -i\n\n    def prefix(end: int) -> int:\n        total = 0\n        while end > 0:\n            total += tree[end]\n            end -= end & -end\n        return total\n\n    def kth(order: int) -> int:\n        index, step = 0, 1\n        while step << 1 < len(tree):\n            step <<= 1\n        while step > 0:\n            nxt = index + step\n            if nxt < len(tree) and tree[nxt] < order:\n                index, order = nxt, order - tree[nxt]\n            step >>= 1\n        return index\n    busy: list[tuple[int, int]] = []\n    handled = [0] * k\n    for request, time in enumerate(arrival):\n        while busy and busy[0][0] <= time:\n            add(heapq.heappop(busy)[1], 1)\n        total = prefix(k)\n        if total == 0:\n            continue\n        before = prefix(request % k)\n        server = kth(1 if before == total else before + 1)\n        add(server, -1)\n        handled[server] += 1\n        heapq.heappush(busy, (time + load[request], server))\n    best = max(handled)\n    return [server for server, count in enumerate(handled) if count == best]"
+  }
+ },
+ {
+  "id": "prep-design-guess-the-word",
+  "title": "Guess the Word",
+  "difficulty": "Medium",
+  "course": "System Design",
+  "topic": "Design",
+  "tags": [
+   "design"
+  ],
+  "pattern": "Minimax Guess + Match-Count Filtering",
+  "summary": "Guess the candidate whose largest match-count group is smallest, then keep only the words that share the reported positional-match count.",
+  "brief": {
+   "statements": [
+    "Given a list of distinct six-letter words that contains a hidden secret, and a master whose guess(word) returns how many positions word shares with the secret, call guess at most 10 times so that one call guesses the secret. No strategy that guesses from the list can always do this (26 words that differ in every position may need 26 guesses), so the list is chosen so that a careful strategy finds the secret within 10 guesses.",
+    "Guess the candidate whose largest match-count group is smallest, then keep only the words that share the reported positional-match count."
+   ],
+   "recipe": "group the candidates by match count against each option; guess the option whose largest group is smallest; keep words with the same m matches; repeat up to 10 rounds",
+   "equation": null
+  },
+  "timeComplexity": "O(G · n² · L), G ≤ 10",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "guard-empty",
+   "running-best",
+   "hashmap-count"
+  ],
+  "similar": [
+   "prep-design-find-median-from-data-stream",
+   "prep-design-insert-delete-getrandom-o1",
+   "prep-design-load-balancer"
+  ],
+  "legacyRoom": "design/guess-the-word",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type Master interface {\n\tGuess(word string) int\n}\n\ntype FakeMaster struct {\n\tsecret string\n\tcalls  int\n}\n\nfunc (fm *FakeMaster) Guess(word string) int {\n\tfm.calls++\n\tc := 0\n\tfor i := range word {\n\t\tif word[i] == fm.secret[i] {\n\t\t\tc++\n\t\t}\n\t}\n\treturn c\n}\n\nfunc findSecretWord(words []string, master Master) {\n\tmatch := func(a, b string) int {\n\t\tc := 0\n\t\tfor i := range a {\n\t\t\tif a[i] == b[i] {\n\t\t\t\tc++\n\t\t\t}\n\t\t}\n\t\treturn c\n\t}\n\tcands := append([]string{}, words...)\n\tfor i := 0; i < 10 && len(cands) > 0; i++ {\n\t\tguess, fewest := cands[0], len(cands)+1\n\t\tfor _, option := range cands {\n\t\t\tgroups := make([]int, len(option)+1)\n\t\t\tlargest := 0\n\t\t\tfor _, w := range cands {\n\t\t\t\tg := match(option, w)\n\t\t\t\tgroups[g]++\n\t\t\t\tif groups[g] > largest {\n\t\t\t\t\tlargest = groups[g]\n\t\t\t\t}\n\t\t\t}\n\t\t\tif largest < fewest {\n\t\t\t\tguess, fewest = option, largest\n\t\t\t}\n\t\t}\n\t\tm := master.Guess(guess)\n\t\tif m == len(guess) {\n\t\t\treturn\n\t\t}\n\t\tvar next []string\n\t\tfor _, w := range cands {\n\t\t\tif w != guess && match(w, guess) == m {\n\t\t\t\tnext = append(next, w)\n\t\t\t}\n\t\t}\n\t\tcands = next\n\t}\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "def find_secret_word(words: list[str], master) -> None:\n    candidates = list(words)\n    for _ in range(10):\n        if not candidates:\n            return\n        guess = min(candidates, key=lambda option: largest_group(option, candidates))\n        score = master.guess(guess)\n        if score == len(guess):\n            return\n        candidates = [word for word in candidates if word != guess and matches(word, guess) == score]\n\ndef largest_group(option: str, candidates: list[str]) -> int:\n    groups = [0] * (len(option) + 1)\n    for word in candidates:\n        groups[matches(option, word)] += 1\n    return max(groups)\n\ndef matches(first: str, second: str) -> int:\n    return sum(a == b for a, b in zip(first, second))"
+  }
+ },
+ {
+  "id": "prep-design-insert-delete-getrandom-o1",
+  "title": "Insert Delete GetRandom O(1)",
+  "difficulty": "Easy",
+  "course": "System Design",
+  "topic": "Design",
+  "tags": [
+   "design"
+  ],
+  "pattern": "Array + Value-to-Index Map",
+  "summary": "Combine an array with a value-to-index map so insert, remove, and uniform random choice are O(1).",
+  "brief": {
+   "statements": [
+    "Given a sequence of operations on a RandomizedSet, where insert(val) and remove(val) return whether the set changed and getRandom() returns a uniformly random current element, return each call's result, with every operation running in O(1) average time.",
+    "Combine an array with a value-to-index map so insert, remove, and uniform random choice are O(1)."
+   ],
+   "recipe": "store values in an array and value-to-index map; delete by swapping with the tail; sample a random array slot",
+   "equation": null
+  },
+  "timeComplexity": "O(1) average per operation",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "guard-empty",
+   "dequeue",
+   "sort-call"
+  ],
+  "similar": [
+   "prep-design-log-analyzer",
+   "prep-design-detect-squares",
+   "prep-design-logger-rate-limiter",
+   "prep-design-tiny-url",
+   "prep-design-version-control-snapshot"
+  ],
+  "legacyRoom": "design/insert-delete-getrandom-o1",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "import \"math/rand\"\n\ntype RandomizedSet struct {\n\tnums []int\n\tidx  map[int]int\n}\n\nfunc Constructor() RandomizedSet { return RandomizedSet{idx: map[int]int{}} }\n\nfunc (s *RandomizedSet) Insert(val int) bool {\n\tif _, ok := s.idx[val]; ok {\n\t\treturn false\n\t}\n\ts.idx[val] = len(s.nums)\n\ts.nums = append(s.nums, val)\n\treturn true\n}\n\nfunc (s *RandomizedSet) Remove(val int) bool {\n\ti, ok := s.idx[val]\n\tif !ok {\n\t\treturn false\n\t}\n\tlast := s.nums[len(s.nums)-1]\n\ts.nums[i] = last\n\ts.idx[last] = i\n\ts.nums = s.nums[:len(s.nums)-1]\n\tdelete(s.idx, val)\n\treturn true\n}\n\nfunc (s *RandomizedSet) GetRandom() int { return s.nums[rand.Intn(len(s.nums))] }\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "import random\n\nclass RandomizedSet:\n    def __init__(self):\n        self.values, self.indices = [], {}\n\n    def insert(self, value: int) -> bool:\n        if value in self.indices:\n            return False\n        self.indices[value] = len(self.values)\n        self.values.append(value)\n        return True\n\n    def remove(self, value: int) -> bool:\n        if value not in self.indices:\n            return False\n        index = self.indices.pop(value)\n        last = self.values.pop()\n        if index < len(self.values):\n            self.values[index] = last\n            self.indices[last] = index\n        return True\n\n    def get_random(self) -> int:\n        return random.choice(self.values)"
+  }
+ },
+ {
+  "id": "prep-design-load-balancer",
+  "title": "Load balancer",
+  "difficulty": "Medium",
+  "course": "System Design",
+  "topic": "Design",
+  "tags": [
+   "design"
+  ],
+  "pattern": "Round-robin load balancer",
+  "summary": "Circular index cycling through the backend list",
+  "brief": {
+   "statements": [
+    "Given an initial list of unique server names and a sequence of next/add/remove calls, implement a round-robin load balancer that walks the list with a cursor: nextServer() returns the server at the cursor and advances the cursor cyclically (nothing for an empty pool), addServer(name) appends a name that is not already in the list, and removeServer(name) deletes it without making any other server skip a turn. Return the servers handed out by the nextServer calls.",
+    "Circular index cycling through the backend list."
+   ],
+   "recipe": "server=servers[idx]; idx=(idx+1)%len",
+   "equation": "idx = (idx + 1) % len"
+  },
+  "timeComplexity": "O(1) next · O(n) add/remove",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "guard-empty",
+   "dequeue",
+   "running-best"
+  ],
+  "similar": [
+   "prep-design-guess-the-word",
+   "prep-design-insert-delete-getrandom-o1",
+   "prep-design-log-analyzer",
+   "prep-design-logger-rate-limiter"
+  ],
+  "legacyRoom": "design/load-balancer",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type loadBalancer struct {\n\tservers []string\n\tindex   int\n}\n\nfunc newLoadBalancer(servers []string) *loadBalancer {\n\treturn &loadBalancer{servers: append([]string(nil), servers...)}\n}\n\nfunc (lb *loadBalancer) nextServer() (string, bool) {\n\tif len(lb.servers) == 0 {\n\t\treturn \"\", false\n\t}\n\tserver := lb.servers[lb.index]\n\tlb.index = (lb.index + 1) % len(lb.servers)\n\treturn server, true\n}\n\nfunc (lb *loadBalancer) addServer(server string) {\n\tfor _, s := range lb.servers {\n\t\tif s == server {\n\t\t\treturn\n\t\t}\n\t}\n\tlb.servers = append(lb.servers, server)\n}\n\nfunc (lb *loadBalancer) removeServer(server string) {\n\tfor i, s := range lb.servers {\n\t\tif s == server {\n\t\t\tlb.servers = append(lb.servers[:i], lb.servers[i+1:]...)\n\t\t\tif i < lb.index {\n\t\t\t\tlb.index--\n\t\t\t}\n\t\t\tif lb.index >= len(lb.servers) {\n\t\t\t\tlb.index = 0\n\t\t\t}\n\t\t\treturn\n\t\t}\n\t}\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "class LoadBalancer:\n    def __init__(self, servers: list[str]):\n        self.servers, self.index = list(servers), 0\n\n    def next_server(self) -> str | None:\n        if not self.servers:\n            return None\n        server = self.servers[self.index]\n        self.index = (self.index + 1) % len(self.servers)\n        return server\n\n    def add_server(self, server: str) -> None:\n        if server not in self.servers:\n            self.servers.append(server)\n\n    def remove_server(self, server: str) -> None:\n        if server not in self.servers:\n            return\n        position = self.servers.index(server)\n        self.servers.pop(position)\n        if position < self.index:\n            self.index -= 1\n        if self.index >= len(self.servers):\n            self.index = 0"
+  }
+ },
+ {
+  "id": "prep-design-log-analyzer",
+  "title": "Log analyzer",
+  "difficulty": "Medium",
+  "course": "System Design",
+  "topic": "Design",
+  "tags": [
+   "design"
+  ],
+  "pattern": "Log parsing aggregation",
+  "summary": "Parse each line; bucket counts by log level",
+  "brief": {
+   "statements": [
+    "Given log lines fed one at a time to ingest(line), return report(): a map holding TOTAL, the number of lines ingested, plus the number of lines at each level seen. A line's level is its first whitespace-separated token, upper-cased, with one trailing colon removed; blank lines have no level.",
+    "Parse each line; bucket counts by log level."
+   ],
+   "recipe": "Fields; level=upper(first); ByLevel[level]++",
+   "equation": null
+  },
+  "timeComplexity": "O(total characters)",
+  "spaceComplexity": "O(distinct levels)",
+  "echoes": [
+   "guard-empty",
+   "hashmap-count",
+   "prefix-sum"
+  ],
+  "similar": [
+   "prep-design-insert-delete-getrandom-o1",
+   "prep-design-logger-rate-limiter",
+   "prep-design-detect-squares",
+   "prep-design-tiny-url",
+   "prep-design-version-control-snapshot"
+  ],
+  "legacyRoom": "design/log-analyzer",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "import (\n\t\"strings\"\n)\n\ntype logSummary struct {\n\tTotal   int\n\tByLevel map[string]int\n}\n\nfunc newLogAnalyzer() *logSummary {\n\treturn &logSummary{ByLevel: map[string]int{}}\n}\n\nfunc (la *logSummary) ingest(line string) {\n\tla.Total++\n\tfields := strings.Fields(line)\n\tif len(fields) == 0 {\n\t\treturn\n\t}\n\tlevel := strings.ToUpper(fields[0])\n\tif strings.HasSuffix(level, \":\") {\n\t\tlevel = strings.TrimSuffix(level, \":\")\n\t}\n\tla.ByLevel[level]++\n}\n\nfunc (la *logSummary) report() map[string]int {\n\tout := map[string]int{\"TOTAL\": la.Total}\n\tfor k, v := range la.ByLevel {\n\t\tout[k] = v\n\t}\n\treturn out\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from collections import Counter\n\nclass LogAnalyzer:\n    def __init__(self):\n        self.total = 0\n        self.by_level = Counter()\n\n    def ingest(self, line: str) -> None:\n        self.total += 1\n        fields = line.split()\n        if not fields:\n            return\n        level = fields[0].upper().removesuffix(\":\")\n        self.by_level[level] += 1\n\n    def report(self) -> dict[str, int]:\n        return {\"TOTAL\": self.total, **self.by_level}"
+  }
+ },
+ {
+  "id": "prep-design-logger-rate-limiter",
+  "title": "Logger Rate Limiter",
+  "difficulty": "Easy",
+  "course": "System Design",
+  "topic": "Design",
+  "tags": [
+   "design"
+  ],
+  "pattern": "Last-Accepted Timestamp Map",
+  "summary": "Remember each message's last accepted timestamp and suppress repeats for the next ten seconds.",
+  "brief": {
+   "statements": [
+    "Given shouldPrintMessage(timestamp, message) calls in non-decreasing timestamp order, return for each call whether the message prints. It prints unless the same message last printed at a time t with timestamp < t + 10, and only printed calls update that time.",
+    "Remember each message's last accepted timestamp and suppress repeats for the next ten seconds."
+   ],
+   "recipe": "update stamp or choke the spam demon",
+   "equation": null
+  },
+  "timeComplexity": "O(1) average per message",
+  "spaceComplexity": "O(m)",
+  "echoes": [
+   "dequeue"
+  ],
+  "similar": [
+   "prep-design-log-analyzer",
+   "prep-design-detect-squares",
+   "prep-design-insert-delete-getrandom-o1",
+   "prep-design-tiny-url",
+   "prep-design-version-control-snapshot"
+  ],
+  "legacyRoom": "design/logger-rate-limiter",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type Logger struct{ logs map[string]int }\n\nfunc Constructor() Logger { return Logger{map[string]int{}} }\n\nfunc (l *Logger) ShouldPrintMessage(ts int, msg string) bool {\n\tif t, ok := l.logs[msg]; ok && ts < t+10 {\n\t\treturn false\n\t}\n\tl.logs[msg] = ts\n\treturn true\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "class Logger:\n    def __init__(self):\n        self.next_allowed: dict[str, int] = {}\n\n    def should_print_message(self, timestamp: int, message: str) -> bool:\n        if timestamp < self.next_allowed.get(message, 0):\n            return False\n        self.next_allowed[message] = timestamp + 10\n        return True"
+  }
+ },
+ {
+  "id": "prep-design-meeting-rooms-iii",
+  "title": "Meeting Rooms III",
+  "difficulty": "Medium",
+  "course": "System Design",
+  "topic": "Design",
+  "tags": [
+   "design"
+  ],
+  "pattern": "Two Heaps",
+  "summary": "Assign meetings to the lowest-numbered available room, delaying when necessary, then return the most-used room.",
+  "brief": {
+   "statements": [
+    "Given n rooms numbered 0 to n−1 and meetings [start, end) with distinct start times, book the meetings in start order. Each goes to the lowest-numbered free room; if none is free, it is delayed, keeping its duration, into the room that frees first (lowest number on ties). Return the room that held the most meetings, lowest number on ties.",
+    "Assign meetings to the lowest-numbered available room, delaying when necessary, then return the most-used room."
+   ],
+   "recipe": "use an available-room min-heap and an end-time min-heap; delay onto the earliest room when none are free; count bookings",
+   "equation": null
+  },
+  "timeComplexity": "O(m log m + m log n)",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "dequeue",
+   "enqueue",
+   "sort-call",
+   "running-best",
+   "swap",
+   "hashmap-count"
+  ],
+  "similar": [
+   "prep-design-find-median-from-data-stream",
+   "prep-design-sequentially-ordinal-rank-tracker",
+   "prep-design-stock-price-fluctuation",
+   "prep-design-find-servers-that-handled-most-number-of-requests"
+  ],
+  "legacyRoom": "design/meeting-rooms-iii",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "import (\n\t\"container/heap\"\n\t\"sort\"\n)\n\ntype intHeap []int\n\nfunc (h intHeap) Len() int            { return len(h) }\nfunc (h intHeap) Less(i, j int) bool  { return h[i] < h[j] }\nfunc (h intHeap) Swap(i, j int)       { h[i], h[j] = h[j], h[i] }\nfunc (h *intHeap) Push(x interface{}) { *h = append(*h, x.(int)) }\nfunc (h *intHeap) Pop() interface{}   { old := *h; x := old[len(old)-1]; *h = old[:len(old)-1]; return x }\n\ntype busyItem struct{ end, room int }\ntype busyHeap []busyItem\n\nfunc (h busyHeap) Len() int { return len(h) }\nfunc (h busyHeap) Less(i, j int) bool {\n\tif h[i].end == h[j].end {\n\t\treturn h[i].room < h[j].room\n\t}\n\treturn h[i].end < h[j].end\n}\nfunc (h busyHeap) Swap(i, j int)       { h[i], h[j] = h[j], h[i] }\nfunc (h *busyHeap) Push(x interface{}) { *h = append(*h, x.(busyItem)) }\nfunc (h *busyHeap) Pop() interface{} {\n\told := *h\n\tx := old[len(old)-1]\n\t*h = old[:len(old)-1]\n\treturn x\n}\n\nfunc mostBooked(n int, meetings [][]int) int {\n\tsort.Slice(meetings, func(i, j int) bool { return meetings[i][0] < meetings[j][0] })\n\tavail := &intHeap{}\n\tfor i := 0; i < n; i++ {\n\t\theap.Push(avail, i)\n\t}\n\tbusy := &busyHeap{}\n\tcnt := make([]int, n)\n\tfor _, m := range meetings {\n\t\ts, e := m[0], m[1]\n\t\tfor busy.Len() > 0 && (*busy)[0].end <= s {\n\t\t\theap.Push(avail, heap.Pop(busy).(busyItem).room)\n\t\t}\n\t\tif avail.Len() > 0 {\n\t\t\tr := heap.Pop(avail).(int)\n\t\t\tcnt[r]++\n\t\t\theap.Push(busy, busyItem{e, r})\n\t\t} else {\n\t\t\tb := heap.Pop(busy).(busyItem)\n\t\t\tcnt[b.room]++\n\t\t\theap.Push(busy, busyItem{b.end + (e - s), b.room})\n\t\t}\n\t}\n\tres := 0\n\tfor i := 1; i < n; i++ {\n\t\tif cnt[i] > cnt[res] {\n\t\t\tres = i\n\t\t}\n\t}\n\treturn res\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "import heapq\n\ndef most_booked(count: int, meetings: list[list[int]]) -> int:\n    available = list(range(count))\n    busy, used = [], [0] * count\n    for start, end in sorted(meetings):\n        while busy and busy[0][0] <= start:\n            _, room = heapq.heappop(busy)\n            heapq.heappush(available, room)\n        if available:\n            room = heapq.heappop(available)\n            finish = end\n        else:\n            finish, room = heapq.heappop(busy)\n            finish += end - start\n        used[room] += 1\n        heapq.heappush(busy, (finish, room))\n    return max(range(count), key=lambda room: (used[room], -room))"
+  }
+ },
+ {
+  "id": "prep-design-my-calendar-i",
+  "title": "My Calendar I",
+  "difficulty": "Easy",
+  "course": "System Design",
+  "topic": "Design",
+  "tags": [
+   "design"
+  ],
+  "pattern": "Interval Overlap Check",
+  "summary": "Store non-overlapping bookings and reject any new interval that intersects an existing event.",
+  "brief": {
+   "statements": [
+    "Given a sequence of book(start, end) calls for half-open intervals [start, end), return for each call whether the interval can be added without overlapping any previously accepted booking (touching endpoints is allowed); accepted bookings are kept.",
+    "Store non-overlapping bookings and reject any new interval that intersects an existing event."
+   ],
+   "recipe": "reject when start < existing end and end > existing start; otherwise append the interval",
+   "equation": null
+  },
+  "timeComplexity": "O(n) per booking",
+  "spaceComplexity": "O(n)",
+  "echoes": [],
+  "similar": [
+   "prep-design-logger-rate-limiter",
+   "prep-design-meeting-rooms-iii",
+   "prep-design-random-pick-index"
+  ],
+  "legacyRoom": "design/my-calendar-i",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type MyCalendar struct{ events [][2]int }\n\nfunc Constructor() MyCalendar { return MyCalendar{} }\n\nfunc (c *MyCalendar) Book(start, end int) bool {\n\tfor _, e := range c.events {\n\t\tif start < e[1] && end > e[0] {\n\t\t\treturn false\n\t\t}\n\t}\n\tc.events = append(c.events, [2]int{start, end})\n\treturn true\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "class MyCalendar:\n    def __init__(self):\n        self.events: list[tuple[int, int]] = []\n\n    def book(self, start: int, end: int) -> bool:\n        if any(start < right and left < end for left, right in self.events):\n            return False\n        self.events.append((start, end))\n        return True"
+  }
+ },
+ {
+  "id": "prep-design-phone-directory",
+  "title": "Phone directory",
+  "difficulty": "Medium",
+  "course": "System Design",
+  "topic": "Design",
+  "tags": [
+   "design",
+   "trie"
+  ],
+  "pattern": "Trie phone directory autocomplete",
+  "summary": "Map number->name plus a digit trie holding names for prefix suggestions",
+  "brief": {
+   "statements": [
+    "Design a phone directory with three calls: addContact(number, name) stores a contact under a unique digit-string number; lookup(number) returns its name, or nothing; suggest(prefix) returns the names of all contacts whose number starts with prefix, in the order they were added. Return the results of the lookup and suggest calls.",
+    "Map number->name plus a digit trie holding names for prefix suggestions."
+   ],
+   "recipe": "store contacts; each digit node keeps names; suggest returns node.names",
+   "equation": null
+  },
+  "timeComplexity": "O(d) add · O(p + k) suggest · O(1) lookup",
+  "spaceComplexity": "O(total digits)",
+  "echoes": [
+   "guard-empty",
+   "node-struct",
+   "sort-call",
+   "trie-descend"
+  ],
+  "similar": [
+   "prep-design-dictionary-and-spell",
+   "prep-design-design-in-memory-file-system",
+   "prep-tries-find-distinct-palindromic-sub",
+   "trie",
+   "prep-design-tiny-url"
+  ],
+  "legacyRoom": "design/phone-directory",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type phoneNode struct {\n\tchildren map[byte]*phoneNode\n\tnames    []string\n}\n\ntype phoneDirectory struct {\n\troot     *phoneNode\n\tcontacts map[string]string\n}\n\nfunc newPhoneDirectory() *phoneDirectory {\n\treturn &phoneDirectory{\n\t\troot:     &phoneNode{children: map[byte]*phoneNode{}},\n\t\tcontacts: map[string]string{},\n\t}\n}\n\nfunc (pd *phoneDirectory) addContact(number string, name string) {\n\tpd.contacts[number] = name\n\tnode := pd.root\n\tnode.names = append(node.names, name)\n\tfor i := 0; i < len(number); i++ {\n\t\tch := number[i]\n\t\tif node.children[ch] == nil {\n\t\t\tnode.children[ch] = &phoneNode{children: map[byte]*phoneNode{}}\n\t\t}\n\t\tnode = node.children[ch]\n\t\tnode.names = append(node.names, name)\n\t}\n}\n\nfunc (pd *phoneDirectory) lookup(number string) (string, bool) {\n\tname, ok := pd.contacts[number]\n\treturn name, ok\n}\n\nfunc (pd *phoneDirectory) suggest(prefix string) []string {\n\tnode := pd.root\n\tfor i := 0; i < len(prefix); i++ {\n\t\tch := prefix[i]\n\t\tif node.children[ch] == nil {\n\t\t\treturn []string{}\n\t\t}\n\t\tnode = node.children[ch]\n\t}\n\treturn append([]string{}, node.names...)\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "class PhoneNode:\n    def __init__(self):\n        self.children: dict[str, \"PhoneNode\"] = {}\n        self.names: list[str] = []\n\nclass PhoneDirectory:\n    def __init__(self):\n        self.root = PhoneNode()\n        self.contacts: dict[str, str] = {}\n\n    def add_contact(self, number: str, name: str) -> None:\n        self.contacts[number] = name\n        node = self.root\n        node.names.append(name)\n        for digit in number:\n            node = node.children.setdefault(digit, PhoneNode())\n            node.names.append(name)\n\n    def lookup(self, number: str) -> str | None:\n        return self.contacts.get(number)\n\n    def suggest(self, prefix: str) -> list[str]:\n        node = self.root\n        for digit in prefix:\n            node = node.children.get(digit)\n            if node is None:\n                return []\n        return list(node.names)"
+  }
+ }
+]

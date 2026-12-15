@@ -1,0 +1,81 @@
+{
+  "id": "imp-25-critical-connections-in-a-network",
+  "setting": "stairwell-landing",
+  "kit": "badger",
+  "settingLine": "Lighthouse stairwell: a staircase splitting at every landing, chest-height niches, back-ropes slung across the open well.",
+  "anchor": {
+    "owner": "badger",
+    "beacon": null,
+    "performer": null,
+    "action": "Pickaxe mid-swing into the tread below him; trench cut down the flights behind, the flight just above him crossed by no rope.",
+    "face": "Determination — brows down and in, lids narrowed, lower lip out over a set jaw, head low, shoulders driving forward.",
+    "beacon_note": null
+  },
+  "support": [],
+  "cast": [
+    "h"
+  ],
+  "witness": {
+    "human": "h",
+    "doing": "full height on a landing, boot on the first step, palm on the rail, facing up the well",
+    "face": "Measured double-take — brows up, mouth closed, head and chest turned up to the peeling flight, one hand paused on the rail."
+  },
+  "null_marker": null,
+  "data": "staged five-node undirected graph: triangle 0–1,1–2,0–2 plus tail 2–3–4. Exactly two bridges, [2,3] and [3,4], disconnect the graph if removed.",
+  "modifiers": [
+    {
+      "name": "visited",
+      "where": "niches already holding their pebble count behind Badger; unreached landings' niches bare"
+    }
+  ],
+  "props": [
+    {
+      "id": "landing-niche-value",
+      "where": "the chest-height niche on each landing holding that landing's discovery pebbles"
+    },
+    {
+      "id": "rail-end-cap",
+      "where": "the lowest landing's rail ending in a rounded cap on a short newel post, plain floor beyond"
+    }
+  ],
+  "turn": "No back-rope means a bridge.",
+  "oddity": "Both tail spans 2–3 and 3–4 glow as fragile bridges while the triangle's three ropes remain safe under removal of any one rope.",
+  "tone": {
+    "register": "hushed wonder",
+    "intensity": "theatrical",
+    "light": "Cool dimness; the floating flight's own pale edge-light is the room's single source, Badger's headlamp small.",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(V+E)"
+  },
+  "trap": "Remove each edge in turn and re-run a full traversal to see whether the network splits.",
+  "probe": {
+    "room": "a lighthouse stairwell of splitting flights with ropes slung back up the well",
+    "who": "a miner badger trenching down the flights, the tallest man measuring the well from a landing",
+    "impossible": "both tail spans 2–3 and 3–4 glow fragile while the triangle stays intact",
+    "means": "one DFS carrying discovery and low numbers; an edge is critical when the child's low beats the parent's discovery."
+  },
+  "images": [
+    {
+      "role": "parent",
+      "roomId": "problem",
+      "sourcePath": "art/rooms/problems/stairwell-landing/badger/imp-25-critical-connections-in-a-network/room.png",
+      "sha256": "793a724e6f9d1e5bb3a76003b45d0adafa3ef8b2a48b1d6a07fd3cf3194a08c0",
+      "bytes": 1445799,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/graphs/imp-25-critical-connections-in-a-network.2c66c2c292c5.webp",
+      "optimizedSha256": "2c66c2c292c50bed4893f5434f882199fcffa277710d544674954ebfe27ca604"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/stairwell-landing/badger/imp-25-critical-connections-in-a-network/variants/room-extended.png",
+      "sha256": "515050b9b6108c475dc45d43b81cf6efbb79eae359238133b03146fdb779322d",
+      "bytes": 1343332,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/graphs/imp-25-critical-connections-in-a-network/extended.120f44af43fa.webp",
+      "optimizedSha256": "120f44af43fa1320a8facf5e72724d771c9e3f1eef927a279a3da53268f984a0"
+    }
+  ]
+}

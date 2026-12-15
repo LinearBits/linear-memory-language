@@ -1,0 +1,61 @@
+{
+  "id": "prep-linked-lists-print-from-end",
+  "setting": "chain-workshop",
+  "kit": "gear-nest",
+  "settingLine": "Dark steel chain workshop with nested gears, an intact four-node input, and a four-value output tray.",
+  "anchor": {
+    "owner": null,
+    "beacon": "gear-nest",
+    "performer": null,
+    "action": "The nested gears unwind while Dex points from the input 1→2→3→4 chain to tray 4,3,2,1.",
+    "face": "unmanned furniture: no face; the wheels turn with no hand on them, one turn direction, the smallest already finished"
+  },
+  "support": [],
+  "cast": [
+    "dex"
+  ],
+  "witness": {
+    "human": "dex",
+    "doing": "mid-depth beside the tray, one hand half-raised, eyes down at the value copies landing tail-first",
+    "face": "sheepish oops: shoulders to ears, half-smile, eyes down at the glowing value copies landing in the tray, hands half-raised, weight back"
+  },
+  "null_marker": null,
+  "data": "Input values [1,2,3,4]; recursively visit tail to null, then append values in return order [4,3,2,1].",
+  "modifiers": [],
+  "props": [
+    {
+      "id": "output-bench",
+      "where": "the plain tray under the chain's tail, value copies arriving in reverse order, largest first"
+    }
+  ],
+  "turn": "unwinding prints the tail first",
+  "oddity": "on the smallest wheel's return turn, glowing value copies peel away tail-first without unclipping any source link and drift down into the tray",
+  "tone": {
+    "register": "hushed wonder",
+    "intensity": "theatrical",
+    "light": "cool dimness, the brass works the room's single glowing source, slow air, motes hanging over the tray",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": null,
+  "probe": {
+    "room": "workshop with gears, the intact four-node list, and an output tray",
+    "who": "nobody at the works — the gears turn alone; a wizard boy watching value copies fall (Dex, as cast)",
+    "impossible": "value copies landing tail-first in the 4,3,2,1 tray while original links stay connected",
+    "means": "recurse to the tail with no pointer change; append each value as the calls unwind"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/chain-workshop/gear-nest/prep-linked-lists-print-from-end/variants/room-extended.png",
+      "sha256": "fce29d0498518048fcca001caf058a99735897b52e402f6714963884d545d876",
+      "bytes": 2679076,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/linked-lists/print-from-end/extended.9e691cb28437.webp",
+      "optimizedSha256": "9e691cb2843720372dd08c7101cae47fd5f8f911909c6b5ae99ee5ec0284d8cc"
+    }
+  ]
+}

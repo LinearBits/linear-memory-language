@@ -1,0 +1,66 @@
+{
+  "id": "prep-arrays-remove-duplicates-in-place",
+  "setting": "pantry-run",
+  "kit": "long-arms",
+  "settingLine": "Walkable brick cellar pantry with a neutral one-stripe rug near the doorway, one waist-high five-slot jar run in the middle, and a floor passage into a distinct pantry room beyond.",
+  "anchor": {
+    "owner": null,
+    "beacon": "long-arms",
+    "performer": "link",
+    "action": "Link's long straight write arm ends on slot three, where he has copied the 3 from slot five under his long straight read arm. The five live slots read [1,2,3,2,3]; both tail jars remain physically present. His empty hands rest flat on the two relevant lids, with no extra arm or carried prop.",
+    "face": "brows raised, lips pressed, eyes following the read hand at the fifth slot while his feet remain planted"
+  },
+  "support": [],
+  "cast": [
+    "link",
+    "prof-quest"
+  ],
+  "witness": {
+    "human": "prof-quest",
+    "doing": "standing clear of the run at mid-depth with empty hands and goggles on his forehead",
+    "face": "eyes wide and mouth open at the wooden prefix stop moving by itself after the third slot"
+  },
+  "null_marker": null,
+  "data": "Original sorted input [1,1,2,2,3] is engraved in small numerals beneath the five positions. After the final distinct 3 is copied from slot five to slot three, the live array is [1,2,3,2,3]. The wooden stop after slot three marks retained prefix [1,2,3] and return value 3; slots four and five remain visible.",
+  "modifiers": [
+    {
+      "name": "sorting",
+      "where": "the five original numerals under the run are already nondecreasing, with no hand sorting them"
+    },
+    {
+      "name": "duplicate detection",
+      "where": "matching original pairs 1,1 and 2,2 are unmistakable beneath the run; the copied live values make the retained prefix distinct"
+    }
+  ],
+  "props": [],
+  "turn": "write only when value changes",
+  "oddity": "a wooden prefix stop has ratcheted into the divider after slot three on its own, marked only with the numeral 3; it marks how much to return without removing either tail jar",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "medium",
+    "light": "one warm lantern key light on the brick run, with soft spill into the far passage; quiet cellar dust",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "one near-flank boarded door stands ajar with tiny Destiny behind its leaf; inside, a cramped wrong-turn shelf physically shows removed duplicate jars and the remaining jars being shoved left repeatedly",
+  "probe": {
+    "room": "brick pantry with a five-slot jar run, a stop after slot three, and two tail jars still there",
+    "who": "Link touches source slot five and destination slot three with his two stretched arms while Quest watches the stop",
+    "impossible": "the wooden prefix stop ratchets itself into place after the third slot without shrinking the run",
+    "means": "scan the sorted array once; copy each new value forward, keep the tail physically present, and return the prefix length 3"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-alternate-visual-cue-draft",
+      "sourcePath": "art/rooms/problems/pantry-run/long-arms/prep-arrays-remove-duplicates-in-place/variants/room-audit-scene-texture-v2.png",
+      "sha256": "595cfb218dde7227fc2087bbbba97b0f46ca7b7f496be8bd368d9942a7c7d600",
+      "bytes": 2515660,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/arrays/remove-duplicates-in-place/alternate/visual-cue-draft.9b4d8a81b608.webp",
+      "optimizedSha256": "9b4d8a81b608aabd48ccd022ad88e19c368effbbdcc45593cc644d84d5c38d2b"
+    }
+  ]
+}

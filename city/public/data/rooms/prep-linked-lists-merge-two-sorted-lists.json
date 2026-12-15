@@ -1,0 +1,66 @@
+{
+  "id": "prep-linked-lists-merge-two-sorted-lists",
+  "setting": "chain-workshop",
+  "kit": "re-link",
+  "settingLine": "Warm chain workshop with two exact sorted input rows and one six-node merged result board.",
+  "anchor": {
+    "owner": null,
+    "beacon": "re-link",
+    "performer": "link",
+    "action": "Link compares the two input heads 1 and 1 while building the merged chain under a dummy ring.",
+    "face": "two-fronts comparison: standing, two heads at chest height, eyes on the smaller, lips pressed, brows level, the chosen hand lowering"
+  },
+  "support": [],
+  "cast": [
+    "link",
+    "ben"
+  ],
+  "witness": {
+    "human": "ben",
+    "doing": "one pace in on the side wall, donut in hand, chest snapped toward the chain that swung over by itself",
+    "face": "wide-eyed surprise: brows shot up, round eyes, mouth open, head and chest snapped toward the self-clipped remainder, weight back, donut forgotten"
+  },
+  "null_marker": null,
+  "data": "A=[1,2,4], B=[1,3,4]; merged result [1,1,2,3,4,4].",
+  "modifiers": [],
+  "props": [
+    {
+      "id": "dummy-ring",
+      "where": "the blank oversized dull-metal ring between the third hook and the first merged link, carrying nothing"
+    },
+    {
+      "id": "list-link-size-sorted",
+      "where": "both input chains graded small to large; the two heads in his hands compared by size"
+    }
+  ],
+  "turn": "leftover chain clips on whole",
+  "oddity": "the longer remainder has already swung over and clipped itself whole onto the merged chain's end, ahead of the link in his hands",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "subtle",
+    "light": "warm even wash from beside the door, sleeves rolled, still air, faint dust on the beam",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "special-case the head without a dummy node — two branches for the first link and an off-by-one when one list is empty.",
+  "probe": {
+    "room": "workshop with INPUT A 1→2→4, INPUT B 1→3→4, and MERGED 1→1→2→3→4→4",
+    "who": "goggled Link clipping the two sorted chains below a dummy ring",
+    "impossible": "the leftover chain swinging over and clipping itself on whole before he reaches it",
+    "means": "dummy head; while both remain attach the smaller head and advance it; then attach whatever is left in one piece"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/chain-workshop/re-link/prep-linked-lists-merge-two-sorted-lists/variants/room-extended.png",
+      "sha256": "74e26e10463581ea3c2aba40c355a76751c16aac24830cd21a5866d0c3a67eb7",
+      "bytes": 2801922,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/linked-lists/merge-two-sorted-lists/extended.d3fec487a2f0.webp",
+      "optimizedSha256": "d3fec487a2f08dc1818f0d56819054c6a49ee8cf18c66e30f744031854420912"
+    }
+  ]
+}

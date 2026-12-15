@@ -1,0 +1,78 @@
+{
+  "id": "prep-tries-longest-repeated-substring",
+  "setting": "compositor-bench",
+  "kit": "buffer",
+  "settingLine": "Print shop compositor's bench under a shuttered window, a rack of long tile rails holding single-letter tiles in rows.",
+  "anchor": {
+    "owner": "buffer",
+    "beacon": null,
+    "performer": null,
+    "action": "Buffer highlights the blue ab prefix on the top two adjacent sorted suffix rails while the second Buffer shows ab as the output and Bruno watches.",
+    "face": "Unbothered serenity — half-lidded eyes, tiny smile, deliberate hands holding the raised tile, chin level, shoulders unhurried."
+  },
+  "support": [
+    {
+      "owner": "buffer",
+      "beacon": null,
+      "performer": null,
+      "doing": "on the rail directly below, holding up his own third tile against the anchor's, his differing fourth tile already lifted",
+      "face": "Unbothered serenity — half-lidded eyes, tiny smile, deliberate hands, head level toward the fused tiles"
+    }
+  ],
+  "cast": [
+    "bruno"
+  ],
+  "witness": {
+    "human": "bruno",
+    "doing": "one pace in on the side wall, one flat hand on the bench top beside the rail rack",
+    "face": "Protective frown — brows down, mouth pressed tight, feet planted wide, chest and gaze turned to the fused tiles"
+  },
+  "null_marker": null,
+  "data": "Input abab has sorted suffixes index2:ab, index0:abab, index3:b, index1:bab. The first adjacent pair shares LCP ab of length 2; ab occurs at original indices 0 and 2 and is the longest repeat.",
+  "modifiers": [
+    {
+      "name": "sorting",
+      "where": "the rack's rails already stacked in alphabetical order, no hand on them"
+    }
+  ],
+  "props": [
+    {
+      "id": "high-water-peg",
+      "where": "the LCP=2 marker beside the top two suffix rails"
+    },
+    {
+      "id": "adjacent-hands",
+      "where": "only the first two neighboring sorted rails have a blue shared-prefix highlight"
+    }
+  ],
+  "turn": "Sorted neighbours share the most.",
+  "oddity": "A blue matched pair spans the first two adjacent rails while two yellow ab windows glow at original indices 0..1 and 2..3.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "subtle",
+    "light": "Cool even wash raking past the doorway at forty-five degrees, dust hanging over the racked rails",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(s^2 log s)"
+  },
+  "trap": "Compare every pair of substrings directly — sorting the suffixes is what removes the outer pair loop.",
+  "probe": {
+    "room": "the print-shop compositor's bench with its rack of tile rails",
+    "who": "two Buffers highlighting ab on neighboring suffix rails while Bruno watches",
+    "impossible": "the blue ab pair spanning both rails and reappearing in two yellow original-string windows",
+    "means": "sort all suffixes and compare adjacent longest common prefixes; the largest gives the repeated substring"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/compositor-bench/buffer/prep-tries-longest-repeated-substring/variants/room-extended.png",
+      "sha256": "2644af478e8c0c63e91f1432cbb145e282bd5e4e7d462c2f6750eac90e9df370",
+      "bytes": 2533958,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/tries/prep-tries-longest-repeated-substring/extended.d84947472ef7.webp",
+      "optimizedSha256": "d84947472ef710d7a6a9677875225f4c9c68d13ef88d622261d9cb36b929b837"
+    }
+  ]
+}

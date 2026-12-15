@@ -1,0 +1,11 @@
+Upload these files in this exact order before pasting batch-prompt.md:
+1. checker-chip-state.png -> @checker-chip-state
+2. map-bare-tag-vs-keyed-tag.png -> @map-bare-tag-vs-keyed-tag
+3. workshop-bench.png -> @workshop-bench
+4. open-machine.png -> @open-machine
+5. prof-quest.png -> @prof-quest
+6. bench-slot-lever-lip.png -> @bench-slot-lever-lip
+7. difficulty-rug.png -> @difficulty-rug
+8. climb-picture.png -> @climb-picture
+9. trap-door.png -> @trap-door
+10. dex.png -> @dex

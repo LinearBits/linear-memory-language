@@ -1,0 +1,57 @@
+{
+  "id": "prep-arrays-max-product-of-subarray",
+  "setting": "pantry-run",
+  "kit": "rolled-sheet",
+  "settingLine": "Walkable ship-galley pantry: a neutral two-stripe rug leads past a brass-railed counter of four numbered jars to deep shelves under one lantern; green moss traces the single route.",
+  "anchor": {
+    "owner": null,
+    "beacon": "rolled-sheet",
+    "performer": "tya",
+    "action": "Tya keeps only two live product marks on one sheet while walking [2,-3,-2,4]; at a negative jar the marks exchange places and the contiguous product reaches 48.",
+    "face": "Calm upward build: brows level, lids half-lowered, small closed smile, compact head tilted toward the sheet while the free hand drops a blank torn page without looking."
+  },
+  "support": [],
+  "cast": [
+    "tya",
+    "h"
+  ],
+  "witness": {
+    "human": "h",
+    "doing": "one pace in on the side wall, a coil of rope over one shoulder",
+    "face": "measured double-take: brows up, mouth closed, head and chest turned to the crawling marks, one hand paused mid-gesture, weight back on the heels"
+  },
+  "null_marker": null,
+  "data": "Input [2,-3,-2,4]. The two negative factors make the full contiguous product 48; at the end current high=48, current low=-8, and best=48.",
+  "modifiers": [],
+  "props": [],
+  "turn": "a negative swaps high, low",
+  "oddity": "The two pencil tally groups on Tya's single sheet cross in a visible X and exchange vertical places beside an inverted negative jar; the output trophy bears 48.",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "medium",
+    "light": "One pool of swinging lantern light over the upside-down jars, the rest of the galley dim, brass glints.",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "Carry only the running max: the running min a negative needs is already thrown away.",
+  "probe": {
+    "room": "the ship's galley pantry with upside-down jars in the run",
+    "who": "Tya with a compact upper body, long bottom-heavy legs, one clipboard of two marks, and a blank torn page dropping into the bin",
+    "impossible": "the two marks on her sheet trading places by themselves at the upside-down jar",
+    "means": "keep high and low; at a negative swap them; high = max(v, high*v), low = min(v, low*v); best = max(best, high)"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-alternate-visual-cue",
+      "sourcePath": "art/rooms/problems/pantry-run/rolled-sheet/prep-arrays-max-product-of-subarray/variants/room-audit-scene-texture-v2.png",
+      "sha256": "03208bf1fc90fd60bc77c774c82f4f839a44d0047a42fab43874643bfd4b4dc7",
+      "bytes": 2370990,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/arrays/max-product-of-subarray/alternate/visual-cue.d224239cd181.webp",
+      "optimizedSha256": "d224239cd181d862a06f22c7c2f30bab478d1b1c56b2bb8efa10f93cd7815e4f"
+    }
+  ]
+}

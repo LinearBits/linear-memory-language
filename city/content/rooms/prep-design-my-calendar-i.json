@@ -1,0 +1,52 @@
+{
+  "id": "prep-design-my-calendar-i",
+  "setting": "workshop-bench",
+  "kit": "open-machine",
+  "settingLine": "A deep, walkable design workshop holds a half-open booking rail with an overlap gate inside one open bench machine.",
+  "anchor": {
+    "owner": null,
+    "beacon": "open-machine",
+    "performer": "tya",
+    "action": "Tya, with her canonical pink hoodie and T tee, works a fixed overlap-test control inside the open cabinet and looks at the touching endpoint.",
+    "face": "Tya watches two accepted bookings touch at an open endpoint."
+  },
+  "support": [],
+  "cast": [
+    "tya"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "staged input: {   \"books\": [     [10, 20],     [15, 25],     [20, 30]   ] }; output: true, false, true.",
+  "modifiers": [],
+  "props": [],
+  "turn": "Touching open ends allow booking",
+  "oddity": "Open right-end caps make the half-open interval rule visible. Green, red, green lenses preserve the three decisions.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "theatrical",
+    "light": "One task lamp lights the actor and changing miniature state across a deep, walkable workshop.",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(n) per booking"
+  },
+  "trap": "Add the booking first and try to unpick the clash afterwards.",
+  "probe": {
+    "room": "the deep design workshop with its half-open booking rail with an overlap gate",
+    "who": "Tya, with her canonical pink hoodie and T tee, works a fixed overlap-test control inside the open cabinet and looks at the touching endpoint.",
+    "impossible": "Open right-end caps make the half-open interval rule visible. Green, red, green lenses preserve the three decisions.",
+    "means": "test the new interval against every stored one; if start < other end and other start < end, refuse, else keep it"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-visual-cue",
+      "sourcePath": "art/rooms/problems/workshop-bench/open-machine/prep-design-my-calendar-i/variants/room-grammar-v2-15-review.png",
+      "sha256": "f9d33a482133b5a47236d260600c3d8f4e88986ec00e2f18bd4ff302648ab7e7",
+      "bytes": 2292381,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/design/my-calendar-i/visual-cue.39311a5dfbd3.webp",
+      "optimizedSha256": "39311a5dfbd3f5f1d36706cc7a7e03f197c8dc5e6ff75c20a9c377fba038b70b"
+    }
+  ]
+}

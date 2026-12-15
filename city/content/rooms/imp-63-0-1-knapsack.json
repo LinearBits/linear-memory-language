@@ -1,0 +1,81 @@
+{
+  "id": "imp-63-0-1-knapsack",
+  "setting": "pantry-run",
+  "kit": "big-head",
+  "settingLine": "A dockside dunnage locker: tarred plank walls, one run of capacity-marked load bins, a brass weight dial.",
+  "anchor": {
+    "owner": null,
+    "beacon": "big-head",
+    "performer": "bruno",
+    "action": "Bottom-up body — face/head and chest about 50% canonical scale, waist-to-sole lower body exactly three times waist-to-crown upper part and visibly dominant; points from the two selected sacks to the capacity-seven basket while the other two remain outside.",
+    "face": "Calm upward build: brows level, mouth closed, gaze on the next state; weight grounded through one foot at the base or earlier state."
+  },
+  "support": [],
+  "cast": [
+    "bruno",
+    "leo"
+  ],
+  "witness": {
+    "human": "leo",
+    "doing": "half a pace in beside the run, a clipboard hugged to his chest",
+    "face": "Wide recognition: brows up behind huge glasses, mouth open, head tipped to the splitting sack, both hands frozen on the clipboard"
+  },
+  "null_marker": null,
+  "data": "Four sacks have weight-value pairs (1,1), (3,4), (4,5), (5,7); capacity is 7. Taking weights 3 and 4 earns value 9 exactly once each.",
+  "modifiers": [
+    {
+      "name": "reversal",
+      "where": "the whole bin run turned about so every bin faces back down the wall — the capacity sweep runs right to left"
+    }
+  ],
+  "props": [
+    {
+      "id": "lashed-pair",
+      "where": "each sack's weight stone and value coin tied together on one short slack cord"
+    },
+    {
+      "id": "high-water-peg",
+      "where": "a sliding peg above each bin, parked at the best value that capacity has reached"
+    }
+  ],
+  "turn": "Go backwards; use each once.",
+  "oddity": "Exactly two sacks glow and rise into the basket together while the two unchosen sacks stay outside; the capacity plate shows 7 and the answer plaque lights to 9.",
+  "tone": {
+    "register": "comic chaos",
+    "intensity": "theatrical",
+    "light": "Bright even door-side lamp wash, the rope-hung lamp still swinging, sawdust kicked up mid-crash.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n * capacity)"
+  },
+  "trap": "Sweep capacity low-to-high like the unbounded version — each item then gets packed again and again inside one pass.",
+  "probe": {
+    "room": "the dockside dunnage locker with its run of capacity-marked bins",
+    "who": "the bottom-up performer with a 50%-scale face/chest over a visibly dominant 3:1 waist-down body; a big-headed bearded strongman walking a sack down the run, a small boy with a clipboard startled",
+    "impossible": "two selected sacks rising into the seven-capacity basket while the other two stay outside",
+    "means": "one row dp over capacity, swept right to left, so each item can only be taken once"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-visual-cue",
+      "sourcePath": "art/rooms/problems/pantry-run/big-head/imp-63-0-1-knapsack/variants/room-visual-cue-example-fixed.png",
+      "sha256": "8ff5b402527a5dbe31f23c332a8c1c5f66f9ed1f1fd832ab535c18113087ccc5",
+      "bytes": 2384352,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/dynamic-programming/zero-one-knapsack/visual-cue.3cdc658a6c39.webp",
+      "optimizedSha256": "3cdc658a6c394e1937f033a1d341fda1afd7fec764ba10b5bc86208ff194cf1b"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-alternate-visual-cue-v2-6",
+      "sourcePath": "art/rooms/problems/pantry-run/big-head/imp-63-0-1-knapsack/variants/room-visual-cue-v2.6.png",
+      "sha256": "c9a5105591bae822346bc7a1450d5263843050833f58c781edaefab1f80d49ca",
+      "bytes": 2323453,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/dynamic-programming/zero-one-knapsack/alternate/visual-cue-v2.6.73f5105c6a6e.webp",
+      "optimizedSha256": "73f5105c6a6e0024081d96a0cfcccd60419aa5cb50758e100e117b5263ab5464"
+    }
+  ]
+}

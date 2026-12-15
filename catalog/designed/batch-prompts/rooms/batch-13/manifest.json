@@ -1,0 +1,806 @@
+{
+  "batch": 13,
+  "images": 20,
+  "jobs": [
+    {
+      "setting": "tiled-floor",
+      "kit": "big-head",
+      "roomId": "imp-4-floyd-city-of-blinding-lights",
+      "outputName": "tiled-floor__big-head__imp-4-floyd-city-of-blinding-lights.png",
+      "destination": "problems/tiled-floor/big-head/imp-4-floyd-city-of-blinding-lights/room.png",
+      "sourcePrompt": "problems/tiled-floor/big-head/imp-4-floyd-city-of-blinding-lights/prompt.md",
+      "references": [
+        {
+          "id": "tiled-floor",
+          "category": "settings"
+        },
+        {
+          "id": "big-head",
+          "category": "beacons"
+        },
+        {
+          "id": "tya",
+          "category": "characters"
+        },
+        {
+          "id": "h",
+          "category": "characters"
+        },
+        {
+          "id": "checker-chip-state",
+          "category": "props"
+        },
+        {
+          "id": "cross-empty-slot",
+          "category": "props"
+        },
+        {
+          "id": "skirting-bounds",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "tiled-floor",
+      "kit": "big-head",
+      "roomId": "imp-65-longest-common-subsequence",
+      "outputName": "tiled-floor__big-head__imp-65-longest-common-subsequence.png",
+      "destination": "problems/tiled-floor/big-head/imp-65-longest-common-subsequence/room.png",
+      "sourcePrompt": "problems/tiled-floor/big-head/imp-65-longest-common-subsequence/prompt.md",
+      "references": [
+        {
+          "id": "tiled-floor",
+          "category": "settings"
+        },
+        {
+          "id": "big-head",
+          "category": "beacons"
+        },
+        {
+          "id": "ness",
+          "category": "characters"
+        },
+        {
+          "id": "buffer",
+          "category": "characters"
+        },
+        {
+          "id": "checker-chip-state",
+          "category": "props"
+        },
+        {
+          "id": "skirting-bounds",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "tiled-floor",
+      "kit": "big-head",
+      "roomId": "imp-71-maximal-square",
+      "outputName": "tiled-floor__big-head__imp-71-maximal-square.png",
+      "destination": "problems/tiled-floor/big-head/imp-71-maximal-square/room.png",
+      "sourcePrompt": "problems/tiled-floor/big-head/imp-71-maximal-square/prompt.md",
+      "references": [
+        {
+          "id": "tiled-floor",
+          "category": "settings"
+        },
+        {
+          "id": "big-head",
+          "category": "beacons"
+        },
+        {
+          "id": "leo",
+          "category": "characters"
+        },
+        {
+          "id": "bruno",
+          "category": "characters"
+        },
+        {
+          "id": "checker-chip-state",
+          "category": "props"
+        },
+        {
+          "id": "skirting-bounds",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "tiled-floor",
+      "kit": "big-head",
+      "roomId": "imp-73-maximum-number-of-points-with-cost",
+      "outputName": "tiled-floor__big-head__imp-73-maximum-number-of-points-with-cost.png",
+      "destination": "problems/tiled-floor/big-head/imp-73-maximum-number-of-points-with-cost/room.png",
+      "sourcePrompt": "problems/tiled-floor/big-head/imp-73-maximum-number-of-points-with-cost/prompt.md",
+      "references": [
+        {
+          "id": "tiled-floor",
+          "category": "settings"
+        },
+        {
+          "id": "big-head",
+          "category": "beacons"
+        },
+        {
+          "id": "bruno",
+          "category": "characters"
+        },
+        {
+          "id": "ben",
+          "category": "characters"
+        },
+        {
+          "id": "two-end-vessels",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "tiled-floor",
+      "kit": "big-head",
+      "roomId": "imp-74-minimum-path-sum",
+      "outputName": "tiled-floor__big-head__imp-74-minimum-path-sum.png",
+      "destination": "problems/tiled-floor/big-head/imp-74-minimum-path-sum/room.png",
+      "sourcePrompt": "problems/tiled-floor/big-head/imp-74-minimum-path-sum/prompt.md",
+      "references": [
+        {
+          "id": "tiled-floor",
+          "category": "settings"
+        },
+        {
+          "id": "big-head",
+          "category": "beacons"
+        },
+        {
+          "id": "h",
+          "category": "characters"
+        },
+        {
+          "id": "link",
+          "category": "characters"
+        },
+        {
+          "id": "checker-chip-state",
+          "category": "props"
+        },
+        {
+          "id": "skirting-bounds",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "tiled-floor",
+      "kit": "big-head",
+      "roomId": "prep-matrices-longest-line-of-consecutive-one-in-matrix",
+      "outputName": "tiled-floor__big-head__prep-matrices-longest-line-of-consecutive-one-in-matrix.png",
+      "destination": "problems/tiled-floor/big-head/prep-matrices-longest-line-of-consecutive-one-in-matrix/room.png",
+      "sourcePrompt": "problems/tiled-floor/big-head/prep-matrices-longest-line-of-consecutive-one-in-matrix/prompt.md",
+      "references": [
+        {
+          "id": "tiled-floor",
+          "category": "settings"
+        },
+        {
+          "id": "big-head",
+          "category": "beacons"
+        },
+        {
+          "id": "dex",
+          "category": "characters"
+        },
+        {
+          "id": "link",
+          "category": "characters"
+        },
+        {
+          "id": "high-water-peg",
+          "category": "props"
+        },
+        {
+          "id": "skirting-bounds",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "partition-maze",
+      "kit": "gigabyte",
+      "roomId": "imp-0-01-bfs-shortest-reach",
+      "outputName": "partition-maze__gigabyte__imp-0-01-bfs-shortest-reach.png",
+      "destination": "problems/partition-maze/gigabyte/imp-0-01-bfs-shortest-reach/room.png",
+      "sourcePrompt": "problems/partition-maze/gigabyte/imp-0-01-bfs-shortest-reach/prompt.md",
+      "references": [
+        {
+          "id": "partition-maze",
+          "category": "settings"
+        },
+        {
+          "id": "gigabyte",
+          "category": "characters"
+        },
+        {
+          "id": "h",
+          "category": "characters"
+        },
+        {
+          "id": "checker-chip-state",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "partition-maze",
+      "kit": "gigabyte",
+      "roomId": "imp-0-03-find-shortest-path-with-bfs",
+      "outputName": "partition-maze__gigabyte__imp-0-03-find-shortest-path-with-bfs.png",
+      "destination": "problems/partition-maze/gigabyte/imp-0-03-find-shortest-path-with-bfs/room.png",
+      "sourcePrompt": "problems/partition-maze/gigabyte/imp-0-03-find-shortest-path-with-bfs/prompt.md",
+      "references": [
+        {
+          "id": "partition-maze",
+          "category": "settings"
+        },
+        {
+          "id": "gigabyte",
+          "category": "characters"
+        },
+        {
+          "id": "ness",
+          "category": "characters"
+        },
+        {
+          "id": "cross-empty-slot",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "partition-maze",
+      "kit": "gigabyte",
+      "roomId": "imp-0-05-has-path-from-source-to-destination",
+      "outputName": "partition-maze__gigabyte__imp-0-05-has-path-from-source-to-destination.png",
+      "destination": "problems/partition-maze/gigabyte/imp-0-05-has-path-from-source-to-destination/room.png",
+      "sourcePrompt": "problems/partition-maze/gigabyte/imp-0-05-has-path-from-source-to-destination/prompt.md",
+      "references": [
+        {
+          "id": "partition-maze",
+          "category": "settings"
+        },
+        {
+          "id": "gigabyte",
+          "category": "characters"
+        },
+        {
+          "id": "ben",
+          "category": "characters"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "partition-maze",
+      "kit": "gigabyte",
+      "roomId": "imp-11-shortest-path-in-a-grid-with-obstacles-eliminati",
+      "outputName": "partition-maze__gigabyte__imp-11-shortest-path-in-a-grid-with-obstacles-eliminati.png",
+      "destination": "problems/partition-maze/gigabyte/imp-11-shortest-path-in-a-grid-with-obstacles-eliminati/room.png",
+      "sourcePrompt": "problems/partition-maze/gigabyte/imp-11-shortest-path-in-a-grid-with-obstacles-eliminati/prompt.md",
+      "references": [
+        {
+          "id": "partition-maze",
+          "category": "settings"
+        },
+        {
+          "id": "gigabyte",
+          "category": "characters"
+        },
+        {
+          "id": "leo",
+          "category": "characters"
+        },
+        {
+          "id": "checker-chip-state",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "partition-maze",
+      "kit": "gigabyte",
+      "roomId": "imp-12-shortest-path-in-binary-matrix",
+      "outputName": "partition-maze__gigabyte__imp-12-shortest-path-in-binary-matrix.png",
+      "destination": "problems/partition-maze/gigabyte/imp-12-shortest-path-in-binary-matrix/room.png",
+      "sourcePrompt": "problems/partition-maze/gigabyte/imp-12-shortest-path-in-binary-matrix/prompt.md",
+      "references": [
+        {
+          "id": "partition-maze",
+          "category": "settings"
+        },
+        {
+          "id": "gigabyte",
+          "category": "characters"
+        },
+        {
+          "id": "ness",
+          "category": "characters"
+        },
+        {
+          "id": "skirting-bounds",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "partition-maze",
+      "kit": "gigabyte",
+      "roomId": "imp-80-race-car",
+      "outputName": "partition-maze__gigabyte__imp-80-race-car.png",
+      "destination": "problems/partition-maze/gigabyte/imp-80-race-car/room.png",
+      "sourcePrompt": "problems/partition-maze/gigabyte/imp-80-race-car/prompt.md",
+      "references": [
+        {
+          "id": "partition-maze",
+          "category": "settings"
+        },
+        {
+          "id": "gigabyte",
+          "category": "characters"
+        },
+        {
+          "id": "ben",
+          "category": "characters"
+        },
+        {
+          "id": "checker-chip-state",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "partition-maze",
+      "kit": "gigabyte",
+      "roomId": "is-bipartite",
+      "outputName": "partition-maze__gigabyte__is-bipartite.png",
+      "destination": "problems/partition-maze/gigabyte/is-bipartite/room.png",
+      "sourcePrompt": "problems/partition-maze/gigabyte/is-bipartite/prompt.md",
+      "references": [
+        {
+          "id": "partition-maze",
+          "category": "settings"
+        },
+        {
+          "id": "gigabyte",
+          "category": "characters"
+        },
+        {
+          "id": "ben",
+          "category": "characters"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "pantry-run",
+      "kit": "chalk-pair",
+      "roomId": "imp-52-missing-number",
+      "outputName": "pantry-run__chalk-pair__imp-52-missing-number.png",
+      "destination": "problems/pantry-run/chalk-pair/imp-52-missing-number/room.png",
+      "sourcePrompt": "problems/pantry-run/chalk-pair/imp-52-missing-number/prompt.md",
+      "references": [
+        {
+          "id": "pantry-run",
+          "category": "settings"
+        },
+        {
+          "id": "chalk-pair",
+          "category": "beacons"
+        },
+        {
+          "id": "dex",
+          "category": "characters"
+        },
+        {
+          "id": "h",
+          "category": "characters"
+        },
+        {
+          "id": "cross-empty-slot",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "pantry-run",
+      "kit": "chalk-pair",
+      "roomId": "prep-math-factorial-number",
+      "outputName": "pantry-run__chalk-pair__prep-math-factorial-number.png",
+      "destination": "problems/pantry-run/chalk-pair/prep-math-factorial-number/room.png",
+      "sourcePrompt": "problems/pantry-run/chalk-pair/prep-math-factorial-number/prompt.md",
+      "references": [
+        {
+          "id": "pantry-run",
+          "category": "settings"
+        },
+        {
+          "id": "chalk-pair",
+          "category": "beacons"
+        },
+        {
+          "id": "bruno",
+          "category": "characters"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "pantry-run",
+      "kit": "chalk-pair",
+      "roomId": "prep-math-minimum-cost-to-set-cooking-time",
+      "outputName": "pantry-run__chalk-pair__prep-math-minimum-cost-to-set-cooking-time.png",
+      "destination": "problems/pantry-run/chalk-pair/prep-math-minimum-cost-to-set-cooking-time/room.png",
+      "sourcePrompt": "problems/pantry-run/chalk-pair/prep-math-minimum-cost-to-set-cooking-time/prompt.md",
+      "references": [
+        {
+          "id": "pantry-run",
+          "category": "settings"
+        },
+        {
+          "id": "chalk-pair",
+          "category": "beacons"
+        },
+        {
+          "id": "dex",
+          "category": "characters"
+        },
+        {
+          "id": "high-water-peg",
+          "category": "props"
+        },
+        {
+          "id": "cross-empty-slot",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "pantry-run",
+      "kit": "chalk-pair",
+      "roomId": "prep-math-minimum-moves-to-equal-array-elements",
+      "outputName": "pantry-run__chalk-pair__prep-math-minimum-moves-to-equal-array-elements.png",
+      "destination": "problems/pantry-run/chalk-pair/prep-math-minimum-moves-to-equal-array-elements/room.png",
+      "sourcePrompt": "problems/pantry-run/chalk-pair/prep-math-minimum-moves-to-equal-array-elements/prompt.md",
+      "references": [
+        {
+          "id": "pantry-run",
+          "category": "settings"
+        },
+        {
+          "id": "chalk-pair",
+          "category": "beacons"
+        },
+        {
+          "id": "bruno",
+          "category": "characters"
+        },
+        {
+          "id": "high-water-peg",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "pantry-run",
+      "kit": "chalk-pair",
+      "roomId": "prep-math-prime-number",
+      "outputName": "pantry-run__chalk-pair__prep-math-prime-number.png",
+      "destination": "problems/pantry-run/chalk-pair/prep-math-prime-number/room.png",
+      "sourcePrompt": "problems/pantry-run/chalk-pair/prep-math-prime-number/prompt.md",
+      "references": [
+        {
+          "id": "pantry-run",
+          "category": "settings"
+        },
+        {
+          "id": "chalk-pair",
+          "category": "beacons"
+        },
+        {
+          "id": "ben",
+          "category": "characters"
+        },
+        {
+          "id": "skipped-lid",
+          "category": "props"
+        },
+        {
+          "id": "lidded-run-ahead",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "pantry-run",
+      "kit": "chalk-pair",
+      "roomId": "prep-math-reverse-number",
+      "outputName": "pantry-run__chalk-pair__prep-math-reverse-number.png",
+      "destination": "problems/pantry-run/chalk-pair/prep-math-reverse-number/room.png",
+      "sourcePrompt": "problems/pantry-run/chalk-pair/prep-math-reverse-number/prompt.md",
+      "references": [
+        {
+          "id": "pantry-run",
+          "category": "settings"
+        },
+        {
+          "id": "chalk-pair",
+          "category": "beacons"
+        },
+        {
+          "id": "link",
+          "category": "characters"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    },
+    {
+      "setting": "pantry-run",
+      "kit": "chalk-pair",
+      "roomId": "prep-math-sum-of-digits",
+      "outputName": "pantry-run__chalk-pair__prep-math-sum-of-digits.png",
+      "destination": "problems/pantry-run/chalk-pair/prep-math-sum-of-digits/room.png",
+      "sourcePrompt": "problems/pantry-run/chalk-pair/prep-math-sum-of-digits/prompt.md",
+      "references": [
+        {
+          "id": "pantry-run",
+          "category": "settings"
+        },
+        {
+          "id": "chalk-pair",
+          "category": "beacons"
+        },
+        {
+          "id": "tya",
+          "category": "characters"
+        },
+        {
+          "id": "open-lids-behind",
+          "category": "props"
+        },
+        {
+          "id": "difficulty-rug",
+          "category": "channels"
+        },
+        {
+          "id": "climb-picture",
+          "category": "channels"
+        },
+        {
+          "id": "trap-door",
+          "category": "channels"
+        }
+      ]
+    }
+  ]
+}

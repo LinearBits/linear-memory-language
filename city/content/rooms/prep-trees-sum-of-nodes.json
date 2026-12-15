@@ -1,0 +1,65 @@
+{
+  "id": "prep-trees-sum-of-nodes",
+  "setting": "stairwell-landing",
+  "kit": "badger",
+  "settingLine": "Warm timber stairwell with a seven-node tree and a glowing total of 28.",
+  "anchor": {
+    "owner": "badger",
+    "beacon": null,
+    "performer": null,
+    "action": "Badger collects the values of all seven nodes and records their sum.",
+    "face": "Determination — brows down and in, lids narrowed, lower lip out over a set jaw, head low, weight forward."
+  },
+  "support": [
+    {
+      "owner": null,
+      "beacon": null,
+      "performer": "bruno",
+      "doing": "at full height on the top landing, boot on the first tread, palm flat on the rail, facing up the well — the room's depth unit",
+      "face": "Measuring stillness — chin lifted, spine straight, mouth closed, gaze running up the well, palm flat on the rail"
+    }
+  ],
+  "cast": [
+    "bruno",
+    "ben"
+  ],
+  "witness": {
+    "human": "ben",
+    "doing": "one pace in on the side wall at the plate's near edge, donut in one hand",
+    "face": "Wide-eyed surprise — brows shot up, round eyes, mouth open, head and chest snapped toward the pebbles pouring uphill, grip loosened"
+  },
+  "null_marker": null,
+  "data": "Tree [1,2,3,4,5,6,7] → 1+2+3+4+5+6+7=28.",
+  "modifiers": [],
+  "props": [],
+  "turn": "Value plus both children's totals.",
+  "oddity": "The two baskets on the capped landings below tip themselves and pour their pebbles uphill through the air into the basket at Badger's boot.",
+  "tone": {
+    "register": "warm triumph",
+    "intensity": "medium",
+    "light": "golden late light falling down the well, motes lifting, the oak treads warm",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": null,
+  "probe": {
+    "room": "stairwell with perfect seven-node tree 1 / 2,3 / 4,5,6,7",
+    "who": "a miner badger tipping two baskets into one, a big man measuring the well, a big kid on the side wall",
+    "impossible": "golden streams from all seven nodes joining at the sum of 28",
+    "means": "nil returns zero; a node returns its own value plus the sum returned by each child"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/stairwell-landing/badger/prep-trees-sum-of-nodes/variants/room-extended.png",
+      "sha256": "e2f8768e79e0f6c2c01424ed168585a30c14e1e917cc71803136e0739ba06e35",
+      "bytes": 2662247,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/trees/prep-trees-sum-of-nodes/extended.3fd2c0c6e572.webp",
+      "optimizedSha256": "3fd2c0c6e572df2d58ff20692f381a81d1aac12b355cc80202e8b0eeceab7324"
+    }
+  ]
+}

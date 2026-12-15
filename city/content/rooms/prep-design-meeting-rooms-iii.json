@@ -1,0 +1,52 @@
+{
+  "id": "prep-design-meeting-rooms-iii",
+  "setting": "workshop-bench",
+  "kit": "open-machine",
+  "settingLine": "A deep, walkable design workshop holds a two room schedule racks with release keys and booking tallies inside one open bench machine.",
+  "anchor": {
+    "owner": null,
+    "beacon": "open-machine",
+    "performer": "bruno",
+    "action": "Bruno, bald and bearded in the canonical black UNO shirt, works fixed rack controls in an open machine while looking at the tie.",
+    "face": "Bruno looks at the equal booking tallies and the smaller room ID."
+  },
+  "support": [],
+  "cast": [
+    "bruno"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "staged input: {   \"n\": 2,   \"meetings\": [     [0, 10],     [1, 5],     [2, 7],     [3, 4]   ] }; output: room 0.",
+  "modifiers": [],
+  "props": [],
+  "turn": "Delayed meeting keeps duration and tie",
+  "oddity": "Both room tally boxes read 2; at the final equal release time 10, the smaller room ID 0 takes the last one-unit meeting, and the output cup reads 0.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "medium",
+    "light": "One task lamp lights the actor and changing miniature state across a deep, walkable workshop.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(m log m + m log n)"
+  },
+  "trap": "Open a brand-new room for every meeting instead of reusing the ones that have already finished.",
+  "probe": {
+    "room": "the deep design workshop with its two room schedule racks with release keys and booking tallies",
+    "who": "Bruno, bald and bearded in the canonical black UNO shirt, works fixed rack controls in an open machine while looking at the tie.",
+    "impossible": "Both room tally boxes read 2; at the final equal release time 10, the smaller room ID 0 takes the last one-unit meeting, and the output cup reads 0.",
+    "means": "free every room whose end has passed, take the lowest-numbered free one, else wait for the earliest to free and keep the meeting's full length"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-visual-cue",
+      "sourcePath": "art/rooms/problems/workshop-bench/open-machine/prep-design-meeting-rooms-iii/variants/room-grammar-v2-15-review.png",
+      "sha256": "0cdc73051d47f4b2980fc9216677465055a0fe97879c1dc349b1a82101bb1f4d",
+      "bytes": 2161091,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/design/meeting-rooms-iii/visual-cue.a6f6828fc179.webp",
+      "optimizedSha256": "a6f6828fc17923bf1c75c97a0c5041b0ba6b4b939f75ea0487bbe9b529a88828"
+    }
+  ]
+}

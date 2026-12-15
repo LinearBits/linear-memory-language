@@ -1,0 +1,77 @@
+{
+  "id": "prep-trees-nary-tree-monarchy-succession",
+  "setting": "stairwell-landing",
+  "kit": "badger",
+  "settingLine": "Palace stairwell with a six-person family tree board and a succession banner.",
+  "anchor": {
+    "owner": "badger",
+    "beacon": null,
+    "performer": null,
+    "action": "The miner badger points to the eldest branch while the succession banner follows preorder.",
+    "face": "Determination — pickaxe mid-swing, brows down and in, lids narrowed, lower lip over set jaw, head low, weight on front paw."
+  },
+  "support": [
+    {
+      "owner": "buffer",
+      "beacon": null,
+      "performer": null,
+      "doing": "At the pegboard alcove, laying split name tiles onto a short rail, low blank spacer tiles standing between the fields",
+      "face": "Unbothered serenity — half-lidded eyes, tiny closed smile, deliberate hands setting each name tile perfectly straight."
+    },
+    {
+      "owner": null,
+      "beacon": null,
+      "performer": "h",
+      "doing": "Standing full height on the monarch's landing, boot on its first step, palm flat on that landing's rail, a flight above his head and one below",
+      "face": "Measuring stillness — full height, chin lifted, palm flat on the rail, gaze running up the well, weight even."
+    }
+  ],
+  "cast": [
+    "h",
+    "tya"
+  ],
+  "witness": {
+    "human": "tya",
+    "doing": "One pace inside on the side wall at the plate's near edge, an empty name plate in both hands",
+    "face": "Shock — O-mouth, round eyes, whole body twisted toward the crown leaping to the next name plate."
+  },
+  "null_marker": null,
+  "data": "Lines king alice bob; alice carol dave; bob erin make the order king→alice→carol→dave→bob→erin.",
+  "modifiers": [
+    {
+      "name": "reversal",
+      "where": "the row of heir plates waiting on the landing stands turned about, every plate facing back the way it came"
+    }
+  ],
+  "props": [],
+  "turn": "heir first, then their descendants",
+  "oddity": "The crown leaves each newel Badger's trench passes and reappears on the very next name plate, the plates behind it going blank.",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "theatrical",
+    "light": "A single candle sconce at the monarch's landing, its pool crawling after the crown, everything beyond in shadow.",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "Read the succession off the map's insertion order — the order is a pre-order walk of the tree, not the order the lines arrived.",
+  "probe": {
+    "room": "palace stairwell with a six-person named family tree",
+    "who": "a miner badger trenching the eldest heir's flight, a tortoise splitting name tiles",
+    "impossible": "the crown's order traverses each heir's descendants before moving to the next sibling",
+    "means": "parse parent-and-children lines into a name map, then pre-order the tree with a stack, children pushed reversed"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/stairwell-landing/badger/prep-trees-nary-tree-monarchy-succession/variants/room-extended.png",
+      "sha256": "348fe8059b629c8bca4e546ef5e2311c3ccb7701636b99c35fe5f0542a10b5ec",
+      "bytes": 2377158,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/trees/prep-trees-nary-tree-monarchy-succession/extended.d48e5c8b9e6e.webp",
+      "optimizedSha256": "d48e5c8b9e6e9da2442801dbb359b5cddf0c57e4cc9c784efc06b11928c8d222"
+    }
+  ]
+}

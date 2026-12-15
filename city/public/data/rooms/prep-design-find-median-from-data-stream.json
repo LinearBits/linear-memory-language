@@ -1,0 +1,52 @@
+{
+  "id": "prep-design-find-median-from-data-stream",
+  "setting": "workshop-bench",
+  "kit": "open-machine",
+  "settingLine": "A deep, walkable design workshop holds a low and high heap domes with a median window inside one open bench machine.",
+  "anchor": {
+    "owner": null,
+    "beacon": "open-machine",
+    "performer": "link",
+    "action": "Link, goggles up and chains clipped only at his belt, operates two fixed controls inside an open front service hatch while looking at the low heap's top.",
+    "face": "Link watches the low heap top that supplies the final median."
+  },
+  "support": [],
+  "cast": [
+    "link"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "staged input: {   \"nums\": [1, 2, 3, 4, 5] }; output: [1, 1.5, 2, 2.5, 3].",
+  "modifiers": [],
+  "props": [],
+  "turn": "Balanced heaps expose middle value",
+  "oddity": "Crossed internal transfer bars and fixed controls depict the two-stage add: push into low, move its top to high, then move high's top back when high is larger.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "medium",
+    "light": "One task lamp lights the actor and changing miniature state across a deep, walkable workshop.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(log n) add · O(1) median"
+  },
+  "trap": "Sort the whole collection again after every insertion just to read the middle.",
+  "probe": {
+    "room": "the deep design workshop with its low and high heap domes with a median window",
+    "who": "Link, goggles up and chains clipped only at his belt, operates two fixed controls inside an open front service hatch while looking at the low heap's top.",
+    "impossible": "Crossed internal transfer bars and fixed controls depict the two-stage add: push into low, move its top to high, then move high's top back when high is larger.",
+    "means": "push, pop the top across to the other heap, rebalance; the median is the top or the two tops averaged"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-visual-cue",
+      "sourcePath": "art/rooms/problems/workshop-bench/open-machine/prep-design-find-median-from-data-stream/variants/room-grammar-v2-15-review.png",
+      "sha256": "d132685cad8479127b2467146ef837eafac6f50eddcd45785e6c316f3af924fa",
+      "bytes": 2370925,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/design/find-median-from-data-stream/visual-cue.6d1412d5d1ac.webp",
+      "optimizedSha256": "6d1412d5d1acc49f7b44fc82c25daf6c211e7ed692d2cf2efe0e43fe5e228734"
+    }
+  ]
+}

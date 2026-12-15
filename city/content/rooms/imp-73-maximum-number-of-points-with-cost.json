@@ -1,0 +1,67 @@
+{
+  "id": "imp-73-maximum-number-of-points-with-cost",
+  "setting": "tiled-floor",
+  "kit": "big-head",
+  "settingLine": "Orchard shed: a long checkerboard floor of point-tiles, low rafters, fruit trays stacked against plank walls.",
+  "anchor": {
+    "owner": null,
+    "beacon": "big-head",
+    "performer": "bruno",
+    "action": "Bottom-up body — face/head and chest about 50% canonical scale, waist-to-sole lower body exactly three times waist-to-crown upper part and visibly dominant; standing beside the three-by-three board, pointing to the top-right selected 3 chip as a glowing path continues through 5 to 3.",
+    "face": "Calm upward build: brows level, mouth closed, gaze on the next state; weight grounded through one foot at the base or earlier state."
+  },
+  "support": [],
+  "cast": [
+    "bruno",
+    "ben"
+  ],
+  "witness": {
+    "human": "ben",
+    "doing": "beside the board, donut in hand while watching the glowing path",
+    "face": "Interested recognition — brows raised and eyes on the selected path"
+  },
+  "null_marker": null,
+  "data": "Three point rows read [1,2,3], [1,5,1], [3,1,1]. Choosing columns 2 to 1 to 0 gives 3 + 5 + 3 minus two movement costs, or 9 points.",
+  "modifiers": [],
+  "props": [],
+  "turn": "Best from left, best right.",
+  "oddity": "A golden path lights three selected chips 3, 5, 3 while two one-step movement costs fall off the calculation strip, leaving 9.",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "medium",
+    "light": "One warm pool over the last finished row; the rest of the floor dim; slow dust turning in the beam.",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(m·n)"
+  },
+  "trap": "Compare every pair of columns between adjacent rows — quadratic per row instead of two linear sweeps.",
+  "probe": {
+    "room": "the orchard shed's long checkerboard point-floor",
+    "who": "the bottom-up performer with compact upper body over long grounded legs pointing at the selected top-right chip, and a big kid with a donut watching",
+    "impossible": "three selected chips linking down-left while two movement costs fall from their calculation strip",
+    "means": "sweep left-to-right then right-to-left, decaying by one per column, and take the better arrival"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-visual-cue",
+      "sourcePath": "art/rooms/problems/tiled-floor/big-head/imp-73-maximum-number-of-points-with-cost/variants/room-visual-cue-example-fixed.png",
+      "sha256": "56cb3fa8c44c508048e39d3519673dcfa58b96002cecb63836903e6c5c78994e",
+      "bytes": 2091399,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/dynamic-programming/maximum-points-with-cost/visual-cue.4ea06790d5d1.webp",
+      "optimizedSha256": "4ea06790d5d19437fdd72011c50b39eab24fac3b290e976e74061d77f4b62ef5"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-alternate-visual-cue-v2-6",
+      "sourcePath": "art/rooms/problems/tiled-floor/big-head/imp-73-maximum-number-of-points-with-cost/variants/room-visual-cue-v2.6.png",
+      "sha256": "a29f48adbdf785b97d1cea79ce7440c26a1882549ef22cd29b739eb3b2406642",
+      "bytes": 2024623,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/dynamic-programming/maximum-points-with-cost/alternate/visual-cue-v2.6.59e4eef6c9ac.webp",
+      "optimizedSha256": "59e4eef6c9acc2eda571513e1615c5098bf478e8165f79ccd8693b493b8f286d"
+    }
+  ]
+}

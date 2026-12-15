@@ -1,0 +1,1424 @@
+@import '../../rooms/memory-room-tokens.css';
+
+/*
+ * The room console: one instrument per room.
+ *
+ * A dark display (the viewport, the plate inside it) set into theme-following
+ * frosted glass (the dock, the console panel). Neon appears only as thin
+ * strokes on the dark ground — the corner brackets, the under-glow of the
+ * selected face — and every hue that is not the accent belongs to a sign lane.
+ *
+ * Sizing has ONE formula: the plate is (100dvh - reserve) x its aspect ratio,
+ * and the reserve is the app header, the HUD, what sits under the plate in
+ * this tier (--mroom-below-plate) and the page gutters. The container tiers
+ * change only --mroom-below-plate.
+ *
+ * Type sizes resolve through the --mroom-fs-* steps (they carry their own
+ * fallbacks: the --fs-* scale exists only under a [data-density] host).
+ * Motion lives only under `prefers-reduced-motion: no-preference`.
+ */
+
+section.mroom-page__study {
+  container: mroom-console / inline-size;
+  /* A definite row, so the console's max-block-size can resolve against it. */
+  grid-template-rows: minmax(0, 1fr);
+  padding: 0.75rem 1rem 1rem;
+}
+
+.mroom-console,
+.mroom-immersive[data-variant='console'] {
+  --mroom-bracket: color-mix(in oklab, var(--mroom-accent) 72%, var(--mroom-on-plate));
+  --mroom-bracket-stroke: linear-gradient(var(--mroom-bracket) 0 0);
+  --mroom-glow-bar: 0 0 0.625rem color-mix(in srgb, var(--mroom-accent) 55%, transparent);
+}
+
+/* ================================================================ layout */
+
+.mroom-console {
+  /* Measured: viewport padding, the dock's lower half, the plaque, the decode
+     line and the sign ribbon (about 9.5rem on its own). */
+  --mroom-below-plate: 20.75rem;
+  position: relative;
+  /* The decode beam (z-index 2) stacks inside the console, never over the HUD. */
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(28rem, 36cqi, 40rem);
+  grid-template-areas: 'stage panel';
+  column-gap: 1rem;
+  block-size: calc(
+    100dvh - var(--app-header-height, 3.25rem) - var(--mroom-hud-h, 2.75rem) - 1.75rem
+  );
+  min-block-size: 34rem;
+  /* The header token is a fallback here, not the header's measured height:
+     never outgrow the section the page gives the study. */
+  max-block-size: 100%;
+  min-inline-size: 0;
+  color: var(--mroom-ink);
+}
+
+/* Above 1100px the study section clips rather than scrolling the page, so the
+   floor must not outgrow it on a short window: the stage and the faces scroll
+   inside themselves instead. */
+@media (min-width: 1101px) {
+  .mroom-console {
+    min-block-size: min(34rem, 100%);
+  }
+}
+
+/*
+ * The stage scrolls on its own when a short window cannot hold the painting
+ * and everything under it. It is NOT a [data-mroom-scroller]: the arrows must
+ * still walk the house from the plate.
+ */
+.mroom-console__stage {
+  container: mroom-stage / inline-size;
+  grid-area: stage;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    'viewport'
+    'dock'
+    'plaque'
+    'lens'
+    'ribbon';
+  align-content: start;
+  row-gap: 0.5rem;
+  min-inline-size: 0;
+  min-block-size: 0;
+  overflow: hidden auto;
+  /* Room for focus rings at the scroll box's edges. */
+  padding: 0.125rem 0.125rem 0.25rem;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--mroom-ink) 22%, transparent) transparent;
+}
+
+.mroom-console__stage > .mroom-lensbar {
+  grid-area: lens;
+}
+
+.mroom-console__stage > .mroom-sigrib {
+  grid-area: ribbon;
+}
+
+/* ============================================================== viewport */
+
+/* The dark display: the plate's own ground in every theme, with four HUD
+   corner brackets and an inner vignette that never touches the painting. */
+.mroom-console__viewport {
+  grid-area: viewport;
+  display: grid;
+  place-items: center;
+  min-inline-size: 0;
+  /* The bottom edge leaves room for the dock that hangs over it. */
+  padding: 0.875rem 0.875rem 1.875rem;
+  border: 1px solid color-mix(in srgb, var(--mroom-on-plate) 9%, transparent);
+  border-radius: var(--radius-xl, 20px);
+  background:
+    var(--mroom-bracket-stroke) left 0.5rem top 0.5rem / 0.875rem 2px no-repeat,
+    var(--mroom-bracket-stroke) left 0.5rem top 0.5rem / 2px 0.875rem no-repeat,
+    var(--mroom-bracket-stroke) right 0.5rem top 0.5rem / 0.875rem 2px no-repeat,
+    var(--mroom-bracket-stroke) right 0.5rem top 0.5rem / 2px 0.875rem no-repeat,
+    var(--mroom-bracket-stroke) left 0.5rem bottom 0.5rem / 0.875rem 2px no-repeat,
+    var(--mroom-bracket-stroke) left 0.5rem bottom 0.5rem / 2px 0.875rem no-repeat,
+    var(--mroom-bracket-stroke) right 0.5rem bottom 0.5rem / 0.875rem 2px no-repeat,
+    var(--mroom-bracket-stroke) right 0.5rem bottom 0.5rem / 2px 0.875rem no-repeat,
+    var(--mroom-plate-ground);
+  box-shadow:
+    inset 0 0 2.75rem rgb(0 0 0 / 0.6),
+    inset 0 1px 0 color-mix(in srgb, var(--mroom-on-plate) 7%, transparent),
+    var(--elevation-3, 0 16px 40px rgb(0 0 0 / 0.38));
+}
+
+.mroom-console__viewport:has(.mroom-plate--code-cue) {
+  padding-block: 0;
+}
+
+.mroom-console .mroom-plate {
+  --mroom-plate-reserve: calc(
+    var(--app-header-height, 3.25rem) + var(--mroom-hud-h, 2.75rem) +
+      var(--mroom-below-plate, 13rem) + 2.5rem
+  );
+  /* Restated: the shared sheet drops the height fit below 1100px for the
+     dialog's stacked layout, and the console keeps it at every width. */
+  width: min(100%, calc((100dvh - var(--mroom-plate-reserve)) * var(--mroom-plate-ar, 1.78)));
+  min-inline-size: 0;
+}
+
+.mroom-console .mroom-plate__media {
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: var(--mroom-plate-ar, 3 / 2);
+  border-color: color-mix(in srgb, var(--mroom-on-plate) 12%, transparent);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.5);
+}
+
+/* ================================================================== dock */
+
+/*
+ * One floating glass pill: Plate | Decode | Train | ?. On a wide stage it
+ * hangs over the viewport's lower edge; the Train fold opens as a second row
+ * inside it, so it never covers the painting.
+ */
+.mroom-dock {
+  grid-area: dock;
+  justify-self: center;
+  position: relative;
+  z-index: 3;
+  display: grid;
+  justify-items: center;
+  max-inline-size: 100%;
+  margin-block-start: -1.625rem;
+  padding: 0.25rem;
+  border: 1px solid var(--mroom-hud-line);
+  border-radius: var(--radius-pill, 999px);
+  background: var(--mroom-holo);
+  backdrop-filter: blur(var(--mroom-holo-blur)) saturate(1.25);
+  -webkit-backdrop-filter: blur(var(--mroom-holo-blur)) saturate(1.25);
+  box-shadow: var(--elevation-4, 0 24px 56px rgb(0 0 0 / 0.3)), var(--mroom-holo-rim);
+}
+
+.mroom-dock:has(> .mroom-dock__practice:not([hidden])) {
+  border-radius: var(--radius-xl, 20px);
+}
+
+.mroom-dock__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+/* The shared toolbar sits inside the pill without a pill of its own. */
+.mroom-dock .mroom-tools {
+  flex-wrap: nowrap;
+  gap: 0.125rem;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.mroom-dock__decode,
+.mroom-dock__extras {
+  display: flex;
+  align-items: center;
+  gap: 0.125rem;
+}
+
+/* Hairline rules between the groups, so Plate, Decode and Train read as three. */
+.mroom-dock__decode,
+.mroom-dock__train {
+  position: relative;
+  margin-inline-start: 0.375rem;
+}
+
+.mroom-dock__decode::before,
+.mroom-dock__train::before {
+  content: '';
+  position: absolute;
+  inset-block: 0.5rem;
+  inset-inline-start: -0.3125rem;
+  inline-size: 1px;
+  background: var(--mroom-hud-line);
+}
+
+.mroom-dock .mroom-tools__button,
+.mroom-dock__face,
+.mroom-dock__train,
+.mroom-dock__help,
+.mroom-dock__extra {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-block-size: 2.375rem;
+  padding: 0 0.75rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill, 999px);
+  background: transparent;
+  color: var(--mroom-ink-2);
+  font: inherit;
+  font-size: var(--mroom-fs-meta, 0.75rem);
+  font-weight: 620;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.mroom-dock
+  :is(
+    .mroom-tools__button,
+    .mroom-dock__face,
+    .mroom-dock__train,
+    .mroom-dock__help,
+    .mroom-dock__extra
+  )
+  svg {
+  flex: none;
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+.mroom-dock kbd {
+  min-inline-size: 1.125rem;
+  margin: 0;
+  padding: 0 0.25rem;
+  border: 1px solid var(--mroom-edge-strong);
+  border-radius: 0.3rem;
+  color: var(--mroom-ink-3);
+  font-family: var(--mroom-mono);
+  font-size: var(--mroom-fs-micro, 0.625rem);
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.mroom-dock
+  :is(
+    .mroom-tools__button,
+    .mroom-dock__face,
+    .mroom-dock__train,
+    .mroom-dock__help,
+    .mroom-dock__extra
+  ):hover:not(:disabled, [aria-disabled='true']) {
+  background: var(--mroom-accent-soft);
+  color: var(--mroom-ink);
+}
+
+.mroom-dock
+  :is(
+    .mroom-tools__button,
+    .mroom-dock__face,
+    .mroom-dock__train,
+    .mroom-dock__help,
+    .mroom-dock__extra
+  ):focus-visible {
+  outline: 2px solid var(--focus, var(--mroom-accent));
+  outline-offset: 1px;
+}
+
+/* A mode that is on: lit, with the accent under-glow bar beneath its label. */
+.mroom-dock :is(.mroom-tools__button, .mroom-dock__face)[aria-pressed='true'] {
+  border-color: color-mix(in srgb, var(--mroom-accent) 38%, transparent);
+  background: var(--mroom-accent-soft);
+  color: var(--mroom-ink);
+}
+
+.mroom-dock :is(.mroom-tools__button, .mroom-dock__face)[aria-pressed='true']::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0.875rem;
+  inset-block-end: 0.1875rem;
+  block-size: 2px;
+  border-radius: 2px;
+  background: var(--mroom-accent);
+  box-shadow: var(--mroom-glow-bar);
+}
+
+.mroom-dock :is(.mroom-tools__button, .mroom-dock__face)[aria-pressed='true'] kbd {
+  border-color: color-mix(in srgb, var(--mroom-accent) 45%, transparent);
+  color: var(--mroom-accent-ink);
+}
+
+.mroom-dock :is(.mroom-tools__button, .mroom-dock__extra):disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.mroom-dock__train[aria-expanded='true'] {
+  color: var(--mroom-ink);
+}
+
+.mroom-dock__train[aria-disabled='true'] {
+  cursor: default;
+}
+
+/* A walk in progress names itself in the toggle, in figures that do not jitter. */
+.mroom-dock__train[data-running='true'] span {
+  font-variant-numeric: tabular-nums;
+  color: var(--mroom-accent-ink);
+}
+
+.mroom-dock__chevron {
+  opacity: 0.7;
+}
+
+.mroom-dock__train[aria-expanded='true'] .mroom-dock__chevron {
+  rotate: 180deg;
+}
+
+.mroom-dock__help {
+  padding-inline: 0.625rem;
+  color: var(--mroom-ink-3);
+}
+
+/* The Train fold: a second row inside the pill. */
+.mroom-dock__practice {
+  justify-self: stretch;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem 0.75rem;
+  margin-block-start: 0.125rem;
+  padding: 0.3125rem 0.25rem 0.0625rem;
+  border-block-start: 1px solid var(--mroom-hud-line);
+}
+
+.mroom-dock__practice[hidden] {
+  display: none;
+}
+
+.mroom-dock__extras {
+  position: relative;
+  padding-inline-start: 0.75rem;
+}
+
+.mroom-dock__extras::before {
+  content: '';
+  position: absolute;
+  inset-block: 0.5rem;
+  inset-inline-start: 0;
+  inline-size: 1px;
+  background: var(--mroom-hud-line);
+}
+
+.mroom-dock__extra {
+  color: var(--mroom-accent-ink);
+}
+
+/* ================================================================ plaque */
+
+/*
+ * The turn and the room's tools share one row while both fit; once the turn
+ * would have less than 16rem it takes the row and the tools wrap under it.
+ * Without the wrap a narrow plaque (a phone, or beside the decode line while
+ * the Train fold is open) gave the tools their whole width and the turn none.
+ */
+.mroom-console__plaque {
+  container: mroom-plaque / inline-size;
+  grid-area: plaque;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+  min-inline-size: 0;
+  padding-inline: 0.375rem 0.125rem;
+}
+
+.mroom-console__plaque .mroom-page__caption--plaque {
+  flex: 1 1 16rem;
+  min-inline-size: 0;
+  padding: 0;
+}
+
+/* Shown only where the HUD has no room for the title (see the stage query). */
+.mroom-console__plaque-title {
+  display: none;
+  margin: 0 0 0.125rem;
+  overflow: hidden;
+  color: var(--mroom-ink);
+  font-size: var(--mroom-fs-title, 1rem);
+  font-weight: 680;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@container mroom-stage (max-width: 34rem) {
+  .mroom-console__plaque-title {
+    display: block;
+  }
+}
+
+/* The turn: the room's thesis, so the one accent-marked line under the plate. */
+.mroom-console__plaque .mroom-page__turn {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  color: var(--mroom-ink);
+  /* The turn is the room's one sentence: set like a caption under a
+     painting, the same face the room dialog gives it. */
+  font-family: var(--font-serif, 'Iowan Old Style', 'Palatino Linotype', Georgia, serif);
+  font-size: var(--mroom-fs-lead, 0.875rem);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.4;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.mroom-console__plaque .mroom-page__turn::before {
+  content: 'Turn';
+  content: 'Turn' / '';
+  margin-inline-end: 0.5rem;
+  padding: 0.0625rem 0.375rem;
+  border: 1px solid color-mix(in srgb, var(--mroom-lane-turn) 45%, transparent);
+  border-radius: var(--radius-pill, 999px);
+  background: var(--mroom-lane-turn-soft);
+  color: var(--mroom-lane-turn-ink);
+  font-family: var(--mroom-mono);
+  font-size: var(--mroom-fs-micro, 0.625rem);
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  vertical-align: 0.1em;
+}
+
+/* The turn is the room's own answer: covered with the plate while recalling. */
+.mroom-console[data-mode='recall'] .mroom-console__plaque .mroom-page__turn {
+  visibility: hidden;
+}
+
+.mroom-console__tools {
+  display: flex;
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  max-inline-size: 100%;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.mroom-console__reactions {
+  flex: 0 1 auto;
+}
+
+/* A narrow plaque keeps its tools on one row: the reactions drop their words
+   and keep icon and count (each chip's name and tip still say it all). */
+@container mroom-plaque (max-width: 24.5rem) {
+  .mroom-console__reactions .content-reaction-bar__word {
+    display: none;
+  }
+}
+
+.mroom-console__tools .mroom-launches {
+  gap: 0.25rem;
+}
+
+.mroom-console__tools
+  .mroom-launches
+  :is(.two-sum-steps__anim-btn, .mroom-launches__anim, .open-dojo-button--icon) {
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  border: 1px solid var(--mroom-hud-line);
+  border-radius: var(--radius-sm, 10px);
+  background: var(--mroom-holo);
+}
+
+.mroom-console__tools
+  .mroom-launches
+  :is(.two-sum-steps__anim-btn, .mroom-launches__anim, .open-dojo-button--icon)
+  svg {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+/* ========================================================== console panel */
+
+.mroom-console__panel {
+  grid-area: panel;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 0.5rem;
+  min-inline-size: 0;
+  min-block-size: 0;
+  padding: 0.5rem;
+  border: 1px solid var(--mroom-hud-line);
+  border-radius: var(--radius-xl, 20px);
+  background: var(--mroom-holo);
+  backdrop-filter: blur(var(--mroom-holo-blur)) saturate(1.15);
+  -webkit-backdrop-filter: blur(var(--mroom-holo-blur)) saturate(1.15);
+  box-shadow: var(--elevation-2, 0 10px 28px rgb(0 0 0 / 0.22)), var(--mroom-holo-rim);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .mroom-console__panel,
+  .mroom-dock {
+    background: var(--surface-elevated, var(--mroom-surface));
+  }
+}
+
+/* The face switch: a segmented control whose selected face glows from below. */
+.mroom-console__tabs {
+  display: flex;
+  align-items: stretch;
+  gap: 0.125rem;
+  min-inline-size: 0;
+  padding: 0.1875rem;
+  border-radius: var(--radius-lg, 16px);
+  background: color-mix(in srgb, var(--mroom-ink) 5%, transparent);
+  box-shadow: inset 0 0 0 1px var(--mroom-edge);
+}
+
+.mroom-console__tab {
+  position: relative;
+  display: inline-flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-inline-size: 0;
+  min-block-size: 2.25rem;
+  padding: 0 0.625rem;
+  border: 0;
+  border-radius: var(--radius-md, 12px);
+  background: transparent;
+  color: var(--mroom-ink-2);
+  font: inherit;
+  font-size: var(--mroom-fs-body, 0.8125rem);
+  font-weight: 620;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.mroom-console__tab svg {
+  flex: none;
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+.mroom-console__tab span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mroom-console__tab kbd {
+  /* Five faces leave no room for key hints beside the labels; the key is in
+     the tab's title and the ? sheet. */
+  display: none;
+  padding: 0 0.25rem;
+  border: 1px solid var(--mroom-edge-strong);
+  border-radius: 0.3rem;
+  color: var(--mroom-ink-3);
+  font-family: var(--mroom-mono);
+  font-size: var(--mroom-fs-micro, 0.625rem);
+  line-height: 1.5;
+}
+
+.mroom-console__tab:hover {
+  color: var(--mroom-ink);
+}
+
+.mroom-console__tab:focus-visible {
+  outline: 2px solid var(--focus, var(--mroom-accent));
+  outline-offset: -2px;
+}
+
+.mroom-console__tab[aria-selected='true'] {
+  background: var(--mroom-surface);
+  color: var(--mroom-ink);
+  box-shadow:
+    var(--elevation-1, 0 1px 3px rgb(0 0 0 / 0.2)),
+    inset 0 0 0 1px var(--mroom-hud-line);
+}
+
+.mroom-console__tab[aria-selected='true'] svg {
+  color: var(--mroom-accent-ink);
+}
+
+.mroom-console__tab[aria-selected='true']::after {
+  content: '';
+  position: absolute;
+  inset-inline: 22%;
+  inset-block-end: 0.1875rem;
+  block-size: 2px;
+  border-radius: 2px;
+  background: var(--mroom-accent);
+  box-shadow: var(--mroom-glow-bar);
+}
+
+/* The Dossier is where the rail's prompts live, not a fourth main feature:
+   set apart by a rule and quieter until chosen. */
+.mroom-console__tab[data-face='dossier'] {
+  flex: 0 1 auto;
+  margin-inline-start: 0.5rem;
+  color: var(--mroom-ink-3);
+}
+
+.mroom-console__tab[data-face='dossier']::before {
+  content: '';
+  position: absolute;
+  inset-block: 0.5rem;
+  inset-inline-start: -0.3125rem;
+  inline-size: 1px;
+  background: var(--mroom-edge-strong);
+}
+
+/* All four faces stacked in one cell; only the selected one is visible. */
+.mroom-console__faces {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  min-inline-size: 0;
+  min-block-size: 0;
+}
+
+.mroom-console__face {
+  grid-area: 1 / 1;
+  min-inline-size: 0;
+  min-block-size: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: var(--radius-lg, 16px);
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--mroom-ink) 24%, transparent) transparent;
+}
+
+.mroom-console__face[data-active='false'] {
+  visibility: hidden;
+  opacity: 0;
+}
+
+/* Code and the Dossier scroll inside themselves (the solution pane's source,
+   the rail's panel); their cells only clip, so a reveal never scrolls them. */
+.mroom-console__face:is([data-face='code'], [data-face='dossier']) {
+  display: grid;
+  overflow: clip;
+}
+
+.mroom-console__face:focus-visible {
+  outline: 2px solid var(--focus, var(--mroom-accent));
+  outline-offset: -2px;
+}
+
+/* The rail inside the glass panel is a flat sheet, not a second card, and
+   fills its face: the shared rail's page-scroll height cap does not apply. */
+/* Depth reads top-down inside its face; the face cell is what scrolls. */
+.mroom-console__depth {
+  padding: 0.75rem;
+}
+
+.mroom-console__dossier {
+  block-size: 100%;
+  max-block-size: none;
+  border-color: var(--mroom-edge);
+  border-radius: var(--radius-lg, 16px);
+  background: color-mix(in srgb, var(--mroom-surface) 40%, transparent);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+}
+
+.mroom-console__dossier .mroom-rail__tabs {
+  flex-direction: row;
+  border-bottom-color: var(--mroom-hud-line);
+  background: transparent;
+}
+
+.mroom-console__dossier .mroom-rail__tabs [role='tab'][aria-selected='true'] {
+  border-color: color-mix(in srgb, var(--mroom-accent) 40%, transparent);
+  background: var(--mroom-accent-soft);
+  color: var(--mroom-ink);
+}
+
+/* ============================================================= the help */
+
+/* The cheat sheet is portaled; these rows exist only when the page slots them. */
+.mroom-help .mroom-help__extras-title {
+  margin: 0;
+  padding: 0.625rem 0.9rem 0;
+  border-top: 1px solid var(--mroom-edge);
+  color: var(--mroom-ink-3);
+  font-size: var(--mroom-fs-micro, 0.625rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.mroom-help dl.mroom-help__extras {
+  padding-top: 0.4rem;
+}
+
+/* "/ or G" is one key cap, not two lines. */
+.mroom-help dl.mroom-help__extras kbd {
+  padding-inline: 0.3rem;
+  white-space: nowrap;
+}
+
+.mroom-help .mroom-help__footer {
+  padding: 0.625rem 0.9rem 0.8rem;
+  border-top: 1px solid var(--mroom-edge);
+}
+
+.mroom-letterkeys {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.mroom-letterkeys__label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: 2.25rem;
+  color: var(--mroom-ink);
+  font-size: var(--mroom-fs-body, 0.8125rem);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mroom-letterkeys__input {
+  flex: none;
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  margin: 0;
+  accent-color: var(--mroom-accent);
+}
+
+.mroom-letterkeys__hint {
+  margin: 0;
+  padding-inline-start: 1.625rem;
+  color: var(--mroom-ink-3);
+  font-size: var(--mroom-fs-meta, 0.75rem);
+  line-height: 1.4;
+}
+
+/* ============================================ the full plate, console variant */
+
+.mroom-immersive[data-variant='console'] {
+  /* The band under the strip where the decode card docks: always kept, so the
+     card never lands on the painting and the plate never jumps for it. */
+  --mroom-holo-band: 6.5rem;
+}
+
+.mroom-immersive[data-variant='console'] .mroom-immersive__strip {
+  background:
+    linear-gradient(
+        90deg,
+        transparent,
+        color-mix(in srgb, var(--mroom-accent) 55%, transparent) 50%,
+        transparent
+      )
+      bottom / 100% 1px no-repeat,
+    rgb(255 255 255 / 0.03);
+}
+
+.mroom-immersive[data-variant='console'] .mroom-immersive__body {
+  position: relative;
+}
+
+.mroom-immersive[data-variant='console'] .mroom-immersive__stage {
+  padding-block-end: calc(var(--mroom-holo-band) + 0.75rem);
+}
+
+.mroom-immersive[data-variant='console'] .mroom-immersive__plate {
+  --mroom-plate-reserve: calc(10rem + var(--mroom-holo-band));
+  position: relative;
+}
+
+/* HUD brackets just outside the painting's corners. */
+.mroom-immersive[data-variant='console'] .mroom-immersive__plate::before {
+  content: '';
+  position: absolute;
+  inset: -0.5rem;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    var(--mroom-bracket-stroke) left top / 1rem 2px no-repeat,
+    var(--mroom-bracket-stroke) left top / 2px 1rem no-repeat,
+    var(--mroom-bracket-stroke) right top / 1rem 2px no-repeat,
+    var(--mroom-bracket-stroke) right top / 2px 1rem no-repeat,
+    var(--mroom-bracket-stroke) left bottom / 1rem 2px no-repeat,
+    var(--mroom-bracket-stroke) left bottom / 2px 1rem no-repeat,
+    var(--mroom-bracket-stroke) right bottom / 1rem 2px no-repeat,
+    var(--mroom-bracket-stroke) right bottom / 2px 1rem no-repeat;
+}
+
+/* The slot covers the body without taking a grid cell: the beam measures
+   against the body, the card docks in the band. */
+.mroom-immersive[data-variant='console'] .mroom-immersive__slot {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.mroom-holo {
+  position: absolute;
+  inset: 0;
+}
+
+.mroom-holo > .mroom-lens {
+  position: absolute;
+  inset-block-end: 0.75rem;
+  inset-inline-start: clamp(0.6rem, 1.5vw, 1.4rem);
+  inline-size: min(22rem, calc(100% - 1.5rem));
+  max-block-size: var(--mroom-holo-band);
+  overflow: hidden;
+  pointer-events: auto;
+}
+
+/*
+ * A sentence longer than the plate is wide scrolls; its hidden end fades out
+ * at whichever edge it is hidden past, so the strip reads as one that goes
+ * on. The fade follows the scroll; with nothing to scroll the timeline is
+ * inactive and both edges stay sharp. Under reduced motion the thin
+ * scrollbar alone says it. The rule itself lives in the motion section.
+ */
+@property --mroom-strip-fade-start {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --mroom-strip-fade-end {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@keyframes mroom-strip-fade {
+  from {
+    --mroom-strip-fade-start: 0px;
+    --mroom-strip-fade-end: 2.5rem;
+  }
+
+  to {
+    --mroom-strip-fade-start: 2.5rem;
+    --mroom-strip-fade-end: 0px;
+  }
+}
+
+/* Sentence-strip chips lead with their sign. The shared strip styles every
+   span in a chip as the number badge; the lead and its picture are not one. */
+.mroom-immersive[data-variant='console'] .mroom-strip__chips button .mroom-strip__lead {
+  display: inline-grid;
+  flex: none;
+  inline-size: auto;
+  block-size: auto;
+  margin-inline: -0.3rem 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.mroom-immersive[data-variant='console'] .mroom-strip__chips button .mroom-strip__lead .mroom-sign {
+  inline-size: 1.625rem;
+  max-inline-size: none;
+  block-size: 1.25rem;
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--mroom-sig, var(--mroom-accent)) 40%, transparent);
+}
+
+.mroom-immersive[data-variant='console']
+  .mroom-strip__chips
+  button
+  .mroom-strip__lead
+  .mroom-sign--drawn {
+  background:
+    radial-gradient(
+      circle at 50% 120%,
+      color-mix(in srgb, var(--mroom-sig, var(--mroom-accent)) 32%, transparent),
+      transparent 70%
+    ),
+    var(--mroom-plate-ground);
+  color: var(--mroom-sig, var(--mroom-on-plate));
+}
+
+.mroom-immersive[data-variant='console']
+  .mroom-strip__chips
+  button
+  .mroom-strip__lead
+  .mroom-sign--drawn[data-swatch='true'] {
+  background: radial-gradient(
+    circle at 50% 42%,
+    var(--mroom-swatch-inner) 0%,
+    var(--mroom-swatch-outer) 78%
+  );
+}
+
+.mroom-immersive[data-variant='console']
+  .mroom-strip__chips
+  button
+  .mroom-strip__lead
+  .mroom-sign__glyph {
+  display: inline;
+  inline-size: auto;
+  block-size: auto;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: inherit;
+  font-size: var(--mroom-fs-micro, 0.625rem);
+}
+
+/* Wide layers: the plate on the left, the already-open code drawer as the
+   right column with its lane gutter, the beam crossing between them. */
+@media (min-width: 1100px) {
+  .mroom-immersive[data-variant='console'][data-code-open='true'] .mroom-immersive__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(24rem, 1fr);
+  }
+
+  .mroom-immersive[data-variant='console'][data-code-open='true'] .mroom-immersive__stage {
+    grid-column: 1;
+    grid-row: 1;
+    padding-right: clamp(0.6rem, 1.5vw, 1.4rem);
+  }
+
+  .mroom-immersive[data-variant='console'][data-code-open='true'] .mroom-immersive__plate {
+    width: min(100%, calc((100dvh - var(--mroom-plate-reserve)) * var(--mroom-plate-ar, 1.78)));
+  }
+
+  .mroom-immersive[data-variant='console'] .mroom-immersive__drawer {
+    position: relative;
+    inset: auto;
+    grid-column: 2;
+    grid-row: 1;
+    grid-template-rows: minmax(0, 1fr) auto;
+    align-content: stretch;
+    inline-size: auto;
+    min-block-size: 0;
+    margin: 0.8rem 0.8rem 0.8rem 0;
+  }
+
+  .mroom-immersive[data-variant='console'] .mroom-immersive__drawer .mroom-code-pane {
+    max-block-size: none;
+  }
+}
+
+/* Narrow layers: the drawer still overlays, and the card keeps clear of it. */
+@media (max-width: 1099.98px) {
+  .mroom-immersive[data-variant='console'][data-code-open='true'] .mroom-holo > .mroom-lens {
+    inline-size: min(22rem, calc(100% - var(--mroom-drawer-w, 30rem) - 3rem));
+  }
+}
+
+/* Phones: the code sheet owns the lower half; the card gives way to it. */
+@media (max-width: 720px) {
+  .mroom-immersive[data-variant='console'][data-code-open='true'] {
+    --mroom-holo-band: 0rem;
+  }
+
+  .mroom-immersive[data-variant='console'][data-code-open='true'] .mroom-holo > .mroom-lens {
+    display: none;
+  }
+
+  .mroom-holo > .mroom-lens {
+    inset-inline: 0.5rem;
+    inline-size: auto;
+  }
+}
+
+/* ============================================================ tiers */
+
+/* Mid: small laptops, iPad landscape. A narrower panel, tighter dock labels. */
+@container mroom-console (max-width: 68rem) {
+  .mroom-console {
+    --mroom-below-plate: 19rem;
+    grid-template-columns: minmax(0, 1fr) clamp(22rem, 34cqi, 26rem);
+  }
+
+  .mroom-console__tab {
+    padding-inline: 0.375rem;
+  }
+
+  .mroom-console__tab kbd {
+    display: none;
+  }
+}
+
+/* A stage narrower than the dock's full labels keeps them, smaller; narrower
+   still, the key hints go (every button's title and the cheat sheet keep them). */
+@container mroom-stage (max-width: 52rem) {
+  .mroom-dock .mroom-tools__button,
+  .mroom-dock__face,
+  .mroom-dock__train,
+  .mroom-dock__extra {
+    gap: 0.3125rem;
+    padding-inline: 0.5rem;
+    font-size: var(--mroom-fs-micro, 0.625rem);
+  }
+}
+
+@container mroom-stage (max-width: 42rem) {
+  .mroom-dock :is(.mroom-tools__button, .mroom-dock__face, .mroom-dock__extra) kbd {
+    display: none;
+  }
+}
+
+/* Stacked: iPad portrait. The page scrolls; the plate leads, the dock sits in
+   flow under it, and the panel follows at a height of its own. */
+@container mroom-console (max-width: 56rem) {
+  .mroom-console {
+    /* The plate takes at most 58% of the viewport height. */
+    --mroom-below-plate: calc(
+      42dvh - var(--app-header-height, 3.25rem) - var(--mroom-hud-h, 2.75rem) - 2.5rem
+    );
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'stage'
+      'panel';
+    row-gap: 1rem;
+    block-size: auto;
+    min-block-size: 0;
+  }
+
+  .mroom-console__stage {
+    overflow: visible;
+  }
+
+  .mroom-console__viewport {
+    padding-block-end: 0.875rem;
+  }
+
+  .mroom-dock {
+    margin-block-start: 0;
+  }
+
+  .mroom-console__panel {
+    block-size: min(80dvh, 46rem);
+  }
+
+  .mroom-console__tabs {
+    position: sticky;
+    inset-block-start: 0.5rem;
+    z-index: 3;
+    background: var(--mroom-holo);
+    backdrop-filter: blur(var(--mroom-holo-blur));
+    -webkit-backdrop-filter: blur(var(--mroom-holo-blur));
+  }
+}
+
+/* A pinned sidebar can stack the console above 1100px too, where the section
+   still clips: the console scrolls itself there, and the stage keeps its own
+   height instead of being squeezed under the panel. */
+@media (min-width: 1101px) {
+  @container mroom-console (max-width: 56rem) {
+    .mroom-console {
+      overflow: hidden auto;
+    }
+
+    .mroom-console__stage {
+      min-block-size: auto;
+    }
+  }
+}
+
+/* Phone: 16px gutters, the dock wraps into rows of 44px targets with the
+   label under each icon, and no keyboard hints where there is no keyboard. */
+@container mroom-console (max-width: 40rem) {
+  .mroom-console__viewport {
+    padding: 0.5rem;
+    border-radius: var(--radius-lg, 16px);
+    background:
+      var(--mroom-bracket-stroke) left 0.3rem top 0.3rem / 0.625rem 2px no-repeat,
+      var(--mroom-bracket-stroke) left 0.3rem top 0.3rem / 2px 0.625rem no-repeat,
+      var(--mroom-bracket-stroke) right 0.3rem top 0.3rem / 0.625rem 2px no-repeat,
+      var(--mroom-bracket-stroke) right 0.3rem top 0.3rem / 2px 0.625rem no-repeat,
+      var(--mroom-bracket-stroke) left 0.3rem bottom 0.3rem / 0.625rem 2px no-repeat,
+      var(--mroom-bracket-stroke) left 0.3rem bottom 0.3rem / 2px 0.625rem no-repeat,
+      var(--mroom-bracket-stroke) right 0.3rem bottom 0.3rem / 0.625rem 2px no-repeat,
+      var(--mroom-bracket-stroke) right 0.3rem bottom 0.3rem / 2px 0.625rem no-repeat,
+      var(--mroom-plate-ground);
+  }
+
+  .mroom-dock {
+    justify-self: stretch;
+    border-radius: var(--radius-xl, 20px);
+  }
+
+  /* Two balanced rows: Plate | Decode, then Train | ? meeting at the middle. */
+  .mroom-dock__row {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: center;
+    gap: 0.125rem 0.25rem;
+  }
+
+  .mroom-dock__train {
+    justify-self: end;
+  }
+
+  .mroom-dock__help {
+    justify-self: start;
+  }
+
+  .mroom-dock .mroom-tools,
+  .mroom-dock__decode,
+  .mroom-dock__extras {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .mroom-dock__decode,
+  .mroom-dock__train {
+    margin-inline-start: 0;
+  }
+
+  .mroom-dock__decode::before,
+  .mroom-dock__train::before,
+  .mroom-dock__extras::before {
+    display: none;
+  }
+
+  .mroom-dock__extras {
+    padding-inline-start: 0;
+  }
+
+  .mroom-dock .mroom-tools__button,
+  .mroom-dock__face,
+  .mroom-dock__train,
+  .mroom-dock__help,
+  .mroom-dock__extra {
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.125rem;
+    min-inline-size: 2.75rem;
+    min-block-size: 2.75rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: var(--radius-md, 12px);
+    font-size: var(--mroom-fs-micro, 0.625rem);
+  }
+
+  .mroom-dock kbd,
+  .mroom-dock__chevron,
+  .mroom-console__tab kbd {
+    display: none;
+  }
+
+  .mroom-dock :is(.mroom-tools__button, .mroom-dock__face)[aria-pressed='true']::after {
+    inset-inline: 0.75rem;
+    inset-block-end: 0.125rem;
+  }
+
+  .mroom-console__plaque {
+    align-items: flex-start;
+  }
+
+  .mroom-console__tabs {
+    padding: 0.125rem;
+  }
+
+  .mroom-console__tab {
+    min-block-size: 2.75rem;
+    padding-inline: 0.25rem;
+    font-size: var(--mroom-fs-meta, 0.75rem);
+  }
+
+  .mroom-console__tab[data-face='dossier'] {
+    flex: 1 1 0;
+    margin-inline-start: 0.375rem;
+  }
+}
+
+/* Fingers need 44px wherever the dock and the tabs sit, a tablet included. */
+@media (pointer: coarse) {
+  .mroom-dock .mroom-tools__button,
+  .mroom-dock__face,
+  .mroom-dock__train,
+  .mroom-dock__help,
+  .mroom-dock__extra,
+  .mroom-console__tab {
+    min-block-size: 2.75rem;
+  }
+}
+
+/*
+ * On a wide console the decode line sits beside the plaque: one row under the
+ * dock instead of two, so the painting keeps the height and the ribbon stays
+ * in view — with or without the Train fold's extra row. Narrower stages have
+ * no room for the pair on one line, so there the plate gives the row back.
+ */
+@container mroom-console (min-width: 68rem) {
+  .mroom-console__stage {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    grid-template-areas:
+      'viewport viewport'
+      'dock dock'
+      'plaque lens'
+      'ribbon ribbon';
+    column-gap: 0.5rem;
+  }
+}
+
+/*
+ * Side by side (not stacked) the console has a height of its own, and so does
+ * the stage. There the painting takes whatever the dock, plaque, decode line
+ * and ribbon leave — measured by the grid, not estimated from the window — so
+ * nothing under it is pushed below the fold whatever the app chrome above the
+ * page measures. The viewport is a size container; the plate fills it at the
+ * painting's own ratio, less the cast row under the picture. Stacked, the
+ * stage is as tall as its content, so the reserve formula above still sizes it.
+ */
+@container mroom-console (min-width: 56rem) {
+  .mroom-console__stage {
+    grid-template-rows: minmax(12rem, 1fr);
+  }
+
+  .mroom-console__viewport {
+    container-type: size;
+    min-block-size: 0;
+  }
+
+  .mroom-console .mroom-plate {
+    width: min(100%, calc(100cqb * var(--mroom-plate-ar, 1.78)));
+  }
+}
+
+@container mroom-console (min-width: 56rem) and (max-width: 68rem) {
+  .mroom-console:has(.mroom-dock__practice:not([hidden])) {
+    --mroom-below-plate: 22rem;
+  }
+}
+
+/* Short windows: the ribbon keeps its pictures and numbers (each tile still
+   names itself to assistive tech), and on a wide stage the decode line always
+   sits beside the plaque, buying the painting its height back. */
+@media (max-height: 800px) {
+  @container mroom-console (min-width: 56rem) {
+    .mroom-console {
+      --mroom-below-plate: 17.25rem;
+    }
+
+    .mroom-console:has(.mroom-dock__practice:not([hidden])) {
+      --mroom-below-plate: 20.625rem;
+    }
+
+    .mroom-console__viewport {
+      padding-block-start: 0.625rem;
+    }
+
+    .mroom-console .mroom-sigrib__name {
+      display: none;
+    }
+  }
+
+  @container mroom-console (min-width: 68rem) {
+    .mroom-console {
+      --mroom-below-plate: 16.125rem;
+    }
+
+    .mroom-console:has(.mroom-dock__practice:not([hidden])) {
+      --mroom-below-plate: 19.125rem;
+    }
+
+    .mroom-console__stage {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      grid-template-areas:
+        'viewport viewport'
+        'dock dock'
+        'plaque lens'
+        'ribbon ribbon';
+      column-gap: 0.5rem;
+    }
+  }
+}
+
+/* =============================================================== motion */
+
+@media (prefers-reduced-motion: no-preference) {
+  .mroom-dock .mroom-tools__button,
+  .mroom-dock__face,
+  .mroom-dock__train,
+  .mroom-dock__help,
+  .mroom-dock__extra,
+  .mroom-console__tab {
+    transition:
+      background-color var(--mroom-dur-fast, 120ms) var(--mroom-ease),
+      border-color var(--mroom-dur-fast, 120ms) var(--mroom-ease),
+      color var(--mroom-dur-fast, 120ms) var(--mroom-ease),
+      box-shadow var(--mroom-dur-fast, 120ms) var(--mroom-ease);
+  }
+
+  .mroom-dock__chevron {
+    transition: rotate var(--mroom-dur, 220ms) var(--mroom-ease);
+  }
+
+  .mroom-dock :is(.mroom-tools__button, .mroom-dock__face)[aria-pressed='true']::after,
+  .mroom-console__tab[aria-selected='true']::after {
+    animation: mroom-console-glow-in var(--mroom-dur, 220ms) var(--mroom-ease);
+  }
+
+  /* The full plate's strip fades its hidden end (see the strip's tokens). */
+  @supports (animation-timeline: scroll()) {
+    .mroom-immersive[data-variant='console'] .mroom-strip__chips {
+      mask-image: linear-gradient(
+        90deg,
+        transparent,
+        rgb(0 0 0) var(--mroom-strip-fade-start),
+        rgb(0 0 0) calc(100% - var(--mroom-strip-fade-end)),
+        transparent
+      );
+      animation: mroom-strip-fade linear both;
+      animation-timeline: scroll(self inline);
+    }
+  }
+
+  /* Face cross-fade: the leaving face stays painted (inert already) until the
+     new one has faded in over it. */
+  .mroom-console__face {
+    transition:
+      opacity 160ms var(--mroom-ease),
+      visibility 0s linear 0s;
+  }
+
+  .mroom-console__face[data-active='false'] {
+    transition:
+      opacity 160ms var(--mroom-ease),
+      visibility 0s linear 160ms;
+  }
+}
+
+@keyframes mroom-console-glow-in {
+  from {
+    opacity: 0;
+    scale: 0.4 1;
+  }
+}
+
+/* ======================================================== forced colours */
+
+@media (forced-colors: active) {
+  .mroom-console__viewport {
+    border: 1px solid CanvasText;
+    background: Canvas;
+    box-shadow: none;
+  }
+
+  .mroom-dock,
+  .mroom-console__panel,
+  .mroom-console__tabs {
+    border: 1px solid CanvasText;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: none;
+  }
+
+  .mroom-dock :is(.mroom-tools__button, .mroom-dock__face)[aria-pressed='true'],
+  .mroom-console__tab[aria-selected='true'] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  .mroom-dock :is(.mroom-tools__button, .mroom-dock__face)[aria-pressed='true']::after,
+  .mroom-console__tab[aria-selected='true']::after {
+    background: Highlight;
+    box-shadow: none;
+  }
+
+  .mroom-dock__decode::before,
+  .mroom-dock__train::before,
+  .mroom-dock__extras::before,
+  .mroom-console__tab[data-face='dossier']::before {
+    background: CanvasText;
+  }
+
+  .mroom-console__plaque .mroom-page__turn::before {
+    border-color: CanvasText;
+  }
+
+  .mroom-immersive[data-variant='console'] .mroom-immersive__plate::before {
+    display: none;
+  }
+}
+
+/* The two-pointer family card, when the Depth face hosts it above the ladder. */
+.mroom-console__face[data-face='depth'] > .mroom-plate__family,
+.mroom-console__face[data-face='depth'] > .mroom-structure-reference {
+  margin-bottom: 0.75rem;
+}

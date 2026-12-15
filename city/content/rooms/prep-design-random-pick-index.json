@@ -1,0 +1,52 @@
+{
+  "id": "prep-design-random-pick-index",
+  "setting": "workshop-bench",
+  "kit": "open-machine",
+  "settingLine": "A deep, walkable design workshop holds a five-slot match track and one reservoir chair inside one open bench machine.",
+  "anchor": {
+    "owner": null,
+    "beacon": "open-machine",
+    "performer": "prof-quest",
+    "action": "Prof. Quest, clean-shaven with white hair, forehead goggles, khaki jacket, boots, and giant backpack, operates fixed scan controls inside the open machine while studying the held index.",
+    "face": "Prof. Quest studies the one index held by the reservoir."
+  },
+  "support": [],
+  "cast": [
+    "prof-quest"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "staged input: [1,2,3,3,3] target 3; output: index 3.",
+  "modifiers": [],
+  "props": [],
+  "turn": "Reservoir keeps one uniformly replaced index",
+  "oddity": "One reservoir chair holds only index 3; the output niche also reads 3. A sequence of one-, two-, and three-sided die faces suggests the k-th match replaces the held index with probability 1/k.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "medium",
+    "light": "One task lamp lights the actor and changing miniature state across a deep, walkable workshop.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n) per pick"
+  },
+  "trap": "Collect every matching index into a list first and pick from that — extra memory the one-pass reservoir never needs.",
+  "probe": {
+    "room": "the deep design workshop with its five-slot match track and one reservoir chair",
+    "who": "Prof. Quest, clean-shaven with white hair, forehead goggles, khaki jacket, boots, and giant backpack, operates fixed scan controls inside the open machine while studying the held index.",
+    "impossible": "One reservoir chair holds only index 3; the output niche also reads 3. A sequence of one-, two-, and three-sided die faces suggests the k-th match replaces the held index with probability 1/k.",
+    "means": "one pass over the run; at the k-th match keep it with probability one in k, so every match ends equally likely"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-visual-cue",
+      "sourcePath": "art/rooms/problems/workshop-bench/open-machine/prep-design-random-pick-index/variants/room-grammar-v2-15-review.png",
+      "sha256": "0e0d7b942c5974d3173e901377b506aa98d433609cc23a8bc5dfff3be3dc20df",
+      "bytes": 2366310,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/design/random-pick-index/visual-cue.67ee3cb63972.webp",
+      "optimizedSha256": "67ee3cb63972e13ca94b00bbf8f04e26cf9e35e5073b5cf89645574997a6abd9"
+    }
+  ]
+}

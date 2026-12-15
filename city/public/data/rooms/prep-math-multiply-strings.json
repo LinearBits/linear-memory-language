@@ -1,0 +1,56 @@
+{
+  "id": "prep-math-multiply-strings",
+  "setting": "compositor-bench",
+  "kit": "buffer",
+  "settingLine": "A compositor bench has two input trays, a result tray and one vertical multiplication board.",
+  "anchor": {
+    "owner": "buffer",
+    "beacon": null,
+    "performer": null,
+    "action": "A child points from the input trays to the four result tiles.",
+    "face": "unbothered serenity: lids half-closed, tiny smile, both hands steady, the carried tile set perfectly straight"
+  },
+  "support": [],
+  "cast": [
+    "link"
+  ],
+  "witness": {
+    "human": "link",
+    "doing": "half a pace in beside the tray, chains clipped at his belt, hands off the work, body turned to the tray",
+    "face": "wince: shoulders up, teeth showing, head turned to the leaping carry, flinching lean-back, hands frozen off the work"
+  },
+  "null_marker": null,
+  "data": "123×45=5535; partials 615+4920.",
+  "modifiers": [],
+  "props": [],
+  "turn": "carries ripple left, digits stay",
+  "oddity": "The carry he sets down grows a second self that leaps one slot left and knocks that tile up a number, all down the tray.",
+  "tone": {
+    "register": "comic chaos",
+    "intensity": "theatrical",
+    "light": "hard midday shaft through the tall windows, dust kicked up over the tray, the rest flat and even",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(m·n)"
+  },
+  "trap": "Convert both strings to numbers and multiply — the value overflows long before the digits run out.",
+  "probe": {
+    "room": "the compositor bench with three digit trays",
+    "who": "a tortoise sliding a carried digit into the tray while a goggled boy winces (Buffer; Link watching)",
+    "impossible": "partial products filling the precise four-digit result tray",
+    "means": "sum each digit product into result[i+j+1], push the tens into [i+j], then drop the leading zero"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/compositor-bench/buffer/prep-math-multiply-strings/variants/room-extended.png",
+      "sha256": "af2825bd20023729d742501bb264737c9a895d38afedb7fdbbb524c912b6cddb",
+      "bytes": 2692313,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/math/multiply-strings/extended.7dd3a69a2c4b.webp",
+      "optimizedSha256": "7dd3a69a2c4b0a059aa22381948ff3b332939bbbeb81f70178c46a706ac5ef2f"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "id": "max-subarray-sum-k",
+  "setting": "pantry-run",
+  "kit": "sliding-window",
+  "settingLine": "Whitewashed pantry, one run of open lidless bins along a counter, a plain wall post at the run's far end.",
+  "anchor": {
+    "owner": null,
+    "beacon": "sliding-window",
+    "performer": "link",
+    "action": "Link frames the first width-three window [2,1,3] in [2,1,3,1]; its sum 6 is the best before the frame slides to [1,3,1] with sum 5.",
+    "face": "Wince: shoulders up, teeth showing, head turned to the pouring jars, flinching lean-back, both hands still flat on the uprights"
+  },
+  "support": [],
+  "cast": [
+    "link"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "Four values [2,1,3,1] and k=3. The first fixed window [2,1,3] sums to best 6; sliding once gives [1,3,1] with sum 5.",
+  "modifiers": [
+    {
+      "name": "running total or prefix accumulation",
+      "where": "a graduated vessel riding the frame's top rail, its fill the current window sum"
+    }
+  ],
+  "props": [
+    {
+      "id": "high-water-peg",
+      "where": "a sliding peg on the wall post at the height of the best window sum passed, no hand on it"
+    }
+  ],
+  "turn": "add entering, subtract leaving, keep max",
+  "oddity": "The wooden three-bin frame locks around 2,1,3 while the graduated vessel above it holds the best sum 6.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "medium",
+    "light": "warm even wash from the door down the counter, sleeves-rolled calm, faint pantry dust",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "re-sum each window from scratch: k work per step instead of one add and one subtract",
+  "probe": {
+    "room": "the pantry counter with a three-bin frame standing on it",
+    "who": "a goggled boy in a green jacket sliding a three-wide frame, a vessel riding on its top rail (Link, as cast)",
+    "impossible": "the entering jar pouring itself into the vessel while the leaving jar drinks its share back out",
+    "means": "sum the first k; each step add the entering value and subtract the leaving one; keep the max"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-alternate-visual-cue-edit-2",
+      "sourcePath": "art/rooms/problems/pantry-run/sliding-window/max-subarray-sum-k/variants/room-audit-scene-texture-v1.png",
+      "sha256": "5d7dc09e15793cf8c8307482f464d711d60c333ef17b7aa9ce3667a066db681e",
+      "bytes": 2176429,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/sliding-window/max-subarray-sum-k/alternate/visual-cue-edit-2.9b7b77055181.webp",
+      "optimizedSha256": "9b7b77055181921b481e229b7c68021f8a25fa39fa29fdaf98c4d59c1d3cb161"
+    }
+  ]
+}

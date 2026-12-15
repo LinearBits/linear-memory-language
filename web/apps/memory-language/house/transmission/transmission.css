@@ -1,0 +1,1003 @@
+@import '../../rooms/memory-room-tokens.css';
+
+/*
+ * Transmission: the Code face, its lane gutter, the signal ruler and the
+ * decode beam.
+ *
+ * One wiring table maps each grammar slot to its lane hue. An element's own
+ * lane is `--mroom-wire` (a gutter line, a ruler tick, the beam); the sign
+ * being pointed at is `--mroom-focus-wire`, set on the face, so a lit line
+ * washes in the colour of the beam that lands on it. Hue carries grammar
+ * only: measured vs derived is solid vs dashed, never colour.
+ *
+ * Type sizes fall back to the compact density's steps: the `--fs-*` scale is
+ * set only under a `[data-density]` host, and the console sits outside one.
+ */
+
+/* ============================================================== wiring */
+
+:is(.mroom-console, .mroom-immersive[data-variant='console'])
+  :is(
+    :is(.mroom-code-pane__source, .mroom-code-pane__steps) [data-mroom-cue-slot='setting'],
+    .mroom-ruler__tick[data-mroom-slot='setting'],
+    .mroom-beam [data-mroom-slot='setting']
+  ) {
+  --mroom-wire: var(--mroom-lane-door);
+  --mroom-wire-soft: var(--mroom-lane-door-soft);
+  --mroom-wire-ink: var(--mroom-lane-door-ink);
+}
+
+:is(.mroom-console, .mroom-immersive[data-variant='console'])
+  :is(
+    :is(.mroom-code-pane__source, .mroom-code-pane__steps)
+      :is([data-mroom-cue-slot='anchor'], [data-mroom-cue-slot='support']),
+    .mroom-ruler__tick:is([data-mroom-slot='anchor'], [data-mroom-slot='support']),
+    .mroom-beam :is([data-mroom-slot='anchor'], [data-mroom-slot='support'])
+  ) {
+  --mroom-wire: var(--mroom-lane-act);
+  --mroom-wire-soft: var(--mroom-lane-act-soft);
+  --mroom-wire-ink: var(--mroom-lane-act-ink);
+}
+
+:is(.mroom-console, .mroom-immersive[data-variant='console'])
+  :is(
+    :is(.mroom-code-pane__source, .mroom-code-pane__steps) [data-mroom-cue-slot='witness'],
+    .mroom-ruler__tick[data-mroom-slot='witness'],
+    .mroom-beam [data-mroom-slot='witness']
+  ) {
+  --mroom-wire: var(--mroom-lane-witness);
+  --mroom-wire-soft: var(--mroom-lane-witness-soft);
+  --mroom-wire-ink: var(--mroom-lane-witness-ink);
+}
+
+:is(.mroom-console, .mroom-immersive[data-variant='console'])
+  :is(
+    :is(.mroom-code-pane__source, .mroom-code-pane__steps)
+      :is(
+        [data-mroom-cue-slot='data'],
+        [data-mroom-cue-slot='modifier'],
+        [data-mroom-cue-slot='prop']
+      ),
+    .mroom-ruler__tick:is(
+      [data-mroom-slot='data'],
+      [data-mroom-slot='modifier'],
+      [data-mroom-slot='prop']
+    ),
+    .mroom-beam
+      :is([data-mroom-slot='data'], [data-mroom-slot='modifier'], [data-mroom-slot='prop'])
+  ) {
+  --mroom-wire: var(--mroom-lane-data);
+  --mroom-wire-soft: var(--mroom-lane-data-soft);
+  --mroom-wire-ink: var(--mroom-lane-data-ink);
+}
+
+:is(.mroom-console, .mroom-immersive[data-variant='console'])
+  :is(
+    :is(.mroom-code-pane__source, .mroom-code-pane__steps) [data-mroom-cue-slot='oddity'],
+    .mroom-ruler__tick[data-mroom-slot='oddity'],
+    .mroom-beam [data-mroom-slot='oddity']
+  ) {
+  --mroom-wire: var(--mroom-lane-twist);
+  --mroom-wire-soft: var(--mroom-lane-twist-soft);
+  --mroom-wire-ink: var(--mroom-lane-twist-ink);
+}
+
+:is(.mroom-console, .mroom-immersive[data-variant='console'])
+  :is(
+    :is(.mroom-code-pane__source, .mroom-code-pane__steps) [data-mroom-cue-slot='turn'],
+    .mroom-ruler__tick[data-mroom-slot='turn'],
+    .mroom-beam [data-mroom-slot='turn']
+  ) {
+  --mroom-wire: var(--mroom-lane-turn);
+  --mroom-wire-soft: var(--mroom-lane-turn-soft);
+  --mroom-wire-ink: var(--mroom-lane-turn-ink);
+}
+
+:is(.mroom-console, .mroom-immersive[data-variant='console'])
+  :is(
+    :is(.mroom-code-pane__source, .mroom-code-pane__steps)
+      :is([data-mroom-cue-slot='tone'], [data-mroom-cue-slot='climb'], [data-mroom-cue-slot='rug']),
+    .mroom-ruler__tick:is(
+      [data-mroom-slot='tone'],
+      [data-mroom-slot='climb'],
+      [data-mroom-slot='rug']
+    ),
+    .mroom-beam :is([data-mroom-slot='tone'], [data-mroom-slot='climb'], [data-mroom-slot='rug'])
+  ) {
+  --mroom-wire: var(--mroom-lane-room);
+  --mroom-wire-soft: var(--mroom-lane-room-soft);
+  --mroom-wire-ink: var(--mroom-lane-room-ink);
+}
+
+:is(.mroom-console, .mroom-immersive[data-variant='console'])
+  :is(
+    :is(.mroom-code-pane__source, .mroom-code-pane__steps)
+      :is([data-mroom-cue-slot='trap'], [data-mroom-cue-slot='null']),
+    .mroom-ruler__tick:is([data-mroom-slot='trap'], [data-mroom-slot='null']),
+    .mroom-beam :is([data-mroom-slot='trap'], [data-mroom-slot='null'])
+  ) {
+  --mroom-wire: var(--mroom-lane-trap);
+  --mroom-wire-soft: var(--mroom-lane-trap-soft);
+  --mroom-wire-ink: var(--mroom-lane-trap-ink);
+}
+
+/* The sign being pointed at, so a lit line washes in the colour of the beam
+   that lands on it. The face says it outright; the full plate has no face, so
+   it reads the lit dot on its own plate (and keeps each line's own lane where
+   :has() is not supported). */
+:is(
+  .mroom-codeface[data-focus-slot='setting'],
+  .mroom-immersive[data-variant='console']:has(
+      .memory-room-photo-stage__hotspot[data-active='true'][data-mroom-slot='setting']
+    )
+) {
+  --mroom-focus-wire: var(--mroom-lane-door);
+  --mroom-focus-wire-soft: var(--mroom-lane-door-soft);
+  --mroom-focus-wire-ink: var(--mroom-lane-door-ink);
+}
+
+:is(
+  .mroom-codeface:is([data-focus-slot='anchor'], [data-focus-slot='support']),
+  .mroom-immersive[data-variant='console']:has(
+      .memory-room-photo-stage__hotspot[data-active='true']:is(
+          [data-mroom-slot='anchor'],
+          [data-mroom-slot='support']
+        )
+    )
+) {
+  --mroom-focus-wire: var(--mroom-lane-act);
+  --mroom-focus-wire-soft: var(--mroom-lane-act-soft);
+  --mroom-focus-wire-ink: var(--mroom-lane-act-ink);
+}
+
+:is(
+  .mroom-codeface[data-focus-slot='witness'],
+  .mroom-immersive[data-variant='console']:has(
+      .memory-room-photo-stage__hotspot[data-active='true'][data-mroom-slot='witness']
+    )
+) {
+  --mroom-focus-wire: var(--mroom-lane-witness);
+  --mroom-focus-wire-soft: var(--mroom-lane-witness-soft);
+  --mroom-focus-wire-ink: var(--mroom-lane-witness-ink);
+}
+
+:is(
+  .mroom-codeface:is(
+    [data-focus-slot='data'],
+    [data-focus-slot='modifier'],
+    [data-focus-slot='prop']
+  ),
+  .mroom-immersive[data-variant='console']:has(
+      .memory-room-photo-stage__hotspot[data-active='true']:is(
+          [data-mroom-slot='data'],
+          [data-mroom-slot='modifier'],
+          [data-mroom-slot='prop']
+        )
+    )
+) {
+  --mroom-focus-wire: var(--mroom-lane-data);
+  --mroom-focus-wire-soft: var(--mroom-lane-data-soft);
+  --mroom-focus-wire-ink: var(--mroom-lane-data-ink);
+}
+
+:is(
+  .mroom-codeface[data-focus-slot='oddity'],
+  .mroom-immersive[data-variant='console']:has(
+      .memory-room-photo-stage__hotspot[data-active='true'][data-mroom-slot='oddity']
+    )
+) {
+  --mroom-focus-wire: var(--mroom-lane-twist);
+  --mroom-focus-wire-soft: var(--mroom-lane-twist-soft);
+  --mroom-focus-wire-ink: var(--mroom-lane-twist-ink);
+}
+
+:is(
+  .mroom-codeface[data-focus-slot='turn'],
+  .mroom-immersive[data-variant='console']:has(
+      .memory-room-photo-stage__hotspot[data-active='true'][data-mroom-slot='turn']
+    )
+) {
+  --mroom-focus-wire: var(--mroom-lane-turn);
+  --mroom-focus-wire-soft: var(--mroom-lane-turn-soft);
+  --mroom-focus-wire-ink: var(--mroom-lane-turn-ink);
+}
+
+:is(
+  .mroom-codeface:is([data-focus-slot='tone'], [data-focus-slot='climb'], [data-focus-slot='rug']),
+  .mroom-immersive[data-variant='console']:has(
+      .memory-room-photo-stage__hotspot[data-active='true']:is(
+          [data-mroom-slot='tone'],
+          [data-mroom-slot='climb'],
+          [data-mroom-slot='rug']
+        )
+    )
+) {
+  --mroom-focus-wire: var(--mroom-lane-room);
+  --mroom-focus-wire-soft: var(--mroom-lane-room-soft);
+  --mroom-focus-wire-ink: var(--mroom-lane-room-ink);
+}
+
+:is(
+  .mroom-codeface:is([data-focus-slot='trap'], [data-focus-slot='null']),
+  .mroom-immersive[data-variant='console']:has(
+      .memory-room-photo-stage__hotspot[data-active='true']:is(
+          [data-mroom-slot='trap'],
+          [data-mroom-slot='null']
+        )
+    )
+) {
+  --mroom-focus-wire: var(--mroom-lane-trap);
+  --mroom-focus-wire-soft: var(--mroom-lane-trap-soft);
+  --mroom-focus-wire-ink: var(--mroom-lane-trap-ink);
+}
+
+/* =========================================================== code face */
+
+.mroom-codeface {
+  --mroom-codehead-h: 2.5rem;
+  --mroom-seg-h: 1.5rem;
+  container: mroom-codeface / inline-size;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 0.5rem;
+  block-size: 100%;
+  min-block-size: 0;
+  min-inline-size: 0;
+}
+
+.mroom-codeface__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem 0.875rem;
+  min-inline-size: 0;
+  padding-inline: 0.125rem;
+}
+
+.mroom-codeface__count {
+  margin: 0;
+  font-size: var(--mroom-fs-meta, 0.75rem);
+  line-height: 1.3;
+  color: var(--mroom-ink-2);
+}
+
+.mroom-codeface__count strong {
+  font-family: var(--mroom-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+  color: var(--mroom-ink);
+}
+
+.mroom-codeface__legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.625rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--mroom-fs-micro, 0.625rem);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mroom-ink-3);
+}
+
+.mroom-codeface__legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3125rem;
+  white-space: nowrap;
+}
+
+.mroom-codeface__legend [data-lane='door'] {
+  --mroom-pip: var(--mroom-lane-door);
+}
+
+.mroom-codeface__legend [data-lane='act'] {
+  --mroom-pip: var(--mroom-lane-act);
+}
+
+.mroom-codeface__legend [data-lane='data'] {
+  --mroom-pip: var(--mroom-lane-data);
+}
+
+.mroom-codeface__legend [data-lane='twist'] {
+  --mroom-pip: var(--mroom-lane-twist);
+}
+
+.mroom-codeface__legend [data-lane='room'] {
+  --mroom-pip: var(--mroom-lane-room);
+}
+
+.mroom-codeface__legend [data-lane='trap'] {
+  --mroom-pip: var(--mroom-lane-trap);
+}
+
+/* The lane's reticle shape in miniature: hue and shape say the lane twice. */
+.mroom-codeface__pip {
+  position: relative;
+  flex: none;
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-radius: 28%;
+  background: var(--mroom-pip, var(--mroom-ink-3));
+}
+
+.mroom-codeface__legend [data-lane='act'] .mroom-codeface__pip {
+  border-radius: 50%;
+}
+
+.mroom-codeface__legend [data-lane='data'] .mroom-codeface__pip {
+  border-radius: 1px;
+  rotate: 45deg;
+  scale: 0.82;
+}
+
+.mroom-codeface__legend [data-lane='twist'] .mroom-codeface__pip {
+  border-radius: 50%;
+}
+
+.mroom-codeface__legend [data-lane='twist'] .mroom-codeface__pip::after {
+  position: absolute;
+  inset-block-start: -0.1875rem;
+  inset-inline-start: 50%;
+  inline-size: 1.5px;
+  block-size: 0.1875rem;
+  translate: -50% 0;
+  background: var(--mroom-pip);
+  content: '';
+}
+
+.mroom-codeface__legend [data-lane='room'] .mroom-codeface__pip {
+  border-radius: 1px;
+  background: linear-gradient(
+    to bottom,
+    var(--mroom-pip) 0 58%,
+    transparent 58% 74%,
+    var(--mroom-pip) 74%
+  );
+}
+
+.mroom-codeface__legend [data-lane='trap'] .mroom-codeface__pip {
+  border-radius: 1px;
+  background: linear-gradient(
+    135deg,
+    var(--mroom-pip) 0 40%,
+    transparent 40% 60%,
+    var(--mroom-pip) 60%
+  );
+}
+
+.mroom-codeface__similar {
+  display: inline-flex;
+  align-items: center;
+  margin-inline-start: auto;
+  min-block-size: 2rem;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--mroom-hud-line);
+  border-radius: var(--radius-pill, 999px);
+  background: color-mix(in srgb, var(--mroom-surface) 40%, transparent);
+  color: var(--mroom-accent-ink);
+  font: inherit;
+  font-size: var(--mroom-fs-meta, 0.75rem);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.mroom-codeface__similar:hover {
+  border-color: color-mix(in srgb, var(--mroom-accent) 55%, transparent);
+  background: var(--mroom-accent-soft);
+  color: var(--mroom-ink);
+}
+
+.mroom-codeface__similar:focus-visible {
+  outline: 2px solid var(--focus, var(--mroom-accent));
+  outline-offset: 2px;
+}
+
+.mroom-codeface__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 0.5rem;
+  column-gap: 0.375rem;
+  min-block-size: 0;
+  min-inline-size: 0;
+}
+
+@container mroom-codeface (max-width: 30rem) {
+  .mroom-codeface__legend {
+    gap: 0.375rem;
+    letter-spacing: 0;
+  }
+
+  /* Pips only; each still names its lane to assistive tech. */
+  .mroom-codeface__legend li {
+    position: relative;
+    inline-size: 0.5rem;
+    overflow: hidden;
+    color: transparent;
+  }
+
+  .mroom-codeface__similar {
+    margin-inline-start: 0;
+  }
+}
+
+/* ===================================================== the console's pane */
+
+/* The panel is already frosted glass: the pane is an inset display in it,
+   not a second blurred card. The language dock moves up into the head. */
+.mroom-console .mroom-code-pane {
+  position: relative;
+  /* One shrinkable column: an implicit `auto` track grows to the head's
+     nowrap line and pushes the source's scrollbar out past the clip. */
+  grid-template-columns: minmax(0, 1fr);
+  block-size: 100%;
+  border-color: var(--mroom-hud-line);
+  border-radius: var(--radius-md, 0.75rem);
+  background: color-mix(in srgb, var(--mroom-surface) 58%, transparent);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--mroom-ink) 6%, transparent),
+    var(--elevation-1, 0 1px 2px rgb(0 0 0 / 0.12));
+}
+
+.mroom-console .mroom-code-pane__head {
+  min-block-size: var(--mroom-codehead-h, 2.5rem);
+  padding: 0.25rem 0.75rem;
+  border-bottom-color: var(--mroom-hud-line);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--mroom-ink) 4%, transparent),
+    transparent
+  );
+  box-shadow: none;
+}
+
+.mroom-console .mroom-code-pane:has(.code-lang-dock__langs) .mroom-code-pane__head {
+  padding-inline-end: 7.25rem;
+}
+
+.mroom-console .mroom-code-pane:has(.code-lang-dock__tag) .mroom-code-pane__head {
+  padding-inline-end: 2.75rem;
+}
+
+.mroom-console .mroom-code-pane__title {
+  flex: 1 1 auto;
+  gap: 0.5rem;
+  font-size: var(--mroom-fs-meta, 0.75rem);
+}
+
+.mroom-console .mroom-code-pane__title > span {
+  font-size: var(--mroom-fs-micro, 0.625rem);
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mroom-ink-2);
+}
+
+.mroom-console .mroom-code-pane__pointing {
+  min-inline-size: 0;
+  font-family: var(--mroom-mono);
+  font-size: var(--mroom-fs-micro, 0.625rem);
+  font-variant-numeric: tabular-nums;
+  color: var(--mroom-focus-wire-ink, var(--mroom-accent-ink));
+}
+
+.mroom-console .mroom-code-pane__body {
+  position: static;
+}
+
+.mroom-console .mroom-code-pane__langs-dock {
+  inset: calc((var(--mroom-codehead-h, 2.5rem) - var(--mroom-seg-h, 1.5rem) - 6px) / 2) 0.625rem
+    auto auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* A segmented control: one track, the chosen language lit from below. */
+.mroom-console .mroom-code-pane__langs-dock .code-lang-dock__langs {
+  gap: 0;
+  padding: 2px;
+  border: 1px solid var(--mroom-hud-line);
+  border-radius: var(--radius-sm, 0.5rem);
+  background: color-mix(in srgb, var(--mroom-surface-2) 92%, transparent);
+  box-shadow: inset 0 1px 2px color-mix(in srgb, var(--mroom-plate-ground) 18%, transparent);
+  backdrop-filter: none;
+}
+
+.mroom-console .mroom-code-pane__langs-dock .code-lang-dock__langs button {
+  inline-size: 1.75rem;
+  block-size: var(--mroom-seg-h, 1.5rem);
+  border: 0;
+  border-radius: calc(var(--radius-sm, 0.5rem) - 2px);
+  color: var(--mroom-ink-3);
+}
+
+.mroom-console .mroom-code-pane__langs-dock .code-lang-dock__langs button:hover {
+  background: color-mix(in srgb, var(--mroom-ink) 7%, transparent);
+  color: var(--mroom-ink);
+}
+
+.mroom-console .mroom-code-pane__langs-dock .code-lang-dock__langs button[aria-pressed='true'] {
+  background: var(--mroom-accent-soft);
+  box-shadow: inset 0 -2px 0 var(--mroom-accent);
+  color: var(--mroom-ink);
+}
+
+.mroom-console .mroom-code-pane__langs-dock .code-lang-dock__langs button:focus-visible {
+  outline: 2px solid var(--focus, var(--mroom-accent));
+  outline-offset: 1px;
+}
+
+.mroom-console .mroom-code-pane__langs-dock .code-lang-dock__tag {
+  border-color: var(--mroom-hud-line);
+  border-radius: var(--radius-sm, 0.5rem);
+  background: color-mix(in srgb, var(--mroom-surface-2) 92%, transparent);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+/* The dock no longer floats over the last lines, so they need no clearance. */
+.mroom-console .mroom-code-pane__source {
+  padding-block-end: 0.75rem;
+  scrollbar-color: color-mix(in srgb, var(--mroom-ink) 24%, transparent) transparent;
+}
+
+.mroom-console .mroom-code-pane__source .tal-root--embed .tal-surface {
+  padding-block-end: 0.75rem;
+}
+
+/* ============================================================ the gutter */
+
+:is(.mroom-console, .mroom-immersive[data-variant='console'])
+  .mroom-code-pane__source
+  :is(.piece-code-line, .tal-line) {
+  padding-inline-start: 0.75rem;
+}
+
+:is(.mroom-console, .mroom-immersive[data-variant='console'])
+  .mroom-code-pane__source
+  [data-mroom-cue-line='true'] {
+  box-shadow: inset 3px 0 0
+    color-mix(
+      in srgb,
+      var(--mroom-wire, var(--mroom-edge-strong)) var(--mroom-wire-mix, 100%),
+      transparent
+    );
+}
+
+:is(.mroom-console, .mroom-immersive[data-variant='console'])
+  .mroom-code-pane__source
+  [data-mroom-cue-line='true']
+  .piece-code-gutter {
+  color: var(--mroom-wire-ink, var(--mroom-ink-3));
+}
+
+:is(.mroom-console, .mroom-immersive[data-variant='console'])
+  .mroom-code-pane__source
+  [data-mroom-cue-line='true']:not([data-mroom-hit='true']):hover {
+  background: color-mix(in srgb, var(--mroom-wire-soft, var(--mroom-accent-soft)) 70%, transparent);
+}
+
+/* A line the pointed-at sign mentions: a wash and a heavier stripe, in the
+   colour of the beam that lands on it. */
+:is(.mroom-console, .mroom-immersive[data-variant='console'])
+  .mroom-code-pane__source
+  [data-mroom-hit='true'] {
+  --mroom-hit: var(--mroom-focus-wire, var(--mroom-wire, var(--mroom-accent)));
+  --mroom-hit-soft: var(--mroom-focus-wire-soft, var(--mroom-wire-soft, var(--mroom-accent-soft)));
+  background: linear-gradient(
+    90deg,
+    var(--mroom-hit-soft),
+    color-mix(in srgb, var(--mroom-hit-soft) 40%, transparent) 72%,
+    transparent
+  );
+  box-shadow:
+    inset 4px 0 0 var(--mroom-hit),
+    inset 12px 0 10px -10px var(--mroom-hit);
+}
+
+:is(.mroom-console, .mroom-immersive[data-variant='console'])
+  .mroom-code-pane__source
+  [data-mroom-hit='true']
+  .piece-code-gutter {
+  color: var(--mroom-focus-wire-ink, var(--mroom-wire-ink, var(--mroom-accent-ink)));
+  font-weight: 650;
+}
+
+/* A deliberate jump to a line ("show in solution") flashes over the wash. */
+:is(.mroom-console, .mroom-immersive[data-variant='console'])
+  .mroom-code-pane__source
+  [data-mroom-flash='true'] {
+  background: color-mix(
+    in srgb,
+    var(--mroom-focus-wire, var(--mroom-wire, var(--mroom-accent))) 34%,
+    transparent
+  );
+}
+
+/* ========================================================= signal ruler */
+
+.mroom-ruler {
+  position: relative;
+  margin-block: calc(var(--mroom-codehead-h, 2.5rem) + 1px) 0.5rem;
+  border-radius: var(--radius-pill, 999px);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--mroom-ink) 8%, transparent),
+    color-mix(in srgb, var(--mroom-ink) 4%, transparent)
+  );
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--mroom-hud-line) 70%, transparent);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.mroom-ruler__tick {
+  position: absolute;
+  inset-inline: 1px;
+  block-size: 2px;
+  translate: 0 -50%;
+  border-radius: 1px;
+  background: color-mix(
+    in srgb,
+    var(--mroom-wire, var(--mroom-ink-3)) var(--mroom-wire-mix, 100%),
+    transparent
+  );
+  pointer-events: none;
+}
+
+.mroom-ruler__tick[data-hit='true'] {
+  inset-inline: -1px;
+  block-size: 3px;
+  box-shadow: 0 0 6px color-mix(in srgb, var(--mroom-wire, var(--mroom-accent)) 70%, transparent);
+}
+
+.mroom-ruler__tick[data-pinned='true'] {
+  inset-inline: -3px;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--mroom-ink) 65%, transparent),
+    0 0 8px var(--mroom-wire, var(--mroom-accent));
+}
+
+/* ======================================================== lane spotlight */
+
+/* The ribbon legend's spotlight dims decoration outside the lane: gutter
+   stripes and ruler ticks. Line text keeps its full contrast. */
+.mroom-console[data-lane-focus='door']
+  :is(
+    .mroom-code-pane__source [data-mroom-cue-line='true']:not([data-mroom-cue-slot='setting']),
+    .mroom-ruler__tick:not([data-mroom-slot='setting'])
+  ),
+.mroom-console[data-lane-focus='act']
+  :is(
+    .mroom-code-pane__source
+      [data-mroom-cue-line='true']:not(
+        [data-mroom-cue-slot='anchor'],
+        [data-mroom-cue-slot='support'],
+        [data-mroom-cue-slot='witness']
+      ),
+    .mroom-ruler__tick:not(
+      [data-mroom-slot='anchor'],
+      [data-mroom-slot='support'],
+      [data-mroom-slot='witness']
+    )
+  ),
+.mroom-console[data-lane-focus='data']
+  :is(
+    .mroom-code-pane__source
+      [data-mroom-cue-line='true']:not(
+        [data-mroom-cue-slot='data'],
+        [data-mroom-cue-slot='modifier'],
+        [data-mroom-cue-slot='prop']
+      ),
+    .mroom-ruler__tick:not(
+      [data-mroom-slot='data'],
+      [data-mroom-slot='modifier'],
+      [data-mroom-slot='prop']
+    )
+  ),
+.mroom-console[data-lane-focus='twist']
+  :is(
+    .mroom-code-pane__source
+      [data-mroom-cue-line='true']:not(
+        [data-mroom-cue-slot='oddity'],
+        [data-mroom-cue-slot='turn']
+      ),
+    .mroom-ruler__tick:not([data-mroom-slot='oddity'], [data-mroom-slot='turn'])
+  ),
+.mroom-console[data-lane-focus='room']
+  :is(
+    .mroom-code-pane__source
+      [data-mroom-cue-line='true']:not(
+        [data-mroom-cue-slot='tone'],
+        [data-mroom-cue-slot='climb'],
+        [data-mroom-cue-slot='rug']
+      ),
+    .mroom-ruler__tick:not(
+      [data-mroom-slot='tone'],
+      [data-mroom-slot='climb'],
+      [data-mroom-slot='rug']
+    )
+  ),
+.mroom-console[data-lane-focus='trap']
+  :is(
+    .mroom-code-pane__source
+      [data-mroom-cue-line='true']:not([data-mroom-cue-slot='trap'], [data-mroom-cue-slot='null']),
+    .mroom-ruler__tick:not([data-mroom-slot='trap'], [data-mroom-slot='null'])
+  ) {
+  --mroom-wire-mix: 30%;
+}
+
+/* ========================================================== decode beam */
+
+.mroom-beam {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.mroom-beam:not([data-state='on']) {
+  visibility: hidden;
+}
+
+.mroom-beam__halo,
+.mroom-beam__lane,
+.mroom-beam__packet,
+.mroom-beam__chevron,
+.mroom-beam__bracket {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Ink under the lane stroke: a dark keyline on light glass, a soft glow on dark. */
+.mroom-beam__halo {
+  stroke: color-mix(in srgb, var(--mroom-ink) 26%, transparent);
+  stroke-width: calc(var(--mroom-beam-w) + 4px);
+}
+
+.mroom-beam__lane {
+  stroke: var(--mroom-wire, var(--mroom-accent));
+  stroke-width: var(--mroom-beam-w);
+  filter: drop-shadow(
+    0 0 3px color-mix(in srgb, var(--mroom-wire, var(--mroom-accent)) 55%, transparent)
+  );
+}
+
+.mroom-beam__packet {
+  display: none;
+}
+
+.mroom-beam__chevron {
+  stroke: var(--mroom-wire, var(--mroom-accent));
+  stroke-width: calc(var(--mroom-beam-w) + 0.5px);
+}
+
+.mroom-beam__bracket {
+  stroke: var(--mroom-wire, var(--mroom-accent));
+  stroke-width: var(--mroom-beam-w);
+}
+
+.mroom-beam__cap {
+  fill: var(--mroom-wire, var(--mroom-accent));
+  stroke: color-mix(in srgb, var(--mroom-ink) 30%, transparent);
+  stroke-width: 1.5px;
+}
+
+/* "+N above": a HUD chip hung inside the pane edge the beam stops on. The
+   box is sized in em, so the chip carries the font the label is set in. */
+.mroom-beam__chip {
+  font-family: var(--mroom-mono);
+  font-size: var(--mroom-fs-micro, 0.625rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+}
+
+.mroom-beam__chip-box {
+  fill: color-mix(in srgb, var(--mroom-surface-2) 94%, transparent);
+  stroke: color-mix(in srgb, var(--mroom-wire, var(--mroom-accent)) 70%, transparent);
+  stroke-width: 1px;
+  filter: drop-shadow(0 2px 6px color-mix(in srgb, var(--mroom-plate-ground) 35%, transparent));
+}
+
+.mroom-beam__more {
+  fill: var(--mroom-wire-ink, var(--mroom-accent-ink));
+}
+
+/* Derived dots look less sure, and so does their beam: dashed, quieter, no glow. */
+.mroom-beam__trace[data-derived='true'] {
+  opacity: 0.6;
+}
+
+.mroom-beam__lane[data-derived='true'],
+.mroom-beam__halo[data-derived='true'] {
+  stroke-dasharray: 6 5;
+  filter: none;
+}
+
+/* ================================================================ motion */
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.mroom-console, .mroom-immersive[data-variant='console'])
+    .mroom-code-pane__source
+    [data-mroom-cue-line='true'] {
+    transition:
+      opacity var(--mroom-dur-fast) ease,
+      box-shadow var(--mroom-dur-fast) ease,
+      background-color var(--mroom-dur-fast) ease;
+  }
+
+  .mroom-ruler__tick {
+    transition:
+      inset var(--mroom-dur-fast) ease,
+      background-color var(--mroom-dur-fast) ease;
+  }
+
+  /* Drawn from the dot to the line, then a packet runs it three times. */
+  .mroom-beam__lane:not([data-derived='true']),
+  .mroom-beam__halo:not([data-derived='true']) {
+    stroke-dasharray: 1;
+    animation: mroom-beam-draw var(--mroom-dur) var(--mroom-ease) both;
+  }
+
+  .mroom-beam__trace[data-derived='true'] {
+    animation: mroom-beam-fade var(--mroom-dur) ease-out both;
+  }
+
+  .mroom-beam__packet {
+    display: inline;
+    stroke: color-mix(in srgb, var(--mroom-wire, var(--mroom-accent)) 45%, var(--mroom-on-plate));
+    stroke-width: calc(var(--mroom-beam-w) + 1.5px);
+    stroke-dasharray: 0.07 1;
+    stroke-dashoffset: 0.07;
+    animation-name: mroom-beam-packet;
+    animation-duration: 900ms;
+    animation-delay: var(--mroom-dur);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1);
+    animation-iteration-count: 3;
+    animation-fill-mode: both;
+  }
+
+  .mroom-beam__cap,
+  .mroom-beam__bracket,
+  .mroom-beam__chevron,
+  .mroom-beam__chip {
+    animation: mroom-beam-fade var(--mroom-dur-fast) ease-out var(--mroom-dur) both;
+  }
+}
+
+@keyframes mroom-beam-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes mroom-beam-packet {
+  from {
+    stroke-dashoffset: 0.07;
+  }
+
+  to {
+    stroke-dashoffset: -1;
+  }
+}
+
+@keyframes mroom-beam-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ============================================================ coarse input */
+
+@media (pointer: coarse) {
+  .mroom-codeface {
+    --mroom-codehead-h: 3.25rem;
+    --mroom-seg-h: 2.75rem;
+  }
+
+  .mroom-codeface__similar {
+    min-block-size: 2.75rem;
+  }
+
+  .mroom-console .mroom-code-pane__langs-dock .code-lang-dock__langs button {
+    inline-size: 2.75rem;
+  }
+
+  .mroom-console .mroom-code-pane:has(.code-lang-dock__langs) .mroom-code-pane__head {
+    padding-inline-end: 9.5rem;
+  }
+}
+
+/* ========================================================= forced colours */
+
+@media (forced-colors: active) {
+  /* One ink for every pip; the shapes (and the names) still tell lanes apart. */
+  .mroom-codeface__pip {
+    --mroom-pip: CanvasText;
+    forced-color-adjust: none;
+  }
+
+  .mroom-console .mroom-code-pane__langs-dock .code-lang-dock__langs button[aria-pressed='true'] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  /* Box shadows are dropped in this mode: the gutter becomes a real border. */
+  :is(.mroom-console, .mroom-immersive[data-variant='console'])
+    .mroom-code-pane__source
+    :is(.piece-code-line, .tal-line) {
+    border-inline-start: 3px solid Canvas;
+  }
+
+  :is(.mroom-console, .mroom-immersive[data-variant='console'])
+    .mroom-code-pane__source
+    [data-mroom-cue-line='true'] {
+    border-inline-start-color: CanvasText;
+  }
+
+  :is(.mroom-console, .mroom-immersive[data-variant='console'])
+    .mroom-code-pane__source
+    [data-mroom-hit='true'] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  .mroom-ruler {
+    border: 1px solid CanvasText;
+    background: Canvas;
+  }
+
+  .mroom-ruler__tick {
+    forced-color-adjust: none;
+    background: CanvasText;
+    box-shadow: none;
+  }
+
+  .mroom-ruler__tick[data-pinned='true'] {
+    background: Highlight;
+  }
+
+  .mroom-beam__halo,
+  .mroom-beam__packet {
+    display: none;
+  }
+
+  .mroom-beam__lane,
+  .mroom-beam__chevron,
+  .mroom-beam__bracket {
+    stroke: CanvasText;
+    filter: none;
+  }
+
+  .mroom-beam__cap {
+    fill: CanvasText;
+    stroke: none;
+  }
+
+  .mroom-beam__chip-box {
+    fill: Canvas;
+    stroke: CanvasText;
+    filter: none;
+  }
+
+  .mroom-beam__more {
+    fill: CanvasText;
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "id": "subarray-sum-k-core",
+  "setting": "key-cabinet",
+  "kit": "magnifying-glass",
+  "settingLine": "Sunlit shared key-cabinet hall with three grocery bags and two overlapping carrier handles.",
+  "anchor": {
+    "owner": null,
+    "beacon": null,
+    "performer": "tya",
+    "action": "Tya holds current prefix 3 while pulling the earlier prefix-1 pouch; two overlapping bag handles prove count 2.",
+    "face": "Recognition that the middle bag belongs to both valid two-bag spans."
+  },
+  "support": [
+    {
+      "owner": null,
+      "beacon": "magnifying-glass",
+      "performer": "prof-quest",
+      "doing": "Quest studies the prefix cabinet and overlapping handles.",
+      "face": "Focused curiosity behind his magnifier."
+    }
+  ],
+  "cast": [
+    "tya",
+    "prof-quest"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "Three grocery bags [1,1,1] at indices 0,1,2 with k=2; the prefix map has earlier sums 0,1,2, current sum 3 is held, and handles mark [0..1] and [1..2] for answer 2.",
+  "modifiers": [
+    {
+      "name": "running total or prefix accumulation",
+      "where": "Prefix totals 0,1,2 hang as earlier map pouches while Tya holds the current 3."
+    }
+  ],
+  "props": [
+    {
+      "id": "map-bare-tag-vs-keyed-tag",
+      "where": "The prefix-count map keeps earlier sums on keyed cabinet hooks."
+    }
+  ],
+  "turn": "Two earlier prefixes reveal two overlapping grocery-bag spans.",
+  "oddity": "The middle bag belongs to both valid two-bag handles, while the answer tray holds two beads.",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "subtle",
+    "light": "Warm amber hall light keeps the cabinet, three bags, and tally visible.",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "Sum every subarray with a second loop — the prefix counter answers each right end in one look.",
+  "probe": {
+    "room": "the sunlit timber cabinet hall with three grocery bags and two overlapping handles",
+    "who": "Tya holding current prefix 3 while Quest watches",
+    "impossible": "One middle bag participates in two distinct length-two answers",
+    "means": "At each current prefix, count earlier prefixes equal to prefix minus k before adding the current prefix to the map."
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/key-cabinet/magnifying-glass/subarray-sum-k-core/variants/room-extended.png",
+      "sha256": "b8a1ed25cad0d9a2a3df966ed43197b231c0c179cbf852ffa7c3ecba348ec216",
+      "bytes": 2266803,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/prefix-sum/subarray-sum-equals-k/extended.cdd9ace0732f.webp",
+      "optimizedSha256": "cdd9ace0732f64cd7d67d51379672ee656318bcb83c1a4c91c78679702ed0371"
+    }
+  ]
+}

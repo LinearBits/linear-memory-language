@@ -1,0 +1,461 @@
+[
+ {
+  "id": "frequency-counts-core",
+  "title": "Build a frequency table",
+  "difficulty": "Easy",
+  "course": "Hash Maps",
+  "topic": "Foundation",
+  "tags": [
+   "hash-map"
+  ],
+  "pattern": "Frequency map",
+  "summary": "Tally every value into a count map",
+  "brief": {
+   "statements": [
+    "Given an integer array a, return a map from each distinct value in a to the number of times it appears.",
+    "Tally every value into a count map."
+   ],
+   "recipe": "Scan once and increment counts[x] in a hash map",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "echoes": [],
+  "similar": [],
+  "legacyRoom": "hash-maps/build-frequency-table",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func getAllElementCounts(a []int) map[int]int {\n\tcounts := make(map[int]int)\n\tfor _, x := range a {\n\t\tcounts[x]++\n\t}\n\treturn counts\n}\n"
+  },
+  "portSolution": null
+ },
+ {
+  "id": "prep-hash-maps-find-k-closest-to-center",
+  "title": "Find K closest to center",
+  "difficulty": "Easy",
+  "course": "Hash Maps",
+  "topic": "Hash maps",
+  "tags": [
+   "hash-map",
+   "sorting"
+  ],
+  "pattern": "Sort by distance to origin",
+  "summary": "Sort points by squared distance, take the first k",
+  "brief": {
+   "statements": [
+    "Given a list of integer points and an integer k, return the k points closest to the origin (0, 0) by Euclidean distance, in any order.",
+    "Sort points by squared distance, take the first k."
+   ],
+   "recipe": "compare x*x+y*y (no sqrt); slice [:k]",
+   "equation": null
+  },
+  "timeComplexity": "O(n log n)",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "dequeue",
+   "enqueue",
+   "sort-call",
+   "running-best",
+   "swap"
+  ],
+  "similar": [
+   "prep-math-k-closest-points-to-origin",
+   "prep-hash-maps-find-kth-largest",
+   "prep-intervals-draw-skyline",
+   "prep-hash-maps-find-top-k-tweet-words-in-last",
+   "prep-sorting-3sum"
+  ],
+  "legacyRoom": "hash-maps/find-k-closest-to-center",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "import (\n\t\"sort\"\n)\n\nfunc distSq(p [2]int) int { return p[0]*p[0] + p[1]*p[1] }\n\nfunc findKClosestToCenter(pairs [][2]int, k int) [][2]int {\n\tcp := append([][2]int(nil), pairs...)\n\tsort.Slice(cp, func(i, j int) bool {\n\t\treturn distSq(cp[i]) < distSq(cp[j])\n\t})\n\tif k > len(cp) {\n\t\tk = len(cp)\n\t}\n\treturn cp[:k]\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List, Tuple\n\ndef dist_sq(p: Tuple[int, int]) -> int:\n    return p[0] * p[0] + p[1] * p[1]\n\ndef find_k_closest_to_center(pairs: List[Tuple[int, int]], k: int) -> List[Tuple[int, int]]:\n    cp = list(pairs)\n    cp.sort(key=dist_sq)\n    if k > len(cp):\n        k = len(cp)\n    return cp[:k]"
+  }
+ },
+ {
+  "id": "prep-hash-maps-find-kth-largest",
+  "title": "Find Kth largest",
+  "difficulty": "Medium",
+  "course": "Hash Maps",
+  "topic": "Hash maps",
+  "tags": [
+   "hash-map"
+  ],
+  "pattern": "Quickselect / partition",
+  "summary": "Partition around a pivot; keep searching only the side holding index n-k",
+  "brief": {
+   "statements": [
+    "Given an integer array a and an integer k, return the k-th largest element of a, counting duplicates separately (the k-th value when a is sorted in descending order).",
+    "Partition around a pivot; keep searching only the side holding index n-k."
+   ],
+   "recipe": "target=n-k; partition; move lo/hi toward p",
+   "equation": "target = n - k"
+  },
+  "timeComplexity": "O(n) average",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "dequeue",
+   "enqueue",
+   "window-slide",
+   "swap",
+   "binary-search-init"
+  ],
+  "similar": [
+   "imp-49-kth-largest-element-in-an-array"
+  ],
+  "legacyRoom": "hash-maps/find-kth-largest",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func partitionKth(a []int, lo, hi int) int {\n\tpivot := a[hi]\n\tstore := lo\n\tfor i := lo; i < hi; i++ {\n\t\tif a[i] <= pivot {\n\t\t\ta[i], a[store] = a[store], a[i]\n\t\t\tstore++\n\t\t}\n\t}\n\ta[store], a[hi] = a[hi], a[store]\n\treturn store\n}\n\nfunc findKthLargest(a []int, k int) int {\n\ttarget := len(a) - k\n\tlo, hi := 0, len(a)-1\n\tfor lo < hi {\n\t\tp := partitionKth(a, lo, hi)\n\t\tif p == target {\n\t\t\treturn a[p]\n\t\t}\n\t\tif p < target {\n\t\t\tlo = p + 1\n\t\t} else {\n\t\t\thi = p - 1\n\t\t}\n\t}\n\treturn a[lo]\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\ndef partition_kth(a: List[int], lo: int, hi: int) -> int:\n    pivot = a[hi]\n    store = lo\n    for i in range(lo, hi):\n        if a[i] <= pivot:\n            a[i], a[store] = a[store], a[i]\n            store += 1\n    a[store], a[hi] = a[hi], a[store]\n    return store\n\ndef find_kth_largest(a: List[int], k: int) -> int:\n    target = len(a) - k\n    lo, hi = 0, len(a) - 1\n    while lo < hi:\n        p = partition_kth(a, lo, hi)\n        if p == target:\n            return a[p]\n        if p < target:\n            lo = p + 1\n        else:\n            hi = p - 1\n    return a[lo]"
+  }
+ },
+ {
+  "id": "prep-hash-maps-find-most-popular-cost-books",
+  "title": "Find most popular cost books",
+  "difficulty": "Easy",
+  "course": "Hash Maps",
+  "topic": "Hash maps",
+  "tags": [
+   "hash-map"
+  ],
+  "pattern": "Two-pass frequency map",
+  "summary": "Count costs, find the mode cost, then gather its books",
+  "brief": {
+   "statements": [
+    "Given a list of books, each with an id and a cost, return the ids of all books whose cost is the one shared by the most books, in any order.",
+    "Count costs, find the mode cost, then gather its books."
+   ],
+   "recipe": "costCount++; pick max-count cost; collect ids at that cost",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "guard-empty",
+   "sort-call",
+   "window-slide",
+   "hashmap-count"
+  ],
+  "similar": [
+   "prep-hash-maps-find-top-k-frequent-elements",
+   "prep-hash-maps-find-top-k-tweet-words-in-last",
+   "prep-hash-maps-object-as-key",
+   "prep-hash-maps-sort-pairs",
+   "prep-hash-maps-remove-duplicate-contacts"
+  ],
+  "legacyRoom": "hash-maps/find-most-popular-cost-books",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type Book struct {\n\tID   string\n\tCost int\n}\n\nfunc findMostPopularCostBooks(bookList []Book) []string {\n\tcostCount := make(map[int]int)\n\tfor _, b := range bookList {\n\t\tcostCount[b.Cost]++\n\t}\n\tbestCost, bestCnt := 0, 0\n\tfor cost, cnt := range costCount {\n\t\tif cnt > bestCnt {\n\t\t\tbestCnt = cnt\n\t\t\tbestCost = cost\n\t\t}\n\t}\n\tvar ids []string\n\tfor _, b := range bookList {\n\t\tif b.Cost == bestCost {\n\t\t\tids = append(ids, b.ID)\n\t\t}\n\t}\n\treturn ids\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\nclass Book:\n    def __init__(self, id: str, cost: int):\n        self.ID = id\n        self.Cost = cost\n\ndef findMostPopularCostBooks(bookList: List[Book]) -> List[str]:\n    costCount = {}\n    for b in bookList:\n        costCount[b.Cost] = costCount.get(b.Cost, 0) + 1\n    bestCost, bestCnt = 0, 0\n    for cost, cnt in costCount.items():\n        if cnt > bestCnt:\n            bestCnt = cnt\n            bestCost = cost\n    ids = []\n    for b in bookList:\n        if b.Cost == bestCost:\n            ids.append(b.ID)\n    return ids"
+  }
+ },
+ {
+  "id": "prep-hash-maps-find-top-k-frequent-elements",
+  "title": "Find top K frequent elements",
+  "difficulty": "Medium",
+  "course": "Hash Maps",
+  "topic": "Hash maps",
+  "tags": [
+   "hash-map",
+   "sorting"
+  ],
+  "pattern": "Frequency map + bucket sort",
+  "summary": "Bucket numbers by their frequency, then scan buckets high to low",
+  "brief": {
+   "statements": [
+    "Given an integer array a and an integer k, return the k values that occur most often in a, in any order.",
+    "Bucket numbers by their frequency, then scan buckets high to low."
+   ],
+   "recipe": "freq map; buckets[cnt]; collect from top until k",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "dequeue",
+   "enqueue",
+   "sort-call",
+   "swap",
+   "hashmap-count"
+  ],
+  "similar": [
+   "prep-sorting-top-k-frequent-elements",
+   "prep-hash-maps-get-all-element-counts",
+   "prep-hash-maps-find-most-popular-cost-books",
+   "prep-arrays-two-sum",
+   "prep-hash-maps-find-top-k-tweet-words-in-last"
+  ],
+  "legacyRoom": "hash-maps/find-top-k-frequent-elements",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func findTopKFrequentElements(a []int, k int) []int {\n\tfreq := make(map[int]int)\n\tfor _, x := range a {\n\t\tfreq[x]++\n\t}\n\tbuckets := make([][]int, len(a)+1)\n\tfor num, cnt := range freq {\n\t\tbuckets[cnt] = append(buckets[cnt], num)\n\t}\n\tvar res []int\n\tfor i := len(buckets) - 1; i >= 0 && len(res) < k; i-- {\n\t\tfor _, num := range buckets[i] {\n\t\t\tres = append(res, num)\n\t\t\tif len(res) == k {\n\t\t\t\tbreak\n\t\t\t}\n\t\t}\n\t}\n\treturn res\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from collections import defaultdict\nfrom typing import List\n\ndef topKFrequent(nums: List[int], k: int) -> List[int]:\n    freq = defaultdict(int)\n    for num in nums:\n        freq[num] += 1\n    buckets = [[] for _ in range(len(nums) + 1)]\n    for num, cnt in freq.items():\n        buckets[cnt].append(num)\n    res: List[int] = []\n    i = len(buckets) - 1\n    while i >= 0 and len(res) < k:\n        for num in buckets[i]:\n            res.append(num)\n            if len(res) == k:\n                return res\n        i -= 1\n    return res"
+  }
+ },
+ {
+  "id": "prep-hash-maps-find-top-k-tweet-words-in-last",
+  "title": "Find top K tweet words in a recent window",
+  "difficulty": "Medium",
+  "course": "Hash Maps",
+  "topic": "Hash maps",
+  "tags": [
+   "hash-map"
+  ],
+  "pattern": "Time-window filter + frequency map",
+  "summary": "Keep tweets inside [now-window, now], count words, take top k",
+  "brief": {
+   "statements": [
+    "Given tweets that each carry one word and a timestamp, the current time now, a window length and k, return the k most frequent words among tweets with now − window ≤ timestamp ≤ now, ordered by count (highest first) with ties in alphabetical order — or every such word if there are fewer than k.",
+    "Keep tweets inside [now-window, now], count words, take top k."
+   ],
+   "recipe": "filter by time; count; sort by cnt desc, then word asc; first k words",
+   "equation": null
+  },
+  "timeComplexity": "O(t log t)",
+  "spaceComplexity": "O(t)",
+  "echoes": [
+   "sort-call",
+   "hashmap-count"
+  ],
+  "similar": [
+   "prep-hash-maps-find-year-with-most-population",
+   "prep-hash-maps-find-most-popular-cost-books",
+   "prep-hash-maps-find-top-k-frequent-elements",
+   "prep-hash-maps-object-as-key",
+   "prep-hash-maps-sort-pairs"
+  ],
+  "legacyRoom": "hash-maps/find-top-k-tweet-words-in-last",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "import (\n\t\"sort\"\n)\n\ntype Tweet struct {\n\tWord string\n\tTime int\n}\n\ntype wordFreq struct {\n\tword string\n\tcnt  int\n}\n\nfunc findTopKTweetWordsInLast(tweets []Tweet, now int, window int, k int) []string {\n\tcounts := make(map[string]int)\n\tfor _, tw := range tweets {\n\t\tif tw.Time > now || now-tw.Time > window {\n\t\t\tcontinue\n\t\t}\n\t\tcounts[tw.Word]++\n\t}\n\titems := make([]wordFreq, 0, len(counts))\n\tfor word, cnt := range counts {\n\t\titems = append(items, wordFreq{word, cnt})\n\t}\n\tsort.Slice(items, func(i, j int) bool {\n\t\tif items[i].cnt != items[j].cnt {\n\t\t\treturn items[i].cnt > items[j].cnt\n\t\t}\n\t\treturn items[i].word < items[j].word\n\t})\n\tif k > len(items) {\n\t\tk = len(items)\n\t}\n\tres := make([]string, k)\n\tfor i := 0; i < k; i++ {\n\t\tres[i] = items[i].word\n\t}\n\treturn res\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from collections import Counter\n\ndef find_top_k_tweet_words_in_last(\n    tweets: list[tuple[str, int]], now: int, window: int, k: int\n) -> list[str]:\n    counts = Counter(word for word, timestamp in tweets if now - window <= timestamp <= now)\n    return [word for word, _ in sorted(counts.items(), key=lambda item: (-item[1], item[0]))[:k]]"
+  }
+ },
+ {
+  "id": "prep-hash-maps-find-x-to-make-array-sum-to-k",
+  "title": "Find X to make array sum to K",
+  "difficulty": "Medium",
+  "course": "Hash Maps",
+  "topic": "Hash maps",
+  "tags": [
+   "hash-map"
+  ],
+  "pattern": "Binary search on answer",
+  "summary": "Cap each value at x; cappedSum rises monotonically with x",
+  "brief": {
+   "statements": [
+    "Given a non-empty array a of positive integers and a target with 1 ≤ target ≤ sum(a), return the smallest integer x with min(a) ≤ x ≤ max(a) such that replacing every element larger than x by x leaves an array sum of at least target.",
+    "Cap each value at x; cappedSum rises monotonically with x."
+   ],
+   "recipe": "binary-search x on cappedSum(a,x) >= target",
+   "equation": null
+  },
+  "timeComplexity": "O(n log n + n log M)",
+  "spaceComplexity": "O(1)",
+  "echoes": [
+   "sort-call",
+   "window-slide",
+   "prefix-sum",
+   "binary-search-mid",
+   "binary-search-bound"
+  ],
+  "similar": [
+   "imp-47-maximum-length-of-ribbon-cut",
+   "imp-79-partition-array-into-two-arrays-to-minimize-sum-",
+   "prep-intervals-weighted-job-scheduler",
+   "binary-search",
+   "imp-50-find-right-interval"
+  ],
+  "legacyRoom": "hash-maps/find-x-to-make-array-sum-to-k",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "import (\n\t\"sort\"\n)\n\nfunc cappedSum(a []int, x int) int {\n\ts := 0\n\tfor _, v := range a {\n\t\tif v > x {\n\t\t\ts += x\n\t\t} else {\n\t\t\ts += v\n\t\t}\n\t}\n\treturn s\n}\n\nfunc findXToMakeArraySumToK(a []int, target int) int {\n\tsort.Ints(a)\n\tlo, hi := a[0], a[len(a)-1]\n\tfor lo < hi {\n\t\tmid := lo + (hi-lo)/2\n\t\tif cappedSum(a, mid) >= target {\n\t\t\thi = mid\n\t\t} else {\n\t\t\tlo = mid + 1\n\t\t}\n\t}\n\treturn lo\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\ndef capped_sum(a: List[int], x: int) -> int:\n    s = 0\n    for v in a:\n        if v > x:\n            s += x\n        else:\n            s += v\n    return s\n\ndef find_x_to_make_array_sum_to_k(a: List[int], target: int) -> int:\n    a.sort()\n    lo, hi = a[0], a[-1]\n    while lo < hi:\n        mid = lo + (hi - lo) // 2\n        if capped_sum(a, mid) >= target:\n            hi = mid\n        else:\n            lo = mid + 1\n    return lo"
+  }
+ },
+ {
+  "id": "prep-hash-maps-find-year-with-most-population",
+  "title": "Find year with most population",
+  "difficulty": "Medium",
+  "course": "Hash Maps",
+  "topic": "Hash maps",
+  "tags": [
+   "hash-map"
+  ],
+  "pattern": "Sweep line / delta map",
+  "summary": "+1 at birth, -1 at death+1; sweep years tracking running population",
+  "brief": {
+   "statements": [
+    "Given a non-empty list of people as [birth, death] year pairs, where each person counts as alive in every year from birth through death inclusive, return the earliest year in which the largest number of people were alive.",
+    "+1 at birth, -1 at death+1; sweep years tracking running population."
+   ],
+   "recipe": "delta[birth]++, delta[death+1]--; prefix-sum, track peak year",
+   "equation": null
+  },
+  "timeComplexity": "O(n log n)",
+  "spaceComplexity": "O(n)",
+  "echoes": [
+   "guard-empty",
+   "sort-call",
+   "hashmap-count"
+  ],
+  "similar": [
+   "prep-hash-maps-find-top-k-tweet-words-in-last",
+   "prep-hash-maps-object-as-key",
+   "prep-hash-maps-remove-duplicate-contacts",
+   "prep-hash-maps-find-most-popular-cost-books",
+   "prep-hash-maps-sort-pairs"
+  ],
+  "legacyRoom": "hash-maps/find-year-with-most-population",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "import (\n\t\"sort\"\n)\n\nfunc findYearWithMostPopulation(years [][]int) int {\n\tdelta := make(map[int]int)\n\tfor _, y := range years {\n\t\tbirth, death := y[0], y[1]\n\t\tdelta[birth]++\n\t\tdelta[death+1]--\n\t}\n\tyearKeys := make([]int, 0, len(delta))\n\tfor yr := range delta {\n\t\tyearKeys = append(yearKeys, yr)\n\t}\n\tsort.Ints(yearKeys)\n\tpop, bestPop, bestYear := 0, 0, 0\n\tfor _, yr := range yearKeys {\n\t\tpop += delta[yr]\n\t\tif pop > bestPop {\n\t\t\tbestPop = pop\n\t\t\tbestYear = yr\n\t\t}\n\t}\n\treturn bestYear\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import List\n\ndef findYearWithMostPopulation(years: List[List[int]]) -> int:\n    delta = {}\n    for y in years:\n        birth, death = y[0], y[1]\n        delta[birth] = delta.get(birth, 0) + 1\n        delta[death + 1] = delta.get(death + 1, 0) - 1\n    year_keys = sorted(delta.keys())\n    pop, best_pop, best_year = 0, 0, 0\n    for yr in year_keys:\n        pop += delta[yr]\n        if pop > best_pop:\n            best_pop = pop\n            best_year = yr\n    return best_year"
+  }
+ },
+ {
+  "id": "prep-hash-maps-object-as-key",
+  "title": "Object as key",
+  "difficulty": "Easy",
+  "course": "Hash Maps",
+  "topic": "Hash maps",
+  "tags": [
+   "hash-map"
+  ],
+  "pattern": "Custom hash key / struct map",
+  "summary": "The whole struct value is the map key; Go compares its fields",
+  "brief": {
+   "statements": [
+    "Given a list of students, each an {ID, Name} record, and a list of grade rows {Student: {ID, Name}, Grade}, return a {Student, Grade} row for every entry in the students list that has a grade row with the same ID and the same Name, in the order of the students list. A student listed twice gets a row each time; return an empty list if nothing matches.",
+    "The whole struct value is the map key; Go compares its fields."
+   ],
+   "recipe": "gradeOf := map[Student]int from the grade rows; append {s, gradeOf[s]} when ok",
+   "equation": null
+  },
+  "timeComplexity": "O(n + g)",
+  "spaceComplexity": "O(n + g)",
+  "echoes": [],
+  "similar": [
+   "prep-hash-maps-sort-pairs",
+   "prep-hash-maps-remove-duplicate-contacts",
+   "prep-hash-maps-find-most-popular-cost-books",
+   "prep-hash-maps-find-year-with-most-population",
+   "prep-hash-maps-find-top-k-frequent-elements"
+  ],
+  "legacyRoom": "hash-maps/object-as-key",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type Student struct {\n\tID   int\n\tName string\n}\n\ntype Graded struct {\n\tStudent Student\n\tGrade   int\n}\n\nfunc objectAsKey(students []Student, grades []Graded) []Graded {\n\tgradeOf := make(map[Student]int, len(grades))\n\tfor _, row := range grades {\n\t\tgradeOf[row.Student] = row.Grade\n\t}\n\tresult := make([]Graded, 0, len(students))\n\tfor _, s := range students {\n\t\tif grade, ok := gradeOf[s]; ok {\n\t\t\tresult = append(result, Graded{Student: s, Grade: grade})\n\t\t}\n\t}\n\treturn result\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import Dict, List, Tuple\n\ndef object_as_key(students: List[dict], grades: List[dict]) -> List[dict]:\n    grade_of: Dict[Tuple[int, str], int] = {}\n    for row in grades:\n        key = (row[\"Student\"][\"ID\"], row[\"Student\"][\"Name\"])\n        grade_of[key] = row[\"Grade\"]\n    result: List[dict] = []\n    for s in students:\n        key = (s[\"ID\"], s[\"Name\"])\n        if key in grade_of:\n            result.append({\"Student\": {\"ID\": key[0], \"Name\": key[1]}, \"Grade\": grade_of[key]})\n    return result"
+  }
+ },
+ {
+  "id": "prep-hash-maps-remove-duplicate-contacts",
+  "title": "Remove duplicate contacts",
+  "difficulty": "Medium",
+  "course": "Hash Maps",
+  "topic": "Hash maps",
+  "tags": [
+   "hash-map"
+  ],
+  "pattern": "Union-find via email index",
+  "summary": "Any shared email unions two contacts into one group",
+  "brief": {
+   "statements": [
+    "Given a list of contacts, each with a unique ID and a list of emails, where two contacts are the same person if they share an email directly or through a chain of shared emails, return one contact per person: for each group, in the order of its first contact, return the group's last contact in input order, unchanged.",
+    "Any shared email unions two contacts into one group."
+   ],
+   "recipe": "emailOwner seen -> union; else claim; emit one per root",
+   "equation": null
+  },
+  "timeComplexity": "O(n·e·log n)",
+  "spaceComplexity": "O(n·e)",
+  "echoes": [
+   "dequeue",
+   "enqueue",
+   "running-best",
+   "visited-mark"
+  ],
+  "similar": [
+   "prep-hash-maps-object-as-key",
+   "prep-hash-maps-sort-pairs",
+   "prep-hash-maps-find-most-popular-cost-books",
+   "prep-hash-maps-find-year-with-most-population",
+   "prep-hash-maps-find-top-k-frequent-elements"
+  ],
+  "legacyRoom": "hash-maps/remove-duplicate-contacts",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "type Contact struct {\n\tID     int\n\tEmails []string\n}\n\nfunc removeDuplicateContacts(contacts []Contact) []Contact {\n\tparent := make(map[int]int)\n\tfind := func(x int) int {\n\t\tfor parent[x] != x {\n\t\t\tparent[x] = parent[parent[x]]\n\t\t\tx = parent[x]\n\t\t}\n\t\treturn x\n\t}\n\tunion := func(a, b int) {\n\t\tra, rb := find(a), find(b)\n\t\tif ra != rb {\n\t\t\tparent[rb] = ra\n\t\t}\n\t}\n\temailOwner := make(map[string]int)\n\tbyID := make(map[int]Contact)\n\tfor _, c := range contacts {\n\t\tparent[c.ID] = c.ID\n\t\tbyID[c.ID] = c\n\t\tfor _, e := range c.Emails {\n\t\t\tif owner, ok := emailOwner[e]; ok {\n\t\t\t\tunion(c.ID, owner)\n\t\t\t} else {\n\t\t\t\temailOwner[e] = c.ID\n\t\t\t}\n\t\t}\n\t}\n\tseen := make(map[int]bool)\n\tvar out []Contact\n\tfor _, c := range contacts {\n\t\troot := find(c.ID)\n\t\tif seen[root] {\n\t\t\tcontinue\n\t\t}\n\t\tseen[root] = true\n\t\tout = append(out, byID[root])\n\t}\n\treturn out\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import Dict, List\n\nclass Contact:\n    def __init__(self, id: int, emails: List[str]):\n        self.id = id\n        self.emails = emails\n\ndef remove_duplicate_contacts(contacts: List[Contact]) -> List[Dict]:\n    parent: Dict[int, int] = {}\n\n    def find(x: int) -> int:\n        while parent[x] != x:\n            parent[x] = parent[parent[x]]\n            x = parent[x]\n        return x\n\n    def union(a: int, b: int) -> None:\n        ra, rb = find(a), find(b)\n        if ra != rb:\n            parent[rb] = ra\n    email_owner: Dict[str, int] = {}\n    by_id: Dict[int, Contact] = {}\n    for c in contacts:\n        parent[c.id] = c.id\n        by_id[c.id] = c\n        for e in c.emails:\n            if e in email_owner:\n                union(c.id, email_owner[e])\n            else:\n                email_owner[e] = c.id\n    seen: Dict[int, bool] = {}\n    out: List[Dict] = []\n    for c in contacts:\n        root = find(c.id)\n        if seen.get(root, False):\n            continue\n        seen[root] = True\n        rep = by_id[root]\n        out.append({\"ID\": rep.id, \"Emails\": rep.emails})\n    return out"
+  }
+ },
+ {
+  "id": "prep-hash-maps-sort-pairs",
+  "title": "Sort pairs",
+  "difficulty": "Medium",
+  "course": "Hash Maps",
+  "topic": "Hash maps",
+  "tags": [
+   "hash-map"
+  ],
+  "pattern": "Hash map chain reconstruction",
+  "summary": "key->next chain; the head is the key that is never a value",
+  "brief": {
+   "statements": [
+    "Given a map of origin → destination pairs that together form a single chain (no branches or cycles), return the pairs as \"origin-destination\" strings in the order the chain is traveled, starting from the origin that is never a destination.",
+    "key->next chain; the head is the key that is never a value."
+   ],
+   "recipe": "find start not in dest; walk the map building 'a-b'",
+   "equation": null
+  },
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "echoes": [],
+  "similar": [
+   "prep-hash-maps-object-as-key",
+   "prep-hash-maps-remove-duplicate-contacts",
+   "prep-hash-maps-find-most-popular-cost-books",
+   "prep-hash-maps-find-top-k-frequent-elements",
+   "prep-hash-maps-find-top-k-tweet-words-in-last"
+  ],
+  "legacyRoom": "hash-maps/sort-pairs",
+  "referenceSolution": {
+   "lang": "go",
+   "text": "func sortPairs(inputMap map[string]string) []string {\n\tdest := make(map[string]bool, len(inputMap))\n\tfor _, v := range inputMap {\n\t\tdest[v] = true\n\t}\n\tvar start string\n\tfor k := range inputMap {\n\t\tif !dest[k] {\n\t\t\tstart = k\n\t\t\tbreak\n\t\t}\n\t}\n\tvar route []string\n\tcur := start\n\tfor {\n\t\tnext, ok := inputMap[cur]\n\t\tif !ok {\n\t\t\tbreak\n\t\t}\n\t\troute = append(route, cur+\"-\"+next)\n\t\tcur = next\n\t}\n\treturn route\n}\n"
+  },
+  "portSolution": {
+   "lang": "python",
+   "text": "from typing import Dict, List\n\ndef sort_pairs(input_map: Dict[str, str]) -> List[str]:\n    dest = {}\n    for v in input_map.values():\n        dest[v] = True\n    start = \"\"\n    for k in input_map.keys():\n        if not dest.get(k, False):\n            start = k\n            break\n    route: List[str] = []\n    cur = start\n    while cur in input_map:\n        nxt = input_map[cur]\n        route.append(cur + \"-\" + nxt)\n        cur = nxt\n    return route"
+  }
+ }
+]

@@ -1,0 +1,58 @@
+{
+  "id": "prep-linked-lists-detect-loop",
+  "setting": "chain-workshop",
+  "kit": "two-walkers",
+  "settingLine": "Cool blue chain workshop with a five-node list and one curved return link to node 2.",
+  "anchor": {
+    "owner": null,
+    "beacon": "two-walkers",
+    "performer": "dex, h",
+    "action": "Dex and H point to the highlighted entry node 2 in the exact 1→2→3→4→5 loop.",
+    "face": "Dex: been-here-before, brows up, mouth slightly open, weight caught on the back foot; H: long stride, eyes on Dex's back, mouth closed."
+  },
+  "support": [],
+  "cast": [
+    "dex",
+    "h",
+    "prof-quest"
+  ],
+  "witness": {
+    "human": "prof-quest",
+    "doing": "one pace in on the side wall, a coil of chain in his arms, body and goggles turned to the prints lifting and re-laying",
+    "face": "flustered scramble: knees bent, arms juggling the coil, mouth open, eyes and goggles turned to the re-laying prints, weight forward"
+  },
+  "null_marker": null,
+  "data": "values=[1,2,3,4,5]; tail node 5 points back to index 1 (value 2). Return the loop entry node 2.",
+  "modifiers": [],
+  "props": [],
+  "turn": "Reset slow; lockstep finds entry",
+  "oddity": "the doorway-to-loop prints lift and re-lay themselves from Dex's boot around the ring to the loop's mouth, the same count of prints.",
+  "tone": {
+    "register": "hushed wonder",
+    "intensity": "medium",
+    "light": "cool dim workshop, one soft pool where the chain closes on itself as the single primary source, slow dust",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "a visited set to find the first repeated node — it works, but spends the memory the pointer reset avoids.",
+  "probe": {
+    "room": "blue workshop with five numbered nodes and a return arrow from 5 to 2",
+    "who": "Dex and H identifying the entry while Quest watches",
+    "impossible": "the last link bending back to the second node",
+    "means": "slow one, fast two until they meet; send slow back to the head; step both by one — they meet at the loop's entry"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/chain-workshop/two-walkers/prep-linked-lists-detect-loop/variants/room-extended.png",
+      "sha256": "95321379a5efe77aa4b204fa0ec82a2ef074f22de0457a8dfd86caddf0081b91",
+      "bytes": 2422550,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/linked-lists/detect-loop/extended.abb326777810.webp",
+      "optimizedSha256": "abb326777810fc9c2f0c3eadab78604cbc822e614a3c40d5e3436dbff662dfe3"
+    }
+  ]
+}

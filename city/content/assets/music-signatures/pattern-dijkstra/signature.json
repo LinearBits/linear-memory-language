@@ -1,0 +1,43 @@
+{
+  "$schema": "../signature.schema.json",
+  "schemaVersion": 1,
+  "patternId": "pattern-dijkstra",
+  "displayName": "Dijkstra",
+  "scope": "course",
+  "source": {
+    "collection": "pattern-memory-scenes",
+    "memorySceneId": "dijkstra",
+    "palace": "algorithms-house",
+    "semanticCue": "The lowest-cost pulse is chosen first and neighbours brighten outward in settled order."
+  },
+  "sceneAssetIds": ["lamp-carrier"],
+  "signature": {
+    "tempo": {"bpm": 106, "unit": "quarter"},
+    "meter": "4/4",
+    "bars": 4,
+    "tonality": {"tonic": "F-sharp", "mode": "dorian"},
+    "motif": {
+      "notation": "scale-degree",
+      "degrees": ["1", "2", "5", "3", "6", "4", "7", "8"],
+      "durations": ["e", "e", "q", "s", "s", "e", "e", "e"]
+    },
+    "leadTimbre": "muted piano and ticking mallet",
+    "arrangement": "Bar 1 states the hook clearly; bar 2 repeats it; bar 3 performs the semantic variation; bar 4 resolves to the tonic and loops seamlessly into bar 1.",
+    "semanticMapping": "The lowest-cost pulse is chosen first and neighbours brighten outward in settled order."
+  },
+  "generation": {
+    "promptFile": "prompt.md",
+    "negativePrompt": "No vocals, speech, lyrics, named artists, song or franchise imitation, recognizable existing melody, copyrighted samples, harsh retro-game beeps, alarms, trailer drums, cinematic risers, sudden impacts, dense ambience, long reverb, tempo drift, key change, fade-in, fade-out, silence pad, or audible loop seam."
+  },
+  "render": {
+    "seamlessLoop": true,
+    "sampleRateHz": 48000,
+    "bitDepth": 24,
+    "integratedLufs": -18,
+    "truePeakDbtp": -1,
+    "formats": ["wav", "ogg", "mp3"],
+    "reservedFiles": {"motifMidi": "motif.mid", "master": "loop-master.wav", "web": "loop.ogg", "fallback": "loop.mp3"}
+  },
+  "bindings": {"problemIds": []},
+  "status": "designed"
+}

@@ -1,0 +1,66 @@
+{
+  "id": "prep-math-k-closest-points-to-origin",
+  "setting": "pantry-run",
+  "kit": "magnifying-glass",
+  "settingLine": "A cartographer's workshop holds two squared-distance cards and one k-closest answer board.",
+  "anchor": {
+    "owner": null,
+    "beacon": "magnifying-glass",
+    "performer": "prof-quest",
+    "action": "Quest circles the (-2,2) card through a magnifier because its squared distance is 8 rather than 10.",
+    "face": "Detail fascination: leaning in past comfort, head craned over the lens, lids wide, mouth slightly open, brush paused, weight forward."
+  },
+  "support": [],
+  "cast": [
+    "prof-quest",
+    "link"
+  ],
+  "witness": {
+    "human": "link",
+    "doing": "mid-depth beside the run, both hands off the bins, body turned to the cards sliding toward the floor-mark",
+    "face": "Craft wince: brows knotted, one eye pinched shut, mouth pulled to one side, shoulders hunched, head turned to the sliding cards"
+  },
+  "null_marker": null,
+  "data": "The board reads k=1, (1,3) d²=10, (-2,2) d²=8, closest=(-2,2).",
+  "modifiers": [
+    {
+      "name": "sorting",
+      "where": "the point-cards already graded smallest-nearest along the run, handed over in order — no one performing the sort"
+    },
+    {
+      "name": "partitioning",
+      "where": "a plain divider standing in the run between the kept nearest cards and the rest"
+    }
+  ],
+  "props": [],
+  "turn": "Order by distance, keep k.",
+  "oddity": "Under the lens the nearest card's two lashed chips orbit each other, and the brass floor-mark drags the whole run sliding toward it.",
+  "tone": {
+    "register": "warm triumph",
+    "intensity": "medium",
+    "light": "Golden late wash raking from beside the doorway over the graded run, dust motes above the divider.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n log n)"
+  },
+  "trap": "Taking a square root for every distance — the ordering is identical on the squared value, and the root costs a pass of precision for nothing.",
+  "probe": {
+    "room": "the cartographer's workshop with two candidate point cards",
+    "who": "a white-haired explorer with a magnifying glass over the divider",
+    "impossible": "a magnifier selecting the lower squared distance without taking a square root",
+    "means": "sort the points by squared distance to the origin and slice the first k"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/pantry-run/magnifying-glass/prep-math-k-closest-points-to-origin/variants/room-extended.png",
+      "sha256": "10d69c1b87c48b2c5b0d663fa50770dae551f36fcf6f5535c2e6f3d9fe8c1973",
+      "bytes": 2931074,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/math/k-closest-points/extended.c602899fda57.webp",
+      "optimizedSha256": "c602899fda5722764cc70129a19b63b94163947619eed2335a939050382ba2eb"
+    }
+  ]
+}

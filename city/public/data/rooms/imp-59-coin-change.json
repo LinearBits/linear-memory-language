@@ -1,0 +1,76 @@
+{
+  "id": "imp-59-coin-change",
+  "setting": "pantry-run",
+  "kit": "big-head",
+  "settingLine": "A school cloakroom's steel locker wall: one shallow cubby per amount, painted green, wired-glass window at the far end.",
+  "anchor": {
+    "owner": null,
+    "beacon": "big-head",
+    "performer": "ness",
+    "action": "Bottom-up body — face/head and chest about 50% canonical scale, waist-to-sole lower body exactly three times waist-to-crown upper part and visibly dominant; one fingertip on an earlier cubby's coin stack, the other hand placing the fewest-coins stack in the current cubby.",
+    "face": "Calm upward build: brows level, mouth closed, gaze on the next state; weight grounded through one foot at the base or earlier state."
+  },
+  "support": [],
+  "cast": [
+    "ness",
+    "tya"
+  ],
+  "witness": {
+    "human": "tya",
+    "doing": "at the wall's far end with a coin tray held in both hands",
+    "face": "Curious smile: brows raised, eyes following the impossible backward arrow from amount six to three"
+  },
+  "null_marker": null,
+  "data": "Coin trays read 1, 3 and 4; cubby 3 holds one 3-coin and cubby 6 holds exactly two 3-coins, giving result 2 for amount 6.",
+  "modifiers": [],
+  "props": [
+    {
+      "id": "open-lids-behind",
+      "where": "cubby lids flipped up on every amount already filled, shut on the amounts ahead, boundary at her hip"
+    },
+    {
+      "id": "skipped-lid",
+      "where": "one shut lid between the opened ones — the coin too big for that amount, skipped by the loop"
+    }
+  ],
+  "turn": "Fewest coins reach back one.",
+  "oddity": "A gold arrow flies backward out of cubby 6 to the solved cubby 3 while a second 3-coin appears in the current cubby.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "subtle",
+    "light": "Warm even wash from the door side raking along the locker wall; chalk dust hanging in still air.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(amount * len(coins))"
+  },
+  "trap": "Take the largest coin that fits at every step: here 4 + 1 + 1 takes three coins, but 3 + 3 takes only two.",
+  "probe": {
+    "room": "the school cloakroom's locker wall with a backward gold arrow",
+    "who": "the bottom-up performer with a 50%-scale face/chest over a visibly dominant 3:1 waist-down body; fingertip on an earlier cubby's coins, a small girl with a coin tray watching",
+    "impossible": "a gold arrow flying backward from amount six to three while the second three-coin appears",
+    "means": "dp[6] reaches back to dp[3] and adds one 3-coin, giving two coins rather than greedy's three"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-visual-cue",
+      "sourcePath": "art/rooms/problems/pantry-run/big-head/imp-59-coin-change/variants/room-visual-cue-example-fixed.png",
+      "sha256": "faf8565df272b1057475138c3db93303dfaf27fd56f8721016da48ef93420997",
+      "bytes": 2234331,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/dynamic-programming/coin-change/visual-cue.5c18135421e2.webp",
+      "optimizedSha256": "5c18135421e2d2f230fca152450a88445fda749e7f524872cb04ec5fc6d3bb3f"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-alternate-visual-cue-v2-6",
+      "sourcePath": "art/rooms/problems/pantry-run/big-head/imp-59-coin-change/variants/room-visual-cue-v2.6.png",
+      "sha256": "93be18fd080898793477a3d1bbaaca164600cf4eaa4dcafe0b094b61e8f7e4f6",
+      "bytes": 2148025,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/dynamic-programming/coin-change/alternate/visual-cue-v2.6.5c8efd38aca2.webp",
+      "optimizedSha256": "5c8efd38aca2dd199fecbd2c7ae7ae41f348ac53a15a7a7fd95b8b0e85a6d24a"
+    }
+  ]
+}

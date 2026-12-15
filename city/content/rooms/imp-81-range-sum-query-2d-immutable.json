@@ -1,0 +1,76 @@
+{
+  "id": "imp-81-range-sum-query-2d-immutable",
+  "setting": "tiled-floor",
+  "kit": "magnifying-glass",
+  "settingLine": "A tiled floor room, bold checkerboard wall to wall, a wooden skirting strip framing the whole board.",
+  "anchor": {
+    "owner": null,
+    "beacon": "magnifying-glass",
+    "performer": "prof-quest",
+    "action": "Dinner-plate lens centered over the upper-right selected chip 3 inside the glowing query rectangle, brush paused in the other hand.",
+    "face": "Flustered scramble — knees bent, brows up, mouth open, goggles slid down, both hands steadying the nudged lens over the sliding chips"
+  },
+  "support": [],
+  "cast": [
+    "prof-quest"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "The three-by-four matrix reads [3,0,1,4], [5,6,3,2], [1,2,0,1]. The query rectangle spans rows 1-2, columns 1-2 and contains 6,3,2,0, summing to 11.",
+  "modifiers": [
+    {
+      "name": "running total or prefix accumulation",
+      "where": "a graduated jar standing on each tile, filled with everything above and left of that cell"
+    }
+  ],
+  "props": [
+    {
+      "id": "checker-chip-state",
+      "where": "every stored cell is a palm-sized chip in the floor's own checker pattern"
+    },
+    {
+      "id": "skirting-bounds",
+      "where": "the wooden skirting strip round the board — the padded zero row and column the table is built on"
+    }
+  ],
+  "turn": "Four corners answer any rectangle",
+  "oddity": "A golden boundary lights up only the four queried matrix cells 6, 3, 2, 0 and an answer plaque glows 11.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "subtle",
+    "light": "Warm even wash raking in from beside and above the doorway, still air, dust motes standing over the tiles",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(m·n) build, O(1) query"
+  },
+  "trap": "Add up every cell inside the rectangle on each query — the nested loop the cumulative table exists to delete.",
+  "probe": {
+    "room": "the checkerboard tiled floor with a skirting strip round it",
+    "who": "a white-haired explorer with a dinner-plate lens over one corner chip",
+    "impossible": "a golden 2-by-2 boundary igniting around exactly 6, 3, 2, 0 while a plaque lights to 11",
+    "means": "build a cumulative table once, then any rectangle is one plus minus minus plus of four corners"
+  },
+  "images": [
+    {
+      "role": "parent",
+      "roomId": "problem",
+      "sourcePath": "art/rooms/problems/tiled-floor/magnifying-glass/imp-81-range-sum-query-2d-immutable/room.png",
+      "sha256": "549ace5e55f57444c0ab99e9752aec146389164df05a73380fc3f7a4cc0c768d",
+      "bytes": 1618824,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/dynamic-programming/range-sum-query-2d-immutable.d689508f69a7.webp",
+      "optimizedSha256": "d689508f69a75e750fcf407bbe3b95db7fb6d662596341011431dfcd0c81dd89"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/tiled-floor/magnifying-glass/imp-81-range-sum-query-2d-immutable/variants/room-extended.png",
+      "sha256": "9dcf1e05b26ea11b523938287faff455c204113662f46ef61a8d74707f7a939f",
+      "bytes": 1637996,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/dynamic-programming/range-sum-query-2d-immutable/extended.aeffa27e7460.webp",
+      "optimizedSha256": "aeffa27e7460136f700bc2c80f9f754862639933f2f894af49fe30bf05867a8b"
+    }
+  ]
+}

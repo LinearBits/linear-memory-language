@@ -1,0 +1,19 @@
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.pdf binary
+*.woff binary
+*.woff2 binary
+
+# Authoring art that never ships in the Learn bundle is stored with Git LFS
+# (city/.gitattributes covers the Big O City library the same way).
+assets/**/*.png filter=lfs diff=lfs merge=lfs -text
+catalog/**/*.png filter=lfs diff=lfs merge=lfs -text
+
+/assets/memory-language/book-problems export-ignore
+/assets/memory-language/room-candidates export-ignore

@@ -1,0 +1,52 @@
+{
+  "id": "prep-design-detect-squares",
+  "setting": "workshop-bench",
+  "kit": "open-machine",
+  "settingLine": "A deep, walkable design workshop holds a point pegboard with a diagonal selector and square bars inside one open bench machine.",
+  "anchor": {
+    "owner": null,
+    "beacon": "open-machine",
+    "performer": "h",
+    "action": "H, the tall dad in navy with a star badge, holds a fixed brass selector at the open machine and narrows his eye toward the diagonal.",
+    "face": "H narrows one eye toward the diagonal that closes the square."
+  },
+  "support": [],
+  "cast": [
+    "h"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "staged input: {   \"ops\": [     {\"kind\": \"add\", \"point\": [0, 0]},     {\"kind\": \"add\", \"point\": [0, 1]},     {\"kind\": \"add\", \"point\": [1, 0]},     {\"kind\": \"count\", \"point\": [1, 1]}   ] }; output: 1.",
+  "modifiers": [],
+  "props": [],
+  "turn": "Diagonal fixes two remaining corners",
+  "oddity": "Each stored point has a count-1 tally and the output niche shows 1; the query point is visually distinct because it is not required to have been added.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "medium",
+    "light": "One task lamp lights the actor and changing miniature state across a deep, walkable workshop.",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(1) add · O(p) count"
+  },
+  "trap": "Try every triple of stored points as three corners — the cubic search the diagonal rule removes.",
+  "probe": {
+    "room": "the deep design workshop with its point pegboard with a diagonal selector and square bars",
+    "who": "H, the tall dad in navy with a star badge, holds a fixed brass selector at the open machine and narrows his eye toward the diagonal.",
+    "impossible": "Each stored point has a count-1 tally and the output niche shows 1; the query point is visually distinct because it is not required to have been added.",
+    "means": "count points in a map; for each stored point on a true diagonal from the query, multiply the three corner counts and add"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-visual-cue",
+      "sourcePath": "art/rooms/problems/workshop-bench/open-machine/prep-design-detect-squares/variants/room-grammar-v2-15-review.png",
+      "sha256": "d0899f108fb850cc405df97f4f754295042b749495a65a828912755a6a024024",
+      "bytes": 2359077,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/design/detect-squares/visual-cue.4f0d9ec2ac24.webp",
+      "optimizedSha256": "4f0d9ec2ac247f8d7d38e44a3f53d9dddcbcc039bde21c2c20089e6db0924214"
+    }
+  ]
+}

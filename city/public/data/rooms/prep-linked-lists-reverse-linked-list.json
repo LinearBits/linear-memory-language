@@ -1,0 +1,66 @@
+{
+  "id": "prep-linked-lists-reverse-linked-list",
+  "setting": "chain-workshop",
+  "kit": "re-link",
+  "settingLine": "Warm timber chain workshop with five-node input and reversed output boards beside Leo on a stool.",
+  "anchor": {
+    "owner": null,
+    "beacon": "re-link",
+    "performer": "leo",
+    "action": "Leo saves next and turns the current chain link toward prev between the exact input and reversed boards.",
+    "face": "caught thinking: brows up, mouth flattened, head and shoulders tipped toward the floating chain, weight rocked back, hands still on the live link"
+  },
+  "support": [],
+  "cast": [
+    "leo"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "Input [1,2,3,4,5] → reversed [5,4,3,2,1]; return prev at old tail 5.",
+  "modifiers": [
+    {
+      "name": "reversal",
+      "where": "the links behind him re-clipped to point the other way, the row turned about, standing still"
+    }
+  ],
+  "props": [
+    {
+      "id": "carabiner-saved-next",
+      "where": "a plain snap-hook on a short wrist cord clipped to the link just ahead of the live link"
+    },
+    {
+      "id": "cross-empty-slot",
+      "where": "the chain's first link, already turned, its clip hanging open toward nothing — prev began as None"
+    }
+  ],
+  "turn": "hold next before you flip",
+  "oddity": "the whole rest of the chain ahead floats level off his wrist cord like a kite line, every ceiling hook ahead standing empty",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "medium",
+    "light": "warm door-side wash in one shaft through the narrow window onto the live link, rolled sleeves, still air",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "flip the pointer before saving next, so the rest of the list is lost at the first link.",
+  "probe": {
+    "room": "workshop with 1→2→3→4→5 input and 5→4→3→2→1 result",
+    "who": "Leo on a stool with prev, curr, and next pointer tags",
+    "impossible": "the rest of the chain floating level off his wrist cord, the hooks ahead empty",
+    "means": "nxt = head.next; head.next = prev; prev = head; head = nxt"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/chain-workshop/re-link/prep-linked-lists-reverse-linked-list/variants/room-extended.png",
+      "sha256": "435fb164221d167d8dfe2262de6fb4630b972a45b8bc3c7b9f477fbae4a5cea3",
+      "bytes": 2821884,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/linked-lists/reverse-linked-list-drill/extended.0c761e3012da.webp",
+      "optimizedSha256": "0c761e3012da5747d7d4f37b425949183b6cc2b7e2df2964e3981f98921d5f4b"
+    }
+  ]
+}

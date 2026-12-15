@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "path": "content/memory-language/grammar.md",
+    "version": "v2.16",
+    "sha256": "387aca6ffc1abbacc37c624897de1053319be5142f8098de16762f4dbee7b79d"
+  },
+  "id": "cache-carrier",
+  "name": "Cache carrier",
+  "meaning": "retrieval of a completed saved answer for the same request instead of computing it again",
+  "observation": "An uncostumed floppy-eared golden dog carries a shallow fitted tray with several completed clay pieces in differently shaped recesses. Ness holds an empty scalloped mold toward it; the dog's nose is already under the one finished scalloped piece that fits, while the unused lump and shaping tool stay untouched beside her.",
+  "inference": "this exact request matches a finished answer already carried; retrieve that answer and skip the work.",
+  "hops": 2,
+  "code": "if key in cache: return cache[key]; otherwise compute, save cache[key] = result, then return result.",
+  "when": "The reference solution reuses a completed result keyed by the same input or state. Top-down DP still requires its big-head beacon; general caching does not become DP. Authoring limits: Show the matching request, completed answer and untouched recomputation together. Carrying arbitrary goods proves transport only. No basket, graduated vessel, owner costume, human minion or unfinished job; the fitted tray is not a DP table by itself. Cache expiry, eviction and cache-miss behavior require their own evidence.",
+  "guard": "Show an exact matching request, a finished saved answer and untouched recomputation; a generic load proves only transport.",
+  "budget": "The helper dog costs one character and one element including its fitted tray; its completed answers cost one DATA element, total two before the requester. Reuse an existing requester; a separate request group counts if not part of the existing work.",
+  "prompt": "Handcrafted 1:12 miniature diorama stop-motion still, 4:3, deep focus, warm workshop, one soft light. Canonical Ness, teen detective with long dark curls, black jacket and gold lapel badge, holds an empty scalloped clay mold in one hand. An uncostumed floppy-eared golden dog presents a shallow fitted back tray with three finished clay shapes in separate matching recesses. Its nose nudges the exact scalloped piece toward her matching mold. Untouched clay and an unused shaping tool sit beside her. Her knowing closed smile and the dog's eager whole-body lean make the ready answer funny. No basket, jars, labels, text, numbers, arrows, extra animals or extra pictures.",
+  "question": "Why can the detective leave the clay and tool untouched?",
+  "hint": "Compare her empty shape with the finished pieces already on the dog's tray.",
+  "nearMiss": "Transport of unrelated objects",
+  "nearMissRequires": "a load unrelated to the request; here the exact request-to-answer match and untouched recomputation show why this particular saved piece is returned",
+  "family": "inference",
+  "path": "memory-language/inference-cues/cache-carrier",
+  "spec": "memory-language/inference-cues/cache-carrier/spec.json",
+  "promptPath": "memory-language/inference-cues/cache-carrier/prompt.md",
+  "sheet": "memory-language/inference-cues/cache-carrier/sheet.png",
+  "artKey": "inference/cache-carrier",
+  "characterReferences": [
+    "memory-language/characters/ness/sheet.png"
+  ]
+}

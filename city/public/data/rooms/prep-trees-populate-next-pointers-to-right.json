@@ -1,0 +1,65 @@
+{
+  "id": "prep-trees-populate-next-pointers-to-right",
+  "setting": "stairwell-landing",
+  "kit": "gigabyte",
+  "settingLine": "Window-lit stairwell with seven-node tree and levelwise next links.",
+  "anchor": {
+    "owner": "gigabyte",
+    "beacon": null,
+    "performer": null,
+    "action": "Gigabyte wires 2 to 3, then 4 to 5 to 6 to 7 across the next level.",
+    "face": "Hunger-joy — mouth wide open in a grin, eyes crescent, belly forward, claws spread at the landing, rings spreading."
+  },
+  "support": [
+    {
+      "owner": null,
+      "beacon": null,
+      "performer": "bruno",
+      "doing": "at full height on the middle landing, boot on the first tread, palm flat on that landing's rail, facing up the well — the room's depth unit",
+      "face": "Measuring stillness — chin lifted, spine straight, mouth closed, gaze running up the well, palm flat on the rail"
+    }
+  ],
+  "cast": [
+    "bruno",
+    "tya"
+  ],
+  "witness": {
+    "human": "tya",
+    "doing": "two paces in on the side wall at the plate's near edge, a loose brass rail sleeve in both hands",
+    "face": "Shock — O-mouth, round eyes, whole body twisted toward the handrails clipping themselves into one another"
+  },
+  "null_marker": null,
+  "data": "Tree [1,2,3,4,5,6,7] → four non-null next links: 2→3, 4→5, 5→6, 6→7.",
+  "modifiers": [],
+  "props": [],
+  "turn": "This level wires the next.",
+  "oddity": "Each landing's handrail stretches sideways through empty air and clips itself into the next landing's rail as his ring passes beneath.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "medium",
+    "light": "warm even wash from the tall window over the well, dust hanging still in the shaft",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "Queue every level — the extra memory the next-links have already given you for free.",
+  "probe": {
+    "room": "stairwell with perfect seven-node tree and green level links",
+    "who": "a teal lizard mid-landing with rings in the floor, a big man measuring the well, a girl on the side wall",
+    "impossible": "horizontal links reaching right neighbors without changing tree edges",
+    "means": "walk the already-wired level; each node's next reaches the cousin, so wire left.next=right and right.next=cur.next.left, then drop to the leftmost"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/stairwell-landing/gigabyte/prep-trees-populate-next-pointers-to-right/variants/room-extended.png",
+      "sha256": "9cc2e9696098bf499f76ce94198e159109aa503fe037b0ebd8d5fa625dccf282",
+      "bytes": 2555874,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/trees/prep-trees-populate-next-pointers-to-right/extended.96d9f79032aa.webp",
+      "optimizedSha256": "96d9f79032aa7939047b4b152db6faa868288e8720f604c7400a51da63974da4"
+    }
+  ]
+}

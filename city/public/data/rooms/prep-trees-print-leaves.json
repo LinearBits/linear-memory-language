@@ -1,0 +1,65 @@
+{
+  "id": "prep-trees-print-leaves",
+  "setting": "stairwell-landing",
+  "kit": "badger",
+  "settingLine": "Stairwell with the full six-node tree and three highlighted leaf nodes.",
+  "anchor": {
+    "owner": "badger",
+    "beacon": null,
+    "performer": null,
+    "action": "Badger collects only the capped leaf nodes 4, 5, and 6.",
+    "face": "Determination — brows down and in, lids narrowed, lower lip out over a set jaw, head low, weight forward."
+  },
+  "support": [
+    {
+      "owner": null,
+      "beacon": null,
+      "performer": "ness",
+      "doing": "at full height on the upper landing, boot on the first tread, palm flat on the rail, facing up the well — the room's depth unit",
+      "face": "Measuring stillness — chin lifted, spine straight, mouth closed, gaze running up the well, palm flat on the rail"
+    }
+  ],
+  "cast": [
+    "ness",
+    "ben"
+  ],
+  "witness": {
+    "human": "ben",
+    "doing": "two paces in on the side wall at the plate's near edge, donut in one hand",
+    "face": "Wide-eyed surprise — brows shot up, round eyes, mouth open, head and chest snapped toward the unscrewing rail caps, donut forgotten"
+  },
+  "null_marker": null,
+  "data": "Tree [1,2,3,4,5,null,6] → leaves [4,5,6].",
+  "modifiers": [],
+  "props": [],
+  "turn": "Capped both sides means leaf.",
+  "oddity": "At every landing capped on both sides the two rail caps unscrew themselves and fall as pebbles into the basket at Badger's boot.",
+  "tone": {
+    "register": "hushed wonder",
+    "intensity": "medium",
+    "light": "cool dimness, the headlamp beam the room's single primary source, motes drifting through it",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": null,
+  "probe": {
+    "room": "stairwell with tree 1 / 2,3 / 4,5,null,6",
+    "who": "a miner badger with a floor basket at his boot, a teen detective measuring the well, a big kid on the side wall",
+    "impossible": "only the three capped leaf nodes lighting up and entering the output",
+    "means": "recurse both ways; when a node has no left and no right child, append it and return"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/stairwell-landing/badger/prep-trees-print-leaves/variants/room-extended.png",
+      "sha256": "5686ac5d19f674e7db6fbbbfade30c062befcbadc2661cf204b11e2180dddb88",
+      "bytes": 2287426,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/trees/prep-trees-print-leaves/extended.ad07335beedb.webp",
+      "optimizedSha256": "ad07335beedb192c92f32eaa45af6441a8cb3fe7bddf34f8aea957173d0780f0"
+    }
+  ]
+}

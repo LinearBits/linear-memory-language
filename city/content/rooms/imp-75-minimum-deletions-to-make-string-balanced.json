@@ -1,0 +1,80 @@
+{
+  "id": "imp-75-minimum-deletions-to-make-string-balanced",
+  "setting": "compositor-bench",
+  "kit": "rolled-sheet",
+  "settingLine": "Newspaper composing room: one long tile rail on a scarred bench, galley trays racked above, tall dusty windows.",
+  "anchor": {
+    "owner": null,
+    "beacon": "rolled-sheet",
+    "performer": "ness",
+    "action": "Bottom-up body — face/head and chest about 50% canonical scale, waist-to-sole lower body exactly three times waist-to-crown upper part and visibly dominant; beside the eight-tile rail, holding a two-mark clipboard as the third b and seventh a are crossed and the retained six-tile row settles below.",
+    "face": "Direct recognition — brows gently raised, small smile, gaze on the crossed tiles and retained row; long grounded legs support the bottom-up state."
+  },
+  "support": [
+    {
+      "owner": "buffer",
+      "beacon": null,
+      "performer": null,
+      "doing": "steadying the eight-letter source rail as two tiles cross out",
+      "face": "Unbothered serenity — half-lidded eyes, tiny smile, deliberate hands, head level, weight even"
+    }
+  ],
+  "cast": [
+    "ness"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "Eight source tiles read a a b a b b a b. Removing the b at index 2 and the a at index 6 leaves a a a b b b with two deletions.",
+  "modifiers": [],
+  "props": [],
+  "turn": "One a versus all b's.",
+  "oddity": "Two source tiles, the third b and seventh a, cross themselves out while the six retained tiles A A A B B B settle onto a lower rail.",
+  "tone": {
+    "register": "warm triumph",
+    "intensity": "medium",
+    "light": "Golden late wash from the door side, dust motes lifting over the rail, chins catching the warm edge.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n)"
+  },
+  "trap": "Try every cut point and recount a's after it and b's before it — quadratic rescanning of the same string.",
+  "probe": {
+    "room": "the composing room's long tile rail",
+    "who": "the bottom-up performer with compact upper body over long grounded legs holding a two-mark clipboard, with one tortoise steadying the source rail",
+    "impossible": "the third b and seventh a crossing themselves out while six retained tiles settle into A A A B B B",
+    "means": "one pass keeping deletions-so-far and the b count; take the cheaper of the two"
+  },
+  "images": [
+    {
+      "role": "parent",
+      "roomId": "problem",
+      "sourcePath": "art/rooms/problems/compositor-bench/rolled-sheet/imp-75-minimum-deletions-to-make-string-balanced/room.png",
+      "sha256": "24401db8d4a04e3ff790be14a979abcc8b46a002df956ac22bae4fb9506f6ec4",
+      "bytes": 1582814,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/dynamic-programming/minimum-deletions-balanced.347a7b2f5747.webp",
+      "optimizedSha256": "347a7b2f57476a98aa8e4070507f4a72a5fcd056b5b6f3ce18906ea009ffd07b"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/compositor-bench/rolled-sheet/imp-75-minimum-deletions-to-make-string-balanced/variants/room-extended.png",
+      "sha256": "83a628f126d36b22282bbbac00be6a3ed721dda114cc26c6a7fdf58b65942faa",
+      "bytes": 1638402,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/dynamic-programming/minimum-deletions-balanced/extended.7c4bc34c8cf0.webp",
+      "optimizedSha256": "7c4bc34c8cf0e23b3ce460bc612ec05958a013845cd1165c51b5e0b3cebaaf67"
+    },
+    {
+      "role": "extension",
+      "roomId": "problem-alternate-visual-cue-v2-6",
+      "sourcePath": "art/rooms/problems/compositor-bench/rolled-sheet/imp-75-minimum-deletions-to-make-string-balanced/variants/room-visual-cue-v2.6.png",
+      "sha256": "158d83390b1fa01a9250daea69e2f0cced79ae1e45b1cd4dcf4e29a6be0c5dd2",
+      "bytes": 2452873,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/dynamic-programming/minimum-deletions-balanced/alternate/visual-cue-v2.6.35cd291bf715.webp",
+      "optimizedSha256": "35cd291bf715237b9db7acdb613ebfc69410fceff3e5d5cecd157ea0eeb7047a"
+    }
+  ]
+}

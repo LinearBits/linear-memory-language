@@ -1,0 +1,374 @@
+/*
+ * Memory Palaces world picker: the featured banner and the gallery cards. Scoped
+ * under .erp-palaces, reading the --pl-* tokens from palaces.css; the façade
+ * drawings live in portrait.css.
+ */
+
+.erp-palaces .palaces-featured {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 0.7fr);
+  gap: 24px;
+  align-items: stretch;
+  overflow: hidden;
+  padding: 22px 24px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius, 12px);
+  background:
+    radial-gradient(
+      circle at 78% 30%,
+      color-mix(in srgb, var(--palace-glow) 14%, transparent),
+      transparent 45%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--palace-surface) 60%, var(--pl-ink)),
+      var(--pl-ink)
+    );
+  color: var(--pl-paper);
+  isolation: isolate;
+}
+
+.erp-palaces .palaces-featured__copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.erp-palaces .palaces-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  color: var(--pl-gold-bright);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.erp-palaces .palaces-eyebrow__dot {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--pl-gold);
+  box-shadow: 0 0 14px var(--pl-gold);
+}
+
+.erp-palaces .palaces-featured h2 {
+  margin: 0;
+  color: var(--pl-paper-bright);
+  font-family: var(--pl-display);
+  font-size: clamp(30px, 3.4vw, 48px);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+}
+
+.erp-palaces .palaces-featured h2 span {
+  display: block;
+  color: var(--pl-gold);
+  font-style: italic;
+}
+
+.erp-palaces .palaces-featured__lede {
+  max-width: 52ch;
+  margin: 14px 0 0;
+  color: var(--pl-b8bbc4);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.erp-palaces .palaces-featured__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  margin-top: 18px;
+}
+
+.erp-palaces .palaces-featured__cta,
+.erp-palaces .palaces-card__enter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 40px;
+  padding-block: 0;
+  padding-inline: 18px 16px;
+  border-radius: 999px;
+  background: var(--pl-gold);
+  color: var(--pl-171006);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition:
+    background 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+.erp-palaces .palaces-featured__cta:hover,
+.erp-palaces .palaces-card__enter:hover {
+  background: var(--pl-gold-bright);
+  box-shadow: 0 10px 28px rgba(241, 189, 98, 0.18);
+  transform: translateY(-1px);
+}
+
+.erp-palaces .palaces-featured__note {
+  color: var(--pl-d1d3d9);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.erp-palaces .palaces-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin: 20px 0 0;
+}
+
+.erp-palaces .palaces-stats div {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0 8px;
+  align-items: baseline;
+}
+
+.erp-palaces .palaces-stats dt {
+  order: 1;
+  color: var(--pl-8d94a5);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.erp-palaces .palaces-stats dd {
+  margin: 0;
+  color: var(--pl-paper-bright);
+  font-family: var(--pl-display);
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+}
+
+.erp-palaces .palaces-featured__stage {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: flex-end;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 120px 120px 18px 18px;
+  background:
+    linear-gradient(180deg, rgba(59, 68, 119, 0.32), rgba(10, 14, 27, 0.9)),
+    repeating-linear-gradient(90deg, transparent 0 47px, rgba(255, 255, 255, 0.025) 48px);
+}
+
+.erp-palaces .palaces-featured__stage .palace-portrait {
+  height: 250px;
+  transform: scale(0.86);
+  transform-origin: bottom center;
+}
+
+.erp-palaces .palaces-featured__caption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 4px 0 14px;
+  color: var(--pl-8d94a5);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.erp-palaces .palaces-featured__rule {
+  width: 20px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.erp-palaces .palaces-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius, 12px);
+  background:
+    radial-gradient(
+      circle at 50% 23%,
+      color-mix(in srgb, var(--palace-glow) 11%, transparent),
+      transparent 33%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--palace-surface) 72%, var(--pl-151b2b)),
+      var(--pl-0d121f)
+    );
+  color: var(--pl-paper);
+  transition:
+    border-color 220ms ease,
+    transform 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.erp-palaces .palaces-card:hover {
+  border-color: color-mix(in srgb, var(--palace-accent) 46%, transparent);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.24);
+  transform: translateY(-3px);
+}
+
+.erp-palaces .palaces-card__topline {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--pl-7f8797);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.erp-palaces .palaces-card .palace-portrait {
+  height: 220px;
+  transform: scale(0.78);
+  transition: transform 280ms ease;
+}
+
+.erp-palaces .palaces-card:hover .palace-portrait {
+  transform: scale(0.82) translateY(-4px);
+}
+
+.erp-palaces .palaces-card__copy {
+  position: relative;
+  z-index: 2;
+  padding: 0 18px 14px;
+}
+
+.erp-palaces .palaces-card__topline + .palaces-card__copy {
+  padding-top: 16px;
+}
+
+.erp-palaces .palaces-card__tagline {
+  margin: 0 0 8px;
+  color: var(--palace-accent);
+  font-family: var(--pl-display);
+  font-size: 15px;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.erp-palaces .palaces-card h3 {
+  margin: 0;
+  color: var(--pl-paper-bright);
+  font-family: var(--pl-display);
+  font-size: 28px;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  overflow-wrap: break-word;
+}
+
+.erp-palaces .palaces-card__description {
+  margin: 8px 0 12px;
+  color: var(--pl-989eac);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.erp-palaces .palaces-card__meta {
+  display: flex;
+  gap: 14px;
+  color: var(--pl-8d93a1);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.erp-palaces .palaces-card__meta span + span::before {
+  margin-inline-end: 14px;
+  color: var(--palace-accent);
+  content: '◆';
+  font-size: 6px;
+}
+
+.erp-palaces .palaces-card__progress {
+  display: grid;
+  gap: 6px;
+  margin-top: 12px;
+  color: var(--pl-b8bbc4);
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.erp-palaces .palaces-progress {
+  display: block;
+  height: 5px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.erp-palaces .palaces-progress--on-panel {
+  background: color-mix(in oklab, var(--text, currentColor) 10%, transparent);
+}
+
+.erp-palaces .palaces-progress > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--palace-accent), var(--palace-glow));
+  transition: width 400ms ease;
+}
+
+.erp-palaces .palaces-progress > span:dir(rtl) {
+  background: linear-gradient(270deg, var(--palace-accent), var(--palace-glow));
+}
+
+.erp-palaces .palaces-card__enter {
+  margin: auto 16px 16px;
+  align-self: stretch;
+}
+
+@media (max-width: 760px) {
+  .erp-palaces .palaces-featured {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 18px;
+  }
+
+  .erp-palaces .palaces-featured__stage {
+    display: none;
+  }
+}
+
+@media print {
+  .erp-palaces .palaces-featured,
+  .erp-palaces .palaces-card {
+    break-inside: avoid;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .erp-palaces .palaces-featured__cta:hover,
+  .erp-palaces .palaces-card__enter:hover,
+  .erp-palaces .palaces-card:hover {
+    transform: none;
+  }
+
+  .erp-palaces .palaces-card:hover .palace-portrait {
+    transform: scale(0.78);
+  }
+}

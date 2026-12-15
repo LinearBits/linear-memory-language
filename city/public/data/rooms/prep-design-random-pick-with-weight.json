@@ -1,0 +1,52 @@
+{
+  "id": "prep-design-random-pick-with-weight",
+  "setting": "workshop-bench",
+  "kit": "open-machine",
+  "settingLine": "A deep, walkable design workshop holds a weighted ticket ruler with prefix pegs and a search caliper inside one open bench machine.",
+  "anchor": {
+    "owner": null,
+    "beacon": "open-machine",
+    "performer": "link",
+    "action": "Link, goggles up with chains clipped only to his belt, operates fixed caliper controls inside the open machine and studies ticket 4 at the amber endpoint.",
+    "face": "Link studies ticket 4 at the amber range endpoint."
+  },
+  "support": [],
+  "cast": [
+    "link"
+  ],
+  "witness": null,
+  "null_marker": null,
+  "data": "staged input: {   \"weights\": [1, 3],   \"targets\": [1, 4] }; output: [0, 1].",
+  "modifiers": [],
+  "props": [],
+  "turn": "Ticket falls into weighted prefix range",
+  "oddity": "The two physical ticket cups hold 1 and 4, and their output windows read 0 and 1. The near-left shelf searched jar by jar is the slower linear-pick trap.",
+  "tone": {
+    "register": "steady craft",
+    "intensity": "medium",
+    "light": "One task lamp lights the actor and changing miniature state across a deep, walkable workshop.",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n) build · O(log n) pick"
+  },
+  "trap": "Walk the prefix row from the front to find the slice — a linear pick where the sorted row already allows binary search.",
+  "probe": {
+    "room": "the deep design workshop with its weighted ticket ruler with prefix pegs and a search caliper",
+    "who": "Link, goggles up with chains clipped only to his belt, operates fixed caliper controls inside the open machine and studies ticket 4 at the amber endpoint.",
+    "impossible": "The two physical ticket cups hold 1 and 4, and their output windows read 0 and 1. The near-left shelf searched jar by jar is the slower linear-pick trap.",
+    "means": "accumulate the weights into a prefix row, draw a random ticket in one to the total, and binary-search the first jar that reaches it"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-visual-cue",
+      "sourcePath": "art/rooms/problems/workshop-bench/open-machine/prep-design-random-pick-with-weight/variants/room-grammar-v2-15-review.png",
+      "sha256": "622f22aa03589c923eb49a179e84be8ce1db8d2688852b07256a0de846c71adf",
+      "bytes": 2376883,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/design/random-pick-with-weight/visual-cue.6eb153dd2860.webp",
+      "optimizedSha256": "6eb153dd2860b27c399174868bb378a7a903faae23db64c565c5bb0271365ed4"
+    }
+  ]
+}

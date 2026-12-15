@@ -1,0 +1,67 @@
+{
+  "id": "imp-46-search-in-rotated-sorted-array",
+  "setting": "pantry-run",
+  "kit": "too-hot-too-cold",
+  "settingLine": "A long pantry bin run of glass jars that turns a wall corner, sliding partitions narrowing the corridor.",
+  "anchor": {
+    "owner": null,
+    "beacon": "too-hot-too-cold",
+    "performer": "tya",
+    "action": "Frozen mid-test: bare palm flat on the frost-rimed middle jar of what remains open, other hand shoving the discarded half's partition shut behind her.",
+    "face": "Too cold: leaning in, brows knotted, lips pursed, testing hand still ON the middle jar, weight off the rejected side."
+  },
+  "support": [],
+  "cast": [
+    "tya",
+    "leo"
+  ],
+  "witness": {
+    "human": "leo",
+    "doing": "one pace inside on the side wall, a jar lid forgotten in both hands, body turned to the bend",
+    "face": "Quick shock: brows shot up, eyes round, mouth open, head thrown toward the folding corner, heels rocked back."
+  },
+  "null_marker": null,
+  "data": "Seven jars in one connected input order 4, 5, 6, 7, 0, 1, 2. Leo holds target 0; its answer is zero-based index 4.",
+  "modifiers": [
+    {
+      "name": "sorting",
+      "where": "one connected run reads 4, 5, 6, 7, 0, 1, 2: both sides increase, with the single sorted-order break between 7 and 0"
+    }
+  ],
+  "props": [
+    {
+      "id": "lidded-run-ahead",
+      "where": "one bin lid ahead of her hip already flipped open — the run ends the instant a jar matches the key"
+    }
+  ],
+  "turn": "One half is always sorted.",
+  "oddity": "Under her palm the run folds through the solid wall corner and comes back tiny — the giant jar and a thimble jar touching.",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "medium",
+    "light": "One cool pool of lamplight down the narrowing run, the bend beyond it in shadow, dust hanging still.",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(log n)"
+  },
+  "trap": "Scan the bins one by one, or sort the run first — both throw away the half that is already in order.",
+  "probe": {
+    "room": "the pantry bin run that turns a corner, its side walls sliding in",
+    "who": "a small girl with her palm flat on the middle jar, pushing a partition shut",
+    "impossible": "the run folding through the wall corner, the giant jar touching a thimble jar",
+    "means": "test mid; whichever half is sorted, ask whether the key lies inside it, else take the other half"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-alternate-visual-cue-v2-6",
+      "sourcePath": "art/rooms/problems/pantry-run/too-hot-too-cold/imp-46-search-in-rotated-sorted-array/variants/room-visual-cue-v2.6.png",
+      "sha256": "2fc7ffa943036e7904c1e7b5c40e349dbb123696d2848fc9a6b1c5f067129425",
+      "bytes": 2238220,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/binary-search/imp-46-search-in-rotated-sorted-array/alternate/visual-cue-v2.6.eef6acfe5065.webp",
+      "optimizedSha256": "eef6acfe5065ecc1e9fe462337525aefb71ecd775e0c2ec6d95fe90c7eca5811"
+    }
+  ]
+}

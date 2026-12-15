@@ -1,0 +1,57 @@
+{
+  "id": "prep-intervals-distance-of-nearest-stores",
+  "setting": "pantry-run",
+  "kit": "magnifying-glass",
+  "settingLine": "Corner-shop stockroom: a large coordinate map board shows two stores and two customers under a skylight.",
+  "anchor": {
+    "owner": null,
+    "beacon": "magnifying-glass",
+    "performer": "prof-quest",
+    "action": "Quest compares the shortest squared-distance cords from C1 to S1 and C2 to S2 while Ness checks output [2,5].",
+    "face": "Detail fascination: lens angled toward the shortest customer-to-store cord on the coordinate map."
+  },
+  "support": [],
+  "cast": [
+    "prof-quest",
+    "ness"
+  ],
+  "witness": {
+    "human": "ness",
+    "doing": "at the map edge checking the two customer answers in order",
+    "face": "A skeptical glance at the two squared-distance calculations, then recognition of the shorter cords."
+  },
+  "null_marker": null,
+  "data": "Coordinate map with stores S1=(0,0), S2=(4,0) and customers C1=(1,1), C2=(3,2). Their nearest squared distances are 2 and 5.",
+  "modifiers": [],
+  "props": [],
+  "turn": "Measure all; keep the smallest.",
+  "oddity": "The shortest cord for each customer glows on the map while its squared-distance calculation becomes a number on the answer strip.",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "medium",
+    "light": "One pool of skylight on the lens as the room's primary source, the run's ends in long shadow, dust hanging",
+    "deepSource": true
+  },
+  "climb": {
+    "complexity": "O(s · c)"
+  },
+  "trap": null,
+  "probe": {
+    "room": "the corner-shop stockroom with its coordinate map of stores and customers",
+    "who": "Quest compares the shortest squared-distance cords from C1 to S1 and C2 to S2 while Ness checks output [2,5].",
+    "impossible": "The shortest cord for each customer glows on the map while its squared-distance calculation becomes a number on the answer strip.",
+    "means": "for each customer compare squared Euclidean distances to every store; preserve customer order and return [2,5]"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/pantry-run/magnifying-glass/prep-intervals-distance-of-nearest-stores/variants/room-extended.png",
+      "sha256": "d05e9ccd192603076588ae769516b672a42f31c50b5d99a5e65fee66b5957deb",
+      "bytes": 2582421,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/intervals/distance-of-nearest-stores/extended.cb014b0fd62f.webp",
+      "optimizedSha256": "cb014b0fd62fead76ee614cf5ca088183fffbbdd6569966fdb90585fa4bac395"
+    }
+  ]
+}

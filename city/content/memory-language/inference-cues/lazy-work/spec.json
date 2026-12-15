@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "path": "content/memory-language/grammar.md",
+    "version": "v2.16",
+    "sha256": "387aca6ffc1abbacc37c624897de1053319be5142f8098de16762f4dbee7b79d"
+  },
+  "id": "lazy-work",
+  "name": "Lazy work",
+  "meaning": "computation begun only when its value is first requested",
+  "observation": "Ben rests at a clean clay bench with untouched lumps and unused molds. Tya's outstretched hand brings one empty star-shaped mold into his free hand; only the matching lump beneath that hand is newly pressed, while every unrequested lump remains smooth. His other hand still holds his donut.",
+  "inference": "the arriving request is what starts this work; the unrequested work has not been done.",
+  "hops": 1,
+  "code": "Store a thunk or uninitialized slot; on first demand, evaluate the requested value. Retain it only if the reference also specifies caching.",
+  "when": "The reference uses lazy evaluation, a generator's next demand, or initialization on first use. Authoring limits: The request must physically initiate the first operation beside untouched work. Sleepiness or a person waiting alone proves nothing. This is not automatic memoization, a queued job already underway, or segment-tree lazy propagation; that existing technique keeps lazy-switch.",
+  "guard": "The arriving request initiates the first physical change beside untouched work; waiting alone or an already-running job cannot prove this.",
+  "budget": "Ben and the requester count as two characters and elements; request mold and untouched work are one DATA group. Reuse an existing bench and tool; no separate waiting tableau.",
+  "prompt": "Handcrafted 1:12 miniature diorama stop-motion still, 4:3, deep focus, warm clay workshop, one soft light. Canonical Ben, broad kid in navy hoodie with badge, keeps a pink donut in one hand at a clean bench of untouched smooth clay lumps. Canonical Tya, high ponytail, pink hoodie over T tee, has just placed one empty star mold into his free hand. Freeze the contact that starts the FIRST press into the one matching lump; every other lump remains smooth and every unused tool pristine. Ben's relaxed half-lidded closed smile and Tya's eager forward lean make his last-moment start funny. No finished stock, sleeping worker, gears, clocks, labels or text beyond canonical costume text.",
+  "question": "What finally starts the work on this one piece?",
+  "hint": "Follow the arriving hand to the first changed lump and compare the untouched neighbors.",
+  "nearMiss": "A job already running before anyone asked",
+  "nearMissRequires": "progress predating the request; here the request makes the first contact with an otherwise untouched setup",
+  "family": "inference",
+  "path": "memory-language/inference-cues/lazy-work",
+  "spec": "memory-language/inference-cues/lazy-work/spec.json",
+  "promptPath": "memory-language/inference-cues/lazy-work/prompt.md",
+  "sheet": "memory-language/inference-cues/lazy-work/sheet.png",
+  "artKey": "inference/lazy-work",
+  "characterReferences": [
+    "memory-language/characters/tya/sheet.png",
+    "memory-language/characters/ben/sheet.png"
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "id": "prep-strings-strings-differ-by-one-character",
+  "setting": "compositor-bench",
+  "kit": "buffer",
+  "settingLine": "Compositor's bench in a green-tiled dairy room, the free-standing key-cabinet pegboard nested at the bench's far end within reach",
+  "anchor": {
+    "owner": "buffer",
+    "beacon": null,
+    "performer": null,
+    "action": "Lifting a short word rail to a cabinet hook with its second tile pulled out and held in his other hand; the hook already carries an identical gapped rail",
+    "face": "Unbothered serenity: half-lidded eyes, tiny smile, head tilted up to the hook, rail lifted in one hand, pulled tile pinched in the other, weight even"
+  },
+  "support": [],
+  "cast": [
+    "tya"
+  ],
+  "witness": {
+    "human": "tya",
+    "doing": "one pace inside on the side wall, a tray of spare word rails in her hands, whole body twisted toward the fusing rails",
+    "face": "Shock: O-mouth, round eyes, brows high, whole body twisted toward the two rails fusing on the hook, tray tipping"
+  },
+  "null_marker": null,
+  "data": "Word rails a b c d, a c b d, a a c d on the bench; Buffer lifts a a c d with its second tile pulled; the hook holds a b c d, second tile gone",
+  "modifiers": [
+    {
+      "name": "duplicate detection",
+      "where": "the gapped rail in Buffer's hand and the gapped rail already on the hook are unmistakably identical — the seen-set hit"
+    }
+  ],
+  "props": [
+    {
+      "id": "map-bare-tag-vs-keyed-tag",
+      "where": "a SET — each masked rail hung alone on its hook, nothing beneath it; one hook row per masked column, the earlier column's row already hung"
+    }
+  ],
+  "turn": "Mask one column, find repeat",
+  "oddity": "As the tile comes out, the two gapped rails slide into each other on the hook and fuse into one, light showing only through the shared gap",
+  "tone": {
+    "register": "quiet suspense",
+    "intensity": "subtle",
+    "light": "Door-side cool wash across the green tiles, long shadows off the pegboard hooks, held still air",
+    "deepSource": false
+  },
+  "climb": {
+    "complexity": "O(n·L)"
+  },
+  "trap": "Compare every pair of words character by character — n-squared pairs, each L long.",
+  "probe": {
+    "room": "the green-tiled dairy bench with a pegboard of hooks",
+    "who": "a tortoise hanging a word rail with one tile pulled out, a small girl in shock",
+    "impossible": "two gapped rails fusing into one on the hook",
+    "means": "for each column, mask it with a wildcard and hash every word; a repeat means two words differ only there"
+  },
+  "images": [
+    {
+      "role": "extension",
+      "roomId": "problem-extended",
+      "sourcePath": "art/rooms/problems/compositor-bench/buffer/prep-strings-strings-differ-by-one-character/variants/room-extended.png",
+      "sha256": "32aecd0478dfa6f4982f669dbd1bf23eb002f1fed2968582e82bddbc1459c574",
+      "bytes": 1520226,
+      "license": "CC-BY-NC-ND-4.0",
+      "assetKey": "memory-scenes/problems/strings/strings-differ-by-one-character/extended.59da3717a272.webp",
+      "optimizedSha256": "59da3717a272a4465febb27d2f31e20860257f1e790b3f29a22cf7df5da32559"
+    }
+  ]
+}

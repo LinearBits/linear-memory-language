@@ -1,0 +1,11 @@
+Use case: stylized-concept.
+Asset type: finished customer-facing Memory Language rule-study illustration.
+Input images: supplied character model sheets are identity and costume references only; DO NOT reproduce the reference sheet layout, captions, multiple poses, or a character lineup. Create one new unified scene.
+Composition: landscape 4:3 single cinematic image, rich spatial depth, camera close enough that the physical proof occupies the foreground and reads at small card size. Keep all required evidence inside a safe margin. High-end expressive feature-animation 3D render, soft tactile materials, clearly separated silhouettes, warm polished lighting. No title, caption, watermark, border, inset, explanatory diagram, or labels.
+Canonical scene contract:
+Handcrafted 1:12 miniature diorama stop-motion still, 4:3, deep focus, warm craft workshop, one soft light. Canonical Bruno, bald muscular man, beard, black UNO tee, comically leans his weight onto a plain hand stamp whose broad star die is seated in an ALREADY complete hardened star impression. Show the finished star contour all around the matching die, perfectly aligned, with the stamp's wide flat shoulders resting on the slab so the die cannot deepen it. The slab stays whole with exactly one crisp star impression and no new mark, crack or loose material. Bruno has level brows, half-lowered lids, a small closed smile and shoulders settled over both hands, gaze on the unchanged fit. No second impression, extra people, gears, arrows or text beyond canonical costume text.
+Physical proof to preserve exactly:
+Bruno presses a broad star stamp back into its already complete hardened star impression. The stamp fits the visible finished contour exactly and its flat shoulders rest against the slab; the slab neither gains another mark nor moves deeper.
+Guard:
+Show an already complete matching result, a repeated operation and no accumulating change. Do not equate idempotence with purity, exactly-once execution, an unchanged return value, or immunity to different requests and external side effects. A fixed capacity limit alone is saturated-bound; here the completed result matches this exact operation.
+Do not write conceptual or programming labels in the image. The humor comes from the visible physical consequence and the character's expressive pose.
