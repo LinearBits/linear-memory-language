@@ -1,0 +1,27 @@
+{
+  "siteRevision": "3c86b23abae06436f03db345b48fb39d6b44adc3",
+  "noticeRevision": "73f182e2ae0dab15bf5f9344f0a7b8e134021b28",
+  "source": "https://github.com/LinearBits/linear-memory-language-oss/tree/73f182e2ae0dab15bf5f9344f0a7b8e134021b28",
+  "sha256": {
+    "LICENSE": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
+    "NOTICE": "54e068a9a5e0786986c6367d52a5c84b24710b24c7d194f3a5325904386e5de4",
+    "LICENSE-MAP.md": "ee37e8aebe060d57e96c89531273a9b037f4d799b049b133a3f7618aee981ff2",
+    "LICENSE-CONTENT.md": "18b8e3c76b6db4de41efbc4c07b8a95e2c537cc5234e8cf975abc3e82041f885",
+    "CLA.md": "229434391856d5762788c420cfdb50b25869062e153e7af9bee424a2cbfe2537",
+    "TRADEMARKS.md": "4fb9412691117db6be5972b96af7f0e7a8b8b05ebae603d1bcf315632d3e72f0",
+    "COMMERCIAL-LICENSE.md": "376e1e9135d3f5623edf35a17d07d9480bc808ec46b94ed0051a07b0c41a4501",
+    "city/LICENSE-MAP.md": "3fbe8a33891d227770fe4e308aefcde897c1f3325fce3d43398de1dc60dffe28",
+    "city/LICENSE": "0aa93f6de4cb54828295fa5866e0a547b3e34538d4170c036fed5586ce4a677e",
+    "city/LICENSE-CONTENT.md": "4b81e0dab53204bcc43f19950221f6506887b8be47ce95f8db71bb7d29c13b91"
+  },
+  "additionalNotices": {
+    "rooms-3d-LICENSE.txt": {
+      "sha256": "140b2c6945948193103ea72cb1c5c9e38204a999035b38e845ad05cbc9fc1a73",
+      "generatorRevision": "3c86b23abae06436f03db345b48fb39d6b44adc3"
+    },
+    "THIRD-PARTY-NOTICES.md": {
+      "sha256": "9c52f1f4f6c6cbf18793c9920eb9d22ab328815983b7ff3ccfa2386e4d0f0873",
+      "generatorRevision": "3c86b23abae06436f03db345b48fb39d6b44adc3"
+    }
+  }
+}
