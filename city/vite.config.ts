@@ -10,6 +10,7 @@ const rooms3d = existsSync(sibling)
   : path.resolve(here, 'node_modules/@linearbits/rooms-3d/src');
 
 export default defineConfig({
+  build: { license: { fileName: 'THIRD-PARTY-NOTICES.md' } },
   plugins: [{
     name: 'rooms-3d-license',
     generateBundle() {
