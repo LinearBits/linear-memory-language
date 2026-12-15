@@ -1,6 +1,6 @@
 # The Memory Language
 
-[**Explore Big O City**](https://linearbits.github.io/linear-memory-language-oss/) · [Mobile screenshot](docs/screenshots/big-o-city-mobile.png) · [Source release and 3D utilities](https://github.com/LinearBits/linear-memory-language-oss/releases/tag/release/2026-12-15-oss)
+[**Explore Big O City**](https://linearbits.github.io/linear-memory-language-oss/) · [Mobile screenshot](docs/screenshots/big-o-city-mobile.png) · [Room library](docs/screenshots/room-library.png) · [Source release and 3D utilities](https://github.com/LinearBits/linear-memory-language-oss/releases/tag/release/2026-12-15-oss)
 
 [![Big O City and the open room library](docs/screenshots/big-o-city.png)](https://linearbits.github.io/linear-memory-language-oss/)
 
