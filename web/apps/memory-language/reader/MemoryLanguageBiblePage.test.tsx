@@ -262,6 +262,11 @@ describe('MemoryLanguageBiblePage', () => {
       target: { value: 'no such chapter' },
     });
     expect(within(path).getByText(/No chapters match/)).toBeTruthy();
+    fireEvent.click(within(path).getByRole('button', { name: 'Clear filters' }));
+    expect(document.activeElement?.id).toBe('mlquiz-chapter-search');
+    expect(path.querySelectorAll('.mlquiz-launch-card')).toHaveLength(
+      MEMORY_LANGUAGE_QUIZ_CHAPTERS.length,
+    );
   });
 
   it('opens the quiz dialog from the hero and counts its answers on the passport', async () => {
@@ -387,7 +392,18 @@ describe('MemoryLanguageBiblePage', () => {
       `${firstChapter.questions.length}/${firstChapter.questions.length}`,
     );
     expect(cards[0]!.className).toContain('is-mastered');
-    expect(cards[1]!.textContent).toContain(
+    const filters = within(screen.getByRole('group', { name: 'Chapter progress' }));
+    fireEvent.click(filters.getByRole('button', { name: 'Mastered 1' }));
+    expect(launcher.querySelectorAll('.mlquiz-launch-card')).toHaveLength(1);
+    expect(within(launcher).getByText(firstChapter.title)).toBeTruthy();
+    fireEvent.click(filters.getByRole('button', { name: 'In progress 0' }));
+    expect(launcher.querySelectorAll('.mlquiz-launch-card')).toHaveLength(0);
+    fireEvent.click(filters.getByRole('button', { name: /^To try/ }));
+    expect(within(launcher).queryByText(firstChapter.title)).toBeNull();
+    expect(launcher.querySelectorAll('.mlquiz-launch-card')).toHaveLength(
+      MEMORY_LANGUAGE_QUIZ_CHAPTERS.length - 1,
+    );
+    expect(launcher.querySelector('.mlquiz-launch-card')?.textContent).toContain(
       `0/${MEMORY_LANGUAGE_QUIZ_CHAPTERS[1]!.questions.length}`,
     );
   });

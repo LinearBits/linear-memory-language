@@ -48,6 +48,17 @@ export function MemoryLanguageBiblePage() {
   const progress = useMemoryLanguageQuizProgress();
   const completeSet = useMemo(() => new Set(progress.completed), [progress.completed]);
   const completedCount = completeSet.size;
+  const chapters = useMemo(
+    () =>
+      MEMORY_LANGUAGE_CHAPTER_INDEX.map((chapter, index) => {
+        const done = chapter.questionIds.filter((id) => completeSet.has(id)).length;
+        return { chapter, index, done };
+      }),
+    [completeSet],
+  );
+  const mastered = chapters.filter(
+    ({ chapter, done }) => done === chapter.questionIds.length,
+  ).length;
   const completion = completionPercent(completedCount, MEMORY_LANGUAGE_QUESTION_COUNT);
   const allComplete = completedCount === MEMORY_LANGUAGE_QUESTION_COUNT;
 
@@ -59,7 +70,6 @@ export function MemoryLanguageBiblePage() {
 
   return (
     <div className="memlang-page mlbible" data-testid="memory-language-showcase">
-      <div className="mlbible-aurora" aria-hidden />
       <div className="mlbible-wrap">
         <header className="mlbible-hero">
           <div className="mlbible-hero-copy">
@@ -95,7 +105,10 @@ export function MemoryLanguageBiblePage() {
                 <strong>{MEMORY_LANGUAGE_QUESTION_COUNT}</strong> picture quizzes · two to a spread
               </span>
               <span>
-                <strong>{MEMORY_LANGUAGE_CHAPTER_INDEX.length}</strong> chapters
+                <strong>{chapters.length}</strong> chapters
+              </span>
+              <span>
+                <strong>{mastered}</strong> mastered
               </span>
             </div>
           </div>
@@ -138,7 +151,7 @@ export function MemoryLanguageBiblePage() {
         </section>
 
         <QuizLauncher
-          completeSet={completeSet}
+          chapters={chapters}
           headingRef={quizHeadingRef}
           allComplete={allComplete}
           onOpenChapter={openQuizDialog}
@@ -367,25 +380,38 @@ function CharacterCastGallery() {
  * dialog.
  */
 function QuizLauncher({
-  completeSet,
+  chapters,
   headingRef,
   allComplete,
   onOpenChapter,
 }: {
-  completeSet: ReadonlySet<string>;
+  chapters: { chapter: MemoryLanguageChapterSummary; index: number; done: number }[];
   headingRef: RefObject<HTMLHeadingElement | null>;
   allComplete: boolean;
   onOpenChapter: (chapterId?: string) => void;
 }) {
   const [search, setSearch] = useState('');
+  const searchInput = useRef<HTMLInputElement>(null);
+  const [filter, setFilter] = useState<'all' | 'new' | 'started' | 'mastered'>('all');
   const query = search.trim().toLowerCase();
-  const chapters = useMemo(
-    () =>
-      MEMORY_LANGUAGE_CHAPTER_INDEX.filter((chapter) =>
-        `${chapter.title} ${chapter.eyebrow} ${chapter.summary}`.toLowerCase().includes(query),
-      ),
-    [query],
+  const matches = chapters.filter(({ chapter }) =>
+    [chapter.title, chapter.eyebrow, chapter.summary].join(' ').toLowerCase().includes(query),
   );
+  const filters = [
+    { id: 'all', label: 'All', rows: matches },
+    { id: 'new', label: 'To try', rows: matches.filter(({ done }) => done === 0) },
+    {
+      id: 'started',
+      label: 'In progress',
+      rows: matches.filter(({ chapter, done }) => done > 0 && done < chapter.questionIds.length),
+    },
+    {
+      id: 'mastered',
+      label: 'Mastered',
+      rows: matches.filter(({ chapter, done }) => done === chapter.questionIds.length),
+    },
+  ] as const;
+  const visible = filters.find(({ id }) => id === filter)!.rows;
   return (
     <section
       id="memory-language-quiz-panel"
@@ -404,27 +430,47 @@ function QuizLauncher({
       <div className="mlquiz-search-row">
         <label htmlFor="mlquiz-chapter-search">Find a chapter</label>
         <input
+          ref={searchInput}
           id="mlquiz-chapter-search"
           type="search"
           value={search}
           onChange={(event) => setSearch(event.target.value)}
           placeholder="Search topics or chapters"
         />
-        <span role="status">{countLabel(chapters.length, 'chapter')}</span>
+        <span role="status">{countLabel(visible.length, 'chapter')}</span>
+        {search || filter !== 'all' ? (
+          <button
+            type="button"
+            onClick={() => {
+              setSearch('');
+              setFilter('all');
+              searchInput.current?.focus();
+            }}
+          >
+            Clear filters
+          </button>
+        ) : null}
+      </div>
+      <div className="mlquiz-filters" role="group" aria-label="Chapter progress">
+        {filters.map(({ id, label, rows }) => (
+          <button key={id} type="button" aria-pressed={filter === id} onClick={() => setFilter(id)}>
+            {label} <span>{rows.length}</span>
+          </button>
+        ))}
       </div>
 
       <nav className="mlquiz-launcher" aria-label="Open a quiz chapter">
-        {chapters.map((chapter) => (
+        {visible.map(({ chapter, index, done }) => (
           <QuizChapterCard
             key={chapter.id}
             chapter={chapter}
-            index={MEMORY_LANGUAGE_CHAPTER_INDEX.indexOf(chapter)}
-            completeSet={completeSet}
+            index={index}
+            done={done}
             onOpen={onOpenChapter}
           />
         ))}
       </nav>
-      {!chapters.length ? <p className="mlquiz-empty">No chapters match “{search}”.</p> : null}
+      {!visible.length ? <p className="mlquiz-empty">No chapters match these filters.</p> : null}
 
       <div className="mlquiz-end">
         <div>
@@ -448,15 +494,14 @@ function QuizLauncher({
 function QuizChapterCard({
   chapter,
   index,
-  completeSet,
+  done,
   onOpen,
 }: {
   chapter: MemoryLanguageChapterSummary;
   index: number;
-  completeSet: ReadonlySet<string>;
+  done: number;
   onOpen: (chapterId: string) => void;
 }) {
-  const done = chapter.questionIds.filter((id) => completeSet.has(id)).length;
   const total = chapter.questionIds.length;
   const mastered = done === total;
   return (

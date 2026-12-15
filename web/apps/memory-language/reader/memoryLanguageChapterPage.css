@@ -6,6 +6,9 @@
   --chapter-line: var(--border);
   --chapter-accent-ink: color-mix(in oklab, var(--chapter-accent, var(--accent)) 45%, var(--text));
   flex: 1 1 auto;
+  container: chapter / inline-size;
+  overflow-wrap: anywhere;
+  font-family: var(--sans, system-ui, sans-serif);
   width: 100%;
   height: 100%;
   min-height: 0;
@@ -26,6 +29,9 @@
 
 .memory-language-chapter__breadcrumbs {
   display: flex;
+  flex-wrap: wrap;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--chapter-line);
   gap: 8px;
   color: var(--chapter-muted);
   font-size: 0.82rem;
@@ -46,17 +52,17 @@
   margin: 0 0 10px;
   color: var(--chapter-accent-ink);
   font-size: 0.75rem;
-  font-weight: 850;
+  font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
 .memory-language-chapter__hero h1 {
   margin: 0;
-  font-family: Georgia, serif;
-  font-size: clamp(2.35rem, 6vw, 4.5rem);
-  line-height: 1;
-  letter-spacing: -0.05em;
+  font-weight: 600;
+  font-size: clamp(1.7rem, 4cqi, 2.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
 }
 
 .memory-language-chapter__hero > div {
@@ -69,7 +75,7 @@
 .memory-language-chapter__hero > div span {
   padding: 5px 9px;
   border: 1px solid var(--chapter-line);
-  border-radius: 999px;
+  border-radius: 5px;
   color: var(--chapter-muted);
   font-size: 0.72rem;
 }
@@ -91,7 +97,7 @@
   color: var(--accent-contrast);
   font: inherit;
   font-size: 0.9rem;
-  font-weight: 850;
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -102,8 +108,8 @@
 
 .memory-language-chapter__section-heading h2 {
   margin: 0;
-  font-family: Georgia, serif;
-  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-weight: 600;
+  font-size: clamp(1.15rem, 2.5cqi, 1.5rem);
   letter-spacing: -0.035em;
 }
 
@@ -187,7 +193,16 @@
   text-align: right;
 }
 
-@media (max-width: 640px) {
+.memory-language-chapter :is(button, a):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.memory-language-chapter__pager a:hover {
+  border-color: var(--accent);
+}
+
+@container chapter (max-width: 40rem) {
   .memory-language-chapter__sheet {
     width: min(100% - 20px, 1120px);
     padding-top: 14px;

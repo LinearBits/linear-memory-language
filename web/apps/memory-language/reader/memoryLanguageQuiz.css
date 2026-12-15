@@ -26,34 +26,9 @@
   color: inherit;
 }
 
-.mlbible-aurora {
-  position: absolute;
-  inset: -12rem 0 auto auto;
-  width: min(54rem, 100%);
-  height: 36rem;
-  pointer-events: none;
-  opacity: 0.45;
-  /* Feathered with colour stops, never `filter: blur` — this element sits inside
-     the page scroller (`.memlang-page.mlbible` is `overflow-y: auto`), and a
-     blurred layer there repaints on every scroll frame. Same rule the landing
-     states in `shell/home/landing.css`. */
-  background:
-    radial-gradient(
-      ellipse 62% 58% at 30% 60%,
-      rgba(61, 220, 132, 0.2) 0%,
-      rgba(61, 220, 132, 0.08) 36%,
-      transparent 72%
-    ),
-    radial-gradient(
-      ellipse 56% 52% at 70% 30%,
-      rgba(79, 200, 196, 0.14) 0%,
-      rgba(79, 200, 196, 0.05) 38%,
-      transparent 76%
-    );
-}
-
 .mlbible-wrap {
   position: relative;
+  container: memory-reader / inline-size;
   width: min(100%, 1260px);
   margin: 0 auto;
   padding: 0 clamp(12px, 2vw, 24px) 52px;
@@ -100,7 +75,6 @@
 
 .mlbible-eyebrow span {
   color: var(--ml-green);
-  text-shadow: 0 0 16px rgba(61, 220, 132, 0.75);
 }
 
 .mlbible-hero h1 {
@@ -108,7 +82,8 @@
   margin: 0;
   color: var(--ml-hero-ink);
   font-family: var(--ml-serif);
-  font-size: clamp(30px, 3.6vw, 48px);
+  font-size: clamp(28px, 3.2cqi, 40px);
+  overflow-wrap: anywhere;
   font-weight: 580;
   letter-spacing: -0.045em;
   line-height: 1.02;
@@ -192,29 +167,35 @@
 }
 
 .mlbible-secondary:hover {
-  border-color: rgba(140, 230, 180, 0.38);
+  border-color: var(--ml-green);
   background: var(--ml-panel2);
 }
 
 .mlbible-stats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 16px;
-  margin-top: 15px;
-  color: var(--ml-dim);
-  font-family: var(--ml-mono);
-  font-size: 11px;
+  display: grid;
+  grid-template-columns: 1.65fr 1fr 1fr;
+  gap: 8px;
+  margin-top: 16px;
 }
 
 .mlbible-stats span {
-  display: inline-flex;
-  gap: 6px;
-  align-items: baseline;
+  min-width: 0;
+  border: 1px solid var(--ml-line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: var(--ml-panel);
+  color: var(--ml-mut);
+  font-size: 12px;
+  overflow-wrap: anywhere;
 }
 
 .mlbible-stats strong {
+  display: block;
+  margin-bottom: 3px;
   color: var(--ml-ink);
-  font-size: 13px;
+  font-size: 20px;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
 }
 
 .mlbible-hero-scene,
@@ -342,7 +323,7 @@
   gap: 8px;
   align-items: center;
   margin: 14px 0 20px;
-  padding: 3px 8px;
+  padding: 10px 12px;
   border: 1px solid var(--ml-line);
   border-radius: 10px;
   background: var(--ml-panel);
@@ -393,15 +374,14 @@
   height: 7px;
   overflow: hidden;
   border-radius: 999px;
-  background: rgba(180, 220, 195, 0.09);
+  background: var(--ml-panel3);
 }
 
 .mlbible-progress span {
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, var(--ml-teal), var(--ml-green));
-  box-shadow: 0 0 18px rgba(61, 220, 132, 0.45);
+  background: var(--ml-green);
   transition: width 350ms ease;
 }
 
@@ -439,6 +419,7 @@
 
 .mlquiz-search-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 12px;
   margin: 14px 0;
@@ -452,15 +433,75 @@
 }
 
 .mlquiz-search-row input {
-  flex: 1;
+  flex: 1 1 12rem;
   min-width: 0;
   max-width: 420px;
-  padding: 10px 13px;
+  padding: 9px 12px;
   border: 1px solid var(--ml-line2);
   border-radius: 10px;
   background: var(--ml-panel);
   color: var(--ml-ink);
   font-size: 13px;
+}
+
+.mlquiz-search-row button,
+.mlquiz-filters button {
+  flex: none;
+  padding: 8px 10px;
+  border: 1px solid var(--ml-line);
+  border-radius: 6px;
+  background: var(--ml-panel);
+  color: var(--ml-mut);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.mlquiz-filters {
+  display: flex;
+  gap: 4px;
+  margin: 0 0 14px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--ml-line);
+}
+
+.mlquiz-filters button {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.mlquiz-filters button span {
+  display: inline-block;
+  margin-left: 3px;
+  border-radius: 4px;
+  padding: 1px 6px;
+  background: var(--ml-panel3);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+}
+
+.mlquiz-filters button[aria-pressed='true'] {
+  color: var(--ml-ink);
+  box-shadow: inset 0 -2px var(--ml-green);
+}
+
+.mlquiz-search-row button:hover,
+.mlquiz-filters button:hover {
+  color: var(--ml-ink);
+  background: var(--ml-panel2);
+}
+
+.mlquiz-search-row :is(input, button):focus-visible,
+.mlquiz-filters button:focus-visible {
+  outline: 2px solid var(--ml-green);
+  outline-offset: -2px;
+}
+
+.mlquiz-empty {
+  padding: 16px;
+  border: 1px dashed var(--ml-line2);
+  border-radius: 8px;
+  text-align: center;
 }
 
 .mlquiz-search-row input::placeholder {
@@ -480,7 +521,7 @@
   flex-direction: column;
   overflow: hidden;
   border: 1px solid var(--ml-line);
-  border-radius: 16px;
+  border-radius: 8px;
   background: var(--ml-panel);
   scroll-margin-top: 120px;
 }
@@ -588,7 +629,7 @@
   height: 22px;
   place-items: center;
   border-radius: 7px;
-  background: rgba(180, 220, 195, 0.09);
+  background: var(--ml-panel3);
   color: var(--ml-mut);
   font-family: var(--ml-mono);
   font-size: 10px;
@@ -723,7 +764,7 @@
   margin: 6px 0 0;
   padding: 14px 16px;
   border: 1px solid var(--ml-line);
-  border-radius: 16px;
+  border-radius: 8px;
   background: var(--ml-panel);
 }
 
@@ -750,7 +791,7 @@
   text-transform: uppercase;
 }
 
-@media (max-width: 1180px) {
+@container memory-reader (max-width: 70rem) {
   .mlbible-hero {
     grid-template-columns: minmax(0, 1fr);
     align-items: start;
@@ -762,7 +803,7 @@
   }
 }
 
-@media (max-width: 920px) {
+@container memory-reader (max-width: 57.5rem) {
   .mlbible-hero {
     grid-template-columns: 1fr;
     min-height: 0;
@@ -784,11 +825,7 @@
   }
 }
 
-@media (max-width: 680px) {
-  .mlbible-wrap {
-    padding-inline: 14px;
-  }
-
+@container memory-reader (max-width: 42.5rem) {
   .mlbible-hero {
     gap: 16px;
     padding-top: 18px;
@@ -796,7 +833,7 @@
 
   .mlbible-hero h1 {
     max-width: 14ch;
-    font-size: clamp(35px, 8vw, 44px);
+    font-size: clamp(26px, 7cqi, 34px);
   }
 
   .mlbible-hero-actions {
@@ -810,15 +847,8 @@
     padding-inline: 16px;
   }
 
-  .mlbible-stats {
-    gap: 7px 14px;
-  }
-
   .mlbible-stats span {
-    display: inline-flex;
-    padding: 0;
-    border: 0;
-    background: none;
+    padding: 8px;
   }
 
   .mlbible-hero-rail {
@@ -889,15 +919,7 @@
   }
 }
 
-@media (max-width: 420px) {
-  .mlbible-wrap {
-    padding-inline: 10px;
-  }
-
-  .mlbible-hero h1 {
-    font-size: 35px;
-  }
-
+@container memory-reader (max-width: 26.25rem) {
   .mlbible-lede {
     font-size: 14px;
   }
@@ -922,7 +944,11 @@
   }
 
   .mlbible-stats {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .mlbible-stats span:first-child {
+    grid-column: 1 / -1;
   }
 
   .mlbible-passport-mark {
@@ -994,7 +1020,7 @@
   flex-direction: column;
   overflow: hidden;
   border: 1px solid var(--ml-line2);
-  border-radius: 16px;
+  border-radius: 8px;
   background: var(--ml-panel);
 }
 
@@ -1101,7 +1127,7 @@
   flex-direction: column;
   overflow: hidden;
   border: 1px solid var(--ml-line);
-  border-radius: 16px;
+  border-radius: 8px;
   background: var(--ml-panel);
 }
 
@@ -1244,7 +1270,7 @@
   min-width: 0;
   overflow: hidden;
   border: 1px solid var(--ml-line2);
-  border-radius: 16px;
+  border-radius: 8px;
   background: var(--ml-panel);
 }
 
@@ -1302,21 +1328,9 @@
 
 .mlquiz-launcher {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr));
   gap: 10px;
   margin: 0 0 18px;
-}
-
-@media (min-width: 860px) {
-  .mlquiz-launcher {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 1400px) {
-  .mlquiz-launcher {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
 }
 
 .mlquiz-launch-card {
@@ -1324,18 +1338,9 @@
   flex-direction: column;
   min-width: 0;
   border: 1px solid var(--ml-line);
-  border-radius: 14px;
-  background:
-    linear-gradient(
-      120deg,
-      color-mix(in srgb, var(--district-accent, #3ddc84) 7%, transparent),
-      transparent 46%
-    ),
-    var(--ml-panel);
-  transition:
-    border-color 140ms ease,
-    transform 140ms ease,
-    background 140ms ease;
+  border-radius: 8px;
+  background: var(--ml-panel);
+  transition: border-color 140ms ease;
 }
 
 .mlquiz-launch-card__main {
@@ -1356,7 +1361,8 @@
 
 .mlquiz-launch-card__read {
   align-self: flex-start;
-  margin: auto 14px 11px 60px;
+  margin: auto 14px 8px 60px;
+  padding: 6px 0;
   color: var(--ml-green-light);
   font-family: var(--ml-mono);
   font-size: 10px;
@@ -1371,8 +1377,7 @@
 
 .mlquiz-launch-card:hover,
 .mlquiz-launch-card:focus-within {
-  border-color: color-mix(in srgb, var(--district-accent, #3ddc84) 55%, transparent);
-  transform: translateY(-1px);
+  border-color: var(--ml-green);
 }
 
 .mlquiz-launch-card__badge {
@@ -1382,7 +1387,7 @@
   height: 30px;
   border: 1px solid color-mix(in srgb, var(--district-accent, #3ddc84) 45%, transparent);
   border-radius: 9px;
-  color: var(--district-accent, var(--ml-green));
+  color: var(--ml-ink);
   font-family: var(--ml-mono);
   font-size: 12px;
   font-weight: 700;
@@ -1391,6 +1396,7 @@
 
 .mlquiz-launch-card__body {
   display: grid;
+  overflow-wrap: anywhere;
   gap: 2px;
   min-width: 0;
 }
@@ -1413,10 +1419,6 @@
 }
 
 .mlquiz-launch-card__summary {
-  display: -webkit-box;
-  overflow: hidden;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
   color: var(--ml-mut);
   font-size: 12px;
   line-height: 1.4;
@@ -1454,6 +1456,24 @@
   border-color: rgba(61, 220, 132, 0.4);
   color: var(--ml-green);
   background: var(--ml-green-deep);
+}
+
+@container memory-reader (max-width: 24rem) {
+  .mlquiz-launch-card__main {
+    grid-template-columns: 30px minmax(0, 1fr);
+    gap: 8px;
+    align-items: start;
+  }
+
+  .mlquiz-launch-card__score {
+    grid-column: 2;
+    display: flex;
+    align-items: center;
+  }
+
+  .mlquiz-launch-card__read {
+    margin-left: 52px;
+  }
 }
 
 .mlquiz-launch-card__main:focus-visible,

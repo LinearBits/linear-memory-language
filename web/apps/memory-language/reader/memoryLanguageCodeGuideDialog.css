@@ -20,7 +20,7 @@
   min-width: 0;
   overflow: hidden;
   border: 1px solid var(--ml-line2);
-  border-radius: 16px;
+  border-radius: 8px;
   background: var(--ml-panel);
 }
 
@@ -28,14 +28,15 @@
   min-height: 118px;
   padding: 17px 18px 13px;
   border-bottom: 1px solid var(--ml-line);
-  background: linear-gradient(115deg, rgba(79, 200, 196, 0.08), transparent 72%);
+  background: var(--ml-panel2);
 }
 
 .mlcg-card-head h3 {
   margin: 6px 0 5px;
   color: var(--ml-ink);
   font-family: var(--ml-serif);
-  font-size: clamp(20px, 1.7vw, 25px);
+  font-size: clamp(17px, 1.7vw, 21px);
+  overflow-wrap: anywhere;
   font-weight: 600;
 }
 
