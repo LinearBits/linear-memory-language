@@ -4,8 +4,9 @@ import { defineModule } from '@linearbits/sdk';
 /**
  * Big O City and Memory Language: the explorable 3D city of 16 algorithm
  * districts, the library of Memory Language rooms, and the grammar every
- * room follows, at `/erp/big-o-city`. The pages live in `@memory/city`; Learn
- * serves the runtime data from `public/erp-apps/big-o-city/`.
+ * room follows, at `/learn/memory/city` (with `/erp/big-o-city` redirecting
+ * here). The pages live in `@memory/city`; Learn serves the runtime data from
+ * `public/erp-apps/big-o-city/`.
  */
 export default defineModule({
   id: 'big-o-city',
@@ -17,6 +18,8 @@ export default defineModule({
   category: 'Learning',
   order: 60,
   scope: 'both',
+  basePath: '/learn/memory/city',
+  featureFlag: 'memory_language',
   backendModules: [],
   pages: [
     {

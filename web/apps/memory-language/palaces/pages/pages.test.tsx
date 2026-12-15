@@ -13,8 +13,8 @@ function renderAt(path: string) {
   return render(
     <MemoryRouter initialEntries={[path]}>
       <Routes>
-        <Route path="/erp/palaces" element={<PalacesPage />} />
-        <Route path="/erp/palaces/play/:worldId" element={<PlayPalacePage />} />
+        <Route path="/learn/memory/palaces" element={<PalacesPage />} />
+        <Route path="/learn/memory/palaces/play/:worldId" element={<PlayPalacePage />} />
       </Routes>
     </MemoryRouter>,
   );
@@ -33,7 +33,7 @@ afterEach(() => {
 
 describe('world picker', () => {
   it('lists every palace with its rooms, scenes, and a way in', () => {
-    renderAt('/erp/palaces');
+    renderAt('/learn/memory/palaces');
     expect(screen.getByText('Choose your world')).toBeTruthy();
     expect(screen.getByText('65')).toBeTruthy();
     expect(screen.getByText('memory scenes')).toBeTruthy();
@@ -48,9 +48,9 @@ describe('world picker', () => {
     const links = screen
       .getAllByRole('link', { name: /Walk this palace/ })
       .map((link) => link.getAttribute('href'));
-    expect(links).toEqual(PALACES.map((palace) => `/erp/palaces/play/${palace.id}`));
+    expect(links).toEqual(PALACES.map((palace) => `/learn/memory/palaces/play/${palace.id}`));
     expect(screen.getByRole('link', { name: 'Enter a palace' }).getAttribute('href')).toBe(
-      `/erp/palaces/play/${PALACES[0]!.id}`,
+      `/learn/memory/palaces/play/${PALACES[0]!.id}`,
     );
   });
 
@@ -59,9 +59,9 @@ describe('world picker', () => {
     const [first, second] = sceneIdsOf(palace);
     window.localStorage.setItem('lb.erp.palaces.last-palace', palace.id);
     window.localStorage.setItem(progressKey(palace.id), JSON.stringify([first, second]));
-    renderAt('/erp/palaces');
+    renderAt('/learn/memory/palaces');
     expect(screen.getByRole('link', { name: 'Continue journey' }).getAttribute('href')).toBe(
-      `/erp/palaces/play/${palace.id}`,
+      `/learn/memory/palaces/play/${palace.id}`,
     );
     expect(screen.getByText('Last visited')).toBeTruthy();
     expect(screen.getByText(`2 / ${palace.sceneCount} remembered`)).toBeTruthy();
@@ -71,10 +71,10 @@ describe('world picker', () => {
   it('switches to a remembered list with totals', () => {
     const palace = PALACES[0]!;
     window.localStorage.setItem(progressKey(palace.id), JSON.stringify(sceneIdsOf(palace)));
-    renderAt('/erp/palaces');
+    renderAt('/learn/memory/palaces');
     fireEvent.click(screen.getByRole('button', { name: 'List' }));
     cleanup();
-    renderAt('/erp/palaces');
+    renderAt('/learn/memory/palaces');
 
     expect(screen.getByRole('button', { name: 'List' }).getAttribute('aria-pressed')).toBe('true');
     expect(screen.queryByRole('heading', { level: 3 })).toBeNull();
@@ -82,14 +82,14 @@ describe('world picker', () => {
     expect(rows).toHaveLength(PALACES.length + 2);
     expect(screen.getByText('Complete')).toBeTruthy();
     expect(screen.getByRole('link', { name: `Continue ${palace.name}` }).getAttribute('href')).toBe(
-      `/erp/palaces/play/${palace.id}`,
+      `/learn/memory/palaces/play/${palace.id}`,
     );
     expect(screen.getByRole('rowheader', { name: 'All worlds' })).toBeTruthy();
     expect(screen.getByText(`${palace.sceneCount} / 65`)).toBeTruthy();
   });
 
   it('leaves the walk buttons out of print', () => {
-    renderAt('/erp/palaces');
+    renderAt('/learn/memory/palaces');
     const enter = screen.getAllByRole('link', { name: /Walk this palace/ });
     expect(enter.every((link) => link.getAttribute('data-print') === 'hide')).toBe(true);
     fireEvent.click(screen.getByRole('button', { name: 'List' }));
@@ -100,7 +100,7 @@ describe('world picker', () => {
   });
 
   it('hides the featured journey and the palace art from the display menu', () => {
-    const { container } = renderAt('/erp/palaces');
+    const { container } = renderAt('/learn/memory/palaces');
     expect(container.querySelectorAll('.palaces-card .palace-portrait')).toHaveLength(
       PALACES.length,
     );
@@ -116,13 +116,13 @@ describe('world picker', () => {
 
 describe('play page', () => {
   it('explains an unknown world', () => {
-    renderAt('/erp/palaces/play/atlantis');
+    renderAt('/learn/memory/palaces/play/atlantis');
     expect(screen.getByText('This palace does not exist')).toBeTruthy();
   });
 
   it('mounts the game, remembers the palace, and exits to the gallery', () => {
     const palace = PALACES[2]!;
-    renderAt(`/erp/palaces/play/${palace.id}`);
+    renderAt(`/learn/memory/palaces/play/${palace.id}`);
     expect(window.localStorage.getItem('lb.erp.palaces.last-palace')).toBe(palace.id);
     expect(screen.getByLabelText(/Walk Ada with W A S D/)).toBeTruthy();
     expect(screen.getByRole('list', { name: 'Palace room route' }).children).toHaveLength(
@@ -133,7 +133,7 @@ describe('play page', () => {
   });
 
   it('moves only from the focused canvas and leaves modified keys to the app', () => {
-    renderAt(`/erp/palaces/play/${PALACES[1]!.id}`);
+    renderAt(`/learn/memory/palaces/play/${PALACES[1]!.id}`);
     const canvas = screen.getByLabelText(/Walk Ada with W A S D/);
     const input = document.createElement('input');
     document.body.append(input);

@@ -45,7 +45,7 @@ const LEDE =
   'Find a problem by name, technique, setting, or course; every room follows the open Memory Language grammar.';
 
 /**
- * `/erp/big-o-city/rooms`: every Memory Language room, searchable (`?q=`), by course
+ * `/learn/memory/city/rooms`: every Memory Language room, searchable (`?q=`), by course
  * (`?course=`), and sortable (`?sort=`: column headers in the list, a menu over the
  * cards).
  */

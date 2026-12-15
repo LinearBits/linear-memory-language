@@ -8,7 +8,7 @@ This repository owns the Memory Language sources:
 - `catalog/`: the Designed-Asset workstation, room backplates, and source corrections
 - `assets/`: authoring art (Git LFS)
 - `city/`: Big O City, with its own licenses and `npm` project. It draws its districts with `@linearbits/rooms-3d`, built from `../linear-bits-oss/packages/rooms-3d/src`, which owns the district scenes and the city's world data
-- `web/`: the Memory Language UI. `apps/memory-language/` (`@memory/*`) holds the reader (`reader/`), the memory rooms (`rooms/`), the Memory House (`house/`), the similar-problems dialog (`similar/`), the Big O City pages (`city/`), the Memory Palaces game (`palaces/`) and their page frame (`chrome/`, built on `@linearbits/sdk/ui`); `memoryPlatform/` (`@memory-platform/*`) holds the admin review; `modules/` holds its platform modules: `memory-language`, and `big-o-city` and `palaces`, whose pages the app shell mounts at `/erp/big-o-city` and `/erp/palaces`
+- `web/`: the Memory Language UI. `apps/memory-language/` (`@memory/*`) holds the reader (`reader/`), the memory rooms (`rooms/`), the Memory House (`house/`), the similar-problems dialog (`similar/`), the Big O City pages (`city/`), the Memory Palaces game (`palaces/`) and their page frame (`chrome/`, built on `@linearbits/sdk/ui`); `memoryPlatform/` (`@memory-platform/*`) holds the admin review; `modules/` holds its platform modules: `memory-language`, and `big-o-city` and `palaces`, whose pages mount under `/learn/memory/city` and `/learn/memory/palaces` (with `/erp/big-o-city` and `/erp/palaces` redirecting there)
 
 ## Authoring
 

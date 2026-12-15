@@ -49,8 +49,8 @@ function renderAt(path: string) {
   return render(
     <MemoryRouter initialEntries={[path]}>
       <Routes>
-        <Route path="/erp/palaces" element={<PalacesPage />} />
-        <Route path="/erp/palaces/play/:worldId" element={<PlayPalacePage />} />
+        <Route path="/learn/memory/palaces" element={<PalacesPage />} />
+        <Route path="/learn/memory/palaces/play/:worldId" element={<PlayPalacePage />} />
       </Routes>
     </MemoryRouter>,
   );
@@ -72,7 +72,7 @@ afterEach(() => {
 
 describe('error isolation', () => {
   it('keeps the world picker working when the featured banner fails', () => {
-    renderAt('/erp/palaces');
+    renderAt('/learn/memory/palaces');
     expect(screen.getByRole('alert').textContent).toContain('Could not show the featured journey.');
     expect(screen.getByRole('list', { name: 'Palaces' }).children).toHaveLength(PALACES.length);
     expect(crash).toHaveBeenCalledTimes(1);
@@ -83,7 +83,7 @@ describe('error isolation', () => {
   });
 
   it('retries the featured journey when synced progress arrives', () => {
-    renderAt('/erp/palaces');
+    renderAt('/learn/memory/palaces');
     expect(screen.getByRole('alert').textContent).toContain('Could not show the featured journey.');
 
     broken.banner = false;
@@ -96,7 +96,7 @@ describe('error isolation', () => {
   it('retries a failed world picker when the layout changes', () => {
     broken.banner = false;
     broken.card = true;
-    renderAt('/erp/palaces');
+    renderAt('/learn/memory/palaces');
     expect(screen.getByRole('alert').textContent).toContain('Could not show Choose your world.');
     expect(screen.getByText('Featured banner')).toBeTruthy();
     expect(crash).toHaveBeenCalledWith(
@@ -112,7 +112,7 @@ describe('error isolation', () => {
   it('retries a failed world picker when synced progress arrives', () => {
     broken.banner = false;
     broken.card = true;
-    renderAt('/erp/palaces');
+    renderAt('/learn/memory/palaces');
     expect(screen.getByRole('alert').textContent).toContain('Could not show Choose your world.');
 
     broken.card = false;
@@ -124,14 +124,14 @@ describe('error isolation', () => {
 
   it('keeps the play page header and a way back when the game fails', () => {
     const palace = PALACES[0]!;
-    renderAt(`/erp/palaces/play/${palace.id}`);
+    renderAt(`/learn/memory/palaces/play/${palace.id}`);
     expect(screen.getByRole('heading', { level: 1, name: palace.name })).toBeTruthy();
     expect(screen.getByRole('alert').textContent).toContain(`Could not show ${palace.name}.`);
     const retry = screen.getByRole('button', { name: 'Try again' });
     expect(document.activeElement).toBe(retry);
     expect(retry.closest('[tabindex="-1"]')?.className).toContain('overflow-y-auto');
     expect(screen.getByRole('link', { name: 'Palace gallery' }).getAttribute('href')).toBe(
-      '/erp/palaces',
+      '/learn/memory/palaces',
     );
     expect(crash).toHaveBeenCalledWith(
       expect.objectContaining({ message: 'game exploded' }),
@@ -147,7 +147,7 @@ describe('error isolation', () => {
   it('moves focus from a crashed walk to Try again, and back into the palace after it', () => {
     broken.game = false;
     const palace = PALACES[0]!;
-    renderAt(`/erp/palaces/play/${palace.id}`);
+    renderAt(`/learn/memory/palaces/play/${palace.id}`);
     const walk = screen.getByRole('button', { name: `Walking ${palace.name}` });
     walk.focus();
     fireEvent.click(walk);
@@ -163,7 +163,7 @@ describe('error isolation', () => {
   it('moves focus to Try again when the walk crashes with focus already on the page', () => {
     broken.game = false;
     const palace = PALACES[0]!;
-    renderAt(`/erp/palaces/play/${palace.id}`);
+    renderAt(`/learn/memory/palaces/play/${palace.id}`);
     expect(document.activeElement).toBe(document.body);
     fireEvent.click(screen.getByRole('button', { name: `Walking ${palace.name}` }));
     expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Try again' }));

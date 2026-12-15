@@ -3,10 +3,11 @@ import { defineModule } from '@linearbits/sdk';
 
 /**
  * Memory Palaces: a walkable 2D memory game played in the browser, at
- * `/erp/palaces`. Choose a world, walk Ada and Bit through its hallway and
- * rooms, open each scene anchor, recall the answer, and mark it remembered.
- * The pages live in `@memory/palaces`; progress stays under `lb.erp.palaces.*`
- * and the art atlases load from Learn's `/erp-apps/palaces/`.
+ * `/learn/memory/palaces` (with `/erp/palaces` redirecting here). Choose a
+ * world, walk Ada and Bit through its hallway and rooms, open each scene
+ * anchor, recall the answer, and mark it remembered. The pages live in
+ * `@memory/palaces`; progress stays under `lb.erp.palaces.*` and the art
+ * atlases load from Learn's `/erp-apps/palaces/`.
  */
 export default defineModule({
   id: 'palaces',
@@ -18,6 +19,8 @@ export default defineModule({
   category: 'Learning',
   order: 70,
   scope: 'both',
+  basePath: '/learn/memory/palaces',
+  featureFlag: 'memory_language',
   backendModules: [],
   pages: [
     {

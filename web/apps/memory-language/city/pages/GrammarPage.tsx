@@ -31,7 +31,7 @@ function isHeading(block: Block): block is Heading {
   return block.type === 'heading';
 }
 
-/** `/erp/big-o-city/grammar`: the Memory Language grammar with a contents rail (`?section=<slug>`). */
+/** `/learn/memory/city/grammar`: the Memory Language grammar with a contents rail (`?section=<slug>`). */
 export default function GrammarPage() {
   const [section, setSection] = useQueryParam('section', '');
   const [load, setLoad] = useState<Load>({ status: 'loading' });

@@ -80,10 +80,10 @@ function renderAt(path: string) {
   return render(
     <MemoryRouter initialEntries={[path]}>
       <Routes>
-        <Route path="/erp/big-o-city" element={<CityPage />} />
-        <Route path="/erp/big-o-city/rooms" element={<RoomLibraryPage />} />
-        <Route path="/erp/big-o-city/rooms/:slug" element={<RoomDetailPage />} />
-        <Route path="/erp/big-o-city/grammar" element={<GrammarPage />} />
+        <Route path="/learn/memory/city" element={<CityPage />} />
+        <Route path="/learn/memory/city/rooms" element={<RoomLibraryPage />} />
+        <Route path="/learn/memory/city/rooms/:slug" element={<RoomDetailPage />} />
+        <Route path="/learn/memory/city/grammar" element={<GrammarPage />} />
       </Routes>
       <Search />
     </MemoryRouter>,
@@ -92,7 +92,7 @@ function renderAt(path: string) {
 
 describe('the city', () => {
   it('folds the route list in the guide', () => {
-    renderAt('/erp/big-o-city?chamber=city-hash-market');
+    renderAt('/learn/memory/city?chamber=city-hash-market');
     const route = screen.getByRole('button', { name: /^Route/ });
     expect(screen.getByRole('navigation', { name: 'Choose a district' })).toBeTruthy();
     fireEvent.click(route);
@@ -102,7 +102,7 @@ describe('the city', () => {
   });
 
   it('keeps the district guide when WebGL is unavailable and walks the route', () => {
-    renderAt('/erp/big-o-city?chamber=city-hash-market');
+    renderAt('/learn/memory/city?chamber=city-hash-market');
     expect(screen.getByText(/3D is unavailable on this device/)).toBeTruthy();
     expect(screen.getByRole('heading', { level: 2, name: 'Hash Map' })).toBeTruthy();
     expect(screen.getByText('District 3 of 16')).toBeTruthy();
@@ -115,7 +115,7 @@ describe('the city', () => {
   });
 
   it('steps districts with the arrow keys the header buttons name', () => {
-    renderAt('/erp/big-o-city?chamber=city-hash-market');
+    renderAt('/learn/memory/city?chamber=city-hash-market');
     expect(
       screen.getByRole('button', { name: 'Previous district' }).getAttribute('aria-keyshortcuts'),
     ).toBe('ArrowLeft');
@@ -129,7 +129,7 @@ describe('the city', () => {
   });
 
   it('remembers a closed guide', () => {
-    renderAt('/erp/big-o-city');
+    renderAt('/learn/memory/city');
     fireEvent.click(screen.getByRole('button', { name: 'Guide' }));
     expect(screen.queryByRole('complementary', { name: 'District guide' })).toBeNull();
     expect(window.localStorage.getItem('lb.erp.big-o-city.guide')).toBe('closed');
@@ -138,9 +138,9 @@ describe('the city', () => {
 
 describe('the room library', () => {
   it('searches rooms and links each to its detail page', async () => {
-    renderAt('/erp/big-o-city/rooms?q=heap');
+    renderAt('/learn/memory/city/rooms?q=heap');
     const link = await screen.findByRole('link', { name: /max heap/ });
-    expect(link.getAttribute('href')).toBe('/erp/big-o-city/rooms/max-heap');
+    expect(link.getAttribute('href')).toBe('/learn/memory/city/rooms/max-heap');
     expect(screen.queryByRole('link', { name: /two sum sorted/ })).toBeNull();
     expect(screen.getByText('1 room')).toBeTruthy();
     expect(screen.queryByText('sum too big, right steps in')).toBeNull();
@@ -153,13 +153,13 @@ describe('the room library', () => {
 
   it('lists rooms as rows and keeps to bookmarked ones on request', async () => {
     window.localStorage.setItem('lb.erp.big-o-city.bookmarks', JSON.stringify(['max-heap']));
-    renderAt('/erp/big-o-city/rooms');
+    renderAt('/learn/memory/city/rooms');
     expect(await screen.findByText('2 rooms')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'List' }));
     const table = screen.getByRole('table');
     expect(within(table).getAllByRole('row')).toHaveLength(3);
     expect(within(table).getByRole('link', { name: 'max heap' }).getAttribute('href')).toBe(
-      '/erp/big-o-city/rooms/max-heap',
+      '/learn/memory/city/rooms/max-heap',
     );
     fireEvent.click(screen.getByRole('switch', { name: 'Bookmarked only' }));
     expect(screen.getByText('1 room')).toBeTruthy();
@@ -167,7 +167,7 @@ describe('the room library', () => {
   });
 
   it('sorts the list by a column and keeps the order in the link', async () => {
-    renderAt('/erp/big-o-city/rooms');
+    renderAt('/learn/memory/city/rooms');
     await screen.findByText('2 rooms');
     fireEvent.click(screen.getByRole('button', { name: 'List' }));
     const table = screen.getByRole('table', { name: 'Rooms' });
@@ -192,7 +192,7 @@ describe('the room library', () => {
   });
 
   it('names and changes the card order from a sort menu', async () => {
-    renderAt('/erp/big-o-city/rooms?sort=title');
+    renderAt('/learn/memory/city/rooms?sort=title');
     await screen.findByText('2 rooms');
     const cardRooms = () =>
       within(screen.getByRole('list', { name: 'Rooms' }))
@@ -201,8 +201,8 @@ describe('the room library', () => {
     const sortMenu = screen.getByRole<HTMLSelectElement>('combobox', { name: 'Sort' });
     expect(sortMenu.value).toBe('title');
     expect(cardRooms()).toEqual([
-      '/erp/big-o-city/rooms/max-heap',
-      '/erp/big-o-city/rooms/two-sum-sorted',
+      '/learn/memory/city/rooms/max-heap',
+      '/learn/memory/city/rooms/two-sum-sorted',
     ]);
     expect(
       within(screen.getByRole('group', { name: 'Find rooms' })).getByRole('combobox', {
@@ -213,8 +213,8 @@ describe('the room library', () => {
     fireEvent.change(sortMenu, { target: { value: '' } });
     expect(screen.getByTestId('search').textContent).toBe('');
     expect(cardRooms()).toEqual([
-      '/erp/big-o-city/rooms/two-sum-sorted',
-      '/erp/big-o-city/rooms/max-heap',
+      '/learn/memory/city/rooms/two-sum-sorted',
+      '/learn/memory/city/rooms/max-heap',
     ]);
     fireEvent.change(sortMenu, { target: { value: '-paintings' } });
     expect(screen.getByTestId('search').textContent).toBe('?sort=-paintings');
@@ -223,7 +223,7 @@ describe('the room library', () => {
   });
 
   it('filters while typing and writes the search to the link once typing rests', async () => {
-    renderAt('/erp/big-o-city/rooms');
+    renderAt('/learn/memory/city/rooms');
     await screen.findByText('2 rooms');
     fireEvent.change(screen.getByRole('searchbox', { name: 'Search rooms' }), {
       target: { value: 'heap' },
@@ -238,7 +238,7 @@ describe('the room library', () => {
 
   it('hands focus to the bookmarked switch after showing every room', async () => {
     window.localStorage.setItem('lb.erp.big-o-city.bookmarks', JSON.stringify(['max-heap']));
-    renderAt('/erp/big-o-city/rooms?q=two');
+    renderAt('/learn/memory/city/rooms?q=two');
     expect(await screen.findByText('1 room')).toBeTruthy();
     const bookmarkedOnly = screen.getByRole('switch', { name: 'Bookmarked only' });
     fireEvent.click(bookmarkedOnly);
@@ -252,12 +252,12 @@ describe('the room library', () => {
 
   it('hands focus to the search box when no bookmark is left to switch back to', async () => {
     window.localStorage.setItem('lb.erp.big-o-city.bookmarks', JSON.stringify(['max-heap']));
-    const first = renderAt('/erp/big-o-city/rooms');
+    const first = renderAt('/learn/memory/city/rooms');
     await screen.findByText('2 rooms');
     fireEvent.click(screen.getByRole('switch', { name: 'Bookmarked only' }));
     first.unmount();
     window.localStorage.removeItem('lb.erp.big-o-city.bookmarks');
-    renderAt('/erp/big-o-city/rooms');
+    renderAt('/learn/memory/city/rooms');
     expect(await screen.findByText('No bookmarked rooms here')).toBeTruthy();
     const showAll = screen.getByRole('button', { name: 'Show every room' });
     showAll.focus();
@@ -271,7 +271,7 @@ describe('the room library', () => {
 
   it('offers to clear a search that hides every bookmarked room', async () => {
     window.localStorage.setItem('lb.erp.big-o-city.bookmarks', JSON.stringify(['max-heap']));
-    renderAt('/erp/big-o-city/rooms?q=two');
+    renderAt('/learn/memory/city/rooms?q=two');
     expect(await screen.findByText('1 room')).toBeTruthy();
     fireEvent.click(screen.getByRole('switch', { name: 'Bookmarked only' }));
     expect(screen.getByText('No bookmarked rooms here')).toBeTruthy();
@@ -291,14 +291,14 @@ describe('the room library', () => {
   });
 
   it('jumps to the room search with /', async () => {
-    renderAt('/erp/big-o-city/rooms');
+    renderAt('/learn/memory/city/rooms');
     await screen.findByText('2 rooms');
     fireEvent.keyDown(document.body, { key: '/' });
     expect(document.activeElement).toBe(screen.getByRole('searchbox', { name: 'Search rooms' }));
   });
 
   it('offers the bookmarked filter only once a room is bookmarked', async () => {
-    renderAt('/erp/big-o-city/rooms');
+    renderAt('/learn/memory/city/rooms');
     await screen.findByText('2 rooms');
     expect(screen.getByRole('switch', { name: 'Bookmarked only' }).hasAttribute('disabled')).toBe(
       true,
@@ -306,7 +306,7 @@ describe('the room library', () => {
   });
 
   it('shows one room with its meaning and paintings', async () => {
-    renderAt('/erp/big-o-city/rooms/max-heap');
+    renderAt('/learn/memory/city/rooms/max-heap');
     expect(await screen.findByRole('heading', { level: 2, name: SPEC.settingLine })).toBeTruthy();
     expect(screen.getByText(SPEC.probe.means)).toBeTruthy();
     expect(screen.getByText('Scene').nextElementSibling?.textContent).toBe(SPEC.turn);
@@ -335,13 +335,13 @@ describe('the room library', () => {
         return new Response('', { status: 404 });
       }),
     );
-    renderAt('/erp/big-o-city/rooms/max-heap');
+    renderAt('/learn/memory/city/rooms/max-heap');
     expect(await screen.findByText('This room opens with LinearBits Pro')).toBeTruthy();
     expect(screen.queryByText(SPEC.probe.means)).toBeNull();
   });
 
   it('drops the previous room while the next one loads', async () => {
-    renderAt('/erp/big-o-city/rooms/max-heap');
+    renderAt('/learn/memory/city/rooms/max-heap');
     await screen.findByRole('heading', { level: 2, name: SPEC.settingLine });
     fireEvent.click(screen.getByRole('link', { name: /Previous room/ }));
     expect(screen.queryByRole('heading', { level: 2, name: SPEC.settingLine })).toBeNull();
@@ -350,7 +350,7 @@ describe('the room library', () => {
   });
 
   it('steps to the neighbouring room with the arrow keys', async () => {
-    renderAt('/erp/big-o-city/rooms/max-heap');
+    renderAt('/learn/memory/city/rooms/max-heap');
     await screen.findByRole('heading', { level: 2, name: SPEC.settingLine });
     expect(
       screen.getByRole('link', { name: /Previous room/ }).getAttribute('aria-keyshortcuts'),
@@ -363,14 +363,14 @@ describe('the room library', () => {
   });
 
   it('explains a room that is not in the library', async () => {
-    renderAt('/erp/big-o-city/rooms/atlantis');
+    renderAt('/learn/memory/city/rooms/atlantis');
     expect(await screen.findByText('This room is not in the library')).toBeTruthy();
   });
 });
 
 describe('the grammar', () => {
   it('renders the document with a contents rail', async () => {
-    renderAt('/erp/big-o-city/grammar');
+    renderAt('/learn/memory/city/grammar');
     expect(await screen.findByRole('heading', { level: 2, name: '1. Prime Rules' })).toBeTruthy();
     expect(screen.getByRole('table')).toBeTruthy();
     const contents = screen.getByRole('navigation', { name: 'Grammar contents' });
@@ -382,7 +382,7 @@ describe('the grammar', () => {
   });
 
   it('moves focus to the section a contents entry opens', async () => {
-    renderAt('/erp/big-o-city/grammar');
+    renderAt('/learn/memory/city/grammar');
     await screen.findByRole('heading', { level: 2, name: '1. Prime Rules' });
     const contents = screen.getByRole('navigation', { name: 'Grammar contents' });
     expect(contents.getAttribute('data-print')).toBe('hide');
@@ -405,7 +405,7 @@ describe('the grammar', () => {
           }),
       ),
     );
-    renderAt('/erp/big-o-city/grammar');
+    renderAt('/learn/memory/city/grammar');
     const link = await screen.findByRole('link', { name: 'the doors' });
     expect(link.getAttribute('href')).toBe('#boc-grammar-doors');
     fireEvent.click(link);
@@ -415,7 +415,7 @@ describe('the grammar', () => {
   });
 
   it('counts the sections a filter finds for screen readers', async () => {
-    renderAt('/erp/big-o-city/grammar');
+    renderAt('/learn/memory/city/grammar');
     await screen.findByRole('heading', { level: 2, name: '1. Prime Rules' });
     const contents = screen.getByRole('navigation', { name: 'Grammar contents' });
     expect(within(contents).getByRole('status').textContent).toBe('');
@@ -433,14 +433,14 @@ describe('the grammar', () => {
           new Response('Just a paragraph.', { headers: { 'content-type': 'text/plain' } }),
       ),
     );
-    renderAt('/erp/big-o-city/grammar');
+    renderAt('/learn/memory/city/grammar');
     expect(await screen.findByText('Just a paragraph.')).toBeTruthy();
     expect(screen.getByText('This document has no sections')).toBeTruthy();
     expect(screen.queryByText('No section matches')).toBeNull();
   });
 
   it('keeps the page title as the only level-1 heading', async () => {
-    renderAt('/erp/big-o-city/grammar');
+    renderAt('/learn/memory/city/grammar');
     expect(
       await screen.findByRole('heading', { level: 2, name: 'The Memory Room Grammar — v2.18' }),
     ).toBeTruthy();
@@ -450,7 +450,7 @@ describe('the grammar', () => {
   });
 
   it('offers the contents toggle once the grammar loads and clears a filter that finds nothing', async () => {
-    renderAt('/erp/big-o-city/grammar');
+    renderAt('/learn/memory/city/grammar');
     expect(screen.queryByRole('button', { name: 'Contents' })).toBeNull();
     await screen.findByRole('heading', { level: 2, name: '1. Prime Rules' });
     expect(screen.getByRole('button', { name: 'Contents' })).toBeTruthy();
@@ -464,7 +464,7 @@ describe('the grammar', () => {
   });
 
   it('folds the outline to chapters and hides the rail until / asks for it', async () => {
-    renderAt('/erp/big-o-city/grammar');
+    renderAt('/learn/memory/city/grammar');
     await screen.findByRole('heading', { level: 2, name: '1. Prime Rules' });
     const contents = screen.getByRole('navigation', { name: 'Grammar contents' });
     expect(contents.textContent).toContain('1.1 Doors');
@@ -482,7 +482,7 @@ describe('the grammar', () => {
   });
 
   it('keeps a closed rail closed when / is pressed before the grammar loads', async () => {
-    const first = renderAt('/erp/big-o-city/grammar');
+    const first = renderAt('/learn/memory/city/grammar');
     await screen.findByRole('heading', { level: 2, name: '1. Prime Rules' });
     fireEvent.click(screen.getByRole('button', { name: 'Contents' }));
     first.unmount();
@@ -497,7 +497,7 @@ describe('the grammar', () => {
           }),
       ),
     );
-    renderAt('/erp/big-o-city/grammar');
+    renderAt('/learn/memory/city/grammar');
     fireEvent.keyDown(document.body, { key: '/' });
     finish(new Response(GRAMMAR, { headers: { 'content-type': 'text/markdown' } }));
     await screen.findByRole('heading', { level: 2, name: '1. Prime Rules' });

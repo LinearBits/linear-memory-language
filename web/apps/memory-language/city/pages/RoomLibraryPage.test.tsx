@@ -31,11 +31,11 @@ afterEach(() => {
   window.localStorage.clear();
 });
 
-function renderLibrary(path = '/erp/big-o-city/rooms') {
+function renderLibrary(path = '/learn/memory/city/rooms') {
   return render(
     <MemoryRouter initialEntries={[path]}>
       <Routes>
-        <Route path="/erp/big-o-city/rooms" element={<RoomLibraryPage />} />
+        <Route path="/learn/memory/city/rooms" element={<RoomLibraryPage />} />
       </Routes>
     </MemoryRouter>,
   );
@@ -64,7 +64,7 @@ describe('the room library page', () => {
 
   it('shows the search and course from the link in the toolbar', async () => {
     catalog.load.mockResolvedValue([ROOM]);
-    renderLibrary('/erp/big-o-city/rooms?q=heap&course=heaps');
+    renderLibrary('/learn/memory/city/rooms?q=heap&course=heaps');
     expect(await screen.findByRole('link', { name: /max heap/ })).toBeTruthy();
     const toolbar = screen.getByRole('group', { name: 'Find rooms' });
     expect(
@@ -80,7 +80,7 @@ describe('the room library page', () => {
 
   it('names a linked course the catalog no longer has instead of showing every course', async () => {
     catalog.load.mockResolvedValue([ROOM]);
-    renderLibrary('/erp/big-o-city/rooms?course=linked-lists');
+    renderLibrary('/learn/memory/city/rooms?course=linked-lists');
     expect(await screen.findByText('No rooms match this search')).toBeTruthy();
     const course = screen.getByRole<HTMLSelectElement>('combobox', { name: /Course/ });
     expect(course.value).toBe('linked-lists');
