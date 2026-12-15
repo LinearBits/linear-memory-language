@@ -51,7 +51,7 @@ For artwork inventory and export checks, see the [city guide](city/README.md).
 
 ## Learn integration for maintainers
 
-The reader, room pages and review interface live in `web/`. Maintainers with access to the private Learn host can place this repository next to `linear-bits-oss` or set `MEMORY_LANGUAGE_DIR` to this checkout. Learn's generators read the teaching sources and write their outputs to the host repository.
+The reader, room pages and review interface live in `web/`. To work with the Learn host, place this repository next to `linear-bits-oss` or set `MEMORY_LANGUAGE_DIR` to this checkout. Learn's generators read the teaching sources and write their outputs to the host repository.
 
 After installing the host dependencies, run `make web-test` and `make check` here to verify the Learn integration, room specifications and Big O City pin.
 
