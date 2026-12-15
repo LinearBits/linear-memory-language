@@ -102,7 +102,7 @@ function RoomSpecDetails({ room, spec }: { readonly room: GalleryRoom; readonly 
   );
 }
 
-/** `/erp/big-o-city/rooms/:slug`: one memory room's scene, meaning, and paintings; ← and → step rooms. */
+/** `/learn/memory/city/rooms/:slug`: one memory room's scene, meaning, and paintings; ← and → step rooms. */
 export default function RoomDetailPage() {
   const { slug = '' } = useParams();
   const navigate = useNavigate();

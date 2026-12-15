@@ -52,7 +52,7 @@ afterEach(() => {
 
 function renderCity(chamber = 'city-hash-market') {
   return render(
-    <MemoryRouter initialEntries={[`/erp/big-o-city?chamber=${chamber}`]}>
+    <MemoryRouter initialEntries={[`/learn/memory/city?chamber=${chamber}`]}>
       <CityPage />
     </MemoryRouter>,
   );

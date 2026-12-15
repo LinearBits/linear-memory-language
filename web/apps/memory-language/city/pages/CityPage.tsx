@@ -107,7 +107,7 @@ function SceneNotice({
   );
 }
 
-/** `/erp/big-o-city`: the 3D city, one district at a time (`?chamber=<district id>`). */
+/** `/learn/memory/city`: the 3D city, one district at a time (`?chamber=<district id>`). */
 export default function CityPage() {
   const [chamber, setChamber] = useQueryParam('chamber', '');
   const [webgl] = useState(supportsWebGL);
