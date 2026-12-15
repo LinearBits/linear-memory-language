@@ -748,6 +748,17 @@ section.mroom-page__study {
 .mroom-letterkeys {
   display: grid;
   gap: 0.25rem;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.mroom-letterkeys__title {
+  padding: 0;
+  color: var(--mroom-ink-3);
+  font-size: var(--mroom-fs-meta, 0.75rem);
+  font-weight: 600;
 }
 
 .mroom-letterkeys__label {

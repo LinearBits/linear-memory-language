@@ -1,6 +1,10 @@
 import { useCallback, useEffect, useRef, useSyncExternalStore } from 'react';
 import { isEditableTarget } from '@/lib/utils/keyboard';
-import { readStorageText, removeStorageValue, writeStorageText } from '@/store/persistence/storage';
+import {
+  readStorageText,
+  tryRemoveStorageValue,
+  tryWriteStorageText,
+} from '@/store/persistence/storage';
 import { STORAGE_KEYS } from '@/store/storageKeys';
 import type { ConsoleFace } from './consoleContext';
 
@@ -8,11 +12,16 @@ const LETTER_KEYS_KEY = STORAGE_KEYS.MEMORY_ROOMS_LETTER_KEYS;
 
 type Listener = () => void;
 const listeners = new Set<Listener>();
+let unstored: boolean | undefined;
 
 function subscribe(listener: Listener) {
   listeners.add(listener);
   const onStorage = (event: StorageEvent) => {
-    if (event.key === LETTER_KEYS_KEY || event.key === null) listener();
+    if (event.storageArea && event.storageArea !== window.localStorage) return;
+    if (event.key === LETTER_KEYS_KEY || event.key === null) {
+      unstored = undefined;
+      listener();
+    }
   };
   window.addEventListener('storage', onStorage);
   return () => {
@@ -23,16 +32,18 @@ function subscribe(listener: Listener) {
 
 /** On unless switched off: a device preference, so it lives in this browser only. */
 function readLetterKeysPref(): boolean {
-  return readStorageText(LETTER_KEYS_KEY) !== 'off';
+  return unstored ?? readStorageText(LETTER_KEYS_KEY) !== 'off';
 }
 
 export function writeLetterKeysPref(on: boolean): void {
-  if (on) removeStorageValue(LETTER_KEYS_KEY);
-  else writeStorageText(LETTER_KEYS_KEY, 'off');
+  const stored = on
+    ? tryRemoveStorageValue(LETTER_KEYS_KEY)
+    : tryWriteStorageText(LETTER_KEYS_KEY, 'off');
+  unstored = stored ? undefined : on;
   for (const listener of listeners) listener();
 }
 
-/** Whether the page's own single-letter keys (L, S) are live. */
+/** Whether the page's own single-letter keys are live. */
 export function useLetterKeysPref(): [boolean, (on: boolean) => void] {
   const on = useSyncExternalStore(subscribe, readLetterKeysPref, () => true);
   const set = useCallback((next: boolean) => writeLetterKeysPref(next), []);

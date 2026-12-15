@@ -90,28 +90,31 @@ export default function PalacesPage() {
                 onChange={setView}
               />
               <Menu
-                label="Palace display options"
+                label="Palace library preferences"
                 icon={<Settings2 aria-hidden="true" className="size-3.5" />}
-                text="Display"
+                text="Preferences"
               >
-                <div className="flex w-72 max-w-[calc(100vw-2rem)] flex-col gap-3 p-1.5">
-                  <Switch
-                    label="Featured journey"
-                    hint="The resume banner above your worlds"
-                    checked={showFeatured}
-                    onChange={setShowFeatured}
-                  />
-                  <Switch
-                    label="Palace art"
-                    hint={
-                      view === 'gallery'
-                        ? 'Façade drawings on each card'
-                        : 'Shown in the gallery layout'
-                    }
-                    checked={showArt}
-                    onChange={setShowArt}
-                    disabled={view !== 'gallery'}
-                  />
+                <div className="w-72 max-w-[calc(100vw-2rem)] p-1.5">
+                  <p className="mb-1.5 text-xs text-ink3">Saved on this device</p>
+                  <div className="divide-y divide-edge rounded-[var(--radius)] border border-edge bg-panel2/30 [&>*]:px-2.5 [&>*]:py-2">
+                    <Switch
+                      label="Featured journey"
+                      hint="The resume banner above your worlds"
+                      checked={showFeatured}
+                      onChange={setShowFeatured}
+                    />
+                    <Switch
+                      label="Palace art"
+                      hint={
+                        view === 'gallery'
+                          ? 'Façade drawings on each card'
+                          : 'Shown in the gallery layout'
+                      }
+                      checked={showArt}
+                      onChange={setShowArt}
+                      disabled={view !== 'gallery'}
+                    />
+                  </div>
                 </div>
               </Menu>
             </>
