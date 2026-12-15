@@ -14,7 +14,7 @@ import {
 
 const publicRoot = join(
   dirname(fileURLToPath(import.meta.url)),
-  '../../../../../../linear-bits-oss/web/public/erp-apps/big-o-city',
+  '../../../../../../linear-bits/web/public/erp-apps/big-o-city',
 );
 
 function room(overrides: Partial<GalleryRoom>): GalleryRoom {

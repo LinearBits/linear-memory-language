@@ -7,7 +7,7 @@ import { parseInline, plainText, slugify } from './markdownInline';
 
 const grammarPath = join(
   dirname(fileURLToPath(import.meta.url)),
-  '../../../../../../linear-bits-oss/web/public/erp-apps/big-o-city/content/memory-language/grammar.md',
+  '../../../../../../linear-bits/web/public/erp-apps/big-o-city/content/memory-language/grammar.md',
 );
 
 describe('inline marks', () => {

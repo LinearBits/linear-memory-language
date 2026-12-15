@@ -23,7 +23,7 @@ def _resolve_private_review() -> Path:
         return Path(env_root) / "linear-bits" / _REVIEW_REL
     if (ROOT.parent / "linear-private").is_dir():
         return ROOT.parent / "linear-private/linear-bits" / _REVIEW_REL
-    return ROOT.parent / "linear-bits-oss" / _REVIEW_REL
+    return ROOT.parent / "linear-bits" / _REVIEW_REL
 
 
 PRIVATE = _resolve_private_review()

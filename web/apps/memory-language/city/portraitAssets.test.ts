@@ -6,7 +6,7 @@ import { PORTRAIT_STANDEE_FILES } from '@linearbits/rooms-3d/big-o-city/cast/por
 
 const portraitDir = join(
   dirname(fileURLToPath(import.meta.url)),
-  '../../../../../linear-bits-oss/web/public/assets/city-cast',
+  '../../../../../linear-bits/web/public/assets/city-cast',
 );
 
 describe('big-o-city portrait standee assets', () => {

@@ -12,7 +12,7 @@ import {
 } from './memoryLanguageQuizData';
 import { MEMORY_LANGUAGE_QUIZ_QUESTION_IDS } from './memoryLanguageQuizQuestionIds';
 
-/** Learn serves the art; vitest runs from linear-bits-oss/web. */
+/** Learn serves the art; vitest runs from linear-bits/web. */
 const LEARN_PUBLIC = join(process.cwd(), 'public');
 
 const chapters: readonly MemoryLanguageQuizChapter[] = MEMORY_LANGUAGE_QUIZ_CHAPTERS;

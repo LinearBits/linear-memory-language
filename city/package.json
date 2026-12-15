@@ -5,7 +5,7 @@
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/LinearBits/linear-memory-language-oss.git",
+    "url": "git+https://github.com/LinearBits/linear-memory-language.git",
     "directory": "city"
   },
   "license": "SEE LICENSE IN LICENSE-MAP.md",
@@ -27,7 +27,7 @@
     "three": "0.186.1"
   },
   "devDependencies": {
-    "@linearbits/rooms-3d": "https://github.com/LinearBits/linear-memory-language-oss/releases/download/release%2F2026-12-15-oss/linearbits-rooms-3d.tgz",
+    "@linearbits/rooms-3d": "https://github.com/LinearBits/linear-memory-language/releases/download/release%2F2026-12-15-oss/linearbits-rooms-3d.tgz",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@types/three": "^0.186.0",

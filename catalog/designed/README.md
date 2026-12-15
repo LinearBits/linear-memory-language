@@ -66,7 +66,7 @@ Designed-Asset/
    ```
 
    Every prompt.md, README and index regenerates. Amend the grammar itself in
-   `docs/memory-room-grammar.md` (then `npm --prefix ../linear-bits-oss/web run build-memory-room-grammar`)
+   `docs/memory-room-grammar.md` (then `npm --prefix ../linear-bits/web run build-memory-room-grammar`)
    and refresh `memory-language/`.
 
 ### Google enhanced extra rooms

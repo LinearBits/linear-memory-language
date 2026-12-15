@@ -7,7 +7,7 @@ import {
 } from './memoryLanguageQuizData';
 
 const backendManifest = new URL(
-  '../../../../../linear-bits-oss/backend/internal/domains/learning/learning/memory_language_progress_api.go',
+  '../../../../../linear-bits/backend/internal/domains/learning/learning/memory_language_progress_api.go',
   import.meta.url,
 );
 

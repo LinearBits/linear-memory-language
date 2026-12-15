@@ -28,7 +28,7 @@ const SCENE_CLASSES: RoomSceneClassNames = {
   status: 'scene-status',
 };
 const DISTRICT_FALLBACK = 'Select a district below to read its story.';
-const repoUrl = 'https://github.com/LinearBits/linear-memory-language-oss';
+const repoUrl = 'https://github.com/LinearBits/linear-memory-language';
 const base = import.meta.env.BASE_URL;
 const sourceUrl = import.meta.env.SITE_SOURCE || `${repoUrl}/tree/main/city`;
 const cdnOrigin = (import.meta.env.VITE_CATALOG_ORIGIN || 'https://linearbits.com').replace(

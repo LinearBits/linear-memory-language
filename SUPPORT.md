@@ -1,10 +1,10 @@
 # Getting help with The Memory Language
 
-Which room, district or passage are you exploring? Ask in [Discussions](https://github.com/LinearBits/linear-memory-language-oss/discussions) for setup help, usage questions and early ideas.
+Which room, district or passage are you exploring? Ask in [Discussions](https://github.com/LinearBits/linear-memory-language/discussions) for setup help, usage questions and early ideas.
 
 ## Report a problem
 
-Search [existing issues](https://github.com/LinearBits/linear-memory-language-oss/issues) first. If the problem is new, [choose a report type](https://github.com/LinearBits/linear-memory-language-oss/issues/new/choose) and include the following.
+Search [existing issues](https://github.com/LinearBits/linear-memory-language/issues) first. If the problem is new, [choose a report type](https://github.com/LinearBits/linear-memory-language/issues/new/choose) and include the following.
 
 - Room ID, district or page, the action taken and the visual cue you expected.
 - Steps someone else can repeat, the actual result and what you expected.
@@ -14,4 +14,4 @@ Use synthetic examples. Remove credentials, personal information and private URL
 
 ## Sensitive reports
 
-Report potential vulnerabilities through [private reporting](https://github.com/LinearBits/linear-memory-language-oss/security/advisories/new). Follow the [security policy](SECURITY.md) and keep details out of issues. For harassment or other conduct concerns, see the [code of conduct](CODE_OF_CONDUCT.md).
+Report potential vulnerabilities through [private reporting](https://github.com/LinearBits/linear-memory-language/security/advisories/new). Follow the [security policy](SECURITY.md) and keep details out of issues. For harassment or other conduct concerns, see the [code of conduct](CODE_OF_CONDUCT.md).

@@ -5,7 +5,7 @@ import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const city = fileURLToPath(new URL('../', import.meta.url));
-const sibling = resolve(city, '../../linear-bits-oss/packages/rooms-3d/src');
+const sibling = resolve(city, '../../linear-bits/packages/rooms-3d/src');
 export const rooms3d = existsSync(sibling) ? sibling : join(city, 'node_modules/@linearbits/rooms-3d/src');
 const inRepo = basename(city) === 'city' && existsSync(join(city, '../LICENSE-MAP.md'));
 const root = inRepo ? resolve(city, '..') : city;
@@ -26,7 +26,7 @@ function revision() {
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 
 const rev = revision();
-const repo = 'https://github.com/LinearBits/linear-memory-language-oss';
+const repo = 'https://github.com/LinearBits/linear-memory-language';
 export const source = rev ? `${repo}/tree/${rev}` : repo;
 
 function completeDependencyNotices(file) {

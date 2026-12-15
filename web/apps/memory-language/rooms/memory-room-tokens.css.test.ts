@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 
 const tokensCss = readFileSync(new URL('./memory-room-tokens.css', import.meta.url), 'utf8');
 const themeCss = readFileSync(
-  new URL('../../../../../linear-bits-oss/web/src/styles/themes/mint-saas.css', import.meta.url),
+  new URL('../../../../../linear-bits/web/src/styles/themes/mint-saas.css', import.meta.url),
   'utf8',
 );
 

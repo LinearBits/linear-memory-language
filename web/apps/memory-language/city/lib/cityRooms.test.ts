@@ -17,7 +17,7 @@ import { PALACES } from '@linearbits/rooms-3d/rooms';
 
 const publicRoot = join(
   dirname(fileURLToPath(import.meta.url)),
-  '../../../../../../linear-bits-oss/web/public',
+  '../../../../../../linear-bits/web/public',
 );
 
 describe('Big O City data', () => {

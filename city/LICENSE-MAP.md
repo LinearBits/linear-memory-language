@@ -1,6 +1,6 @@
 # File-level license map
 
-Big O City follows the [repository license map](https://github.com/LinearBits/linear-memory-language-oss/blob/main/LICENSE-MAP.md). These terms apply to the city directory and its packaged copies.
+Big O City follows the [repository license map](https://github.com/LinearBits/linear-memory-language/blob/main/LICENSE-MAP.md). These terms apply to the city directory and its packaged copies.
 
 | Files | License |
 | --- | --- |
