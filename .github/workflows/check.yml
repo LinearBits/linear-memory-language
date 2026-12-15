@@ -30,6 +30,7 @@ jobs:
       - run: npm run build
 
   check-web-arch:
+    if: github.event_name == 'push' && vars.LINEARBITS_HOST_CHECKS == 'true'
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -43,6 +44,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: LinearBits/linear-bits-oss
+          token: ${{ secrets.LINEARBITS_SOURCE_TOKEN || github.token }}
           ref: main
           path: linear-bits-oss
           sparse-checkout: packages/arch-tools
@@ -51,3 +53,62 @@ jobs:
         with:
           node-version-file: linear-bits-oss/.nvmrc
       - run: node scripts/check-arch.mjs
+
+  # The grammar, room-spec and Big O City pin checks live in Learn and read
+  # this checkout (see the Makefile): run them against this pull request with
+  # Learn's main branch and the course packs and encyclopedia Learn pins.
+  # grammar-check runs check:memory-language, which includes
+  # lint-memory-room-inferences and its tests.
+  learn-checks:
+    if: github.event_name == 'push' && vars.LINEARBITS_HOST_CHECKS == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: linear-memory-language-oss
+          lfs: false
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: LinearBits/linear-bits-oss
+          token: ${{ secrets.LINEARBITS_SOURCE_TOKEN || github.token }}
+          ref: main
+          path: linear-bits-oss
+          persist-credentials: false
+      - name: Read Learn's course and encyclopedia pins
+        id: pins
+        run: |
+          node -e '
+            const pins = require("./linear-bits-oss/.github/workspace-revisions.json");
+            console.log(`courses=${pins["linear-courses-oss"]}`);
+            console.log(`encyclopedia=${pins["linear-encyclopedia-oss"]}`);
+          ' >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          repository: LinearBits/linear-courses-oss
+          ref: ${{ steps.pins.outputs.courses }}
+          path: linear-courses-oss
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: LinearBits/linear-encyclopedia-oss
+          ref: ${{ steps.pins.outputs.encyclopedia }}
+          path: linear-encyclopedia-oss
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: linear-bits-oss/.nvmrc
+          cache: npm
+          cache-dependency-path: linear-bits-oss/package-lock.json
+      - name: Install Learn
+        working-directory: linear-bits-oss
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build:workspaces
+      - name: Grammar, room specs and the Big O City pin
+        working-directory: linear-memory-language-oss
+        run: |
+          make grammar-check
+          make specs-check
+          make city-pin-check

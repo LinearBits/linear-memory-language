@@ -47,6 +47,7 @@ import {
   toggleBookmarkedRoom,
 } from '../lib/prefs';
 import { AppLink, eyebrowClass, Fact, linkClass, OutLink } from '../components/parts';
+import { RoomPainting } from '../components/RoomPainting';
 
 type Load =
   | { readonly status: 'loading' }
@@ -316,11 +317,9 @@ export default function RoomDetailPage() {
                       rel="noreferrer"
                       className={cn(focusRing, 'block rounded-[var(--radius)]')}
                     >
-                      <img
-                        src={paintingUrl(assetKey)}
+                      <RoomPainting
+                        keys={[assetKey]}
                         alt={`${humanize(spec.id)} room, painting ${index + 1}`}
-                        loading="lazy"
-                        decoding="async"
                         className="aspect-video w-full rounded-[var(--radius)] bg-panel2 object-cover"
                       />
                     </a>

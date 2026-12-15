@@ -15,7 +15,7 @@ export function paintingUrl(assetKey: string): string {
   return `${assetsBaseUrl()}/catalog/${assetKey.replace(/^\/+/, '')}`;
 }
 
-export const SOURCE_URL = 'https://github.com/LinearBits/memory-language/tree/main/city';
+export const SOURCE_URL = 'https://github.com/LinearBits/linear-memory-language-oss/tree/main/city';
 
 /** The app shell mounts the `big-o-city` module's pages here. */
 const HOME = '/erp/big-o-city';

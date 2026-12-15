@@ -4,10 +4,11 @@ import { Bookmark } from 'lucide-react';
 import { chromeText, cn, DataTable, focusRing, type DataTableColumn } from '@linearbits/sdk/ui';
 import { formatCount } from '@memory/chrome/format';
 import { Grid } from '@memory/chrome/layout';
-import { paintingUrl, roomPath } from '../paths';
+import { roomPath } from '../paths';
 import { humanize, type GalleryRoom } from '../lib/catalog';
 import { toRoomSort, type RoomSort } from '../lib/roomSort';
 import { eyebrowClass } from './parts';
+import { RoomPainting } from './RoomPainting';
 
 type RoomListProps = {
   readonly rooms: readonly GalleryRoom[];
@@ -33,7 +34,6 @@ function RoomCard({
   readonly room: GalleryRoom;
   readonly bookmarked: boolean;
 }) {
-  const cover = room.imageKeys[0];
   return (
     <li>
       <Link
@@ -44,15 +44,7 @@ function RoomCard({
         )}
       >
         <span className="block aspect-video bg-panel2">
-          {cover && (
-            <img
-              src={paintingUrl(cover)}
-              alt=""
-              loading="lazy"
-              decoding="async"
-              className="size-full object-cover"
-            />
-          )}
+          <RoomPainting keys={room.imageKeys} alt="" className="size-full object-cover" />
         </span>
         <span className="flex flex-1 flex-col gap-1 p-3">
           <span className={cn(eyebrowClass, 'flex items-center gap-1.5')}>

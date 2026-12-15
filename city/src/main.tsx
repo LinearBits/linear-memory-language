@@ -39,6 +39,7 @@ const SCENE_CLASSES: RoomSceneClassNames = {
 };
 const DISTRICT_FALLBACK = 'Select a district below to read its story.';
 const repoUrl = 'https://github.com/LinearBits/linear-memory-language-oss';
+const base = import.meta.env.BASE_URL;
 const sourceUrl = `${repoUrl}/tree/main/city`;
 const cdnOrigin = (import.meta.env.VITE_CATALOG_ORIGIN || 'https://linearbits.com').replace(
   /\/+$/,
@@ -114,7 +115,7 @@ function App() {
   useEffect(() => {
     if (embedded) return;
     let mounted = true;
-    fetch('/data/rooms.json')
+    fetch(`${base}data/rooms.json`)
       .then((response) => {
         if (!response.ok) throw new Error(`Room catalog ${response.status}`);
         return response.json() as Promise<GalleryRoom[]>;
@@ -132,7 +133,7 @@ function App() {
       return;
     }
     let mounted = true;
-    fetch(`/data/rooms/${encodeURIComponent(problem)}.json`)
+    fetch(`${base}data/rooms/${encodeURIComponent(problem)}.json`)
       .then((response) => {
         if (!response.ok) throw new Error(`Room spec ${response.status}`);
         return response.json() as Promise<RoomSpec>;
@@ -224,7 +225,7 @@ function App() {
           <nav aria-label="Main navigation">
             <button aria-current={view === 'city' ? 'page' : undefined} onClick={() => selectView('city')}>The city</button>
             <button aria-current={view === 'gallery' ? 'page' : undefined} onClick={() => selectView('gallery')}>Room library</button>
-            <a href="/content/memory-language/grammar.md">Grammar</a>
+            <a href={`${base}content/memory-language/grammar.md`}>Grammar</a>
             <a href={sourceUrl}>Source</a>
           </nav>
         </header>
@@ -295,7 +296,7 @@ function App() {
               <div className="detail-images">
                 {spec.images.map((image) => <img key={image.assetKey} src={imageUrl(image.assetKey)} alt={`${spec.id} ${image.role} room`} loading="lazy" />)}
               </div>
-              <a href={`/data/rooms/${encodeURIComponent(spec.id)}.json`}>Read the room spec</a>
+              <a href={`${base}data/rooms/${encodeURIComponent(spec.id)}.json`}>Read the room spec</a>
               <a href={`${repoUrl}/blob/main/city/content/rooms/${encodeURIComponent(spec.id)}.md`}>Read the render prompt</a>
             </article>
           )}
