@@ -404,7 +404,7 @@
   place-items: center;
   border-radius: 999px;
   background: var(--mroom-accent);
-  color: var(--mroom-plate-ground, #0a0d10);
+  color: var(--mroom-on-accent);
 }
 
 .mroom-hint__icon svg {

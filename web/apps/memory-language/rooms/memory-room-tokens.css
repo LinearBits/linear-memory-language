@@ -8,7 +8,7 @@
  * is dark in every theme, so ink resolved from `--text` would put dark type on
  * a dark painting the moment the light theme is chosen.
  *
- * `--accent` is a FILL, not an ink. Mixing it half-and-half with `--text`
+ * `--accent` is a FILL, not an ink. Mixing it with `--text`
  * keeps the hue while borrowing the theme's own contrast. Use
  * `--mroom-accent-ink` for accent-coloured TEXT and icons; use
  * `--mroom-accent` only for fills and borders.
@@ -41,7 +41,10 @@
   --mroom-edge-strong: color-mix(in srgb, var(--border, #2b3339) 72%, var(--text, #e8eaec));
   --mroom-accent: var(--accent, #5ee09a);
   --mroom-accent-soft: color-mix(in srgb, var(--accent, #5ee09a) 14%, transparent);
-  --mroom-accent-ink: color-mix(in oklab, var(--accent, #5ee09a) 50%, var(--text, #e8eaec));
+  --mroom-accent-ink: var(
+    --accent-text,
+    color-mix(in oklab, var(--mroom-accent) 33%, var(--mroom-ink))
+  );
   /* Ink for type sitting ON an accent fill (a filled button, an SVG number
      plate). The theme's own --accent-contrast is paired with its --accent;
      before it paints, the fallback darkens toward the plate ground rather
@@ -52,7 +55,7 @@
     color-mix(in oklab, var(--accent, #5ee09a) 18%, #04150d)
   );
   --mroom-warn: var(--warn, #fec84b);
-  --mroom-warn-ink: color-mix(in oklab, var(--warn, #fec84b) 50%, var(--text, #e8eaec));
+  --mroom-warn-ink: var(--warn-text, color-mix(in oklab, var(--mroom-warn) 33%, var(--mroom-ink)));
   --mroom-pin: #f79009;
   --mroom-on-plate: #ffffff;
   --mroom-plate-ground: #0a0d10;
@@ -80,8 +83,7 @@
   /* Sign lanes: one hue per grammar lane, shared by the dots, the sign
      ribbon, the decode lens and the code gutter. Hues carry grammar only;
      `-ink` is for text on theme surfaces, `-soft` for fills and washes.
-     `-ink` stays at 45% hue: the badges set it on its own `-soft` over
-     surface-2, and on the light theme 55% left Act and Turn under 4.5:1. */
+     Lane ink must hold 4.5:1 on its own wash over every theme surface. */
   --mroom-lane-door: #2dd4bf;
   --mroom-lane-act: var(--mroom-role-anchor);
   --mroom-lane-data: var(--mroom-role-prop);
@@ -90,21 +92,21 @@
   --mroom-lane-trap: color-mix(in oklab, var(--bad, #f04438) 82%, #f05252);
   --mroom-lane-witness: var(--mroom-role-witness);
   --mroom-lane-turn: var(--mroom-accent);
-  --mroom-lane-door-ink: color-mix(in oklab, var(--mroom-lane-door) 45%, var(--mroom-ink));
+  --mroom-lane-door-ink: color-mix(in oklab, var(--mroom-lane-door) 20%, var(--mroom-ink));
   --mroom-lane-door-soft: color-mix(in srgb, var(--mroom-lane-door) 16%, transparent);
-  --mroom-lane-act-ink: color-mix(in oklab, var(--mroom-lane-act) 45%, var(--mroom-ink));
+  --mroom-lane-act-ink: color-mix(in oklab, var(--mroom-lane-act) 20%, var(--mroom-ink));
   --mroom-lane-act-soft: color-mix(in srgb, var(--mroom-lane-act) 16%, transparent);
-  --mroom-lane-data-ink: color-mix(in oklab, var(--mroom-lane-data) 45%, var(--mroom-ink));
+  --mroom-lane-data-ink: color-mix(in oklab, var(--mroom-lane-data) 20%, var(--mroom-ink));
   --mroom-lane-data-soft: color-mix(in srgb, var(--mroom-lane-data) 16%, transparent);
-  --mroom-lane-twist-ink: color-mix(in oklab, var(--mroom-lane-twist) 45%, var(--mroom-ink));
+  --mroom-lane-twist-ink: color-mix(in oklab, var(--mroom-lane-twist) 20%, var(--mroom-ink));
   --mroom-lane-twist-soft: color-mix(in srgb, var(--mroom-lane-twist) 16%, transparent);
-  --mroom-lane-room-ink: color-mix(in oklab, var(--mroom-lane-room) 45%, var(--mroom-ink));
+  --mroom-lane-room-ink: color-mix(in oklab, var(--mroom-lane-room) 20%, var(--mroom-ink));
   --mroom-lane-room-soft: color-mix(in srgb, var(--mroom-lane-room) 16%, transparent);
-  --mroom-lane-trap-ink: color-mix(in oklab, var(--mroom-lane-trap) 45%, var(--mroom-ink));
+  --mroom-lane-trap-ink: color-mix(in oklab, var(--mroom-lane-trap) 20%, var(--mroom-ink));
   --mroom-lane-trap-soft: color-mix(in srgb, var(--mroom-lane-trap) 16%, transparent);
-  --mroom-lane-witness-ink: color-mix(in oklab, var(--mroom-lane-witness) 45%, var(--mroom-ink));
+  --mroom-lane-witness-ink: color-mix(in oklab, var(--mroom-lane-witness) 20%, var(--mroom-ink));
   --mroom-lane-witness-soft: color-mix(in srgb, var(--mroom-lane-witness) 16%, transparent);
-  --mroom-lane-turn-ink: color-mix(in oklab, var(--mroom-lane-turn) 45%, var(--mroom-ink));
+  --mroom-lane-turn-ink: color-mix(in oklab, var(--mroom-lane-turn) 20%, var(--mroom-ink));
   --mroom-lane-turn-soft: color-mix(in srgb, var(--mroom-lane-turn) 16%, transparent);
 
   /* The pinned dot's ring: --mroom-pin is the Data lane's amber. */

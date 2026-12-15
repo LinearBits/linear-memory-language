@@ -1194,14 +1194,7 @@
 .mroom-code-pane__source .piece-code-line,
 .mroom-code-pane__source .tal-line {
   padding-inline: 0.5rem;
-  transition:
-    opacity 140ms ease,
-    background-color 140ms ease;
-}
-
-.mroom-code-pane__source[data-has-hits='true'] .piece-code-line:not([data-mroom-hit='true']),
-.mroom-code-pane__source[data-has-hits='true'] .tal-line:not([data-mroom-hit='true']) {
-  opacity: 0.42;
+  transition: background-color 140ms ease;
 }
 
 .mroom-code-pane__source .piece-code-line[data-mroom-hit='true'],
@@ -1902,15 +1895,15 @@
 }
 
 .mroom-rail__character[data-role='anchor'] .mroom-rail__character-head small {
-  background: color-mix(in srgb, var(--mroom-role-anchor) 20%, transparent);
-  color: var(--mroom-role-anchor);
+  background: var(--mroom-lane-act-soft);
+  color: var(--mroom-lane-act-ink);
   border-color: color-mix(in srgb, var(--mroom-role-anchor) 45%, transparent);
   text-shadow: 0 0 8px color-mix(in srgb, var(--mroom-role-anchor) 50%, transparent);
 }
 
 .mroom-rail__character[data-role='witness'] .mroom-rail__character-head small {
-  background: color-mix(in srgb, var(--mroom-role-witness) 20%, transparent);
-  color: var(--mroom-role-witness);
+  background: var(--mroom-lane-witness-soft);
+  color: var(--mroom-lane-witness-ink);
   border-color: color-mix(in srgb, var(--mroom-role-witness) 45%, transparent);
   text-shadow: 0 0 8px color-mix(in srgb, var(--mroom-role-witness) 50%, transparent);
 }
@@ -2116,7 +2109,7 @@
   padding: 0.18rem 0.5rem;
   border: 1px solid color-mix(in srgb, var(--mroom-warn) 45%, transparent);
   border-radius: 999px;
-  color: var(--mroom-warn);
+  color: var(--mroom-warn-ink);
   font-size: 0.64rem;
   white-space: nowrap;
 }
@@ -2186,7 +2179,7 @@
 .mroom-rail__unauthored svg {
   width: 1.1rem;
   height: 1.1rem;
-  color: var(--mroom-warn);
+  color: var(--mroom-warn-ink);
 }
 
 .mroom-rail__unauthored p {
@@ -2194,7 +2187,7 @@
   font-size: 0.68rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--mroom-warn);
+  color: var(--mroom-warn-ink);
 }
 
 .mroom-rail__unauthored h3 {

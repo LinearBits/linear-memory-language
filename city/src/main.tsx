@@ -257,10 +257,22 @@ function App() {
             </div>
           </div>
           <nav aria-label="Main navigation">
-            <a href={viewUrl('city').href} aria-current={view === 'city' ? 'page' : undefined} onClick={(event) => selectView(event, 'city')}>The city</a>
-            <a href={viewUrl('gallery').href} aria-current={view === 'gallery' ? 'page' : undefined} onClick={(event) => selectView(event, 'gallery')}>Room library</a>
-            <a href={`${base}content/memory-language/grammar.md`}>Grammar</a>
-            <a href={sourceUrl}>Source</a>
+            <a href={viewUrl('city').href} aria-current={view === 'city' ? 'page' : undefined} onClick={(event) => selectView(event, 'city')}>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 21V10h6V3h10v18M2 21h20M9 10v11M13 7h2m-2 4h2m-2 4h2" /></svg>
+              The city
+            </a>
+            <a href={viewUrl('gallery').href} aria-current={view === 'gallery' ? 'page' : undefined} onClick={(event) => selectView(event, 'gallery')}>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h5v18H3zM8 6h5v15H8zM14 5l4-1 4 16-4 1zM3 8h5m0 9h5" /></svg>
+              Room library
+            </a>
+            <a href={`${base}content/memory-language/grammar.md`}>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4q5-2 10 1 5-3 10-1v15q-5-2-10 1-5-3-10-1zM12 5v15M6 8h2m-2 4h2m8-4h2m-2 4h2" /></svg>
+              Grammar
+            </a>
+            <a href={sourceUrl}>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6l-5 6 5 6M17 6l5 6-5 6M14 3l-4 18" /></svg>
+              Source
+            </a>
           </nav>
         </header>
       )}

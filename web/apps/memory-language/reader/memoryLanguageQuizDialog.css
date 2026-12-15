@@ -198,7 +198,7 @@
 }
 
 .mlqd-dock:has(.mlqd-dock-open:focus-visible) {
-  outline: 2px solid var(--ml-green-ink);
+  outline: 2px solid var(--ring);
   outline-offset: 3px;
 }
 
@@ -524,7 +524,7 @@
 .mlqd-page-next.is-ready {
   border-color: var(--ml-green);
   background: var(--ml-green-deep);
-  box-shadow: 0 0 0 1px rgba(61, 220, 132, 0.25);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 25%, transparent);
   color: var(--ml-green-ink);
 }
 
@@ -543,7 +543,7 @@
 }
 
 .mlqd :is(.mlqd-page-button, .mlqd-close, .mlqd-chapter):focus-visible {
-  outline: 2px solid var(--ml-green-ink);
+  outline: 2px solid var(--ring);
   outline-offset: 1px;
 }
 

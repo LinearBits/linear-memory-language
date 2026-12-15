@@ -71,7 +71,7 @@
 }
 
 .memory-system-strip__link[aria-current] svg {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .memory-system-strip[data-compact] .memory-system-strip__links {
