@@ -283,7 +283,7 @@ describe('illustrated palace coverage', () => {
     for (const source of sources) {
       expect(source.endsWith('.webp')).toBe(true);
       const assetPath = fileURLToPath(
-        new URL(`../../../../../../linear-bits-oss/web/public${source}`, import.meta.url),
+        new URL(`../../../../../../linear-bits/web/public${source}`, import.meta.url),
       );
       expect(existsSync(assetPath), assetPath).toBe(true);
       expect(statSync(assetPath).size).toBeGreaterThan(1_000);

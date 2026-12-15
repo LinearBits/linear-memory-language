@@ -1,5 +1,5 @@
-# The generators and checks live in ../linear-bits-oss; they read this checkout.
-LEARN ?= ../linear-bits-oss
+# The generators and checks live in ../linear-bits; they read this checkout.
+LEARN ?= ../linear-bits
 NVM := if [ -s "$${NVM_DIR:-$$HOME/.nvm}/nvm.sh" ]; then . "$${NVM_DIR:-$$HOME/.nvm}/nvm.sh" && nvm use "$$(cat $(LEARN)/.nvmrc)" >/dev/null; fi
 
 export MEMORY_LANGUAGE_DIR := $(CURDIR)

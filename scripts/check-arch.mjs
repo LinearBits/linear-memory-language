@@ -30,16 +30,16 @@ const APP_DIR = path.join(WEB_DIR, 'apps', 'memory-language');
 const PLATFORM_DIR = path.join(WEB_DIR, 'memoryPlatform');
 const MODULES_DIR = path.join(WEB_DIR, 'modules');
 const ARCH_TOOLS_DIR = fs.existsSync(
-  path.join(WORKSPACE_DIR, 'linear-bits-oss', 'packages', 'arch-tools', 'package.json'),
+  path.join(WORKSPACE_DIR, 'linear-bits', 'packages', 'arch-tools', 'package.json'),
 )
-  ? path.join(WORKSPACE_DIR, 'linear-bits-oss', 'packages', 'arch-tools')
+  ? path.join(WORKSPACE_DIR, 'linear-bits', 'packages', 'arch-tools')
   : path.join(WORKSPACE_DIR, 'linear-bits', 'packages', 'arch-tools');
 
 async function importArchTools(subpath) {
   const manifest = path.join(ARCH_TOOLS_DIR, 'package.json');
   if (!fs.existsSync(manifest)) {
     console.error(
-      `memory-language web arch check needs linear-bits-oss checked out beside linear-memory-language-oss (${ARCH_TOOLS_DIR}).`,
+      `memory-language web arch check needs linear-bits checked out beside linear-memory-language (${ARCH_TOOLS_DIR}).`,
     );
     process.exit(1);
   }

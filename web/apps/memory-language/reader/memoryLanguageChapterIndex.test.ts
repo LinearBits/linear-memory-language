@@ -16,7 +16,7 @@ import { MEMORY_LANGUAGE_QUIZ_CORE_CHAPTERS } from './memoryLanguageQuizCore';
 describe('memory language chapter index', () => {
   it('keeps the first paint of the search chapter aligned with its published content', () => {
     const html = readFileSync(
-      new URL('../../../../../linear-bits-oss/web/index.html', import.meta.url),
+      new URL('../../../../../linear-bits/web/index.html', import.meta.url),
       'utf8',
     );
     const chapter = MEMORY_LANGUAGE_QUIZ_CORE_CHAPTERS.find(

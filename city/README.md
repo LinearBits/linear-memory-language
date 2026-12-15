@@ -1,15 +1,15 @@
 # Big O City and Memory Language
 
-An open, explorable 3D city with 16 algorithm districts, a searchable library of 380 Memory Language rooms, and the complete Memory Language grammar. The room library includes 476 reviewed master paintings. The gallery loads optimized copies from LinearBits. The [source repository](https://github.com/LinearBits/linear-memory-language-oss/tree/main/city) stores original PNGs with Git LFS.
+An open, explorable 3D city with 16 algorithm districts, a searchable library of 380 Memory Language rooms, and the complete Memory Language grammar. The room library includes 476 reviewed master paintings. The gallery loads optimized copies from LinearBits. The [source repository](https://github.com/LinearBits/linear-memory-language/tree/main/city) stores original PNGs with Git LFS.
 
-[Live city](https://linearbits.github.io/linear-memory-language-oss/) · [Third-party notices](https://linearbits.github.io/linear-memory-language-oss/THIRD-PARTY-NOTICES.md) · [3D utilities license](https://linearbits.github.io/linear-memory-language-oss/rooms-3d-LICENSE.txt)
+[Live city](https://linearbits.github.io/linear-memory-language/) · [Third-party notices](https://linearbits.github.io/linear-memory-language/THIRD-PARTY-NOTICES.md) · [3D utilities license](https://linearbits.github.io/linear-memory-language/rooms-3d-LICENSE.txt)
 
 ## Run locally
 
-Use Node.js 24.19 or newer. The lockfile pins the [MIT source package for the 3D districts](https://github.com/LinearBits/linear-memory-language-oss/releases/download/release%2F2026-12-15-oss/linearbits-rooms-3d.tgz). A sibling `../linear-bits-oss` checkout takes precedence for local development. Start in the parent directory of this repository.
+Use Node.js 24.19 or newer. The lockfile pins the [MIT source package for the 3D districts](https://github.com/LinearBits/linear-memory-language/releases/download/release%2F2026-12-15-oss/linearbits-rooms-3d.tgz). A sibling `../linear-bits` checkout takes precedence for local development. Start in the parent directory of this repository.
 
 ```sh
-cd linear-memory-language-oss/city
+cd linear-memory-language/city
 npm ci
 npm run dev
 ```
@@ -32,6 +32,6 @@ For a 3D embed, frame `https://city.linearbits.com/?embed=1&palace=big-o-city&ch
 
 The app and tooling use [AGPL-3.0-or-later](LICENSE) with the attribution terms in [NOTICE](NOTICE). Commercial hosting is allowed under those terms. A modified version that supports remote interaction must prominently offer its corresponding source to those users at no charge.
 
-Original grammar and prompts use [CC BY-NC-SA 4.0](LICENSE-CONTENT.md) and artwork uses [CC BY-NC-ND 4.0](LICENSE-CONTENT.md). For commercial reuse, check [earlier grants](LICENSE-MAP.md) or request [separate permission](https://github.com/LinearBits/linear-memory-language-oss/blob/main/COMMERCIAL-LICENSE.md). See the [contributor requirements](CONTRIBUTING.md).
+Original grammar and prompts use [CC BY-NC-SA 4.0](LICENSE-CONTENT.md) and artwork uses [CC BY-NC-ND 4.0](LICENSE-CONTENT.md). For commercial reuse, check [earlier grants](LICENSE-MAP.md) or request [separate permission](https://github.com/LinearBits/linear-memory-language/blob/main/COMMERCIAL-LICENSE.md). See the [contributor requirements](CONTRIBUTING.md).
 
 Two indexed beacons, `shorter-arrival` and `prefix-suffix-pass`, have canonical text but no approved master sheet in the source catalog yet. Their candidate variants are excluded.

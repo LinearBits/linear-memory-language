@@ -1,13 +1,13 @@
 # linear-memory-language agent contract
 
-These instructions apply to every AI or automation agent working in this repository. The host platform's contract in [LinearBits](https://github.com/LinearBits/linear-bits-oss/blob/main/AGENTS.md) also applies.
+These instructions apply to every AI or automation agent working in this repository. The host platform's contract in [LinearBits](https://github.com/LinearBits/linear-bits/blob/main/AGENTS.md) also applies.
 
 This repository owns the Memory Language sources:
 
 - `docs/`: the grammar (v2.19 and v3.1), the book and its data, the room specifications, and the technical cast
 - `catalog/`: the Designed-Asset workstation, room backplates, and source corrections
 - `assets/`: authoring art (Git LFS)
-- `city/`: Big O City, with its own licenses and `npm` project. It draws its districts with `@linearbits/rooms-3d`, built from `../linear-bits-oss/packages/rooms-3d/src`, which owns the district scenes and the city's world data
+- `city/`: Big O City, with its own licenses and `npm` project. It draws its districts with `@linearbits/rooms-3d`, built from `../linear-bits/packages/rooms-3d/src`, which owns the district scenes and the city's world data
 - `web/`: the Memory Language UI. `apps/memory-language/` (`@memory/*`) holds the reader (`reader/`), the memory rooms (`rooms/`), the Memory House (`house/`), the similar-problems dialog (`similar/`), the Big O City pages (`city/`), the Memory Palaces game (`palaces/`) and their page frame (`chrome/`, built on `@linearbits/sdk/ui`); `memoryPlatform/` (`@memory-platform/*`) holds the admin review; `modules/` holds its platform modules: `memory-language`, and `big-o-city` and `palaces`, whose pages mount under `/learn/memory/city` and `/learn/memory/palaces` (with `/erp/big-o-city` and `/erp/palaces` redirecting there)
 
 ## Authoring
@@ -18,11 +18,11 @@ This repository owns the Memory Language sources:
 
 ## Cross-repository boundaries
 
-- Keep this checkout beside `../linear-bits-oss`.
-- The generators that read these sources live in `../linear-bits-oss/web/scripts/generators/` and `../linear-bits-oss/scripts/`, and run from there. They find this checkout through `../linear-bits-oss/web/scripts/lib/memoryLanguage.mjs` (`MEMORY_LANGUAGE_DIR` overrides the path). Their outputs are committed in `linear-bits-oss`.
-- After changing a source here, regenerate in `linear-bits-oss` (for example `npm --prefix ../linear-bits-oss/web run build-memory-room-grammar`) and commit both repositories.
-- After committing a change Learn consumes, update `../linear-bits-oss/.github/workspace-revisions.json` (`make workspace-sync` in `../linear-bits-oss`). After changing `city/content/manifest.json` or `city/content/memory-language/grammar.md`, re-pin with `npm --prefix ../linear-bits-oss run big-o-city:import`.
-- Learn mounts `web/` as the `memory-language` sibling suite (`../linear-bits-oss/web/scripts/lib/siblingSuites.mjs`); without this checkout it builds against the stubs in `../linear-bits-oss/web/src/lib/memory/unavailableMemoryLanguage/`. Changing an export Learn imports from `@memory/*` or `@memory-platform/*` means changing its stub too (`unavailableMemoryLanguageParity.test.ts` beside the stubs checks it), and a detached build offers no Memory Language nav entry or sitemap row (`memoryLanguageAttached()`). The UI imports the host only through `@/`; the room kernel other Learn features embed (`@/surfaces/learning/learn/memory-room/`) and the generated data (`@/content/_generated/`) stay in Learn. Test it with `make web-test`. `make web-arch` (`scripts/check-arch.mjs`, part of `make check`) holds the layer order reader ← rooms ← house ← similar and chrome ← city, palaces, keeps each module manifest to the SDK (a manifest may lazy-load only `@memory/city/pages/*` and `@memory/palaces/pages/*`), the shrink-only file-size ratchet, and the host imports outside `@/lib`, `@/platform`, `@/design` and `@/shell`, which are frozen in `scripts/hostImportBaseline.json`.
+- Keep this checkout beside `../linear-bits`.
+- The generators that read these sources live in `../linear-bits/web/scripts/generators/` and `../linear-bits/scripts/`, and run from there. They find this checkout through `../linear-bits/web/scripts/lib/memoryLanguage.mjs` (`MEMORY_LANGUAGE_DIR` overrides the path). Their outputs are committed in `linear-bits`.
+- After changing a source here, regenerate in `linear-bits` (for example `npm --prefix ../linear-bits/web run build-memory-room-grammar`) and commit both repositories.
+- After committing a change Learn consumes, update `../linear-bits/.github/workspace-revisions.json` (`make workspace-sync` in `../linear-bits`). After changing `city/content/manifest.json` or `city/content/memory-language/grammar.md`, re-pin with `npm --prefix ../linear-bits run big-o-city:import`.
+- Learn mounts `web/` as the `memory-language` sibling suite (`../linear-bits/web/scripts/lib/siblingSuites.mjs`); without this checkout it builds against the stubs in `../linear-bits/web/src/lib/memory/unavailableMemoryLanguage/`. Changing an export Learn imports from `@memory/*` or `@memory-platform/*` means changing its stub too (`unavailableMemoryLanguageParity.test.ts` beside the stubs checks it), and a detached build offers no Memory Language nav entry or sitemap row (`memoryLanguageAttached()`). The UI imports the host only through `@/`; the room kernel other Learn features embed (`@/surfaces/learning/learn/memory-room/`) and the generated data (`@/content/_generated/`) stay in Learn. Test it with `make web-test`. `make web-arch` (`scripts/check-arch.mjs`, part of `make check`) holds the layer order reader ← rooms ← house ← similar and chrome ← city, palaces, keeps each module manifest to the SDK (a manifest may lazy-load only `@memory/city/pages/*` and `@memory/palaces/pages/*`), the shrink-only file-size ratchet, and the host imports outside `@/lib`, `@/platform`, `@/design` and `@/shell`, which are frozen in `scripts/hostImportBaseline.json`.
 
 ## Verification
 

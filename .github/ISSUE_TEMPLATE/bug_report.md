@@ -4,7 +4,7 @@ about: Report a reproducible problem with a small example.
 labels: "bug, needs triage"
 ---
 
-Use [private reporting](https://github.com/LinearBits/linear-memory-language-oss/security/advisories/new) for security issues. Remove secrets, private URLs and personal data before posting.
+Use [private reporting](https://github.com/LinearBits/linear-memory-language/security/advisories/new) for security issues. Remove secrets, private URLs and personal data before posting.
 
 ### Which room, district or passage are you exploring?
 

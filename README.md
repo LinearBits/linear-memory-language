@@ -2,11 +2,11 @@
 
 # The Memory Language
 
-[Discussions](https://github.com/LinearBits/linear-memory-language-oss/discussions) · [Contributing](CONTRIBUTING.md) · [Support](SUPPORT.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md)
+[Discussions](https://github.com/LinearBits/linear-memory-language/discussions) · [Contributing](CONTRIBUTING.md) · [Support](SUPPORT.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md)
 
-[**Explore Big O City**](https://linearbits.github.io/linear-memory-language-oss/) · [Mobile screenshot](docs/screenshots/big-o-city-mobile.png) · [Room library](docs/screenshots/room-library.png) · [Source release and 3D utilities](https://github.com/LinearBits/linear-memory-language-oss/releases/tag/release/2026-12-15-oss)
+[**Explore Big O City**](https://linearbits.github.io/linear-memory-language/) · [Mobile screenshot](docs/screenshots/big-o-city-mobile.png) · [Room library](docs/screenshots/room-library.png) · [Source release and 3D utilities](https://github.com/LinearBits/linear-memory-language/releases/tag/release/2026-12-15-oss)
 
-[![Big O City and the open room library](docs/screenshots/big-o-city.png)](https://linearbits.github.io/linear-memory-language-oss/)
+[![Big O City and the open room library](docs/screenshots/big-o-city.png)](https://linearbits.github.io/linear-memory-language/)
 
 **A visual language for remembering algorithms.** Each coding problem becomes a room: a small, physical scene in which one impossible event shows the decision the code has to make. You read the scene, name what you see, and rebuild the algorithm from it.
 
@@ -36,11 +36,11 @@ The source release omits unselected room candidates and the original book illust
 
 ## Build Big O City
 
-Use Node.js 24.19 or newer and npm. You can build the public city and room library in a clean directory using the optimized images in the repository. The lockfile downloads the [3D utilities](https://github.com/LinearBits/linear-memory-language-oss/releases/tag/release/2026-12-15-oss).
+Use Node.js 24.19 or newer and npm. You can build the public city and room library in a clean directory using the optimized images in the repository. The lockfile downloads the [3D utilities](https://github.com/LinearBits/linear-memory-language/releases/tag/release/2026-12-15-oss).
 
 ```sh
-GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/LinearBits/linear-memory-language-oss.git
-cd linear-memory-language-oss
+GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/LinearBits/linear-memory-language.git
+cd linear-memory-language
 npm --prefix city ci
 npm --prefix city test
 npm --prefix city run build
@@ -51,7 +51,7 @@ For artwork inventory and export checks, see the [city guide](city/README.md).
 
 ## Learn integration for maintainers
 
-The reader, room pages and review interface live in `web/`. To work with the Learn host, place this repository next to `linear-bits-oss` or set `MEMORY_LANGUAGE_DIR` to this checkout. Learn's generators read the teaching sources and write their outputs to the host repository.
+The reader, room pages and review interface live in `web/`. To work with the Learn host, place this repository next to `linear-bits` or set `MEMORY_LANGUAGE_DIR` to this checkout. Learn's generators read the teaching sources and write their outputs to the host repository.
 
 After installing the host dependencies, run `make web-test` and `make check` here to verify the Learn integration, room specifications and Big O City pin.
 

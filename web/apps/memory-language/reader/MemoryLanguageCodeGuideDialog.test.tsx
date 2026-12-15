@@ -13,7 +13,7 @@ import {
 } from './memoryLanguageCodeGuideData';
 import { MEMORY_LANGUAGE_QUIZ_CHAPTERS } from './memoryLanguageQuizData';
 
-/** Learn serves the art; vitest runs from linear-bits-oss/web. */
+/** Learn serves the art; vitest runs from linear-bits/web. */
 const LEARN_PUBLIC = join(process.cwd(), 'public');
 
 describe('MemoryLanguageCodeGuideDialog', () => {
