@@ -32,7 +32,7 @@ export function DistrictGuide({
   return (
     <aside
       aria-label="District guide"
-      className="flex max-h-[45%] min-h-0 shrink-0 flex-col overflow-y-auto border-t border-edge bg-panel md:max-h-none md:w-80 md:border-t-0 md:border-s"
+      className="flex max-h-[45%] min-h-0 shrink-0 flex-col overflow-y-auto border-t border-edge bg-[var(--studio-rail,var(--surface))] md:max-h-none md:w-[var(--studio-rail-w,14.5rem)] md:border-t-0 md:border-s"
     >
       <section className="p-3" aria-live="polite">
         <p className={cn(eyebrowClass, 'tabular-nums')}>
@@ -77,11 +77,10 @@ export function DistrictGuide({
                     aria-current={current ? 'true' : undefined}
                     onClick={() => onSelect(entry.id)}
                     className={cn(
-                      chromeText.sm,
                       focusRing,
-                      'flex min-h-8 w-full items-center gap-2.5 rounded-[var(--radius)] px-2 py-1.5 text-start',
+                      'flex min-h-[var(--studio-row-h,1.875rem)] w-full items-center gap-2 rounded-[var(--studio-control,0.375rem)] px-2 text-start text-[length:var(--studio-nav-font,0.8125rem)] pointer-coarse:min-h-[var(--studio-target-h,2.75rem)]',
                       current
-                        ? 'bg-[var(--eh-soft-2)] font-medium text-[var(--eh-ink)]'
+                        ? 'bg-[var(--accent-bg)] font-semibold text-ink shadow-[inset_2px_0_var(--accent)] rtl:shadow-[inset_-2px_0_var(--accent)]'
                         : 'text-ink2 hover:bg-panel2 hover:text-ink',
                     )}
                   >

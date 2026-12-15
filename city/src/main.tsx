@@ -1,4 +1,4 @@
-import { Component, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { Component, useEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BIG_O_CITY as city } from '@linearbits/rooms-3d/big-o-city/world';
 import { BIG_O_CITY_KIT_ROOMS } from '@linearbits/rooms-3d/kitRooms';
@@ -196,15 +196,23 @@ function App() {
     if (origin) window.parent.postMessage({ type: 'linearbits:city:chamber', chamber: id }, origin);
   }
 
-  function selectView(next: 'city' | 'gallery') {
-    setView(next);
+  function viewUrl(next: 'city' | 'gallery') {
     const url = new URL(window.location.href);
     if (next === 'gallery') url.searchParams.set('view', 'gallery');
     else url.searchParams.delete('view');
-    window.history.pushState(null, '', url);
+    return url;
+  }
+
+  function selectView(event: MouseEvent<HTMLAnchorElement>, next: 'city' | 'gallery') {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (next === view) return;
+    setView(next);
+    window.history.pushState(null, '', viewUrl(next));
   }
 
   function selectProblem(id: string | null) {
+    if (!id && !returnTarget.current?.isConnected) searchField.current?.focus();
     setProblem(id);
     const url = updateGalleryUrl(new URL(window.location.href), search, course, id);
     window.history.pushState(null, '', url);
@@ -237,9 +245,10 @@ function App() {
   }), [rooms]);
 
   return (
-    <main className={embedded ? 'app app--embedded' : 'app'}>
+    <div className={embedded ? 'app app--embedded' : 'app'}>
       {!embedded && (
         <header className="site-header">
+          <a className="skip-link" href="#city-main">Skip to content</a>
           <div className="brand">
             <span className="brand-mark">O</span>
             <div>
@@ -248,8 +257,8 @@ function App() {
             </div>
           </div>
           <nav aria-label="Main navigation">
-            <button aria-current={view === 'city' ? 'page' : undefined} onClick={() => selectView('city')}>The city</button>
-            <button aria-current={view === 'gallery' ? 'page' : undefined} onClick={() => selectView('gallery')}>Room library</button>
+            <a href={viewUrl('city').href} aria-current={view === 'city' ? 'page' : undefined} onClick={(event) => selectView(event, 'city')}>The city</a>
+            <a href={viewUrl('gallery').href} aria-current={view === 'gallery' ? 'page' : undefined} onClick={(event) => selectView(event, 'gallery')}>Room library</a>
             <a href={`${base}content/memory-language/grammar.md`}>Grammar</a>
             <a href={sourceUrl}>Source</a>
           </nav>
@@ -257,7 +266,7 @@ function App() {
       )}
 
       {view === 'city' || embedded ? (
-        <section className="city-layout" aria-label="Big O City districts">
+        <main id="city-main" className="city-layout" tabIndex={-1} aria-label="Big O City districts">
           <div className="city-intro">
             {!embedded && <p className="eyebrow">16 districts · one route</p>}
             <h1>{embedded ? city.name : 'Learn the city. Remember the code.'}</h1>
@@ -276,7 +285,9 @@ function App() {
                 />
               </SceneBoundary>
             ) : (
-              <div className="scene-fallback" role="status">3D is unavailable on this device. The district guide is still available below.</div>
+              <div className="scene-fallback" role="status">
+                {embedded ? '3D is unavailable on this device.' : '3D is unavailable on this device. The district guide is still available below.'}
+              </div>
             )}
           </div>
           <div className="district-detail">
@@ -295,14 +306,14 @@ function App() {
           </div>
           <div className="district-list" aria-label="Choose a district">
             {city.rooms.map((entry) => (
-              <button key={entry.id} type="button" className={entry.id === room.id ? 'active' : ''} onClick={() => selectChamber(entry.id)}>
+              <button key={entry.id} type="button" aria-pressed={entry.id === room.id} onClick={() => selectChamber(entry.id)}>
                 <span>{String(entry.order).padStart(2, '0')}</span>{entry.title}
               </button>
             ))}
           </div>
-        </section>
+        </main>
       ) : (
-        <section className="gallery-layout" aria-label="Memory room gallery">
+        <main id="city-main" className="gallery-layout" tabIndex={-1} aria-label="Memory room gallery">
           <div className="gallery-heading">
             <p className="eyebrow">Memory Language</p>
             <h1>Memory room library</h1>
@@ -423,11 +434,11 @@ function App() {
               </div>
             )}
           </div>
-        </section>
+        </main>
       )}
       {embedded && <a className="embed-source" href={sourceUrl} target="_blank" rel="noreferrer">Source &amp; licenses</a>}
       {!embedded && <footer>Big O City and Memory Language · <a href={sourceUrl}>View source and licenses</a></footer>}
-    </main>
+    </div>
   );
 }
 

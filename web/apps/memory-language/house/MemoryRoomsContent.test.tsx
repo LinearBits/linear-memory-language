@@ -76,6 +76,7 @@ const TWO_SUM_II_TURN =
   'Sorted order makes the sum monotone: move left on too small, right on too large, and return one-based indices on equality';
 
 const pullMemoryRoom = vi.hoisted(() => vi.fn());
+const appHeader = vi.hoisted(() => vi.fn());
 const catalogAccess = vi.hoisted(() => ({
   override: null as
     | null
@@ -135,7 +136,7 @@ vi.mock('@/content/catalogLock', async (importOriginal) => {
 });
 
 vi.mock('@/shell/AppHeaderContext', () => ({
-  useAppHeader: () => undefined,
+  useAppHeader: appHeader,
   useAppHeaderPageBarInHeader: () => false,
   AppHeaderPageBar: ({ children }: { children: ReactNode }) => children,
 }));
@@ -1428,7 +1429,7 @@ describe('MemoryRoomsContent', () => {
     await waitFor(() => expect(location.hash).toBe('#p/two-sum-sorted'));
   });
 
-  it('keeps a problem page on its own path while its room is pitched as Pro', async () => {
+  it('keeps a hosted problem title and path while rendering a fallback room', async () => {
     viewer.everyRoom = false;
     Object.assign(wallet, { signedIn: true, balance: 0, cost: 1 });
     paintProWalk();
@@ -1447,6 +1448,13 @@ describe('MemoryRoomsContent', () => {
       );
 
       await waitFor(() => expect(open).toHaveBeenCalledTimes(1));
+      expect(
+        await screen.findByRole('heading', {
+          level: 1,
+          name: 'Two Sum II - Input Array Is Sorted',
+        }),
+      ).toBeTruthy();
+      expect(appHeader).toHaveBeenLastCalledWith({ title: 'Memory room · 3Sum' });
       // The Memory House hash settles on an open door (above); a problem page
       // names one problem, so the stand-in room must not rewrite it.
       await new Promise((resolve) => setTimeout(resolve, 50));

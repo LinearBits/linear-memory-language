@@ -624,13 +624,13 @@ export function useMemoryRoomsPageState() {
   /** The house is real and none of it is this viewer's. */
   const guest = walk.doors.length === 0 && walk.withheld > 0;
   const anonymous = Boolean(auth?.isAnonymous);
-  const empty = house.doors.length === 0 && walk.doors.length === 0;
 
   return {
     walk,
     house,
     dueQueue,
     door,
+    withheldPageTitle: memoryRoomsUrlIsHosted() ? withheldMainDoor?.title : undefined,
     compareDoor,
     pagerWalk,
     dueMode,
@@ -644,7 +644,7 @@ export function useMemoryRoomsPageState() {
     awaitingDoor,
     guest,
     anonymous,
-    empty,
+    empty: house.doors.length === 0 && walk.doors.length === 0,
     lastDoor,
     scope,
     scopedWalk,

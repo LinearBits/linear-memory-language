@@ -219,8 +219,8 @@ export function SearchField({
         onChange={(event) => onChange(event.target.value)}
         className={cn(
           INPUT_CLS,
-          'ps-8',
-          (slashFocus || clearable) && 'pe-8',
+          'min-h-[var(--studio-control-h,2rem)] ps-8 pointer-coarse:min-h-[var(--studio-target-h,2.75rem)] pointer-coarse:text-base',
+          (slashFocus || clearable) && 'pe-8 pointer-coarse:pe-12',
           clearable && '[&::-webkit-search-cancel-button]:appearance-none',
         )}
       />
@@ -236,7 +236,7 @@ export function SearchField({
           className={cn(
             focusRing,
             RADIUS_CTRL,
-            'absolute end-1.5 top-1/2 grid size-6 -translate-y-1/2 place-items-center text-ink3 hover:bg-panel2 hover:text-ink pointer-coarse:size-8',
+            'absolute end-1.5 top-1/2 grid size-6 -translate-y-1/2 place-items-center text-ink3 hover:bg-panel2 hover:text-ink pointer-coarse:end-0 pointer-coarse:size-[var(--studio-target-h,2.75rem)]',
           )}
         >
           <X aria-hidden="true" className="size-3.5" />

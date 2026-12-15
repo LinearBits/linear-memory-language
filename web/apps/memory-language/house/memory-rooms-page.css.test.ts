@@ -143,13 +143,15 @@ describe('memory rooms page chrome', () => {
     expect(css).not.toMatch(/\.mroom-jump,\s*\.mroom-blitz\s*\{[\s\S]*?--mroom-ink:\s*var\(--text/);
   });
 
-  it('keeps the phone house strip on one row without a native scrollbar', () => {
-    const phoneStart = css.indexOf('@media (max-width: 480px)');
-    const phoneEnd = css.indexOf('@media (prefers-reduced-motion: reduce)', phoneStart);
-    const phoneCss = css.slice(phoneStart, phoneEnd);
+  it('wraps the phone toolbar before its touch controls overflow', () => {
+    const phoneCss = block('@media (max-width: 480px)');
 
-    expect(phoneCss).toMatch(/\.mroom-page__house-strip\s*\{[\s\S]*?overflow:\s*hidden;/);
-    expect(phoneCss).toMatch(/\.mroom-house__panel\s*\{[\s\S]*?width:\s*100%;/);
+    expect(phoneCss).toMatch(/\.mroom-page__house-strip\s*\{[^}]*flex-wrap:\s*wrap;/);
+    expect(phoneCss).toMatch(/\.mroom-page__hud-actions\s*\{[^}]*max-inline-size:\s*100%;/);
+    expect(phoneCss).toMatch(
+      /\.mroom-page__scratch\s*\{[^}]*min-width:\s*var\(--studio-target-h, 2\.75rem\);[^}]*min-height:\s*var\(--studio-target-h, 2\.75rem\);/,
+    );
+    expect(phoneCss).toMatch(/\.mroom-house__panel\s*\{[^}]*width:\s*100%;/);
   });
 
   it('keeps compact room launch actions large enough to operate', () => {
