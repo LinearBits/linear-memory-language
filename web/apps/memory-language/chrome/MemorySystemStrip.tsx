@@ -1,5 +1,5 @@
 import { Building2, BrainCircuit, Castle, DoorOpen, Layers } from 'lucide-react';
-import { chromeText, cn, focusRing, RADIUS_CTRL } from '@linearbits/sdk/ui';
+import { chromeText, cn, focusRing } from '@linearbits/sdk/ui';
 import { navigateToAppUrl } from '@/lib/navigation/appRoute';
 
 const TABS = [
@@ -15,7 +15,7 @@ export function MemorySystemStrip({ activeHref }: { readonly activeHref: string 
   return (
     <nav
       aria-label="Memory System spaces"
-      className="flex flex-wrap items-center gap-1.5 border-b border-edge bg-panel/60 px-4 py-2"
+      className="flex flex-wrap items-stretch gap-x-3 border-b border-edge bg-panel px-4"
     >
       {TABS.map((tab) => {
         const Icon = tab.icon;
@@ -23,8 +23,7 @@ export function MemorySystemStrip({ activeHref }: { readonly activeHref: string 
           tab.href === '/learn/memory'
             ? activeHref === '/learn/memory'
             : tab.href === '/learn/memory/city'
-              ? activeHref === '/learn/memory/city' ||
-                activeHref === '/learn/memory/city/grammar'
+              ? activeHref === '/learn/memory/city' || activeHref === '/learn/memory/city/grammar'
               : activeHref === tab.href || activeHref.startsWith(`${tab.href}/`);
         return (
           <a
@@ -47,11 +46,8 @@ export function MemorySystemStrip({ activeHref }: { readonly activeHref: string 
             className={cn(
               chromeText.xs,
               focusRing,
-              RADIUS_CTRL,
-              'inline-flex items-center gap-1.5 px-2.5 py-1 font-medium transition-colors',
-              active
-                ? 'bg-accent/15 text-ink'
-                : 'text-ink3 hover:bg-panel2 hover:text-ink',
+              'inline-flex min-h-10 items-center gap-1.5 border-b-2 px-1 py-1 font-medium transition-colors',
+              active ? 'border-accent text-ink' : 'border-transparent text-ink3 hover:text-ink',
             )}
           >
             <Icon aria-hidden="true" className="size-3.5" />

@@ -1,4 +1,4 @@
-import { Component, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { Component, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BIG_O_CITY as city } from '@linearbits/rooms-3d/big-o-city/world';
 import { BIG_O_CITY_KIT_ROOMS } from '@linearbits/rooms-3d/kitRooms';
@@ -107,7 +107,11 @@ function App() {
   const [chamber, setChamber] = useState(query.get('chamber'));
   const [problem, setProblem] = useState(query.get('problem'));
   const [rooms, setRooms] = useState<GalleryRoom[]>([]);
-  const [spec, setSpec] = useState<RoomSpec | null>(null);
+  const [catalogStatus, setCatalogStatus] = useState<'loading' | 'ready' | 'error'>('loading');
+  const [record, setRecord] = useState<{ id: string; spec: RoomSpec | null } | null>(null);
+  const spec = record?.id === problem ? record?.spec : undefined;
+  const inspector = useRef<HTMLElement>(null);
+  const returnTarget = useRef<HTMLButtonElement | null>(null);
   const [search, setSearch] = useState('');
   const [webgl] = useState(supportsWebGL);
   const room = roomFor(city, chamber);
@@ -120,8 +124,14 @@ function App() {
         if (!response.ok) throw new Error(`Room catalog ${response.status}`);
         return response.json() as Promise<GalleryRoom[]>;
       })
-      .then((data) => mounted && setRooms(data))
-      .catch((error) => console.error('[big-o-city] gallery unavailable', error));
+      .then((data) => {
+        if (!mounted) return;
+        setRooms(data);
+        setCatalogStatus('ready');
+      })
+      .catch(() => {
+        if (mounted) setCatalogStatus('error');
+      });
     return () => {
       mounted = false;
     };
@@ -129,7 +139,7 @@ function App() {
 
   useEffect(() => {
     if (!problem || embedded) {
-      setSpec(null);
+      setRecord(null);
       return;
     }
     let mounted = true;
@@ -138,12 +148,22 @@ function App() {
         if (!response.ok) throw new Error(`Room spec ${response.status}`);
         return response.json() as Promise<RoomSpec>;
       })
-      .then((data) => mounted && setSpec(data))
-      .catch(() => mounted && setSpec(null));
+      .then((data) => mounted && setRecord({ id: problem, spec: data }))
+      .catch(() => mounted && setRecord({ id: problem, spec: null }));
     return () => {
       mounted = false;
     };
   }, [problem, embedded]);
+
+  useEffect(() => {
+    if (view !== 'gallery') return;
+    const target = problem ? inspector.current : returnTarget.current;
+    if (target?.isConnected) {
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ block: 'nearest' });
+    }
+    if (!problem) returnTarget.current = null;
+  }, [problem, view]);
 
   useEffect(() => {
     const onPopState = () => {
@@ -210,6 +230,10 @@ function App() {
         .includes(needle),
     );
   }, [rooms, search]);
+  const totals = useMemo(() => ({
+    paintings: rooms.reduce((sum, entry) => sum + entry.imageKeys.length, 0),
+    courses: new Set(rooms.map((entry) => entry.courseId)).size,
+  }), [rooms]);
 
   return (
     <main className={embedded ? 'app app--embedded' : 'app'}>
@@ -279,16 +303,30 @@ function App() {
       ) : (
         <section className="gallery-layout" aria-label="Memory room gallery">
           <div className="gallery-heading">
-            <p className="eyebrow">{rooms.length} problems · {rooms.reduce((total, entry) => total + entry.imageKeys.length, 0)} approved room paintings</p>
+            <p className="eyebrow">Memory Language</p>
             <h1>Memory room library</h1>
             <p>Find a problem by name, technique, setting, or course. Each room follows the open Memory Language grammar.</p>
+            {catalogStatus === 'ready' && (
+              <dl className="room-metrics">
+                <div><dt>Problems</dt><dd>{rooms.length.toLocaleString()}</dd></div>
+                <div><dt>Courses</dt><dd>{totals.courses.toLocaleString()}</dd></div>
+                <div><dt>Approved paintings</dt><dd>{totals.paintings.toLocaleString()}</dd></div>
+              </dl>
+            )}
             <label htmlFor="room-search">Search rooms</label>
             <input id="room-search" type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Try sliding window, graph, heap…" />
-            <span className="results-count">{matches.length} rooms</span>
+            <span role="status" className="results-count">
+              {catalogStatus === 'loading' ? 'Loading rooms…' : catalogStatus === 'error'
+                ? 'The room catalog could not be loaded.'
+                : matches.length === 1 ? '1 room' : matches.length.toLocaleString() + ' rooms'}
+            </span>
           </div>
-          {problem && spec && (
-            <article className="room-detail">
+          {problem && (
+            <article className="room-detail" ref={inspector} tabIndex={-1} aria-label="Room details">
               <button type="button" className="close-detail" onClick={() => selectProblem(null)}>Close ×</button>
+              {spec === undefined ? <p role="status">Loading room…</p>
+                : spec === null ? <p role="alert">Room details could not be loaded.</p>
+                : <>
               <p className="eyebrow">{spec.id.replaceAll('-', ' ')}</p>
               <h2>{spec.settingLine}</h2>
               <p><b>The moment:</b> {spec.oddity}</p>
@@ -298,11 +336,21 @@ function App() {
               </div>
               <a href={`${base}data/rooms/${encodeURIComponent(spec.id)}.json`}>Read the room spec</a>
               <a href={`${repoUrl}/blob/main/city/content/rooms/${encodeURIComponent(spec.id)}.md`}>Read the render prompt</a>
+                </>}
             </article>
           )}
           <div className="gallery-grid">
             {matches.map((entry) => (
-              <button className="room-card" type="button" key={entry.id} onClick={() => selectProblem(entry.id)}>
+              <button
+                className="room-card"
+                type="button"
+                key={entry.id}
+                aria-pressed={problem === entry.id}
+                onClick={(event) => {
+                  returnTarget.current = event.currentTarget;
+                  selectProblem(entry.id === problem ? null : entry.id);
+                }}
+              >
                 <img src={imageUrl(entry.imageKeys[0]!)} alt="" loading="lazy" />
                 <div>
                   <span>{entry.courseId} · {entry.complexity}</span>
@@ -311,8 +359,13 @@ function App() {
                 </div>
               </button>
             ))}
+            {catalogStatus === 'ready' && matches.length === 0 && (
+              <div className="empty-results">
+                <p>No rooms match this search.</p>
+                {search && <button type="button" onClick={() => setSearch('')}>Clear search</button>}
+              </div>
+            )}
           </div>
-          {matches.length === 0 && <p className="empty-results">No rooms match this search.</p>}
         </section>
       )}
       {embedded && <a className="embed-source" href={sourceUrl} target="_blank" rel="noreferrer">Source &amp; licenses</a>}

@@ -92,7 +92,7 @@ export function Toolbar({
     <div
       role="group"
       aria-label={label}
-      className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-[var(--radius)] border border-edge bg-panel p-2"
+      className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-edge bg-panel px-3 py-2"
     >
       <div className="flex min-w-0 flex-[1_1_20rem] flex-wrap items-center gap-2">{start}</div>
       {end && <div className="ms-auto flex flex-wrap items-center gap-2">{end}</div>}

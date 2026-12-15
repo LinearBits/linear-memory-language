@@ -7,8 +7,8 @@
 @import '../rooms/memory-room-tokens.css';
 
 .mroom-foyer {
-  --foyer-paper: color-mix(in srgb, var(--mroom-surface) 92%, var(--mroom-accent));
-  --foyer-hair: color-mix(in srgb, var(--mroom-edge) 82%, var(--mroom-accent));
+  --foyer-paper: var(--mroom-surface);
+  --foyer-hair: var(--mroom-edge);
   --foyer-bad: var(--bad, #f97066);
   --foyer-good: var(--good, #6ce9a6);
   --foyer-card: color-mix(in srgb, var(--mroom-surface) 86%, var(--mroom-surface-2));
@@ -18,17 +18,7 @@
   min-height: 0;
   height: 100%;
   font-family: var(--sans, Outfit, ui-sans-serif, system-ui, sans-serif);
-  background:
-    radial-gradient(
-      ellipse 36rem 16rem at 82% 0%,
-      color-mix(in srgb, var(--mroom-accent) 14%, transparent),
-      transparent 68%
-    ),
-    radial-gradient(
-      ellipse 28rem 14rem at 8% 18%,
-      color-mix(in srgb, var(--mroom-accent) 7%, transparent),
-      transparent 70%
-    );
+  background: var(--mroom-ground);
 }
 
 .mroom-foyer__inner {
@@ -56,7 +46,7 @@
   margin: 0;
   min-width: 0;
   border: 1px solid var(--foyer-hair);
-  border-radius: 1.05rem;
+  border-radius: var(--mroom-radius);
   background:
     radial-gradient(
       70% 80% at 18% 42%,
@@ -423,7 +413,7 @@
 .mroom-foyer__statement h1 {
   margin: 0;
   max-width: 16ch;
-  font-size: clamp(2.05rem, 4.1vw, 3.05rem);
+  font-size: clamp(1.625rem, 3vw, 2.25rem);
   font-weight: 560;
   letter-spacing: -0.042em;
   line-height: 1.02;
@@ -459,7 +449,7 @@
   gap: 0.4rem;
   margin: 0;
   border: 1px solid var(--foyer-hair);
-  border-radius: 999px;
+  border-radius: 0.375rem;
   background: var(--foyer-paper);
   padding: 0.48rem 0.9rem;
   font: inherit;

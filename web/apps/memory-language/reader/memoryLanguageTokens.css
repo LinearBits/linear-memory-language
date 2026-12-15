@@ -1,0 +1,29 @@
+.memlang-page,
+.mlqd,
+.mlqd-dock {
+  --ml-bg: var(--bg);
+  --ml-bg2: var(--surface);
+  --ml-panel: var(--surface);
+  --ml-panel2: var(--surface-2);
+  --ml-panel3: color-mix(in oklab, var(--surface) 93%, var(--text));
+  --ml-line: var(--border);
+  --ml-line2: var(--border);
+  --ml-ink: var(--text);
+  --ml-mut: var(--text-2);
+  --ml-dim: var(--text-3);
+  --ml-green: var(--accent);
+  --ml-green-deep: var(--accent-bg);
+  --ml-amber: var(--warn);
+  --ml-red: var(--bad);
+  --ml-violet: color-mix(in oklab, #b48df2 56%, var(--text));
+  --ml-teal: color-mix(in oklab, #4fc8c4 50%, var(--text));
+  --ml-pink: color-mix(in oklab, #ef8fb4 52%, var(--text));
+  --ml-blue: color-mix(in oklab, #6aa6f5 56%, var(--text));
+  --ml-slate: var(--text-2);
+  --ml-hot-ink: var(--accent-contrast);
+  --ml-green-light: var(--accent);
+  --ml-red-light: var(--bad);
+  --ml-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --ml-sans: var(--sans, ui-sans-serif, system-ui, sans-serif);
+  --ml-mono: var(--mono, ui-monospace, Menlo, monospace);
+}

@@ -98,7 +98,7 @@
   overflow: hidden;
   border: 1px solid var(--ml-line);
   border-radius: 10px;
-  background: #090f0c;
+  background: var(--ml-panel2);
 }
 
 .mlcg-code-sample-label {
@@ -142,7 +142,7 @@
   overflow: hidden;
   border: 1px solid var(--ml-line);
   border-radius: 10px;
-  background: #0a0f0d;
+  background: var(--ml-panel2);
 }
 
 .mlcg-visual figure > img {

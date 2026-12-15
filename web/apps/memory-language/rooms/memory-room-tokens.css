@@ -37,7 +37,7 @@
   --mroom-ink-3: var(--text-3, #8b949c);
   --mroom-surface: var(--surface, #14181c);
   --mroom-surface-2: var(--surface-2, #1b2126);
-  --mroom-edge: color-mix(in srgb, var(--border, #2b3339) 78%, transparent);
+  --mroom-edge: var(--border, #333333);
   --mroom-edge-strong: color-mix(in srgb, var(--border, #2b3339) 72%, var(--text, #e8eaec));
   --mroom-accent: var(--accent, #5ee09a);
   --mroom-accent-soft: color-mix(in srgb, var(--accent, #5ee09a) 14%, transparent);
@@ -58,15 +58,14 @@
   --mroom-plate-ground: #0a0d10;
   --mroom-glass: rgb(7 11 14 / 0.88);
   --mroom-ground: var(--bg, #0f1215);
-  --mroom-radius: 0.9rem;
+  --mroom-radius: 0.5rem;
   --mroom-rail-w: 22rem;
   --mroom-mono: var(--font-mono, var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace));
   --mroom-ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --mroom-glass-panel: color-mix(in srgb, var(--surface, #14181c) 72%, transparent);
-  --mroom-glass-elevated: color-mix(in srgb, var(--surface-2, #1b2126) 88%, transparent);
-  --mroom-glass-border: color-mix(in srgb, var(--border, #2b3339) 55%, rgba(255, 255, 255, 0.18));
-  --mroom-glass-highlight:
-    inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 0 24px rgba(255, 255, 255, 0.03);
+  --mroom-glass-panel: var(--mroom-surface);
+  --mroom-glass-elevated: var(--mroom-surface-2);
+  --mroom-glass-border: var(--mroom-edge);
+  --mroom-glass-highlight: 0 1px 2px rgb(0 0 0 / 0.04);
   --mroom-glow-accent: color-mix(in srgb, var(--accent, #5ee09a) 40%, transparent);
   --mroom-glow-pin: rgba(247, 144, 9, 0.42);
   --mroom-shadow-plate:

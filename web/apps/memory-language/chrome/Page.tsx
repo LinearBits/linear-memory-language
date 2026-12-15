@@ -75,12 +75,12 @@ export function Page({
   useDocumentTitle(eyebrow && eyebrow !== title ? `${title} · ${eyebrow}` : title);
   return (
     <section className="flex min-h-0 min-w-0 flex-1 flex-col" aria-labelledby={titleId}>
-      <header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-edge px-[var(--hpad,1rem)] py-2">
+      <header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-edge bg-panel px-[var(--hpad,1rem)] py-3">
         <div className="flex min-w-0 items-center gap-3">
           {TileIcon && (
             <span
               aria-hidden="true"
-              className="grid size-9 shrink-0 place-items-center rounded-[var(--radius)] bg-[var(--eh-soft)] text-[var(--eh-ink)]"
+              className="grid size-8 shrink-0 place-items-center rounded-md border border-edge bg-panel2 text-ink2"
             >
               <TileIcon className="size-4" />
             </span>
@@ -89,7 +89,7 @@ export function Page({
             <Crumb eyebrow={eyebrow} title={title} />
             <h1
               id={titleId}
-              className="text-lg leading-tight font-semibold tracking-tight text-ink"
+              className="text-xl leading-tight font-semibold tracking-tight text-ink"
             >
               {title}
             </h1>

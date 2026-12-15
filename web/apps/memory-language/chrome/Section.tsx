@@ -45,9 +45,7 @@ export function Section({
     <section
       aria-labelledby={landmark ? headingId : undefined}
       className={cn(
-        flush
-          ? 'border-t border-edge first:border-t-0'
-          : 'rounded-[var(--radius)] border border-edge bg-panel',
+        flush ? 'border-t border-edge first:border-t-0' : 'rounded-lg border border-edge bg-panel',
         className,
       )}
     >
@@ -145,8 +143,10 @@ export function SplitView({
   return (
     <div
       className={cn(
-        'grid items-start gap-3',
-        open ? 'lg:grid-cols-[minmax(0,1fr)_22rem]' : 'lg:grid-cols-[minmax(0,1fr)_auto]',
+        'grid items-start gap-4',
+        open
+          ? 'lg:grid-cols-[minmax(0,1fr)_clamp(19rem,32%,26rem)]'
+          : 'lg:grid-cols-[minmax(0,1fr)_auto]',
       )}
     >
       <div className="min-w-0">{children}</div>
@@ -154,9 +154,9 @@ export function SplitView({
         <aside
           id={asideId}
           aria-label={inspectorTitle}
-          className="min-w-0 rounded-[var(--radius)] border border-edge bg-panel"
+          className="min-w-0 rounded-lg border border-edge bg-panel lg:sticky lg:top-3 lg:max-h-[calc(100dvh-8rem)] lg:overflow-y-auto lg:overscroll-contain"
         >
-          <header className="flex items-center gap-2 border-b border-edge px-3 py-1.5">
+          <header className="sticky top-0 z-10 flex items-center gap-2 border-b border-edge bg-panel2 px-3 py-2">
             <h2 className={cn(chromeText.sm, 'm-0 flex-1 truncate font-semibold text-ink')}>
               {inspectorTitle}
             </h2>

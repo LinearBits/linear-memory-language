@@ -1,47 +1,11 @@
-/* ==========================================================================
-   Memory Language — the Big O City field grammar (docs/memory-room-grammar.md),
-   rendered as a page. A committed dark-green "field guide" look, independent of
-   the app theme (like the Pattern Verse page): all tokens are local to this root.
-   ========================================================================== */
+@import './memoryLanguageTokens.css';
 
 .memlang-page {
-  /* palette */
-  --ml-bg: #0a0f0c;
-  --ml-bg2: #0d1410;
-  --ml-panel: #111a14;
-  --ml-panel2: #141f18;
-  --ml-panel3: #182419;
-  --ml-line: rgba(180, 220, 195, 0.1);
-  --ml-line2: rgba(180, 220, 195, 0.16);
-  --ml-ink: #e9f2ec;
-  --ml-mut: #93a89b;
-  /* ≥4.5:1 on every panel background — this token carries the page's smallest text. */
-  --ml-dim: #74907f;
-  --ml-green: #3ddc84;
-  --ml-green-deep: rgba(61, 220, 132, 0.12);
-  --ml-amber: #f0b23e;
-  --ml-red: #e5604f;
-  --ml-violet: #b48df2;
-  --ml-teal: #4fc8c4;
-  --ml-pink: #ef8fb4;
-  --ml-blue: #6aa6f5;
-  --ml-slate: #9aa7b5;
-  --ml-hot-ink: #08130c;
-  --ml-green-light: #8ce6b4;
-  --ml-red-light: #f0907f;
-  /* type */
-  --ml-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
-  --ml-sans: var(--sans, ui-sans-serif, system-ui, sans-serif);
-  --ml-mono: var(--mono, ui-monospace, Menlo, monospace);
-
   height: 100%;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  color-scheme: dark;
-  background:
-    radial-gradient(120% 70% at 80% -10%, rgba(61, 220, 132, 0.08), transparent 55%),
-    radial-gradient(70% 50% at 0% 100%, rgba(79, 200, 196, 0.06), transparent 60%), var(--ml-bg);
+  background: var(--ml-bg);
   color: var(--ml-ink);
   font-family: var(--ml-sans);
   font-size: 15px;
@@ -148,7 +112,7 @@ ol.memlang-list {
   padding: 16px 18px;
   border-radius: 12px;
   border: 1px solid var(--ml-line);
-  background: #07100a;
+  background: var(--ml-panel2);
   overflow-x: auto;
   font-family: var(--ml-mono);
   font-size: 12.5px;
@@ -190,7 +154,7 @@ ol.memlang-list {
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ml-dim);
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--ml-panel2);
   position: sticky;
   top: 0;
 }
@@ -218,16 +182,15 @@ ol.memlang-list {
   align-items: center;
   gap: 4px;
   padding: 6px 12px;
-  background: #0d1410;
-  border-bottom: 1px solid rgba(180, 220, 195, 0.16);
-  color-scheme: dark;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
 }
 .memlang-admin-switch-badge {
   margin-right: 6px;
   padding: 2px 8px;
   border-radius: 999px;
   background: rgba(240, 178, 62, 0.14);
-  color: var(--dojo-skin-gold);
+  color: var(--text);
   font: 600 11px/1.4 var(--mono, ui-monospace, Menlo, monospace);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -237,14 +200,14 @@ ol.memlang-list {
   border: 1px solid transparent;
   border-radius: 8px;
   background: transparent;
-  color: var(--dojo-skin-sage-muted);
+  color: var(--text-2);
   font: 500 13px/1.4 var(--sans, ui-sans-serif, system-ui, sans-serif);
   text-decoration: none;
 }
 .memlang-admin-switch a:hover {
-  color: var(--dojo-skin-sage-pale);
+  color: var(--text);
 }
 .memlang-admin-switch a:focus-visible {
-  outline: 2px solid #3ddc84;
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }

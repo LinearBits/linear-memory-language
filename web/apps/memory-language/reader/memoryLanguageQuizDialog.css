@@ -1,11 +1,4 @@
-/* The City Decoder quiz dialog.
-
-   The dialog portals to <body> and opens from hosts that are not the
-   memory-language page (the landing, a memory room), so the .mlqd panel
-   redeclares the --ml-* tokens its reused .mlbible-* card styles resolve
-   against. Keep the palette block in sync with .memlang-page in
-   memoryLanguagePage.css. The quiz is a committed dark design everywhere,
-   like the page it comes from. */
+@import './memoryLanguageTokens.css';
 
 .mlqd-scrim {
   position: fixed;
@@ -28,36 +21,6 @@
   display: none !important;
 }
 
-.mlqd,
-.mlqd-dock {
-  /* palette — mirror of .memlang-page (memoryLanguagePage.css) */
-  --ml-bg: #0a0f0c;
-  --ml-bg2: #0d1410;
-  --ml-panel: #111a14;
-  --ml-panel2: #141f18;
-  --ml-panel3: #182419;
-  --ml-line: rgba(180, 220, 195, 0.1);
-  --ml-line2: rgba(180, 220, 195, 0.16);
-  --ml-ink: #e9f2ec;
-  --ml-mut: #93a89b;
-  --ml-dim: #74907f;
-  --ml-green: #3ddc84;
-  --ml-green-deep: rgba(61, 220, 132, 0.12);
-  --ml-amber: #f0b23e;
-  --ml-red: #e5604f;
-  --ml-violet: #b48df2;
-  --ml-teal: #4fc8c4;
-  --ml-pink: #ef8fb4;
-  --ml-blue: #6aa6f5;
-  --ml-slate: #9aa7b5;
-  --ml-hot-ink: #08130c;
-  --ml-green-light: #8ce6b4;
-  --ml-red-light: #f0907f;
-  --ml-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
-  --ml-sans: var(--sans, ui-sans-serif, system-ui, sans-serif);
-  --ml-mono: var(--mono, ui-monospace, Menlo, monospace);
-}
-
 .mlqd {
   display: flex;
   flex-direction: column;
@@ -68,15 +31,11 @@
   /* The chrome (head, rail, pager) stays put; the spread scrolls inside. */
   overflow: hidden;
   border: 1px solid var(--ml-line2);
-  border-radius: 18px;
+  border-radius: 8px;
   color: var(--ml-ink);
-  color-scheme: dark;
   font-family: var(--ml-sans);
-  background:
-    radial-gradient(90% 50% at 85% -8%, rgba(61, 220, 132, 0.09), transparent 55%),
-    radial-gradient(60% 40% at 0% 110%, rgba(79, 200, 196, 0.07), transparent 60%),
-    linear-gradient(180deg, #0c110e 0%, var(--ml-bg) 100%);
-  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55);
+  background: var(--ml-bg);
+  box-shadow: 0 16px 48px rgb(0 0 0 / 0.22);
 }
 
 /* ------------------------------------------------------------------ head */
@@ -187,9 +146,8 @@
   border: 1px solid var(--ml-line2);
   border-radius: 999px;
   color: var(--ml-ink);
-  color-scheme: dark;
   font-family: var(--ml-sans);
-  background: #121a15;
+  background: var(--ml-panel);
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
   animation: mlqd-dock-in 220ms cubic-bezier(0.2, 0.85, 0.2, 1);
 }
