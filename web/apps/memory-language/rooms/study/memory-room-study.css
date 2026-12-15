@@ -2911,6 +2911,15 @@
   color: var(--mroom-accent-ink);
 }
 
+.mroom-rail__recall-refused {
+  margin: 0 0 0.5rem;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid color-mix(in srgb, var(--danger, #e5484d) 45%, transparent);
+  border-radius: 0.5rem;
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+
 .mroom-rail__grade {
   display: flex;
   gap: 0.4rem;

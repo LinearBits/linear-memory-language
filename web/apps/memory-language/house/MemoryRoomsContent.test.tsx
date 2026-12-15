@@ -6,7 +6,7 @@ import { setLiveCatalog } from '@/content/catalogStore';
 import { CatalogContextProvider, type CatalogState } from '@/content/catalogLive';
 import { buildCatalog } from '@/content/catalog';
 import { staticCatalog } from '@/content/staticCatalog';
-import { recordRecallAttempt, resetMemoryRoomRecallLogForTests } from '../rooms/house';
+import { resetMemoryRoomRecallLogForTests } from '../rooms/house';
 import { PremiumUpgradeContext } from '@/store/billing/premiumUpgradeContext';
 import { bindMemoryRoomsUrlHost } from '@/lib/navigation/memoryRoomsRoute';
 import { resetMemoryRoomChoicesForTests } from '@/store/persistence/memoryRoomChoices';
@@ -91,6 +91,29 @@ const catalogAccess = vi.hoisted(() => ({
 }));
 // The room toolbar carries the orbit trigger and vote chips, whose first read
 // is a network call this harness forbids. These tests are not about voting.
+// The due queue reads each room's FSRS card; the tests hold the deck here.
+const reviewDeck = vi.hoisted(() => {
+  let cards: Record<string, { due: number }> = {};
+  const listeners = new Set<() => void>();
+  return {
+    get: () => cards,
+    set(next: Record<string, { due: number }>) {
+      cards = next;
+      for (const listener of listeners) listener();
+    },
+    subscribe(listener: () => void) {
+      listeners.add(listener);
+      return () => void listeners.delete(listener);
+    },
+  };
+});
+vi.mock('../rooms/house', async (importOriginal) => {
+  const { useSyncExternalStore } = await import('react');
+  return {
+    ...(await importOriginal<typeof import('../rooms/house')>()),
+    useMemoryRoomReviewCards: () => useSyncExternalStore(reviewDeck.subscribe, reviewDeck.get),
+  };
+});
 vi.mock('@/surfaces/learning/learn/orbit/OrbitButton', () => ({ OrbitButton: () => null }));
 vi.mock('@/surfaces/learning/learn/orbit/OrbitReactionBar', () => ({
   OrbitReactionBar: () => null,
@@ -331,6 +354,7 @@ afterEach(() => {
   // clearing the backing store alone leaves it holding the last test's log.
   resetMemoryRoomRecallLogForTests();
   resetMemoryRoomDrillScoresForTests();
+  reviewDeck.set({});
   resetMemoryRoomSessionPlanForTests();
 });
 
@@ -1458,11 +1482,15 @@ describe('MemoryRoomsContent', () => {
 
   describe('due queue', () => {
     const DAY_MS = 24 * 60 * 60 * 1000;
-    const CLEAN = ['got', 'got', 'got', 'got'] as const;
 
-    /** One clean attempt three days ago: box 2, two-day interval — due today. */
+    /** The room's FSRS card fell due an hour ago. */
     function seedDue(itemId: string) {
-      recordRecallAttempt(itemId, { at: Date.now() - 3 * DAY_MS, grades: CLEAN });
+      reviewDeck.set({ ...reviewDeck.get(), [itemId]: { due: Date.now() - DAY_MS / 24 } });
+    }
+
+    /** The room's review was graded: its card moves out to tomorrow. */
+    function review(itemId: string) {
+      reviewDeck.set({ ...reviewDeck.get(), [itemId]: { due: Date.now() + DAY_MS } });
     }
 
     /** Walk two doors right of the first room to find a door with a gap before it. */
@@ -1476,7 +1504,7 @@ describe('MemoryRoomsContent', () => {
       return { id, title };
     }
 
-    it('hides the queue chip until recall has graded something', () => {
+    it('hides the queue chip until a room has a review card', () => {
       const first = openAt('#p/two-sum-sorted');
       expect(screen.queryByRole('button', { name: /Due today/ })).toBeNull();
       first.unmount();
@@ -1521,17 +1549,13 @@ describe('MemoryRoomsContent', () => {
       openAt('#due/p/two-sum-sorted');
       expect(screen.getByRole('button', { name: 'Due today: 2' })).toBeTruthy();
 
-      // The fourth verdict lands (the study surface records the session whole):
-      // the room reschedules and the queue walks on by itself.
-      act(() => {
-        recordRecallAttempt('two-sum-sorted', { at: Date.now(), grades: CLEAN });
-      });
+      // The fourth verdict grades the room's review (see recallReview): the
+      // card reschedules and the queue walks on by itself.
+      act(() => review('two-sum-sorted'));
       await waitFor(() => expect(decodeURIComponent(location.hash)).toBe(`#due/p/${third.id}`));
 
       // Grading the last due room retires the flag — the day's queue is done.
-      act(() => {
-        recordRecallAttempt(third.id, { at: Date.now(), grades: CLEAN });
-      });
+      act(() => review(third.id));
       await waitFor(() => expect(decodeURIComponent(location.hash)).toBe(`#p/${third.id}`));
       const spent = screen.getByRole('button', { name: 'Due today: 0' });
       expect((spent as HTMLButtonElement).disabled).toBe(true);

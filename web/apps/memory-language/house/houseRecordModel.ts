@@ -28,7 +28,7 @@ export type HouseRecord = Readonly<{
   openDoors: number;
   /** Rooms that exist, entitled or not. */
   houseDoors: number;
-  /** Rooms per Leitner box, index 0 = box 1. Always six long. */
+  /** Rooms per recall box (strength, not schedule), index 0 = box 1. Always six long. */
   boxes: readonly number[];
   /** Rooms with a box at all — rooms recall has ever fully graded. */
   scheduled: number;

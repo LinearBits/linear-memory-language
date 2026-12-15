@@ -39,6 +39,8 @@ import {
 } from '@linearbits/design/components/ProLockBadge';
 import { useFocusTrap } from '@/lib/utils/useFocusTrap';
 import { RoomNotesTab } from './RoomNotesTab';
+import { RecallRefusalNotice } from './RecallRefusalNotice';
+import { MemoryRoomCausalChain } from '../decoder/MemoryRoomCausalChain';
 import { MemoryRoomCharacterCard } from '../decoder/MemoryRoomCharacterCard';
 import { useMemoryRoomFocusTarget } from '../decoder/MemoryRoomFocusTargets';
 import { useMemoryRoomScene } from '../decoder/MemoryRoomSceneProvider';
@@ -262,8 +264,8 @@ function CluesTab({ spec }: Readonly<{ spec: MemoryRoomSceneSpec }>) {
           <ClueChip fact={fact} index={index} key={fact.id} />
         ))}
       </ol>
-      {/* One switch, one name: the toolbar owns "Annotations". This only
-          explains what pointing does while it is off. */}
+      <MemoryRoomCausalChain chain={spec.causal_inference} />
+      {/* The toolbar owns "Annotations"; this explains pointing while it is off. */}
       {!cluesVisible && spec.hotspots.length ? (
         <p className="mroom-rail__note">
           Annotations are off. Point at a clue here and only its dot shows on the plate.
@@ -329,8 +331,7 @@ const NO_AUTHORED_RECALL = 'No authored answer for this plate.';
 function RecallTab({ spec }: Readonly<{ spec: MemoryRoomSceneSpec }>) {
   const { mode, setMode, revealedAnswers, revealAnswer, recallSceneRevealed, revealScene, domId } =
     useMemoryRoomScene();
-  // Session state lives in the study provider — this tab unmounts on a tab
-  // switch and a grading session must not.
+  // Session state lives in the study provider: a tab switch unmounts this tab, not a session.
   const { subject } = useMemoryRoomStudy();
   const { recallGrades: grades, gradeRecall: grade } = useMemoryRoomStudyActivity();
   const attempts = useRecallAttempts(subject.itemId);
@@ -350,8 +351,7 @@ function RecallTab({ spec }: Readonly<{ spec: MemoryRoomSceneSpec }>) {
     'What does that impossible detail mean?',
   ] as const;
 
-  // The log speaks only between sessions — mid-attempt it would grade the
-  // learner against themselves while they are still answering.
+  // The log speaks only between sessions: mid-attempt it would grade the learner mid-answer.
   const last = mode !== 'recall' ? attempts[attempts.length - 1] : undefined;
   const lastGraded = last ? last.grades.filter(Boolean) : [];
   const streak = mode !== 'recall' ? recallStreak(attempts) : 0;
@@ -377,6 +377,7 @@ function RecallTab({ spec }: Readonly<{ spec: MemoryRoomSceneSpec }>) {
           ) : null}
         </div>
       </div>
+      <RecallRefusalNotice />
       {mode !== 'recall' ? (
         <button type="button" className="mroom-rail__primary" onClick={() => setMode('recall')}>
           <EyeOff aria-hidden="true" /> Cover the plate and recall
@@ -465,9 +466,8 @@ function AboutTab({ spec }: Readonly<{ spec: MemoryRoomSceneSpec }>) {
   const [provenanceOpen, setProvenanceOpen] = useState(false);
   const claim = memoryRoomPlateClaim(spec, isVerified);
   const passport = platePassportRows(spec, isVerified);
-  // The room's own facts lead; where the picture came from is provenance, and
-  // provenance folds — 12 rows of internal metadata must not outrank the
-  // sentence in a rail this short.
+  // The room's own facts lead; provenance folds: 12 rows of internal metadata
+  // must not outrank the sentence in a rail this short.
   const details = isVerified ? [...passport.facts, passport.cast] : passport.facts;
   const provenance = [passport.route, passport.plate, passport.media, passport.grammar];
 

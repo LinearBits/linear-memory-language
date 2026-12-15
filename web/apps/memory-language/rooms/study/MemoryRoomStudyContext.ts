@@ -130,6 +130,8 @@ export type MemoryRoomStudyActivityContextValue = Readonly<{
    */
   recallGrades: readonly (MemoryRoomRecallGrade | null)[];
   gradeRecall: (index: number, verdict: MemoryRoomRecallGrade) => void;
+  /** Why the server refused this room's last recall rating (it was not saved), or null. */
+  recallRefusal: string | null;
   /**
    * Reading the room sentence aloud while the walk steps itself. Session
    * state, deliberately not persisted: a study surface that starts talking on

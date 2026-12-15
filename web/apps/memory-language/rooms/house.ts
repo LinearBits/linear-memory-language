@@ -47,6 +47,7 @@ export {
   useRecallLog,
   type MemoryRoomRecallAttempt,
 } from '@/surfaces/learning/learn/memory-room/study/recallGrades';
+export { useMemoryRoomReviewCards } from '@/surfaces/learning/learn/memory-room/study/recallReview';
 export {
   MEMORY_ROOM_LEITNER_INTERVALS_DAYS,
   leitnerDaysUntilDue,

@@ -150,11 +150,13 @@ export function WalkModePill({
           title={
             dueCount
               ? 'Walk only the rooms due for review'
-              : nextDueInDays !== null
-                ? `Nothing due — next review in ${nextDueInDays} day${
-                    nextDueInDays === 1 ? '' : 's'
-                  }`
-                : 'Nothing due'
+              : nextDueInDays === 0
+                ? 'Nothing due — next review later today'
+                : nextDueInDays !== null
+                  ? `Nothing due — next review in ${nextDueInDays} day${
+                      nextDueInDays === 1 ? '' : 's'
+                    }`
+                  : 'Nothing due'
           }
           onClick={onToggleDue}
         >

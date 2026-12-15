@@ -33,6 +33,17 @@ vi.mock('@/platform/api/contentApi', () => ({
   pullContentProblem: () => Promise.resolve(null),
 }));
 
+// A full recall grades the room's FSRS card; `refuse` makes the server turn it down.
+const reviewGrade = vi.hoisted(() => ({ refuse: null as string | null, posted: 0 }));
+vi.mock('@/store/persistence/srs', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/store/persistence/srs')>()),
+  canPostReviewGrade: () => reviewGrade.refuse !== null,
+  gradeDueReviewRating: async () => {
+    reviewGrade.posted += 1;
+    return { ok: false, status: 429, error: reviewGrade.refuse ?? '' };
+  },
+}));
+
 /**
  * `guest`: notes save in this browser. `readOnly`: nowhere to save (a staff
  * view). `pending`: identity has not settled, so no verdict is shown yet.
@@ -432,6 +443,28 @@ describe('MemoryRoomStudyRail', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Return to study' }));
     // The denominator is the four prompts asked, not the count graded.
     expect(screen.getByText(/Last recall 0\/4 · today/)).toBeTruthy();
+  });
+
+  it('says a fully graded recall was not saved when the server refuses its rating', async () => {
+    reviewGrade.refuse = 'You have reached today’s limit of 30 new review cards.';
+    try {
+      renderRail({ defaultTab: 'recall' });
+      fireEvent.click(screen.getByRole('button', { name: 'Cover the plate and recall' }));
+      for (const question of [/Which room/, /Who was there/, /impossible detail did/, /mean\?/]) {
+        fireEvent.click(screen.getByRole('button', { name: question }));
+      }
+      for (const button of screen.getAllByRole('button', { name: /Had it/ }))
+        fireEvent.click(button);
+
+      const alert = await screen.findByRole('alert');
+      expect(alert.textContent).toBe(
+        'Your rating was not saved. You have reached today’s limit of 30 new review cards.',
+      );
+      expect(reviewGrade.posted).toBe(1);
+    } finally {
+      reviewGrade.refuse = null;
+      reviewGrade.posted = 0;
+    }
   });
 
   it('lands on the Recall tab when recall starts from outside the rail', () => {

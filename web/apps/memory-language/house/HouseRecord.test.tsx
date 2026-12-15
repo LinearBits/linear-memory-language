@@ -87,41 +87,31 @@ describe('HouseRecord', () => {
     expect(bar.getAttribute('aria-valuemax')).toBe('381');
   });
 
-  it('labels all six boxes with their interval, whether or not they hold rooms', () => {
+  it('labels all six boxes, whether or not they hold rooms, without promising an interval', () => {
     render(<HouseRecord walk={walkOf(2, 2)} />);
 
-    for (const [box, days] of [
-      [1, 1],
-      [2, 2],
-      [3, 3],
-      [4, 5],
-      [5, 8],
-      [6, 13],
-    ]) {
-      expect(
-        screen.getByRole('progressbar', {
-          name: new RegExp(`^Box ${box}, reviewed every ${days} days?: `),
-        }),
-      ).toBeTruthy();
+    for (const box of [1, 2, 3, 4, 5, 6]) {
+      expect(screen.getByRole('progressbar', { name: new RegExp(`^Box ${box}: `) })).toBeTruthy();
     }
+    expect(screen.queryByText(/reviewed every/)).toBeNull();
   });
 
-  it('puts a twice-cleanly-recalled room in box three and says how many are scheduled', () => {
+  it('puts a twice-cleanly-recalled room in box three and says how many are boxed', () => {
     recordRecallAttempt('room-1', { at: todayAt(8), grades: ['got', 'got', 'got', 'got'] });
     recordRecallAttempt('room-1', { at: todayAt(9), grades: ['got', 'got', 'got', 'got'] });
     render(<HouseRecord walk={walkOf(2, 2)} />);
 
-    expect(screen.getByRole('progressbar', { name: /^Box 3, .*: 1 room$/ })).toBeTruthy();
-    expect(screen.getByText(/1 room is scheduled/)).toBeTruthy();
+    expect(screen.getByRole('progressbar', { name: /^Box 3: 1 room$/ })).toBeTruthy();
+    expect(screen.getByText(/1 room is in a box/)).toBeTruthy();
   });
 
-  it('says nothing is scheduled when a room is only half graded', () => {
+  it('says no room is boxed when a room is only half graded', () => {
     // Walked — the room is in the coverage count — but not schedulable, and
     // the panel must not imply a review it will never queue.
     recordRecallAttempt('room-1', { at: todayAt(9), grades: ['got', null, null, null] });
     render(<HouseRecord walk={walkOf(2, 2)} />);
 
-    expect(screen.getByText(/No room is scheduled yet/)).toBeTruthy();
+    expect(screen.getByText(/No room is in a box yet/)).toBeTruthy();
     expect(screen.getByText(/walked/).textContent).toContain('1 walked');
   });
 

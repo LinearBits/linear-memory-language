@@ -2,7 +2,8 @@
  * The house record — what the learner has actually built, said plainly.
  *
  * Two logs already hold real evidence and neither had a surface: recall grades
- * (which drive the Leitner boxes) and drill results. This reads them back
+ * (read as recall-strength boxes) and drill results. When a room comes back is
+ * its FSRS review, not its box (see `recallReview`). This reads them back
  * without editorialising. Three rules it will not break:
  *
  *  - Coverage is three separate numbers, never a ratio of the wrong two. A
@@ -18,7 +19,6 @@ import { useMemo } from 'react';
 import { Meter } from '@linearbits/design/components';
 import { plural } from '@/lib/utils/plural';
 import { useDrillLog, useRecallLog } from '../rooms/house';
-import { MEMORY_ROOM_LEITNER_INTERVALS_DAYS } from '../rooms/house';
 import { houseRecord, recordWeeks, type HouseRecordDay } from './houseRecordModel';
 import type { EntitledMemoryRoomWalk } from './useEntitledMemoryRoomWalk';
 
@@ -107,29 +107,26 @@ export function HouseRecord({ walk }: Readonly<{ walk: EntitledMemoryRoomWalk }>
         label={`${record.walked} of ${record.houseDoors} rooms in the house walked`}
       />
 
-      <h3>Review boxes</h3>
+      <h3>Recall boxes</h3>
       <ul className="mroom-record__boxes">
-        {record.boxes.map((count, index) => {
-          const days = MEMORY_ROOM_LEITNER_INTERVALS_DAYS[index] ?? index + 1;
-          return (
-            <li className="mroom-record__box" key={days} data-box={index + 1}>
-              <small>{days}d</small>
-              <Meter
-                value={count}
-                max={tallest}
-                tone="accent"
-                height={4}
-                label={`Box ${index + 1}, reviewed every ${days} ${plural(days, 'day', 'days')}: ${count} ${plural(count, 'room', 'rooms')}`}
-              />
-              <span className="mroom-record__stat">{count}</span>
-            </li>
-          );
-        })}
+        {record.boxes.map((count, index) => (
+          <li className="mroom-record__box" key={index} data-box={index + 1}>
+            <small>{index + 1}</small>
+            <Meter
+              value={count}
+              max={tallest}
+              tone="accent"
+              height={4}
+              label={`Box ${index + 1}: ${count} ${plural(count, 'room', 'rooms')}`}
+            />
+            <span className="mroom-record__stat">{count}</span>
+          </li>
+        ))}
       </ul>
       <p>
         {record.scheduled
-          ? `${record.scheduled} ${plural(record.scheduled, 'room is', 'rooms are')} scheduled. A clean recall moves a room up a box; a miss moves it down.`
-          : 'No room is scheduled yet. A room enters box one once a recall grades all four of its prompts.'}
+          ? `${record.scheduled} ${plural(record.scheduled, 'room is', 'rooms are')} in a box. A clean recall moves a room up a box; a miss moves it down. Each comes back when its review is due.`
+          : 'No room is in a box yet. A room enters box one once a recall grades all four of its prompts.'}
       </p>
 
       <p className="mroom-record__streak">

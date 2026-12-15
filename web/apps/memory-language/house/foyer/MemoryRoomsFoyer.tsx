@@ -10,12 +10,7 @@ import { usePersonalizationAccess } from '@/hooks/usePersonalizationAccess';
 import { useLockHold } from '@/surfaces/commerce/billing/cards/ContentLockChip';
 import { useTokenPriceSheet } from '@/hooks/tokenPriceSheet';
 import { liveMeterLine, tokenCount } from '@/surfaces/learning/learn/premium/unlockOutcome';
-import {
-  leitnerDaysUntilDue,
-  leitnerStateFor,
-  localDaysBetween,
-  useRecallLog,
-} from '../../rooms/house';
+import { leitnerStateFor, localDaysBetween, useRecallLog } from '../../rooms/house';
 import { TOUR_ANCHORS, tourAnchor } from '@/surfaces/learning/learn/tour';
 import { buildTonightsWalk } from '@/surfaces/learning/learn/memory-rooms/buildTonightsWalk';
 import { groupDoorsByWing } from '@/surfaces/learning/learn/memory-rooms/houseIndex';
@@ -45,7 +40,7 @@ const HERO_KICKER: Readonly<Record<TonightQueueRow['state'], string>> = {
 const TONIGHT_SIZE = 10;
 const HOUR_MS = 60 * 60 * 1000;
 
-/** Local calendar days, the unit the Leitner schedule beside it counts in. */
+/** Local calendar days, the unit every house label counts in. */
 function daysAgoLabel(at: number, now: number): string {
   const days = Math.max(0, localDaysBetween(at, now));
   if (days <= 0) return 'today';
@@ -161,10 +156,10 @@ export function MemoryRoomsFoyer({
     () =>
       preview.map((room) => {
         const door = rosterWalk.door(room.itemId);
+        // Due is the room's FSRS review; "since" is its last fully graded recall.
         const state = leitnerStateFor(recallLog[canonicalItemId(room.itemId)] ?? []);
-        const until = state ? leitnerDaysUntilDue(state, now) : null;
         const since = state ? Math.max(0, localDaysBetween(state.reviewedAt, now)) : null;
-        const faded = room.source === 'due' || (until !== null && until <= 0);
+        const faded = room.source === 'due' || dueQueue.dueIds.has(room.itemId);
         const rowState: TonightQueueRow['state'] =
           room.source === 'fresh'
             ? 'fresh'
@@ -182,7 +177,7 @@ export function MemoryRoomsFoyer({
           decay: Math.min(7, since ?? (room.source === 'fresh' ? 0 : 3)),
         };
       }),
-    [now, preview, recallLog, rosterWalk],
+    [dueQueue.dueIds, now, preview, recallLog, rosterWalk],
   );
 
   // Resolving a plate walks the whole published manifest, so it follows the

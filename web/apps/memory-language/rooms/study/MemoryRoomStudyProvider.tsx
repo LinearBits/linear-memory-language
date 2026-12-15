@@ -76,6 +76,7 @@ import { useNarratedWalk } from './useNarratedWalk';
 import { useNarrationEnabled } from '@/hooks/useNarration';
 import { useAnnotationsPref, useCodeLanguagePref } from './studyPrefs';
 import { roomCodeCuesFor } from '@/surfaces/learning/learn/memory-room/study/roomCodeCues';
+import { useMemoryRoomRecallReview } from '@/surfaces/learning/learn/memory-room/study/recallReview';
 
 const MemoryLanguageQuizDialog = lazy(() => loadMemoryLanguageQuizDialog());
 
@@ -119,11 +120,9 @@ function insightFor(
     null;
   const factId = focus.factId ?? hotspot?.factId;
   const fact = factId ? (scene.facts.find((candidate) => candidate.id === factId) ?? null) : null;
-  // A character card points at the anchor or support fact it performs; when the
-  // focus names only the character, the hotspot carries that fact id.
+  // A character card points at its fact; a character-only focus takes the hotspot's fact id.
   const code = fact?.code ?? hotspot?.code ?? null;
-  // The map answers for every fact that carries code; a dot pointing at code
-  // of its own with no such fact is matched on the spot.
+  // The map answers for every code-carrying fact; a dot with its own code matches on the spot.
   const match =
     (fact && cueLines.get(fact.id)) ??
     matchCueLines(source, cueTokens(code, scene.cueCodeLanguage));
@@ -371,6 +370,7 @@ function StudyContext({
   const [recallGrades, setRecallGrades] =
     useState<readonly (MemoryRoomRecallGrade | null)[]>(DEFAULT_UNGRADED_RECALL);
   const recallSessionAt = useRef(0);
+  const recallReview = useMemoryRoomRecallReview(subject.itemId);
   useEffect(() => {
     if (mode !== 'recall') return;
     recallSessionAt.current = Date.now();
@@ -382,19 +382,17 @@ function StudyContext({
         at === index ? (held === verdict ? null : verdict) : held,
       );
       setRecallGrades(next);
+      const attempt = { at: recallSessionAt.current, grades: next };
       if (next.some(Boolean)) {
-        recordRecallAttempt(
-          subject.itemId,
-          { at: recallSessionAt.current, grades: next },
-          savePersonalization,
-        );
+        recordRecallAttempt(subject.itemId, attempt, savePersonalization);
+        // A fully graded session is also the room's FSRS review (see recallReview).
+        if (savePersonalization) recallReview.review(attempt);
       } else {
-        // Withdrawing the only grade withdraws the record — an all-null
-        // attempt left behind would read as a phantom clean recall.
+        // Withdrawing the only grade withdraws the record: an all-null attempt reads as clean.
         removeRecallAttempt(subject.itemId, recallSessionAt.current, savePersonalization);
       }
     },
-    [recallGrades, savePersonalization, subject.itemId],
+    [recallGrades, recallReview.review, savePersonalization, subject.itemId],
   );
 
   /**
@@ -936,6 +934,7 @@ function StudyContext({
       stopWalk,
       recallGrades,
       gradeRecall,
+      recallRefusal: recallReview.refusal,
       narrating,
       setNarrating,
       narrationSpeaking,
@@ -950,6 +949,7 @@ function StudyContext({
       stopWalk,
       recallGrades,
       gradeRecall,
+      recallReview.refusal,
       narrating,
       narrationSpeaking,
       dotsDrill,

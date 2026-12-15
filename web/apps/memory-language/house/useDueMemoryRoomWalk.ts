@@ -1,54 +1,48 @@
 /**
- * The walk, narrowed to the rooms whose Leitner box says "today".
+ * The walk, narrowed to the rooms whose FSRS review is due.
  *
  * Composed over the entitled walk the same way that one composes over the
  * house: filter the doors, rebuild. That layering is load-bearing — a room the
  * viewer can no longer open (a lapsed plan) drops out of the queue with the
  * door, so the chip never counts a review the page could not serve.
  *
- * The queue only ever holds rooms recall has fully graded at least once: an
- * unvisited house is not 381 overdue reviews, it is a house. Dueness is read
- * from the recall log at render time (see `leitnerQueue`) — nothing extra is
- * stored, and grading a room reschedules it in the same breath.
+ * A room's schedule is its item's FSRS card, the one the "Review N due" run
+ * walks: a fully graded recall reviews it (see `recallReview`), and so does the
+ * problem's own review, so the house and the review queue count the same cards.
+ * A room whose item has no card is not scheduled: an unvisited house is not 381
+ * overdue reviews, it is a house.
  */
 import { useEffect, useMemo, useState } from 'react';
 import { canonicalItemId } from '@/lib/content/itemAliases';
-import { leitnerDaysUntilDue, leitnerStateFor, useRecallLog } from '../rooms/house';
+import { localDaysBetween, useMemoryRoomReviewCards } from '../rooms/house';
 import {
   buildMemoryRoomWalk,
   type MemoryRoomDoor,
   type MemoryRoomWalk,
 } from '@/surfaces/learning/learn/memory-rooms/useMemoryRoomWalk';
 
+const DAY_MS = 24 * 60 * 60 * 1000;
+
 /**
- * The learner's local calendar day, re-read just past each local midnight. The
- * boxes are day-granular (see `leitnerDaysUntilDue`), so this is the only clock
- * the queue needs — a per-minute tick would re-render the house for nothing.
+ * Milliseconds until the queue must be re-read: when the nearest coming review
+ * falls due, or a second past local midnight (the day count), whichever is first.
+ * A timer that fires on the boundary itself can still read the old day.
  */
-function useLocalDay(): string {
-  const [day, setDay] = useState(() => new Date().toDateString());
-  useEffect(() => {
-    const now = new Date();
-    const nextMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1).getTime();
-    // A second past midnight: a timer that fires on the boundary itself can
-    // still read the old day, and an unchanged day would never re-arm it.
-    const timer = setTimeout(
-      () => setDay(new Date().toDateString()),
-      Math.max(1, nextMidnight - now.getTime() + 1_000),
-    );
-    return () => clearTimeout(timer);
-  }, [day]);
-  return day;
+function msUntilNextChange(comingAt: number | null, now: number): number {
+  const today = new Date(now);
+  const midnight = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1).getTime();
+  const at = Math.min(midnight + 1_000, comingAt ?? Infinity);
+  return Math.min(DAY_MS, Math.max(1, at - now + 1));
 }
 
 export type DueMemoryRoomWalk = Readonly<{
   /** The due rooms as a walk of their own, in house order. */
   walk: MemoryRoomWalk;
-  /** Item ids of the doors due today. */
+  /** Item ids of the doors due now. */
   dueIds: ReadonlySet<string>;
-  /** Rooms with a box at all — rooms recall has ever fully graded. */
+  /** Rooms whose item has an FSRS card. */
   scheduled: number;
-  /** Days until the nearest coming review, when one is scheduled ahead. */
+  /** Local days until the nearest coming review (0: later today), when one is scheduled ahead. */
   nextDueInDays: number | null;
   /**
    * The first due door past this one in house order, wrapping — the door the
@@ -59,33 +53,32 @@ export type DueMemoryRoomWalk = Readonly<{
 }>;
 
 export function useDueMemoryRoomWalk(house: MemoryRoomWalk): DueMemoryRoomWalk {
-  const log = useRecallLog();
-  // Keyed on the log and the walk alone, a page left open across midnight kept
-  // yesterday's queue — today's due rooms missing, the due count at zero —
-  // until the next grade happened to change the log.
-  const today = useLocalDay();
+  const cards = useMemoryRoomReviewCards();
+  // Keyed on the cards and the walk alone, a page left open kept a review that
+  // fell due off the queue until the next grade happened to change the deck.
+  const [tick, setTick] = useState(0);
 
-  return useMemo(() => {
-    void today;
+  const queue = useMemo(() => {
+    void tick;
     const now = Date.now();
     const dueDoors: MemoryRoomDoor[] = [];
     const dueIds = new Set<string>();
     let scheduled = 0;
-    let nextDueInDays: number | null = null;
+    let comingAt: number | null = null;
 
     for (const door of house.doors) {
-      // The log is keyed by canonical id; a door may still carry an alias.
-      const state = leitnerStateFor(log[canonicalItemId(door.itemId)] ?? []);
-      if (!state) continue;
+      // Cards are keyed by canonical id; a door may still carry an alias.
+      const card = cards[canonicalItemId(door.itemId)] ?? cards[door.itemId];
+      if (!card || !Number.isFinite(card.due)) continue;
       scheduled += 1;
-      const inDays = leitnerDaysUntilDue(state, now);
-      if (inDays <= 0) {
+      if (card.due <= now) {
         dueDoors.push(door);
         dueIds.add(door.itemId);
-      } else if (nextDueInDays === null || inDays < nextDueInDays) {
-        nextDueInDays = inDays;
+      } else if (comingAt === null || card.due < comingAt) {
+        comingAt = card.due;
       }
     }
+    const nextDueInDays = comingAt === null ? null : localDaysBetween(now, comingAt);
 
     const nextDueAfter = (itemId: string | null | undefined) => {
       if (!dueDoors.length) return undefined;
@@ -94,11 +87,21 @@ export function useDueMemoryRoomWalk(house: MemoryRoomWalk): DueMemoryRoomWalk {
     };
 
     return {
+      comingAt,
       walk: buildMemoryRoomWalk(dueDoors),
       dueIds,
       scheduled,
       nextDueInDays,
       nextDueAfter,
     };
-  }, [house, log, today]);
+  }, [house, cards, tick]);
+
+  useEffect(() => {
+    const timer = setTimeout(
+      () => setTick((value) => value + 1),
+      msUntilNextChange(queue.comingAt, Date.now()),
+    );
+    return () => clearTimeout(timer);
+  }, [queue]);
+  return queue;
 }
