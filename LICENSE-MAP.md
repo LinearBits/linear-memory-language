@@ -4,7 +4,7 @@ Linear Bits LLC operates LinearBits. See [NOTICE](NOTICE) for copyright attribut
 
 No current source path in this repository is proprietary. Existing room text, artwork, generated copies and software retain the licenses below. Separately designated commissioned rooms, unreleased masters, internal evaluation sets and premium libraries require their own terms. A scene rendered on an HTML canvas is not the LinearBits Canvas product. See [Big O City’s map](city/LICENSE-MAP.md) for earlier releases.
 
-The [host license map](https://github.com/LinearBits/linear-bits-oss/blob/main/LICENSE-MAP.md) covers the reader and the first-party delivery software, including Pro depth rooms. The terms below apply to the teaching material and art.
+The following table covers the public reader source in `web/`, the city, the teaching material and the artwork in this repository. The separate Learn host has its own license map.
 
 ## Community and other terms
 

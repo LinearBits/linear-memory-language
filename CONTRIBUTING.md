@@ -4,7 +4,7 @@ Read [AGENTS.md](AGENTS.md) and the [Memory Room Grammar v3.1](docs/memory-room-
 
 1. Describe the room, spec or behavior you want to change, and why.
 2. Keep each room's spec and render prompt in step, and record the source of any artwork or text you did not create.
-3. Run `make check` before you open a pull request, and describe how you verified the change.
+3. For city changes, follow the [public build and test steps](README.md#build-big-o-city). Maintainers with the private Learn checkout can also run `make check` for the integration. Describe the checks you ran in the pull request.
 
 Do not submit problem statements copied from other sites, private learner data, credentials, or artwork with unclear publication rights.
 
