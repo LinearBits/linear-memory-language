@@ -1,24 +1,29 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
+import { rooms3d, source, writeSiteNotices } from './scripts/site-notices.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const sibling = path.resolve(here, '../../linear-bits-oss/packages/rooms-3d/src');
-const rooms3d = existsSync(sibling)
-  ? sibling
-  : path.resolve(here, 'node_modules/@linearbits/rooms-3d/src');
 
 export default defineConfig({
+  define: { 'import.meta.env.SITE_SOURCE': JSON.stringify(source) },
   build: { license: { fileName: 'THIRD-PARTY-NOTICES.md' } },
   plugins: [{
-    name: 'rooms-3d-license',
+    name: 'site-notices',
     generateBundle() {
       this.emitFile({
         type: 'asset',
         fileName: 'rooms-3d-LICENSE.txt',
         source: readFileSync(path.resolve(rooms3d, '../LICENSE')),
       });
+    },
+    writeBundle: {
+      order: 'post',
+      sequential: true,
+      handler({ dir }) {
+        if (dir) writeSiteNotices(dir);
+      },
     },
   }],
   resolve: {

@@ -10,10 +10,10 @@ The following table covers the public reader source in `web/`, the city, the tea
 
 | Files | License |
 | --- | --- |
-| Software: `web/`, `scripts/`, `catalog/designed/tools/`, `city/src/`, `city/scripts/`, and build and configuration files at the root and in `city/` | [`AGPL-3.0-or-later`](LICENSE), with the attribution terms in [NOTICE](NOTICE) |
+| First-party software, including `web/`, `scripts/`, `catalog/designed/tools/`, `city/src/`, `city/scripts/`, executable examples and build and configuration files | [`AGPL-3.0-or-later`](LICENSE), with the attribution terms in [NOTICE](NOTICE) |
 | Content: `docs/`, the Markdown and JSON in `catalog/`, `city/content/`, and the copies generated from them in `city/public/data/` and `city/public/content/` | [`CC-BY-NC-SA-4.0`](LICENSE-CONTENT.md) |
 | Artwork: `assets/`, `city/art/`, `city/public/assets/`, and every image, audio, video or 3D model file anywhere in the repository | [`CC-BY-NC-ND-4.0`](LICENSE-CONTENT.md) |
 | Names and logos, including Memory Language, Big O City and LinearBits | All rights reserved; see [TRADEMARKS.md](TRADEMARKS.md) |
-| Dependencies | Their own upstream licenses |
+| Dependencies, including the MIT-licensed `@linearbits/rooms-3d` package | Their own upstream licenses. City builds include `rooms-3d-LICENSE.txt` and `THIRD-PARTY-NOTICES.md`. |
 
 A file-level SPDX header or notice overrides this table for that file. Files that LinearBits Learn generates from these sources carry the same content and artwork licenses.

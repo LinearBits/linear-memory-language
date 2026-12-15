@@ -1,18 +1,17 @@
+import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { createReadStream } from 'node:fs';
+import { createReadStream, existsSync } from 'node:fs';
 import { readFile, readdir, lstat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { indexCatalog, checkSpec, managed } from './export-integrity.mjs';
+import { rooms3d } from './site-notices.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const manifest = JSON.parse(await readFile(path.join(root, 'content/manifest.json'), 'utf8'));
 const gallery = JSON.parse(await readFile(path.join(root, 'public/data/rooms.json'), 'utf8'));
-// The 16 districts are @linearbits/rooms-3d's Big O City world, in the linear-bits-oss checkout beside this repository.
-const city = JSON.parse(
-  await readFile(path.join(root, '../../linear-bits-oss/packages/rooms-3d/src/data/big-o-city.json'), 'utf8'),
-);
+const city = JSON.parse(await readFile(path.join(rooms3d, 'data/big-o-city.json'), 'utf8'));
 const { rooms, files } = indexCatalog(manifest, gallery);
 const sizes = new Map();
 const errors = [];
@@ -29,11 +28,19 @@ if (new Set(gallery.map((room) => room.id)).size !== expectedRoomCount) errors.p
 
 const allowedRootEntries = new Set([
   '.git', '.gitattributes', '.gitignore', '.wrangler', 'CONTRIBUTING.md', 'LICENSE', 'LICENSE-CONTENT.md',
-  'LICENSE-MAP.md', 'README.md', 'art', 'content', 'dist', 'index.html', 'node_modules',
+  'LICENSE-MAP.md', 'NOTICE', 'README.md', 'art', 'content', 'dist', 'index.html', 'node_modules',
   'package-lock.json', 'package.json', 'public', 'scripts', 'src', 'tsconfig.json', 'vite.config.ts', 'wrangler.toml',
 ]);
-for (const entry of await readdir(root)) {
-  if (!allowedRootEntries.has(entry)) errors.push(`Unapproved root entry: ${entry}`);
+function isLocalFinderMetadata(entry) {
+  if (entry.name !== '.DS_Store' || !entry.isFile() || !existsSync(path.join(root, '../.git'))) return false;
+  const git = (...args) => spawnSync('git', args, { cwd: root, stdio: 'ignore' }).status === 0;
+  return git('ls-files', '--error-unmatch', '--', 'scripts/check-public-export.mjs') &&
+    git('check-ignore', '--quiet', '--', entry.name);
+}
+for (const entry of await readdir(root, { withFileTypes: true })) {
+  if (!allowedRootEntries.has(entry.name) && !isLocalFinderMetadata(entry)) {
+    errors.push(`Unapproved root entry: ${entry.name}`);
+  }
 }
 
 const forbiddenNames = /(^|\/)(\.env[^/]*|problems\.json|reference-solutions?[^/]*|[^/]*\.pdf|[^/]*rejected[^/]*|[^/]*retired[^/]*)$/i;

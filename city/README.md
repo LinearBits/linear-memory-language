@@ -30,8 +30,8 @@ For a 3D embed, frame `https://city.linearbits.com/?embed=1&palace=big-o-city&ch
 
 ## Licenses
 
-The app and tooling use [AGPL-3.0-or-later](LICENSE) with the repository [NOTICE](../NOTICE). Commercial hosting is allowed under those terms. A modified version that supports remote interaction must prominently offer its corresponding source to those users at no charge.
+The app and tooling use [AGPL-3.0-or-later](LICENSE) with the attribution terms in [NOTICE](NOTICE). Commercial hosting is allowed under those terms. A modified version that supports remote interaction must prominently offer its corresponding source to those users at no charge.
 
-Original grammar and prompts use [CC BY-NC-SA 4.0](LICENSE-CONTENT.md) and artwork uses [CC BY-NC-ND 4.0](LICENSE-CONTENT.md). For commercial reuse, check [earlier grants](LICENSE-MAP.md) or request [separate permission](../COMMERCIAL-LICENSE.md). See the [contributor requirements](CONTRIBUTING.md).
+Original grammar and prompts use [CC BY-NC-SA 4.0](LICENSE-CONTENT.md) and artwork uses [CC BY-NC-ND 4.0](LICENSE-CONTENT.md). For commercial reuse, check [earlier grants](LICENSE-MAP.md) or request [separate permission](https://github.com/LinearBits/linear-memory-language-oss/blob/main/COMMERCIAL-LICENSE.md). See the [contributor requirements](CONTRIBUTING.md).
 
 Two indexed beacons, `shorter-arrival` and `prefix-suffix-pass`, have canonical text but no approved master sheet in the source catalog yet. Their candidate variants are excluded.
