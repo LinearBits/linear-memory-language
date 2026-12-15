@@ -33,7 +33,7 @@ export function ViewToggle<T extends string>({
     <div
       role="group"
       aria-label={label}
-      className="inline-flex items-center gap-0.5 rounded-[var(--radius)] border border-edge bg-panel2 p-0.5"
+      className="inline-flex items-center gap-0.5 rounded-[var(--radius)] border border-edge bg-surface-75 p-0.5"
     >
       {options.map(({ value: optionValue, label: optionLabel, icon: Icon }) => {
         const active = optionValue === value;
@@ -233,7 +233,7 @@ export function Menu({
           id={panelId}
           role="group"
           aria-label={label}
-          className="absolute end-0 top-full z-30 mt-1 w-max max-w-[calc(100vw-1rem)] rounded-[var(--radius)] border border-edge bg-panel p-1.5 shadow-xl"
+          className="absolute end-0 top-full z-30 mt-1 w-max max-w-[calc(100vw-1rem)] rounded-[var(--radius)] border border-edge bg-panel p-1.5 shadow-theme-lg"
         >
           {children}
         </div>

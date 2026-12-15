@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { ChevronRight, PanelRightClose, PanelRightOpen, type LucideIcon } from 'lucide-react';
-import { chromeText, cn, focusRing, RADIUS_CTRL } from '@linearbits/sdk/ui';
+import { chromeText, cn, focusRing, RADIUS_CTRL, RADIUS_SHELL } from '@linearbits/sdk/ui';
 import { formatCount } from './format';
 import { PanelBoundary } from './PanelBoundary';
 import { usePref } from './usePref';
@@ -45,13 +45,16 @@ export function Section({
     <section
       aria-labelledby={landmark ? headingId : undefined}
       className={cn(
-        flush ? 'border-t border-edge first:border-t-0' : 'rounded-lg border border-edge bg-panel',
+        flush
+          ? 'border-t border-edge first:border-t-0'
+          : cn(RADIUS_SHELL, 'overflow-hidden border border-edge bg-panel'),
         className,
       )}
     >
       <header
         className={cn(
           'flex flex-wrap items-center gap-x-3 gap-y-1.5 px-3 py-1.5',
+          !flush && 'bg-surface-75',
           !folded && 'border-b border-edge',
         )}
       >
@@ -154,9 +157,12 @@ export function SplitView({
         <aside
           id={asideId}
           aria-label={inspectorTitle}
-          className="min-w-0 rounded-lg border border-edge bg-panel lg:sticky lg:top-3 lg:max-h-[calc(100dvh-8rem)] lg:overflow-y-auto lg:overscroll-contain"
+          className={cn(
+            RADIUS_SHELL,
+            'min-w-0 overflow-hidden border border-edge bg-panel lg:sticky lg:top-3 lg:max-h-[calc(100dvh-8rem)] lg:overflow-y-auto lg:overscroll-contain',
+          )}
         >
-          <header className="sticky top-0 z-10 flex items-center gap-2 border-b border-edge bg-panel2 px-3 py-2">
+          <header className="sticky top-0 z-10 flex items-center gap-2 border-b border-edge bg-surface-75 px-3 py-2">
             <h2 className={cn(chromeText.sm, 'm-0 flex-1 truncate font-semibold text-ink')}>
               {inspectorTitle}
             </h2>

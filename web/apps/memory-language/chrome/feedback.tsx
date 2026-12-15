@@ -3,10 +3,11 @@ import { CloudOff, Search, SearchX, X } from 'lucide-react';
 import {
   Btn,
   cn,
-  EmptyState,
+  ErrorDisplay,
   FOCUSABLE_SELECTOR,
   focusRing,
   INPUT_CLS,
+  KeyboardShortcut,
   RADIUS_CTRL,
 } from '@linearbits/sdk/ui';
 import { focusLost } from './focus';
@@ -30,36 +31,26 @@ export function LoadFailed({
   readonly bare?: boolean | undefined;
   readonly className?: string | undefined;
 }) {
-  const detail = error || hint;
   return (
-    <div
-      role="alert"
-      className={cn(
-        !bare && 'rounded-[var(--radius)] border border-dashed border-edge2 bg-panel',
-        className,
-      )}
-    >
-      <EmptyState
-        className={bare ? 'py-6' : 'py-8'}
-        icon={<CloudOff />}
-        title={title}
-        {...(detail ? { hint: detail } : {})}
-        {...(onRetry || action
-          ? {
-              action: (
-                <span className="inline-flex flex-wrap items-center justify-center gap-2">
-                  {onRetry && (
-                    <Btn variant="primary" onClick={onRetry}>
-                      Try again
-                    </Btn>
-                  )}
-                  {action}
-                </span>
-              ),
-            }
-          : {})}
-      />
-    </div>
+    <ErrorDisplay
+      icon={<CloudOff aria-hidden="true" />}
+      title={title}
+      {...(error ? { errorMessage: error } : {})}
+      {...(hint ? { description: hint } : {})}
+      className={cn(bare && 'border-0 bg-transparent', className)}
+      actions={
+        onRetry || action ? (
+          <>
+            {onRetry && (
+              <Btn variant="primary" onClick={onRetry}>
+                Try again
+              </Btn>
+            )}
+            {action}
+          </>
+        ) : undefined
+      }
+    />
   );
 }
 
@@ -244,12 +235,11 @@ export function SearchField({
       ) : (
         slashFocus &&
         !value && (
-          <kbd
-            aria-hidden="true"
-            className="pointer-events-none absolute end-2 top-1/2 -translate-y-1/2 rounded border border-edge bg-panel2 px-1 font-mono text-[0.7rem] leading-4 text-ink3"
-          >
-            /
-          </kbd>
+          <KeyboardShortcut
+            keys={['/']}
+            variant="pill"
+            className="pointer-events-none absolute end-2 top-1/2 -translate-y-1/2"
+          />
         )
       )}
     </div>
