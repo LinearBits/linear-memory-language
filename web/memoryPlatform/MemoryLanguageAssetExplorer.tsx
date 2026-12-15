@@ -375,6 +375,7 @@ export function MemoryLanguageAssetExplorer({ catalog }: { catalog: PhotoCatalog
             value={search}
             onChange={(event) => {
               setSearch(event.target.value);
+              if (view === 'assets') setSelectedAssetId('');
               setLimit(24);
             }}
             placeholder="Name, ID, structure, or approach"

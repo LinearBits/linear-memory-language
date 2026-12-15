@@ -27,7 +27,7 @@ it('loads the gallery and source through credentialed admin requests', async () 
               title: 'Scalar numeric state',
               meaning: 'A few registers change in place.',
               assetIds: ['chalk-pair'],
-              shapeIds: ['scalar-state'],
+              shapeIds: ['scalar-state', 'shape:hash-map'],
               reviewStatus: 'two unselected picture candidates',
               photos: [
                 {
@@ -72,7 +72,7 @@ it('loads the gallery and source through credentialed admin requests', async () 
               approachId: 'primary',
               approachLabel: 'Fast exponentiation',
               language: 'go',
-              shapeIds: ['scalar-state'],
+              shapeIds: ['scalar-state', 'shape:hash-map'],
               assetIds: ['chalk-pair'],
               cueAssetIds: [],
               candidateShapeIds: ['scalar-state'],
@@ -92,7 +92,7 @@ it('loads the gallery and source through credentialed admin requests', async () 
               label: 'Fast exponentiation',
               methodCount: 1,
               problemCount: 1,
-              shapeIds: ['scalar-state'],
+              shapeIds: ['scalar-state', 'shape:hash-map'],
               assetIds: ['chalk-pair'],
               exampleProblemId: 'powx-n',
             },
@@ -167,6 +167,13 @@ it('loads the gallery and source through credentialed admin requests', async () 
   fireEvent.keyDown(hashMap, { key: 'Home' });
   expect(document.activeElement).toBe(first);
   const search = screen.getByRole('searchbox', { name: 'Search assets' });
+  fireEvent.change(search, { target: { value: 'shape:hash-map' } });
+  expect(hashMap.getAttribute('aria-pressed')).toBe('true');
+  expect(first.tabIndex).toBe(-1);
+  expect(screen.getByRole('heading', { name: 'Hash map' })).toBeTruthy();
+  fireEvent.keyDown(hashMap, { key: 'ArrowRight' });
+  expect(first.tabIndex).toBe(0);
+  expect(screen.getByRole('heading', { name: 'Scalar numeric state' })).toBeTruthy();
   fireEvent.change(search, { target: { value: 'no-such-photo' } });
   expect(screen.getByText('No assets match these filters.')).toBeTruthy();
   expect(screen.queryByRole('group', { name: 'Browse assets' })).toBeNull();
