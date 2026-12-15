@@ -30,7 +30,7 @@ const SCENE_CLASSES: RoomSceneClassNames = {
 const DISTRICT_FALLBACK = 'Select a district below to read its story.';
 const repoUrl = 'https://github.com/LinearBits/linear-memory-language-oss';
 const base = import.meta.env.BASE_URL;
-const sourceUrl = `${repoUrl}/tree/main/city`;
+const sourceUrl = import.meta.env.SITE_SOURCE || `${repoUrl}/tree/main/city`;
 const cdnOrigin = (import.meta.env.VITE_CATALOG_ORIGIN || 'https://linearbits.com').replace(
   /\/+$/,
   '',
@@ -437,7 +437,7 @@ function App() {
         </main>
       )}
       {embedded && <a className="embed-source" href={sourceUrl} target="_blank" rel="noreferrer">Source &amp; licenses</a>}
-      {!embedded && <footer>Big O City and Memory Language · <a href={sourceUrl}>View source and licenses</a></footer>}
+      {!embedded && <footer>Big O City and Memory Language · <a href={sourceUrl}>View source</a> · <a href={`${base}LICENSE-MAP.md`}>Licenses</a></footer>}
     </div>
   );
 }

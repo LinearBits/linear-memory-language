@@ -1,6 +1,37 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import test from 'node:test';
 import { indexCatalog, checkSpec } from './export-integrity.mjs';
+import { writeSiteNotices } from './site-notices.mjs';
+
+test('site notices cover both license maps and both dependency notices', t => {
+  const output = mkdtempSync(join(tmpdir(), 'city-notices-'));
+  t.after(() => rmSync(output, { recursive: true, force: true }));
+  assert.throws(() => writeSiteNotices(output), /rooms-3d-LICENSE/);
+  const extras = ['rooms-3d-LICENSE.txt', 'THIRD-PARTY-NOTICES.md'];
+  writeFileSync(join(output, extras[0]), 'MIT');
+  writeFileSync(join(output, extras[1]), '## Missing dependency (MIT)\n');
+  assert.throws(() => writeSiteNotices(output), /Missing license text/);
+  writeFileSync(join(output, extras[1]), '## @react-three/fiber - 9.8.2 (MIT)\n\n## Example (MIT)\n\nExample text.\n');
+  writeSiteNotices(output);
+  const notices = readFileSync(join(output, extras[1]), 'utf8');
+  assert.ok(notices.includes(readFileSync(new URL('./licenses/react-three-fiber-9.8.2.txt', import.meta.url), 'utf8').trim()));
+  assert.ok(notices.endsWith('## Example (MIT)\n\nExample text.\n'));
+  const manifest = JSON.parse(readFileSync(join(output, 'notices.json')));
+  for (const name of ['LICENSE', 'NOTICE', 'LICENSE-MAP.md', 'LICENSE-CONTENT.md']) {
+    const bytes = readFileSync(new URL(`../${name}`, import.meta.url));
+    const file = manifest.sha256[`city/${name}`] ? `city/${name}` : name;
+    assert.deepEqual(readFileSync(join(output, file)), bytes);
+    assert.equal(manifest.sha256[file], createHash('sha256').update(bytes).digest('hex'));
+    assert.ok(manifest.sha256[name]);
+  }
+  for (const name of extras) {
+    assert.equal(manifest.additionalNotices[name].sha256, createHash('sha256').update(readFileSync(join(output, name))).digest('hex'));
+  }
+});
 
 function fixture() {
   const licenses = {
