@@ -2,6 +2,7 @@
 """Check the private 2D picture review against its canonical asset catalog."""
 
 import json
+import os
 from collections import Counter
 from pathlib import Path
 
@@ -9,10 +10,24 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "catalog/designed/assets/photo-catalog.json"
 INDEX = ROOT / "catalog/designed/assets/asset-index.json"
-# The private review lives in linear-bits' private overlay, or in the linear-private checkout.
-_IN_REPO_PRIVATE = ROOT.parent / "linear-bits/backend/private/memory-language/review-2026-10-24"
-_SIBLING_PRIVATE = ROOT.parent / "linear-private/linear-bits/backend/private/memory-language/review-2026-10-24"
-PRIVATE = _IN_REPO_PRIVATE if _IN_REPO_PRIVATE.is_dir() else _SIBLING_PRIVATE
+_REVIEW_REL = Path("backend/private/memory-language/review-2026-10-24")
+
+
+def _resolve_private_review() -> Path:
+    env_root = os.environ.get("LINEARBITS_PRIVATE_ROOT", "").strip()
+    if env_root:
+        return Path(env_root) / "linear-bits" / _REVIEW_REL
+    for candidate in (
+        ROOT.parent / "linear-bits-oss" / _REVIEW_REL,
+        ROOT.parent / "linear-bits" / _REVIEW_REL,
+        ROOT.parent / "linear-private/linear-bits" / _REVIEW_REL,
+    ):
+        if candidate.is_dir():
+            return candidate
+    return ROOT.parent / "linear-bits-oss" / _REVIEW_REL
+
+
+PRIVATE = _resolve_private_review()
 MANIFEST = PRIVATE / "manifest/photo-catalog.json"
 
 

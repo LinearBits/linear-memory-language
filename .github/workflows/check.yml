@@ -1,0 +1,53 @@
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check-city:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: city
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.19.0'
+          cache: npm
+          cache-dependency-path: city/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
+      - run: npm run check:content
+      - run: npm run build
+
+  check-web-arch:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: linear-memory-language-oss
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: linear-memory-language-oss
+          lfs: false
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: LinearBits/linear-bits-oss
+          ref: main
+          path: linear-bits-oss
+          sparse-checkout: packages/arch-tools
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: linear-bits-oss/.nvmrc
+      - run: node scripts/check-arch.mjs

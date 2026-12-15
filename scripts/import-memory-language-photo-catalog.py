@@ -5,6 +5,7 @@ import argparse
 import csv
 import hashlib
 import json
+import os
 import shutil
 import subprocess
 from collections import defaultdict
@@ -13,13 +14,19 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "catalog/designed/assets"
-# The private review lives in the linear-private checkout, or in linear-bits' private overlay.
-_SIBLING_PRIVATE = ROOT.parent / "linear-private/linear-bits/backend/private/memory-language/review-2026-10-24"
-PRIVATE = (
-    _SIBLING_PRIVATE
-    if (ROOT.parent / "linear-private").is_dir()
-    else ROOT.parent / "linear-bits/backend/private/memory-language/review-2026-10-24"
-)
+_REVIEW_REL = Path("backend/private/memory-language/review-2026-10-24")
+
+
+def _resolve_private_review() -> Path:
+    env_root = os.environ.get("LINEARBITS_PRIVATE_ROOT", "").strip()
+    if env_root:
+        return Path(env_root) / "linear-bits" / _REVIEW_REL
+    if (ROOT.parent / "linear-private").is_dir():
+        return ROOT.parent / "linear-private/linear-bits" / _REVIEW_REL
+    return ROOT.parent / "linear-bits-oss" / _REVIEW_REL
+
+
+PRIVATE = _resolve_private_review()
 PHOTO_DIR = PRIVATE / "assets"
 MANIFEST_DIR = PRIVATE / "manifest"
 

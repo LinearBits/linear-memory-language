@@ -21,3 +21,6 @@ catalog/designed/**/*.mp3
 
 # Catalog CDN working copies: bytes live in R2 behind the catalog Worker.
 catalog/generated/
+
+# Generated image-generation batch prompt scratch files.
+catalog/designed/batch-prompts/
