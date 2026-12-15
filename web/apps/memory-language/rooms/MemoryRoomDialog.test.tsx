@@ -573,6 +573,7 @@ describe('MemoryRoomDialog', () => {
     expect(screen.queryByTestId('memory-language-quiz-dialog')).toBeNull();
 
     fireEvent.click(screen.getByRole('button', { name: 'Spatial' }));
+    await act(() => vi.dynamicImportSettled());
     expect(await screen.findByTestId('memory-language-quiz-dialog')).toBeTruthy();
   });
 
