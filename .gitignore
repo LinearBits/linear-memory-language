@@ -24,3 +24,7 @@ catalog/generated/
 
 # Generated image-generation batch prompt scratch files.
 catalog/designed/batch-prompts/
+
+# Python bytecode caches
+__pycache__/
+*.py[cod]
