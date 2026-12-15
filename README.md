@@ -30,37 +30,26 @@ Artwork is stored with Git LFS. Run `git lfs install` before cloning, or `git lf
 
 The source release omits unselected room candidates and the original book illustrations. The host can check the public examples and metadata without these files. Rendering the illustrated PDF requires the original images and their `sources.json` manifest.
 
-## How LinearBits Learn uses it
+## Build Big O City
 
-Check this repository out beside [`linear-bits-oss`](https://github.com/LinearBits/linear-bits-oss):
+Use Node.js 24.19 or newer and npm. You can build the public city and room library in a clean directory using the optimized images in the repository. The lockfile downloads the [3D utilities](https://github.com/LinearBits/linear-memory-language-oss/releases/tag/release/2026-12-15-oss).
 
-```text
-linearbits/
-├── linear-bits-oss/       # Learn: UI, generators, and the generated files they commit
-└── linear-memory-language-oss/   # this repository: the sources
-```
-
-Learn's generators read from here through `web/scripts/lib/memoryLanguage.mjs`, which finds this checkout at `../linear-memory-language-oss` or at `MEMORY_LANGUAGE_DIR`. They write their outputs into `linear-bits-oss`, and Learn commits them, so building or deploying Learn does not need this repository. Learn imports Big O City's public grammar and manifest from a pinned commit of `city/` (`npm --prefix ../linear-bits-oss run big-o-city:import`).
-
-The reader, room pages and review interface live in `web/`. Learn mounts them from this checkout.
-
-## Check
-
-Use Node.js 24.19.0 and Git LFS. Run these commands from a fresh parent directory.
-
-```bash
-git clone https://github.com/LinearBits/linear-bits-oss.git
-git clone https://github.com/LinearBits/linear-memory-language-oss.git
-make -C linear-bits-oss install
+```sh
+GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/LinearBits/linear-memory-language-oss.git
 cd linear-memory-language-oss
 npm --prefix city ci
 npm --prefix city test
 npm --prefix city run build
-make web-test
-make check
+npm --prefix city run dev
 ```
 
-This runs Learn's Memory Language checks against this checkout, checks Learn's Big O City pin, and checks Big O City's public export. `make help` lists the targets.
+For artwork inventory and export checks, see the [city guide](city/README.md).
+
+## Learn integration for maintainers
+
+The reader, room pages and review interface live in `web/`. Maintainers with access to the private Learn host can place this repository next to `linear-bits-oss` or set `MEMORY_LANGUAGE_DIR` to this checkout. Learn's generators read the teaching sources and write their outputs to the host repository.
+
+After installing the host dependencies, run `make web-test` and `make check` here to verify the Learn integration, room specifications and Big O City pin.
 
 ## Licenses
 
