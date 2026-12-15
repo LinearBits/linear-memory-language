@@ -8,18 +8,8 @@ import {
   type RoomSceneClassNames,
   type RoomSceneRooms,
 } from '@linearbits/rooms-3d/RoomScene';
+import { matchesRoom, updateGalleryUrl, type GalleryRoom } from './gallery';
 import './style.css';
-
-type GalleryRoom = {
-  id: string;
-  title: string;
-  courseId: string;
-  setting: string;
-  pattern: string;
-  complexity: string;
-  scene: string;
-  imageKeys: string[];
-};
 
 type RoomSpec = {
   id: string;
@@ -69,10 +59,6 @@ function imageUrl(key: string): string {
   return `${cdnOrigin}/catalog/${key}`;
 }
 
-function searchable(value: string): string {
-  return value.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-}
-
 function supportsWebGL(): boolean {
   try {
     const canvas = document.createElement('canvas');
@@ -112,7 +98,9 @@ function App() {
   const spec = record?.id === problem ? record?.spec : undefined;
   const inspector = useRef<HTMLElement>(null);
   const returnTarget = useRef<HTMLButtonElement | null>(null);
-  const [search, setSearch] = useState('');
+  const searchField = useRef<HTMLInputElement>(null);
+  const [search, setSearch] = useState(query.get('q') ?? '');
+  const [course, setCourse] = useState(query.get('course') ?? '');
   const [webgl] = useState(supportsWebGL);
   const room = roomFor(city, chamber);
 
@@ -159,7 +147,8 @@ function App() {
     if (view !== 'gallery') return;
     const target = problem ? inspector.current : returnTarget.current;
     if (target?.isConnected) {
-      target.focus({ preventScroll: true });
+      if (problem) target.scrollTop = 0;
+      if (!target.contains(document.activeElement)) target.focus({ preventScroll: true });
       target.scrollIntoView({ block: 'nearest' });
     }
     if (!problem) returnTarget.current = null;
@@ -170,6 +159,8 @@ function App() {
       const params = new URLSearchParams(window.location.search);
       setChamber(params.get('chamber'));
       setProblem(params.get('problem'));
+      setSearch(params.get('q') ?? '');
+      setCourse(params.get('course') ?? '');
       setView(params.get('view') === 'gallery' && !embedded ? 'gallery' : 'city');
     };
     window.addEventListener('popstate', onPopState);
@@ -215,24 +206,34 @@ function App() {
 
   function selectProblem(id: string | null) {
     setProblem(id);
-    const url = new URL(window.location.href);
-    if (id) url.searchParams.set('problem', id);
-    else url.searchParams.delete('problem');
+    const url = updateGalleryUrl(new URL(window.location.href), search, course, id);
     window.history.pushState(null, '', url);
   }
 
-  const matches = useMemo(() => {
-    const needle = searchable(search);
-    if (!needle) return rooms;
-    return rooms.filter((entry) =>
-      searchable([entry.id, entry.title, entry.courseId, entry.pattern, entry.setting, entry.scene]
-        .join(' '))
-        .includes(needle),
-    );
-  }, [rooms, search]);
+  function updateFilters(text: string, courseId: string) {
+    setSearch(text);
+    setCourse(courseId);
+    const selected = rooms.find((entry) => entry.id === problem);
+    const id = selected && matchesRoom(selected, text, courseId) ? selected.id : null;
+    if (!id) returnTarget.current = null;
+    setProblem(id);
+    const url = updateGalleryUrl(new URL(window.location.href), text, courseId, id);
+    window.history.replaceState(null, '', url);
+  }
+
+  function clearFilters() {
+    updateFilters('', '');
+    searchField.current?.focus();
+  }
+
+  const matches = useMemo(
+    () => rooms.filter((entry) => matchesRoom(entry, search, course)),
+    [rooms, search, course],
+  );
+  const selectedIndex = matches.findIndex((entry) => entry.id === problem);
   const totals = useMemo(() => ({
     paintings: rooms.reduce((sum, entry) => sum + entry.imageKeys.length, 0),
-    courses: new Set(rooms.map((entry) => entry.courseId)).size,
+    courses: [...new Set(rooms.map((entry) => entry.courseId))].sort(),
   }), [rooms]);
 
   return (
@@ -309,12 +310,41 @@ function App() {
             {catalogStatus === 'ready' && (
               <dl className="room-metrics">
                 <div><dt>Problems</dt><dd>{rooms.length.toLocaleString()}</dd></div>
-                <div><dt>Courses</dt><dd>{totals.courses.toLocaleString()}</dd></div>
+                <div><dt>Courses</dt><dd>{totals.courses.length.toLocaleString()}</dd></div>
                 <div><dt>Approved paintings</dt><dd>{totals.paintings.toLocaleString()}</dd></div>
               </dl>
             )}
-            <label htmlFor="room-search">Search rooms</label>
-            <input id="room-search" type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Try sliding window, graph, heap…" />
+            <div className="gallery-filters">
+              <label>
+                Search rooms
+                <input
+                  ref={searchField}
+                  id="room-search"
+                  type="search"
+                  value={search}
+                  onChange={(event) => updateFilters(event.target.value, course)}
+                  placeholder="Try sliding window, graph, heap…"
+                />
+              </label>
+              <label>
+                Course
+                <select
+                  id="room-course"
+                  value={course}
+                  onChange={(event) => updateFilters(search, event.target.value)}
+                  disabled={catalogStatus !== 'ready'}
+                >
+                  <option value="">All courses</option>
+                  {course && !totals.courses.includes(course) && <option value={course}>{course}</option>}
+                  {totals.courses.map((id) => (
+                    <option key={id} value={id}>{id.replaceAll('-', ' ')}</option>
+                  ))}
+                </select>
+              </label>
+              {(course || search) && matches.length > 0 && (
+                <button type="button" onClick={clearFilters}>Clear filters</button>
+              )}
+            </div>
             <span role="status" className="results-count">
               {catalogStatus === 'loading' ? 'Loading rooms…' : catalogStatus === 'error'
                 ? 'The room catalog could not be loaded.'
@@ -322,20 +352,47 @@ function App() {
             </span>
           </div>
           {problem && (
-            <article className="room-detail" ref={inspector} tabIndex={-1} aria-label="Room details">
-              <button type="button" className="close-detail" onClick={() => selectProblem(null)}>Close ×</button>
+            <article
+              className="room-detail"
+              ref={inspector}
+              tabIndex={-1}
+              aria-label="Room details"
+              onKeyDown={(event) => {
+                if (event.key === 'Escape') selectProblem(null);
+              }}
+            >
+              <div className="room-tools">
+                {selectedIndex >= 0 && (
+                  <>
+                    <button
+                      type="button"
+                      aria-label="Previous room"
+                      disabled={selectedIndex === 0}
+                      onClick={() => selectProblem(matches[selectedIndex - 1]!.id)}
+                    >←</button>
+                    <span role="status">{selectedIndex + 1} of {matches.length}</span>
+                    <button
+                      type="button"
+                      aria-label="Next room"
+                      disabled={selectedIndex === matches.length - 1}
+                      onClick={() => selectProblem(matches[selectedIndex + 1]!.id)}
+                    >→</button>
+                  </>
+                )}
+                <button type="button" className="close-detail" onClick={() => selectProblem(null)}>Close ×</button>
+              </div>
               {spec === undefined ? <p role="status">Loading room…</p>
                 : spec === null ? <p role="alert">Room details could not be loaded.</p>
                 : <>
-              <p className="eyebrow">{spec.id.replaceAll('-', ' ')}</p>
-              <h2>{spec.settingLine}</h2>
-              <p><b>The moment:</b> {spec.oddity}</p>
-              <p><b>What it means:</b> {spec.probe.means}</p>
-              <div className="detail-images">
-                {spec.images.map((image) => <img key={image.assetKey} src={imageUrl(image.assetKey)} alt={`${spec.id} ${image.role} room`} loading="lazy" />)}
-              </div>
-              <a href={`${base}data/rooms/${encodeURIComponent(spec.id)}.json`}>Read the room spec</a>
-              <a href={`${repoUrl}/blob/main/city/content/rooms/${encodeURIComponent(spec.id)}.md`}>Read the render prompt</a>
+                  <p className="eyebrow">{spec.id.replaceAll('-', ' ')}</p>
+                  <h2>{spec.settingLine}</h2>
+                  <p><b>The moment:</b> {spec.oddity}</p>
+                  <p><b>What it means:</b> {spec.probe.means}</p>
+                  <div className="detail-images">
+                    {spec.images.map((image) => <img key={image.assetKey} src={imageUrl(image.assetKey)} alt={`${spec.id} ${image.role} room`} loading="lazy" />)}
+                  </div>
+                  <a href={`${base}data/rooms/${encodeURIComponent(spec.id)}.json`}>Read the room spec</a>
+                  <a href={`${repoUrl}/blob/main/city/content/rooms/${encodeURIComponent(spec.id)}.md`}>Read the render prompt</a>
                 </>}
             </article>
           )}
@@ -346,10 +403,10 @@ function App() {
                 type="button"
                 key={entry.id}
                 aria-pressed={problem === entry.id}
-                onClick={(event) => {
-                  returnTarget.current = event.currentTarget;
-                  selectProblem(entry.id === problem ? null : entry.id);
+                ref={(node) => {
+                  if (node && entry.id === problem) returnTarget.current = node;
                 }}
+                onClick={() => selectProblem(entry.id === problem ? null : entry.id)}
               >
                 <img src={imageUrl(entry.imageKeys[0]!)} alt="" loading="lazy" />
                 <div>
@@ -362,7 +419,7 @@ function App() {
             {catalogStatus === 'ready' && matches.length === 0 && (
               <div className="empty-results">
                 <p>No rooms match this search.</p>
-                {search && <button type="button" onClick={() => setSearch('')}>Clear search</button>}
+                {(search || course) && <button type="button" onClick={clearFilters}>Clear filters</button>}
               </div>
             )}
           </div>

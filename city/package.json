@@ -13,7 +13,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "node --test scripts/export-integrity.test.mjs scripts/refresh-manifest.test.mjs",
+    "test": "node --test scripts/export-integrity.test.mjs scripts/refresh-manifest.test.mjs scripts/gallery.test.mjs",
     "check:content": "node scripts/check-public-export.mjs",
     "refresh:manifest": "node scripts/refresh-manifest.mjs",
     "deploy:preview": "npm run build && node scripts/check-public-export.mjs --release && wrangler pages deploy dist --project-name big-o-city --branch preview",

@@ -14,7 +14,7 @@ npm ci
 npm run dev
 ```
 
-`npm run build` checks the TypeScript app and creates a static Cloudflare Pages upload in `dist/`. The gallery reads `public/data/rooms.json`; each room spec lives at `content/rooms/<id>.json`, with an authored render prompt alongside it. `content/manifest.json` records hashes and CDN keys.
+`npm run build` checks the TypeScript app and creates a static Cloudflare Pages upload in `dist/`. Open `?view=gallery` to filter rooms by course and keyword. The room links preserve both filters. Use the arrows in a room to move through the filtered list, and Escape to return to its card. The gallery reads `public/data/rooms.json`; each room spec lives at `content/rooms/<id>.json`, with an authored render prompt alongside it. `content/manifest.json` records hashes and CDN keys.
 
 The app can build without downloading the master paintings. To check or refresh the inventory, install Git LFS and run `git lfs pull --include="city/**"` from the Memory Language repository root. Return to `city/` before running the npm commands. LinearBits Learn imports the grammar and manifest and joins room IDs to its learner catalog. After editing public content, run `npm run refresh:manifest`, `npm run check:content`, and `npm run build`. Add any new or changed artwork to the rights ledger before release.
 

@@ -10,7 +10,7 @@
   color: var(--ink); background: var(--paper); font-synthesis: none; }
 * { box-sizing: border-box; }
 body { margin: 0; }
-button, input { font: inherit; }
+button, input, select { font: inherit; }
 button { cursor: pointer; }
 a { color: var(--accent); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -51,15 +51,19 @@ h1, h2, p { overflow-wrap: anywhere; }
 .district-list button span { color: var(--accent); font: 500 13px ui-monospace, monospace; font-variant-numeric: tabular-nums; }
 .gallery-layout { max-width: 1500px; margin: auto; padding: 30px; }
 .gallery-heading { margin: 0 0 20px; }
-.gallery-heading label { display: block; margin: 20px 0 8px; font-weight: 550; font-size: 14px; }
-.gallery-heading input { display: block; width: 100%; max-width: 36rem; padding: 9px 12px; border-radius: 6px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); }
+.gallery-filters { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; margin-top: 18px; }
+.gallery-filters label { display: grid; min-width: 0; gap: 6px; font-weight: 500; font-size: 13px; }
+.gallery-filters label:first-child { flex: 1 1 19rem; max-width: 36rem; }
+.gallery-filters label:nth-child(2) { flex: 1 1 12rem; max-width: 18rem; }
+.gallery-filters :is(input, select) { width: 100%; min-width: 0; height: 38px; padding: 8px 10px; border-radius: 6px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); font-size: 14px; }
+.gallery-filters select { text-transform: capitalize; }
 .room-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr)); gap: 12px; margin: 20px 0; }
 .room-metrics div { background: var(--rail); border: 1px solid var(--line); border-radius: 8px; padding: 14px; }
 .room-metrics dt { font-size: 13px; color: var(--muted); }
 .room-metrics dd { margin: 6px 0 0; font-weight: 550; font-size: 22px; font-variant-numeric: tabular-nums; }
 .results-count { display: block; color: var(--muted); margin-top: 8px; font-size: 13px; }
 .gallery-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 17px; }
-.room-card { display: block; padding: 0; text-align: left; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.room-card { display: flex; flex-direction: column; overflow-wrap: anywhere; padding: 0; text-align: left; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
 .room-card:hover { border-color: var(--accent); background: var(--rail); }
 .room-card img { width: 100%; aspect-ratio: 16/9; object-fit: cover; background: #253653; display: block; }
 .room-card div { padding: 13px 15px 17px; }
@@ -70,8 +74,10 @@ h1, h2, p { overflow-wrap: anywhere; }
 .room-detail h2 { font-size: 22px; margin: 0 0 10px; }
 .room-detail p:not(.eyebrow) { color: var(--ink); line-height: 1.5; }
 .room-detail > a { display: inline-block; margin: 15px 18px 0 0; }
-.close-detail { float: right; }
-.close-detail, .empty-results button { padding: 8px 11px; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; color: var(--ink); }
+.room-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: -20px -20px 16px; padding: 10px 14px; background: var(--rail); border-bottom: 1px solid var(--line); border-radius: 8px 8px 0 0; }
+.room-tools span { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.close-detail { margin-left: auto; }
+.room-tools button, .gallery-filters button, .empty-results button { min-height: 38px; font-size: 14px; padding: 8px 11px; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; color: var(--ink); }
 .empty-results { grid-column: 1 / -1; }
 .room-card[aria-pressed="true"], .district-list button.active { background: var(--selected); box-shadow: inset 3px 0 var(--accent); }
 @media (min-width: 960px) {
@@ -80,6 +86,7 @@ h1, h2, p { overflow-wrap: anywhere; }
   .gallery-layout .room-detail { grid-column: 2; grid-row: 2; position: sticky; top: 12px; max-height: calc(100dvh - 24px); overflow: auto; }
   .room-detail + .gallery-grid { grid-column: 1; grid-row: 2; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
   .room-detail .detail-images { grid-template-columns: 1fr; }
+  .room-tools { position: sticky; top: 0; }
 }
 .detail-images { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
 .detail-images img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 8px; background: #152136; }
@@ -95,7 +102,12 @@ footer { max-width: 1500px; margin: auto; padding: 30px; color: var(--muted); fo
 @media (max-width: 1000px) { .gallery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .district-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } .app--embedded .district-list { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 700px) { .site-header { align-items: flex-start; flex-direction: column; padding: 16px; } .city-layout, .app--embedded .city-layout { display: flex; flex-direction: column; padding: 13px; height: auto; } .city-stage, .app--embedded .city-stage { height: 360px; min-height: 360px; } .district-detail { min-height: 0; } .district-list, .app--embedded .district-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } .gallery-layout { padding: 17px; } .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; } .room-card h2 { font-size: 14px; } .room-card div { padding: 9px; } .detail-images { grid-template-columns: 1fr; } }
 @media (max-width: 430px) { .gallery-grid { grid-template-columns: 1fr; } .site-header nav { gap: 2px; } .site-header nav a, .site-header nav button { padding: 8px; font-size: 13px; } }
-@media (max-width: 430px) { .close-detail { float: none; display: block; margin: 0 0 14px auto; } }
+@media (max-width: 540px) {
+  .gallery-filters label:nth-child(2) { max-width: none; }
+  .gallery-filters :is(input, select) { font-size: 16px; }
+}
+.room-tools button:disabled { opacity: .45; cursor: default; }
+.room-tools button:enabled:hover, .gallery-filters button:hover, .empty-results button:hover { background: var(--hover); }
 .app--embedded, .app--embedded .city-layout { width: 100%; height: 100vh; min-height: 0; padding: 0; display: block; }
 .app--embedded .city-intro, .app--embedded .district-detail, .app--embedded .district-list { display: none; }
 .app--embedded .city-stage { width: 100%; height: 100%; min-height: 0; border: 0; border-radius: 0; }
