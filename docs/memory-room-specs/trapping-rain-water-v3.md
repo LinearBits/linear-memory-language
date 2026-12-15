@@ -12,6 +12,7 @@ room:
   problem: trapping-rain-water
   id: prep-arrays-trap-rain-water
   grammar: v3.0
+  publication_state: archived
   difficulty: Hard
   complexity:
     time: O(n)

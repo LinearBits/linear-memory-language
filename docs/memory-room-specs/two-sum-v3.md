@@ -12,6 +12,7 @@ room:
   problem: two-sum
   id: prep-arrays-two-sum
   grammar: v3.0
+  publication_state: archived
   difficulty: Easy
   complexity:
     time: O(n)

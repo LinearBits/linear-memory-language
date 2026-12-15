@@ -12,6 +12,7 @@ room:
   problem: daily-temperatures
   id: prep-monotonic-stack-daily-temperatures
   grammar: v3.0
+  publication_state: archived
   difficulty: Medium
   complexity:
     time: O(n)

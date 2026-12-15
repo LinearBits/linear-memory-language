@@ -25,6 +25,7 @@ at cap.
 room:
   problem: interval-scheduling
   grammar: v1.1
+  publication_state: archived
   reference: earliest-finish-time greedy (sort by end, sweep)
   setting: calendar wall — booking office   # intervals (§5)
   locus: wooden booking office, tall arched window deepest in the room, soft cool

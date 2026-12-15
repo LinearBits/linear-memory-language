@@ -15,6 +15,7 @@ room:
   problem: two-sum
   id: prep-arrays-two-sum
   grammar: v2.19
+  publication_state: archived
   reference: one-pass hash map
   setting: key-cabinet
   settingLine: >

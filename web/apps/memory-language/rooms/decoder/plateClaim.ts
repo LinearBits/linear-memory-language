@@ -94,6 +94,14 @@ export function memoryRoomPlateClaim(
   spec: MemoryRoomSceneSpec,
   isAuthored: boolean,
 ): MemoryRoomPlateClaim {
+  if (isAuthored && spec.publicationState === 'test') {
+    return {
+      verified: false,
+      label: 'Authored · unreviewed',
+      title:
+        'This room’s spec is still in test: nobody has yet signed off that the painting shows every clue the sentence names.',
+    };
+  }
   if (!isAuthored || spec.status !== 'verified')
     return { verified: false, label: 'Needs photo review' };
   if (spec.plateAlignment === 'aligned') {

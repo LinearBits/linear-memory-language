@@ -60,6 +60,21 @@ describe('memoryRoomPlateAlignment', () => {
 });
 
 describe('memoryRoomPlateClaim', () => {
+  it('never claims a photo check for a room whose spec is still in test', () => {
+    const unreviewed = {
+      ...spec('unknown', []),
+      status: 'needs-review',
+      publicationState: 'test',
+    } satisfies MemoryRoomSceneSpec;
+    expect(memoryRoomPlateClaim(unreviewed, true)).toMatchObject({
+      verified: false,
+      label: 'Authored · unreviewed',
+    });
+    expect(
+      memoryRoomPlateClaim({ ...spec('aligned', []), publicationState: 'test' }, true).verified,
+    ).toBe(false);
+  });
+
   it('verifies only an authored room on a signed-off plate', () => {
     expect(memoryRoomPlateClaim(spec('aligned', []), true)).toMatchObject({
       verified: true,

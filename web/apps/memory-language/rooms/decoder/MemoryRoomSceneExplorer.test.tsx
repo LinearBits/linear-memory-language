@@ -159,6 +159,39 @@ describe('MemoryRoomSceneExplorer', () => {
     expect(screen.queryByText('Which room did you enter?')).toBeNull();
   });
 
+  it('walks a v3.1 room from paradox to code, and labels a test-spec room unreviewed', () => {
+    const v31 = {
+      ...scene,
+      grammar: 'v3.1',
+      status: 'needs-review',
+      plateAlignment: 'unknown',
+      publicationState: 'test',
+      causal_inference: {
+        visual_paradox: 'Red routes vanish before they are walked.',
+        constraint_question: 'Why is no queen ever placed on a red route?',
+        invariant_rule: 'Every placed queen leaves its row, column and diagonals unsafe.',
+        code_mapping: 'if !safe(row, col) { continue }',
+        counterfactual: {
+          scenario: 'Check only at the end.',
+          consequence: 'Every board is walked.',
+        },
+      },
+    } satisfies MemoryRoomSceneSpec;
+    render(<SceneHarness spec={v31} />);
+
+    const chain = screen.getByRole('region', { name: 'Why the room works' });
+    expect(Array.from(chain.querySelectorAll('li small'), (label) => label.textContent)).toEqual([
+      'Visual paradox',
+      'Constraint question',
+      'Invariant rule',
+      'Code mapping',
+    ]);
+    expect(chain.querySelector('code')?.textContent).toBe('if !safe(row, col) { continue }');
+    expect(screen.getByText('Authored · unreviewed')).toBeTruthy();
+    expect(screen.queryByText('Authored · photo verified')).toBeNull();
+    expect(screen.getByRole('button', { name: /^Ness, the anchor/ })).toBeTruthy();
+  });
+
   it('keeps compact and unreviewed plates free of inferred markers', () => {
     const { probe: _probe, ...sceneWithoutProbe } = scene;
     const needsReview = {

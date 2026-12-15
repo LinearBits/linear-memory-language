@@ -16,6 +16,7 @@ room:
   source_room_id: imp-2-alien-dictionary
   grammar: v3.1
   asset_version: v5
+  reviewed_preview_asset: /assets/memory-scene-previews/alien-dictionary-prefix-trap-buffer-v5-rug-2026-10-29.png
   publication_state: test
   difficulty: Hard
   reference: first-mismatch graph construction followed by Kahn topological sort

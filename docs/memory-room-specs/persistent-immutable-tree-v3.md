@@ -12,6 +12,7 @@ room:
   problem: persistent-tree
   id: func-persistent-segment-tree
   grammar: v3.0
+  publication_state: archived
   difficulty: Hard
   complexity:
     time: O(log n)

@@ -12,6 +12,7 @@ room:
   problem: bounded-blocking-queue
   id: sys-concurrency-bounded-queue
   grammar: v3.0
+  publication_state: archived
   difficulty: Medium
   complexity:
     time: O(1)

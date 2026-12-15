@@ -15,6 +15,7 @@ room:
   problem: trapping-rain-water
   id: prep-arrays-trap-rain-water
   grammar: v2.19
+  publication_state: archived
   reference: opposing two pointers (shorter wall limits water)
   setting: pantry-run
   settingLine: >

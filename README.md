@@ -15,7 +15,7 @@ The Memory Language started inside LinearBits Learn. This repository gives it a 
 | [`docs/memory-room-grammar.md`](docs/memory-room-grammar.md) | The Memory Room Grammar v2.19: room addresses, owners, beacons, modifiers, settings, cast, trap doors, element budgets, and the retrieval loop |
 | [`docs/memory-room-grammar-v3-human-inference.md`](docs/memory-room-grammar-v3-human-inference.md) | Grammar v3.1, the current authoring contract: palace wings, the causal inference block (Visual Paradox → Constraint Question → Invariant Rule → Code Mapping), temporal and style modes |
 | [`docs/memory-language-book.md`](docs/memory-language-book.md) | *Read the Scene, Recover the Code*, the illustrated field guide, with its examples, rule summaries, and image prompts |
-| [`docs/memory-room-specs/`](docs/memory-room-specs) | 467 room specs, one per problem room |
+| [`docs/memory-room-specs/`](docs/memory-room-specs) | 467 room specs: 457 current Grammar v3.1 specs (77 `published`, 380 `test`) for 390 problems, 39 of them with a published spec, plus 10 older specs marked `publication_state: archived`. A problem can have more than one room. Only a `published` spec may be served as a verified room |
 | [`docs/TECHNICAL_CAST.md`](docs/TECHNICAL_CAST.md) | The recurring cast and the guest sheets |
 | [`catalog/designed/`](catalog/designed/README.md) | The Designed-Asset workstation: grammar sections, cast, shared assets, and one folder per problem with its room spec and render prompt |
 | `catalog/room-backplates/`, `catalog/source-corrections/` | Room backplates and reviewed corrections to source paintings |

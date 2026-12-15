@@ -190,11 +190,13 @@ export function MemoryRoomSceneProvider({
     [dotsSealed, pinFocus],
   );
 
-  // Local Arrays drafts expose authored cues for review without approving their photo.
+  // Local Arrays drafts expose authored cues for review without approving their photo,
+  // and so does a served room whose spec is still in test (its badge says unreviewed).
   const isVerified = Boolean(
     spec &&
     spec.verification === 'authored' &&
     (spec.status === 'verified' ||
+      spec.publicationState === 'test' ||
       (import.meta.env.DEV &&
         spec.status === 'needs-review' &&
         (spec.assetPath.startsWith('memory-room-drafts/') ||

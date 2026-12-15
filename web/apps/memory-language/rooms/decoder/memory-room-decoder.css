@@ -1142,3 +1142,73 @@
     transform: none;
   }
 }
+
+/* The v3.1 causal-inference chain: paradox → question → rule → code. */
+.memory-room-causal-chain {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0 0 0.75rem;
+  padding: 0.6rem 0.65rem;
+  border: 1px solid color-mix(in srgb, var(--border, #394149) 62%, transparent);
+  border-radius: 0.65rem;
+}
+
+.memory-room-causal-chain__heading {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  color: var(--ink, #f3f5f4);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.memory-room-causal-chain__heading svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.memory-room-causal-chain__links {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: causal-link;
+}
+
+.memory-room-causal-chain__links > li {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 0;
+  color: var(--ink, #f3f5f4);
+  font-size: 0.76rem;
+  line-height: 1.4;
+}
+
+.memory-room-causal-chain__links small,
+.memory-room-causal-chain__counterfactual small {
+  color: var(--muted-foreground, #a4adb3);
+  font-size: 0.64rem;
+  font-weight: 750;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.memory-room-causal-chain__links > li > small::before {
+  content: counter(causal-link) ' · ';
+  counter-increment: causal-link;
+}
+
+.memory-room-causal-chain__links code {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  font-size: 0.72rem;
+}
+
+.memory-room-causal-chain__counterfactual {
+  margin: 0;
+  color: var(--muted-foreground, #a4adb3);
+  font-size: 0.7rem;
+  line-height: 1.4;
+}

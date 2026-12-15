@@ -937,12 +937,13 @@ From the repository root, lint a new or revised spec with:
 npm --prefix web run lint-memory-room-inferences -- docs/memory-room-specs/<spec-name>.md
 ```
 
-The no-argument command checks versioned v2, v3, and v4 specs in the whole
-directory and runs in
-`check:memory-language` and `check:content`. Three original v3.1
-examples (`three-sum-v2.md`, `two-sum-sorted-v2.md`, and `two-sum-v2.md`) remain
-historical references and receive a warning instead of the later additive
-field checks. This exception does not apply to new versions of those rooms.
+The no-argument command selects every spec in the directory by its YAML
+`grammar:` field, whatever its filename, and runs in `check:memory-language`
+and `check:content`. A `v3.1` spec gets every check above. Legacy specs are
+archived references: a `v3.0` spec must declare `publication_state: archived`
+(it predates `asset_version` and `publication_state`), and a spec in an older
+grammar must also be archived, after which the linter skips it. Only a
+`published` v3.1 spec may be served to learners as verified.
 The linter checks structure; a reviewer must still verify the reference trace,
 the single visible force, actual sensory effects, cast identity, wing, runtime
 friction, prompt fidelity, and the plate at full and card size.

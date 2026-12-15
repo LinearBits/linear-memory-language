@@ -15,6 +15,7 @@ room:
   problem: two-sum-sorted
   id: two-sum-sorted
   grammar: v2.19
+  publication_state: archived
   reference: opposing two pointers on sorted array
   setting: pantry-run
   settingLine: >
