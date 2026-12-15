@@ -1,3 +1,4 @@
+import { ReaderWindowControls } from './ReaderWindowControls';
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { isEditableTarget } from '@/lib/utils/keyboard';
@@ -477,27 +478,12 @@ function MemoryLanguageQuizSession({
               <span className="mlqd-score">
                 {masteredCount}/{MEMORY_LANGUAGE_QUIZ_QUESTION_COUNT}
               </span>
-              <div className="mlqd-window-controls">
-                <button
-                  type="button"
-                  className="mlqd-close"
-                  aria-expanded
-                  aria-controls={panelId}
-                  aria-label="Minimize the quiz"
-                  onClick={minimize}
-                >
-                  <span className="mlqd-minimize-mark" aria-hidden />
-                </button>
-                <button
-                  type="button"
-                  className="mlqd-close"
-                  data-mlqd-close
-                  aria-label="Close the quiz"
-                  onClick={onClose}
-                >
-                  ×
-                </button>
-              </div>
+              <ReaderWindowControls
+                panel="quiz"
+                panelId={panelId}
+                onMinimize={minimize}
+                onClose={onClose}
+              />
             </div>
           </header>
 
@@ -611,8 +597,11 @@ function MemoryLanguageQuizSession({
             <div className="mlqd-position" aria-live="polite">
               {spread ? (
                 <>
-                  Spread {index + 1} of {spreadCount} · {spread.chapter.title} · {chapterDone}/
-                  {spread.chapter.questions.length}
+                  Spread {index + 1} of {spreadCount}
+                  <span className="mlqd-position-detail">
+                    {' '}
+                    · {spread.chapter.title} · {chapterDone}/{spread.chapter.questions.length}
+                  </span>
                 </>
               ) : (
                 <>End of the path</>

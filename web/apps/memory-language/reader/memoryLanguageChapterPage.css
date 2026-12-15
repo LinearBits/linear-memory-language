@@ -194,7 +194,7 @@
 }
 
 .memory-language-chapter :is(button, a):focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--chapter-accent-ink);
   outline-offset: 3px;
 }
 

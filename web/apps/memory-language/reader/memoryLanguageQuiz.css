@@ -57,7 +57,7 @@
 
 .mlbible-eyebrow,
 .mlbible-mini-label {
-  color: var(--ml-green-light);
+  color: var(--ml-green-ink);
   font-family: var(--ml-mono);
   font-size: 11px;
   font-weight: 700;
@@ -74,7 +74,7 @@
 }
 
 .mlbible-eyebrow span {
-  color: var(--ml-green);
+  color: var(--ml-green-ink);
 }
 
 .mlbible-hero h1 {
@@ -91,7 +91,7 @@
 }
 
 .mlbible-hero h1 em {
-  color: var(--ml-green-light);
+  color: var(--ml-green-ink);
   font-weight: 520;
 }
 
@@ -123,7 +123,7 @@
   align-items: center;
   gap: 7px;
   padding: 0 8px;
-  color: var(--ml-green-light);
+  color: var(--ml-green-ink);
   font-size: 13px;
   font-weight: 700;
 }
@@ -351,7 +351,7 @@
 }
 
 .mlbible-passport > b {
-  color: var(--ml-green-light);
+  color: var(--ml-green-ink);
   font-family: var(--ml-mono);
   font-size: 11px;
 }
@@ -364,7 +364,7 @@
   border: 1px solid rgba(61, 220, 132, 0.34);
   border-radius: 8px;
   background: rgba(61, 220, 132, 0.09);
-  color: var(--ml-green-light);
+  color: var(--ml-green-ink);
   font-family: var(--ml-serif);
   font-size: 10px;
   font-weight: 800;
@@ -386,6 +386,7 @@
 }
 
 .mlbible-path {
+  container: chapter-list / inline-size;
   scroll-margin-top: 78px;
   padding: 18px 0 30px;
   border-top: 1px solid var(--ml-line2);
@@ -406,7 +407,7 @@
 }
 
 .mlbible-section-heading h2:focus-visible {
-  outline: 2px solid var(--ml-green);
+  outline: 2px solid var(--ml-green-ink);
   outline-offset: 6px;
   border-radius: 6px;
 }
@@ -472,7 +473,7 @@
 
 .mlquiz-filters button span {
   display: inline-block;
-  margin-left: 3px;
+  margin-inline-start: 3px;
   border-radius: 4px;
   padding: 1px 6px;
   background: var(--ml-panel3);
@@ -482,7 +483,50 @@
 
 .mlquiz-filters button[aria-pressed='true'] {
   color: var(--ml-ink);
-  box-shadow: inset 0 -2px var(--ml-green);
+  box-shadow: inset 0 -2px var(--ml-green-ink);
+}
+
+@container chapter-list (max-width: 27rem) {
+  .mlquiz-search-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+
+  .mlquiz-search-row input {
+    width: 100%;
+    max-width: none;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    font-size: 1rem;
+  }
+
+  .mlquiz-search-row button {
+    grid-column: 1 / -1;
+  }
+
+  .mlquiz-filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border: 1px solid var(--ml-line);
+    border-radius: 8px;
+    padding: 3px;
+  }
+
+  .mlquiz-filters button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 44px;
+    padding: 6px 8px;
+    border-radius: 5px;
+    text-align: start;
+  }
+
+  .mlquiz-filters button[aria-pressed='true'] {
+    background: var(--ml-panel2);
+    box-shadow: inset 0 0 0 1px var(--ml-green-ink);
+  }
 }
 
 .mlquiz-search-row button:hover,
@@ -493,7 +537,7 @@
 
 .mlquiz-search-row :is(input, button):focus-visible,
 .mlquiz-filters button:focus-visible {
-  outline: 2px solid var(--ml-green);
+  outline: 2px solid var(--ml-green-ink);
   outline-offset: -2px;
 }
 
@@ -561,7 +605,7 @@
   padding: 3px 8px;
   border-radius: 999px;
   background: var(--ml-panel2);
-  color: var(--ml-green-light);
+  color: var(--ml-green-ink);
   font-family: var(--ml-mono);
   font-size: 9.5px;
   letter-spacing: 0.08em;
@@ -587,7 +631,7 @@
 }
 
 .mlbible-answer-panel h4:focus-visible {
-  outline: 2px solid var(--ml-green);
+  outline: 2px solid var(--ml-green-ink);
   outline-offset: 4px;
   border-radius: 4px;
 }
@@ -669,7 +713,7 @@
 .mlbible-choice.is-correct > span,
 .mlbible-choice.is-correct > i {
   background: rgba(61, 220, 132, 0.16);
-  color: var(--ml-green);
+  color: var(--ml-green-ink);
 }
 
 .mlbible-hint-button {
@@ -677,7 +721,7 @@
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--ml-green-light);
+  color: var(--ml-green-ink);
   cursor: pointer;
   font-size: 11.5px;
   font-weight: 600;
@@ -752,7 +796,7 @@
 .mlbible-feedback.is-correct > span,
 .mlbible-feedback.is-mastered > span {
   background: rgba(61, 220, 132, 0.16);
-  color: var(--ml-green);
+  color: var(--ml-green-ink);
 }
 
 /* ------------------------------------------------------------- path foot */
@@ -1048,7 +1092,7 @@
   border: 1px solid rgba(140, 230, 180, 0.28);
   border-radius: 999px;
   background: var(--ml-panel2);
-  color: var(--ml-green-light);
+  color: var(--ml-green-ink);
   font-family: var(--ml-mono);
   font-size: 9.5px;
   font-weight: 700;
@@ -1075,7 +1119,7 @@
 .mlbible-pillars__body strong {
   display: block;
   margin: 5px 0 8px;
-  color: var(--ml-green-light);
+  color: var(--ml-green-ink);
   font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -1095,7 +1139,7 @@
   border: 1px solid var(--ml-line);
   border-radius: 10px;
   background: var(--ml-panel2);
-  color: var(--ml-green-light);
+  color: var(--ml-green-ink);
   font-family: var(--ml-mono);
   font-size: 11px;
   line-height: 1.4;
@@ -1191,7 +1235,7 @@
 }
 
 .mlbible-pillars__contrast.is-inference span {
-  color: var(--ml-green-light);
+  color: var(--ml-green-ink);
 }
 
 .mlbible-pillars__code-map {
@@ -1224,7 +1268,7 @@
 }
 
 .mlbible-pillars__code-map code {
-  color: var(--ml-green-light);
+  color: var(--ml-green-ink);
   font-family: var(--ml-mono);
   font-size: 11px;
   line-height: 1.35;
@@ -1299,7 +1343,7 @@
 .mlbible-characters__card strong {
   display: block;
   margin: 5px 0 8px;
-  color: var(--ml-green-light);
+  color: var(--ml-green-ink);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -1363,7 +1407,7 @@
   align-self: flex-start;
   margin: auto 14px 8px 60px;
   padding: 6px 0;
-  color: var(--ml-green-light);
+  color: var(--ml-green-ink);
   font-family: var(--ml-mono);
   font-size: 10px;
   font-weight: 700;
@@ -1454,7 +1498,7 @@
 
 .mlquiz-launch-card.is-mastered .mlquiz-launch-card__badge {
   border-color: rgba(61, 220, 132, 0.4);
-  color: var(--ml-green);
+  color: var(--ml-green-ink);
   background: var(--ml-green-deep);
 }
 
@@ -1478,6 +1522,6 @@
 
 .mlquiz-launch-card__main:focus-visible,
 .mlquiz-launch-card__read:focus-visible {
-  outline: 2px solid var(--ml-green-light);
+  outline: 2px solid var(--ml-green-ink);
   outline-offset: 3px;
 }

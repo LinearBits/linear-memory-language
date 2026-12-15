@@ -20,7 +20,7 @@
 }
 
 .memlang-page a {
-  color: var(--ml-green-light);
+  color: var(--ml-green-ink);
   text-decoration: none;
   border-bottom: 1px solid rgba(140, 230, 180, 0.35);
 }
@@ -34,7 +34,7 @@
 }
 
 .memlang-page :focus-visible {
-  outline: 2px solid var(--ml-green);
+  outline: 2px solid var(--ml-green-ink);
   outline-offset: 2px;
   border-radius: 6px;
 }
@@ -73,7 +73,7 @@ ol.memlang-list {
   list-style: decimal;
 }
 .memlang-list li::marker {
-  color: var(--ml-green);
+  color: var(--ml-green-ink);
   font-family: var(--ml-mono);
   font-size: 0.9em;
 }
@@ -93,7 +93,7 @@ ol.memlang-list {
   gap: 8px;
 }
 .memlang-check-box {
-  color: var(--ml-green);
+  color: var(--ml-green-ink);
   font-size: 15px;
   line-height: 1.4;
 }
@@ -117,7 +117,7 @@ ol.memlang-list {
   font-family: var(--ml-mono);
   font-size: 12.5px;
   line-height: 1.55;
-  color: var(--ml-green-light);
+  color: var(--ml-green-ink);
   tab-size: 2;
 }
 .memlang-pre[data-lang]::before {
@@ -208,6 +208,6 @@ ol.memlang-list {
   color: var(--text);
 }
 .memlang-admin-switch a:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--ml-green-ink);
   outline-offset: 2px;
 }

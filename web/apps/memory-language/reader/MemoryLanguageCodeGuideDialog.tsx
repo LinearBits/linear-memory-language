@@ -1,3 +1,4 @@
+import { ReaderWindowControls } from './ReaderWindowControls';
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { MEMORY_LANGUAGE_CIPHER_ART } from '@/content/_generated/memoryLanguageCipherArt';
@@ -253,33 +254,18 @@ export function MemoryLanguageCodeGuideDialog({ onClose }: Readonly<{ onClose: (
             <div className="mlqd-head-copy">
               <span className="mlbible-mini-label">City Decoder · Code and scene</span>
               <h2 id={titleId}>Code ↔ picture guide</h2>
-              <p>See Java, Python, and Go on the left and the City shape on the right.</p>
+              <p>Compare Java, Python, and Go with the matching City scene.</p>
             </div>
             <div className="mlqd-head-meta">
               <span className="mlqd-score">
                 {index + 1}/{spreadCount}
               </span>
-              <div className="mlqd-window-controls">
-                <button
-                  type="button"
-                  className="mlqd-close"
-                  aria-label="Minimize the code guide"
-                  aria-expanded
-                  aria-controls={panelId}
-                  onClick={() => setMinimized(true)}
-                >
-                  <span className="mlqd-minimize-mark" aria-hidden />
-                </button>
-                <button
-                  type="button"
-                  className="mlqd-close"
-                  data-mlcg-close
-                  aria-label="Close the code guide"
-                  onClick={onClose}
-                >
-                  ×
-                </button>
-              </div>
+              <ReaderWindowControls
+                panel="code guide"
+                panelId={panelId}
+                onMinimize={() => setMinimized(true)}
+                onClose={onClose}
+              />
             </div>
           </header>
 
@@ -321,7 +307,10 @@ export function MemoryLanguageCodeGuideDialog({ onClose }: Readonly<{ onClose: (
               <span aria-hidden>←</span> Previous
             </button>
             <div className="mlqd-position" aria-live="polite">
-              Chapter {chapterNumber} · {spread.chapter.title} · Spread {index + 1} of {spreadCount}
+              <span className="mlqd-position-detail">
+                Chapter {chapterNumber} · {spread.chapter.title} ·{' '}
+              </span>
+              Spread {index + 1} of {spreadCount}
             </div>
             <button
               type="button"

@@ -21,7 +21,7 @@
   --ml-blue: color-mix(in oklab, #6aa6f5 56%, var(--text));
   --ml-slate: var(--text-2);
   --ml-hot-ink: var(--accent-contrast);
-  --ml-green-light: var(--accent);
+  --ml-green-ink: color-mix(in oklab, var(--accent) 42%, var(--text));
   --ml-red-light: var(--bad);
   --ml-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
   --ml-sans: var(--sans, ui-sans-serif, system-ui, sans-serif);
