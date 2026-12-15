@@ -4,10 +4,10 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 const tokensCss = readFileSync(new URL('./memory-room-tokens.css', import.meta.url), 'utf8');
-const themeCss = readFileSync(
-  new URL('../../../../../linear-bits/web/src/styles/themes/mint-saas.css', import.meta.url),
-  'utf8',
-);
+const styles = new URL('../../../../../linear-bits/web/src/styles/', import.meta.url);
+const themeCss = readFileSync(new URL('themes/index.css', styles), 'utf8');
+const cbCss = readFileSync(new URL('theme-cb-layer.css', styles), 'utf8');
+const presets = [...themeCss.matchAll(/^:root\[data-theme='([^']+)'\]/gm)].map((m) => m[1]!);
 
 const LANES = ['door', 'act', 'data', 'twist', 'room', 'trap', 'witness', 'turn'] as const;
 
@@ -166,15 +166,7 @@ function contrastRatio(first: Rgba, second: Rgba): number {
   return (lighter! + 0.05) / (darker! + 0.05);
 }
 
-function hostVars(mode: 'light' | 'dark'): Record<string, string> {
-  return {
-    ...declarations(
-      themeCss,
-      mode === 'dark' ? ":root.dark[data-theme='mint-saas']" : ":root[data-theme='mint-saas']",
-    ),
-    ...declarations(tokensCss, '.memory-rooms-page'),
-  };
-}
+const roomVars = declarations(tokensCss, '.memory-rooms-page');
 
 /**
  * The lane badges (ribbon key, LensBar chip, lens badge, plaque TURN) set
@@ -182,15 +174,23 @@ function hostVars(mode: 'light' | 'dark'): Record<string, string> {
  * surface or on surface-2 — normal-size text, so the 4.5:1 floor applies.
  */
 describe.each(['light', 'dark'] as const)('%s-theme sign lane ink', (mode) => {
-  const vars = hostVars(mode);
+  const suffix = mode === 'dark' ? '.dark' : '';
+  const cb = declarations(cbCss, `:root.cb${suffix}[data-theme]`);
 
-  it.each(LANES)('keeps %s badge text at 4.5:1 on its own wash', (lane) => {
-    const ink = resolve(vars[`mroom-lane-${lane}-ink`]!, vars);
-    const soft = resolve(vars[`mroom-lane-${lane}-soft`]!, vars);
-    expect(ink.a).toBe(1);
-    for (const ground of ['surface', 'surface-2']) {
-      const wash = over(soft, resolve(vars[ground]!, vars));
-      expect(contrastRatio(ink, wash), `${lane} on ${ground}`).toBeGreaterThanOrEqual(4.5);
+  it.each(presets)('%s keeps badges readable with and without colour-blind mode', (preset) => {
+    const base = declarations(themeCss, `:root${suffix}[data-theme='${preset}']`);
+    for (const colorBlind of [false, true]) {
+      const vars = { ...base, ...(colorBlind ? cb : {}), ...roomVars };
+      for (const lane of LANES) {
+        const ink = resolve(vars[`mroom-lane-${lane}-ink`]!, vars);
+        const soft = resolve(vars[`mroom-lane-${lane}-soft`]!, vars);
+        expect(ink.a).toBe(1);
+        for (const ground of ['bg', 'surface', 'surface-2']) {
+          const wash = over(soft, resolve(vars[ground]!, vars));
+          const context = `${lane} on ${ground}, colour-blind mode ${colorBlind}`;
+          expect(contrastRatio(ink, wash), context).toBeGreaterThanOrEqual(4.5);
+        }
+      }
     }
   });
 });

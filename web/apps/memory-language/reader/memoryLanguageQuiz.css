@@ -215,16 +215,6 @@
     0 0 0 8px rgba(255, 255, 255, 0.015);
 }
 
-.mlbible-hero-scene::before,
-.mlbible-demo::before {
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  content: '';
-  pointer-events: none;
-  background: linear-gradient(180deg, transparent 52%, rgba(5, 10, 7, 0.88) 100%);
-}
-
 .mlbible-hero-scene img,
 .mlbible-hero-scene video,
 .mlbible-demo img,
@@ -262,6 +252,15 @@
   grid-template-columns: 1fr auto;
   gap: 5px 18px;
   align-items: end;
+}
+
+.mlbible-scene-question::before {
+  position: absolute;
+  z-index: -1;
+  inset: -26px -18px -16px;
+  content: '';
+  pointer-events: none;
+  background: linear-gradient(transparent, rgb(5 10 7 / 0.72) 26px, rgb(5 10 7 / 0.88));
 }
 
 .mlbible-scene-question > span {
@@ -361,9 +360,9 @@
   width: 22px;
   height: 22px;
   place-items: center;
-  border: 1px solid rgba(61, 220, 132, 0.34);
+  border: 1px solid color-mix(in srgb, var(--accent) 34%, transparent);
   border-radius: 8px;
-  background: rgba(61, 220, 132, 0.09);
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
   color: var(--ml-green-ink);
   font-family: var(--ml-serif);
   font-size: 10px;
@@ -407,7 +406,7 @@
 }
 
 .mlbible-section-heading h2:focus-visible {
-  outline: 2px solid var(--ml-green-ink);
+  outline: 2px solid var(--ring);
   outline-offset: 6px;
   border-radius: 6px;
 }
@@ -537,7 +536,7 @@
 
 .mlquiz-search-row :is(input, button):focus-visible,
 .mlquiz-filters button:focus-visible {
-  outline: 2px solid var(--ml-green-ink);
+  outline: 2px solid var(--ring);
   outline-offset: -2px;
 }
 
@@ -571,7 +570,7 @@
 }
 
 .mlbible-quiz-card.is-solved {
-  border-color: rgba(61, 220, 132, 0.28);
+  border-color: color-mix(in srgb, var(--good) 28%, transparent);
 }
 
 .mlbible-quiz-visual {
@@ -631,7 +630,7 @@
 }
 
 .mlbible-answer-panel h4:focus-visible {
-  outline: 2px solid var(--ml-green-ink);
+  outline: 2px solid var(--ring);
   outline-offset: 4px;
   border-radius: 4px;
 }
@@ -659,7 +658,7 @@
 }
 
 .mlbible-choice:not(:disabled):hover {
-  border-color: rgba(140, 230, 180, 0.34);
+  border-color: color-mix(in srgb, var(--accent) 34%, transparent);
   background: var(--ml-panel3);
 }
 
@@ -695,25 +694,25 @@
 }
 
 .mlbible-choice.is-wrong {
-  border-color: rgba(229, 96, 79, 0.5);
-  background: rgba(229, 96, 79, 0.1);
+  border-color: color-mix(in srgb, var(--bad) 50%, transparent);
+  background: color-mix(in srgb, var(--bad) 10%, transparent);
 }
 
 .mlbible-choice.is-wrong > span,
 .mlbible-choice.is-wrong > i {
-  background: rgba(229, 96, 79, 0.16);
-  color: var(--ml-red);
+  background: var(--bad);
+  color: var(--bad-contrast);
 }
 
 .mlbible-choice.is-correct {
-  border-color: rgba(61, 220, 132, 0.5);
-  background: rgba(61, 220, 132, 0.1);
+  border-color: color-mix(in srgb, var(--good) 50%, transparent);
+  background: color-mix(in srgb, var(--good) 10%, transparent);
 }
 
 .mlbible-choice.is-correct > span,
 .mlbible-choice.is-correct > i {
-  background: rgba(61, 220, 132, 0.16);
-  color: var(--ml-green-ink);
+  background: var(--good);
+  color: var(--good-contrast);
 }
 
 .mlbible-hint-button {
@@ -738,10 +737,10 @@
 .mlbible-hint {
   margin: 0;
   padding: 8px 10px;
-  border-left: 2px solid rgba(61, 220, 132, 0.4);
+  border-left: 2px solid color-mix(in srgb, var(--accent) 40%, transparent);
   border-radius: 0 8px 8px 0;
   background: var(--ml-green-deep);
-  color: var(--ml-mut);
+  color: var(--ml-ink);
   font-size: 11.5px;
   line-height: 1.45;
 }
@@ -763,7 +762,7 @@
   height: 20px;
   place-items: center;
   border-radius: 7px;
-  background: rgba(180, 220, 195, 0.1);
+  background: var(--ml-panel3);
   font-size: 11px;
 }
 
@@ -780,23 +779,23 @@
 }
 
 .mlbible-feedback.is-wrong {
-  border-color: rgba(229, 96, 79, 0.32);
+  border-color: color-mix(in srgb, var(--bad) 32%, transparent);
 }
 
 .mlbible-feedback.is-wrong > span {
-  background: rgba(229, 96, 79, 0.16);
-  color: var(--ml-red);
+  background: var(--bad);
+  color: var(--bad-contrast);
 }
 
 .mlbible-feedback.is-correct,
 .mlbible-feedback.is-mastered {
-  border-color: rgba(61, 220, 132, 0.32);
+  border-color: color-mix(in srgb, var(--good) 32%, transparent);
 }
 
 .mlbible-feedback.is-correct > span,
 .mlbible-feedback.is-mastered > span {
-  background: rgba(61, 220, 132, 0.16);
-  color: var(--ml-green-ink);
+  background: var(--good);
+  color: var(--good-contrast);
 }
 
 /* ------------------------------------------------------------- path foot */
@@ -1089,7 +1088,7 @@
   top: 10px;
   left: 10px;
   padding: 4px 9px;
-  border: 1px solid rgba(140, 230, 180, 0.28);
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
   border-radius: 999px;
   background: var(--ml-panel2);
   color: var(--ml-green-ink);
@@ -1219,8 +1218,8 @@
 }
 
 .mlbible-pillars__contrast.is-not {
-  border: 1px solid rgba(229, 96, 79, 0.25);
-  background: rgba(229, 96, 79, 0.07);
+  border: 1px solid color-mix(in srgb, var(--bad) 25%, transparent);
+  background: color-mix(in srgb, var(--bad) 7%, transparent);
   color: var(--ml-mut);
 }
 
@@ -1229,13 +1228,13 @@
 }
 
 .mlbible-pillars__contrast.is-inference {
-  border: 1px solid rgba(61, 220, 132, 0.28);
-  background: rgba(61, 220, 132, 0.08);
+  border: 1px solid color-mix(in srgb, var(--good) 28%, transparent);
+  background: color-mix(in srgb, var(--good) 8%, transparent);
   color: var(--ml-ink);
 }
 
 .mlbible-pillars__contrast.is-inference span {
-  color: var(--ml-green-ink);
+  color: var(--good-text);
 }
 
 .mlbible-pillars__code-map {
@@ -1439,13 +1438,13 @@
   place-items: center;
   width: 30px;
   height: 30px;
-  border: 1px solid color-mix(in srgb, var(--district-accent, #3ddc84) 45%, transparent);
+  border: 1px solid color-mix(in srgb, var(--district-accent, var(--ml-green)) 45%, transparent);
   border-radius: 9px;
   color: var(--ml-ink);
   font-family: var(--ml-mono);
   font-size: 12px;
   font-weight: 700;
-  background: color-mix(in srgb, var(--district-accent, #3ddc84) 10%, transparent);
+  background: color-mix(in srgb, var(--district-accent, var(--ml-green)) 10%, transparent);
 }
 
 .mlquiz-launch-card__body {
@@ -1507,9 +1506,9 @@
 }
 
 .mlquiz-launch-card.is-mastered .mlquiz-launch-card__badge {
-  border-color: rgba(61, 220, 132, 0.4);
-  color: var(--ml-green-ink);
-  background: var(--ml-green-deep);
+  border-color: var(--good);
+  color: var(--good-contrast);
+  background: var(--good);
 }
 
 @container chapter-list (max-width: 24rem) {
@@ -1532,6 +1531,6 @@
 
 .mlquiz-launch-card__main:focus-visible,
 .mlquiz-launch-card__read:focus-visible {
-  outline: 2px solid var(--ml-green-ink);
+  outline: 2px solid var(--ring);
   outline-offset: 3px;
 }

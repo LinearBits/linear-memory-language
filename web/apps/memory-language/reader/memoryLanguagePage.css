@@ -22,7 +22,7 @@
 .memlang-page a {
   color: var(--ml-green-ink);
   text-decoration: none;
-  border-bottom: 1px solid rgba(140, 230, 180, 0.35);
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
 }
 .memlang-page a:hover {
   border-bottom-color: var(--ml-green);
@@ -34,7 +34,7 @@
 }
 
 .memlang-page :focus-visible {
-  outline: 2px solid var(--ml-green-ink);
+  outline: 2px solid var(--ring);
   outline-offset: 2px;
   border-radius: 6px;
 }
@@ -55,7 +55,7 @@
   font-size: 0.88em;
   padding: 1px 6px;
   border-radius: 5px;
-  background: rgba(79, 200, 196, 0.1);
+  background: var(--accent-bg);
   color: var(--ml-teal);
 }
 .memlang-h4 {
@@ -189,7 +189,7 @@ ol.memlang-list {
   margin-right: 6px;
   padding: 2px 8px;
   border-radius: 999px;
-  background: rgba(240, 178, 62, 0.14);
+  background: var(--warn-bg);
   color: var(--text);
   font: 600 11px/1.4 var(--mono, ui-monospace, Menlo, monospace);
   letter-spacing: 0.06em;
@@ -208,6 +208,6 @@ ol.memlang-list {
   color: var(--text);
 }
 .memlang-admin-switch a:focus-visible {
-  outline: 2px solid var(--ml-green-ink);
+  outline: 2px solid var(--ring);
   outline-offset: 2px;
 }

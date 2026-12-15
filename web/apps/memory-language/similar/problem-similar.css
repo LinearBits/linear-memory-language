@@ -33,7 +33,7 @@
 
 .psim-head__eyebrow {
   margin: 0;
-  color: color-mix(in srgb, var(--ink, #f3f5f4) 62%, transparent);
+  color: var(--text-2);
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.09em;
@@ -58,7 +58,7 @@
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--memory-room-shell-accent);
+  color: var(--accent-text);
   font: inherit;
   font-size: 0.72rem;
   font-weight: 650;
@@ -89,7 +89,7 @@
   border: 0;
   border-radius: 0.5rem;
   background: transparent;
-  color: color-mix(in srgb, var(--ink, #f3f5f4) 70%, transparent);
+  color: var(--text-2);
   font: inherit;
   font-size: 0.8rem;
   font-weight: 600;
@@ -107,10 +107,10 @@
 }
 
 .psim-modes button[aria-selected='true'] {
-  color: var(--memory-room-shell-accent);
+  color: var(--accent-text);
   background: color-mix(
     in srgb,
-    var(--memory-room-shell-accent) 16%,
+    var(--memory-room-shell-accent) 8%,
     var(--memory-room-shell-surface)
   );
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--memory-room-shell-accent) 40%, transparent) inset;
