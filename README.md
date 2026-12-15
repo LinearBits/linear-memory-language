@@ -1,5 +1,9 @@
 # The Memory Language
 
+[**Explore Big O City**](https://linearbits.github.io/linear-memory-language-oss/) · [Mobile screenshot](docs/screenshots/big-o-city-mobile.png) · [Source release and 3D utilities](https://github.com/LinearBits/linear-memory-language-oss/releases/tag/release/2026-12-15-oss)
+
+[![Big O City and the open room library](docs/screenshots/big-o-city.png)](https://linearbits.github.io/linear-memory-language-oss/)
+
 **A visual language for remembering algorithms.** Each coding problem becomes a room: a small, physical scene in which one impossible event shows the decision the code has to make. You read the scene, name what you see, and rebuild the algorithm from it.
 
 > A key cabinet. A magnifying glass. Tags marked 2 and 7 knot together and tap the lens; the other tags stay below.
