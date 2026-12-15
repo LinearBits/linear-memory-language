@@ -1,4 +1,14 @@
-import { Suspense, lazy, useCallback, useMemo, useRef, useState, type RefObject } from 'react';
+import {
+  Suspense,
+  lazy,
+  useCallback,
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  type RefObject,
+} from 'react';
 import { closeOverlay, openOverlay, useOverlayParam } from '@/lib/navigation/overlayRoute';
 import { MEMORY_LANGUAGE_PROMISE } from '@/lib/seo/site';
 import { countLabel } from '@/lib/utils/plural';
@@ -45,6 +55,15 @@ export function MemoryLanguageBiblePage() {
   const quiz = useMemo(() => decoderQuizFrom(quizParam), [quizParam]);
   const codeGuideOpen = quizParam === 'code-guide';
   const quizHeadingRef = useRef<HTMLHeadingElement>(null);
+  const launchedBy = useRef<HTMLButtonElement | null>(null);
+  const quizOpen = Boolean(quiz);
+  useEffect(() => {
+    if (quizOpen || !launchedBy.current) return;
+    const opener = launchedBy.current;
+    launchedBy.current = null;
+    if (!opener.isConnected && document.activeElement === document.body)
+      quizHeadingRef.current?.focus();
+  }, [quizOpen]);
   const progress = useMemoryLanguageQuizProgress();
   const completeSet = useMemo(() => new Set(progress.completed), [progress.completed]);
   const completedCount = completeSet.size;
@@ -62,7 +81,8 @@ export function MemoryLanguageBiblePage() {
   const completion = completionPercent(completedCount, MEMORY_LANGUAGE_QUESTION_COUNT);
   const allComplete = completedCount === MEMORY_LANGUAGE_QUESTION_COUNT;
 
-  const openQuizDialog = useCallback((chapterId?: string) => {
+  const openQuizDialog = useCallback((chapterId?: string, opener?: HTMLButtonElement) => {
+    launchedBy.current = opener ?? null;
     openOverlay('quiz', chapterId ? `decoder:${chapterId}` : 'decoder');
   }, []);
   const closeQuizDialog = useCallback(() => closeOverlay('quiz'), []);
@@ -388,7 +408,7 @@ function QuizLauncher({
   chapters: { chapter: MemoryLanguageChapterSummary; index: number; done: number }[];
   headingRef: RefObject<HTMLHeadingElement | null>;
   allComplete: boolean;
-  onOpenChapter: (chapterId?: string) => void;
+  onOpenChapter: (chapterId: string, opener: HTMLButtonElement) => void;
 }) {
   const [search, setSearch] = useState('');
   const searchInput = useRef<HTMLInputElement>(null);
@@ -500,8 +520,9 @@ function QuizChapterCard({
   chapter: MemoryLanguageChapterSummary;
   index: number;
   done: number;
-  onOpen: (chapterId: string) => void;
+  onOpen: (chapterId: string, opener: HTMLButtonElement) => void;
 }) {
+  const detailId = useId();
   const total = chapter.questionIds.length;
   const mastered = done === total;
   return (
@@ -509,17 +530,26 @@ function QuizChapterCard({
       className={`mlquiz-launch-card${mastered ? ' is-mastered' : ''}`}
       style={{ ['--district-accent' as string]: chapter.accent }}
     >
-      <button type="button" className="mlquiz-launch-card__main" onClick={() => onOpen(chapter.id)}>
+      <button
+        type="button"
+        className="mlquiz-launch-card__main"
+        aria-haspopup="dialog"
+        aria-label={`Practice ${chapter.title}`}
+        aria-describedby={`${detailId}-summary ${detailId}-score`}
+        onClick={(event) => onOpen(chapter.id, event.currentTarget)}
+      >
         <span className="mlquiz-launch-card__badge" aria-hidden>
           {mastered ? '✓' : index + 1}
         </span>
         <span className="mlquiz-launch-card__body">
           <span className="mlquiz-launch-card__eyebrow">{chapter.eyebrow}</span>
           <strong>{chapter.title}</strong>
-          <span className="mlquiz-launch-card__summary">{chapter.summary}</span>
+          <span id={`${detailId}-summary`} className="mlquiz-launch-card__summary">
+            {chapter.summary}
+          </span>
         </span>
         <span className="mlquiz-launch-card__score">
-          <small>
+          <small id={`${detailId}-score`}>
             {done}/{total}
           </small>
           <span className="mlquiz-launch-card__meter" aria-hidden>
@@ -527,7 +557,11 @@ function QuizChapterCard({
           </span>
         </span>
       </button>
-      <a className="mlquiz-launch-card__read" href={memoryLanguageChapterPath(chapter.id)}>
+      <a
+        className="mlquiz-launch-card__read"
+        aria-label={`Read chapter ${chapter.title}`}
+        href={memoryLanguageChapterPath(chapter.id)}
+      >
         Read chapter <span aria-hidden>↗</span>
       </a>
     </article>

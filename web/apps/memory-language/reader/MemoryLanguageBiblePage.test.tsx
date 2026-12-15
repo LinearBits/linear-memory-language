@@ -232,6 +232,14 @@ describe('MemoryLanguageBiblePage', () => {
     expect(cards).toHaveLength(MEMORY_LANGUAGE_QUIZ_CHAPTERS.length);
     for (const chapter of MEMORY_LANGUAGE_QUIZ_CHAPTERS) {
       expect(within(launcher).getByText(chapter.title)).toBeTruthy();
+      expect(
+        within(launcher).getByRole('link', { name: `Read chapter ${chapter.title}` }),
+      ).toBeTruthy();
+      expect(
+        within(launcher)
+          .getByRole('button', { name: `Practice ${chapter.title}` })
+          .getAttribute('aria-haspopup'),
+      ).toBe('dialog');
     }
     expect(path.querySelectorAll('button:disabled')).toHaveLength(0);
 
@@ -266,6 +274,32 @@ describe('MemoryLanguageBiblePage', () => {
     expect(document.activeElement?.id).toBe('mlquiz-chapter-search');
     expect(path.querySelectorAll('.mlquiz-launch-card')).toHaveLength(
       MEMORY_LANGUAGE_QUIZ_CHAPTERS.length,
+    );
+  });
+
+  it('returns focus to the route when progress removes the launching card from the active filter', async () => {
+    renderPage();
+    const path = screen.getByTestId('memory-language-quiz');
+    fireEvent.click(within(path).getByRole('button', { name: /^To try/ }));
+    const opener = within(path).getByRole('button', {
+      name: `Practice ${MEMORY_LANGUAGE_QUIZ_CHAPTERS[0]!.title}`,
+    });
+    opener.focus();
+    fireEvent.click(opener);
+    const dialog = await findQuizDialog();
+    const correct = firstQuestion.choices.find(
+      (option) => option.id === firstQuestion.correctChoice,
+    )!;
+    const question = within(
+      dialog.getByRole('heading', { name: firstQuestion.prompt }).closest('article')!,
+    );
+    fireEvent.click(
+      question.getByRole('button', { name: new RegExp(escapeRegExp(correct.label)) }),
+    );
+    await waitFor(() => expect(opener.isConnected).toBe(false));
+    fireEvent.click(dialog.getByRole('button', { name: 'Close the quiz' }));
+    await waitFor(() =>
+      expect(document.activeElement).toBe(within(path).getByRole('heading', { level: 2 })),
     );
   });
 

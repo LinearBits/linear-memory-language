@@ -1404,14 +1404,24 @@
 }
 
 .mlquiz-launch-card__read {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
   align-self: flex-start;
   margin: auto 14px 8px 60px;
   padding: 6px 0;
   color: var(--ml-green-ink);
   font-family: var(--ml-mono);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   text-decoration: none;
+}
+
+@media (pointer: coarse) {
+  .mlquiz-launch-card__read {
+    min-height: 44px;
+  }
 }
 
 .mlquiz-launch-card__read:hover,
@@ -1502,7 +1512,7 @@
   background: var(--ml-green-deep);
 }
 
-@container memory-reader (max-width: 24rem) {
+@container chapter-list (max-width: 24rem) {
   .mlquiz-launch-card__main {
     grid-template-columns: 30px minmax(0, 1fr);
     gap: 8px;
