@@ -1,40 +1,23 @@
 ---
 name: Bug report
-about: Create a report to help us improve
-title: ''
-labels: ''
-assignees: ''
-
+about: Report a reproducible problem with a small example.
+labels: "bug, needs triage"
 ---
 
-**Describe the bug**
-A clear and concise description of what the bug is.
+Use [private reporting](https://github.com/LinearBits/linear-memory-language-oss/security/advisories/new) for security issues. Remove secrets, private URLs and personal data before posting.
 
-For a security vulnerability, use **Security → Advisories → Report a vulnerability** in this repository.
+### Which room, district or passage are you exploring?
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Go to '...'
-2. Click on '....'
-3. Scroll down to '....'
-4. See error
+<!-- Room ID, district or page, the action taken and the visual cue you expected. -->
 
-**Expected behavior**
-A clear and concise description of what you expected to happen.
+### Steps to reproduce
 
-**Screenshots**
-If applicable, add screenshots to help explain your problem.
+<!-- Include the version or commit and the shortest sequence someone else can follow. -->
 
-**Desktop (please complete the following information):**
- - OS: [e.g. iOS]
- - Browser [e.g. chrome, safari]
- - Version [e.g. 22]
+### Expected result
 
-**Smartphone (please complete the following information):**
- - Device: [e.g. iPhone6]
- - OS: [e.g. iOS8.1]
- - Browser [e.g. stock browser, safari]
- - Version [e.g. 22]
+<!-- What should happen and why? -->
 
-**Additional context**
-Add any other context about the problem here.
+### Actual result
+
+<!-- What happened instead? Include only sanitized output or screenshots. -->
