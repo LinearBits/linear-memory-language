@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { countLabel } from '@/lib/utils/plural';
 import { apiUrl } from '@linearbits/shared/api/request';
 
@@ -191,6 +191,7 @@ export function MemoryLanguageAssetExplorer({ catalog }: { catalog: PhotoCatalog
   const [view, setView] = useState<'assets' | 'methods' | 'approaches' | 'types'>('assets');
   const [kind, setKind] = useState<string>('working-shape');
   const [search, setSearch] = useState('');
+  const searchField = useRef<HTMLInputElement>(null);
   const [onlyChoices, setOnlyChoices] = useState(false);
   const [limit, setLimit] = useState(24);
   const query = search.trim().toLowerCase();
@@ -217,8 +218,53 @@ export function MemoryLanguageAssetExplorer({ catalog }: { catalog: PhotoCatalog
     [catalog.assets, kind, onlyChoices, query],
   );
   const [selectedAssetId, setSelectedAssetId] = useState('');
+  const exact = query ? filteredAssets.find((asset) => asset.id.toLowerCase() === query) : null;
+  const visibleAssets = exact
+    ? [exact, ...filteredAssets.filter((asset) => asset !== exact)].slice(0, limit)
+    : filteredAssets.slice(0, limit);
   const selectedAsset =
-    filteredAssets.find((asset) => asset.id === selectedAssetId) ?? filteredAssets[0];
+    visibleAssets.find((asset) => asset.id === selectedAssetId) ?? visibleAssets[0];
+
+  const moveSelection = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    let next: number;
+    switch (event.key) {
+      case 'Home':
+        next = 0;
+        break;
+      case 'End':
+        next = visibleAssets.length - 1;
+        break;
+      case 'ArrowUp':
+      case 'ArrowLeft':
+        next = index - 1;
+        break;
+      case 'ArrowDown':
+      case 'ArrowRight':
+        next = index + 1;
+        break;
+      default:
+        return;
+    }
+    event.preventDefault();
+    const asset = visibleAssets[next];
+    if (!asset) return;
+    setSelectedAssetId(asset.id);
+    event.currentTarget.parentElement
+      ?.querySelectorAll<HTMLButtonElement>('.mlreview-asset-list-item')
+      [next]?.focus();
+  };
+
+  const resetFilters = () => {
+    searchField.current?.focus();
+    setSearch('');
+    if (view === 'assets') {
+      setKind('all');
+      setOnlyChoices(false);
+      setSelectedAssetId('');
+    }
+    setLimit(24);
+  };
   const filteredMethods = useMemo(
     () =>
       catalog.methods.filter((method) =>
@@ -324,6 +370,7 @@ export function MemoryLanguageAssetExplorer({ catalog }: { catalog: PhotoCatalog
         <label>
           <span>Search {view}</span>
           <input
+            ref={searchField}
             type="search"
             value={search}
             onChange={(event) => {
@@ -365,61 +412,71 @@ export function MemoryLanguageAssetExplorer({ catalog }: { catalog: PhotoCatalog
             </label>
           </>
         ) : null}
+        {search || (view === 'assets' && (kind !== 'all' || onlyChoices)) ? (
+          <button type="button" className="mlreview-reset" onClick={resetFilters}>
+            Reset filters
+          </button>
+        ) : null}
       </div>
 
       {view === 'assets' ? (
         <>
-          <p className="mlreview-result-count">{filteredAssets.length} assets</p>
-          <div className="mlreview-asset-browser">
-            <div className="mlreview-asset-list" role="group" aria-label="Browse assets">
-              {filteredAssets.slice(0, limit).map((asset) => {
-                const thumbnail =
-                  asset.photos.find((photo) => photo.status !== 'context') ?? asset.photos[0];
-                return (
-                  <button
-                    key={asset.id}
-                    type="button"
-                    className="mlreview-asset-list-item"
-                    aria-pressed={selectedAsset?.id === asset.id}
-                    onClick={() => setSelectedAssetId(asset.id)}
-                  >
-                    {thumbnail ? (
-                      <img src={photoUrl(thumbnail)} alt="" loading="lazy" decoding="async" />
-                    ) : (
-                      <span className="mlreview-asset-list-placeholder" aria-hidden>
-                        ◌
+          <p role="status" className="mlreview-result-count">
+            {countLabel(filteredAssets.length, 'asset')}
+          </p>
+          {selectedAsset ? (
+            <div className="mlreview-asset-browser">
+              <div className="mlreview-asset-list" role="group" aria-label="Browse assets">
+                {visibleAssets.map((asset, index) => {
+                  const thumbnail =
+                    asset.photos.find((photo) => photo.status !== 'context') ?? asset.photos[0];
+                  return (
+                    <button
+                      key={asset.id}
+                      type="button"
+                      className="mlreview-asset-list-item"
+                      aria-pressed={selectedAsset.id === asset.id}
+                      aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight Home End"
+                      tabIndex={selectedAsset.id === asset.id ? 0 : -1}
+                      onKeyDown={(event) => moveSelection(event, index)}
+                      onClick={() => setSelectedAssetId(asset.id)}
+                    >
+                      {thumbnail ? (
+                        <img src={photoUrl(thumbnail)} alt="" loading="lazy" decoding="async" />
+                      ) : (
+                        <span className="mlreview-asset-list-placeholder" aria-hidden>
+                          ◌
+                        </span>
+                      )}
+                      <span>
+                        <strong>{asset.title}</strong>
+                        <small>
+                          {asset.category} · {countLabel(asset.photos.length, 'photo')}
+                        </small>
                       </span>
-                    )}
-                    <span>
-                      <strong>{asset.title}</strong>
-                      <small>
-                        {asset.category} · {asset.photos.length} photos
-                      </small>
-                    </span>
+                    </button>
+                  );
+                })}
+                {limit < filteredAssets.length ? (
+                  <button
+                    className="mlreview-more"
+                    type="button"
+                    onClick={() => setLimit(limit + 24)}
+                  >
+                    Show more assets
                   </button>
-                );
-              })}
-              {limit < filteredAssets.length ? (
-                <button
-                  className="mlreview-more"
-                  type="button"
-                  onClick={() => setLimit(limit + 24)}
-                >
-                  Show more assets
-                </button>
-              ) : null}
-            </div>
-            {selectedAsset ? (
+                ) : null}
+              </div>
               <AssetCard key={selectedAsset.id} asset={selectedAsset} />
-            ) : (
-              <p className="mlreview-no-results">No assets match these filters.</p>
-            )}
-          </div>
+            </div>
+          ) : (
+            <p className="mlreview-no-results">No assets match these filters.</p>
+          )}
         </>
       ) : null}
       {view === 'methods' ? (
         <>
-          <p className="mlreview-result-count">
+          <p className="mlreview-result-count" role="status">
             {filteredMethods.length} source-linked method mappings for review
           </p>
           <div className="mlreview-map-list">
@@ -483,7 +540,7 @@ export function MemoryLanguageAssetExplorer({ catalog }: { catalog: PhotoCatalog
       ) : null}
       {view === 'approaches' ? (
         <>
-          <p className="mlreview-result-count">
+          <p className="mlreview-result-count" role="status">
             {filteredApproaches.length} distinct authored approach ID and label pairs
           </p>
           <div className="mlreview-compact-list">
@@ -508,7 +565,7 @@ export function MemoryLanguageAssetExplorer({ catalog }: { catalog: PhotoCatalog
       ) : null}
       {view === 'types' ? (
         <>
-          <p className="mlreview-result-count">
+          <p className="mlreview-result-count" role="status">
             {filteredTypes.length} distinct declared type expressions
           </p>
           <div className="mlreview-compact-list">

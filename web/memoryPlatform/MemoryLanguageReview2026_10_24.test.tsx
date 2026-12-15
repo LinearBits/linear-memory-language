@@ -157,7 +157,23 @@ it('loads the gallery and source through credentialed admin requests', async () 
   expect(
     document.querySelector('img[src*="/api/admin/memory-language/review-2026-10-24/assets/"]'),
   ).toBeTruthy();
-  fireEvent.click(screen.getByRole('button', { name: /Hash map.*1 photos/ }));
+  const first = screen.getByRole('button', { name: /Scalar numeric state.*photos/ });
+  const hashMap = screen.getByRole('button', { name: /Hash map.*1 photo/ });
+  fireEvent.keyDown(first, { key: 'ArrowDown' });
+  expect(document.activeElement).toBe(hashMap);
+  expect(hashMap.tabIndex).toBe(0);
+  expect(first.tabIndex).toBe(-1);
+  expect(screen.getByRole('heading', { name: 'Hash map' })).toBeTruthy();
+  fireEvent.keyDown(hashMap, { key: 'Home' });
+  expect(document.activeElement).toBe(first);
+  const search = screen.getByRole('searchbox', { name: 'Search assets' });
+  fireEvent.change(search, { target: { value: 'no-such-photo' } });
+  expect(screen.getByText('No assets match these filters.')).toBeTruthy();
+  expect(screen.queryByRole('group', { name: 'Browse assets' })).toBeNull();
+  fireEvent.click(screen.getByRole('button', { name: 'Reset filters' }));
+  expect((search as HTMLInputElement).value).toBe('');
+  expect(document.activeElement).toBe(search);
+  fireEvent.click(screen.getByRole('button', { name: /Hash map.*1 photo/ }));
   expect(screen.getByRole('heading', { name: 'Hash map' })).toBeTruthy();
   expect(screen.queryByRole('heading', { name: 'Scalar numeric state' })).toBeNull();
   fireEvent.click(screen.getByRole('button', { name: 'Method mapping' }));
