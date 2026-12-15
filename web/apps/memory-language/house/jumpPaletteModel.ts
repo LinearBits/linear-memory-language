@@ -14,12 +14,11 @@
  * which would drag the client search index (and the catalog it builds over)
  * onto this page's graph for two functions.
  */
-import { useSyncExternalStore } from 'react';
+import { createHouseStore } from './houseStore';
 import { usePersonalizationAccess } from '@/hooks/usePersonalizationAccess';
 import type { WalkScope } from '@/lib/navigation/memoryRoomsRoute';
 import { compactSearchText, parseSearchTerms, scoreDocument } from '@/lib/search/score';
 import type { SearchDocument } from '@/lib/search/types';
-import { onAccountStateCleared } from '@/lib/session/accountStateCleared';
 import { STORAGE_KEYS } from '@/store/storageKeys';
 import { canonicalItemId } from '@/lib/content/itemAliases';
 import type { JumpPaletteAction } from './hud/paletteActions';
@@ -28,11 +27,7 @@ import type {
   MemoryRoomWalk,
 } from '@/surfaces/learning/learn/memory-rooms/useMemoryRoomWalk';
 import { doorInScope, walkScopeLabel } from './walkScope';
-// Storage goes through `@/store/persistence/storage`, not bare `localStorage`:
-// a blocked or full write was swallowed here, so the learner's work silently
-// failed to persist with nothing to say so. These helpers record the failure
-// for `StorageWriteFailureNotice`. Keys and JSON format are unchanged.
-import { readStorageText, removeStorageValue, writeStorageText } from '@/store/persistence/storage';
+import * as storage from '@/store/persistence/storage';
 
 /**
  * The house's own words for its places: a course is a wing, a topic is a floor.
@@ -327,71 +322,25 @@ const MAX_RECENTS = 6;
 
 const EMPTY_RECENTS: readonly string[] = [];
 
-type Listener = () => void;
-const listeners = new Set<Listener>();
-
-function emit() {
-  for (const listener of listeners) listener();
+function parseRecents(parsed: unknown): readonly string[] {
+  if (!Array.isArray(parsed)) return EMPTY_RECENTS;
+  const clean = [
+    ...new Set(
+      parsed
+        .filter((id): id is string => typeof id === 'string' && id.length > 0)
+        .map(canonicalItemId),
+    ),
+  ];
+  return clean.length ? clean.slice(0, MAX_RECENTS) : EMPTY_RECENTS;
 }
 
-function subscribe(listener: Listener) {
-  listeners.add(listener);
-  const onStorage = (event: StorageEvent) => {
-    if (event.key === MEMORY_ROOMS_JUMP_RECENTS_KEY || event.key === null) listener();
-  };
-  window.addEventListener('storage', onStorage);
-  return () => {
-    listeners.delete(listener);
-    window.removeEventListener('storage', onStorage);
-  };
-}
-
-function readRecents(): readonly string[] {
-  try {
-    const raw = readStorageText(MEMORY_ROOMS_JUMP_RECENTS_KEY);
-    if (!raw) return EMPTY_RECENTS;
-    const parsed: unknown = JSON.parse(raw);
-    if (!Array.isArray(parsed)) return EMPTY_RECENTS;
-    const clean = [
-      ...new Set(
-        parsed
-          .filter((id): id is string => typeof id === 'string' && id.length > 0)
-          .map(canonicalItemId),
-      ),
-    ];
-    return clean.length ? clean.slice(0, MAX_RECENTS) : EMPTY_RECENTS;
-  } catch {
-    return EMPTY_RECENTS;
-  }
-}
-
-let cacheRaw: string | null = null;
-let cacheParsed: readonly string[] = EMPTY_RECENTS;
-let temporaryRecents: readonly string[] = EMPTY_RECENTS;
-
-onAccountStateCleared(() => {
-  temporaryRecents = EMPTY_RECENTS;
-  emit();
-});
-
-/** getSnapshot must hold its reference until the store really changes. */
-function recentsCache(): readonly string[] {
-  let raw: string | null = null;
-  try {
-    raw = readStorageText(MEMORY_ROOMS_JUMP_RECENTS_KEY);
-  } catch {
-    raw = null;
-  }
-  if (raw !== cacheRaw) {
-    cacheRaw = raw;
-    cacheParsed = readRecents();
-  }
-  return cacheParsed;
-}
-
-export function jumpRecents(savePersonalization = true): readonly string[] {
-  return savePersonalization ? readRecents() : temporaryRecents;
-}
+const recents = createHouseStore(
+  MEMORY_ROOMS_JUMP_RECENTS_KEY,
+  EMPTY_RECENTS,
+  parseRecents,
+  storage,
+);
+export const jumpRecents = recents.read;
 
 /** Most recent first, no duplicates — jumping back to a door promotes it. */
 export function rememberJump(itemId: string, savePersonalization = true): void {
@@ -400,38 +349,11 @@ export function rememberJump(itemId: string, savePersonalization = true): void {
     itemId,
     ...jumpRecents(savePersonalization).filter((held) => held !== itemId),
   ].slice(0, MAX_RECENTS);
-  if (savePersonalization) {
-    try {
-      writeStorageText(MEMORY_ROOMS_JUMP_RECENTS_KEY, JSON.stringify(next));
-    } catch {
-      // Private mode or a full store: the jump simply is not remembered.
-    }
-  } else {
-    temporaryRecents = next;
-  }
-  emit();
+  recents.write(next, savePersonalization);
 }
 
 export function useJumpRecents(): readonly string[] {
-  const { canMark } = usePersonalizationAccess();
-  const saved = useSyncExternalStore(subscribe, recentsCache, () => EMPTY_RECENTS);
-  const temporary = useSyncExternalStore(
-    subscribe,
-    () => temporaryRecents,
-    () => EMPTY_RECENTS,
-  );
-  return canMark ? saved : temporary;
+  return recents.useSnapshot(usePersonalizationAccess().canMark);
 }
 
-/** Test hygiene: clear the list and notify subscribers. */
-export function resetJumpRecentsForTests(): void {
-  try {
-    removeStorageValue(MEMORY_ROOMS_JUMP_RECENTS_KEY);
-  } catch {
-    // Nothing to clear.
-  }
-  cacheRaw = null;
-  cacheParsed = EMPTY_RECENTS;
-  temporaryRecents = EMPTY_RECENTS;
-  emit();
-}
+export const resetJumpRecentsForTests = recents.resetForTests;

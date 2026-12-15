@@ -102,7 +102,10 @@ describe('big-o-city bookmark sync', () => {
     cloud.arrive(
       {
         bookmarks: ['two-sum', 'lru-cache'],
-        bookmarkTimes: { 'two-sum': NOON + 120_000, 'lru-cache': NOON + 120_000 },
+        bookmarkTimes: {
+          'two-sum': NOON + 120_000,
+          'lru-cache': NOON + 120_000,
+        },
       },
       ACCOUNT,
     );
@@ -134,4 +137,28 @@ describe('big-o-city bookmark sync', () => {
     stopBookmarks();
     stopRoom();
   });
+});
+
+it('merges visits only once per account and reports successful writes only', () => {
+  const changed = vi.fn();
+  const stop = subscribeBigOCityCloudHydration(changed);
+  const key = 'lb.erp.big-o-city.visited@';
+  const writes = vi.spyOn(window.localStorage, 'setItem');
+  try {
+    cloud.arrive({ visited: ['a', 'a', '', 42] }, ACCOUNT);
+    cloud.arrive({ visited: ['a'] }, ACCOUNT);
+    cloud.arrive({ visited: ['b'] }, 'other');
+    expect(localStorage.getItem(key + ACCOUNT)).toBe('["a"]');
+    expect(localStorage.getItem(key + 'other')).toBe('["b"]');
+    expect(writes).toHaveBeenCalledTimes(2);
+    writes.mockImplementationOnce(() => {
+      throw new Error('quota exceeded');
+    });
+    cloud.arrive({ visited: ['c'] }, ACCOUNT);
+    expect(changed).toHaveBeenCalledTimes(2);
+    expect(localStorage.getItem(key + ACCOUNT)).toBe('["a"]');
+  } finally {
+    writes.mockRestore();
+    stop();
+  }
 });

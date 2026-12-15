@@ -1,4 +1,4 @@
-import { Component, useEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BIG_O_CITY as city } from '@linearbits/rooms-3d/big-o-city/world';
 import { BIG_O_CITY_KIT_ROOMS } from '@linearbits/rooms-3d/kitRooms';
@@ -9,6 +9,7 @@ import {
   type RoomSceneRooms,
 } from '@linearbits/rooms-3d/RoomScene';
 import { matchesRoom, updateGalleryUrl, type GalleryRoom } from './gallery';
+import { RoomSceneHost } from './RoomSceneHost';
 import './style.css';
 
 type RoomSpec = {
@@ -59,33 +60,6 @@ function imageUrl(key: string): string {
   return `${cdnOrigin}/catalog/${key}`;
 }
 
-function supportsWebGL(): boolean {
-  try {
-    const canvas = document.createElement('canvas');
-    const context = canvas.getContext('webgl2') || canvas.getContext('webgl');
-    context?.getExtension('WEBGL_lose_context')?.loseContext();
-    return Boolean(context);
-  } catch {
-    return false;
-  }
-}
-
-class SceneBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
-  state = { failed: false };
-  static getDerivedStateFromError() {
-    return { failed: true };
-  }
-  render() {
-    return this.state.failed ? (
-      <div className="scene-fallback" role="alert">
-        This device could not draw the 3D room. {DISTRICT_FALLBACK}
-      </div>
-    ) : (
-      this.props.children
-    );
-  }
-}
-
 function App() {
   const query = new URLSearchParams(window.location.search);
   const embedded = query.get('embed') === '1';
@@ -101,7 +75,6 @@ function App() {
   const searchField = useRef<HTMLInputElement>(null);
   const [search, setSearch] = useState(query.get('q') ?? '');
   const [course, setCourse] = useState(query.get('course') ?? '');
-  const [webgl] = useState(supportsWebGL);
   const room = roomFor(city, chamber);
 
   useEffect(() => {
@@ -285,22 +258,28 @@ function App() {
             <p>{city.description}</p>
           </div>
           <div className="city-stage">
-            {webgl ? (
-              <SceneBoundary key={room.id}>
-                <RoomScene
-                  room={room}
-                  palace={city}
-                  rooms={CITY_ROOMS}
-                  active
-                  classNames={SCENE_CLASSES}
-                  rendererFallback={DISTRICT_FALLBACK}
-                />
-              </SceneBoundary>
-            ) : (
-              <div className="scene-fallback" role="status">
-                {embedded ? '3D is unavailable on this device.' : '3D is unavailable on this device. The district guide is still available below.'}
-              </div>
-            )}
+            <RoomSceneHost
+              roomId={room.id}
+              failure={
+                <div className="scene-fallback" role="alert">
+                  This device could not draw the 3D room. {!embedded && DISTRICT_FALLBACK}
+                </div>
+              }
+              unavailable={
+                <div className="scene-fallback" role="status">
+                  {embedded ? '3D is unavailable on this device.' : '3D is unavailable on this device. The district guide is still available below.'}
+                </div>
+              }
+            >
+              <RoomScene
+                room={room}
+                palace={city}
+                rooms={CITY_ROOMS}
+                active
+                classNames={SCENE_CLASSES}
+                rendererFallback={embedded ? 'The 3D view is unavailable.' : DISTRICT_FALLBACK}
+              />
+            </RoomSceneHost>
           </div>
           <div className="district-detail">
             <p className="eyebrow">District {room.order} of {city.rooms.length}</p>

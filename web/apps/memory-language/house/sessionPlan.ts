@@ -16,15 +16,10 @@
  *
  * Browser-local and versioned, so a future synced store can migrate it.
  */
-import { useSyncExternalStore } from 'react';
+import { createHouseStore } from './houseStore';
 import { usePersonalizationAccess } from '@/hooks/usePersonalizationAccess';
 import { STORAGE_KEYS } from '@/store/storageKeys';
-// Storage goes through `@/store/persistence/storage`, not bare `localStorage`:
-// a blocked or full write was swallowed here, so the learner's work silently
-// failed to persist with nothing to say so. These helpers record the failure
-// for `StorageWriteFailureNotice`. Keys and JSON format are unchanged.
-import { readStorageText, removeStorageValue, writeStorageText } from '@/store/persistence/storage';
-import { onAccountStateCleared } from '@/lib/session/accountStateCleared';
+import * as storage from '@/store/persistence/storage';
 
 export const MEMORY_ROOM_SESSION_PLAN_KEY = STORAGE_KEYS.MEMORY_ROOM_SESSION_PLAN;
 
@@ -42,31 +37,6 @@ export type SessionPlan = Readonly<{
  * for a store that a hand-edited value could otherwise grow without bound.
  */
 const MAX_PLAN_ROOMS = 50;
-
-type Listener = () => void;
-const listeners = new Set<Listener>();
-let temporaryPlan: SessionPlan | null = null;
-
-function emit() {
-  for (const listener of listeners) listener();
-}
-
-onAccountStateCleared(() => {
-  temporaryPlan = null;
-  emit();
-});
-
-function subscribe(listener: Listener) {
-  listeners.add(listener);
-  const onStorage = (event: StorageEvent) => {
-    if (event.key === MEMORY_ROOM_SESSION_PLAN_KEY || event.key === null) listener();
-  };
-  window.addEventListener('storage', onStorage);
-  return () => {
-    listeners.delete(listener);
-    window.removeEventListener('storage', onStorage);
-  };
-}
 
 function isId(value: unknown): value is string {
   return typeof value === 'string' && value.length > 0;
@@ -99,38 +69,14 @@ function normalize(value: unknown): SessionPlan | null {
   return { startedAt: plan.startedAt, itemIds, done };
 }
 
-export function readSessionPlan(savePersonalization = true): SessionPlan | null {
-  if (!savePersonalization) return temporaryPlan;
-  let raw: string | null = null;
-  try {
-    raw = readStorageText(MEMORY_ROOM_SESSION_PLAN_KEY);
-  } catch {
-    return null;
-  }
-  if (!raw) return null;
-  try {
-    return normalize(JSON.parse(raw));
-  } catch {
-    return null;
-  }
-}
-
-function writePlan(plan: SessionPlan | null, savePersonalization: boolean): void {
-  if (!savePersonalization) {
-    temporaryPlan = plan;
-    emit();
-    return;
-  }
-  try {
-    if (plan) writeStorageText(MEMORY_ROOM_SESSION_PLAN_KEY, JSON.stringify(plan));
-    else removeStorageValue(MEMORY_ROOM_SESSION_PLAN_KEY);
-  } catch {
-    // Private mode or a full quota: tonight's walk still runs, it just does not
-    // survive a reload. Losing the plan is not worth breaking the panel over.
-  }
-  cacheValid = false;
-  emit();
-}
+const plans = createHouseStore<SessionPlan | null>(
+  MEMORY_ROOM_SESSION_PLAN_KEY,
+  null,
+  normalize,
+  storage,
+);
+export const readSessionPlan = plans.read;
+const writePlan = plans.write;
 
 /** Starting a plan with no rooms clears the old one rather than pretending. */
 export function startSessionPlan(itemIds: readonly string[], savePersonalization = true): void {
@@ -159,54 +105,8 @@ export function clearSessionPlan(savePersonalization = true): void {
   writePlan(null, savePersonalization);
 }
 
-/**
- * Identity-stable snapshots: getSnapshot must return the same reference until
- * the store actually changes, or React re-renders forever.
- *
- * The freshness flag is not ceremony. Unlike the per-room logs, this key is
- * genuinely ABSENT half the time — clearing a plan removes it — so "raw is
- * null" cannot double as "cache never filled", and a cleared plan would keep
- * handing out the plan it just cleared.
- */
-let cacheValid = false;
-let cacheRaw: string | null = null;
-let cacheParsed: SessionPlan | null = null;
-function planCache(): SessionPlan | null {
-  let raw: string | null = null;
-  try {
-    raw = readStorageText(MEMORY_ROOM_SESSION_PLAN_KEY);
-  } catch {
-    raw = null;
-  }
-  if (!cacheValid || raw !== cacheRaw) {
-    cacheValid = true;
-    cacheRaw = raw;
-    cacheParsed = readSessionPlan();
-  }
-  return cacheParsed;
-}
-
 export function useSessionPlan(): SessionPlan | null {
-  const { canSave } = usePersonalizationAccess();
-  const saved = useSyncExternalStore(subscribe, planCache, () => null);
-  const temporary = useSyncExternalStore(
-    subscribe,
-    () => temporaryPlan,
-    () => null,
-  );
-  return canSave ? saved : temporary;
+  return plans.useSnapshot(usePersonalizationAccess().canSave);
 }
 
-/** Test hygiene: drop the plan and notify subscribers. */
-export function resetMemoryRoomSessionPlanForTests(): void {
-  try {
-    removeStorageValue(MEMORY_ROOM_SESSION_PLAN_KEY);
-  } catch {
-    // Nothing to clear.
-  }
-  cacheValid = false;
-  cacheRaw = null;
-  cacheParsed = null;
-  temporaryPlan = null;
-  emit();
-}
+export const resetMemoryRoomSessionPlanForTests = plans.resetForTests;
