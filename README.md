@@ -1,20 +1,76 @@
-<img align="right" src=".github/icon.svg" width="84" height="84" alt="An arched doorway opening onto a floating staircase">
+# ![The Memory Language](docs/showcase/cover.svg)
 
-# The Memory Language
+**What can two detectives teach you about two pointers?** Enter the first district of Big O City, inspect the object in the room and explain which pointer should move next.
 
-[Discussions](https://github.com/LinearBits/linear-memory-language/discussions) · [Contributing](CONTRIBUTING.md) · [Support](SUPPORT.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md)
+[**Walk through Big O City**](https://city.linearbits.com/) · [Features](#features) · [First contribution](#first-contribution) · [Build the city](#build-big-o-city)
 
-[**Explore Big O City**](https://city.linearbits.com/) · [Mobile screenshot](docs/screenshots/big-o-city-mobile.png) · [Room library](docs/screenshots/room-library.png) · [Source release and 3D utilities](https://github.com/LinearBits/linear-memory-language/releases/tag/release/2026-12-15-oss)
+<a href="https://city.linearbits.com/">
+  <picture>
+    <source media="(max-width: 600px)" srcset="docs/showcase/narrow.png">
+    <img src="docs/showcase/city.png" alt="A cutaway of the Two Pointers district in Big O City beside the recall question and complexity notes" width="100%">
+  </picture>
+</a>
 
-[![Big O City and the open room library](docs/screenshots/big-o-city.png)](https://city.linearbits.com/)
+## Features
 
-**A visual language for remembering algorithms.** Each coding problem becomes a room: a small, physical scene in which one impossible event shows the decision the code has to make. You read the scene, name what you see, and rebuild the algorithm from it.
+- <img src="docs/showcase/map.svg" width="22" height="22" alt=""> **Walk the city.** Follow a route through 16 districts, from Two Pointers to the Big-O Clock Tower and the Core.
+- <img src="docs/showcase/book.svg" width="22" height="22" alt=""> **Read the scenes.** Work through the [field guide](docs/memory-language-book.md) and try the picture quizzes in [Learn](https://linearbits.com/learn/memory-language).
+- <img src="docs/showcase/box.svg" width="22" height="22" alt=""> **Explore the library.** Browse [room art](https://city.linearbits.com/?view=gallery) and match the visual clue to the algorithm.
+- <img src="docs/showcase/pen.svg" width="22" height="22" alt=""> **Design a room.** Use the [authoring grammar](docs/memory-room-grammar-v3-human-inference.md) to connect a physical event to a rule in code.
 
-> A key cabinet. A magnifying glass. Tags marked 2 and 7 knot together and tap the lens; the other tags stay below.
->
-> That is Two Sum: look up the complement before you store the value.
+<a href="docs/showcase/workflow.svg">
+  <picture>
+    <source media="(max-width: 600px)" srcset="docs/showcase/steps.svg">
+    <img src="docs/showcase/workflow.svg" alt="See the scene → Name the rule → Recover the code" width="100%">
+  </picture>
+</a>
 
-The Memory Language started inside LinearBits Learn. This repository gives it a home of its own: the grammar, the book that teaches it, every room written in it, the workstation that turns those rooms into art, and Big O City, the explorable city where the rooms live.
+<details>
+<summary><strong>Recall, examples and teaching materials</strong></summary>
+
+- Inspect a district’s memory object. Read the recall question, check when to use the pattern and compare time and space costs.
+- Use the [technical cast](docs/TECHNICAL_CAST.md) and familiar settings to recognize a pattern across problems.
+- For Two Sum, imagine tags marked 2 and 7 meeting under the magnifying glass. The programming decision is to look for the complement before storing the current value.
+
+</details>
+
+<details>
+<summary><strong>Room authoring and publication</strong></summary>
+
+- Describe the visual paradox, constraint question, invariant and code mapping. Pick a palace wing, time sequence and visual style.
+- Keep [room specifications](docs/memory-room-specs), prompts and [designed assets](catalog/designed/README.md) aligned. The workstation organizes the cast, props and source corrections.
+- Separate test scenes from published rooms. The [city contribution guide](city/CONTRIBUTING.md) covers inventory checks, attribution and artwork review.
+- The reader, Memory House, room pages and review tools live in [web](web). Learn imports the teaching sources and generates its own integration files.
+
+</details>
+
+<details>
+<summary><strong>See a picture quiz chapter</strong></summary>
+
+In [Tell the searches apart](https://linearbits.com/learn/memory-language/search-and-order), read the pictures before naming the algorithm.
+
+![In Tell the searches apart, read the pictures before naming the algorithm.](docs/showcase/book.png)
+
+</details>
+
+## First contribution
+
+Choose one district and explain the recall question in your own words. If the clue suggests the wrong pointer or data structure, [report it](https://github.com/LinearBits/linear-memory-language/issues/new?template=documentation.yml) with the district name and your interpretation. For a local change, follow [Build Big O City](#build-big-o-city) and check the public content.
+
+```sh
+npm --prefix city run check:content
+```
+
+[Contributing](CONTRIBUTING.md) · [Open an issue](https://github.com/LinearBits/linear-memory-language/issues/new/choose) · [Discussions](https://github.com/LinearBits/linear-memory-language/discussions) · [Support](SUPPORT.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md) · [License map](LICENSE-MAP.md)
+
+<details>
+<summary><strong>Setup help</strong></summary>
+
+If the city works but the full artwork is missing, check Git LFS and the source release exclusions below. The optimized public build can run independently of Learn.
+
+</details>
+
+[City on a phone](docs/screenshots/big-o-city-mobile.png) · [Room library preview](docs/screenshots/room-library.png) · [Source release and 3D utilities](https://github.com/LinearBits/linear-memory-language/releases/tag/release/2026-12-15-oss)
 
 ## What is here
 
