@@ -165,7 +165,7 @@ vi.mock('@/surfaces/learning/learn/premium/premiumFeatures', async (importOrigin
 vi.mock('@/platform/api/contentApi', () => ({
   pullContentProblem: () => Promise.resolve(null),
   // "Answered, nothing published" — not an outage, so the pane may say absent.
-  pullContentProblemResult: () => Promise.resolve({ ok: true, status: 200, data: null }),
+  pullProblemSolutions: () => Promise.resolve({ ok: true, status: 200, data: null }),
 }));
 
 vi.mock('./MemoryRoomProblemLaunches', () => ({

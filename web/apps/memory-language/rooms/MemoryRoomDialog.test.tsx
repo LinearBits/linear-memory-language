@@ -270,7 +270,7 @@ vi.mock('@/hooks/useProblemPager', () => ({
 // test must not be one hover away from a network request either.
 vi.mock('@/platform/api/contentApi', () => ({
   pullContentProblem: () => Promise.resolve(null),
-  pullContentProblemResult: () => Promise.resolve({ ok: true, status: 200, data: null }),
+  pullProblemSolutions: () => Promise.resolve({ ok: true, status: 200, data: null }),
 }));
 
 function renderDialog(itemId = 'two-sum-sorted', label = LABEL) {
