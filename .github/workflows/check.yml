@@ -5,6 +5,10 @@ on:
     branches: [main]
   pull_request:
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
@@ -79,11 +83,14 @@ jobs:
       - name: Read Learn's course and encyclopedia pins
         id: pins
         run: |
-          node -e '
+          node >> "$GITHUB_OUTPUT" <<'NODE'
             const pins = require("./linear-bits/.github/workspace-revisions.json");
-            console.log(`courses=${pins["linear-courses"]}`);
-            console.log(`encyclopedia=${pins["linear-encyclopedia"]}`);
-          ' >> "$GITHUB_OUTPUT"
+            for (const name of ["courses", "encyclopedia"]) {
+              const sha = pins["linear-" + name];
+              if (!/^[0-9a-f]{40}$/.test(sha)) throw new Error("Invalid pin for " + name);
+              console.log(name + "=" + sha);
+            }
+          NODE
       - uses: actions/checkout@v4
         with:
           repository: LinearBits/linear-courses

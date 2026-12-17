@@ -33,7 +33,7 @@ export function ViewToggle<T extends string>({
     <div
       role="group"
       aria-label={label}
-      className="inline-flex items-center gap-0.5 rounded-[var(--radius)] border border-edge bg-surface-75 p-0.5"
+      className="inline-flex items-center gap-0.5 rounded-[var(--radius)] border border-border-default bg-surface-75 p-0.5"
     >
       {options.map(({ value: optionValue, label: optionLabel, icon: Icon }) => {
         const active = optionValue === value;
@@ -47,7 +47,9 @@ export function ViewToggle<T extends string>({
             className={cn(
               focusRing,
               'grid size-7 place-items-center rounded-[calc(var(--radius)-2px)] transition-colors motion-reduce:transition-none pointer-coarse:size-8',
-              active ? 'bg-panel text-ink shadow-sm' : 'text-ink3 hover:bg-panel hover:text-ink',
+              active
+                ? 'bg-surface-100 text-text shadow-sm'
+                : 'text-foreground-lighter hover:bg-surface-200 hover:text-text',
             )}
           >
             <Icon aria-hidden="true" className="size-3.5" />
@@ -221,8 +223,8 @@ export function Menu({
           chromeText.xs,
           focusRing,
           RADIUS_CTRL,
-          'inline-flex h-8 items-center gap-1.5 border border-edge bg-panel px-2 font-medium text-ink2 hover:border-edge2 hover:text-ink [&>svg]:shrink-0',
-          open && 'border-[var(--eh-line)] bg-[var(--eh-soft)] text-ink',
+          'inline-flex h-8 items-center gap-1.5 border border-border-default bg-control px-2 font-medium text-foreground-light hover:border-border-stronger hover:text-text [&>svg]:shrink-0',
+          open && 'border-border-brand bg-accentbg text-text',
         )}
       >
         {icon}
@@ -233,7 +235,7 @@ export function Menu({
           id={panelId}
           role="group"
           aria-label={label}
-          className="absolute end-0 top-full z-30 mt-1 w-max max-w-[calc(100vw-1rem)] rounded-[var(--radius)] border border-edge bg-panel p-1.5 shadow-theme-lg"
+          className="absolute end-0 top-full z-30 mt-1 w-max max-w-[calc(100vw-1rem)] rounded-[var(--radius)] border border-border-overlay bg-overlay p-1.5 shadow-theme-lg"
         >
           {children}
         </div>

@@ -46,8 +46,8 @@ export function Section({
       aria-labelledby={landmark ? headingId : undefined}
       className={cn(
         flush
-          ? 'border-t border-edge first:border-t-0'
-          : cn(RADIUS_SHELL, 'overflow-hidden border border-edge bg-panel'),
+          ? 'border-t border-border-default first:border-t-0'
+          : cn(RADIUS_SHELL, 'overflow-hidden border border-border-default bg-surface-100'),
         className,
       )}
     >
@@ -55,7 +55,7 @@ export function Section({
         className={cn(
           'flex flex-wrap items-center gap-x-3 gap-y-1.5 px-3 py-1.5',
           !flush && 'bg-surface-75',
-          !folded && 'border-b border-edge',
+          !folded && 'border-b border-border-default',
         )}
       >
         <div className="min-w-[min(12rem,100%)] flex-1">
@@ -159,11 +159,11 @@ export function SplitView({
           aria-label={inspectorTitle}
           className={cn(
             RADIUS_SHELL,
-            'min-w-0 overflow-hidden border border-edge bg-panel lg:sticky lg:top-3 lg:max-h-[calc(100dvh-8rem)] lg:overflow-y-auto lg:overscroll-contain',
+            'min-w-0 overflow-hidden border border-border-overlay bg-overlay lg:sticky lg:top-3 lg:max-h-[calc(100dvh-8rem)] lg:overflow-y-auto lg:overscroll-contain',
           )}
         >
-          <header className="sticky top-0 z-10 flex items-center gap-2 border-b border-edge bg-surface-75 px-3 py-2">
-            <h2 className={cn(chromeText.sm, 'm-0 flex-1 truncate font-semibold text-ink')}>
+          <header className="sticky top-0 z-10 flex items-center gap-2 border-b border-border-default bg-surface-75 px-3 py-2">
+            <h2 className={cn(chromeText.sm, 'm-0 flex-1 truncate font-semibold text-text')}>
               {inspectorTitle}
             </h2>
             <button
@@ -202,7 +202,7 @@ export function SplitView({
           className={cn(
             focusRing,
             RADIUS_CTRL,
-            'inline-flex items-center gap-1.5 self-start border border-edge bg-panel px-2 py-1.5 text-ink3 hover:border-[var(--eh-line)] hover:text-ink',
+            'inline-flex items-center gap-1.5 self-start border border-border-default bg-overlay px-2 py-1.5 text-foreground-light hover:border-border-stronger hover:text-text',
           )}
         >
           <PanelRightOpen aria-hidden="true" className="size-3.5 rtl:-scale-x-100" />

@@ -20,7 +20,10 @@ describe('Memory System navigation', () => {
   it('shows every desktop link and marks the current section on a room detail', () => {
     render(<MemorySystemStrip activeHref="/learn/memory/city/rooms/sample-room" />);
     expect(screen.queryByRole('button')).toBeNull();
-    expect(screen.getAllByRole('link')).toHaveLength(6);
+    expect(screen.getAllByRole('link')).toHaveLength(7);
+    expect(screen.getByRole('link', { name: 'Field Grammar' }).getAttribute('href')).toBe(
+      '/learn/memory-language',
+    );
     expect(screen.getByRole('link', { name: 'Room Library' }).getAttribute('aria-current')).toBe(
       'location',
     );

@@ -6,7 +6,7 @@
  *     pages of the city and palaces app folders (MODULE_PAGE_LOADS).
  *  2. Review console isolation: web/memoryPlatform/ never imports the sealed @admin
  *     app or another sibling suite, and never escapes its folder.
- *  3. Layer order inside web/apps/memory-language/: reader <- rooms <- house <- similar,
+ *  3. Layer order inside web/apps/memory-language/: chrome <- reader <- rooms <- house <- similar,
  *     and chrome <- city, palaces (LAYER_ALLOW below); the app never imports the
  *     review console.
  *  4. Host seams only: `@/` imports stay within @/lib, @/platform, @/design and
@@ -70,9 +70,9 @@ const OTHER_SUITES = ['@admin', '@erp', '@erp-platform', '@jobs', '@jobs-platfor
 
 /** The app folders each app folder may import (host `@/` seams are ratcheted separately). */
 const LAYER_ALLOW = {
-  reader: new Set(),
+  reader: new Set(['chrome']),
   rooms: new Set(['reader']),
-  house: new Set(['rooms', 'reader']),
+  house: new Set(['chrome', 'rooms', 'reader']),
   similar: new Set(['house', 'rooms', 'reader']),
   chrome: new Set(),
   city: new Set(['chrome']),

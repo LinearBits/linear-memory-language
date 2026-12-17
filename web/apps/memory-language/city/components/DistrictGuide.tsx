@@ -32,14 +32,14 @@ export function DistrictGuide({
   return (
     <aside
       aria-label="District guide"
-      className="flex max-h-[45%] min-h-0 shrink-0 flex-col overflow-y-auto border-t border-edge bg-[var(--studio-rail,var(--surface))] md:max-h-none md:w-[var(--studio-rail-w,14.5rem)] md:border-t-0 md:border-s"
+      className="flex max-h-[45%] min-h-0 shrink-0 flex-col overflow-y-auto border-t border-border-overlay bg-overlay md:max-h-none md:w-[var(--studio-rail-w,14.5rem)] md:border-t-0 md:border-s"
     >
       <section className="p-3" aria-live="polite">
         <p className={cn(eyebrowClass, 'tabular-nums')}>
           District {formatCount(room.order)} of {formatCount(rooms.length)}
         </p>
-        <h2 className={cn(chromeText.title, 'mt-1 leading-tight text-ink')}>{room.title}</h2>
-        <p className={cn(chromeText.sm, 'mt-2 text-ink2')}>{room.metaphor}</p>
+        <h2 className="heading-subSection mt-1 text-text">{room.title}</h2>
+        <p className={cn(chromeText.sm, 'mt-2 text-foreground-light')}>{room.metaphor}</p>
         <Stack as="dl" tight className="mt-3">
           <Fact label="Recall">{room.recallCue}</Fact>
           <Fact label="Use when">{room.useWhen}</Fact>
@@ -64,7 +64,7 @@ export function DistrictGuide({
         count={rooms.length}
         resetKeys={[room.id]}
         flush
-        className="shrink-0 border-b border-edge"
+        className="shrink-0 border-b border-border-default"
       >
         <nav aria-label="Choose a district" className="p-2">
           <ol className="grid gap-0.5">
@@ -78,10 +78,10 @@ export function DistrictGuide({
                     onClick={() => onSelect(entry.id)}
                     className={cn(
                       focusRing,
-                      'flex min-h-[var(--studio-row-h,1.875rem)] w-full items-center gap-2 rounded-[var(--studio-control,0.375rem)] px-2 text-start text-[length:var(--studio-nav-font,0.8125rem)] pointer-coarse:min-h-[var(--studio-target-h,2.75rem)]',
+                      'flex min-h-[var(--studio-row-h,1.875rem)] w-full items-center gap-2 rounded-[var(--studio-control,0.375rem)] px-2 text-start text-[length:var(--studio-nav-font,0.8125rem)] transition-colors pointer-coarse:min-h-[var(--studio-target-h,2.75rem)]',
                       current
-                        ? 'bg-[var(--accent-bg)] font-semibold text-ink shadow-[inset_2px_0_var(--accent)] rtl:shadow-[inset_-2px_0_var(--accent)]'
-                        : 'text-ink2 hover:bg-panel2 hover:text-ink',
+                        ? 'bg-accentbg font-semibold text-text shadow-[inset_2px_0_var(--accent)] rtl:shadow-[inset_-2px_0_var(--accent)]'
+                        : 'text-foreground-light hover:bg-surface-200 hover:text-text',
                     )}
                   >
                     <span className="w-5 shrink-0 font-semibold text-[var(--eh-ink)] tabular-nums">

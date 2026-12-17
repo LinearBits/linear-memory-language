@@ -1,4 +1,7 @@
 import { Suspense, lazy, useEffect, useMemo, useState } from 'react';
+import { Skeleton } from '@linearbits/sdk/ui';
+import { MemoryRouteBoundary } from '@memory/chrome/MemoryRouteBoundary';
+import { MemorySystemStrip } from '@memory/chrome/MemorySystemStrip';
 import { publicAppUrl } from '@linearbits/shared/api/config';
 import { usePageSeo } from '@/hooks/useDocumentTitle';
 import { canOpenAdminConsole } from '@/lib/adminAccess';
@@ -108,9 +111,17 @@ export function MemoryLanguagePage() {
       ? MemoryLanguageCoreChapterRoute
       : MemoryLanguageExtendedChapterRoute;
     return (
-      <Suspense fallback={<div className="memlang-page" aria-busy="true" />}>
-        <ChapterRoute key={chapter.id} chapterId={chapter.id} />
-      </Suspense>
+      <MemoryRouteBoundary label={chapter.title}>
+        <Suspense
+          fallback={
+            <div className="memlang-page p-6" role="status" aria-label={`Loading ${chapter.title}`}>
+              <Skeleton className="h-64 w-full" />
+            </div>
+          }
+        >
+          <ChapterRoute key={chapter.id} chapterId={chapter.id} />
+        </Suspense>
+      </MemoryRouteBoundary>
     );
   }
 
@@ -120,6 +131,7 @@ export function MemoryLanguagePage() {
 
   return (
     <div className="memlang-page-gate" data-testid="memory-language-page" data-view="showcase">
+      <MemorySystemStrip activeHref="/learn/memory-language" />
       <MemoryLanguageIndexSeo missing={false} />
       {isAdmin ? (
         <div className="memlang-admin-switch">
@@ -127,9 +139,17 @@ export function MemoryLanguagePage() {
           <a href="/admin/content?section=memory">Open private Memory Language review →</a>
         </div>
       ) : null}
-      <Suspense fallback={<div className="memlang-page" aria-busy="true" />}>
-        <MemoryLanguageBiblePage />
-      </Suspense>
+      <MemoryRouteBoundary label="Memory Language">
+        <Suspense
+          fallback={
+            <div className="memlang-page p-6" role="status" aria-label="Loading Memory Language">
+              <Skeleton className="h-64 w-full" />
+            </div>
+          }
+        >
+          <MemoryLanguageBiblePage />
+        </Suspense>
+      </MemoryRouteBoundary>
     </div>
   );
 }

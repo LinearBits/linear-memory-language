@@ -9,11 +9,15 @@ import type { Heading } from '../lib/markdown';
 function entryClass(level: number, current: boolean): string {
   return cn(
     focusRing,
-    'flex min-h-[var(--studio-subrow-h,1.75rem)] items-center rounded-[var(--studio-control,0.375rem)] px-2 text-[length:var(--studio-nav-font,0.8125rem)] pointer-coarse:min-h-[var(--studio-target-h,2.75rem)]',
-    level === 2 ? 'font-medium text-ink' : level === 3 ? 'ps-4 text-ink2' : 'ps-6 text-ink3',
+    'flex min-h-[var(--studio-subrow-h,1.75rem)] items-center rounded-[var(--studio-control,0.375rem)] px-2 text-[length:var(--studio-nav-font,0.8125rem)] transition-colors pointer-coarse:min-h-[var(--studio-target-h,2.75rem)]',
+    level === 2
+      ? 'font-medium text-text'
+      : level === 3
+        ? 'ps-4 text-foreground-light'
+        : 'ps-6 text-foreground-lighter',
     current
-      ? 'bg-[var(--accent-bg)] font-semibold text-ink shadow-[inset_2px_0_var(--accent)] rtl:shadow-[inset_-2px_0_var(--accent)]'
-      : 'hover:bg-panel2',
+      ? 'bg-accentbg font-semibold text-text shadow-[inset_2px_0_var(--accent)] rtl:shadow-[inset_-2px_0_var(--accent)]'
+      : 'hover:bg-surface-200 hover:text-text',
   );
 }
 
@@ -42,9 +46,9 @@ export function GrammarContents({
     <nav
       aria-label="Grammar contents"
       data-print="hide"
-      className="flex max-h-[35%] shrink-0 flex-col border-b border-edge bg-[var(--studio-rail,var(--surface))] md:max-h-none md:w-[var(--studio-rail-w,14.5rem)] md:border-e md:border-b-0"
+      className="flex max-h-[35%] shrink-0 flex-col border-b border-border-default bg-studio md:max-h-none md:w-[var(--studio-rail-w,14.5rem)] md:border-e md:border-b-0"
     >
-      <Stack tight className="border-b border-edge p-2">
+      <Stack tight className="border-b border-border-default p-2">
         <SearchField
           slashFocus
           inputRef={inputRef}

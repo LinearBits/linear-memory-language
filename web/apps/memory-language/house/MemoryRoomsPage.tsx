@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect } from 'react';
+import { MemorySystemStrip } from '@memory/chrome/MemorySystemStrip';
 import { useSeoRoute } from '@/hooks/useSeoRoute';
 import { breadcrumbNode, learningResourceNode, webPageNode } from '@/lib/seo';
 import { useAppHeader } from '@/shell/AppHeaderContext';
@@ -108,5 +109,12 @@ export function MemoryRoomsPage() {
   // Published outside the gate so the tab strip keeps a label while the chunk
   // loads or the gate withholds the content.
   useAppHeader({ title: 'Memory House' });
-  return <MemoryRoomsSurface />;
+  return (
+    <div className="flex h-full min-h-0 flex-1 flex-col bg-studio">
+      <MemorySystemStrip activeHref="/learn/memory-rooms" />
+      <div className="min-h-0 flex-1">
+        <MemoryRoomsSurface />
+      </div>
+    </div>
+  );
 }

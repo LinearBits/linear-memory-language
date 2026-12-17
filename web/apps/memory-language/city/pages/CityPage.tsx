@@ -1,4 +1,4 @@
-import { useEffect, useState, useSyncExternalStore, type ReactNode } from 'react';
+import { useCallback, useEffect, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { Building2, ChevronLeft, ChevronRight, PanelRightClose, PanelRightOpen } from 'lucide-react';
 import { Btn, chromeText, cn, INPUT_CLS } from '@linearbits/sdk/ui';
 import { BIG_O_CITY_KIT_ROOMS } from '@linearbits/rooms-3d/kitRooms';
@@ -23,9 +23,9 @@ const SCENE_CLASSES: RoomSceneClassNames = {
   canvasRoot: 'relative size-full',
   host: 'relative size-full',
   focusButton:
-    'absolute top-3 right-3 z-[2] rounded-[var(--radius,8px)] border border-edge bg-panel/90 px-3 py-1.5 text-xs font-medium text-ink shadow-sm backdrop-blur hover:bg-panel focus-visible:outline-2 focus-visible:outline-[var(--eh,currentColor)] disabled:opacity-45',
+    'absolute top-3 right-3 z-[2] rounded-[var(--radius,6px)] border border-border-overlay bg-overlay/90 px-3 py-1.5 text-xs font-medium text-text shadow-sm backdrop-blur hover:bg-overlay focus-visible:outline-2 focus-visible:outline-[var(--eh,currentColor)] disabled:opacity-45',
   status:
-    'absolute inset-0 z-[1] grid place-items-center bg-panel/85 p-6 text-center text-sm text-ink',
+    'absolute inset-0 z-[1] grid place-items-center bg-overlay/90 p-6 text-center text-sm text-text',
 };
 
 const GUIDE_FALLBACK = 'The district guide is still available.';
@@ -79,10 +79,32 @@ function SceneNotice({
   );
 }
 
+function FallbackNotice({
+  role,
+  message,
+  onEnsureGuideOpen,
+}: {
+  role: 'alert' | 'status';
+  message: string;
+  onEnsureGuideOpen: () => void;
+}) {
+  useEffect(() => {
+    onEnsureGuideOpen();
+  }, [onEnsureGuideOpen]);
+  return (
+    <SceneNotice role={role}>
+      <span>{message}</span>
+    </SceneNotice>
+  );
+}
+
 /** `/learn/memory/city`: the 3D city, one district at a time (`?chamber=<district id>`). */
 export default function CityPage() {
   const [chamber, setChamber] = useQueryParam('chamber', '');
   const [guideOpen, setGuideOpen] = useState(readGuideOpen);
+  const ensureGuideOpen = useCallback(() => {
+    setGuideOpen(true);
+  }, []);
   const [sceneHost, setSceneHost] = useState<HTMLElement | null>(null);
   const sceneShown = useSceneShown(sceneHost);
   const room = roomFor(city, chamber);
@@ -168,14 +190,18 @@ export default function CityPage() {
           <RoomSceneHost
             roomId={room.id}
             failure={
-              <SceneNotice role="alert">
-                This device could not draw the 3D room. {GUIDE_FALLBACK}
-              </SceneNotice>
+              <FallbackNotice
+                role="alert"
+                message={`This device could not draw the 3D room. ${GUIDE_FALLBACK}`}
+                onEnsureGuideOpen={ensureGuideOpen}
+              />
             }
             unavailable={
-              <SceneNotice role="status">
-                3D is unavailable on this device. {GUIDE_FALLBACK}
-              </SceneNotice>
+              <FallbackNotice
+                role="status"
+                message={`3D is unavailable on this device. ${GUIDE_FALLBACK}`}
+                onEnsureGuideOpen={ensureGuideOpen}
+              />
             }
           >
             <RoomScene

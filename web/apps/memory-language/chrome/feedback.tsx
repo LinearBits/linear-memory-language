@@ -210,7 +210,7 @@ export function SearchField({
         onChange={(event) => onChange(event.target.value)}
         className={cn(
           INPUT_CLS,
-          'min-h-[var(--studio-control-h,2rem)] ps-8 pointer-coarse:min-h-[var(--studio-target-h,2.75rem)] pointer-coarse:text-base',
+          'min-h-[var(--studio-control-h,2rem)] border-border-default bg-field ps-8 pointer-coarse:min-h-[var(--studio-target-h,2.75rem)] pointer-coarse:text-base',
           (slashFocus || clearable) && 'pe-8 pointer-coarse:pe-12',
           clearable && '[&::-webkit-search-cancel-button]:appearance-none',
         )}

@@ -24,7 +24,7 @@ type Load =
 const headerLinkClass = cn(
   chromeText.xs,
   focusRing,
-  'inline-flex min-h-8 items-center gap-1 rounded-[var(--radius)] px-2 text-ink2 hover:text-ink',
+  'inline-flex min-h-8 items-center gap-1 rounded-[var(--radius)] px-2 text-foreground-light transition-colors hover:text-text',
 );
 
 function isHeading(block: Block): block is Heading {
@@ -140,7 +140,7 @@ export default function GrammarPage() {
           {contentsOpen && (
             <Stack
               tight
-              className="h-[35%] shrink-0 overflow-hidden border-b border-edge bg-panel p-2 md:h-auto md:w-72 md:border-e md:border-b-0"
+              className="h-[35%] shrink-0 overflow-hidden border-b border-border-default bg-studio p-2 md:h-auto md:w-72 md:border-e md:border-b-0"
             >
               <Skeleton className="h-8 w-full" />
               <SkeletonText lines={6} />
@@ -177,7 +177,7 @@ export default function GrammarPage() {
               inputRef={attachFilter}
             />
           )}
-          <article className="min-h-0 min-w-0 flex-1 overflow-y-auto px-[var(--hpad,1rem)] py-3 print:overflow-visible">
+          <article className="min-h-0 min-w-0 flex-1 overflow-y-auto bg-studio px-[var(--hpad,1rem)] py-4 print:overflow-visible">
             <div className="max-w-[90ch]">
               <PanelBoundary what="the grammar document">
                 <MarkdownDocument blocks={load.blocks} />

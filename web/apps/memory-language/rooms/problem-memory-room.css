@@ -226,14 +226,9 @@
   position: relative;
   min-width: 0;
   min-height: 22rem;
-  border: 1px solid color-mix(in srgb, var(--border, #394149) 60%, transparent);
-  border-radius: 0.9rem;
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--memory-room-shell-surface-2) 70%, transparent),
-    color-mix(in srgb, var(--memory-room-shell-surface-2) 30%, transparent)
-  );
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05);
+  border: 1px solid var(--border-overlay, var(--border-default, var(--border, #2e2e2e)));
+  border-radius: var(--radius, 0.5rem);
+  background: var(--overlay, var(--surface-100, var(--memory-room-shell-surface-2)));
 }
 
 .problem-memory-room__rail-scroll {
@@ -296,15 +291,10 @@
   gap: 0.55rem;
   padding: 0.85rem 0.85rem 0.75rem;
   overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--memory-room-shell-accent) 26%, transparent);
-  border-radius: 0.8rem;
-  background:
-    radial-gradient(
-      110% 90% at 100% 0%,
-      color-mix(in srgb, var(--memory-room-shell-accent) 14%, transparent),
-      transparent 60%
-    ),
-    color-mix(in srgb, var(--memory-room-shell-surface) 70%, transparent);
+  border: 1px solid var(--border-default, var(--border));
+  border-left: 3px solid var(--brand-default, var(--memory-room-shell-accent));
+  border-radius: var(--radius, 0.5rem);
+  background: var(--surface-75, var(--memory-room-shell-surface));
 }
 
 .problem-memory-room__quote {

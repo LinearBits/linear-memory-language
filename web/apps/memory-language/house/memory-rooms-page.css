@@ -15,23 +15,7 @@
   min-width: 0;
   min-height: 0;
   height: 100%;
-  background:
-    radial-gradient(
-      ellipse 90% 55% at 38% 0%,
-      color-mix(in srgb, var(--accent, #5ee09a) 14%, transparent) 0%,
-      transparent 72%
-    ),
-    radial-gradient(
-      ellipse 65% 50% at 80% 85%,
-      color-mix(in srgb, #38bdf8 9%, transparent) 0%,
-      transparent 70%
-    ),
-    radial-gradient(
-      ellipse 50% 40% at 20% 90%,
-      color-mix(in srgb, #a855f7 5%, transparent) 0%,
-      transparent 65%
-    ),
-    var(--bg, #0f1215);
+  background: var(--mroom-ground);
   color: var(--mroom-ink);
   position: relative;
 }
@@ -307,21 +291,11 @@
   min-height: var(--mroom-hud-h, var(--studio-header-h, 2.75rem));
   overflow: hidden;
   padding: 0.3rem clamp(0.75rem, 1.6vw, 1.25rem);
-  border-bottom: 1px solid var(--mroom-hud-line, var(--mroom-edge));
-  /* A hairline of accent along the lower edge, brightest over the centre:
-     the scan line that makes the bar read as an instrument, not a toolbar. */
-  background:
-    linear-gradient(
-        90deg,
-        transparent,
-        color-mix(in srgb, var(--mroom-accent) 55%, transparent) 50%,
-        transparent
-      )
-      bottom / 100% 1px no-repeat,
-    var(--mroom-holo, var(--mroom-surface));
+  border-bottom: 1px solid var(--border-default, var(--mroom-hud-line, var(--mroom-edge)));
+  background: var(--studio, var(--mroom-holo, var(--mroom-surface)));
   backdrop-filter: blur(var(--mroom-holo-blur, 12px)) saturate(1.15);
   -webkit-backdrop-filter: blur(var(--mroom-holo-blur, 12px)) saturate(1.15);
-  box-shadow: var(--mroom-holo-rim, 0 0 transparent), var(--elevation-1, 0 0 transparent);
+  box-shadow: var(--elevation-1, 0 0 transparent);
   container-type: inline-size;
   container-name: mroom-bar;
   z-index: 10;
@@ -1111,13 +1085,12 @@
   height: 100%;
   max-height: 100dvh;
   overflow: hidden;
-  border: 1px solid var(--mroom-hud-line, var(--mroom-edge-strong));
+  border: 1px solid var(--border-overlay, var(--mroom-hud-line, var(--mroom-edge-strong)));
   border-radius: var(--mroom-radius);
-  background: var(--mroom-holo, var(--mroom-surface));
+  background: var(--overlay, var(--mroom-holo, var(--mroom-surface)));
   backdrop-filter: blur(var(--blur-glass-lg, 16px)) saturate(1.15);
   -webkit-backdrop-filter: blur(var(--blur-glass-lg, 16px)) saturate(1.15);
-  box-shadow:
-    var(--elevation-4, 0 24px 64px rgb(0 0 0 / 0.35)), var(--mroom-holo-rim, 0 0 transparent);
+  box-shadow: var(--shadow-xl, 0 24px 64px rgb(0 0 0 / 0.35));
 }
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
@@ -2555,18 +2528,18 @@
   /* Portaled to document.body — do not inherit the app theme or a light
      surface can wash out the dark-room palette. */
   --mroom-ink: #e8eaec;
-  --mroom-ink-2: #a9b1b8;
-  --mroom-ink-3: #8b949c;
-  --mroom-surface: #14181c;
-  --mroom-surface-2: #1b2126;
-  --mroom-edge: color-mix(in srgb, #2b3339 78%, transparent);
-  --mroom-edge-strong: color-mix(in srgb, #2b3339 72%, #e8eaec);
-  --mroom-accent: #5ee09a;
-  --mroom-accent-soft: color-mix(in srgb, #5ee09a 14%, transparent);
-  --mroom-accent-ink: color-mix(in oklab, #5ee09a 50%, #e8eaec);
+  --mroom-ink-2: #b4b4b4;
+  --mroom-ink-3: #898989;
+  --mroom-surface: #242424;
+  --mroom-surface-2: #1f1f1f;
+  --mroom-edge: #2e2e2e;
+  --mroom-edge-strong: #3e3e3e;
+  --mroom-accent: #3ecf8e;
+  --mroom-accent-soft: color-mix(in srgb, #3ecf8e 14%, transparent);
+  --mroom-accent-ink: color-mix(in oklab, #3ecf8e 65%, #e8eaec);
   --mroom-on-plate: #ffffff;
-  --mroom-plate-ground: #0a0d10;
-  --mroom-radius: 0.9rem;
+  --mroom-plate-ground: #171717;
+  --mroom-radius: 0.5rem;
   --mroom-mono: var(--font-mono, var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace));
 }
 
