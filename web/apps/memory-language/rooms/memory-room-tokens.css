@@ -33,14 +33,19 @@
 .mroom-chrome,
 .psim {
   --mroom-ink: var(--text, #e8eaec);
-  --mroom-ink-2: var(--text-2, #a9b1b8);
-  --mroom-ink-3: var(--text-3, #8b949c);
-  --mroom-surface: var(--surface, #14181c);
-  --mroom-surface-2: var(--surface-2, #1b2126);
-  --mroom-edge: var(--border, #333333);
-  --mroom-edge-strong: color-mix(in srgb, var(--border, #2b3339) 72%, var(--text, #e8eaec));
-  --mroom-accent: var(--accent, #5ee09a);
-  --mroom-accent-soft: color-mix(in srgb, var(--accent, #5ee09a) 14%, transparent);
+  --mroom-ink-2: var(--foreground-light, var(--text-2, #a9b1b8));
+  --mroom-ink-3: var(--foreground-lighter, var(--text-3, #8b949c));
+  --mroom-surface: var(--surface-100, var(--surface, #1f1f1f));
+  --mroom-surface-2: var(--surface-200, var(--surface-2, #262626));
+  --mroom-overlay: var(--overlay, var(--surface, #242424));
+  --mroom-edge: var(--border-default, var(--border, #2e2e2e));
+  --mroom-edge-overlay: var(--border-overlay, var(--border-default, var(--border, #2e2e2e)));
+  --mroom-edge-strong: var(
+    --border-stronger,
+    color-mix(in srgb, var(--border, #2e2e2e) 72%, var(--text, #e8eaec))
+  );
+  --mroom-accent: var(--accent, #3ecf8e);
+  --mroom-accent-soft: color-mix(in srgb, var(--accent, #3ecf8e) 14%, transparent);
   --mroom-accent-ink: var(
     --accent-text,
     color-mix(in oklab, var(--mroom-accent) 33%, var(--mroom-ink))
@@ -59,15 +64,15 @@
   --mroom-pin: #f79009;
   --mroom-on-plate: #ffffff;
   --mroom-plate-ground: #0a0d10;
-  --mroom-glass: rgb(7 11 14 / 0.88);
-  --mroom-ground: var(--bg, #0f1215);
-  --mroom-radius: 0.5rem;
+  --mroom-glass: rgb(23 23 23 / 0.88);
+  --mroom-ground: var(--studio, var(--bg, #171717));
+  --mroom-radius: var(--radius, 0.375rem);
   --mroom-rail-w: 22rem;
   --mroom-mono: var(--font-mono, var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace));
   --mroom-ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --mroom-glass-panel: var(--mroom-surface);
+  --mroom-glass-panel: var(--mroom-overlay);
   --mroom-glass-elevated: var(--mroom-surface-2);
-  --mroom-glass-border: var(--mroom-edge);
+  --mroom-glass-border: var(--mroom-edge-overlay);
   --mroom-glass-highlight: 0 1px 2px rgb(0 0 0 / 0.04);
   --mroom-glow-accent: color-mix(in srgb, var(--accent, #5ee09a) 40%, transparent);
   --mroom-glow-pin: rgba(247, 144, 9, 0.42);
@@ -113,14 +118,10 @@
   --mroom-pin-ring: #fff;
 
   /* Holo-instrument glass: theme-following frost around the dark plate. */
-  --mroom-holo: color-mix(in srgb, var(--surface-glass, var(--mroom-surface)) 88%, transparent);
+  --mroom-holo: color-mix(in srgb, var(--overlay, var(--mroom-surface)) 92%, transparent);
   --mroom-holo-blur: var(--blur-glass-md, 12px);
-  --mroom-holo-rim: var(--elev-rim, inset 0 0 0 1px var(--mroom-edge));
-  --mroom-hud-line: color-mix(
-    in srgb,
-    var(--accent, var(--mroom-accent)) 32%,
-    var(--border, var(--mroom-edge))
-  );
+  --mroom-holo-rim: var(--elev-rim, inset 0 0 0 1px var(--mroom-edge-overlay));
+  --mroom-hud-line: var(--border-overlay, var(--border-default, var(--mroom-edge)));
   --mroom-hud-h: 2.75rem;
   --mroom-beam-w: 2px;
   --mroom-dur-fast: 120ms;

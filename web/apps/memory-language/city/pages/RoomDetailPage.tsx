@@ -83,13 +83,19 @@ function RoomSpecDetails({ room, spec }: { readonly room: GalleryRoom; readonly 
         {spec.tone?.register && <Fact label="Tone">{spec.tone.register}</Fact>}
       </Stack>
       <p
-        className={cn(chromeText.sm, 'flex flex-col items-start border-t border-edge px-3 py-1.5')}
+        className={cn(
+          chromeText.sm,
+          'flex flex-col items-start border-t border-border-default px-3 py-1.5',
+        )}
       >
         <AppLink href={studioProblemHref} className={linkClass}>
           <Code2 aria-hidden="true" className="size-3.5" />
           Practice in Coding Studio
         </AppLink>
-        <AppLink href={pagePath('memory-rooms')} className={linkClass}>
+        <AppLink
+          href={`${pagePath('memory-rooms')}?room=${encodeURIComponent(room.id)}`}
+          className={linkClass}
+        >
           <DoorOpen aria-hidden="true" className="size-3.5" />
           Open in Memory House
         </AppLink>

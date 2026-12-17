@@ -18,6 +18,7 @@ const TABS = [
   { label: 'Overview', href: '/learn/memory', icon: Layers },
   { label: 'Big O City 3D', href: '/learn/memory/city', icon: Building2 },
   { label: 'Room Library', href: '/learn/memory/city/rooms', icon: BookOpen },
+  { label: 'Field Grammar', href: '/learn/memory-language', icon: BookOpen },
   { label: 'Palaces 2D', href: '/learn/memory/palaces', icon: Castle },
   { label: 'Memory House', href: '/learn/memory-rooms', icon: DoorOpen },
   { label: 'Mind Maps', href: '/learn/mind-maps', icon: BrainCircuit },

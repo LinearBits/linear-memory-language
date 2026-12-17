@@ -40,10 +40,10 @@ function RoomCard({
         to={roomPath(room.id)}
         className={cn(
           focusRing,
-          'group flex h-full flex-col overflow-hidden rounded-[var(--radius)] border border-edge bg-panel hover:border-[var(--eh-line,var(--edge2))]',
+          'group flex h-full flex-col overflow-hidden rounded-[var(--radius)] border border-border-default bg-surface-100 transition-colors hover:border-border-stronger',
         )}
       >
-        <span className="block aspect-video bg-panel2">
+        <span className="block aspect-video bg-surface-200">
           <RoomPainting keys={room.imageKeys} alt="" className="size-full object-cover" />
         </span>
         <span className="flex flex-1 flex-col gap-1 p-3">
@@ -54,13 +54,13 @@ function RoomCard({
             {bookmarked && <BookmarkMark className="ms-auto" />}
           </span>
           <span
-            className={cn(chromeText.sm, 'font-semibold text-ink capitalize group-hover:underline')}
+            className={cn(chromeText.sm, 'font-semibold text-text capitalize group-hover:underline')}
           >
             {room.title}
           </span>
-          <span className={cn(chromeText.xs, 'text-ink3')}>{room.pattern}</span>
+          <span className={cn(chromeText.xs, 'text-foreground-lighter')}>{room.pattern}</span>
           {room.scene && (
-            <span className={cn(chromeText.xs, 'text-ink2 italic')}>{room.scene}</span>
+            <span className={cn(chromeText.xs, 'text-foreground-light italic')}>{room.scene}</span>
           )}
         </span>
       </Link>

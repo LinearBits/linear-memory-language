@@ -26,8 +26,25 @@ const reviewFile = (kind: 'manifest' | 'docs' | 'assets', name: string) =>
   apiUrl(`${reviewPath}/${kind}/${encodeURIComponent(name)}`);
 
 function VersionGallery({ entry, onSpec }: { entry: Entry; onSpec: (name: string) => void }) {
-  const [selected, setSelected] = useState(entry.versions.length - 1);
-  const current = entry.versions[selected]!;
+  const [selected, setSelected] = useState(Math.max(0, entry.versions.length - 1));
+  const current = entry.versions[selected] ?? entry.versions[0];
+  if (!current) {
+    return (
+      <article className="mlreview-card">
+        <div className="mlreview-card-heading">
+          <div>
+            <span className="mlreview-kicker">
+              {entry.kind === 'room' ? 'Test room' : 'Character identity'}
+            </span>
+            <h3>{entry.title}</h3>
+            <p>{entry.summary}</p>
+          </div>
+          <span className="mlreview-count">0 versions</span>
+        </div>
+        <p className="text-xs text-ink3">No review renders available yet for this entry.</p>
+      </article>
+    );
+  }
   return (
     <article className="mlreview-card">
       <div className="mlreview-card-heading">

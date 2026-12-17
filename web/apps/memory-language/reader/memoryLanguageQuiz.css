@@ -323,9 +323,9 @@
   align-items: center;
   margin: 14px 0 20px;
   padding: 10px 12px;
-  border: 1px solid var(--ml-line);
-  border-radius: 10px;
-  background: var(--ml-panel);
+  border: 1px solid var(--border-default, var(--ml-line));
+  border-radius: var(--radius, 0.375rem);
+  background: var(--surface-75, var(--ml-panel));
 }
 
 .mlbible-passport > div:first-child {
@@ -436,10 +436,10 @@
   flex: 1 1 12rem;
   min-width: 0;
   max-width: 420px;
-  padding: 9px 12px;
-  border: 1px solid var(--ml-line2);
-  border-radius: 10px;
-  background: var(--ml-panel);
+  padding: 8px 12px;
+  border: 1px solid var(--border-default, var(--ml-line2));
+  border-radius: var(--radius, 0.375rem);
+  background: var(--field, var(--ml-panel));
   color: var(--ml-ink);
   font-size: 13px;
 }

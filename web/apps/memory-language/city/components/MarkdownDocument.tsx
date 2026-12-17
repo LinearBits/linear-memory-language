@@ -74,12 +74,12 @@ function Inlines({ nodes }: { readonly nodes: readonly Inline[] }) {
 }
 
 const HEADING_CLASS: Record<number, string> = {
-  1: 'text-2xl font-bold mt-2 mb-3',
-  2: 'text-xl font-bold mt-8 mb-3 border-b border-edge pb-1.5',
-  3: 'text-lg font-semibold mt-6 mb-2',
-  4: 'text-base font-semibold mt-5 mb-2',
-  5: 'text-sm font-semibold mt-4 mb-1.5',
-  6: 'text-sm font-semibold mt-4 mb-1.5 text-ink2',
+  1: 'heading-title mt-2 mb-3',
+  2: 'heading-section mt-8 mb-3 border-b border-border-default pb-2',
+  3: 'heading-subSection mt-6 mb-2',
+  4: 'heading-default mt-5 mb-2',
+  5: 'heading-compact mt-4 mb-1.5',
+  6: 'heading-compact mt-4 mb-1.5 text-foreground-light',
 };
 
 function alignClass(align: Align | undefined): string | undefined {
@@ -141,16 +141,16 @@ function BlockView({ block }: { readonly block: Block }): ReactNode {
       return <List list={block} />;
     case 'table':
       return (
-        <div className="my-3 max-w-full overflow-x-auto rounded-[var(--radius)] border border-edge print:overflow-visible">
+        <div className="my-3 max-w-full overflow-x-auto rounded-[var(--radius)] border border-border-default bg-surface-100 print:overflow-visible">
           <table className={cn(chromeText.xs, 'w-full border-collapse text-start')}>
-            <thead className="bg-panel2 text-ink">
+            <thead className="bg-surface-75 text-text">
               <tr>
                 {block.head.map((cell, index) => (
                   <th
                     key={index}
                     scope="col"
                     className={cn(
-                      'border-b border-edge px-2.5 py-1.5 align-bottom font-semibold',
+                      'border-b border-border-default px-2.5 py-1.5 align-bottom font-semibold',
                       alignClass(block.align[index]),
                     )}
                   >
@@ -161,7 +161,7 @@ function BlockView({ block }: { readonly block: Block }): ReactNode {
             </thead>
             <tbody>
               {block.rows.map((row, rowIndex) => (
-                <tr key={rowIndex} className="border-b border-edge last:border-b-0">
+                <tr key={rowIndex} className="border-b border-border-default last:border-b-0">
                   {row.map((cell, index) => (
                     <td
                       key={index}
@@ -181,20 +181,20 @@ function BlockView({ block }: { readonly block: Block }): ReactNode {
       );
     case 'code':
       return (
-        <pre className="my-3 max-w-full overflow-x-auto rounded-[var(--radius)] border border-edge bg-panel2 p-3 font-mono text-xs leading-relaxed text-ink print:overflow-visible print:whitespace-pre-wrap">
+        <pre className="my-3 max-w-full overflow-x-auto rounded-[var(--radius)] border border-border-default bg-surface-75 p-3 font-mono text-xs leading-relaxed text-text print:overflow-visible print:whitespace-pre-wrap">
           <code>{block.text}</code>
         </pre>
       );
     case 'quote':
       return (
-        <blockquote className="my-3 border-s-4 border-[var(--eh-line)] bg-[var(--eh-soft)] py-1 ps-4 pe-3">
+        <blockquote className="my-3 rounded-[var(--radius)] border border-border-default border-s-[3px] border-s-brand bg-surface-75 py-2 ps-4 pe-3 text-foreground-light">
           {block.children.map((child, index) => (
             <BlockView key={index} block={child} />
           ))}
         </blockquote>
       );
     case 'rule':
-      return <hr className="my-6 border-edge" />;
+      return <hr className="my-6 border-border-default" />;
   }
 }
 

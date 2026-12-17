@@ -1,16 +1,17 @@
 .memlang-page,
 .mlqd,
 .mlqd-dock {
-  --ml-bg: var(--bg);
-  --ml-bg2: var(--surface);
-  --ml-panel: var(--surface);
-  --ml-panel2: var(--surface-2);
-  --ml-panel3: color-mix(in oklab, var(--surface) 93%, var(--text));
-  --ml-line: var(--border);
-  --ml-line2: var(--border);
+  --ml-bg: var(--studio, var(--bg));
+  --ml-bg2: var(--surface-75, var(--surface));
+  --ml-panel: var(--surface-100, var(--surface));
+  --ml-panel2: var(--surface-200, var(--surface-2));
+  --ml-panel3: var(--surface-300, color-mix(in oklab, var(--surface) 93%, var(--text)));
+  --ml-overlay: var(--overlay, var(--surface));
+  --ml-line: var(--border-default, var(--border));
+  --ml-line2: var(--border-overlay, var(--border-default, var(--border)));
   --ml-ink: var(--text);
-  --ml-mut: var(--text-2);
-  --ml-dim: var(--text-3);
+  --ml-mut: var(--foreground-light, var(--text-2));
+  --ml-dim: var(--foreground-lighter, var(--text-3));
   --ml-green: var(--accent);
   --ml-green-deep: var(--accent-bg);
   --ml-amber: var(--warn);
@@ -19,11 +20,11 @@
   --ml-teal: var(--accent-text);
   --ml-pink: color-mix(in oklab, #ef8fb4 52%, var(--text));
   --ml-blue: color-mix(in oklab, #6aa6f5 56%, var(--text));
-  --ml-slate: var(--text-2);
+  --ml-slate: var(--foreground-light, var(--text-2));
   --ml-hot-ink: var(--accent-contrast);
   --ml-green-ink: var(--accent-text);
   --ml-red-light: var(--bad-text);
-  --ml-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
-  --ml-sans: var(--sans, ui-sans-serif, system-ui, sans-serif);
-  --ml-mono: var(--mono, ui-monospace, Menlo, monospace);
+  --ml-serif: var(--sans, 'Inter', ui-sans-serif, system-ui, sans-serif);
+  --ml-sans: var(--sans, 'Inter', ui-sans-serif, system-ui, sans-serif);
+  --ml-mono: var(--mono, 'Source Code Pro', 'JetBrains Mono', ui-monospace, Menlo, monospace);
 }
