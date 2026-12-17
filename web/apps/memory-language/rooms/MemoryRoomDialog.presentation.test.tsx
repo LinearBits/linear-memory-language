@@ -115,7 +115,7 @@ vi.mock('@/hooks/useProblemPager', () => ({
 // must not make.
 vi.mock('@/platform/api/contentApi', () => ({
   pullContentProblem: () => Promise.resolve(null),
-  pullContentProblemResult: () => Promise.resolve({ ok: true, status: 200, data: null }),
+  pullProblemSolutions: () => Promise.resolve({ ok: true, status: 200, data: null }),
 }));
 
 afterEach(() => {
