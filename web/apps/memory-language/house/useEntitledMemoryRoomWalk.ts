@@ -41,6 +41,7 @@ import {
 import {
   buildMemoryRoomWalk,
   useMemoryRoomWalk,
+  type HouseMemoryRoomWalk,
   type MemoryRoomDoor,
   type MemoryRoomWalk,
 } from '@/surfaces/learning/learn/memory-rooms/useMemoryRoomWalk';
@@ -85,7 +86,14 @@ export type EntitledMemoryRoomWalk = MemoryRoomWalk &
   }>;
 
 export function useEntitledMemoryRoomWalk(): EntitledMemoryRoomWalk {
-  const walk = useMemoryRoomWalk();
+  return useEntitledMemoryRoomWalkFrom(useMemoryRoomWalk());
+}
+
+/**
+ * Narrow an existing house walk without mounting a second `useMemoryRoomWalk`
+ * (avoids duplicate preview fetches and walk state inside dialogs).
+ */
+export function useEntitledMemoryRoomWalkFrom(walk: HouseMemoryRoomWalk): EntitledMemoryRoomWalk {
   const { catalog } = useCatalog();
   const { allowed: scenesAllowed } = usePremiumFeature(PROBLEM_SCENES);
   const { allowed: libraryAllowed } = usePremiumFeature(PREMIUM_CONTENT);

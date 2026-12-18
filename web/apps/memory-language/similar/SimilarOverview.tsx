@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { BookOpenText, Brain, Code2, Columns2, Lock } from 'lucide-react';
+import { BookOpenText, Brain, Code2, Columns2, Equal, Lock } from 'lucide-react';
 import { DifficultyChip } from '@linearbits/design/components';
 import type { SimilarProblem } from '@/content/similarProblems';
 import type { TwoPointerMemoryEntry } from '@/content/twoPointerMemoryFamily';
@@ -50,6 +50,12 @@ function ProblemPlate({
 }>) {
   const meta = pluginMetaFor(side.item);
   const { door } = side;
+  const patternDuplicatesTag = Boolean(
+    meta?.pattern &&
+      [...sharedTags, ...ownTags].some(
+        (tag) => tag.trim().toLowerCase() === meta.pattern!.trim().toLowerCase(),
+      ),
+  );
   return (
     <article className="psim-plate" aria-label={`${side.label}: ${side.title}`}>
       <header className="psim-plate__head">
@@ -74,7 +80,9 @@ function ProblemPlate({
       </header>
       <div className="psim-plate__facts">
         {side.difficulty ? <DifficultyChip difficulty={side.difficulty} /> : null}
-        {meta?.pattern ? <span className="psim-fact">{meta.pattern}</span> : null}
+        {meta?.pattern && !patternDuplicatesTag ? (
+          <span className="psim-fact">{meta.pattern}</span>
+        ) : null}
         {side.progress !== 'todo' ? (
           <span className="psim-fact" data-progress={side.progress}>
             <ProgressGlyph progress={side.progress} />
@@ -153,6 +161,8 @@ export function SimilarOverview({
   const leftMeta = pluginMetaFor(left.item);
   const rightMeta = pluginMetaFor(right.item);
   const samePattern = Boolean(leftMeta?.pattern && leftMeta.pattern === rightMeta?.pattern);
+  const timeSame = sameComplexity(leftMeta?.timeComplexity, rightMeta?.timeComplexity);
+  const spaceSame = sameComplexity(leftMeta?.spaceComplexity, rightMeta?.spaceComplexity);
   const time = complexityVerdict(leftMeta?.timeComplexity, rightMeta?.timeComplexity);
   const space = complexityVerdict(leftMeta?.spaceComplexity, rightMeta?.spaceComplexity);
 
@@ -178,52 +188,67 @@ export function SimilarOverview({
         {familySource && familyComparison ? (
           <details className="psim-spine__inference">
             <summary>Check the pointer moves</summary>
-            <p>
-              <strong>{familySource.title}:</strong> {familySource.invariant}
-            </p>
-            <p>
-              <strong>{familyComparison.title}:</strong> {familyComparison.invariant}
-            </p>
+            <div className="psim-spine__proofs">
+              <p>
+                <strong>{familySource.title}</strong>
+                <span>{familySource.invariant}</span>
+              </p>
+              <p>
+                <strong>{familyComparison.title}</strong>
+                <span>{familyComparison.invariant}</span>
+              </p>
+            </div>
           </details>
         ) : null}
-        <dl className="psim-spine__facts">
-          {samePattern ? (
-            <div>
-              <dt>Pattern</dt>
-              <dd>{leftMeta?.pattern}</dd>
-            </div>
-          ) : null}
-          {tags.shared.length ? (
-            <div>
-              <dt>Shared tags</dt>
-              <dd>{tags.shared.join(', ')}</dd>
-            </div>
-          ) : null}
-          {step ? (
-            <div>
-              <dt>Difficulty</dt>
-              <dd>{step}</dd>
-            </div>
-          ) : null}
-          {time ? (
-            <div data-same={sameComplexity(leftMeta?.timeComplexity, rightMeta?.timeComplexity)}>
-              <dt>Time</dt>
-              <dd>{time}</dd>
-            </div>
-          ) : null}
-          {space ? (
-            <div data-same={sameComplexity(leftMeta?.spaceComplexity, rightMeta?.spaceComplexity)}>
-              <dt>Space</dt>
-              <dd>{space}</dd>
-            </div>
-          ) : null}
-        </dl>
+        {samePattern || tags.shared.length || step || time || space ? (
+          <dl className="psim-spine__facts">
+            {samePattern ? (
+              <div data-same="true">
+                <dt>Pattern</dt>
+                <dd>
+                  <Equal aria-hidden="true" />
+                  {leftMeta?.pattern}
+                </dd>
+              </div>
+            ) : null}
+            {tags.shared.length ? (
+              <div>
+                <dt>Shared tags</dt>
+                <dd>{tags.shared.join(', ')}</dd>
+              </div>
+            ) : null}
+            {step ? (
+              <div>
+                <dt>Difficulty</dt>
+                <dd>{step}</dd>
+              </div>
+            ) : null}
+            {time ? (
+              <div data-same={timeSame ? 'true' : undefined}>
+                <dt>Time</dt>
+                <dd>
+                  {timeSame ? <Equal aria-hidden="true" /> : null}
+                  {time}
+                </dd>
+              </div>
+            ) : null}
+            {space ? (
+              <div data-same={spaceSame ? 'true' : undefined}>
+                <dt>Space</dt>
+                <dd>
+                  {spaceSame ? <Equal aria-hidden="true" /> : null}
+                  {space}
+                </dd>
+              </div>
+            ) : null}
+          </dl>
+        ) : null}
         <div className="psim-spine__next">
+          <button type="button" className="psim-spine__cta" onClick={() => onMode('code')}>
+            <Code2 aria-hidden="true" /> Compare the code
+          </button>
           <button type="button" onClick={() => onMode('approach')}>
             <BookOpenText aria-hidden="true" /> Compare the approach
-          </button>
-          <button type="button" onClick={() => onMode('code')}>
-            <Code2 aria-hidden="true" /> Compare the code
           </button>
           {roomsEnabled ? (
             <button type="button" onClick={() => onMode('rooms')}>

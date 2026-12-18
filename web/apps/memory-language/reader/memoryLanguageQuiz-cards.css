@@ -42,14 +42,13 @@
   gap: 5px;
   align-items: center;
   padding: 3px 8px;
-  border-radius: 999px;
+  border-radius: var(--radius-xs, 4px);
   background: var(--ml-panel2);
   color: var(--ml-green-ink);
   font-family: var(--ml-mono);
-  font-size: 9.5px;
-  letter-spacing: 0.08em;
+  font-size: 11px;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  backdrop-filter: blur(8px);
 }
 
 .mlbible-answer-panel {
@@ -529,15 +528,14 @@
   left: 10px;
   padding: 4px 9px;
   border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
-  border-radius: 999px;
+  border-radius: var(--radius-xs, 4px);
   background: var(--ml-panel2);
   color: var(--ml-green-ink);
   font-family: var(--ml-mono);
-  font-size: 9.5px;
+  font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  backdrop-filter: blur(8px);
 }
 
 .mlbible-pillars__body {

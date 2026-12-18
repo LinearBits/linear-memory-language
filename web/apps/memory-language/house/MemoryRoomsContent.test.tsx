@@ -137,8 +137,6 @@ vi.mock('@/content/catalogLock', async (importOriginal) => {
 
 vi.mock('@/shell/AppHeaderContext', () => ({
   useAppHeader: appHeader,
-  useAppHeaderPageBarInHeader: () => false,
-  AppHeaderPageBar: ({ children }: { children: ReactNode }) => children,
 }));
 
 // The panel itself is app-wide (AuthDialogHost); the page only owes the

@@ -28,3 +28,10 @@ catalog/designed/batch-prompts/
 # Python bytecode caches
 __pycache__/
 *.py[cod]
+
+# Local agent skills
+.agents/*
+!.agents/hooks.json
+!.agents/scripts/
+!.agents/scripts/format_and_lint.sh
+skills-lock.json

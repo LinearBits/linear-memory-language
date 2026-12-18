@@ -1,0 +1,39 @@
+# Big O City · LinearBits Memory Language
+
+> Interactive 3D city and open Memory Room library mapping 380 coding interview problems across 22 topics to visual rooms, patterns, and Big-O complexity cues.
+
+## Surfaces
+
+- [Big O City (3D world)](https://city.linearbits.com/): Explore 16 architectural districts representing algorithmic paradigms and data structures.
+- [Memory Room Gallery](https://city.linearbits.com/?view=gallery): Browse and filter 380 illustrated problem rooms by topic, pattern, and complexity.
+- [Room catalog JSON](https://city.linearbits.com/data/rooms.json): Machine-readable index of all 380 rooms.
+
+## Topics
+
+- **arrays** (29 rooms): https://city.linearbits.com/?view=gallery&course=arrays
+- **strings** (39 rooms): https://city.linearbits.com/?view=gallery&course=strings
+- **hash-maps** (11 rooms): https://city.linearbits.com/?view=gallery&course=hash-maps
+- **linked-lists** (19 rooms): https://city.linearbits.com/?view=gallery&course=linked-lists
+- **stacks-queues** (14 rooms): https://city.linearbits.com/?view=gallery&course=stacks-queues
+- **trees** (48 rooms): https://city.linearbits.com/?view=gallery&course=trees
+- **tries** (3 rooms): https://city.linearbits.com/?view=gallery&course=tries
+- **heaps** (1 rooms): https://city.linearbits.com/?view=gallery&course=heaps
+- **matrices** (18 rooms): https://city.linearbits.com/?view=gallery&course=matrices
+- **database** (1 rooms): https://city.linearbits.com/?view=gallery&course=database
+- **backtracking** (20 rooms): https://city.linearbits.com/?view=gallery&course=backtracking
+- **graphs** (33 rooms): https://city.linearbits.com/?view=gallery&course=graphs
+- **binary-search** (13 rooms): https://city.linearbits.com/?view=gallery&course=binary-search
+- **dynamic-programming** (28 rooms): https://city.linearbits.com/?view=gallery&course=dynamic-programming
+- **greedy** (1 rooms): https://city.linearbits.com/?view=gallery&course=greedy
+- **sliding-window** (1 rooms): https://city.linearbits.com/?view=gallery&course=sliding-window
+- **sorting** (7 rooms): https://city.linearbits.com/?view=gallery&course=sorting
+- **intervals** (10 rooms): https://city.linearbits.com/?view=gallery&course=intervals
+- **prefix-sum** (3 rooms): https://city.linearbits.com/?view=gallery&course=prefix-sum
+- **math** (39 rooms): https://city.linearbits.com/?view=gallery&course=math
+- **streams-io** (12 rooms): https://city.linearbits.com/?view=gallery&course=streams-io
+- **design** (30 rooms): https://city.linearbits.com/?view=gallery&course=design
+
+## Optional
+
+- [LinearBits Memory System](https://linearbits.com/learn/memory): Interactive Memory Language lessons, quizzes, and study workspace.
+- [Full room directory](https://city.linearbits.com/llms-full.txt): Plain-text list of all 380 rooms with patterns, complexities, and scene cues.

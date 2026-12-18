@@ -11,7 +11,8 @@
   "license": "SEE LICENSE IN LICENSE-MAP.md",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build:seo": "node scripts/build-seo-assets.mjs",
+    "build": "node scripts/build-seo-assets.mjs && tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "node --test scripts/export-integrity.test.mjs scripts/refresh-manifest.test.mjs scripts/gallery.test.mjs",
     "check:content": "node scripts/check-public-export.mjs",

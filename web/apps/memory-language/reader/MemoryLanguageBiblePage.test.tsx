@@ -86,6 +86,14 @@ describe('MemoryLanguageBiblePage', () => {
     expect(screen.getByText(MEMORY_LANGUAGE_PROMISE)).toBeTruthy();
   });
 
+  it('demotes the hero heading to h2 when embedded inside MemoryHubPage', () => {
+    render(<MemoryLanguageBiblePage embedded />);
+    expect(screen.queryByRole('heading', { level: 1 })).toBeNull();
+    expect(
+      screen.getAllByRole('heading', { level: 2 }).some((h) => h.textContent === MEMORY_LANGUAGE_HUB_H1),
+    ).toBe(true);
+  });
+
   it('opens with the BFS scene and the backtracking demo side by side', () => {
     renderPage();
 

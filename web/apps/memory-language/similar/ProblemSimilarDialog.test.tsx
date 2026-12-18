@@ -130,6 +130,9 @@ vi.mock('../house/useEntitledMemoryRoomWalk', () => ({
   useEntitledMemoryRoomWalk: () => ({
     door: (id: string) => (mocks.roomed.has(id) && !mocks.locked.has(id) ? door(id) : undefined),
   }),
+  useEntitledMemoryRoomWalkFrom: () => ({
+    door: (id: string) => (mocks.roomed.has(id) && !mocks.locked.has(id) ? door(id) : undefined),
+  }),
 }));
 
 vi.mock('../house/useMemoryRoomView', () => ({
@@ -449,5 +452,75 @@ describe('ProblemSimilarDialog', () => {
     const { dialog } = renderDialog();
     expect(within(dialog).getByRole('status').textContent).toBe('Finding similar problems…');
     expect(within(dialog).queryByText('No similar problems yet')).toBeNull();
+  });
+
+  it('filters a large family rail by search, focuses with /, and clears on Escape first', () => {
+    mocks.familyCatalog = true;
+    const onClose = vi.fn();
+    render(
+      <ProblemSimilarDialog
+        open
+        onClose={onClose}
+        item={FAMILY_ITEMS['prep-trees-lowest-common-ancestor-of-a-binary-tree-iii']!}
+      />,
+    );
+    const dialog = screen.getByRole('dialog');
+    const search = within(dialog).getByRole('searchbox', { name: 'Filter similar problems' });
+    fireEvent.keyDown(dialog, { key: '/' });
+    expect(document.activeElement).toBe(search);
+
+    fireEvent.change(search, { target: { value: 'zzzz-no-match' } });
+    expect(within(dialog).getByText(/No problems match/)).toBeTruthy();
+
+    fireEvent.keyDown(dialog, { key: 'Escape' });
+    expect((search as HTMLInputElement).value).toBe('');
+    expect(onClose).not.toHaveBeenCalled();
+
+    fireEvent.change(search, { target: { value: 'intersection' } });
+    expect(dialog.querySelectorAll('.psim-row').length).toBeGreaterThan(0);
+    expect(dialog.querySelectorAll('.psim-row').length).toBeLessThan(24);
+  });
+
+  it('keeps swap consistent across Approach split and Overview without dropping content', () => {
+    const { dialog } = renderDialog();
+    fireEvent.click(within(dialog).getByRole('tab', { name: /Approach split/ }));
+    const swapBtn = within(dialog).getByRole('button', { name: /Swap sides/ });
+    expect(swapBtn.getAttribute('aria-pressed')).toBe('false');
+    fireEvent.click(swapBtn);
+    expect(swapBtn.getAttribute('aria-pressed')).toBe('true');
+
+    const headers = [...dialog.querySelectorAll('.psim-approach__row--head [role="columnheader"]')];
+    expect(headers[1]?.textContent).toBe('Three sum');
+    expect(headers[2]?.textContent).toBe('Two sum');
+
+    fireEvent.click(within(dialog).getByRole('tab', { name: /Overview/ }));
+    const plates = [...dialog.querySelectorAll('.psim-plate__title')].map((el) => el.textContent);
+    expect(plates).toEqual(['Three sum', 'Two sum']);
+  });
+
+  it('disables comparison mode tabs when a problem has no similar neighbours', () => {
+    mocks.neighbours = [];
+    const { dialog } = renderDialog();
+    expect(within(dialog).getByText('No similar problems yet')).toBeTruthy();
+    const tabs = within(dialog).getAllByRole('tab') as HTMLButtonElement[];
+    expect(tabs.every((tab) => tab.disabled)).toBe(true);
+  });
+
+  it('strips redundant Level prefixes inside grouped family rows', () => {
+    mocks.familyCatalog = true;
+    render(
+      <ProblemSimilarDialog
+        open
+        onClose={vi.fn()}
+        item={FAMILY_ITEMS['prep-trees-lowest-common-ancestor-of-a-binary-tree-iii']!}
+      />,
+    );
+    const rail = within(screen.getByRole('dialog')).getByRole('navigation', {
+      name: 'Similar problems',
+    });
+    const relationTexts = [...rail.querySelectorAll('.psim-row__relation')].map(
+      (el) => el.textContent,
+    );
+    expect(relationTexts.some((text) => /^Level \d+/.test(text ?? ''))).toBe(false);
   });
 });

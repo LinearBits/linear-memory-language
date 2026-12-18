@@ -1,0 +1,449 @@
+# Big O City — Complete Memory Room Directory
+
+> 380 problem rooms across 22 topics from LinearBits Memory Language.
+
+## arrays (29)
+
+- **two sum sorted** (`two-sum-sorted`) — Opposing two pointers; O(n); scene: sum too big, right steps in. Spec: https://city.linearbits.com/data/rooms/two-sum-sorted.json
+- **max subarray sum k** (`max-subarray-sum-k`) — Fixed-size sliding window; O(n); scene: add entering, subtract leaving, keep max. Spec: https://city.linearbits.com/data/rooms/max-subarray-sum-k.json
+- **longest substring** (`longest-substring`) — Variable-size sliding window; O(n); scene: left jumps past the repeat. Spec: https://city.linearbits.com/data/rooms/longest-substring.json
+- **bubble sort** (`bubble-sort`) — Adjacent-swap sorting; O(n²); scene: largest floats to the end. Spec: https://city.linearbits.com/data/rooms/bubble-sort.json
+- **selection sort** (`selection-sort`) — Selection sort; O(n²); scene: find the minimum, swap it in. Spec: https://city.linearbits.com/data/rooms/selection-sort.json
+- **insertion sort** (`insertion-sort`) — Insertion sort; O(n²); scene: shift larger right, drop key in. Spec: https://city.linearbits.com/data/rooms/insertion-sort.json
+- **merge sort** (`merge-sort`) — Bottom-up merge sort; O(n log n); scene: merge neighbours, widths double each pass. Spec: https://city.linearbits.com/data/rooms/merge-sort.json
+- **quick sort** (`quick-sort`) — Lomuto partition quicksort; O(n²) worst; O(n log n) average; scene: pivot crashes; sides recurse separately. Spec: https://city.linearbits.com/data/rooms/quick-sort.json
+- **heap sort** (`heap-sort`) — In-place max-heap sort; O(n log n); scene: largest leaves; new root sifts. Spec: https://city.linearbits.com/data/rooms/heap-sort.json
+- **find duplicate and missing** (`prep-arrays-find-duplicate-and-missing`) — XOR + math; O(n); scene: one set bit splits pairs. Spec: https://city.linearbits.com/data/rooms/prep-arrays-find-duplicate-and-missing.json
+- **find duplicate number** (`prep-arrays-find-duplicate-number`) — Floyd cycle; O(n); scene: ring entrance is the duplicate. Spec: https://city.linearbits.com/data/rooms/prep-arrays-find-duplicate-number.json
+- **find intersection of two sorted** (`prep-arrays-find-intersection-of-two-sorted`) — Two pointers; O(n+m); scene: tie takes, else advance smaller. Spec: https://city.linearbits.com/data/rooms/prep-arrays-find-intersection-of-two-sorted.json
+- **find majority element** (`prep-arrays-find-majority-element`) — Boyer-Moore voting; O(n); scene: rivals cancel, survivor is majority. Spec: https://city.linearbits.com/data/rooms/prep-arrays-find-majority-element.json
+- **jump game** (`prep-arrays-jump-game`) — Greedy reach; O(n); scene: reach only ever stretches forward. Spec: https://city.linearbits.com/data/rooms/prep-arrays-jump-game.json
+- **max product of subarray** (`prep-arrays-max-product-of-subarray`) — Track min/max product; O(n); scene: a negative swaps high, low. Spec: https://city.linearbits.com/data/rooms/prep-arrays-max-product-of-subarray.json
+- **max profit selling stocks** (`prep-arrays-max-profit-selling-stocks`) — One pass min price; O(n); scene: cheapest buy follows behind you. Spec: https://city.linearbits.com/data/rooms/prep-arrays-max-profit-selling-stocks.json
+- **max rectangle in histogram** (`prep-arrays-max-rectangle-in-histogram`) — Monotonic stack; O(n); scene: shorter arrival settles popped rectangles. Spec: https://city.linearbits.com/data/rooms/prep-arrays-max-rectangle-in-histogram.json
+- **max sum of subarray size k** (`prep-arrays-max-sum-of-subarray-size-k`) — Sliding window; O(n); scene: add entering, drop the leaving. Spec: https://city.linearbits.com/data/rooms/prep-arrays-max-sum-of-subarray-size-k.json
+- **merge two sorted arrays** (`prep-arrays-merge-two-sorted-arrays`) — Merge from end; O(n+m); scene: fill from back, larger first. Spec: https://city.linearbits.com/data/rooms/prep-arrays-merge-two-sorted-arrays.json
+- **move all zeros to end** (`prep-arrays-move-all-zeros-to-end`) — Two pointers; O(n); scene: non-zeros rake forward, zeros trail. Spec: https://city.linearbits.com/data/rooms/prep-arrays-move-all-zeros-to-end.json
+- **next permutation** (`prep-arrays-next-permutation`) — Scan from right; O(n); scene: swap the dip, flip tail. Spec: https://city.linearbits.com/data/rooms/prep-arrays-next-permutation.json
+- **remove duplicates in place** (`prep-arrays-remove-duplicates-in-place`) — Two pointers; O(n); scene: write only when value changes. Spec: https://city.linearbits.com/data/rooms/prep-arrays-remove-duplicates-in-place.json
+- **reverse array** (`prep-arrays-reverse-array`) — Two pointers swap; O(n); scene: swap the ends, step inward. Spec: https://city.linearbits.com/data/rooms/prep-arrays-reverse-array.json
+- **rotate array** (`prep-arrays-rotate-array`) — Reverse segments; O(n); scene: reverse whole, then each piece. Spec: https://city.linearbits.com/data/rooms/prep-arrays-rotate-array.json
+- **self exclude product** (`prep-arrays-self-exclude-product`) — Prefix + suffix pass; O(n); scene: everything except me, two passes. Spec: https://city.linearbits.com/data/rooms/prep-arrays-self-exclude-product.json
+- **task scheduler** (`prep-arrays-task-scheduler`) — Frequency Counting + Greedy Formula; O(n); scene: hottest tasks set the frame. Spec: https://city.linearbits.com/data/rooms/prep-arrays-task-scheduler.json
+- **trap most water** (`prep-arrays-trap-most-water`) — Two pointers; O(n); scene: width times shorter; move shorter. Spec: https://city.linearbits.com/data/rooms/prep-arrays-trap-most-water.json
+- **trap rain water** (`prep-arrays-trap-rain-water`) — Two pointers; O(n); scene: lower side-max decides the water. Spec: https://city.linearbits.com/data/rooms/prep-arrays-trap-rain-water.json
+- **two sum** (`prep-arrays-two-sum`) — Hash map; O(n); scene: complement already on its hook. Spec: https://city.linearbits.com/data/rooms/prep-arrays-two-sum.json
+
+## strings (39)
+
+- **valid palindrome core** (`valid-palindrome-core`) — Two pointers; O(n); scene: Ends match, step both inward. Spec: https://city.linearbits.com/data/rooms/valid-palindrome-core.json
+- **count words obtained after adding a letter** (`prep-strings-count-words-obtained-after-adding-a-letter`) — Bitmask Hash Set; O(n·26); scene: Drop one letter, then lookup. Spec: https://city.linearbits.com/data/rooms/prep-strings-count-words-obtained-after-adding-a-letter.json
+- **custom sort string** (`prep-strings-custom-sort-string`) — Counting; O(n); scene: Ordered letters first, leftovers after. Spec: https://city.linearbits.com/data/rooms/prep-strings-custom-sort-string.json
+- **find all subset words** (`prep-strings-find-all-subset-words`) — Multiset match; O(n); scene: No letter beyond text's count. Spec: https://city.linearbits.com/data/rooms/prep-strings-find-all-subset-words.json
+- **find anagram substring indices** (`prep-strings-find-anagram-substring-indices`) — Sliding window freq; O(n); scene: All counts zero means anagram. Spec: https://city.linearbits.com/data/rooms/prep-strings-find-anagram-substring-indices.json
+- **find and replace in string** (`prep-strings-find-and-replace-in-string`) — Index Map; O(n); scene: Rebuild anew; indices never shift. Spec: https://city.linearbits.com/data/rooms/prep-strings-find-and-replace-in-string.json
+- **find first unique character** (`prep-strings-find-first-unique-character`) — Frequency map; O(n); scene: Count all, then first singleton. Spec: https://city.linearbits.com/data/rooms/prep-strings-find-first-unique-character.json
+- **find repeated substrings size k** (`prep-strings-find-repeated-substrings-size-k`) — Hash set substrings; O(n·k); scene: Second sighting means a repeat. Spec: https://city.linearbits.com/data/rooms/prep-strings-find-repeated-substrings-size-k.json
+- **group anagrams** (`prep-strings-group-anagrams`) — Hash by signature; O(n·k); scene: Same letter counts, same hook. Spec: https://city.linearbits.com/data/rooms/prep-strings-group-anagrams.json
+- **group shifted strings** (`prep-strings-group-shifted-strings`) — Hash Map (diff key); O(n·L); scene: Same letter gaps, wrapped round. Spec: https://city.linearbits.com/data/rooms/prep-strings-group-shifted-strings.json
+- **is anagram** (`prep-strings-is-anagram`) — Frequency count; O(n); scene: Adds and removes cancel out. Spec: https://city.linearbits.com/data/rooms/prep-strings-is-anagram.json
+- **is isomorphic** (`prep-strings-is-isomorphic`) — Bijection map; O(n); scene: Each letter keeps one partner. Spec: https://city.linearbits.com/data/rooms/prep-strings-is-isomorphic.json
+- **longest common prefix** (`prep-strings-longest-common-prefix`) — Vertical scan; O(n·m); scene: Stop at first column mismatch. Spec: https://city.linearbits.com/data/rooms/prep-strings-longest-common-prefix.json
+- **longest happy string** (`prep-strings-longest-happy-string`) — Greedy (pick highest count); O(a+b+c); scene: Best unless it makes three. Spec: https://city.linearbits.com/data/rooms/prep-strings-longest-happy-string.json
+- **longest palindromic substring** (`prep-strings-longest-palindromic-substring`) — Expand center; O(n^2); scene: grow outward from every centre. Spec: https://city.linearbits.com/data/rooms/prep-strings-longest-palindromic-substring.json
+- **longest substring with unique** (`prep-strings-longest-substring-with-unique`) — Sliding window; O(n); scene: left edge jumps past duplicate. Spec: https://city.linearbits.com/data/rooms/prep-strings-longest-substring-with-unique.json
+- **min insertions to form palin** (`prep-strings-min-insertions-to-form-palin`) — DP palindrome; O(n^2); scene: matching ends add two inside. Spec: https://city.linearbits.com/data/rooms/prep-strings-min-insertions-to-form-palin.json
+- **min window substring** (`prep-strings-min-window-substring`) — Sliding window; O(n); scene: grow until covered, then shrink. Spec: https://city.linearbits.com/data/rooms/prep-strings-min-window-substring.json
+- **minimum add to make parentheses valid** (`prep-strings-minimum-add-to-make-parentheses-valid`) — Counter; O(n); scene: stranded close needs an open. Spec: https://city.linearbits.com/data/rooms/prep-strings-minimum-add-to-make-parentheses-valid.json
+- **minimum remove to make valid parentheses** (`prep-strings-minimum-remove-to-make-valid-parentheses`) — Stack of unmatched indices; O(n); scene: unmatched brackets are erased. Spec: https://city.linearbits.com/data/rooms/prep-strings-minimum-remove-to-make-valid-parentheses.json
+- **minimum time difference** (`prep-strings-minimum-time-difference`) — Sort + Wrap-around; O(n log n); scene: the clock wraps past midnight. Spec: https://city.linearbits.com/data/rooms/prep-strings-minimum-time-difference.json
+- **minimum time to make rope colorful** (`prep-strings-minimum-time-to-make-rope-colorful`) — Greedy (keep max in group); O(n); scene: in each colour run keep biggest. Spec: https://city.linearbits.com/data/rooms/prep-strings-minimum-time-to-make-rope-colorful.json
+- **number of matching subsequences** (`prep-strings-number-of-matching-subsequences`) — Multi-pointer Buckets; O(|s| + Σ|word|); scene: words wait at next letter. Spec: https://city.linearbits.com/data/rooms/prep-strings-number-of-matching-subsequences.json
+- **number of steps to reduce a number in binary representation** (`prep-strings-number-of-steps-to-reduce-a-number-in-binary-representation`) — Right-to-Left with Carry; O(n); scene: odd bit costs two, carry rides. Spec: https://city.linearbits.com/data/rooms/prep-strings-number-of-steps-to-reduce-a-number-in-binary-representation.json
+- **ransom note** (`prep-strings-ransom-note`) — Char frequency; O(n); scene: every note letter spends one. Spec: https://city.linearbits.com/data/rooms/prep-strings-ransom-note.json
+- **reverse words** (`prep-strings-reverse-words`) — Reverse in place; O(n); scene: reverse all, then each word. Spec: https://city.linearbits.com/data/rooms/prep-strings-reverse-words.json
+- **reverse words in a string** (`prep-strings-reverse-words-in-a-string`) — Split + Reverse; O(n); scene: split, reverse words, rejoin. Spec: https://city.linearbits.com/data/rooms/prep-strings-reverse-words-in-a-string.json
+- **rotate string** (`prep-strings-rotate-string`) — Double string trick; O(n²); scene: The rotation hides inside s+s. Spec: https://city.linearbits.com/data/rooms/prep-strings-rotate-string.json
+- **run length encoding** (`prep-strings-run-length-encoding`) — Run-length; O(n); scene: Same run grows, change flushes. Spec: https://city.linearbits.com/data/rooms/prep-strings-run-length-encoding.json
+- **shortest subarray contains all** (`prep-strings-shortest-subarray-contains-all`) — Sliding window; O(n); scene: Shrink while the sum holds. Spec: https://city.linearbits.com/data/rooms/prep-strings-shortest-subarray-contains-all.json
+- **shortest way to form string** (`prep-strings-shortest-way-to-form-string`) — Two Pointers Greedy; O(|source| · |target|); scene: Restart source, keep target place. Spec: https://city.linearbits.com/data/rooms/prep-strings-shortest-way-to-form-string.json
+- **strings differ by one character** (`prep-strings-strings-differ-by-one-character`) — Wildcard Hash Set; O(n·L); scene: Mask one column, find repeat. Spec: https://city.linearbits.com/data/rooms/prep-strings-strings-differ-by-one-character.json
+- **sum of prefix scores of strings** (`prep-strings-sum-of-prefix-scores-of-strings`) — Trie (count at each node); O(n·L); scene: Each drawer counts passing words. Spec: https://city.linearbits.com/data/rooms/prep-strings-sum-of-prefix-scores-of-strings.json
+- **swap adjacent in lr string** (`prep-strings-swap-adjacent-in-lr-string`) — Two Pointers; O(n); scene: L slides left, R right. Spec: https://city.linearbits.com/data/rooms/prep-strings-swap-adjacent-in-lr-string.json
+- **swap even odd** (`prep-strings-swap-even-odd`) — Adjacent swap; O(n); scene: Swap pairs, stride by two. Spec: https://city.linearbits.com/data/rooms/prep-strings-swap-even-odd.json
+- **text justification** (`prep-strings-text-justification`) — Greedy Line Packing; O(n); scene: Pack greedily, spread slack leftmost. Spec: https://city.linearbits.com/data/rooms/prep-strings-text-justification.json
+- **valid number** (`prep-strings-valid-number`) — Single Pass Flags; O(n); scene: After e, digits start over. Spec: https://city.linearbits.com/data/rooms/prep-strings-valid-number.json
+- **word break** (`prep-strings-word-break`) — DP reachability; O(n³); scene: Reachable cut plus dictionary word. Spec: https://city.linearbits.com/data/rooms/prep-strings-word-break.json
+- **word wrap** (`prep-strings-word-wrap`) — Dynamic Programming over Line Breaks; O(n^2); scene: Slack costs squared, last free. Spec: https://city.linearbits.com/data/rooms/prep-strings-word-wrap.json
+
+## hash-maps (11)
+
+- **frequency counts core** (`frequency-counts-core`) — Frequency map; O(n); scene: A returning value adds a bead to its existing pouch.. Spec: https://city.linearbits.com/data/rooms/frequency-counts-core.json
+- **find k closest to center** (`prep-hash-maps-find-k-closest-to-center`) — Sort by distance to origin; O(n log n); scene: Sort by distance, keep first k. Spec: https://city.linearbits.com/data/rooms/prep-hash-maps-find-k-closest-to-center.json
+- **find kth largest** (`prep-hash-maps-find-kth-largest`) — Quickselect / partition; O(n) average (O(n²) worst); scene: Discard a side, never revisit. Spec: https://city.linearbits.com/data/rooms/prep-hash-maps-find-kth-largest.json
+- **find most popular cost books** (`prep-hash-maps-find-most-popular-cost-books`) — Two-pass frequency map; O(n); scene: Tallest pile's hook names answer. Spec: https://city.linearbits.com/data/rooms/prep-hash-maps-find-most-popular-cost-books.json
+- **find top k frequent elements** (`prep-hash-maps-find-top-k-frequent-elements`) — Frequency map + bucket sort; O(n); scene: The two fullest count drawers fill the k=2 tray.. Spec: https://city.linearbits.com/data/rooms/prep-hash-maps-find-top-k-frequent-elements.json
+- **find top k tweet words in last** (`prep-hash-maps-find-top-k-tweet-words-in-last`) — Time-window filter + frequency map; O(t log t); scene: Recent words only, tallest piles first. Spec: https://city.linearbits.com/data/rooms/prep-hash-maps-find-top-k-tweet-words-in-last.json
+- **find x to make array sum to k** (`prep-hash-maps-find-x-to-make-array-sum-to-k`) — Binary search on answer; O(n log n); scene: Raise the cap, sum only rises. Spec: https://city.linearbits.com/data/rooms/prep-hash-maps-find-x-to-make-array-sum-to-k.json
+- **find year with most population** (`prep-hash-maps-find-year-with-most-population`) — Sweep line / delta map; O(n log n); scene: Births add, deaths subtract, peak. Spec: https://city.linearbits.com/data/rooms/prep-hash-maps-find-year-with-most-population.json
+- **object as key** (`prep-hash-maps-object-as-key`) — Custom hash key / struct map; O(n), O(1) per lookup; scene: Whole pair is one key. Spec: https://city.linearbits.com/data/rooms/prep-hash-maps-object-as-key.json
+- **remove duplicate contacts** (`prep-hash-maps-remove-duplicate-contacts`) — Union-find via email index; O(n·e·log n); scene: One shared email, one family. Spec: https://city.linearbits.com/data/rooms/prep-hash-maps-remove-duplicate-contacts.json
+- **sort pairs** (`prep-hash-maps-sort-pairs`) — Hash map chain reconstruction; O(n); scene: Head is never anyone's value. Spec: https://city.linearbits.com/data/rooms/prep-hash-maps-sort-pairs.json
+
+## linked-lists (19)
+
+- **reverse linked list** (`reverse-linked-list`) — In-place pointer reversal; O(n); scene: old tail becomes the head. Spec: https://city.linearbits.com/data/rooms/reverse-linked-list.json
+- **linked list cycle** (`linked-list-cycle`) — Floyd fast and slow pointers; O(n); scene: Fast laps slow, they meet. Spec: https://city.linearbits.com/data/rooms/linked-list-cycle.json
+- **add two numbers** (`prep-linked-lists-add-two-numbers`) — Digit carry; O(max(n,m)); scene: Sum past ten carries forward. Spec: https://city.linearbits.com/data/rooms/prep-linked-lists-add-two-numbers.json
+- **copy list with random pointer** (`prep-linked-lists-copy-list-with-random-pointer`) — Interweave (3-pass, no map); O(n); scene: Copy hangs right after original. Spec: https://city.linearbits.com/data/rooms/prep-linked-lists-copy-list-with-random-pointer.json
+- **deep copy random pointers** (`prep-linked-lists-deep-copy-random-pointers`) — Hash map clone; O(n); scene: Seen before? Reuse its copy. Spec: https://city.linearbits.com/data/rooms/prep-linked-lists-deep-copy-random-pointers.json
+- **delete every kth node in dll** (`prep-linked-lists-delete-every-kth-node-in-dll`) — DLL walk delete; O(n); scene: Unclip both sides; neighbours rejoin. Spec: https://city.linearbits.com/data/rooms/prep-linked-lists-delete-every-kth-node-in-dll.json
+- **delete node** (`prep-linked-lists-delete-node`) — Copy next then delete; O(1); scene: Become your successor, skip it. Spec: https://city.linearbits.com/data/rooms/prep-linked-lists-delete-node.json
+- **detect loop** (`prep-linked-lists-detect-loop`) — Floyd cycle; O(n); scene: Reset slow; lockstep finds entry. Spec: https://city.linearbits.com/data/rooms/prep-linked-lists-detect-loop.json
+- **find intersection of two lists** (`prep-linked-lists-find-intersection-of-two-lists`) — Two pointers reset; O(n); scene: Swap heads; the lengths equalize. Spec: https://city.linearbits.com/data/rooms/prep-linked-lists-find-intersection-of-two-lists.json
+- **find node** (`prep-linked-lists-find-node`) — Linear scan; O(n); scene: Walk until it matches; stop. Spec: https://city.linearbits.com/data/rooms/prep-linked-lists-find-node.json
+- **flatten doubly linked list** (`prep-linked-lists-flatten-doubly-linked-list`) — DFS flatten; O(n); scene: Child first; tail becomes prev. Spec: https://city.linearbits.com/data/rooms/prep-linked-lists-flatten-doubly-linked-list.json
+- **insert into a sorted circular linked list** (`prep-linked-lists-insert-into-a-sorted-circular-linked-list`) — Circular Scan (3 cases); O(n); scene: the big-to-small seam still fits. Spec: https://city.linearbits.com/data/rooms/prep-linked-lists-insert-into-a-sorted-circular-linked-list.json
+- **last men standing** (`prep-linked-lists-last-men-standing`) — Josephus simulation; O(n*k); scene: the count wraps the ring. Spec: https://city.linearbits.com/data/rooms/prep-linked-lists-last-men-standing.json
+- **merge k sorted lists** (`prep-linked-lists-merge-k-sorted-lists`) — Pairwise Divide-and-Conquer Linked-List Merge; O(n log k); scene: merge pairs, halve the pile. Spec: https://city.linearbits.com/data/rooms/prep-linked-lists-merge-k-sorted-lists.json
+- **merge two sorted lists** (`prep-linked-lists-merge-two-sorted-lists`) — Merge two lists; O(n); scene: leftover chain clips on whole. Spec: https://city.linearbits.com/data/rooms/prep-linked-lists-merge-two-sorted-lists.json
+- **print from end** (`prep-linked-lists-print-from-end`) — Recursion / stack; O(n); scene: unwinding prints the tail first. Spec: https://city.linearbits.com/data/rooms/prep-linked-lists-print-from-end.json
+- **reverse linked list** (`prep-linked-lists-reverse-linked-list`) — Iterative reverse; O(n); scene: hold next before you flip. Spec: https://city.linearbits.com/data/rooms/prep-linked-lists-reverse-linked-list.json
+- **reverse nodes in k group** (`prep-linked-lists-reverse-nodes-in-k-group`) — Iterative Group Reversal; O(n); scene: fewer than k stays put. Spec: https://city.linearbits.com/data/rooms/prep-linked-lists-reverse-nodes-in-k-group.json
+- **sort linked list** (`prep-linked-lists-sort-linked-list`) — Merge sort list; O(n log n); scene: cut the middle, merge back. Spec: https://city.linearbits.com/data/rooms/prep-linked-lists-sort-linked-list.json
+
+## stacks-queues (14)
+
+- **validate parentheses core** (`validate-parentheses-core`) — Stack bracket matching; O(n); scene: Closer must match the top. Spec: https://city.linearbits.com/data/rooms/validate-parentheses-core.json
+- **basic calculator** (`prep-stacks-queues-basic-calculator`) — Stack (push res+sign on '('); O(n); scene: outer sign flips whole inner sum. Spec: https://city.linearbits.com/data/rooms/prep-stacks-queues-basic-calculator.json
+- **buildings with an ocean view** (`prep-stacks-queues-buildings-with-an-ocean-view`) — Right-to-Left Max Scan; O(n); scene: taller than all seaward sees. Spec: https://city.linearbits.com/data/rooms/prep-stacks-queues-buildings-with-an-ocean-view.json
+- **calculate infix** (`prep-stacks-queues-calculate-infix`) — Dual-stack infix calculator; O(n); scene: pending times beats arriving plus. Spec: https://city.linearbits.com/data/rooms/prep-stacks-queues-calculate-infix.json
+- **calculate postfix** (`prep-stacks-queues-calculate-postfix`) — Postfix evaluation stack; O(n); scene: operator folds top two into one. Spec: https://city.linearbits.com/data/rooms/prep-stacks-queues-calculate-postfix.json
+- **decode string** (`prep-stacks-queues-decode-string`) — Dual Stack (counts + strings); O(n·|out|); scene: close bracket multiplies, then appends. Spec: https://city.linearbits.com/data/rooms/prep-stacks-queues-decode-string.json
+- **find max in sliding window** (`prep-stacks-queues-find-max-in-sliding-window`) — Monotonic decreasing deque; O(n); scene: shorter before taller never wins. Spec: https://city.linearbits.com/data/rooms/prep-stacks-queues-find-max-in-sliding-window.json
+- **find moving average in sliding** (`prep-stacks-queues-find-moving-average-in-sliding`) — Sliding window queue + running sum; O(1) per next; scene: what falls off leaves sum. Spec: https://city.linearbits.com/data/rooms/prep-stacks-queues-find-moving-average-in-sliding.json
+- **implement queue with max** (`prep-stacks-queues-implement-queue-with-max`) — Queue + non-increasing max deque; O(1) amortized; scene: Taller newcomer erases shorter predecessors. Spec: https://city.linearbits.com/data/rooms/prep-stacks-queues-implement-queue-with-max.json
+- **implement stack with min** (`prep-stacks-queues-implement-stack-with-min`) — Stack whose nodes carry the running min; O(1) per op; scene: Every plate remembers its min. Spec: https://city.linearbits.com/data/rooms/prep-stacks-queues-implement-stack-with-min.json
+- **infix to postfix** (`prep-stacks-queues-infix-to-postfix`) — Shunting-yard (no parens); O(n); scene: Stronger-or-equal waiters leave first. Spec: https://city.linearbits.com/data/rooms/prep-stacks-queues-infix-to-postfix.json
+- **prefix to postfix** (`prep-stacks-queues-prefix-to-postfix`) — Reverse scan prefix stack; O(n²); scene: Operator fuses the top two. Spec: https://city.linearbits.com/data/rooms/prep-stacks-queues-prefix-to-postfix.json
+- **simplify path** (`prep-stacks-queues-simplify-path`) — Stack; O(n); scene: Dot-dot drops the latest folder. Spec: https://city.linearbits.com/data/rooms/prep-stacks-queues-simplify-path.json
+- **trapping rain water** (`prep-stacks-queues-trapping-rain-water`) — Two Pointers; O(n); scene: The shorter side's max decides. Spec: https://city.linearbits.com/data/rooms/prep-stacks-queues-trapping-rain-water.json
+
+## trees (48)
+
+- **tree traversals** (`tree-traversals`) — Depth-first and breadth-first tree traversal; O(n); scene: Deep first, or level first.. Spec: https://city.linearbits.com/data/rooms/tree-traversals.json
+- **trie** (`trie`) — Prefix tree; O(L) per operation; scene: The box, not the drawer.. Spec: https://city.linearbits.com/data/rooms/trie.json
+- **binary search tree iterator** (`prep-trees-binary-search-tree-iterator`) — Controlled Inorder (stack of left spine); O(1) amortized; scene: The stack holds paused landings.. Spec: https://city.linearbits.com/data/rooms/prep-trees-binary-search-tree-iterator.json
+- **binary tree maximum path sum** (`prep-trees-binary-tree-maximum-path-sum`) — Post-order DFS; O(n); scene: Return one side, count both.. Spec: https://city.linearbits.com/data/rooms/prep-trees-binary-tree-maximum-path-sum.json
+- **binary tree right side view** (`prep-trees-binary-tree-right-side-view`) — DFS right-first; O(n); scene: First seen at each depth.. Spec: https://city.linearbits.com/data/rooms/prep-trees-binary-tree-right-side-view.json
+- **binary tree traversal iteratively** (`prep-trees-binary-tree-traversal-iteratively`) — Stack iterative; O(n); scene: Popping is when you visit.. Spec: https://city.linearbits.com/data/rooms/prep-trees-binary-tree-traversal-iteratively.json
+- **binary tree vertical order traversal** (`prep-trees-binary-tree-vertical-order-traversal`) — BFS + Column Map; O(n); scene: Columns, not levels, group them.. Spec: https://city.linearbits.com/data/rooms/prep-trees-binary-tree-vertical-order-traversal.json
+- **binary tree zigzag level order traversal** (`prep-trees-binary-tree-zigzag-level-order-traversal`) — BFS + Direction Toggle; O(n); scene: Only the writing order flips.. Spec: https://city.linearbits.com/data/rooms/prep-trees-binary-tree-zigzag-level-order-traversal.json
+- **convert binary search tree to sorted doubly linked list** (`prep-trees-convert-binary-search-tree-to-sorted-doubly-linked-list`) — Inorder DFS (first/last tracking); O(n); scene: Last clips back to first.. Spec: https://city.linearbits.com/data/rooms/prep-trees-convert-binary-search-tree-to-sorted-doubly-linked-list.json
+- **convert binary tree to doubly** (`prep-trees-convert-binary-tree-to-doubly`) — Inorder flatten; O(n); scene: The in-order walk sets order.. Spec: https://city.linearbits.com/data/rooms/prep-trees-convert-binary-tree-to-doubly.json
+- **convert sorted array to bst** (`prep-trees-convert-sorted-array-to-bst`) — Mid divide BST; O(n); scene: The middle becomes the root.. Spec: https://city.linearbits.com/data/rooms/prep-trees-convert-sorted-array-to-bst.json
+- **convert sorted linked list to bst** (`prep-trees-convert-sorted-linked-list-to-bst`) — Inorder simulation; O(n); scene: Build left, then take head.. Spec: https://city.linearbits.com/data/rooms/prep-trees-convert-sorted-linked-list-to-bst.json
+- **count good nodes in binary tree** (`prep-trees-count-good-nodes-in-binary-tree`) — DFS with max tracking; O(n); scene: The maximum resets going back.. Spec: https://city.linearbits.com/data/rooms/prep-trees-count-good-nodes-in-binary-tree.json
+- **find distance of two nodes** (`prep-trees-find-distance-of-two-nodes`) — LCA + heights; O(n); scene: Both depths counted from LCA. Spec: https://city.linearbits.com/data/rooms/prep-trees-find-distance-of-two-nodes.json
+- **nary tree distance of two nodes** (`prep-trees-nary-tree-distance-of-two-nodes`) — LCA + level distance BFS; O(n); scene: count rings down from ancestor. Spec: https://city.linearbits.com/data/rooms/prep-trees-nary-tree-distance-of-two-nodes.json
+- **find kth largest in bst** (`prep-trees-find-kth-largest-in-bst`) — Reverse inorder; O(h + k); scene: Right first, count down k. Spec: https://city.linearbits.com/data/rooms/prep-trees-find-kth-largest-in-bst.json
+- **find leaves of binary tree** (`prep-trees-find-leaves-of-binary-tree`) — Height-based DFS; O(n); scene: Height names the leaf layer. Spec: https://city.linearbits.com/data/rooms/prep-trees-find-leaves-of-binary-tree.json
+- **nary tree lowest common ancestor** (`prep-trees-nary-tree-lowest-common-ancestor`) — N-ary tree LCA post-order; O(n); scene: two children report; stop here. Spec: https://city.linearbits.com/data/rooms/prep-trees-nary-tree-lowest-common-ancestor.json
+- **flip tree** (`prep-trees-flip-tree`) — Swap children; O(n); scene: Swap the two children everywhere. Spec: https://city.linearbits.com/data/rooms/prep-trees-flip-tree.json
+- **get diameter** (`prep-trees-get-diameter`) — Post-order diameter; O(n); scene: Left height plus right height. Spec: https://city.linearbits.com/data/rooms/prep-trees-get-diameter.json
+- **nary tree diameter** (`prep-trees-nary-tree-diameter`) — N-ary tree diameter via top-2 heights; O(n); scene: two tallest children, joined through. Spec: https://city.linearbits.com/data/rooms/prep-trees-nary-tree-diameter.json
+- **get height** (`prep-trees-get-height`) — Post-order height; O(n); scene: One more than the taller. Spec: https://city.linearbits.com/data/rooms/prep-trees-get-height.json
+- **nary tree height** (`prep-trees-nary-tree-height`) — N-ary tree DFS height; O(n); scene: one plus the tallest child. Spec: https://city.linearbits.com/data/rooms/prep-trees-nary-tree-height.json
+- **inorder successor in bst** (`prep-trees-inorder-successor-in-bst`) — BST Walk; O(h); scene: Keep the last left-turn candidate. Spec: https://city.linearbits.com/data/rooms/prep-trees-inorder-successor-in-bst.json
+- **is balanced** (`prep-trees-is-balanced`) — Balance check; O(n); scene: Minus one means give up. Spec: https://city.linearbits.com/data/rooms/prep-trees-is-balanced.json
+- **is bst** (`prep-trees-is-bst`) — BST range check; O(n); scene: Every node inside its window. Spec: https://city.linearbits.com/data/rooms/prep-trees-is-bst.json
+- **is complete** (`prep-trees-is-complete`) — Level order fill; O(n); scene: After a gap, nothing allowed. Spec: https://city.linearbits.com/data/rooms/prep-trees-is-complete.json
+- **is subtree** (`prep-trees-is-subtree`) — Same tree check; O(n·m); scene: Try a full match everywhere. Spec: https://city.linearbits.com/data/rooms/prep-trees-is-subtree.json
+- **is symmetric** (`prep-trees-is-symmetric`) — Mirror compare; O(n); scene: Left must mirror the right. Spec: https://city.linearbits.com/data/rooms/prep-trees-is-symmetric.json
+- **level order** (`prep-trees-level-order`) — BFS levels; O(n); scene: one whole level per snapshot. Spec: https://city.linearbits.com/data/rooms/prep-trees-level-order.json
+- **nary tree level order** (`prep-trees-nary-tree-level-order`) — N-ary BFS level order; O(n); scene: the whole frontier at once. Spec: https://city.linearbits.com/data/rooms/prep-trees-nary-tree-level-order.json
+- **longest path with different adjacent characters** (`prep-trees-longest-path-with-different-adjacent-characters`) — DFS tracking top-2 child contributions; O(n); scene: same letter breaks the chain. Spec: https://city.linearbits.com/data/rooms/prep-trees-longest-path-with-different-adjacent-characters.json
+- **lowest common ancestor of a binary tree** (`prep-trees-lowest-common-ancestor-of-a-binary-tree`) — Recursive DFS; O(n); scene: both sides return — you're it. Spec: https://city.linearbits.com/data/rooms/prep-trees-lowest-common-ancestor-of-a-binary-tree.json
+- **lowest common ancestor of a binary tree iii** (`prep-trees-lowest-common-ancestor-of-a-binary-tree-iii`) — Two Pointers (linked-list intersection trick); O(h); scene: swap starts; the depths equalize. Spec: https://city.linearbits.com/data/rooms/prep-trees-lowest-common-ancestor-of-a-binary-tree-iii.json
+- **nary tree monarchy succession** (`prep-trees-nary-tree-monarchy-succession`) — Tree build + iterative pre-order; O(n); scene: heir first, then their descendants. Spec: https://city.linearbits.com/data/rooms/prep-trees-nary-tree-monarchy-succession.json
+- **nary tree traversal iteratively** (`prep-trees-nary-tree-traversal-iteratively`) — N-ary iterative pre/post-order with stack; O(n); scene: pop, emit, push children reversed. Spec: https://city.linearbits.com/data/rooms/prep-trees-nary-tree-traversal-iteratively.json
+- **path sum to k** (`prep-trees-path-sum-to-k`) — Prefix sum on tree; O(n); scene: Remove a branch prefix before the sibling walk.. Spec: https://city.linearbits.com/data/rooms/prep-trees-path-sum-to-k.json
+- **populate next pointers to right** (`prep-trees-populate-next-pointers-to-right`) — Level order connect; O(n); scene: This level wires the next.. Spec: https://city.linearbits.com/data/rooms/prep-trees-populate-next-pointers-to-right.json
+- **print all root to leaf paths** (`prep-trees-print-all-root-to-leaf-paths`) — DFS path; O(n^2); scene: Snapshot at the leaf, pop.. Spec: https://city.linearbits.com/data/rooms/prep-trees-print-all-root-to-leaf-paths.json
+- **print leaves** (`prep-trees-print-leaves`) — Post-order leaves; O(n); scene: Capped both sides means leaf.. Spec: https://city.linearbits.com/data/rooms/prep-trees-print-leaves.json
+- **print side view** (`prep-trees-print-side-view`) — BFS rightmost; O(n); scene: Keep each ring's last landing.. Spec: https://city.linearbits.com/data/rooms/prep-trees-print-side-view.json
+- **print vertical** (`prep-trees-print-vertical`) — Column map BFS; O(n); scene: Each node carries its column.. Spec: https://city.linearbits.com/data/rooms/prep-trees-print-vertical.json
+- **recover binary search tree** (`prep-trees-recover-binary-search-tree`) — Inorder DFS (find two inversions); O(n); scene: In-order must climb; two don't.. Spec: https://city.linearbits.com/data/rooms/prep-trees-recover-binary-search-tree.json
+- **serialize and deserialize** (`prep-trees-serialize-and-deserialize`) — BFS serialize; O(n); scene: Record the gaps; shape survives.. Spec: https://city.linearbits.com/data/rooms/prep-trees-serialize-and-deserialize.json
+- **serialize and deserialize binary tree** (`prep-trees-serialize-and-deserialize-binary-tree`) — Preorder DFS; O(n); scene: Preorder with nulls rebuilds exactly.. Spec: https://city.linearbits.com/data/rooms/prep-trees-serialize-and-deserialize-binary-tree.json
+- **step by step directions from a binary tree node to another** (`prep-trees-step-by-step-directions-from-a-binary-tree-node-to-another`) — Two Paths + LCA via Common Prefix; O(n); scene: Cancel the shared head tiles.. Spec: https://city.linearbits.com/data/rooms/prep-trees-step-by-step-directions-from-a-binary-tree-node-to-another.json
+- **sum of nodes** (`prep-trees-sum-of-nodes`) — DFS sum; O(n); scene: Value plus both children's totals.. Spec: https://city.linearbits.com/data/rooms/prep-trees-sum-of-nodes.json
+- **vertical order traversal of a binary tree** (`prep-trees-vertical-order-traversal-of-a-binary-tree`) — BFS + Sort per column; O(n log n); scene: Same column: row, then value.. Spec: https://city.linearbits.com/data/rooms/prep-trees-vertical-order-traversal-of-a-binary-tree.json
+
+## tries (3)
+
+- **trie methods core** (`trie-methods-core`) — Trie with 26-way branching; O(L) per insert, search or prefix query; scene: Shared prefix means shared drawers.. Spec: https://city.linearbits.com/data/rooms/trie-methods-core.json
+- **find distinct palindromic sub** (`prep-tries-find-distinct-palindromic-sub`) — Suffix trie + palindrome check; O(s^2); scene: Paths that read both ways.. Spec: https://city.linearbits.com/data/rooms/prep-tries-find-distinct-palindromic-sub.json
+- **longest repeated substring** (`prep-tries-longest-repeated-substring`) — Suffix array + LCP scan; O(s^2 log s); scene: Sorted neighbours share the most.. Spec: https://city.linearbits.com/data/rooms/prep-tries-longest-repeated-substring.json
+
+## heaps (1)
+
+- **heap operations** (`heap-operations`) — Binary min-heap; O(log n) per insert or extract; scene: Repair one ancestor path only.. Spec: https://city.linearbits.com/data/rooms/heap-operations.json
+
+## matrices (18)
+
+- **sorted matrix search core** (`sorted-matrix-search-core`) — Staircase search from top-right; O(m+n); scene: Each step deletes a line.. Spec: https://city.linearbits.com/data/rooms/sorted-matrix-search-core.json
+- **battleships in a board** (`prep-matrices-battleships-in-a-board`) — Single Pass; O(m·n); scene: Only corners count as ships.. Spec: https://city.linearbits.com/data/rooms/prep-matrices-battleships-in-a-board.json
+- **check if word can be placed in crossword** (`prep-matrices-check-if-word-can-be-placed-in-crossword`) — Segment Extraction + Forward/Backward Match; O(m·n); scene: Runs between walls, either direction.. Spec: https://city.linearbits.com/data/rooms/prep-matrices-check-if-word-can-be-placed-in-crossword.json
+- **diagonal traverse** (`prep-matrices-diagonal-traverse`) — Simulation; O(m·n); scene: At the wall, reverse diagonal.. Spec: https://city.linearbits.com/data/rooms/prep-matrices-diagonal-traverse.json
+- **fill rows and columns with 1s** (`prep-matrices-fill-rows-and-columns-with-1s`) — First row/col as markers; O(m·n); scene: The border remembers for you.. Spec: https://city.linearbits.com/data/rooms/prep-matrices-fill-rows-and-columns-with-1s.json
+- **find path between cells** (`prep-matrices-find-path-between-cells`) — Grid DFS pathfinding; O(m·n); scene: The path pops on failure.. Spec: https://city.linearbits.com/data/rooms/prep-matrices-find-path-between-cells.json
+- **longest increasing path** (`prep-matrices-longest-increasing-path`) — DFS + memo longest increasing path; O(m·n); scene: Each cell remembers its best.. Spec: https://city.linearbits.com/data/rooms/prep-matrices-longest-increasing-path.json
+- **longest increasing path in a matrix** (`prep-matrices-longest-increasing-path-in-a-matrix`) — DFS + Memoization; O(m·n); scene: Known answers stop the walk.. Spec: https://city.linearbits.com/data/rooms/prep-matrices-longest-increasing-path-in-a-matrix.json
+- **longest line of consecutive one in matrix** (`prep-matrices-longest-line-of-consecutive-one-in-matrix`) — 4-direction DP; O(m·n); scene: Four counts, from four neighbours.. Spec: https://city.linearbits.com/data/rooms/prep-matrices-longest-line-of-consecutive-one-in-matrix.json
+- **max region** (`prep-matrices-max-region`) — 8-direction DFS region size; O(m·n); scene: Diagonal corners join one region.. Spec: https://city.linearbits.com/data/rooms/prep-matrices-max-region.json
+- **min distance of meeting point** (`prep-matrices-min-distance-of-meeting-point`) — 1D meeting point two pointers; O(m·n·log(m·n)); scene: Outer pairs sum the distance.. Spec: https://city.linearbits.com/data/rooms/prep-matrices-min-distance-of-meeting-point.json
+- **nearest bikes** (`prep-matrices-nearest-bikes`) — Nearest pair by Manhattan distance; O(m·n); scene: Rows plus columns, no diagonals.. Spec: https://city.linearbits.com/data/rooms/prep-matrices-nearest-bikes.json
+- **print matrix in spiral order** (`prep-matrices-print-matrix-in-spiral-order`) — Spiral four-boundary shrink; O(m·n); scene: Peel a ring, shrink bounds.. Spec: https://city.linearbits.com/data/rooms/prep-matrices-print-matrix-in-spiral-order.json
+- **remove all ones with row and column flips** (`prep-matrices-remove-all-ones-with-row-and-column-flips`) — Row Comparison (same or inverse of row 0); O(m·n); scene: Every row mirrors row zero.. Spec: https://city.linearbits.com/data/rooms/prep-matrices-remove-all-ones-with-row-and-column-flips.json
+- **rotate matrix by 90 degrees** (`prep-matrices-rotate-matrix-by-90-degrees`) — Layer-by-layer 90° rotation; O(m·n); scene: Each ring turns one quarter.. Spec: https://city.linearbits.com/data/rooms/prep-matrices-rotate-matrix-by-90-degrees.json
+- **search a 2d matrix ii** (`prep-matrices-search-a-2d-matrix-ii`) — Staircase Search; O(m+n); scene: From the corner, eliminate lines.. Spec: https://city.linearbits.com/data/rooms/prep-matrices-search-a-2d-matrix-ii.json
+- **spiral matrix** (`prep-matrices-spiral-matrix`) — Boundary Simulation; O(m·n); scene: Four bounds close each lap.. Spec: https://city.linearbits.com/data/rooms/prep-matrices-spiral-matrix.json
+- **word search on board** (`prep-matrices-word-search-on-board`) — Backtracking word search; O(m·n·4^s); scene: Mark, descend, unmark on failure.. Spec: https://city.linearbits.com/data/rooms/prep-matrices-word-search-on-board.json
+
+## database (1)
+
+- **department salaries core** (`department-salaries-core`) — Window Function (DENSE_RANK); O(n log n); scene: Rank inside each department separately.. Spec: https://city.linearbits.com/data/rooms/department-salaries-core.json
+
+## backtracking (20)
+
+- **n queens** (`n-queens`) — Choose, explore, and unchoose backtracking; O(n!); scene: one queen per row, undo. Spec: https://city.linearbits.com/data/rooms/n-queens.json
+- **subsets** (`subsets`) — Subsets via start-index recursion; O(2ⁿ · n); scene: take it or skip it. Spec: https://city.linearbits.com/data/rooms/subsets.json
+- **combinations** (`imp-27-combinations`) — Combinations 1..n choose k; O(k * C(n,k)); scene: increasing picks, collect at k. Spec: https://city.linearbits.com/data/rooms/imp-27-combinations.json
+- **combination of subset strings** (`imp-28-combination-of-subset-strings`) — k-length strings from charset with reuse; O(k * s^k); scene: same letters reused every slot. Spec: https://city.linearbits.com/data/rooms/imp-28-combination-of-subset-strings.json
+- **combination sum ii** (`imp-29-combination-sum-ii`) — Combination sum without reuse, skip duplicates; O(m * 2^n); scene: sorted, skip twins, stop early. Spec: https://city.linearbits.com/data/rooms/imp-29-combination-sum-ii.json
+- **decode numbers** (`imp-30-decode-numbers`) — DFS decode with dictionary prefix matching; O(s * d^s); scene: match a key, jump ahead. Spec: https://city.linearbits.com/data/rooms/imp-30-decode-numbers.json
+- **expression add operators** (`imp-31-expression-add-operators`) — Backtracking with prevVal for * precedence; O(n * 4^n); scene: multiply undoes the last add. Spec: https://city.linearbits.com/data/rooms/imp-31-expression-add-operators.json
+- **generate binary strings** (`imp-32-generate-binary-strings`) — DFS generate binary strings; O(n * 2^n); scene: two branches, zero or one. Spec: https://city.linearbits.com/data/rooms/imp-32-generate-binary-strings.json
+- **strobogrammatic number ii** (`imp-33-strobogrammatic-number-ii`) — Two-pointer strobogrammatic generation; O(n · 5^(n/2)); scene: fill both ends as mirrors. Spec: https://city.linearbits.com/data/rooms/imp-33-strobogrammatic-number-ii.json
+- **generate parentheses** (`imp-34-generate-parentheses`) — Backtracking valid parentheses; O(n * C_n); scene: close only what is open. Spec: https://city.linearbits.com/data/rooms/imp-34-generate-parentheses.json
+- **letter combinations of a phone number** (`imp-36-letter-combinations-of-a-phone-number`) — Phone keypad letter combinations; O(s * 4^s); scene: one letter per digit, branch. Spec: https://city.linearbits.com/data/rooms/imp-36-letter-combinations-of-a-phone-number.json
+- **maximum length of a concatenated string with uni** (`imp-37-maximum-length-of-a-concatenated-string-with-uni`) — Bitmask backtracking over unique strings; O(2^n); scene: overlapping letters close that branch. Spec: https://city.linearbits.com/data/rooms/imp-37-maximum-length-of-a-concatenated-string-with-uni.json
+- **nested list weight sum** (`imp-38-nested-list-weight-sum`) — DFS nested integer depth sum; O(N); scene: depth multiplies each integer's weight. Spec: https://city.linearbits.com/data/rooms/imp-38-nested-list-weight-sum.json
+- **different ways to add parentheses** (`imp-39-different-ways-to-add-parentheses`) — Divide-and-conquer with memoization; O(C_n); scene: split anywhere, combine both sides. Spec: https://city.linearbits.com/data/rooms/imp-39-different-ways-to-add-parentheses.json
+- **restore ip addresses** (`imp-40-restore-ip-addresses`) — Backtracking IP address partition; O(1); scene: three dots, four legal octets. Spec: https://city.linearbits.com/data/rooms/imp-40-restore-ip-addresses.json
+- **permutations** (`imp-41-permutations`) — Swap-backtracking permutations; O(n * n!); scene: swap in, recurse, swap back. Spec: https://city.linearbits.com/data/rooms/imp-41-permutations.json
+- **cartesian product of multiple arrays** (`imp-42-cartesian-product-of-multiple-arrays`) — DFS cartesian product across lists; O(m * n); scene: each finished path hangs once. Spec: https://city.linearbits.com/data/rooms/imp-42-cartesian-product-of-multiple-arrays.json
+- **permutations** (`imp-43-permutations`) — Swap-backtracking string permutations; O(s * s!); scene: every leaf is one ordering. Spec: https://city.linearbits.com/data/rooms/imp-43-permutations.json
+- **word search** (`imp-44-word-search`) — In-place marking DFS from every cell; O(m·n·3^L); scene: mark, recurse, unmark on return. Spec: https://city.linearbits.com/data/rooms/imp-44-word-search.json
+- **word search ii** (`imp-45-word-search-ii`) — Trie-guided DFS from every cell; O(m·n·3^L); scene: no child drawer, no corridor. Spec: https://city.linearbits.com/data/rooms/imp-45-word-search-ii.json
+
+## graphs (33)
+
+- **is bipartite** (`is-bipartite`) — BFS 2-coloring; O(V+E); scene: Same-ring neighbours break it. Spec: https://city.linearbits.com/data/rooms/is-bipartite.json
+- **number of islands** (`number-of-islands`) — DFS flood fill; O(m·n); scene: Each new start counts one. Spec: https://city.linearbits.com/data/rooms/number-of-islands.json
+- **topological sort** (`topological-sort`) — Topological sort DFS post-order; O(V+E); scene: Mount only after children finish. Spec: https://city.linearbits.com/data/rooms/topological-sort.json
+- **course schedule** (`course-schedule`) — Kahn BFS topological sort; O(V+E); scene: Two finish; three stay locked. Spec: https://city.linearbits.com/data/rooms/course-schedule.json
+- **dijkstra** (`dijkstra`) — Dijkstra min-heap; O((V+E) log V); scene: Nearest unsettled corridor settles next. Spec: https://city.linearbits.com/data/rooms/dijkstra.json
+- **union find** (`union-find`) — Kruskal minimum spanning tree with disjoint sets; O(E log E); scene: Cheapest rope unless it loops. Spec: https://city.linearbits.com/data/rooms/union-find.json
+- **01 bfs shortest reach** (`imp-0-01-bfs-shortest-reach`) — BFS from start node; O(V+E); scene: each ring costs exactly six. Spec: https://city.linearbits.com/data/rooms/imp-0-01-bfs-shortest-reach.json
+- **02 clone graph** (`imp-0-02-clone-graph`) — DFS clone with hash map; O(V+E); scene: copy first, then recurse in. Spec: https://city.linearbits.com/data/rooms/imp-0-02-clone-graph.json
+- **03 find shortest path with bfs** (`imp-0-03-find-shortest-path-with-bfs`) — BFS shortest path unweighted; O(V+E); scene: walk back the parent trail. Spec: https://city.linearbits.com/data/rooms/imp-0-03-find-shortest-path-with-bfs.json
+- **04 graph traversal** (`imp-0-04-graph-traversal`) — DFS and BFS traversal; O(V+E); scene: each run marks nodes once. Spec: https://city.linearbits.com/data/rooms/imp-0-04-graph-traversal.json
+- **05 has path from source to destination** (`imp-0-05-has-path-from-source-to-destination`) — BFS reachability; O(V+E); scene: true the moment it's reached. Spec: https://city.linearbits.com/data/rooms/imp-0-05-has-path-from-source-to-destination.json
+- **06 print all paths from source to destination** (`imp-0-06-print-all-paths-from-source-to-destination`) — DFS path backtracking; O(V!); scene: snapshot at the end, backtrack. Spec: https://city.linearbits.com/data/rooms/imp-0-06-print-all-paths-from-source-to-destination.json
+- **07 shortest distance from all buildings** (`imp-0-07-shortest-distance-from-all-buildings`) — BFS from each building; O(B·m·n); scene: reached by all, total smallest. Spec: https://city.linearbits.com/data/rooms/imp-0-07-shortest-distance-from-all-buildings.json
+- **subset component** (`imp-1-subset-component`) — Subset DFS + 64-bit DSU; O(2ⁿ · 64²); scene: include or exclude, then union. Spec: https://city.linearbits.com/data/rooms/imp-1-subset-component.json
+- **alien dictionary** (`imp-2-alien-dictionary`) — BFS topological sort (Kahn's); O(C); scene: Find the first mismatch; mount only free parts.. Spec: https://city.linearbits.com/data/rooms/imp-2-alien-dictionary.json
+- **remove invalid parentheses** (`imp-3-remove-invalid-parentheses`) — BFS level-by-level; O(n·2^n); scene: First valid level ends everything. Spec: https://city.linearbits.com/data/rooms/imp-3-remove-invalid-parentheses.json
+- **floyd city of blinding lights** (`imp-4-floyd-city-of-blinding-lights`) — Floyd-Warshall all-pairs shortest paths; O(n³); scene: One middleman shortens every pair. Spec: https://city.linearbits.com/data/rooms/imp-4-floyd-city-of-blinding-lights.json
+- **swim in rising water** (`imp-5-swim-in-rising-water`) — Dijkstra min-heap tracking max elevation; O(n² log n); scene: Highest step crossed becomes answer. Spec: https://city.linearbits.com/data/rooms/imp-5-swim-in-rising-water.json
+- **merging communities** (`imp-8-merging-communities`) — Union-Find with path compression and union by size; O(q·α(n)); scene: Only the root knows size. Spec: https://city.linearbits.com/data/rooms/imp-8-merging-communities.json
+- **similar string groups** (`imp-9-similar-string-groups`) — Union-Find + pairwise similarity check; O(n²·L); scene: Two differences still one family. Spec: https://city.linearbits.com/data/rooms/imp-9-similar-string-groups.json
+- **word ladder** (`imp-10-word-ladder`) — BFS level-by-level; O(n·L·26); scene: one letter changes per level. Spec: https://city.linearbits.com/data/rooms/imp-10-word-ladder.json
+- **shortest path in a grid with obstacles eliminati** (`imp-11-shortest-path-in-a-grid-with-obstacles-eliminati`) — BFS with (r,c,remaining) state; O(m·n·k); scene: the state carries remaining eliminations. Spec: https://city.linearbits.com/data/rooms/imp-11-shortest-path-in-a-grid-with-obstacles-eliminati.json
+- **shortest path in binary matrix** (`imp-12-shortest-path-in-binary-matrix`) — BFS 8-directional; O(n²); scene: corners count as one step. Spec: https://city.linearbits.com/data/rooms/imp-12-shortest-path-in-binary-matrix.json
+- **robot room cleaner** (`imp-13-robot-room-cleaner`) — DFS with relative coordinates; O(cells); scene: Walk relative; always walk back.. Spec: https://city.linearbits.com/data/rooms/imp-13-robot-room-cleaner.json
+- **the earliest moment when everyone become friends** (`imp-14-the-earliest-moment-when-everyone-become-friends`) — Sort + Union-Find; O(m log m); scene: One family left — that timestamp.. Spec: https://city.linearbits.com/data/rooms/imp-14-the-earliest-moment-when-everyone-become-friends.json
+- **find all possible recipes from given supplies** (`imp-15-find-all-possible-recipes-from-given-supplies`) — Topological sort (Kahn's); O(V+E); scene: Zero strings pulling means buildable.. Spec: https://city.linearbits.com/data/rooms/imp-15-find-all-possible-recipes-from-given-supplies.json
+- **detonate the maximum bombs** (`imp-16-detonate-the-maximum-bombs`) — Directed graph + DFS from each node; O(n³); scene: Start over from every bomb.. Spec: https://city.linearbits.com/data/rooms/imp-16-detonate-the-maximum-bombs.json
+- **maximal network rank** (`imp-17-maximal-network-rank`) — Degree counting + edge set; O(n²); scene: Their shared road counts once.. Spec: https://city.linearbits.com/data/rooms/imp-17-maximal-network-rank.json
+- **number of good paths** (`imp-18-number-of-good-paths`) — Union-Find + sort by value; O(n log n); scene: Join upward; count equal endpoints.. Spec: https://city.linearbits.com/data/rooms/imp-18-number-of-good-paths.json
+- **maximum score of a node sequence** (`imp-19-maximum-score-of-a-node-sequence`) — Top-3 neighbors + edge enumeration; O(E); scene: Three neighbours are always enough.. Spec: https://city.linearbits.com/data/rooms/imp-19-maximum-score-of-a-node-sequence.json
+- **find degree of vertex** (`imp-22-find-degree-of-vertex`) — Degree count from adjacency; O(1); scene: Degree is arrowheads both ways.. Spec: https://city.linearbits.com/data/rooms/imp-22-find-degree-of-vertex.json
+- **detect cycle** (`imp-23-detect-cycle`) — Cycle detection DFS; O(V+E); scene: A gray node closes the loop.. Spec: https://city.linearbits.com/data/rooms/imp-23-detect-cycle.json
+- **critical connections in a network** (`imp-25-critical-connections-in-a-network`) — Tarjan's DFS (disc/low arrays); O(V+E); scene: No back-rope means a bridge.. Spec: https://city.linearbits.com/data/rooms/imp-25-critical-connections-in-a-network.json
+
+## binary-search (13)
+
+- **binary search** (`binary-search`) — Iterative binary search; O(log n); scene: Test middle; discard impossible half.. Spec: https://city.linearbits.com/data/rooms/binary-search.json
+- **binary search recursive** (`binary-search-recursive`) — Recursive binary search; O(log n); scene: Each call halves, then returns.. Spec: https://city.linearbits.com/data/rooms/binary-search-recursive.json
+- **search in rotated sorted array** (`imp-46-search-in-rotated-sorted-array`) — Binary search on rotated array; O(log n); scene: One half is always sorted.. Spec: https://city.linearbits.com/data/rooms/imp-46-search-in-rotated-sorted-array.json
+- **maximum length of ribbon cut** (`imp-47-maximum-length-of-ribbon-cut`) — Binary search on answer; O(n·log(max)); scene: Binary search the answer itself.. Spec: https://city.linearbits.com/data/rooms/imp-47-maximum-length-of-ribbon-cut.json
+- **find smallest letter greater than target** (`imp-48-find-smallest-letter-greater-than-target`) — Binary search first greater; O(log n); scene: Record the candidate, keep left.. Spec: https://city.linearbits.com/data/rooms/imp-48-find-smallest-letter-greater-than-target.json
+- **kth largest element in an array** (`imp-49-kth-largest-element-in-an-array`) — Quickselect (Lomuto partition); O(n²) worst case (O(n) average); scene: Recurse only into one side.. Spec: https://city.linearbits.com/data/rooms/imp-49-kth-largest-element-in-an-array.json
+- **find right interval** (`imp-50-find-right-interval`) — Binary search largest smaller; O(n log n); scene: Record last below; answer next.. Spec: https://city.linearbits.com/data/rooms/imp-50-find-right-interval.json
+- **missing number in arithmetic progression** (`imp-51-missing-number-in-arithmetic-progression`) — Binary search missing AP term; O(log n); scene: Where the pattern first breaks.. Spec: https://city.linearbits.com/data/rooms/imp-51-missing-number-in-arithmetic-progression.json
+- **missing number** (`imp-52-missing-number`) — Gauss sum difference; O(n); scene: Whole total minus the parts.. Spec: https://city.linearbits.com/data/rooms/imp-52-missing-number.json
+- **find first and last position of element in sorte** (`imp-53-find-first-and-last-position-of-element-in-sorte`) — Binary search bounds; O(log n); scene: Two bounds; the gap counts.. Spec: https://city.linearbits.com/data/rooms/imp-53-find-first-and-last-position-of-element-in-sorte.json
+- **find peak element** (`imp-54-find-peak-element`) — Binary search on slope; O(log n); scene: Always climb toward the higher.. Spec: https://city.linearbits.com/data/rooms/imp-54-find-peak-element.json
+- **leftmost column with at least a one** (`imp-55-leftmost-column-with-at-least-a-one`) — Top-right corner walk; O(m+n); scene: Left on ones, down otherwise.. Spec: https://city.linearbits.com/data/rooms/imp-55-leftmost-column-with-at-least-a-one.json
+- **squares of a sorted array** (`imp-56-squares-of-a-sorted-array`) — Two pointers from ends; O(n); scene: Bigger absolute value goes last.. Spec: https://city.linearbits.com/data/rooms/imp-56-squares-of-a-sorted-array.json
+
+## dynamic-programming (28)
+
+- **climbing stairs** (`climbing-stairs`) — 1D DP / Fibonacci; O(n); scene: Each stair sums two below. Spec: https://city.linearbits.com/data/rooms/climbing-stairs.json
+- **edit distance** (`edit-distance`) — 2D DP edit distance; O(m·n); scene: Equal letters take the diagonal. Spec: https://city.linearbits.com/data/rooms/edit-distance.json
+- **check if an original string exists given two enc** (`imp-57-check-if-an-original-string-exists-given-two-enc`) — Memoized DFS (i, j, diff); O(m·n·2000); scene: Digits are debt, not letters.. Spec: https://city.linearbits.com/data/rooms/imp-57-check-if-an-original-string-exists-given-two-enc.json
+- **coin change** (`imp-59-coin-change`) — Unbounded knapsack / min coins DP; O(amount * len(coins)); scene: Fewest coins reach back one.. Spec: https://city.linearbits.com/data/rooms/imp-59-coin-change.json
+- **filling bookcase shelves** (`imp-62-filling-bookcase-shelves`) — Bottom-Up DP; O(n²); scene: A shelf costs its tallest.. Spec: https://city.linearbits.com/data/rooms/imp-62-filling-bookcase-shelves.json
+- **0 1 knapsack** (`imp-63-0-1-knapsack`) — 0/1 Knapsack; O(n * capacity); scene: Go backwards; use each once.. Spec: https://city.linearbits.com/data/rooms/imp-63-0-1-knapsack.json
+- **perfect squares** (`imp-64-perfect-squares`) — DP least perfect squares; O(n * sqrt(n)); scene: Peel one square, ask again.. Spec: https://city.linearbits.com/data/rooms/imp-64-perfect-squares.json
+- **longest common subsequence** (`imp-65-longest-common-subsequence`) — 2D DP longest common subsequence; O(m*n); scene: Matched ends extend the diagonal.. Spec: https://city.linearbits.com/data/rooms/imp-65-longest-common-subsequence.json
+- **longest increasing subsequence** (`imp-66-longest-increasing-subsequence`) — LIS patience sorting / binary search; O(n log n); scene: Replace, don't append; length holds.. Spec: https://city.linearbits.com/data/rooms/imp-66-longest-increasing-subsequence.json
+- **longest palindromic subsequence** (`imp-67-longest-palindromic-subsequence`) — Interval DP palindromic subsequence; O(n²); scene: Matching ends add two inside.. Spec: https://city.linearbits.com/data/rooms/imp-67-longest-palindromic-subsequence.json
+- **longest string chain** (`imp-68-longest-string-chain`) — Sort by length + DP map; O(n log n + n·L²); scene: Drop one letter, find predecessor.. Spec: https://city.linearbits.com/data/rooms/imp-68-longest-string-chain.json
+- **longest valid parentheses** (`imp-69-longest-valid-parentheses`) — Stack; O(n); scene: Span measured from surviving base.. Spec: https://city.linearbits.com/data/rooms/imp-69-longest-valid-parentheses.json
+- **maximal rectangle** (`imp-70-maximal-rectangle`) — Histogram DP + monotonic stack; O(m*n); scene: Heights carry down from above.. Spec: https://city.linearbits.com/data/rooms/imp-70-maximal-rectangle.json
+- **maximal square** (`imp-71-maximal-square`) — Grid DP maximal square; O(m*n); scene: Square side from three neighbours.. Spec: https://city.linearbits.com/data/rooms/imp-71-maximal-square.json
+- **maximum and sum of array** (`imp-72-maximum-and-sum-of-array`) — Bitmask DP (base-3 state); O(n · 3^slots); scene: Different paths, identical packed state.. Spec: https://city.linearbits.com/data/rooms/imp-72-maximum-and-sum-of-array.json
+- **maximum number of points with cost** (`imp-73-maximum-number-of-points-with-cost`) — DP + left/right max sweep; O(m·n); scene: Best from left, best right.. Spec: https://city.linearbits.com/data/rooms/imp-73-maximum-number-of-points-with-cost.json
+- **minimum path sum** (`imp-74-minimum-path-sum`) — Grid DP min path sum; O(m*n); scene: Each cell adds cheaper neighbour.. Spec: https://city.linearbits.com/data/rooms/imp-74-minimum-path-sum.json
+- **minimum deletions to make string balanced** (`imp-75-minimum-deletions-to-make-string-balanced`) — Single pass DP; O(n); scene: One a versus all b's.. Spec: https://city.linearbits.com/data/rooms/imp-75-minimum-deletions-to-make-string-balanced.json
+- **distinct subsequences** (`imp-76-distinct-subsequences`) — 2D DP distinct subsequences; O(m*n); scene: Skip it, or use it.. Spec: https://city.linearbits.com/data/rooms/imp-76-distinct-subsequences.json
+- **unique paths** (`imp-77-unique-paths`) — Grid DP unique paths; O(m*n); scene: The slot already holds above.. Spec: https://city.linearbits.com/data/rooms/imp-77-unique-paths.json
+- **decode ways** (`imp-78-decode-ways`) — 1D DP decode ways; O(n); scene: One digit, or two together.. Spec: https://city.linearbits.com/data/rooms/imp-78-decode-ways.json
+- **partition array into two arrays to minimize sum ** (`imp-79-partition-array-into-two-arrays-to-minimize-sum-`) — Meet in the middle + binary search; O(n·2^n); scene: Halve it, binary-search the complement. Spec: https://city.linearbits.com/data/rooms/imp-79-partition-array-into-two-arrays-to-minimize-sum-.json
+- **race car** (`imp-80-race-car`) — BFS with (pos, speed) state; O(T·log T); scene: Overshoot, reverse, arrive in fewest. Spec: https://city.linearbits.com/data/rooms/imp-80-race-car.json
+- **range sum query 2d immutable** (`imp-81-range-sum-query-2d-immutable`) — 2D prefix sum / range query; O(m·n) build, O(1) query; scene: Four corners answer any rectangle. Spec: https://city.linearbits.com/data/rooms/imp-81-range-sum-query-2d-immutable.json
+- **regular expression matching** (`imp-82-regular-expression-matching`) — Memoized DFS; O(m·n); scene: Star means skip or consume. Spec: https://city.linearbits.com/data/rooms/imp-82-regular-expression-matching.json
+- **sentence screen fitting** (`imp-83-sentence-screen-fitting`) — Pointer simulation; O(rows · maxWordLen); scene: Advance one endless looping sentence. Spec: https://city.linearbits.com/data/rooms/imp-83-sentence-screen-fitting.json
+- **student attendance record ii** (`imp-84-student-attendance-record-ii`) — DP with 6 states [2A][3L]; O(n); scene: Six running counts remember everything. Spec: https://city.linearbits.com/data/rooms/imp-84-student-attendance-record-ii.json
+- **valid palindrome iii** (`imp-85-valid-palindrome-iii`) — LPS space-optimized DP; O(n²); scene: Keep the longest palindromic subsequence. Spec: https://city.linearbits.com/data/rooms/imp-85-valid-palindrome-iii.json
+
+## greedy (1)
+
+- **interval scheduling** (`interval-scheduling`) — Earliest-finish-time greedy selection; O(n log n); scene: Earliest finish leaves most room.. Spec: https://city.linearbits.com/data/rooms/interval-scheduling.json
+
+## sliding-window (1)
+
+- **minimum window substring core** (`minimum-window-substring-core`) — Sliding Window with freq array; O(n + m); scene: Shrink left while still valid.. Spec: https://city.linearbits.com/data/rooms/minimum-window-substring-core.json
+
+## sorting (7)
+
+- **three sum core** (`three-sum-core`) — Sort + Two Pointers; O(n^2); scene: Sorted, two hands converge inward.. Spec: https://city.linearbits.com/data/rooms/three-sum-core.json
+- **equal sum arrays with minimum number of operations** (`prep-sorting-equal-sum-arrays-with-minimum-number-of-operations`) — Greedy Contribution Counting; O(n+m); scene: Spend the biggest gains first.. Spec: https://city.linearbits.com/data/rooms/prep-sorting-equal-sum-arrays-with-minimum-number-of-operations.json
+- **max chunks to make sorted ii** (`prep-sorting-max-chunks-to-make-sorted-ii`) — Monotonic Stack; O(n); scene: Each chunk keeps its maximum.. Spec: https://city.linearbits.com/data/rooms/prep-sorting-max-chunks-to-make-sorted-ii.json
+- **minimum deletions to make character frequencies unique** (`prep-sorting-minimum-deletions-to-make-character-frequencies-unique`) — Frequency Count + Used-Set Collision Decrement; O(n); scene: No two heights may match.. Spec: https://city.linearbits.com/data/rooms/prep-sorting-minimum-deletions-to-make-character-frequencies-unique.json
+- **sort integers by the power value** (`prep-sorting-sort-integers-by-the-power-value`) — Memoized Collatz + Sort; O(n·C + n log n); scene: Remembered chains never walk twice.. Spec: https://city.linearbits.com/data/rooms/prep-sorting-sort-integers-by-the-power-value.json
+- **the number of weak characters in the game** (`prep-sorting-the-number-of-weak-characters-in-the-game`) — Sort (attack desc, defense asc) + Max Sweep; O(n log n); scene: Weak means below the best.. Spec: https://city.linearbits.com/data/rooms/prep-sorting-the-number-of-weak-characters-in-the-game.json
+- **top k frequent elements** (`prep-sorting-top-k-frequent-elements`) — Bucket Sort; O(n); scene: Counts become the shelf index.. Spec: https://city.linearbits.com/data/rooms/prep-sorting-top-k-frequent-elements.json
+
+## intervals (10)
+
+- **merge intervals core** (`merge-intervals-core`) — Sort-by-Start Interval Sweep + Merge; O(n log n); scene: Overlapping bookings fuse into one.. Spec: https://city.linearbits.com/data/rooms/merge-intervals-core.json
+- **count intervals range** (`prep-intervals-count-intervals-range`) — Sort + merge coverage; O(n log n); scene: Count each merged span.. Spec: https://city.linearbits.com/data/rooms/prep-intervals-count-intervals-range.json
+- **distance of nearest stores** (`prep-intervals-distance-of-nearest-stores`) — Brute-force nearest store by distance; O(s · c); scene: Measure all; keep the smallest.. Spec: https://city.linearbits.com/data/rooms/prep-intervals-distance-of-nearest-stores.json
+- **draw skyline** (`prep-intervals-draw-skyline`) — Sweep line with height events; O(n²); scene: Emit when the maximum changes.. Spec: https://city.linearbits.com/data/rooms/prep-intervals-draw-skyline.json
+- **insert interval** (`prep-intervals-insert-interval`) — Three-segment interval insert; O(n); scene: One slat swallows every overlap.. Spec: https://city.linearbits.com/data/rooms/prep-intervals-insert-interval.json
+- **is overlapped** (`prep-intervals-is-overlapped`) — Axis-separated rectangle overlap; O(1); scene: Both axes must overlap positively.. Spec: https://city.linearbits.com/data/rooms/prep-intervals-is-overlapped.json
+- **is square** (`prep-intervals-is-square`) — Compare six pairwise distances; O(1); scene: Four equal sides, two diagonals.. Spec: https://city.linearbits.com/data/rooms/prep-intervals-is-square.json
+- **meeting rooms ii** (`prep-intervals-meeting-rooms-ii`) — Sort Starts/Ends + Sweep; O(n log n); scene: Count what the sweep crosses.. Spec: https://city.linearbits.com/data/rooms/prep-intervals-meeting-rooms-ii.json
+- **schedule meetings** (`prep-intervals-schedule-meetings`) — Sort by start + adjacency check; O(n log n); scene: One overlap and everything fails.. Spec: https://city.linearbits.com/data/rooms/prep-intervals-schedule-meetings.json
+- **weighted job scheduler** (`prep-intervals-weighted-job-scheduler`) — Sort by end + DP + binary search; O(n log n); scene: Take it, or skip it.. Spec: https://city.linearbits.com/data/rooms/prep-intervals-weighted-job-scheduler.json
+
+## prefix-sum (3)
+
+- **subarray sum k core** (`subarray-sum-k-core`) — Prefix Sum Map; O(n); scene: Two earlier prefixes reveal two overlapping grocery-bag spans.. Spec: https://city.linearbits.com/data/rooms/subarray-sum-k-core.json
+- **array manipulation** (`prep-prefix-sum-array-manipulation`) — Difference Array + Prefix Sum; O(n + m); scene: Mark the ends, sweep once.. Spec: https://city.linearbits.com/data/rooms/prep-prefix-sum-array-manipulation.json
+- **continuous subarray sum** (`prep-prefix-sum-continuous-subarray-sum`) — Prefix Sum Mod Map; O(n); scene: The repeated five proves a two-sack multiple of six.. Spec: https://city.linearbits.com/data/rooms/prep-prefix-sum-continuous-subarray-sum.json
+
+## math (39)
+
+- **powx n core** (`powx-n-core`) — Binary Exponentiation; O(log n); scene: square the half, halve exponent. Spec: https://city.linearbits.com/data/rooms/powx-n-core.json
+- **add binary** (`prep-math-add-binary`) — Binary string addition; O(max(len)); scene: the carry outlives both rails. Spec: https://city.linearbits.com/data/rooms/prep-math-add-binary.json
+- **add two big string numbers** (`prep-math-add-two-big-string-numbers`) — Big integer string addition; O(max(len)); scene: nines cascade into fresh place. Spec: https://city.linearbits.com/data/rooms/prep-math-add-two-big-string-numbers.json
+- **base 26 encoding** (`prep-math-base-26-encoding`) — Bijective base-26 encoding; O(log n); scene: subtract one before every remainder. Spec: https://city.linearbits.com/data/rooms/prep-math-base-26-encoding.json
+- **basic calculator ii** (`prep-math-basic-calculator-ii`) — Stack; O(n); scene: resolve times into the top. Spec: https://city.linearbits.com/data/rooms/prep-math-basic-calculator-ii.json
+- **cinema seat allocation** (`prep-math-cinema-seat-allocation`) — Bitmask per Row; O(reservations); scene: left and right free: two. Spec: https://city.linearbits.com/data/rooms/prep-math-cinema-seat-allocation.json
+- **convert decimal to base n** (`prep-math-convert-decimal-to-base-n`) — Base conversion repeated divmod; O(log n); scene: each remainder is one digit. Spec: https://city.linearbits.com/data/rooms/prep-math-convert-decimal-to-base-n.json
+- **convert string to integer** (`prep-math-convert-string-to-integer`) — atoi parse with overflow guard; O(n); scene: stop one digit before overflowing. Spec: https://city.linearbits.com/data/rooms/prep-math-convert-string-to-integer.json
+- **count set bits in number** (`prep-math-count-set-bits-in-number`) — Brian Kernighan bit count; O(bits set); scene: n and n-1 drops lowest. Spec: https://city.linearbits.com/data/rooms/prep-math-count-set-bits-in-number.json
+- **convert integer to roman numeral** (`prep-math-convert-integer-to-roman-numeral`) — Greedy roman numeral; O(1); scene: take the largest that fits. Spec: https://city.linearbits.com/data/rooms/prep-math-convert-integer-to-roman-numeral.json
+- **factorial number** (`prep-math-factorial-number`) — Iterative factorial; O(n); scene: multiply everything into one accumulator. Spec: https://city.linearbits.com/data/rooms/prep-math-factorial-number.json
+- **fibonacci number** (`prep-math-fibonacci-number`) — Fibonacci iterative; O(n); scene: keep only the last two. Spec: https://city.linearbits.com/data/rooms/prep-math-fibonacci-number.json
+- **find missing number** (`prep-math-find-missing-number`) — Gauss sum XOR trick; O(n); scene: pairs cancel, the gap remains. Spec: https://city.linearbits.com/data/rooms/prep-math-find-missing-number.json
+- **find single number** (`prep-math-find-single-number`) — Singleton XOR; O(n); scene: Pairs cancel; the loner survives.. Spec: https://city.linearbits.com/data/rooms/prep-math-find-single-number.json
+- **fizzbuzz** (`prep-math-fizzbuzz`) — FizzBuzz conditional; O(n); scene: Fifteen must be tested first.. Spec: https://city.linearbits.com/data/rooms/prep-math-fizzbuzz.json
+- **hamming distance** (`prep-math-hamming-distance`) — XOR + popcount; O(1); scene: Differing bits are the distance.. Spec: https://city.linearbits.com/data/rooms/prep-math-hamming-distance.json
+- **integer to english words** (`prep-math-integer-to-english-words`) — Chunk by 1000 + Lookup; O(1); scene: Chunk by thousands, name each.. Spec: https://city.linearbits.com/data/rooms/prep-math-integer-to-english-words.json
+- **is binary** (`prep-math-is-binary`) — Single-bit check; O(1); scene: One bit set, nothing else.. Spec: https://city.linearbits.com/data/rooms/prep-math-is-binary.json
+- **is odd number** (`prep-math-is-odd-number`) — Parity bit test; O(1); scene: Only the last bit matters.. Spec: https://city.linearbits.com/data/rooms/prep-math-is-odd-number.json
+- **is palindromic number** (`prep-math-is-palindromic-number`) — Palindrome number; O(log n); scene: Reversed half meets remaining front.. Spec: https://city.linearbits.com/data/rooms/prep-math-is-palindromic-number.json
+- **is strobogrammatic number** (`prep-math-is-strobogrammatic-number`) — Strobogrammatic map; O(n); scene: Each pair must survive rotation.. Spec: https://city.linearbits.com/data/rooms/prep-math-is-strobogrammatic-number.json
+- **k closest points to origin** (`prep-math-k-closest-points-to-origin`) — Sort; O(n log n); scene: Order by distance, keep k.. Spec: https://city.linearbits.com/data/rooms/prep-math-k-closest-points-to-origin.json
+- **log two** (`prep-math-log-two`) — Integer log base 2; O(log n); scene: Count the halvings until one.. Spec: https://city.linearbits.com/data/rooms/prep-math-log-two.json
+- **maximum number of visible points** (`prep-math-maximum-number-of-visible-points`) — Sort + Sliding Window (atan2); O(n log n); scene: Duplicate the circle, slide once.. Spec: https://city.linearbits.com/data/rooms/prep-math-maximum-number-of-visible-points.json
+- **maximum split of positive even integers** (`prep-math-maximum-split-of-positive-even-integers`) — Greedy; O(√n); scene: Take smallest evens, absorb leftover.. Spec: https://city.linearbits.com/data/rooms/prep-math-maximum-split-of-positive-even-integers.json
+- **maximum swap** (`prep-math-maximum-swap`) — Greedy (last occurrence); O(log n); scene: Swap the last-largest digit forward.. Spec: https://city.linearbits.com/data/rooms/prep-math-maximum-swap.json
+- **minimum cost to set cooking time** (`prep-math-minimum-cost-to-set-cooking-time`) — Enumerate 2 candidates; O(1); scene: one target, two digit spellings. Spec: https://city.linearbits.com/data/rooms/prep-math-minimum-cost-to-set-cooking-time.json
+- **minimum moves to equal array elements** (`prep-math-minimum-moves-to-equal-array-elements`) — Math (sum - n*min); O(n); scene: everyone drops to the shortest. Spec: https://city.linearbits.com/data/rooms/prep-math-minimum-moves-to-equal-array-elements.json
+- **multiply string numbers** (`prep-math-multiply-string-numbers`) — Grade-school multiplication; O(m*n); scene: each product knows its slot. Spec: https://city.linearbits.com/data/rooms/prep-math-multiply-string-numbers.json
+- **multiply strings** (`prep-math-multiply-strings`) — Grade-school multiplication; O(m·n); scene: carries ripple left, digits stay. Spec: https://city.linearbits.com/data/rooms/prep-math-multiply-strings.json
+- **next greater element iii** (`prep-math-next-greater-element-iii`) — Next Permutation; O(d); scene: swap the pivot, reverse tail. Spec: https://city.linearbits.com/data/rooms/prep-math-next-greater-element-iii.json
+- **power two** (`prep-math-power-two`) — Bit trick power of two; O(1); scene: one switch alone means power. Spec: https://city.linearbits.com/data/rooms/prep-math-power-two.json
+- **power x of y** (`prep-math-power-x-of-y`) — Binary exponentiation; O(log exp); scene: bits pick which squares multiply. Spec: https://city.linearbits.com/data/rooms/prep-math-power-x-of-y.json
+- **prime number** (`prep-math-prime-number`) — Primality trial division; O(sqrt(n)); scene: divisors pair across the root. Spec: https://city.linearbits.com/data/rooms/prep-math-prime-number.json
+- **random number** (`prep-math-random-number`) — Uniform random in range; O(1); scene: every slot equally within reach. Spec: https://city.linearbits.com/data/rooms/prep-math-random-number.json
+- **random number not in array** (`prep-math-random-number-not-in-array`) — Random rank among free values; O(n) worst case; scene: count the free hooks first. Spec: https://city.linearbits.com/data/rooms/prep-math-random-number-not-in-array.json
+- **reverse number** (`prep-math-reverse-number`) — Digit reversal; O(log n); scene: last digit becomes first digit. Spec: https://city.linearbits.com/data/rooms/prep-math-reverse-number.json
+- **square root** (`prep-math-square-root`) — Binary search sqrt; O(log x); scene: keep the last passing midpoint. Spec: https://city.linearbits.com/data/rooms/prep-math-square-root.json
+- **sum of digits** (`prep-math-sum-of-digits`) — Digit sum; O(log n); scene: each digit drops, sum rises. Spec: https://city.linearbits.com/data/rooms/prep-math-sum-of-digits.json
+
+## streams-io (12)
+
+- **file line iterator core** (`file-line-iterator-core`) — Buffered line iterator; O(1) per line; scene: Each Next serves one line.. Spec: https://city.linearbits.com/data/rooms/file-line-iterator-core.json
+- **add spaces around parentheses in** (`prep-streams-io-add-spaces-around-parentheses-in`) — String builder scan; O(n); scene: Pad both sides, squeeze runs.. Spec: https://city.linearbits.com/data/rooms/prep-streams-io-add-spaces-around-parentheses-in.json
+- **binary tree in order iterator** (`prep-streams-io-binary-tree-in-order-iterator`) — Iterative inorder with stack; O(1) amortized; scene: Stack lefts; pop, then right.. Spec: https://city.linearbits.com/data/rooms/prep-streams-io-binary-tree-in-order-iterator.json
+- **check palindrome in stream** (`prep-streams-io-check-palindrome-in-stream`) — Buffered mirror compare; O(n) total; scene: Every mirrored pair must match.. Spec: https://city.linearbits.com/data/rooms/prep-streams-io-check-palindrome-in-stream.json
+- **clean directories recursively** (`prep-streams-io-clean-directories-recursively`) — Recursive directory walk; O(entries); scene: Children first, then the parent.. Spec: https://city.linearbits.com/data/rooms/prep-streams-io-clean-directories-recursively.json
+- **count words in file** (`prep-streams-io-count-words-in-file`) — Scanner word tokenization; O(file size); scene: Each gap ends one word.. Spec: https://city.linearbits.com/data/rooms/prep-streams-io-count-words-in-file.json
+- **find files size larger than 5m** (`prep-streams-io-find-files-size-larger-than-5m`) — Filesystem walk with size filter; O(entries); scene: Walk all; keep only heavy.. Spec: https://city.linearbits.com/data/rooms/prep-streams-io-find-files-size-larger-than-5m.json
+- **find kth largest in stream** (`prep-streams-io-find-kth-largest-in-stream`) — Min-heap size k; O(n log k); scene: Keep k best; smallest answers.. Spec: https://city.linearbits.com/data/rooms/prep-streams-io-find-kth-largest-in-stream.json
+- **find median in stream** (`prep-streams-io-find-median-in-stream`) — Two heaps median; O(log n) per add; scene: Balanced halves; the tops answer.. Spec: https://city.linearbits.com/data/rooms/prep-streams-io-find-median-in-stream.json
+- **merge k sorted streams in one** (`prep-streams-io-merge-k-sorted-streams-in-one`) — K-way merge with min-heap; O(total * log k); scene: Pop smallest, refill its stream.. Spec: https://city.linearbits.com/data/rooms/prep-streams-io-merge-k-sorted-streams-in-one.json
+- **rate limiter iterator** (`prep-streams-io-rate-limiter-iterator`) — Token bucket rate limiter; O(1) per item; scene: Time refills tokens; spend one.. Spec: https://city.linearbits.com/data/rooms/prep-streams-io-rate-limiter-iterator.json
+- **reverse content of file in place** (`prep-streams-io-reverse-content-of-file-in-place`) — In-place byte reversal; O(file size); scene: Swap the ends, step inward.. Spec: https://city.linearbits.com/data/rooms/prep-streams-io-reverse-content-of-file-in-place.json
+
+## design (30)
+
+- **lru cache core** (`lru-cache-core`) — Hash map + doubly linked list LRU; O(1) per operation; scene: New key ejects oldest linked pair. Spec: https://city.linearbits.com/data/rooms/lru-cache-core.json
+- **amount of new area painted each day** (`prep-design-amount-of-new-area-painted-each-day`) — Jump Array; O((n + C) log C); scene: Jump links skip already-painted cells. Spec: https://city.linearbits.com/data/rooms/prep-design-amount-of-new-area-painted-each-day.json
+- **design in memory file system** (`prep-design-design-in-memory-file-system`) — Trie + Path Traversal; O(p + k log k) ls · O(p) mkdir · O(p + L) add/read; scene: Nested drawers append file contents. Spec: https://city.linearbits.com/data/rooms/prep-design-design-in-memory-file-system.json
+- **design parking system** (`prep-design-design-parking-system`) — Capacity Counters by Car Type; O(1); scene: Matching gate spends one space. Spec: https://city.linearbits.com/data/rooms/prep-design-design-parking-system.json
+- **design tic tac toe** (`prep-design-design-tic-tac-toe`) — Row, Column, and Diagonal Counters; O(1) per move; scene: Line counter reaches winning total. Spec: https://city.linearbits.com/data/rooms/prep-design-design-tic-tac-toe.json
+- **detect squares** (`prep-design-detect-squares`) — Point Frequency Map + Square Enumeration; O(1) add · O(p) count; scene: Diagonal fixes two remaining corners. Spec: https://city.linearbits.com/data/rooms/prep-design-detect-squares.json
+- **dictionary and spell** (`prep-design-dictionary-and-spell`) — Trie dictionary + spell suggest; O(L) add/search, O(P + K·L²) suggest; scene: Prefix branches yield first three words. Spec: https://city.linearbits.com/data/rooms/prep-design-dictionary-and-spell.json
+- **dot product of two sparse vectors** (`prep-design-dot-product-of-two-sparse-vectors`) — Sparse Index Intersection; O(a + b); scene: Matching sparse indices feed product. Spec: https://city.linearbits.com/data/rooms/prep-design-dot-product-of-two-sparse-vectors.json
+- **exclusive time of functions** (`prep-design-exclusive-time-of-functions`) — Stack; O(logs); scene: Stack pop returns paused function. Spec: https://city.linearbits.com/data/rooms/prep-design-exclusive-time-of-functions.json
+- **design an expression tree with evaluate function** (`prep-design-design-an-expression-tree-with-evaluate-function`) — Stack; O(n); scene: Postfix operators build evaluable tree. Spec: https://city.linearbits.com/data/rooms/prep-design-design-an-expression-tree-with-evaluate-function.json
+- **find median from data stream** (`prep-design-find-median-from-data-stream`) — Two Heaps; O(log n) add · O(1) median; scene: Balanced heaps expose middle value. Spec: https://city.linearbits.com/data/rooms/prep-design-find-median-from-data-stream.json
+- **find servers that handled most number of requests** (`prep-design-find-servers-that-handled-most-number-of-requests`) — Busy Heap + Fenwick Available Set; O(k + n log k); scene: Next free server accepts eligible request. Spec: https://city.linearbits.com/data/rooms/prep-design-find-servers-that-handled-most-number-of-requests.json
+- **guess the word** (`prep-design-guess-the-word`) — Minimax Guess + Match-Count Filtering; O(G · n² · L), G ≤ 10; scene: Six matching bulbs reveal secret. Spec: https://city.linearbits.com/data/rooms/prep-design-guess-the-word.json
+- **insert delete getrandom o1** (`prep-design-insert-delete-getrandom-o1`) — Array + Value-to-Index Map; O(1) average per operation; scene: Tail fills hole before fair draw. Spec: https://city.linearbits.com/data/rooms/prep-design-insert-delete-getrandom-o1.json
+- **load balancer** (`prep-design-load-balancer`) — Round-robin load balancer; O(1) next · O(n) add/remove; scene: Pointer advances after serving current backend. Spec: https://city.linearbits.com/data/rooms/prep-design-load-balancer.json
+- **log analyzer** (`prep-design-log-analyzer`) — Log parsing aggregation; O(total characters); scene: First token routes each log slip. Spec: https://city.linearbits.com/data/rooms/prep-design-log-analyzer.json
+- **logger rate limiter** (`prep-design-logger-rate-limiter`) — Last-Accepted Timestamp Map; O(1) average per message; scene: Refused chip leaves timestamp unchanged. Spec: https://city.linearbits.com/data/rooms/prep-design-logger-rate-limiter.json
+- **meeting rooms iii** (`prep-design-meeting-rooms-iii`) — Two Heaps; O(m log m + m log n); scene: Delayed meeting keeps duration and tie. Spec: https://city.linearbits.com/data/rooms/prep-design-meeting-rooms-iii.json
+- **my calendar i** (`prep-design-my-calendar-i`) — Interval Overlap Check; O(n) per booking; scene: Touching open ends allow booking. Spec: https://city.linearbits.com/data/rooms/prep-design-my-calendar-i.json
+- **phone directory** (`prep-design-phone-directory`) — Trie phone directory autocomplete; O(d) add, O(p + k) suggest, O(1) lookup; scene: Shared prefix yields ordered names. Spec: https://city.linearbits.com/data/rooms/prep-design-phone-directory.json
+- **random pick index** (`prep-design-random-pick-index`) — Reservoir Sampling; O(n) per pick; scene: Reservoir keeps one uniformly replaced index. Spec: https://city.linearbits.com/data/rooms/prep-design-random-pick-index.json
+- **random pick with weight** (`prep-design-random-pick-with-weight`) — Prefix Weights + Binary Search; O(n) build · O(log n) pick; scene: Ticket falls into weighted prefix range. Spec: https://city.linearbits.com/data/rooms/prep-design-random-pick-with-weight.json
+- **range module** (`prep-design-range-module`) — Sorted Disjoint Intervals; O(n) add/remove · O(log n) query; scene: Merged coverage splits around removed gap. Spec: https://city.linearbits.com/data/rooms/prep-design-range-module.json
+- **read n characters given read4 ii call multiple times** (`prep-design-read-n-characters-given-read4-ii-call-multiple-times`) — Persistent read4 Buffer; O(n) per read; scene: Saved letters cross sequential read calls. Spec: https://city.linearbits.com/data/rooms/prep-design-read-n-characters-given-read4-ii-call-multiple-times.json
+- **rle iterator** (`prep-design-rle-iterator`) — Run-Length Cursor; O(r + calls) total; scene: Reel keeps residual count between calls. Spec: https://city.linearbits.com/data/rooms/prep-design-rle-iterator.json
+- **sequentially ordinal rank tracker** (`prep-design-sequentially-ordinal-rank-tracker`) — Two Ordered Heaps; O(log n) add · O(log n) get; scene: Heap border advances after each get. Spec: https://city.linearbits.com/data/rooms/prep-design-sequentially-ordinal-rank-tracker.json
+- **snapshot array** (`prep-design-snapshot-array`) — Per-Index Version History + Binary Search; O(1) set/snap · O(log u) get; scene: History search recovers older value. Spec: https://city.linearbits.com/data/rooms/prep-design-snapshot-array.json
+- **stock price fluctuation** (`prep-design-stock-price-fluctuation`) — Timestamp Map + Lazy Min/Max Heaps; O(log n) update · O(log n) amortized min/max; scene: Ledger invalidates stale price tops. Spec: https://city.linearbits.com/data/rooms/prep-design-stock-price-fluctuation.json
+- **tiny url** (`prep-design-tiny-url`) — Bijective tiny URL encode/decode; O(1); scene: Counter maps addresses both directions. Spec: https://city.linearbits.com/data/rooms/prep-design-tiny-url.json
+- **version control snapshot** (`prep-design-version-control-snapshot`) — Copy-on-write version snapshots; O(k) set · O(1) average get; scene: New copy preserves prior version page. Spec: https://city.linearbits.com/data/rooms/prep-design-version-control-snapshot.json

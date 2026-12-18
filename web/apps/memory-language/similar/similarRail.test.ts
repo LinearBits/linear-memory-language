@@ -1,7 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import type { SimilarProblem } from '@/content/similarProblems';
 import { TWO_POINTER_MEMORY_FAMILY } from '@/content/twoPointerMemoryFamily';
-import { familyCodeShare, familyNeighbours, similarRailGroups } from './similarRail';
+import {
+  familyCodeShare,
+  familyNeighbours,
+  similarRailGroups,
+  stripGroupLevelPrefix,
+} from './similarRail';
 
 const catalog = {
   getItem: (id: string) => {
@@ -44,5 +49,17 @@ describe('similarRailGroups for the two-pointer class', () => {
       'Level 2 · transfer',
       'Level 3 · transfer',
     ]);
+  });
+
+  it('strips redundant level prefixes only when multiple groups are shown', () => {
+    expect(stripGroupLevelPrefix('Level 1 · direct matches', 3, 'Level 1 · fast and slow')).toBe(
+      'fast and slow',
+    );
+    expect(stripGroupLevelPrefix('Level 1 · direct matches', 1, 'Level 1 · fast and slow')).toBe(
+      'Level 1 · fast and slow',
+    );
+    expect(stripGroupLevelPrefix('Same move · inward', 2, 'Level 2 · inward')).toBe(
+      'Level 2 · inward',
+    );
   });
 });

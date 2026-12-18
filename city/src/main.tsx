@@ -83,6 +83,12 @@ function App() {
   const room = roomFor(city, chamber);
 
   useEffect(() => {
+    if (!embedded) return;
+    const meta = document.querySelector('meta[name="robots"]');
+    if (meta) meta.setAttribute('content', 'noindex,nofollow');
+  }, [embedded]);
+
+  useEffect(() => {
     const onVisibilityChange = () => {
       setPageVisible(!document.hidden);
     };
@@ -417,7 +423,7 @@ function App() {
                   <p><b>The moment:</b> {spec.oddity}</p>
                   <p><b>What it means:</b> {spec.probe.means}</p>
                   <div className="detail-images">
-                    {spec.images.map((image) => <img key={image.assetKey} src={imageUrl(image.assetKey)} alt={`${spec.id} ${image.role} room`} loading="lazy" />)}
+                    {spec.images.map((image) => <img key={image.assetKey} src={imageUrl(image.assetKey)} alt={`${spec.settingLine} (${image.role} view)`} loading="lazy" />)}
                   </div>
                   <a href={`${base}data/rooms/${encodeURIComponent(spec.id)}.json`}>Read the room spec</a>
                   <a href={`${repoUrl}/blob/main/city/content/rooms/${encodeURIComponent(spec.id)}.md`}>Read the render prompt</a>
