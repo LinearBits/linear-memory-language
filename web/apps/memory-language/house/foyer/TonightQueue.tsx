@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { MemoryRoomDoorGlyph } from '../../rooms/MemoryRoomArt';
 import { memoryRoomPlateSrcAttrs, memoryRoomPlateThumb } from '@/lib/memory/memoryRoomPlate';
 import type { TonightSource } from '@/surfaces/learning/learn/memory-rooms/buildTonightsWalk';
 import type { TonightQueueRow } from '@/surfaces/learning/learn/memory-rooms/doorPlate';
@@ -23,6 +24,7 @@ const STATE: Readonly<Record<TonightQueueRow['state'], string>> = {
 
 function QueuePlate({ face }: Readonly<{ face: string }>) {
   const [near, setNear] = useState(false);
+  const [failed, setFailed] = useState(false);
   const placeholder = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
@@ -43,6 +45,14 @@ function QueuePlate({ face }: Readonly<{ face: string }>) {
     return () => observer.disconnect();
   }, [near]);
 
+  if (failed) {
+    return (
+      <span className="mroom-tonight__fallback" aria-hidden="true">
+        <MemoryRoomDoorGlyph />
+      </span>
+    );
+  }
+
   return near ? (
     <img
       className="mroom-tonight__face"
@@ -51,7 +61,8 @@ function QueuePlate({ face }: Readonly<{ face: string }>) {
       width={800}
       height={446}
       decoding="async"
-      {...(memoryRoomPlateSrcAttrs(face, '96px') ?? {})}
+      onError={() => setFailed(true)}
+      {...(memoryRoomPlateSrcAttrs(face, '240px') ?? {})}
     />
   ) : (
     <span ref={placeholder} className="mroom-tonight__face" aria-hidden="true" />

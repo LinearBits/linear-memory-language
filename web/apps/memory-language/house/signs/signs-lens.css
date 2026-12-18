@@ -764,7 +764,7 @@ button.mroom-equation__chip:focus-visible {
 }
 
 .mroom-equation__hint {
-  color: var(--mroom-ink-3);
+  color: var(--mroom-ink-2);
   font-size: var(--mroom-fs-meta);
 }
 

@@ -458,6 +458,15 @@
   line-height: 1;
 }
 
+.mroom-sign--drawn .mroom-sign__glyph,
+.mroom-sign--drawn .mroom-sign__svg {
+  color: color-mix(
+    in oklab,
+    var(--mroom-sig, var(--mroom-on-plate)) 28%,
+    var(--mroom-on-plate, #fff)
+  );
+}
+
 .mroom-sign[data-size='chip'] .mroom-sign__glyph {
   font-size: var(--mroom-fs-meta);
 }
@@ -477,7 +486,7 @@
 }
 
 .mroom-sign__hill {
-  stroke: color-mix(in srgb, currentColor 45%, transparent);
+  stroke: color-mix(in srgb, currentColor 90%, transparent);
   stroke-width: 1.5;
 }
 

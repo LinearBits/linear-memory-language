@@ -44,6 +44,19 @@ export function searchable(value: string): string {
     .trim();
 }
 
+const roomHaystackCache = new WeakMap<object, string>();
+
+function roomHaystack(room: GalleryRoom): string {
+  let haystack = roomHaystackCache.get(room);
+  if (haystack === undefined) {
+    haystack = searchable(
+      [room.id, room.title, room.courseId, room.pattern, room.setting, room.scene ?? ''].join(' '),
+    );
+    roomHaystackCache.set(room, haystack);
+  }
+  return haystack;
+}
+
 export function filterRooms(
   rooms: readonly GalleryRoom[],
   query: string,
@@ -53,12 +66,7 @@ export function filterRooms(
   return rooms.filter(
     (room) =>
       (!courseId || room.courseId === courseId) &&
-      (!needle ||
-        searchable(
-          [room.id, room.title, room.courseId, room.pattern, room.setting, room.scene ?? ''].join(
-            ' ',
-          ),
-        ).includes(needle)),
+      (!needle || roomHaystack(room).includes(needle)),
   );
 }
 

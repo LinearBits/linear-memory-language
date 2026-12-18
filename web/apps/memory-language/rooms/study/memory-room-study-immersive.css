@@ -165,15 +165,15 @@
   --vscode-hl-type: #4ec9b0;
   --vscode-hl-entry: #4fc1ff;
   /* Type-along reads its own palette, which the light theme sets on :root. */
-  --tal-fg: #d4d4d4;
-  --tal-kw: #569cd6;
-  --tal-ctrl: #c586c0;
-  --tal-type: #4ec9b0;
-  --tal-fn: #dcdcaa;
-  --tal-var: #9cdcfe;
-  --tal-str: #ce9178;
-  --tal-comment: #6a9955;
-  --tal-num: #b5cea8;
+  --tal-fg: #f0f0f0;
+  --tal-kw: #7cc4ff;
+  --tal-ctrl: #e59be0;
+  --tal-type: #74e6cc;
+  --tal-fn: #f2e9a8;
+  --tal-var: #b9e4ff;
+  --tal-str: #ffb38a;
+  --tal-comment: #9fd08a;
+  --tal-num: #cfe8b4;
   background: #06090c;
   color: var(--mroom-ink);
   animation: mroom-immersive-in 180ms ease-out;

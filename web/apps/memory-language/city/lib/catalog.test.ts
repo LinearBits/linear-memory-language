@@ -83,6 +83,28 @@ describe('room library search', () => {
     ]);
     expect(humanize('dynamic-programming')).toBe('dynamic programming');
   });
+
+  it('caches normalized haystacks per room object across repeated keystrokes', () => {
+    let patternReads = 0;
+    const tracked: GalleryRoom = {
+      id: 'sliding-window-max',
+      title: 'Sliding Window Maximum',
+      courseId: 'sliding-window',
+      setting: 'observatory',
+      get pattern() {
+        patternReads += 1;
+        return 'Monotonic deque';
+      },
+      complexity: 'O(n)',
+      scene: 'tallest lens evicts smaller lenses',
+      imageKeys: [],
+    };
+    for (const q of ['m', 'mo', 'mon', 'monotonic', 'deque', 'nope']) {
+      filterRooms([tracked], q);
+    }
+    expect(patternReads).toBe(1);
+    expect(filterRooms([tracked], 'monotonic')).toEqual([tracked]);
+  });
 });
 
 describe('static files', () => {

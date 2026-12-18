@@ -268,6 +268,20 @@
   box-shadow: none;
 }
 
+/* Keep TypeAlong syntax tokens WCAG AA compliant over dark Memory Room panes
+   even before high-contrast data-contrast='1' is enabled. */
+:root.dark .mroom-code-pane__source .tal-root.tal-root {
+  --tal-fg: #f0f0f0;
+  --tal-kw: #7cc4ff;
+  --tal-ctrl: #e59be0;
+  --tal-type: #74e6cc;
+  --tal-fn: #f2e9a8;
+  --tal-var: #b9e4ff;
+  --tal-str: #ffb38a;
+  --tal-comment: #9fd08a;
+  --tal-num: #cfe8b4;
+}
+
 .mroom-code-pane__source .tal-root--embed .tal-surface {
   max-height: none;
   padding-bottom: 2.6rem;

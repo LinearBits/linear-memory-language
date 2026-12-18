@@ -71,7 +71,7 @@ export function usePalaceSimulationRefs(
   const pendingFacingRef = useRef<Facing | null>(null);
   const transitionTimerRef = useRef<number | null>(null);
   const reducedMotionRef = useRef(false);
-  const hiddenRef = useRef(false);
+  const hiddenRef = useRef(typeof document !== 'undefined' && document.hidden);
 
   const refs = useMemo<PalaceSimulationRefs>(
     () => ({
@@ -185,6 +185,13 @@ export function usePalaceGameLoop({
   beginDoorTransition,
   beginHallwayTransition,
 }: UsePalaceGameLoopArgs) {
+  const inViewRef = useRef(true);
+  const masteryOpenRef = useRef(masteryOpen);
+  masteryOpenRef.current = masteryOpen;
+  const ensureLoopRunningRef = useRef<() => void>(() => {});
+  const pauseLoopRef = useRef<() => void>(() => {});
+  const drawSnapshotRef = useRef<() => void>(() => {});
+
   useEffect(() => {
     const media = window.matchMedia('(prefers-reduced-motion: reduce)');
     const updatePreference = () => {
@@ -224,6 +231,8 @@ export function usePalaceGameLoop({
       refs.assetsRef.current = images;
       setAssetFailures(failures);
       setAssetsReady(true);
+      drawSnapshotRef.current();
+      ensureLoopRunningRef.current();
     };
     const timer = window.setTimeout(() => void load(), 0);
     return () => {
@@ -246,6 +255,8 @@ export function usePalaceGameLoop({
       };
       canvas.width = Math.round(refs.metricsRef.current.width * dpr);
       canvas.height = Math.round(refs.metricsRef.current.height * dpr);
+      drawSnapshotRef.current();
+      ensureLoopRunningRef.current();
     };
     resize();
     const observer = new ResizeObserver(resize);
@@ -258,6 +269,36 @@ export function usePalaceGameLoop({
   }, [canvasRef, refs.metricsRef, stageRef]);
 
   useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage || typeof IntersectionObserver === 'undefined') {
+      inViewRef.current = true;
+      return;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      const entry = entries[entries.length - 1];
+      if (!entry) return;
+      inViewRef.current = entry.isIntersecting;
+      if (entry.isIntersecting) {
+        ensureLoopRunningRef.current();
+      } else {
+        pauseLoopRef.current();
+      }
+    });
+    observer.observe(stage);
+    return () => observer.disconnect();
+  }, [stageRef]);
+
+  useEffect(() => {
+    refs.activeSceneRef.current = activeScene;
+    masteryOpenRef.current = masteryOpen;
+    if (activeScene !== null || masteryOpen) {
+      pauseLoopRef.current();
+    } else {
+      ensureLoopRunningRef.current();
+    }
+  }, [activeScene, masteryOpen, refs.activeSceneRef]);
+
+  useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.defaultPrevented || event.altKey || event.metaKey || event.ctrlKey) return;
       const key = event.key.toLowerCase();
@@ -267,11 +308,13 @@ export function usePalaceGameLoop({
         if (!refs.activeSceneRef.current && !refs.transitionRef.current) {
           refs.routeRef.current = [];
           refs.pressedKeysRef.current.add(key);
+          ensureLoopRunningRef.current();
         }
       }
       if ((key === 'e' || key === 'enter') && !event.repeat) {
         event.preventDefault();
         activateNearby();
+        ensureLoopRunningRef.current();
       }
     };
     const handleKeyUp = (event: KeyboardEvent) => {
@@ -280,17 +323,29 @@ export function usePalaceGameLoop({
     const clear = () => clearMovement();
     const handleVisibility = () => {
       refs.hiddenRef.current = document.hidden;
-      if (document.hidden) clear();
+      if (document.hidden) {
+        clear();
+        pauseLoopRef.current();
+      } else {
+        ensureLoopRunningRef.current();
+      }
     };
+    const handlePointerWake = () => {
+      ensureLoopRunningRef.current();
+    };
+    refs.hiddenRef.current = document.hidden;
+    const stage = stageRef.current;
     window.addEventListener('keydown', handleKeyDown, { passive: false });
     window.addEventListener('keyup', handleKeyUp);
     window.addEventListener('blur', clear);
     document.addEventListener('visibilitychange', handleVisibility);
+    stage?.addEventListener('pointerdown', handlePointerWake, { passive: true });
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
       window.removeEventListener('keyup', handleKeyUp);
       window.removeEventListener('blur', clear);
       document.removeEventListener('visibilitychange', handleVisibility);
+      stage?.removeEventListener('pointerdown', handlePointerWake);
     };
   }, [
     activateNearby,
@@ -301,6 +356,7 @@ export function usePalaceGameLoop({
     refs.pressedKeysRef,
     refs.routeRef,
     refs.transitionRef,
+    stageRef,
   ]);
 
   useEffect(() => {
@@ -360,11 +416,16 @@ export function usePalaceGameLoop({
     const context = canvas.getContext('2d');
     if (!context) return;
     let frame = 0;
+    let disposed = false;
     let lastTime = performance.now();
 
-    const update = (time: number) => {
-      const deltaSeconds = Math.min(0.034, (time - lastTime) / 1000);
-      lastTime = time;
+    const shouldPause = () =>
+      refs.hiddenRef.current ||
+      !inViewRef.current ||
+      refs.activeSceneRef.current !== null ||
+      masteryOpenRef.current;
+
+    const renderFrame = (time: number, deltaSeconds: number) => {
       stepPalaceSimulation({
         time,
         deltaSeconds,
@@ -427,11 +488,51 @@ export function usePalaceGameLoop({
         });
       }
       context.restore();
+    };
+
+    const update = (time: number) => {
+      frame = 0;
+      if (disposed) return;
+      const deltaSeconds = Math.min(0.034, Math.max(0, (time - lastTime) / 1000));
+      lastTime = time;
+      renderFrame(time, deltaSeconds);
+      if (!shouldPause()) {
+        frame = window.requestAnimationFrame(update);
+      }
+    };
+
+    const ensureLoopRunning = () => {
+      if (disposed || frame !== 0 || shouldPause()) return;
+      lastTime = performance.now();
       frame = window.requestAnimationFrame(update);
     };
 
-    frame = window.requestAnimationFrame(update);
-    return () => window.cancelAnimationFrame(frame);
+    const pauseLoop = () => {
+      if (frame !== 0 && shouldPause()) {
+        window.cancelAnimationFrame(frame);
+        frame = 0;
+      }
+    };
+
+    ensureLoopRunningRef.current = ensureLoopRunning;
+    pauseLoopRef.current = pauseLoop;
+    drawSnapshotRef.current = () => {
+      if (!disposed) renderFrame(performance.now(), 0);
+    };
+
+    renderFrame(lastTime, 0);
+    ensureLoopRunning();
+
+    return () => {
+      disposed = true;
+      ensureLoopRunningRef.current = () => {};
+      pauseLoopRef.current = () => {};
+      drawSnapshotRef.current = () => {};
+      if (frame !== 0) {
+        window.cancelAnimationFrame(frame);
+        frame = 0;
+      }
+    };
   }, [
     beginDoorTransition,
     beginHallwayTransition,

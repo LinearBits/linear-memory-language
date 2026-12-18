@@ -1,10 +1,10 @@
-import type { RoomArtDirection } from '../roomArt';
-import { FLOOR_HORIZON, ROOM_HEIGHT, ROOM_WIDTH } from '../roomArt';
+import { FLOOR_HORIZON, ROOM_HEIGHT, ROOM_WIDTH, type RoomArtDirection } from '../roomArt';
 import type { RoomLandmark } from '../roomIdentity';
 import { getRoomDoorLayout, ROOM_SIDE_WALL_DEPTH } from '../roomVisualContracts';
+import { createBoundedCanvasCache } from './canvasCache';
 import { identitySeed, polygon, rgba, roundRect, type RoomRenderState } from './canvasPrimitives';
 
-const staticRoomCache = new Map<string, HTMLCanvasElement>();
+const staticRoomCache = createBoundedCanvasCache(8);
 
 const perspectiveY = (row: number, rows: number) =>
   FLOOR_HORIZON + (ROOM_HEIGHT - FLOOR_HORIZON) * Math.pow(row / rows, 1.58);
