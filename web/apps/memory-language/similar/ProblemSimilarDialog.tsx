@@ -2,7 +2,6 @@ import '../house/memory-rooms-page.css';
 import './problem-similar.css';
 
 import {
-  Fragment,
   lazy,
   Suspense,
   useCallback,
@@ -18,6 +17,8 @@ import {
   ArrowRight,
   BookOpenText,
   Brain,
+  CircleCheck,
+  CircleDashed,
   Code2,
   Columns2,
   LayoutPanelLeft,
@@ -27,8 +28,7 @@ import {
 } from 'lucide-react';
 import { useCatalog } from '@/content/catalogLive';
 import type { Item } from '@/content/types';
-import type { SimilarRelation } from '@/content/similarProblems';
-import type { SimilarProblem } from '@/content/similarProblems';
+import type { SimilarProblem, SimilarRelation } from '@/content/similarProblems';
 import { TWO_POINTER_MEMORY_BY_ID } from '@/content/twoPointerMemoryFamily';
 import { isEditableTarget } from '@/lib/utils/keyboard';
 import { recordEngagement } from '@/lib/analytics/engagement';
@@ -49,7 +49,7 @@ import {
 import { useCatalogItemVerdict } from '@/surfaces/learning/learn/premium/CatalogItemGate';
 import { MemoryRoomDialogShell } from '@/surfaces/learning/learn/memory-room/MemoryRoomDialogShell';
 import { MemoryRoomSceneProvider } from '../rooms/house';
-import { useEntitledMemoryRoomWalk } from '../house/useEntitledMemoryRoomWalk';
+import { useEntitledMemoryRoomWalkFrom } from '../house/useEntitledMemoryRoomWalk';
 import { useMemoryRoomView } from '../house/useMemoryRoomView';
 import {
   useMemoryRoomWalk,
@@ -57,40 +57,47 @@ import {
 } from '@/surfaces/learning/learn/memory-rooms/useMemoryRoomWalk';
 import {
   doorForItem,
-  relationCounts,
   roomAvailability,
   SIMILAR_MODE_LABEL,
   SIMILAR_MODES,
   type SimilarMode,
 } from '@/surfaces/learning/learn/similar/similarKinship';
-import {
-  isSimilarDialogRelation,
-  SIMILAR_DIALOG_RELATIONS,
-  useSimilarDialogNeighbours,
-} from '@/surfaces/learning/learn/similar/useSimilarDialogNeighbours';
+import { useSimilarDialogNeighbours } from '@/surfaces/learning/learn/similar/useSimilarDialogNeighbours';
 import {
   PROGRESS_LABEL,
   progressOf,
-  ProgressGlyph,
   RELATION_ICON,
   SimilarNotice as Notice,
+  type SimilarProgress,
 } from '@/surfaces/learning/learn/similar/similarParts';
 import { SimilarOverview, type SimilarSide } from './SimilarOverview';
-import { familyMemberFor, familyNeighbours, similarRailGroups } from './similarRail';
+import {
+  familyCodeShare,
+  familyMemberFor,
+  familyNeighbours,
+  filterAndGroupRail,
+  mapRailGroups,
+  railRelationCounts,
+} from './similarRail';
 import { SimilarApproachSplit } from './SimilarApproachSplit';
-
+import { SimilarModeTabs, type ModeTabItem } from './SimilarModeTabs';
+import {
+  SimilarProblemRail,
+  type RailFilterEntry,
+  type SimilarRailGroupData,
+  type SimilarRailRowData,
+} from './SimilarProblemRail';
 import type { CodeSplitControl } from '../house/CodeSplit';
 
-const CodeSplit = lazy(() =>
-  import('../house/CodeSplit').then((m) => ({
-    default: m.CodeSplit,
-  })),
-);
-const RoomCompare = lazy(() =>
-  import('../house/RoomCompare').then((m) => ({
-    default: m.RoomCompare,
-  })),
-);
+const loadCodeSplit = () =>
+  import('../house/CodeSplit').then((m) => ({ default: m.CodeSplit }));
+const loadRoomCompare = () =>
+  import('../house/RoomCompare').then((m) => ({ default: m.RoomCompare }));
+
+// Kick off CodeSplit immediately when the dialog module evaluates (code is the
+// default tab), avoiding a serial dialog → CodeSplit chunk waterfall on open.
+const CodeSplit = lazy(loadCodeSplit);
+const RoomCompare = lazy(loadRoomCompare);
 
 const MODE_ICON: Readonly<Record<SimilarMode, LucideIcon>> = {
   overview: LayoutPanelLeft,
@@ -98,6 +105,29 @@ const MODE_ICON: Readonly<Record<SimilarMode, LucideIcon>> = {
   code: Code2,
   rooms: Columns2,
 };
+
+const MODE_SHORT_LABEL: Readonly<Record<SimilarMode, string>> = {
+  overview: 'Overview',
+  approach: 'Approach',
+  code: 'Code',
+  rooms: 'Rooms',
+};
+
+const RELATION_SHORT_LABEL: Readonly<Record<SimilarRelation, string>> = {
+  echo: 'Code',
+  technique: 'Tech',
+  pattern: 'Pattern',
+  family: 'Family',
+  curriculum: 'Path',
+};
+
+const PROGRESS_ICON: Readonly<Record<SimilarProgress, LucideIcon | null>> = {
+  solved: CircleCheck,
+  attempted: CircleDashed,
+  todo: null,
+};
+
+const SEARCH_THRESHOLD = 6;
 
 function RoomSplit({
   left,
@@ -135,6 +165,7 @@ export function ProblemSimilarDialog({
   const titleId = useId();
   const tabsId = useId();
   const listRef = useRef<HTMLOListElement>(null);
+  const searchInputRef = useRef<HTMLInputElement>(null);
   const codeControl = useRef<CodeSplitControl | null>(null);
   const { catalog, loading: catalogLoading } = useCatalog();
   const generatedNeighbours = useSimilarDialogNeighbours(item);
@@ -143,8 +174,6 @@ export function ProblemSimilarDialog({
     () => (familyMember ? familyNeighbours(catalog, familyMember) : generatedNeighbours),
     [catalog, familyMember, generatedNeighbours],
   );
-  const house = useMemoryRoomWalk();
-  const walk = useEntitledMemoryRoomWalk();
   const verdictFor = useCatalogItemVerdict();
   const lockHold = useLockHold();
   const learningStateFor = useLearningStateResolver();
@@ -153,8 +182,15 @@ export function ProblemSimilarDialog({
 
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [filter, setFilter] = useState<SimilarRelation | null>(null);
+  const [search, setSearch] = useState('');
   const [mode, setModeState] = useState<SimilarMode>('code');
   const [swapped, setSwapped] = useState(false);
+  const [wantRoomPreviews, setWantRoomPreviews] = useState(false);
+
+  // Lifted CodeSplit preferences survive neighbour and mode switches.
+  const [preferredLang, setPreferredLang] = useState<string | undefined>(undefined);
+  const [showLineNumbers, setShowLineNumbers] = useState(false);
+  const [linkedScroll, setLinkedScroll] = useState(true);
 
   const modes = useMemo(
     () => SIMILAR_MODES.filter((candidate) => candidate !== 'rooms' || roomsEnabled),
@@ -162,9 +198,18 @@ export function ProblemSimilarDialog({
   );
   const activeMode = modes.includes(mode) ? mode : 'code';
 
-  const setMode = useCallback((next: SimilarMode) => {
-    setModeState(next);
-  }, []);
+  // Skip loading the depth-room authoring/summary modules while the dialog is
+  // on Code/Approach split; warm them when Overview or Room split is needed.
+  const house = useMemoryRoomWalk({
+    loadPreviews:
+      roomsEnabled && (wantRoomPreviews || activeMode === 'rooms' || activeMode === 'overview'),
+  });
+  const walk = useEntitledMemoryRoomWalkFrom(house);
+
+  // Warm the default CodeSplit chunk as soon as the dialog opens.
+  useEffect(() => {
+    if (open) void loadCodeSplit();
+  }, [open]);
 
   const rows = useMemo(
     () =>
@@ -176,33 +221,62 @@ export function ProblemSimilarDialog({
           room: roomAvailability(neighbour.itemId, walk.door, house.door),
           progress: progressOf(target ? learningStateFor(target) : undefined),
           lock: catalogLockPresentation(target, verdictFor(neighbour.itemId), lockHold),
+          codeShare: familyMember ? familyCodeShare(familyMember.id, neighbour.itemId) : undefined,
         };
       }),
-    [catalog, house.door, learningStateFor, lockHold, neighbours, verdictFor, walk.door],
+    [catalog, familyMember, house.door, learningStateFor, lockHold, neighbours, verdictFor, walk.door],
   );
-  const relations = useMemo(() => {
-    const order = new Map(SIMILAR_DIALOG_RELATIONS.map((relation, index) => [relation, index]));
-    return relationCounts(neighbours)
-      .filter((entry): entry is readonly [(typeof SIMILAR_DIALOG_RELATIONS)[number], number] =>
-        isSimilarDialogRelation(entry[0]),
-      )
-      .sort((a, b) => (order.get(a[0]) ?? 0) - (order.get(b[0]) ?? 0));
-  }, [neighbours]);
-  const activeFilter =
-    filter && relations.some(([relation]) => relation === filter) ? filter : null;
-  const groups = useMemo(() => {
-    const source = activeFilter
-      ? rows.filter((row) => row.neighbour.relation === activeFilter)
-      : rows;
-    return similarRailGroups(source, familyMember);
-  }, [activeFilter, familyMember, rows]);
-  const visible = useMemo(() => groups.flatMap((group) => group.rows), [groups]);
 
-  const selectedRow = visible.find((row) => row.neighbour.itemId === selectedId) ?? visible[0];
+  const relations = useMemo<RailFilterEntry[]>(
+    () =>
+      railRelationCounts(rows).map(({ relation, count, label }) => ({
+        relation,
+        count,
+        label,
+        shortLabel: RELATION_SHORT_LABEL[relation],
+        icon: RELATION_ICON[relation],
+      })),
+    [rows],
+  );
+
+  const activeFilter =
+    filter && relations.some((entry) => entry.relation === filter) ? filter : null;
+  const trimmedSearch = search.trim().toLowerCase();
+  const showSearch = neighbours.length >= SEARCH_THRESHOLD;
+
+  const groups = useMemo(
+    () => filterAndGroupRail(rows, activeFilter, trimmedSearch, familyMember),
+    [activeFilter, familyMember, rows, trimmedSearch],
+  );
+
+  const railGroups = useMemo<SimilarRailGroupData[]>(
+    () =>
+      mapRailGroups(groups, (entry, relationLabel): SimilarRailRowData => ({
+        itemId: entry.neighbour.itemId,
+        title: entry.neighbour.title,
+        difficulty: entry.neighbour.difficulty,
+        relation: entry.neighbour.relation,
+        relationLabel,
+        relationIcon: RELATION_ICON[entry.neighbour.relation],
+        progress: entry.progress,
+        progressLabel: PROGRESS_LABEL[entry.progress],
+        progressGlyph: PROGRESS_ICON[entry.progress],
+        locked: entry.lock.locked,
+        lockAriaSuffix: entry.lock.ariaSuffix ?? '',
+        roomOpen: entry.room === 'open',
+        codeShare: entry.codeShare,
+      })),
+    [groups],
+  );
+
+  const visible = useMemo(() => groups.flatMap((group) => group.rows), [groups]);
+  const selectedRow =
+    visible.find((row) => row.neighbour.itemId === selectedId) ??
+    (!trimmedSearch ? visible[0] : visible[0] ?? rows[0]);
   const selected = selectedRow?.neighbour ?? null;
   const selectedIndex = selectedRow ? visible.indexOf(selectedRow) : -1;
 
-  useEffect(() => setSwapped(false), [selected?.itemId, activeMode]);
+  useEffect(() => setSwapped(false), [selected?.itemId]);
   useEffect(() => {
     const target = selectedRow?.target;
     if (!open || !target) return;
@@ -212,6 +286,7 @@ export function ProblemSimilarDialog({
     if (open) return;
     setSelectedId(null);
     setFilter(null);
+    setSearch('');
     setModeState('code');
   }, [open, item.id]);
 
@@ -246,6 +321,7 @@ export function ProblemSimilarDialog({
   );
 
   const focusRow = (index: number) => {
+    if (!visible.length) return;
     const next = visible[(index + visible.length) % visible.length];
     if (!next) return;
     setSelectedId(next.neighbour.itemId);
@@ -254,13 +330,17 @@ export function ProblemSimilarDialog({
       ?.focus();
   };
 
-  // On the panel, not the body: focus starts on the header's close button.
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
     if (isEditableTarget(event.target) || event.nativeEvent.isComposing) return;
+    if (event.key === '/' && showSearch) {
+      searchInputRef.current?.focus();
+      event.preventDefault();
+      return;
+    }
     const index = Number.parseInt(event.key, 10);
     if (index >= 1 && index <= modes.length) {
-      setMode(modes[index - 1]!);
+      setModeState(modes[index - 1]!);
       event.preventDefault();
       return;
     }
@@ -269,8 +349,6 @@ export function ProblemSimilarDialog({
       event.preventDefault();
       return;
     }
-    // The code split steps its parts from anywhere in the dialog; it handles
-    // the keys itself (and marks them) when focus is already inside it.
     if (
       (event.key === '[' || event.key === ']') &&
       codeControl.current?.step(event.key === ']' ? 1 : -1)
@@ -299,40 +377,31 @@ export function ProblemSimilarDialog({
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
     const at = modes.indexOf(activeMode);
     const next = modes[(at + (event.key === 'ArrowRight' ? 1 : -1) + modes.length) % modes.length]!;
-    setMode(next);
+    setModeState(next);
     event.currentTarget.querySelector<HTMLButtonElement>(`[data-mode="${next}"]`)?.focus();
     event.preventDefault();
     event.stopPropagation();
   };
 
   const [a, b] = rightDoor && swapped ? [rightDoor, leftDoor] : [leftDoor, rightDoor];
-  const swap = () => setSwapped((value) => !value);
-  const backToOverview = () => setMode('overview');
+  const swap = useCallback(() => setSwapped((value) => !value), []);
+  const backToOverview = useCallback(() => setModeState('overview'), []);
+  const toggleLineNumbers = useCallback(() => setShowLineNumbers((v) => !v), []);
+  const toggleLinked = useCallback(() => setLinkedScroll((v) => !v), []);
 
-  const leftSide: SimilarSide = {
-    label: 'This problem',
-    item,
-    door: leftDoor,
-    title: item.title,
-    difficulty: item.difficulty,
-    room: roomsEnabled ? leftRoom : null,
-    progress: progressOf(learningStateFor(item)),
-  };
-  const rightSide: SimilarSide | null =
-    selected && rightDoor && selectedRow
-      ? {
-          label: 'Similar',
-          item: selectedRow.target,
-          door: rightDoor,
-          title: selected.title,
-          difficulty: selected.difficulty ?? selectedRow.target?.difficulty,
-          room: roomsEnabled ? selectedRow.room : null,
-          progress: selectedRow.progress,
-        }
-      : null;
+  const beforeEscape = useCallback(() => {
+    if (codeControl.current?.escape()) return true;
+    if (search) {
+      setSearch('');
+      return true;
+    }
+    return false;
+  }, [search]);
 
   let stage: ReactNode = null;
-  if (!selected || !rightDoor || !rightSide || !selectedRow) {
+  let stageKey: string = activeMode;
+
+  if (!selected || !rightDoor || !selectedRow) {
     stage = catalogLoading ? (
       <p className="psim-loading" role="status">
         Finding similar problems…
@@ -345,13 +414,32 @@ export function ProblemSimilarDialog({
       </Notice>
     );
   } else if (activeMode === 'overview') {
+    const leftSide: SimilarSide = {
+      label: 'This problem',
+      item,
+      door: leftDoor,
+      title: item.title,
+      difficulty: item.difficulty,
+      room: roomsEnabled ? leftRoom : null,
+      progress: progressOf(learningStateFor(item)),
+    };
+    const rightSide: SimilarSide = {
+      label: 'Similar',
+      item: selectedRow.target,
+      door: rightDoor,
+      title: selected.title,
+      difficulty: selected.difficulty ?? selectedRow.target?.difficulty,
+      room: roomsEnabled ? selectedRow.room : null,
+      progress: selectedRow.progress,
+    };
+    const [firstSide, secondSide] = swapped ? [rightSide, leftSide] : [leftSide, rightSide];
     stage = (
       <SimilarOverview
         neighbour={selected}
-        left={leftSide}
-        right={rightSide}
+        left={firstSide}
+        right={secondSide}
         roomsEnabled={roomsEnabled}
-        onMode={setMode}
+        onMode={setModeState}
         {...(familyMember ? { familySource: familyMember } : {})}
         {...(familyMember
           ? { familyComparison: TWO_POINTER_MEMORY_BY_ID.get(selected.itemId) }
@@ -359,22 +447,13 @@ export function ProblemSimilarDialog({
       />
     );
   } else if (activeMode === 'approach') {
-    const sides = [
-      // The current problem can itself be a Pro preview (migration 306): its
-      // approach notes are withheld like a neighbour's, not shown from the bundle.
-      { item, title: item.title, locked: leftLock.locked },
-      { item: selectedRow.target, title: selected.title, locked: selectedRow.lock.locked },
-    ] as const;
-    const [first, second] = swapped ? [sides[1], sides[0]] : sides;
     stage = (
-      <div className="psim-approach-wrap">
-        <SimilarApproachSplit left={first} right={second} />
-        <p className="psim-approach__tools">
-          <button type="button" onClick={swap}>
-            Swap sides
-          </button>
-        </p>
-      </div>
+      <SimilarApproachSplit
+        left={{ item, title: item.title, locked: leftLock.locked }}
+        right={{ item: selectedRow.target, title: selected.title, locked: selectedRow.lock.locked }}
+        swapped={swapped}
+        onSwap={swap}
+      />
     );
   } else if (leftLock.locked) {
     stage = (
@@ -408,19 +487,29 @@ export function ProblemSimilarDialog({
       </Notice>
     );
   } else if (activeMode === 'code') {
+    // Keep CodeSplit mounted across neighbour switches so the left pane,
+    // Shiki tokens, and scroll/geometry engine stay warm.
+    stageKey = 'code';
     stage = (
       <Suspense fallback={<ModeFallback />}>
         <CodeSplit
           left={a}
           right={b ?? rightDoor}
           onSwap={swap}
-          onApproach={() => setMode('approach')}
+          onApproach={() => setModeState('approach')}
           labels={swapped ? ['Similar', 'This problem'] : ['This problem', 'Similar']}
           controlRef={codeControl}
+          preferredLang={preferredLang}
+          onPreferredLangChange={setPreferredLang}
+          showLineNumbers={showLineNumbers}
+          onToggleLineNumbers={toggleLineNumbers}
+          linked={linkedScroll}
+          onToggleLinked={toggleLinked}
         />
       </Suspense>
     );
   } else {
+    stageKey = `rooms:${a.itemId}:${b?.itemId ?? ''}`;
     const missing = [
       leftRoom !== 'open' ? item.title : null,
       selectedRow.room !== 'open' ? selected.title : null,
@@ -431,22 +520,18 @@ export function ProblemSimilarDialog({
           {missing.join(' and ')} {missing.length === 1 ? 'has' : 'have'} no memory room you can
           open yet. Try the code split, or pick a neighbour marked with a brain.
         </p>
-        <button type="button" className="psim-primary" onClick={() => setMode('code')}>
+        <button type="button" className="psim-primary" onClick={() => setModeState('code')}>
           <Code2 aria-hidden="true" /> Compare the code
         </button>
       </Notice>
     ) : b ? (
       <Suspense fallback={<ModeFallback />}>
-        <RoomSplit
-          key={`${a.itemId}:${b.itemId}`}
-          left={a}
-          right={b}
-          onSwap={swap}
-          onClear={backToOverview}
-        />
+        <RoomSplit left={a} right={b} onSwap={swap} onClear={backToOverview} />
       </Suspense>
     ) : null;
   }
+
+  const SelectedRelationIcon = selected ? RELATION_ICON[selected.relation] : null;
 
   return (
     <MemoryRoomDialogShell
@@ -461,176 +546,75 @@ export function ProblemSimilarDialog({
       expandLabel="Fill the window"
       collapseLabel="Return to the standard size"
       nativeFullscreen
-      beforeEscape={() => codeControl.current?.escape() ?? false}
+      beforeEscape={beforeEscape}
       panelProps={{ onKeyDown }}
       header={
         <div className="psim-head">
-          <p className="psim-head__eyebrow">
-            Similar problems
-            {neighbours.length ? <span> · {neighbours.length}</span> : null}
-          </p>
           <h2 id={titleId} className="psim-head__title">
             Problems like {item.title}
           </h2>
-          {familyMember && navigation ? (
-            <button
-              type="button"
-              className="psim-head__class"
-              onClick={() => {
-                onClose();
-                navigation.enterCourseMap('pointer-memory-class');
-              }}
-            >
-              Open the four-lesson class <ArrowRight aria-hidden="true" />
-            </button>
-          ) : null}
+          <div className="psim-head__meta">
+            {neighbours.length ? (
+              <span className="psim-head__count">{neighbours.length} similar</span>
+            ) : null}
+            {familyMember && navigation ? (
+              <button
+                type="button"
+                className="psim-head__class"
+                onClick={() => {
+                  onClose();
+                  navigation.enterCourseMap('pointer-memory-class');
+                }}
+              >
+                Open the four-lesson class <ArrowRight aria-hidden="true" />
+              </button>
+            ) : null}
+          </div>
         </div>
       }
       actions={
-        <div
-          className="psim-modes"
-          role="tablist"
-          aria-label="Comparison mode"
+        <SimilarModeTabs
+          tabsId={tabsId}
+          modes={modes.map<ModeTabItem<SimilarMode>>((candidate) => ({
+            mode: candidate,
+            label: SIMILAR_MODE_LABEL[candidate],
+            shortLabel: MODE_SHORT_LABEL[candidate],
+            icon: MODE_ICON[candidate],
+          }))}
+          activeMode={activeMode}
+          disabled={!selected && !catalogLoading}
+          onSelect={(next) => {
+            if (next === 'rooms' || next === 'overview') setWantRoomPreviews(true);
+            setModeState(next);
+          }}
+          onWarm={(candidate) => {
+            if (candidate === 'rooms' || candidate === 'overview') {
+              setWantRoomPreviews(true);
+              if (candidate === 'rooms') void loadRoomCompare();
+            }
+          }}
           onKeyDown={onTabsKeyDown}
-        >
-          {modes.map((candidate, index) => {
-            const Icon = MODE_ICON[candidate];
-            const on = candidate === activeMode;
-            return (
-              <button
-                key={candidate}
-                type="button"
-                role="tab"
-                id={`${tabsId}-${candidate}`}
-                data-mode={candidate}
-                aria-selected={on}
-                aria-controls={`${tabsId}-panel`}
-                aria-keyshortcuts={String(index + 1)}
-                tabIndex={on ? 0 : -1}
-                title={`${SIMILAR_MODE_LABEL[candidate]} (${index + 1})`}
-                onClick={() => setMode(candidate)}
-              >
-                <Icon aria-hidden="true" />
-                <span>{SIMILAR_MODE_LABEL[candidate]}</span>
-              </button>
-            );
-          })}
-        </div>
+        />
       }
     >
       <div className="psim">
-        <nav className="psim-rail" aria-label="Similar problems">
-          {relations.length > 1 ? (
-            <div className="psim-filter" role="group" aria-label="Show">
-              <button
-                type="button"
-                aria-pressed={activeFilter === null}
-                onClick={() => setFilter(null)}
-              >
-                All <span>{neighbours.length}</span>
-              </button>
-              {relations.map(([relation, count], index) => {
-                const Icon = RELATION_ICON[relation];
-                const label = rows.find((row) => row.neighbour.relation === relation)?.neighbour
-                  .relationLabel;
-                return (
-                  <Fragment key={relation}>
-                    {index > 0 ? <span className="psim-filter__split" aria-hidden="true" /> : null}
-                    <button
-                      type="button"
-                      aria-pressed={activeFilter === relation}
-                      title={label}
-                      onClick={() => setFilter(activeFilter === relation ? null : relation)}
-                    >
-                      <Icon aria-hidden="true" />
-                      <span className="sr-only">{label}</span>
-                      <span>{count}</span>
-                    </button>
-                  </Fragment>
-                );
-              })}
-            </div>
-          ) : null}
-          <ol ref={listRef} className="psim-rail__list">
-            {groups.map((group) => (
-              <li key={group.key} className="psim-rail__group">
-                {groups.length > 1 ? <p className="psim-rail__group-label">{group.label}</p> : null}
-                <ol className="psim-rail__group-list">
-                  {group.rows.map(({ neighbour, room, lock, progress }) => {
-                    const Icon = RELATION_ICON[neighbour.relation];
-                    const on = neighbour.itemId === selected?.itemId;
-                    const index = visible.findIndex(
-                      (row) => row.neighbour.itemId === neighbour.itemId,
-                    );
-                    return (
-                      <li key={neighbour.itemId}>
-                        <button
-                          type="button"
-                          className="psim-row"
-                          data-item-id={neighbour.itemId}
-                          data-progress={progress}
-                          aria-current={on ? 'true' : undefined}
-                          tabIndex={on ? 0 : -1}
-                          onClick={() => setSelectedId(neighbour.itemId)}
-                          onDoubleClick={() => openNeighbour(neighbour.itemId)}
-                        >
-                          <span className="psim-row__n" aria-hidden="true">
-                            {progress === 'todo' ? (
-                              String(index + 1).padStart(2, '0')
-                            ) : (
-                              <ProgressGlyph progress={progress} />
-                            )}
-                          </span>
-                          <span className="psim-row__body">
-                            <span className="psim-row__title">
-                              {neighbour.title}
-                              {progress !== 'todo' ? (
-                                <span className="sr-only">, {PROGRESS_LABEL[progress]}</span>
-                              ) : null}
-                              {lock.ariaSuffix ? (
-                                <span className="sr-only">{lock.ariaSuffix}</span>
-                              ) : null}
-                            </span>
-                            <span className="psim-row__meta">
-                              <span className="psim-row__relation">
-                                <Icon aria-hidden="true" />
-                                {neighbour.relationLabel}
-                              </span>
-                              {neighbour.difficulty ? (
-                                <span
-                                  className="psim-row__difficulty"
-                                  data-difficulty={neighbour.difficulty}
-                                >
-                                  {neighbour.difficulty}
-                                </span>
-                              ) : null}
-                            </span>
-                          </span>
-                          <span className="psim-row__marks">
-                            {lock.locked ? (
-                              <span title="Locked">
-                                <Lock aria-hidden="true" />
-                              </span>
-                            ) : roomsEnabled && room === 'open' ? (
-                              <span title="Has a memory room">
-                                <Brain aria-hidden="true" />
-                                <span className="sr-only">, has a memory room</span>
-                              </span>
-                            ) : null}
-                          </span>
-                        </button>
-                      </li>
-                    );
-                  })}
-                </ol>
-              </li>
-            ))}
-          </ol>
-          <p className="psim-rail__keys" aria-hidden="true">
-            <kbd>↑</kbd>
-            <kbd>↓</kbd> pick · <kbd>1</kbd>–<kbd>{modes.length}</kbd> mode · <kbd>O</kbd> open
-          </p>
-        </nav>
+        <SimilarProblemRail
+          listRef={listRef}
+          searchInputRef={searchInputRef}
+          totalCount={neighbours.length}
+          showSearch={showSearch}
+          search={search}
+          onSearchChange={setSearch}
+          filters={relations}
+          activeFilter={activeFilter}
+          onFilterChange={(next) => setFilter(next as SimilarRelation | null)}
+          groups={railGroups}
+          selectedId={selected?.itemId ?? null}
+          roomsEnabled={roomsEnabled}
+          modesCount={modes.length}
+          onSelect={setSelectedId}
+          onOpen={openNeighbour}
+        />
 
         <section
           className="psim-stage"
@@ -641,14 +625,22 @@ export function ProblemSimilarDialog({
         >
           {selected ? (
             <header className="psim-stage__bar">
-              <p className="psim-stage__pair">
-                <span>{a.title}</span>
-                <span className="psim-stage__vs" aria-hidden="true">
-                  ⇄
-                </span>
-                <span className="sr-only"> compared with </span>
-                <span>{b?.title}</span>
-              </p>
+              <div className="psim-stage__identity">
+                <p className="psim-stage__pair">
+                  <span>{a.title}</span>
+                  <span className="psim-stage__vs" aria-hidden="true">
+                    ⇄
+                  </span>
+                  <span className="sr-only"> compared with </span>
+                  <span>{b?.title}</span>
+                </p>
+                {SelectedRelationIcon ? (
+                  <span className="psim-stage__badge">
+                    <SelectedRelationIcon aria-hidden="true" />
+                    {selected.relationLabel}
+                  </span>
+                ) : null}
+              </div>
               {navigation ? (
                 <button
                   type="button"
@@ -661,7 +653,7 @@ export function ProblemSimilarDialog({
               ) : null}
             </header>
           ) : null}
-          <div className="psim-stage__body" key={`${activeMode}:${selected?.itemId ?? ''}`}>
+          <div className="psim-stage__body" key={stageKey}>
             {stage}
           </div>
         </section>

@@ -22,6 +22,7 @@ const viewer = {
 };
 
 vi.mock("@/surfaces/learning/learn/premium/premiumFeatures", () => ({
+  DEPTH_ROOMS: "depth_rooms",
   PREMIUM_CONTENT: "premium_content",
   PROBLEM_SCENES: "problem_scenes",
   usePremiumFeature: () => ({

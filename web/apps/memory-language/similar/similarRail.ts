@@ -70,6 +70,74 @@ function levelLabel(level: number): string {
   return `Level ${level} · transfer`;
 }
 
+export function filterAndGroupRail<
+  Row extends Readonly<{ neighbour: SimilarProblem }>,
+>(
+  rows: readonly Row[],
+  activeFilter: string | null,
+  searchQuery: string,
+  familyMember: TwoPointerMemoryEntry | undefined,
+): SimilarRailGroup<Row>[] {
+  const byRelation = activeFilter
+    ? rows.filter((row) => row.neighbour.relation === activeFilter)
+    : rows;
+  const trimmed = searchQuery.trim().toLowerCase();
+  const filtered = trimmed
+    ? byRelation.filter(
+        (row) =>
+          row.neighbour.title.toLowerCase().includes(trimmed) ||
+          row.neighbour.relationLabel.toLowerCase().includes(trimmed) ||
+          (row.neighbour.difficulty?.toLowerCase().includes(trimmed) ?? false),
+      )
+    : byRelation;
+  return similarRailGroups(filtered, familyMember);
+}
+
+export function stripGroupLevelPrefix(
+  groupLabel: string,
+  groupCount: number,
+  relationLabel: string,
+): string {
+  return groupCount > 1 && /^Level \d+\s*·\s*/i.test(groupLabel)
+    ? relationLabel.replace(/^Level \d+\s*·\s*/i, '')
+    : relationLabel;
+}
+
+export function mapRailGroups<Row extends Readonly<{ neighbour: SimilarProblem }>, Out>(
+  groups: readonly SimilarRailGroup<Row>[],
+  mapRow: (row: Row, relationLabel: string) => Out,
+): Array<Readonly<{ key: string; label: string; rows: readonly Out[] }>> {
+  return groups.map((group) => ({
+    key: group.key,
+    label: group.label,
+    rows: group.rows.map((entry) =>
+      mapRow(
+        entry,
+        stripGroupLevelPrefix(group.label, groups.length, entry.neighbour.relationLabel),
+      ),
+    ),
+  }));
+}
+
+export function railRelationCounts<Row extends Readonly<{ neighbour: SimilarProblem }>>(
+  rows: readonly Row[],
+): ReadonlyArray<{ relation: SimilarProblem['relation']; count: number; label: string }> {
+  const order = new Map<string, number>(
+    SIMILAR_DIALOG_RELATIONS.map((relation, index) => [relation, index]),
+  );
+  const counts = new Map<SimilarProblem['relation'], { count: number; label: string }>();
+  for (const row of rows) {
+    const relation = row.neighbour.relation;
+    if (!order.has(relation)) continue;
+    const entry = counts.get(relation);
+    if (entry) entry.count += 1;
+    else counts.set(relation, { count: 1, label: row.neighbour.relationLabel });
+  }
+  return [...counts.entries()]
+    .sort((a, b) => (order.get(a[0]) ?? 0) - (order.get(b[0]) ?? 0))
+    .map(([relation, meta]) => ({ relation, count: meta.count, label: meta.label }));
+}
+
 export function similarRailGroups<Row extends Readonly<{ neighbour: SimilarProblem }>>(
   rows: readonly Row[],
   familyMember: TwoPointerMemoryEntry | undefined,

@@ -347,4 +347,95 @@ describe('CodeSplit', () => {
     fireEvent.click(screen.getByRole('button', { name: /Swap/ }));
     expect(onSwap).toHaveBeenCalled();
   });
+
+  it('supports controlled language and line-number preferences across neighbour switches', () => {
+    const onPreferredLangChange = vi.fn();
+    const onToggleLineNumbers = vi.fn();
+    const { container, rerender } = render(
+      <CodeSplit
+        left={door('search', 'Binary search')}
+        right={door('insert', 'Search insert position')}
+        onSwap={vi.fn()}
+        preferredLang="python"
+        onPreferredLangChange={onPreferredLangChange}
+        showLineNumbers
+        onToggleLineNumbers={onToggleLineNumbers}
+      />,
+    );
+    expect(screen.getByRole('button', { name: 'PY' }).getAttribute('aria-pressed')).toBe('true');
+    expect(container.querySelectorAll('.piece-code-gutter').length).toBeGreaterThan(0);
+
+    fireEvent.click(screen.getByRole('button', { name: 'GO' }));
+    expect(onPreferredLangChange).toHaveBeenCalledWith('go');
+    fireEvent.click(screen.getByRole('button', { name: 'Line numbers' }));
+    expect(onToggleLineNumbers).toHaveBeenCalledTimes(1);
+
+    rerender(
+      <CodeSplit
+        left={door('search', 'Binary search')}
+        right={door('two-sum', 'Two sum')}
+        onSwap={vi.fn()}
+        preferredLang="python"
+        onPreferredLangChange={onPreferredLangChange}
+        showLineNumbers
+        onToggleLineNumbers={onToggleLineNumbers}
+      />,
+    );
+    expect(container.querySelectorAll('.piece-code-gutter').length).toBeGreaterThan(0);
+  });
+
+  it('updates SVG ribbon path coordinates directly on scroll without re-rendering panes', async () => {
+    let leftTop = 40;
+    const rectSpy = vi
+      .spyOn(HTMLElement.prototype, 'getBoundingClientRect')
+      .mockImplementation(function (this: HTMLElement) {
+        if (this.classList.contains('code-split__split')) return new DOMRect(0, 0, 800, 500);
+        if (this.classList.contains('code-split__pane')) {
+          return this.dataset.side === 'left'
+            ? new DOMRect(0, 0, 360, 500)
+            : new DOMRect(440, 0, 360, 500);
+        }
+        if (this.classList.contains('code-split__scroll')) {
+          const isLeft = this.closest('[data-side="left"]') !== null;
+          return new DOMRect(isLeft ? 0 : 440, 40, 360, 460);
+        }
+        if (this.classList.contains('code-split__sheet')) {
+          const isLeft = this.closest('[data-side="left"]') !== null;
+          return new DOMRect(isLeft ? 0 : 440, isLeft ? leftTop : 40, 360, 400);
+        }
+        if (this.classList.contains('piece-code-line')) {
+          const parent = this.parentElement;
+          const idx = parent ? [...parent.children].indexOf(this) : 0;
+          const isLeft = this.closest('[data-side="left"]') !== null;
+          return new DOMRect(0, (isLeft ? leftTop : 40) + idx * 20, 300, 20);
+        }
+        return new DOMRect(0, 0, 0, 0);
+      });
+    try {
+      const { container } = renderSplit();
+      const [leftScroll] = container.querySelectorAll<HTMLElement>('.code-split__scroll');
+      const frame = () =>
+        act(() => new Promise<void>((resolve) => requestAnimationFrame(() => resolve())));
+      await frame();
+      const pathEl = container.querySelector<SVGPathElement>('.code-split__ribbon path');
+      const dBefore = pathEl?.getAttribute('d');
+      expect(dBefore).toBeTruthy();
+      const rendersBefore = highlightRenders.count;
+
+      leftTop = 10;
+      fireEvent.scroll(leftScroll!);
+      await frame();
+      expect(highlightRenders.count).toBe(rendersBefore);
+      expect(pathEl?.getAttribute('d')).not.toBe(dBefore);
+    } finally {
+      rectSpy.mockRestore();
+    }
+  });
+
+  it('disables toolbar controls when neither solution has code to display', () => {
+    renderSplit('unpublished', 'unpublished');
+    expect((screen.getByRole('button', { name: 'Line numbers' }) as HTMLButtonElement).disabled).toBe(true);
+    expect((screen.getByRole('button', { name: /Linked scroll/ }) as HTMLButtonElement).disabled).toBe(true);
+    expect((screen.getByRole('button', { name: /Swap/ }) as HTMLButtonElement).disabled).toBe(true);
+  });
 });

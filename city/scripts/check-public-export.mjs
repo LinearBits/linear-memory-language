@@ -44,7 +44,14 @@ for (const entry of await readdir(root, { withFileTypes: true })) {
 }
 
 const forbiddenNames = /(^|\/)(\.env[^/]*|problems\.json|reference-solutions?[^/]*|[^/]*\.pdf|[^/]*rejected[^/]*|[^/]*retired[^/]*)$/i;
-const servedExtras = new Set(['public/_headers', 'public/_redirects']);
+const servedExtras = new Set([
+  'public/_headers',
+  'public/_redirects',
+  'public/robots.txt',
+  'public/sitemap.xml',
+  'public/llms.txt',
+  'public/llms-full.txt',
+]);
 const actualFiles = new Set();
 async function walkManagedDirectory(relative) {
   for (const entry of await readdir(path.join(root, relative), { withFileTypes: true })) {

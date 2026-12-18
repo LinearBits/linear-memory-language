@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
-import { Equal, Lock } from 'lucide-react';
+import { useMemo, type ReactNode } from 'react';
+import { ArrowLeftRight, Equal, Lock } from 'lucide-react';
 import { SkeletonText } from '@linearbits/design/components';
 import { useProblemBrief } from '@/surfaces/learning/sync/useProblemBrief';
 import type { ProblemBrief } from '@/content/runtimeProblemBriefs';
@@ -11,8 +11,8 @@ import { pluginMetaFor } from './similarMeta';
 
 /**
  * The two briefs read across, row by row: what each problem asks, the insight
- * that cracks it, the steps, the trap, the cost. Reading across a row is the
- * comparison; a row the two share is marked so the difference stands out.
+ * that cracks it, the steps, the trap, the cost. Each row is computed once
+ * per brief update rather than twice during filtering and rendering.
  */
 
 const NO_INPUTS: readonly never[] = [];
@@ -21,8 +21,6 @@ type Side = Readonly<{ item: Item | undefined; title: string; locked: boolean }>
 type BriefState = ProblemBrief | null | undefined;
 
 function useSideBrief(side: Side): BriefState {
-  // Hooks cannot be skipped, so a neighbour missing from the catalog asks for
-  // the open problem's brief with loading disabled.
   const { brief } = useProblemBrief(
     side.item ?? ({ id: '', tags: [] } as unknown as Item),
     NO_INPUTS,
@@ -128,7 +126,11 @@ const ROWS: readonly Row[] = [
   },
 ];
 
-function Cell({ side, brief, row }: Readonly<{ side: Side; brief: BriefState; row: Row }>) {
+function Cell({
+  side,
+  brief,
+  value,
+}: Readonly<{ side: Side; brief: BriefState; value: ReactNode }>) {
   if (brief === undefined) {
     if (side.locked) {
       return (
@@ -140,40 +142,74 @@ function Cell({ side, brief, row }: Readonly<{ side: Side; brief: BriefState; ro
     return <SkeletonText lines={2} />;
   }
   if (brief === null) return <p className="psim-approach__empty">Not available</p>;
-  return <>{row.read(brief, side.item) ?? <p className="psim-approach__empty">—</p>}</>;
+  return <>{value ?? <p className="psim-approach__empty">—</p>}</>;
 }
 
-export function SimilarApproachSplit({ left, right }: Readonly<{ left: Side; right: Side }>) {
+export function SimilarApproachSplit({
+  left,
+  right,
+  swapped = false,
+  onSwap,
+}: Readonly<{ left: Side; right: Side; swapped?: boolean; onSwap?: () => void }>) {
+  // Keep both brief hooks anchored to their original sides so swapping flips
+  // column positions purely in memory without re-fetching or flashing skeletons.
   const leftBrief = useSideBrief(left);
   const rightBrief = useSideBrief(right);
+  const firstSide = swapped ? right : left;
+  const secondSide = swapped ? left : right;
+  const firstBrief = swapped ? rightBrief : leftBrief;
+  const secondBrief = swapped ? leftBrief : rightBrief;
 
-  return (
-    <div className="psim-approach" role="table" aria-label="The two approaches, side by side">
-      <div className="psim-approach__row psim-approach__row--head" role="row">
-        <span role="columnheader">
-          <span className="sr-only">Aspect</span>
-        </span>
-        <span role="columnheader">{left.title}</span>
-        <span role="columnheader">{right.title}</span>
-      </div>
-      {ROWS.map((row) => {
-        // Once both briefs are in, a row neither side fills is dropped rather
-        // than printed as two dashes.
-        if (
-          leftBrief !== undefined &&
-          rightBrief !== undefined &&
-          (leftBrief === null || row.read(leftBrief, left.item) == null) &&
-          (rightBrief === null || row.read(rightBrief, right.item) == null)
-        ) {
-          return null;
-        }
-        const same = Boolean(
-          row.same &&
+  const computedRows = useMemo(() => {
+    const bothSettled = leftBrief !== undefined && rightBrief !== undefined;
+    return ROWS.flatMap((row) => {
+      const leftValue = leftBrief ? row.read(leftBrief, left.item) : null;
+      const rightValue = rightBrief ? row.read(rightBrief, right.item) : null;
+      if (bothSettled && leftValue == null && rightValue == null) return [];
+      const same = Boolean(
+        row.same &&
           leftBrief &&
           rightBrief &&
           row.same(leftBrief, rightBrief, left.item, right.item),
-        );
-        return (
+      );
+      return [{ row, leftValue, rightValue, same }];
+    });
+  }, [left.item, leftBrief, right.item, rightBrief]);
+
+  const sameCount = computedRows.filter((entry) => entry.same).length;
+
+  return (
+    <div className="psim-approach-wrap">
+      <div className="psim-approach__toolbar">
+        <p className="psim-approach__summary">
+          {sameCount > 0 ? (
+            <>
+              <Equal aria-hidden="true" /> {sameCount} shared {sameCount === 1 ? 'aspect' : 'aspects'}
+            </>
+          ) : (
+            'Side-by-side brief comparison'
+          )}
+        </p>
+        {onSwap ? (
+          <button
+            type="button"
+            className="psim-approach__swap"
+            aria-pressed={swapped}
+            onClick={onSwap}
+          >
+            <ArrowLeftRight aria-hidden="true" /> Swap sides
+          </button>
+        ) : null}
+      </div>
+      <div className="psim-approach" role="table" aria-label="The two approaches, side by side">
+        <div className="psim-approach__row psim-approach__row--head" role="row">
+          <span role="columnheader">
+            <span className="sr-only">Aspect</span>
+          </span>
+          <span role="columnheader">{firstSide.title}</span>
+          <span role="columnheader">{secondSide.title}</span>
+        </div>
+        {computedRows.map(({ row, leftValue, rightValue, same }) => (
           <div
             key={row.key}
             className="psim-approach__row"
@@ -189,14 +225,14 @@ export function SimilarApproachSplit({ left, right }: Readonly<{ left: Side; rig
               ) : null}
             </span>
             <div role="cell" className="psim-approach__cell">
-              <Cell side={left} brief={leftBrief} row={row} />
+              <Cell side={firstSide} brief={firstBrief} value={swapped ? rightValue : leftValue} />
             </div>
             <div role="cell" className="psim-approach__cell">
-              <Cell side={right} brief={rightBrief} row={row} />
+              <Cell side={secondSide} brief={secondBrief} value={swapped ? leftValue : rightValue} />
             </div>
           </div>
-        );
-      })}
+        ))}
+      </div>
     </div>
   );
 }
