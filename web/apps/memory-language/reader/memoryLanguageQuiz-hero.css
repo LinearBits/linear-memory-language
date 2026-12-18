@@ -292,13 +292,12 @@
   padding: 0 10px;
   place-items: center;
   border: 1px solid rgba(255, 255, 255, 0.24);
-  border-radius: 10px;
-  background: rgba(7, 15, 10, 0.72);
+  border-radius: var(--radius, 6px);
+  background: rgba(7, 15, 10, 0.84);
   color: #f4faf6;
   font-family: var(--ml-mono);
-  font-size: 11px;
+  font-size: 12px;
   font-style: normal;
-  backdrop-filter: blur(10px);
 }
 
 /* Two cards share the width one used to have, so the question and its two
@@ -312,7 +311,7 @@
   min-width: 0;
   height: 30px;
   padding: 0 8px;
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.04em;
 }
 

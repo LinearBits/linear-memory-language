@@ -1,6 +1,5 @@
 import { useMemo, type ReactNode } from 'react';
 import { ChevronLeft, ChevronRight, Eye, House, Search } from 'lucide-react';
-import { AppHeaderPageBar, useAppHeaderPageBarInHeader } from '@/shell/AppHeaderContext';
 import { MemoryRoomDoorGlyph } from '../../rooms/MemoryRoomArt';
 import { TOUR_ANCHORS, tourAnchor } from '@/surfaces/learning/learn/tour';
 import { MemoryRoomsCaption } from '../MemoryRoomsCaption';
@@ -60,7 +59,6 @@ export function HouseStrip({
   identityConcealed = false,
   onToggleIdentity,
   views = null,
-  inlineStrip = false,
 }: HouseStripProps) {
   /**
    * The address, read off the walk the ARROWS follow and NEVER mixed between
@@ -103,11 +101,8 @@ export function HouseStrip({
       compact: `${here.ordinal}/${walkTotal}`,
     };
   }, [here, planning, reviewing, walkNoun, walkTotal]);
-  const inHeader = useAppHeaderPageBarInHeader() && !inlineStrip;
-  const Strip = inHeader ? 'div' : 'header';
-
   const strip = (
-    <Strip className="mroom-page__house-strip" data-placement={inHeader ? 'header' : undefined}>
+    <header className="mroom-page__house-strip">
       <div className="mroom-page__home-walk">
         <button
           type="button"
@@ -230,8 +225,8 @@ export function HouseStrip({
           <span>House</span>
         </button>
       </div>
-    </Strip>
+    </header>
   );
 
-  return inHeader ? <AppHeaderPageBar className="mroom-chrome">{strip}</AppHeaderPageBar> : strip;
+  return strip;
 }
