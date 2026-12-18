@@ -21,8 +21,11 @@ vi.mock('@/lib/persistence/moduleState', async (importOriginal) => ({
     },
   }),
 }));
-vi.mock('./roomRenderer', () => ({ renderRoom: () => undefined }));
-vi.mock('./hallwayRenderer', () => ({ renderHallway: () => undefined }));
+import { renderRoom } from './roomRenderer';
+import { renderHallway } from './hallwayRenderer';
+
+vi.mock('./roomRenderer', () => ({ renderRoom: vi.fn() }));
+vi.mock('./hallwayRenderer', () => ({ renderHallway: vi.fn() }));
 
 const palace = PALACES[0]!;
 const ACCOUNT = 'acct-1';
@@ -97,5 +100,78 @@ describe('palace game', () => {
 
     cleanup();
     expect(cloud.arrive.size).toBe(0);
+  });
+
+  it('pauses continuous RAF render frames when hidden, offscreen, or modal-covered and resumes on wake', () => {
+    let intersectCallback: IntersectionObserverCallback | undefined;
+    vi.stubGlobal(
+      'IntersectionObserver',
+      class {
+        constructor(cb: IntersectionObserverCallback) {
+          intersectCallback = cb;
+        }
+        observe() {}
+        disconnect() {}
+      },
+    );
+
+    let hidden = false;
+    vi.spyOn(document, 'hidden', 'get').mockImplementation(() => hidden);
+
+    render(<PalaceGame palace={palace} onExit={() => undefined} />);
+    frames(100);
+    const totalDraws = () =>
+      vi.mocked(renderHallway).mock.calls.length + vi.mocked(renderRoom).mock.calls.length;
+    expect(totalDraws()).toBeGreaterThan(2);
+
+    // 1. Tab hidden pauses continuous frames.
+    hidden = true;
+    act(() => {
+      document.dispatchEvent(new Event('visibilitychange'));
+    });
+    const drawsWhenHidden = totalDraws();
+    frames(300);
+    expect(totalDraws()).toBe(drawsWhenHidden);
+
+    // Tab visible resumes frames.
+    hidden = false;
+    act(() => {
+      document.dispatchEvent(new Event('visibilitychange'));
+    });
+    frames(100);
+    expect(totalDraws()).toBeGreaterThan(drawsWhenHidden);
+
+    // 2. Stage scrolled offscreen pauses continuous frames.
+    act(() => {
+      intersectCallback?.(
+        [{ isIntersecting: false } as IntersectionObserverEntry],
+        {} as IntersectionObserver,
+      );
+    });
+    const drawsOffscreen = totalDraws();
+    frames(300);
+    expect(totalDraws()).toBe(drawsOffscreen);
+
+    // Stage re-entering viewport resumes frames.
+    act(() => {
+      intersectCallback?.(
+        [{ isIntersecting: true } as IntersectionObserverEntry],
+        {} as IntersectionObserver,
+      );
+    });
+    frames(100);
+    expect(totalDraws()).toBeGreaterThan(drawsOffscreen);
+
+    // 3. Mastery modal covering the game pauses continuous frames until closed/replayed.
+    publishAccountSession({ id: ACCOUNT, anonymous: false });
+    act(() => cloud.arrive.get(`progress.${palace.id}`)?.(sceneIdsOf(palace), ACCOUNT));
+    frames(50);
+    const drawsUnderModal = totalDraws();
+    frames(300);
+    expect(totalDraws()).toBe(drawsUnderModal);
+
+    fireEvent.click(screen.getByRole('button', { name: /Walk it again/i }));
+    frames(100);
+    expect(totalDraws()).toBeGreaterThan(drawsUnderModal);
   });
 });

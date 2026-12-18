@@ -436,7 +436,6 @@
   max-width: 13rem;
   overflow: hidden;
   white-space: nowrap;
-  animation: mroom-hint-tuck 420ms var(--mroom-ease) 8s forwards;
 }
 
 .mroom-hint__label strong {
@@ -457,7 +456,6 @@
   font-family: var(--mroom-mono);
   font-size: 0.62rem;
   font-weight: 700;
-  animation: mroom-hint-tuck 420ms var(--mroom-ease) 8s forwards;
 }
 
 /* Tucked to its icon after a few seconds; pointing at it says it again. */

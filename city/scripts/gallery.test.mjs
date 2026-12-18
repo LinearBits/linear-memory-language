@@ -26,3 +26,25 @@ test('inspection and clearing filters retain unrelated city navigation', () => {
   updateGalleryUrl(url, '', '', null);
   assert.equal(url.href, 'https://example.org/?view=gallery&chamber=test#area');
 });
+
+test('matchesRoom caches normalized room haystacks per room object across keystrokes', () => {
+  let patternReads = 0;
+  const tracked = {
+    id: 'two-sum',
+    title: 'Two Sum',
+    courseId: 'arrays',
+    setting: 'Market',
+    get pattern() {
+      patternReads += 1;
+      return 'Hash complement lookup';
+    },
+    complexity: 'O(n)',
+    scene: 'Two weights balance',
+    imageKeys: [],
+  };
+  for (const q of ['h', 'ha', 'hash', 'complement', 'missing']) {
+    matchesRoom(tracked, q, '');
+  }
+  assert.equal(patternReads, 1);
+  assert.equal(matchesRoom(tracked, 'complement', 'arrays'), true);
+});

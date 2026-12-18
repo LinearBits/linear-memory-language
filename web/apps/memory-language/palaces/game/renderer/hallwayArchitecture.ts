@@ -5,9 +5,10 @@ import {
   type HallwayDoorArt,
   type HallwayWingPortalArt,
 } from '../hallwayArt';
+import { createBoundedCanvasCache } from './canvasCache';
 import { fitLabel, polygon, rgba, roundRect, type HallwayRenderState } from './hallwayPrimitives';
 
-const staticHallwayCache = new Map<string, HTMLCanvasElement>();
+const staticHallwayCache = createBoundedCanvasCache(8);
 
 const drawThemeWallDetails = (context: CanvasRenderingContext2D, state: HallwayRenderState) => {
   const { architecture, trim } = state.hallwayArt.theme;

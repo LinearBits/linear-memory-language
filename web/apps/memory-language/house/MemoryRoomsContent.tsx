@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo, type ComponentProps } from 'react';
+import './memory-rooms-page.css';
 import { MemoryRoomDoorGlyph, UnpaintedFrameGlyph } from '../rooms/MemoryRoomArt';
 import { canonicalItemId } from '@/lib/content/itemAliases';
 import { useAppHeader } from '@/shell/AppHeaderContext';

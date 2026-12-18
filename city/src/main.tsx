@@ -75,7 +75,33 @@ function App() {
   const searchField = useRef<HTMLInputElement>(null);
   const [search, setSearch] = useState(query.get('q') ?? '');
   const [course, setCourse] = useState(query.get('course') ?? '');
+  const [pageVisible, setPageVisible] = useState(
+    () => typeof document === 'undefined' || !document.hidden,
+  );
+  const [stageEl, setStageEl] = useState<HTMLDivElement | null>(null);
+  const [stageInView, setStageInView] = useState(true);
   const room = roomFor(city, chamber);
+
+  useEffect(() => {
+    const onVisibilityChange = () => {
+      setPageVisible(!document.hidden);
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    return () => document.removeEventListener('visibilitychange', onVisibilityChange);
+  }, []);
+
+  useEffect(() => {
+    if (!stageEl || typeof IntersectionObserver === 'undefined') {
+      setStageInView(true);
+      return;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      const entry = entries[entries.length - 1];
+      if (entry) setStageInView(entry.isIntersecting);
+    });
+    observer.observe(stageEl);
+    return () => observer.disconnect();
+  }, [stageEl]);
 
   useEffect(() => {
     if (embedded) return;
@@ -257,7 +283,7 @@ function App() {
             <h1>{embedded ? city.name : 'Learn the city. Remember the code.'}</h1>
             <p>{city.description}</p>
           </div>
-          <div className="city-stage">
+          <div className="city-stage" ref={setStageEl}>
             <RoomSceneHost
               roomId={room.id}
               failure={
@@ -275,7 +301,7 @@ function App() {
                 room={room}
                 palace={city}
                 rooms={CITY_ROOMS}
-                active
+                active={pageVisible && stageInView}
                 classNames={SCENE_CLASSES}
                 rendererFallback={embedded ? 'The 3D view is unavailable.' : DISTRICT_FALLBACK}
               />

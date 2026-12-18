@@ -88,18 +88,14 @@ export function FoyerSplitCatalog({
     };
   }, []);
 
-  const filtered = useMemo(() => {
-    const needle = searchable(query);
-    return doors.filter((door) => {
-      if (selectedWing === 'due' && door.state !== 'faded' && door.state !== 'fading') {
-        return false;
-      }
-      if (selectedWing !== 'all' && selectedWing !== 'due' && door.courseId !== selectedWing) {
-        return false;
-      }
-      if (!needle) return true;
+  const doorSearchIndex = useMemo(() => {
+    const index = new Map<
+      FoyerCatalogDoor,
+      { readonly catalog: GalleryRoom | undefined; readonly haystack: string }
+    >();
+    for (const door of doors) {
       const catalog = catalogMap.get(door.itemId) ?? catalogMap.get(canonicalItemId(door.itemId));
-      return searchable(
+      const haystack = searchable(
         [
           door.itemId,
           door.title,
@@ -110,9 +106,25 @@ export function FoyerSplitCatalog({
           catalog?.setting ?? '',
           catalog?.scene ?? '',
         ].join(' '),
-      ).includes(needle);
+      );
+      index.set(door, { catalog, haystack });
+    }
+    return index;
+  }, [catalogMap, doors]);
+
+  const filtered = useMemo(() => {
+    const needle = searchable(query);
+    return doors.filter((door) => {
+      if (selectedWing === 'due' && door.state !== 'faded' && door.state !== 'fading') {
+        return false;
+      }
+      if (selectedWing !== 'all' && selectedWing !== 'due' && door.courseId !== selectedWing) {
+        return false;
+      }
+      if (!needle) return true;
+      return (doorSearchIndex.get(door)?.haystack ?? '').includes(needle);
     });
-  }, [catalogMap, doors, query, selectedWing]);
+  }, [doorSearchIndex, doors, query, selectedWing]);
 
   const activeWingTitle =
     selectedWing === 'all'
@@ -221,8 +233,7 @@ export function FoyerSplitCatalog({
           <div className="mroom-foyer__table-wrap">
             <ul className="mroom-foyer__room-list" aria-label="Memory rooms">
               {filtered.map((door) => {
-                const catalog =
-                  catalogMap.get(door.itemId) ?? catalogMap.get(canonicalItemId(door.itemId));
+                const catalog = doorSearchIndex.get(door)?.catalog;
                 return (
                   <li key={door.itemId}>
                     <button
@@ -255,8 +266,7 @@ export function FoyerSplitCatalog({
         ) : (
           <ul className="mroom-foyer__room-grid" aria-label="Memory rooms">
             {filtered.map((door) => {
-              const catalog =
-                catalogMap.get(door.itemId) ?? catalogMap.get(canonicalItemId(door.itemId));
+              const catalog = doorSearchIndex.get(door)?.catalog;
               const image = door.plate
                 ? memoryRoomPlateThumb(door.plate) ?? door.plate
                 : door.previewImageUrl;

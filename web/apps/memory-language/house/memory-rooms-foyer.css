@@ -654,6 +654,28 @@
   padding: 0;
 }
 
+.mroom-foyer__split .mroom-tonight {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.mroom-tonight__fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: color-mix(in srgb, var(--mroom-ink-2) 55%, transparent);
+  background: radial-gradient(
+    circle at 50% 40%,
+    color-mix(in srgb, var(--mroom-accent) 14%, transparent),
+    var(--mroom-plate-ground)
+  );
+}
+
+.mroom-tonight__fallback svg {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
 .mroom-tonight__row {
   display: flex;
   flex-direction: column;
