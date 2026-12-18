@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+inheritance: false
+
+reviews:
+  high_level_summary: false
+  path_filters:
+    - '!**/node_modules/**'
+    - '!**/dist/**'
+    - '!**/coverage/**'
+    - '!package-lock.json'
+    - '!assets/**'
+
+  path_instructions:
+    - path: 'web/**/*.{ts,tsx,css}'
+      instructions: |
+        Follow LinearBits host-seam rules: import only approved host seams and
+        @linearbits/design, @linearbits/shared, @linearbits/sdk. Preserve Memory
+        Room Grammar v3.1 causal_inference structure and accessibility semantics.
+    - path: '**/*.md'
+      instructions: |
+        Keep grammar, room specs, and asset references consistent with the
+        owning docs and check exact filename casing.

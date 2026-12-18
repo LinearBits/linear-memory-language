@@ -19,11 +19,11 @@ jobs:
       run:
         working-directory: city
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           lfs: false
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '24.19.0'
           cache: npm
@@ -40,12 +40,12 @@ jobs:
       run:
         working-directory: linear-memory-language
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           path: linear-memory-language
           lfs: false
           persist-credentials: false
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: LinearBits/linear-bits
           token: ${{ secrets.LINEARBITS_SOURCE_TOKEN || github.token }}
@@ -53,7 +53,7 @@ jobs:
           path: linear-bits
           sparse-checkout: packages/arch-tools
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version-file: linear-bits/.nvmrc
       - run: node scripts/check-arch.mjs
@@ -68,12 +68,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           path: linear-memory-language
           lfs: false
           persist-credentials: false
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: LinearBits/linear-bits
           token: ${{ secrets.LINEARBITS_SOURCE_TOKEN || github.token }}
@@ -91,19 +91,19 @@ jobs:
               console.log(name + "=" + sha);
             }
           NODE
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: LinearBits/linear-courses
           ref: ${{ steps.pins.outputs.courses }}
           path: linear-courses
           persist-credentials: false
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: LinearBits/linear-encyclopedia
           ref: ${{ steps.pins.outputs.encyclopedia }}
           path: linear-encyclopedia
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version-file: linear-bits/.nvmrc
           cache: npm
