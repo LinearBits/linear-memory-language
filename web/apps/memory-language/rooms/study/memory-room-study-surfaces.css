@@ -1,0 +1,963 @@
+/* ========================================================== sentence strip */
+
+/* The room sentence as one row under the plate: chips in read order, the
+   Walk control at its head. Chips echo the dots' numbers, not their own. */
+.mroom-strip {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.mroom-strip__walk {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.34rem 0.72rem;
+  border: 1px solid color-mix(in srgb, var(--mroom-accent) 50%, transparent);
+  border-radius: 999px;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--mroom-accent) 22%, transparent) 0%,
+    color-mix(in srgb, var(--mroom-accent) 12%, transparent) 100%
+  );
+  color: var(--mroom-ink);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+  transition: all 140ms var(--mroom-ease);
+}
+
+.mroom-strip__walk:hover {
+  transform: translateY(-0.5px);
+  border-color: var(--mroom-accent);
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.3),
+    0 0 10px color-mix(in srgb, var(--mroom-accent) 30%, transparent);
+}
+
+.mroom-strip__walk svg {
+  width: 0.85rem;
+  height: 0.85rem;
+  color: var(--mroom-accent-ink);
+}
+
+.mroom-strip__walk kbd {
+  font-family: var(--mroom-mono);
+  font-size: 0.62rem;
+  color: var(--mroom-ink-3);
+  padding: 0.05rem 0.25rem;
+  border-radius: 3px;
+  background: color-mix(in srgb, #000 35%, transparent);
+  border: 1px solid color-mix(in srgb, var(--mroom-edge) 50%, transparent);
+}
+
+.mroom-strip__walking {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.18rem 0.35rem;
+  border: 1px solid color-mix(in srgb, var(--mroom-accent) 45%, transparent);
+  border-radius: 999px;
+  background: var(--mroom-accent-soft);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.mroom-strip__count {
+  padding-inline: 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--mroom-ink);
+}
+
+.mroom-strip__step {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--mroom-ink-2);
+  cursor: pointer;
+  transition: all 140ms var(--mroom-ease);
+}
+
+.mroom-strip__step:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--mroom-accent) 26%, transparent);
+  color: var(--mroom-ink);
+  transform: scale(1.05);
+}
+
+.mroom-strip__step:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.mroom-strip__step svg {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+/* The completion beat: quiet confirmation, loud next step. */
+.mroom-strip__done {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.18rem 0.35rem 0.18rem 0.65rem;
+  border: 1px solid color-mix(in srgb, var(--mroom-accent) 45%, transparent);
+  border-radius: 999px;
+  background: var(--mroom-accent-soft);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--mroom-ink);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.mroom-strip__done > svg {
+  width: 0.82rem;
+  height: 0.82rem;
+  color: var(--mroom-accent-ink);
+}
+
+.mroom-strip__done > button:not(.mroom-strip__step) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.22rem 0.6rem;
+  border: 1px solid color-mix(in srgb, var(--mroom-accent) 55%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--mroom-accent) 24%, transparent);
+  color: var(--mroom-ink);
+  font: inherit;
+  font-size: 0.7rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition: all 140ms var(--mroom-ease);
+}
+
+.mroom-strip__done > button:not(.mroom-strip__step):hover {
+  background: color-mix(in srgb, var(--mroom-accent) 35%, transparent);
+  border-color: var(--mroom-accent);
+}
+
+.mroom-strip__done > button:not(.mroom-strip__step) svg {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+.mroom-strip__done kbd {
+  font-family: var(--mroom-mono);
+  font-size: 0.6rem;
+  color: var(--mroom-ink-2);
+}
+
+.mroom-strip__chips {
+  display: flex;
+  gap: 0.28rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  /* Thin, not hidden: a long sentence's trailing cues must LOOK reachable. */
+  scrollbar-width: thin;
+  min-width: 0;
+}
+
+.mroom-strip__chips button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.22rem 0.55rem;
+  border: 1px solid var(--mroom-glass-border);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--mroom-surface) 55%, transparent);
+  color: var(--mroom-ink-2);
+  font: inherit;
+  font-size: 0.71rem;
+  font-weight: 520;
+  white-space: nowrap;
+  cursor: pointer;
+  backdrop-filter: blur(12px) saturate(1.1);
+  -webkit-backdrop-filter: blur(12px) saturate(1.1);
+  box-shadow: var(--mroom-glass-highlight);
+  transition:
+    border-color 160ms var(--mroom-ease),
+    background 160ms var(--mroom-ease),
+    color 160ms var(--mroom-ease),
+    box-shadow 240ms var(--mroom-ease),
+    transform 160ms var(--mroom-ease);
+}
+
+.mroom-strip__chips button span {
+  display: grid;
+  place-items: center;
+  width: 1.05rem;
+  height: 1.05rem;
+  border-radius: 999px;
+  background: radial-gradient(
+    circle at 35% 30%,
+    color-mix(in srgb, var(--mroom-accent) 90%, #fff) 0%,
+    color-mix(in srgb, var(--mroom-accent) 65%, #0a1f16) 100%
+  );
+  color: var(--mroom-on-plate);
+  font-size: 0.6rem;
+  font-weight: 700;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.mroom-strip__chips button:hover,
+.mroom-strip__chips button[data-active='true'] {
+  border-color: color-mix(in srgb, var(--mroom-accent) 55%, transparent);
+  background: color-mix(in srgb, var(--mroom-accent) 12%, transparent);
+  color: var(--mroom-ink);
+  transform: translateY(-1px);
+  box-shadow:
+    var(--mroom-glass-highlight),
+    0 4px 12px rgba(0, 0, 0, 0.3),
+    0 0 14px -4px var(--mroom-glow-accent);
+}
+
+.mroom-strip__chips button[data-pinned='true'] {
+  border-color: color-mix(in srgb, var(--mroom-pin) 60%, transparent);
+  background: color-mix(in srgb, var(--mroom-pin) 12%, transparent);
+  color: var(--mroom-ink);
+  box-shadow: 0 0 10px rgba(247, 144, 9, 0.2);
+}
+
+.mroom-strip__chips button[data-pinned='true'] span {
+  background: radial-gradient(circle at 35% 30%, #ffc837 0%, var(--mroom-pin) 100%);
+  box-shadow: 0 1px 5px rgba(247, 144, 9, 0.5);
+}
+
+.mroom-strip__chips button[data-current='true'] {
+  border-color: var(--mroom-accent);
+  color: var(--mroom-ink);
+  box-shadow:
+    var(--mroom-glass-highlight),
+    0 0 12px var(--mroom-glow-accent);
+  text-shadow: 0 0 6px var(--mroom-glow-accent);
+}
+
+/* ============================================================== recall log */
+
+.mroom-rail__recall-log {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.7rem;
+  color: var(--mroom-accent-ink);
+}
+
+.mroom-rail__recall-refused {
+  margin: 0 0 0.5rem;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid color-mix(in srgb, var(--danger, #e5484d) 45%, transparent);
+  border-radius: 0.5rem;
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+
+.mroom-rail__grade {
+  display: flex;
+  gap: 0.4rem;
+  padding: 0 0.6rem 0.55rem;
+}
+
+.mroom-rail__grade button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.26rem 0.65rem;
+  border: 1px solid var(--mroom-panel-border, var(--mroom-edge));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--mroom-surface) 60%, transparent);
+  color: var(--mroom-ink-2);
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 140ms var(--mroom-ease);
+}
+
+.mroom-rail__grade button:hover {
+  border-color: color-mix(in srgb, var(--mroom-ink) 25%, var(--mroom-edge));
+  color: var(--mroom-ink);
+  transform: translateY(-0.5px);
+}
+
+.mroom-rail__grade button svg {
+  width: 0.78rem;
+  height: 0.78rem;
+}
+
+.mroom-rail__grade button[data-verdict='got'][aria-pressed='true'] {
+  border-color: color-mix(in srgb, var(--mroom-accent) 60%, transparent);
+  background: color-mix(in srgb, var(--mroom-accent) 22%, transparent);
+  color: var(--mroom-ink);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 0 12px color-mix(in srgb, var(--mroom-accent) 35%, transparent);
+}
+
+.mroom-rail__grade button[data-verdict='missed'][aria-pressed='true'] {
+  border-color: color-mix(in srgb, var(--mroom-warn) 60%, transparent);
+  background: color-mix(in srgb, var(--mroom-warn) 18%, transparent);
+  color: var(--mroom-ink);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 0 12px color-mix(in srgb, var(--mroom-warn) 35%, transparent);
+}
+
+/* ============================================================== provenance */
+
+.mroom-rail__provenance-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  justify-self: start;
+  padding: 0.24rem 0.55rem;
+  border: 1px solid var(--mroom-edge);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--mroom-ink-3);
+  font: inherit;
+  font-size: 0.7rem;
+  cursor: pointer;
+}
+
+.mroom-rail__provenance-toggle:hover {
+  color: var(--mroom-ink);
+}
+
+.mroom-rail__provenance-toggle svg {
+  width: 0.8rem;
+  height: 0.8rem;
+  transition: rotate 140ms ease;
+}
+
+.mroom-rail__provenance-toggle[aria-expanded='true'] svg {
+  rotate: 180deg;
+}
+
+/* ======================================================== code line ↔ cue */
+
+/* A line a cue mentions is a road back into the room. */
+.mroom-code-pane__source .piece-code-line[data-mroom-cue-line='true'],
+.mroom-code-pane__source .tal-line[data-mroom-cue-line='true'] {
+  cursor: pointer;
+}
+
+.mroom-code-pane__source .piece-code-line[data-mroom-code-cue='true']:not([data-mroom-cue-line]),
+.mroom-code-pane__source .tal-line[data-mroom-code-cue='true']:not([data-mroom-cue-line]) {
+  cursor: zoom-in;
+}
+
+.mroom-code-pane__source .piece-code-line[data-mroom-code-cue='true']:focus-visible,
+.mroom-code-pane__source .tal-line[data-mroom-code-cue='true']:focus-visible {
+  outline: 2px solid var(--mroom-accent);
+  outline-offset: -2px;
+}
+
+.mroom-code-pane__source .piece-code-line[data-mroom-cue-line='true']:hover,
+.mroom-code-pane__source .tal-line[data-mroom-cue-line='true']:hover {
+  background: color-mix(in srgb, var(--mroom-accent) 9%, transparent);
+}
+
+.mroom-code-pane__fold {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--mroom-ink-3);
+  cursor: pointer;
+}
+
+.mroom-code-pane__fold:hover {
+  border-color: var(--mroom-edge);
+  color: var(--mroom-ink);
+}
+
+.mroom-code-pane__fold svg {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+/* ============================================================== cheat sheet */
+
+/* A landscape phone is shorter than the card: the scrim scrolls it, so both
+   ends stay reachable (the overflowing row starts at the top, not centred). */
+.mroom-help {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-modal, 100) + 2);
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: color-mix(in srgb, #05070a 55%, transparent);
+}
+
+.mroom-help__card {
+  width: min(22rem, 100%);
+  border: 1px solid var(--mroom-edge, color-mix(in srgb, #2b3339 78%, transparent));
+  border-radius: 0.9rem;
+  background: var(--mroom-surface, var(--surface, #14181c));
+  color: var(--mroom-ink, var(--text, #e8eaec));
+  box-shadow: 0 24px 64px rgb(0 0 0 / 0.45);
+}
+
+.mroom-help__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 0.9rem;
+  border-bottom: 1px solid var(--mroom-edge, color-mix(in srgb, #2b3339 78%, transparent));
+}
+
+.mroom-help__head p {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  font-size: 0.84rem;
+  font-weight: 620;
+}
+
+.mroom-help__head p svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.mroom-help__head button {
+  display: grid;
+  place-items: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.mroom-help__head button:hover {
+  border-color: var(--mroom-edge, #2b3339);
+}
+
+.mroom-help__head button svg {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+.mroom-help__keys {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0.8rem 0.9rem 0.95rem;
+}
+
+.mroom-help__keys > div {
+  display: grid;
+  grid-template-columns: 3.4rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.mroom-help__keys dt {
+  margin: 0;
+}
+
+.mroom-help__keys kbd {
+  display: inline-block;
+  padding: 0.1rem 0.4rem;
+  border: 1px solid var(--mroom-edge, #2b3339);
+  border-radius: 0.35rem;
+  font-family: var(--mroom-mono, ui-monospace, monospace);
+  font-size: 0.7rem;
+}
+
+.mroom-help__keys dd {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--mroom-ink-2, var(--text-2, #a9b1b8));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mroom-strip__chips button,
+  .mroom-rail__grade button,
+  .mroom-rail__provenance-toggle svg {
+    transition: none;
+  }
+}
+
+/* ========================================================== place the dots */
+
+/*
+ * Place-the-dots: the drill that asks where a cue LIVES in the painting.
+ *
+ * It renders into the photo stage's `overlay` slot, which is a child of the
+ * stage root and outside the canvas's clipping box, so the root here takes
+ * `position: absolute; inset: 0` to cover the plate exactly. `isolation`
+ * gives it a stacking context of its own so the crosshair, the guess and the
+ * truth stack against each other rather than against the plate's dots, nav
+ * buttons and count (z-index 7) underneath.
+ */
+.mroom-dots {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+}
+
+/*
+ * The click surface. It sits over the whole plate — that is the point, the
+ * learner is pointing at the picture — with a faint scrim so the painting
+ * stays readable while the drill is obviously live.
+ */
+.mroom-dots__field {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: calc(var(--mroom-radius) - 1px);
+  background: color-mix(in srgb, var(--mroom-plate-ground) 28%, transparent);
+  cursor: crosshair;
+  transition: background-color 140ms ease;
+}
+
+/* `role="application"` with `tabIndex=0`: this is one focus stop and it owns
+   every arrow key, so the ring has to be unmistakable. Inset, because the
+   field is flush with the plate's rounded edge. */
+.mroom-dots__field:focus-visible {
+  outline: 2px solid var(--mroom-accent);
+  outline-offset: -3px;
+}
+
+/* Once a guess is placed the field stops taking aim. */
+.mroom-dots[data-phase='verdict'] .mroom-dots__field,
+.mroom-dots[data-phase='done'] .mroom-dots__field {
+  cursor: default;
+}
+
+/* The verdict tints the whole plate for a beat — the fastest way to say "that
+   landed" without asking the eye to leave the point it just clicked. */
+.mroom-dots__field[data-band='exact'] {
+  background: color-mix(in srgb, var(--mroom-accent) 18%, transparent);
+}
+
+.mroom-dots__field[data-band='close'] {
+  background: color-mix(in srgb, var(--mroom-accent) 12%, transparent);
+}
+
+.mroom-dots__field[data-band='region'] {
+  background: color-mix(in srgb, var(--mroom-plate-ground) 34%, transparent);
+}
+
+.mroom-dots__field[data-band='miss'] {
+  background: color-mix(in srgb, var(--mroom-warn) 16%, transparent);
+}
+
+/*
+ * Prompt, verdict, tally and exit are SIBLINGS of the field, not children of
+ * it. The field is `inset: 0`, so anything meant to be read or pressed has to
+ * be above it in z-order AND keep its own pointer events — without that the
+ * exit button is a picture of a button.
+ *
+ * All four sit ON the painting, which is dark in every theme, so they take the
+ * fixed on-plate pair rather than `--mroom-ink`; ink resolved from `--text`
+ * would be dark type on a dark plate the moment the light theme is chosen.
+ */
+.mroom-dots__prompt,
+.mroom-dots__verdict,
+.mroom-dots__done,
+.mroom-dots__exit,
+.mroom-dots__next {
+  position: absolute;
+  z-index: 1;
+  pointer-events: auto;
+  border: 1px solid color-mix(in srgb, var(--mroom-on-plate) 18%, transparent);
+  border-radius: 0.6rem;
+  background: color-mix(in srgb, var(--mroom-plate-ground) 88%, transparent);
+  color: var(--mroom-on-plate);
+  box-shadow: 0 10px 26px rgb(0 0 0 / 0.4);
+}
+
+.mroom-dots__prompt {
+  top: 0.6rem;
+  left: 50%;
+  display: grid;
+  justify-items: center;
+  gap: 0.08rem;
+  margin: 0;
+  max-width: min(24rem, 82%);
+  padding: 0.35rem 0.7rem;
+  text-align: center;
+  translate: -50% 0;
+}
+
+.mroom-dots__prompt small {
+  font-size: 0.62rem;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.72;
+}
+
+.mroom-dots__prompt strong {
+  font-size: 0.8rem;
+  font-weight: 620;
+}
+
+.mroom-dots__prompt span {
+  font-size: 0.74rem;
+  line-height: 1.4;
+  opacity: 0.88;
+}
+
+.mroom-dots__verdict {
+  bottom: 0.6rem;
+  left: 50%;
+  margin: 0;
+  max-width: min(24rem, 82%);
+  padding: 0.3rem 0.7rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-align: center;
+  translate: -50% 0;
+}
+
+/*
+ * Empty while the learner is still aiming — and it must STAY in the tree.
+ * `display: none` or `visibility: hidden` would pull the live region out of
+ * the accessibility tree, and the first verdict would land unannounced. So it
+ * goes transparent and stops taking clicks instead, which also keeps an empty
+ * card from sitting over the bottom of the painting.
+ */
+.mroom-dots__verdict:empty {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.mroom-dots__done {
+  top: 50%;
+  left: 50%;
+  display: grid;
+  justify-items: center;
+  gap: 0.2rem;
+  max-width: min(22rem, 80%);
+  padding: 0.75rem 1rem;
+  text-align: center;
+  translate: -50% -50%;
+}
+
+/* The score takes the on-plate white, not the accent ink: `--mroom-accent-ink`
+   is mixed toward `--text`, which is dark in the light theme, and this card is
+   on the plate. */
+.mroom-dots__done strong {
+  font-size: 1.6rem;
+  font-weight: 620;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.mroom-dots__done span {
+  font-size: 0.76rem;
+  line-height: 1.45;
+  opacity: 0.85;
+}
+
+.mroom-dots__exit {
+  top: 0.6rem;
+  right: 0.6rem;
+  padding: 0.22rem 0.62rem;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease;
+}
+
+.mroom-dots__exit:hover,
+.mroom-dots__next:hover {
+  border-color: color-mix(in srgb, var(--mroom-on-plate) 42%, transparent);
+  background: var(--mroom-plate-ground);
+}
+
+.mroom-dots__exit:focus-visible,
+.mroom-dots__next:focus-visible {
+  outline: 2px solid var(--mroom-on-plate);
+  outline-offset: 2px;
+}
+
+/* Above the verdict card, which keeps the bottom edge. */
+.mroom-dots__next {
+  bottom: 2.7rem;
+  left: 50%;
+  padding: 0.28rem 0.8rem;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  translate: -50% 0;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease;
+}
+
+/* Positioned from inline custom properties the component writes as percentages
+   of the plate, then pulled back by half so the mark's centre — not its
+   corner — is the point being claimed. */
+.mroom-dots__crosshair,
+.mroom-dots__guess,
+.mroom-dots__truth {
+  position: absolute;
+  left: var(--mroom-dots-x);
+  top: var(--mroom-dots-y);
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  color: var(--mroom-on-plate);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.mroom-dots__crosshair svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.7));
+}
+
+/* Offset clear of the point: a readout centred on the crosshair would sit
+   under the cursor that is aiming it, which is the one place it cannot be
+   read. */
+.mroom-dots__crosshair small {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  margin-bottom: 0.35rem;
+  padding: 0.06rem 0.35rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--mroom-plate-ground) 88%, transparent);
+  font-size: 0.62rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  translate: -50% 0;
+}
+
+/*
+ * Guess and truth must be told apart WITHOUT colour, because colour is already
+ * spoken for: the guess carries `data-band`, and a learner who cannot separate
+ * the bands by hue would otherwise have two identical rings and no way to know
+ * which one was theirs.
+ *
+ * So the shapes differ: the guess is a small SOLID-edged filled disc, the truth
+ * a larger DASHED hollow ring. Band only ever changes the guess's fill.
+ */
+.mroom-dots__guess {
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 2px solid var(--mroom-on-plate);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--mroom-plate-ground) 70%, transparent);
+}
+
+.mroom-dots__guess svg {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.mroom-dots__guess[data-band='exact'] {
+  border-color: var(--mroom-accent);
+  background: color-mix(in srgb, var(--mroom-accent) 55%, transparent);
+}
+
+.mroom-dots__guess[data-band='close'] {
+  border-color: var(--mroom-accent);
+  background: color-mix(in srgb, var(--mroom-accent) 32%, transparent);
+}
+
+.mroom-dots__guess[data-band='region'] {
+  border-color: color-mix(in srgb, var(--mroom-on-plate) 70%, transparent);
+  background: color-mix(in srgb, var(--mroom-plate-ground) 70%, transparent);
+}
+
+.mroom-dots__guess[data-band='miss'] {
+  border-color: var(--mroom-warn);
+  background: color-mix(in srgb, var(--mroom-warn) 32%, transparent);
+}
+
+.mroom-dots__truth {
+  width: 1.95rem;
+  height: 1.95rem;
+  border: 2px dashed var(--mroom-on-plate);
+  border-radius: 999px;
+  background: transparent;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--mroom-plate-ground) 65%, transparent);
+}
+
+.mroom-dots__truth svg {
+  width: 1rem;
+  height: 1rem;
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.7));
+}
+
+/* ========================================================== personal notes */
+
+.mroom-notes {
+  display: grid;
+  align-content: start;
+  gap: 0.4rem;
+  padding: 0.55rem 0.7rem 0.7rem;
+}
+
+/* The authored sentence, quoted: the thing your own wording is a version OF. */
+.mroom-notes__authored {
+  display: grid;
+  gap: 0.12rem;
+  margin: 0;
+  padding: 0.4rem 0.55rem;
+  border: 1px solid var(--mroom-edge);
+  border-radius: calc(var(--mroom-radius) - 0.35rem);
+  background: var(--mroom-surface-2);
+}
+
+.mroom-notes__authored small {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--mroom-ink-3);
+  font-size: 0.64rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.mroom-notes__authored small svg {
+  width: 0.8rem;
+  height: 0.8rem;
+}
+
+.mroom-notes__authored span {
+  color: var(--mroom-accent-ink);
+  font-size: 0.8rem;
+  font-style: italic;
+  line-height: 1.45;
+}
+
+/* Visible, not a placeholder: the field is the point of the tab, and a
+   placeholder disappears the moment there is anything to read it against. */
+.mroom-notes__label {
+  color: var(--mroom-ink-2);
+  font-size: 0.72rem;
+  font-weight: 620;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.mroom-notes__box {
+  width: 100%;
+  min-height: 6rem;
+  padding: 0.45rem 0.55rem;
+  border: 1px solid var(--mroom-edge);
+  border-radius: var(--mroom-radius);
+  background: var(--mroom-surface-2);
+  color: var(--mroom-ink);
+  font: inherit;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  /* Vertical only. The rail is a fixed column and a horizontal drag would put
+     the field outside it. */
+  resize: vertical;
+  transition: border-color 140ms ease;
+}
+
+.mroom-notes__box::placeholder {
+  color: var(--mroom-ink-3);
+}
+
+.mroom-notes__box:focus-visible {
+  border-color: color-mix(in srgb, var(--mroom-accent) 45%, transparent);
+  outline: 2px solid var(--mroom-accent-ink);
+  outline-offset: -1px;
+}
+
+/*
+ * Reserved height, deliberately.
+ *
+ * The count only mounts near the cap and the "Saved" status only mounts after
+ * a write, so this row's content height changes twice in the course of one
+ * sentence. Without a floor the row collapses to the button's height and the
+ * textarea above it jumps up the rail every time a save lands — under the
+ * cursor of someone still typing.
+ */
+.mroom-notes__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 1.7rem;
+}
+
+.mroom-notes__count {
+  color: var(--mroom-ink-3);
+  font-size: 0.68rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.mroom-notes__state {
+  color: var(--mroom-accent-ink);
+  font-size: 0.7rem;
+}
+
+.mroom-notes__actions button {
+  margin-left: auto;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--mroom-edge);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--mroom-ink-2);
+  font: inherit;
+  font-size: 0.7rem;
+  cursor: pointer;
+  transition:
+    color 140ms ease,
+    border-color 140ms ease;
+}
+
+.mroom-notes__actions button:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--mroom-accent) 45%, transparent);
+  color: var(--mroom-ink);
+}
+
+.mroom-notes__actions button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ============================================ new surfaces, reduced motion */
+
+/* Matching the block above it: the global rule flattens durations but not a
+   transition on colour, so the two surfaces added here neutralise their own. */
+@media (prefers-reduced-motion: reduce) {
+  .mroom-dots__field,
+  .mroom-dots__exit,
+  .mroom-dots__next,
+  .mroom-notes__box,
+  .mroom-notes__actions button {
+    transition: none;
+  }
+}

@@ -1,0 +1,967 @@
+/* ----------------------------------------------------------- house drawer */
+
+/*
+ * A glass sheet docked to the right edge, so the room it was opened from
+ * stays in view beside it. Above the page and its HUD, below the plate's own
+ * full-screen layer and the palette (`--z-modal`).
+ */
+.mroom-house {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-overlay);
+  display: grid;
+  justify-items: end;
+  align-items: stretch;
+  padding: 0.75rem;
+  background: color-mix(in srgb, var(--mroom-plate-ground) 48%, transparent);
+}
+
+.mroom-house__panel {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  width: min(36rem, 100%);
+  height: 100%;
+  max-height: 100dvh;
+  overflow: hidden;
+  border: 1px solid var(--border-overlay, var(--mroom-hud-line, var(--mroom-edge-strong)));
+  border-radius: var(--mroom-radius);
+  background: var(--overlay, var(--mroom-holo, var(--mroom-surface)));
+  backdrop-filter: blur(var(--blur-glass-lg, 16px)) saturate(1.15);
+  -webkit-backdrop-filter: blur(var(--blur-glass-lg, 16px)) saturate(1.15);
+  box-shadow: var(--shadow-xl, 0 24px 64px rgb(0 0 0 / 0.35));
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .mroom-house__panel {
+    background: var(--surface-elevated, var(--mroom-surface));
+  }
+}
+
+.mroom-house__chrome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: var(--studio-header-h, 2.75rem);
+  padding: 0.25rem 0.75rem;
+}
+
+.mroom-house__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  color: var(--mroom-ink);
+  font-size: var(--mroom-fs-body, 0.8125rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.mroom-house__eyebrow svg {
+  width: 1rem;
+  height: 1rem;
+  color: var(--mroom-accent-ink);
+}
+
+.mroom-house__close {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: var(--studio-control-h, 2rem);
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--mroom-hud-line, var(--mroom-edge));
+  border-radius: var(--studio-control, 0.375rem);
+  background: transparent;
+  color: var(--mroom-ink-2);
+  font: inherit;
+  font-size: var(--mroom-fs-meta, 0.75rem);
+  cursor: pointer;
+}
+
+.mroom-house__close:hover {
+  background: var(--mroom-accent-soft);
+  color: var(--mroom-ink);
+}
+
+.mroom-house__close:focus-visible {
+  outline: 2px solid var(--mroom-accent);
+  outline-offset: 2px;
+}
+
+.mroom-house__close svg {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+/* Three tabs as one segmented instrument: a recessed track, the selected
+   segment lifted and underlined in accent. */
+.mroom-house__tabs {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 0.2rem;
+  min-width: 0;
+  margin: 0 0.85rem 0.7rem;
+  padding: 0.2rem;
+  border: 1px solid var(--mroom-edge);
+  border-radius: var(--studio-card, 0.5rem);
+  background: color-mix(in srgb, var(--mroom-ink) 5%, transparent);
+}
+
+.mroom-house__tabs button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-width: 0;
+  min-height: var(--studio-control-h, 2rem);
+  padding: 0.28rem 0.6rem;
+  border: 1px solid transparent;
+  border-radius: var(--studio-control, 0.375rem);
+  background: transparent;
+  color: var(--mroom-ink-2);
+  font: inherit;
+  font-size: var(--mroom-fs-meta, 0.75rem);
+  font-weight: 650;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.mroom-house__tabs button svg {
+  flex: none;
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+.mroom-house__tabs button:hover {
+  color: var(--mroom-ink);
+}
+
+.mroom-house__tabs button:focus-visible {
+  outline: 2px solid var(--mroom-accent);
+  outline-offset: 1px;
+}
+
+.mroom-house__tabs button[aria-selected='true'] {
+  border-color: var(--mroom-hud-line, var(--mroom-edge));
+  background: var(--mroom-surface);
+  color: var(--mroom-ink);
+  box-shadow:
+    inset 0 -2px 0 var(--mroom-accent),
+    var(--elevation-1, 0 0 transparent);
+}
+
+.mroom-house__tabs button[aria-selected='true'] svg {
+  color: var(--mroom-accent-ink);
+}
+
+.mroom-house__body {
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-top: 1px solid var(--mroom-edge);
+  scrollbar-width: thin;
+}
+
+.mroom-house__body .mroom-map {
+  max-height: none;
+}
+
+.mroom-house__foot {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0.6rem 0.85rem 0.75rem;
+  border-top: 1px solid var(--mroom-edge);
+}
+
+/* The slice the pager is walking. Accent-bordered because it is a MODE, not an
+   action — it changes what every arrow press means. */
+.mroom-page__scope {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0.18rem 0.22rem 0.18rem 0.65rem;
+  border: 1px solid color-mix(in srgb, var(--mroom-accent) 45%, transparent);
+  border-radius: var(--radius-pill, 999px);
+  background: var(--mroom-accent-soft);
+  color: var(--mroom-ink);
+  font-size: var(--mroom-fs-meta, 0.75rem);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.mroom-page__scope > span {
+  overflow: hidden;
+  max-width: 12rem;
+  text-overflow: ellipsis;
+}
+
+/* Two honest states rather than a chip that silently stops filtering:
+   an empty slice (the walk degraded to the whole house), and a slice the due
+   queue or tonight's plan currently outranks. */
+.mroom-page__scope > em {
+  flex: none;
+  font-size: var(--mroom-fs-micro, 0.625rem);
+  font-style: normal;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mroom-ink-3);
+}
+
+.mroom-page__scope[data-suspended='true'] {
+  border-color: var(--mroom-edge);
+  background: var(--mroom-surface-2);
+  color: var(--mroom-ink-2);
+}
+
+.mroom-page__scope button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--mroom-ink-2);
+  cursor: pointer;
+}
+
+.mroom-page__scope button:hover {
+  background: color-mix(in srgb, var(--mroom-ink) 10%, transparent);
+  color: var(--mroom-ink);
+}
+
+.mroom-page__scope button:focus-visible {
+  outline: 2px solid var(--mroom-accent);
+  outline-offset: 1px;
+}
+
+.mroom-page__scope svg {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+/* The review-queue chip: how much of the house asks to be rebuilt today.
+   Pressed, the pager walks only those rooms — and the chip fills, with the
+   theme's own on-accent ink so it reads in light and dark alike. */
+.mroom-page__due {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2rem;
+  padding: 0.24rem 0.72rem;
+  border: 1px solid color-mix(in srgb, var(--mroom-accent) 45%, var(--mroom-edge));
+  border-radius: var(--radius-pill, 999px);
+  background: color-mix(in srgb, var(--mroom-accent) 10%, transparent);
+  color: var(--mroom-accent-ink);
+  font: inherit;
+  font-size: var(--mroom-fs-meta, 0.75rem);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.mroom-page__due:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--mroom-accent) 20%, transparent);
+  border-color: var(--mroom-accent);
+  color: var(--mroom-ink);
+}
+
+.mroom-page__due:focus-visible {
+  outline: 2px solid var(--mroom-accent);
+  outline-offset: 2px;
+}
+
+.mroom-page__due[aria-pressed='true'] {
+  border-color: var(--mroom-accent);
+  background: var(--mroom-accent);
+  color: var(--mroom-on-accent);
+  box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--mroom-on-accent) 35%, transparent);
+}
+
+.mroom-page__due[aria-pressed='true']:hover:not(:disabled) {
+  background: color-mix(in oklab, var(--mroom-accent) 88%, var(--mroom-on-accent));
+  color: var(--mroom-on-accent);
+}
+
+.mroom-page__due:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.mroom-page__due svg {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+/*
+ * The single-room view: the study fills the body and scrolls inside itself
+ * on wide screens (the plate stays put, the rail scrolls), and becomes an
+ * ordinary scrolling page once the columns stack.
+ */
+.mroom-page__study {
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+.mroom-page__body {
+  display: grid;
+  /* Wider than the study rail token: the Decode face's equation and the
+     Similar rows were laid out for the console panel, not a 22rem strip. */
+  grid-template-columns: minmax(0, 1fr) clamp(var(--mroom-rail-w), 30vw, 30rem);
+  min-width: 0;
+  min-height: 0;
+}
+
+.mroom-page__stage {
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  padding: clamp(0.85rem, 2vw, 1.5rem);
+}
+
+/* ------------------------------------------------------------------- stage */
+
+.mroom-stage {
+  display: grid;
+  align-content: start;
+  gap: 0.55rem;
+  margin: 0;
+  min-width: 0;
+}
+
+/*
+ * Matted like a framed picture: the plate keeps its own aspect ratio and is
+ * shown WHOLE — never cropped. On a mnemonic the detail you crop is exactly the
+ * one the learner was meant to keep.
+ */
+.mroom-stage__media {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--mroom-edge-strong) 70%, var(--mroom-ink));
+  border-radius: var(--mroom-radius);
+  background: var(--mroom-plate-ground);
+  box-shadow:
+    0 0 0 6px color-mix(in srgb, var(--mroom-surface) 88%, transparent),
+    0 22px 48px rgb(0 0 0 / 0.28);
+}
+
+.mroom-stage__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.mroom-stage__fallback {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 3rem 1.5rem;
+  text-align: center;
+  color: color-mix(in srgb, var(--mroom-on-plate) 76%, transparent);
+}
+
+.mroom-stage__fallback svg {
+  width: 1.6rem;
+  height: 1.6rem;
+  opacity: 0.7;
+}
+
+.mroom-stage__fallback span {
+  max-width: 26rem;
+  font-size: 0.82rem;
+  opacity: 0.8;
+}
+
+.mroom-stage__nav {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  width: 2.2rem;
+  height: 2.2rem;
+  border: 1px solid color-mix(in srgb, var(--mroom-on-plate) 22%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--mroom-plate-ground) 72%, transparent);
+  color: var(--mroom-on-plate);
+  place-items: center;
+  translate: 0 -50%;
+  cursor: pointer;
+  transition: background-color 140ms ease;
+}
+
+.mroom-stage__nav:hover {
+  background: color-mix(in srgb, var(--mroom-plate-ground) 92%, transparent);
+}
+
+.mroom-stage__nav--prev {
+  left: 0.6rem;
+}
+
+.mroom-stage__nav--next {
+  right: 0.6rem;
+}
+
+.mroom-stage__count {
+  position: absolute;
+  z-index: 3;
+  right: 0.75rem;
+  bottom: 0.7rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--mroom-plate-ground) 78%, transparent);
+  color: color-mix(in srgb, var(--mroom-on-plate) 88%, transparent);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.mroom-stage--photo-label .mroom-stage__count {
+  bottom: 2.2rem;
+}
+
+.mroom-stage__caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.7rem;
+  font-size: 0.8rem;
+  color: var(--mroom-ink-2);
+}
+
+.mroom-stage__choice {
+  max-width: min(100%, 23rem);
+  min-width: 0;
+  padding: 0.32rem 0.55rem;
+  border: 1px solid color-mix(in srgb, var(--mroom-ink-2) 35%, transparent);
+  border-radius: 0.5rem;
+  background: var(--mroom-panel, #151b20);
+  color: var(--mroom-ink, #f3f5f4);
+  font: inherit;
+  cursor: pointer;
+}
+
+/*
+ * The honesty badge. `legacy` is the state of every plate today — the room
+ * sentences were written against grammar v2.0 and the paintings on the CDN are
+ * v1.x renders — so this is the common case, not an edge case, and it is styled
+ * to be read rather than dismissed.
+ */
+.mroom-stage__alignment {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.55rem;
+  border: 1px solid var(--mroom-edge);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.74rem;
+  cursor: help;
+}
+
+.mroom-stage__alignment-detail {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--mroom-ink-2);
+}
+
+.mroom-stage__alignment svg {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.mroom-stage__alignment[data-alignment='aligned'] {
+  border-color: color-mix(in srgb, var(--mroom-accent) 50%, transparent);
+  color: var(--mroom-accent-ink);
+}
+
+.mroom-stage__alignment[data-alignment='measured'] {
+  border-color: color-mix(in srgb, var(--mroom-accent) 32%, transparent);
+  color: var(--mroom-ink-2);
+}
+
+.mroom-stage__alignment[data-alignment='legacy'] {
+  border-color: color-mix(in srgb, var(--warn, #fec84b) 45%, transparent);
+  color: color-mix(in oklab, var(--warn, #fec84b) 50%, var(--text, #e8eaec));
+}
+
+.mroom-stage__variant {
+  color: var(--mroom-ink-3);
+}
+
+.mroom-stage__turn {
+  flex: 1 1 12rem;
+  min-width: 0;
+  color: var(--mroom-ink);
+}
+
+/*
+ * A derived dot is a claim about the grammar, not a reading of this painting.
+ * Hollow, dashed, and slightly dimmed so the difference is visible at a glance
+ * without a legend. A stand-in dot WAS read off this painting, but the thing it
+ * names is not in the frame — same warning, for the same reason: neither one
+ * may look as certain as a dot sitting on its own object.
+ */
+.mroom-page__workspace
+  .memory-room-photo-stage__hotspot[data-placement='derived']
+  .memory-room-photo-stage__dot,
+.mroom-page__workspace
+  .memory-room-photo-stage__hotspot[data-standin='true']
+  .memory-room-photo-stage__dot {
+  opacity: 0.82;
+  outline: 1px dashed color-mix(in srgb, var(--mroom-on-plate) 55%, transparent);
+  outline-offset: 2px;
+}
+
+/* ----------------------------------------------------------------- compare */
+
+.mroom-compare {
+  display: grid;
+  align-content: start;
+  gap: clamp(0.85rem, 1.6vw, 1.3rem);
+  min-width: 0;
+}
+
+.mroom-compare__plates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.7rem, 1.4vw, 1.2rem);
+  min-width: 0;
+}
+
+.mroom-compare__plate {
+  display: grid;
+  align-content: start;
+  align-items: start;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.mroom-compare__plate-head h3 {
+  margin: 0;
+  overflow: hidden;
+  font-size: 0.98rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mroom-compare__plate-head .mroom-page__turn {
+  font-size: 0.8rem;
+}
+
+.mroom-compare .mroom-stage__turn {
+  display: none;
+}
+
+.mroom-compare__axes {
+  overflow: hidden;
+  border: 1px solid var(--mroom-edge);
+  border-radius: var(--mroom-radius);
+  background: var(--mroom-surface);
+}
+
+.mroom-compare__axes > header {
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--mroom-edge);
+}
+
+.mroom-compare__axes h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.mroom-compare__axes h3 svg {
+  width: 1rem;
+  height: 1rem;
+  color: var(--mroom-accent-ink);
+}
+
+.mroom-compare__axes header p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--mroom-ink-2);
+}
+
+.mroom-compare__axes header p[data-verdict='fail'] {
+  color: color-mix(in oklab, var(--warn, #fec84b) 50%, var(--text, #e8eaec));
+}
+
+.mroom-compare__tools {
+  display: flex;
+  gap: 0.4rem;
+  margin-top: 0.2rem;
+}
+
+.mroom-compare__tools button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--mroom-edge);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--mroom-ink-2);
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.mroom-compare__tools button:hover {
+  border-color: color-mix(in srgb, var(--mroom-accent) 45%, transparent);
+  color: var(--mroom-ink);
+}
+
+.mroom-compare__tools svg {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.mroom-compare__axes dl {
+  display: grid;
+  margin: 0;
+}
+
+.mroom-compare__axes dl > div {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.6rem;
+  padding: 0.55rem 1rem;
+  border-top: 1px solid color-mix(in srgb, var(--mroom-edge) 60%, transparent);
+  font-size: 0.82rem;
+}
+
+.mroom-compare__axes dl > div:first-child {
+  border-top: 0;
+}
+
+/* Same on both sides = the axis that does NOT separate these rooms. Dimmed, so
+   the eye lands on the differences, which are the ones doing the work. */
+.mroom-compare__axes dl > div[data-same='true'] {
+  color: var(--mroom-ink-3);
+}
+
+.mroom-compare__axes dt {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--mroom-ink-2);
+  font-weight: 500;
+}
+
+.mroom-compare__axes dt svg {
+  width: 0.8rem;
+  height: 0.8rem;
+  flex: none;
+}
+
+.mroom-compare__axes dl > div[data-same='false'] dt svg {
+  color: var(--mroom-accent-ink);
+}
+
+.mroom-compare__axes dd {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/*
+ * Which room a value belongs to. Redundant while the three-column grid holds —
+ * the plate headings above already say it — so it is hidden there and revealed
+ * the moment the columns collapse.
+ */
+.mroom-compare__who {
+  display: none;
+}
+
+/* -------------------------------------------------------------------- code */
+
+/*
+ * The code split (./code-split.css) scrolls inside its own
+ * panes so its ribbons have a fixed frame: the stage hands it one row of
+ * exactly its height instead of growing to the solutions.
+ */
+.mroom-page__stage:has(> .code-split) {
+  grid-template-rows: minmax(0, 1fr);
+}
+
+/* -------------------------------------------------------------------- rail */
+
+/*
+ * Beside a comparison: the console's own glass panel — Decode and Similar as
+ * faces — in a column of its own. The faces scroll inside themselves; the
+ * rail and the panel only clip, so a lens or a list scrolling never moves
+ * the plates.
+ */
+.mroom-page__rail {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  padding: clamp(0.85rem, 2vw, 1.5rem) clamp(0.85rem, 2vw, 1.5rem) clamp(0.85rem, 2vw, 1.5rem) 0;
+}
+
+.mroom-compare-rail__panel {
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+
+.mroom-compare-rail__pair {
+  display: grid;
+  gap: 0.375rem;
+  padding: 0.5rem 0.375rem 0.125rem;
+  border-top: 1px solid var(--mroom-hud-line);
+  color: var(--mroom-ink-2);
+  font-size: var(--mroom-fs-meta, 0.75rem);
+  line-height: 1.4;
+}
+
+.mroom-compare-rail__pair p {
+  margin: 0;
+}
+
+.mroom-compare-rail__pair strong {
+  color: var(--mroom-ink);
+  font-weight: 620;
+}
+
+.mroom-compare-rail__step {
+  justify-self: start;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--mroom-hud-line);
+  border-radius: var(--radius-pill, 999px);
+  background: transparent;
+  color: var(--mroom-accent-ink);
+  font: inherit;
+  font-weight: 620;
+  cursor: pointer;
+}
+
+.mroom-compare-rail__step:hover {
+  background: var(--mroom-accent-soft);
+}
+
+.mroom-compare-rail__step:focus-visible {
+  outline: 2px solid var(--focus, var(--mroom-accent));
+  outline-offset: 2px;
+}
+
+/* ----------------------------------------------------------------- similar */
+
+/*
+ * A sheet, not a page. Similar is a picker that lives in the study rail, so
+ * the list has to read as a drawer: contained card, compact rows, trailing
+ * compare actions. Stretching each door into a document card left a wide
+ * empty measure and hid that this is a sidebar.
+ */
+.mroom-similar {
+  display: grid;
+  align-content: start;
+  gap: 0.65rem;
+  padding: 0.55rem 0.55rem 0.8rem;
+}
+
+.mroom-similar__sheet {
+  overflow: hidden;
+  border: 1px solid var(--mroom-edge);
+  border-radius: 0.95rem;
+  background: color-mix(in srgb, var(--mroom-surface) 88%, var(--mroom-plate-ground));
+  box-shadow: 0 10px 28px rgb(0 0 0 / 0.22);
+}
+
+.mroom-similar__sheet--note {
+  box-shadow: none;
+  background: color-mix(in srgb, var(--mroom-surface-2) 55%, transparent);
+}
+
+.mroom-similar__sheet-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0.45rem 0.7rem;
+  padding: 0.7rem 0.8rem 0.6rem;
+  border-bottom: 1px solid var(--mroom-edge);
+}
+
+.mroom-similar__sheet--note .mroom-similar__sheet-head {
+  border-bottom: 0;
+  padding-bottom: 0.15rem;
+}
+
+.mroom-similar__sheet-head h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mroom-ink-2);
+}
+
+.mroom-similar__sheet-head h3 svg {
+  width: 0.85rem;
+  height: 0.85rem;
+  color: var(--mroom-accent-ink);
+}
+
+.mroom-similar__sheet-head p {
+  margin: 0.18rem 0 0;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  color: var(--mroom-ink-3);
+}
+
+.mroom-similar__sheet-head > small {
+  margin-top: 0.12rem;
+  padding: 0.08rem 0.4rem;
+  border: 1px solid var(--mroom-edge);
+  border-radius: 999px;
+  color: var(--mroom-ink-3);
+  font-size: 0.65rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.mroom-similar__list {
+  display: grid;
+  margin: 0;
+  padding: 0.25rem;
+  list-style: none;
+}
+
+.mroom-similar__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.15rem;
+  border: 1px solid transparent;
+  border-radius: 0.7rem;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease;
+}
+
+.mroom-similar__row:hover {
+  border-color: var(--mroom-edge);
+  background: var(--mroom-surface-2);
+}
+
+.mroom-similar__row[data-locked='true'] .mroom-similar__title {
+  color: var(--mroom-ink-2);
+}
+
+.mroom-similar__open {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  align-items: center;
+  gap: 0.12rem 0.45rem;
+  min-width: 0;
+  padding: 0.45rem 0.5rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mroom-similar__title {
+  grid-area: 1 / 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 0.84rem;
+  font-weight: 560;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mroom-similar__chips {
+  display: flex;
+  grid-area: 1 / 2;
+  flex: none;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.25rem;
+}
+
+.mroom-similar__chips small {
+  padding: 0.05rem 0.35rem;
+  border-radius: 999px;
+  background: var(--mroom-accent-soft);
+  color: var(--mroom-accent-ink);
+  font-size: 0.62rem;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.mroom-similar__where {
+  grid-area: 2 / 1 / auto / -1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--mroom-ink-3);
+  font-size: 0.7rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mroom-similar__actions {
+  display: flex;
+  flex: none;
+  gap: 0.1rem;
+  padding-right: 0.3rem;
+}
+
+.mroom-similar__actions button {
+  display: grid;
+  width: 1.7rem;
+  height: 1.7rem;
+  border: 1px solid transparent;
+  border-radius: 0.45rem;
+  background: transparent;
+  color: var(--mroom-ink-3);
+  place-items: center;
+  cursor: pointer;
+}
+
+.mroom-similar__actions button:hover {
+  border-color: var(--mroom-edge);
+  color: var(--mroom-accent-ink);
+}
+
+.mroom-similar__actions svg {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+.mroom-similar__empty {
+  margin: 0;
+  padding: 0.55rem 0.8rem 0.75rem;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: var(--mroom-ink-3);
+}

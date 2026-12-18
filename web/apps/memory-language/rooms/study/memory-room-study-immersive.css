@@ -1,0 +1,441 @@
+/* ================================================================= toolbar */
+
+.mroom-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.2rem;
+  border: 1px solid var(--mroom-edge);
+  border-radius: 999px;
+  background: var(--mroom-surface-2);
+}
+
+.mroom-tools__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.34rem 0.65rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--mroom-ink-2);
+  font: inherit;
+  font-size: 0.78rem;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    color 140ms ease,
+    border-color 140ms ease;
+}
+
+.mroom-tools__button svg {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+.mroom-tools__button kbd {
+  margin-left: 0.1rem;
+  padding: 0 0.3rem;
+  border: 1px solid var(--mroom-edge);
+  border-radius: 0.3rem;
+  font: inherit;
+  font-size: 0.6rem;
+  color: var(--mroom-ink-3);
+}
+
+.mroom-tools__button:hover:not(:disabled) {
+  background: var(--mroom-accent-soft);
+  color: var(--mroom-ink);
+}
+
+.mroom-tools__button[aria-pressed='true'] {
+  border-color: color-mix(in srgb, var(--mroom-accent) 45%, transparent);
+  background: var(--mroom-accent-soft);
+  color: var(--mroom-ink);
+}
+
+.mroom-tools__button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.mroom-tools[data-dense='true'] .mroom-tools__button span,
+.mroom-tools[data-dense='true'] .mroom-tools__button kbd {
+  display: none;
+}
+
+.mroom-tools[data-dense='true'] .mroom-tools__button {
+  padding: 0.4rem;
+}
+
+.mroom-tools[data-compact='true'] {
+  flex-wrap: nowrap;
+  gap: 0.1rem;
+  padding: 0.12rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.mroom-tools[data-compact='true']::-webkit-scrollbar {
+  display: none;
+}
+
+.mroom-tools[data-compact='true'] .mroom-tools__button {
+  flex: 0 0 auto;
+  gap: 0.28rem;
+  padding: 0.2rem 0.48rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.mroom-tools[data-compact='true'] .mroom-tools__button svg {
+  width: 0.78rem;
+  height: 0.78rem;
+}
+
+.mroom-tools[data-compact='true'] .mroom-tools__button kbd {
+  margin-left: 0.02rem;
+  padding: 0 0.22rem;
+  font-size: 0.54rem;
+  font-weight: 550;
+}
+
+.mroom-tools[data-compact='true']
+  .mroom-tools__button[data-cluster='study']
+  + .mroom-tools__button[data-cluster='mode']::before,
+.mroom-tools[data-compact='true']
+  .mroom-tools__button[data-cluster='mode']
+  + .mroom-tools__button[data-cluster='meta']::before {
+  content: '';
+  width: 1px;
+  height: 0.85rem;
+  margin: 0 0.18rem 0 0.02rem;
+  background: var(--mroom-edge-strong);
+  opacity: 0.65;
+}
+
+/* The cheat-sheet trigger is icon-only at every width. */
+.mroom-tools__button--quiet {
+  padding: 0.4rem;
+  color: var(--mroom-ink-3);
+}
+
+/* =============================================================== immersive */
+
+.mroom-immersive {
+  position: fixed;
+  inset: 0;
+  /* Above the problem dialog it opens from (that scrim sits at --z-modal). */
+  z-index: calc(var(--z-modal, 100) + 1);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  /* Fixed pair again: the layer is the plate's own ground in every theme. */
+  --mroom-ink: #e8eaec;
+  --mroom-ink-2: #b4bcc4;
+  --mroom-ink-3: #8f99a3;
+  --mroom-surface: #111519;
+  --mroom-surface-2: #181e24;
+  --mroom-edge: rgb(255 255 255 / 0.12);
+  --mroom-edge-strong: rgb(255 255 255 / 0.2);
+  /* The base tokens too, so everything nested — the code's VS Code palette,
+     the decoder's `--ink` reads — resolves dark-on-dark-ground regardless of
+     the app theme. */
+  --text: #e8eaec;
+  --text-2: #b4bcc4;
+  --text-3: #8f99a3;
+  --ink: #e8eaec;
+  --muted-foreground: #b4bcc4;
+  --surface: #111519;
+  --surface-2: #181e24;
+  --panel: #111519;
+  --panel2: #181e24;
+  --bg: #06090c;
+  --border: #2a323a;
+  --vscode-hl-keyword: #569cd6;
+  --vscode-hl-string: #ce9178;
+  --vscode-hl-comment: #6a9955;
+  --vscode-hl-number: #b5cea8;
+  --vscode-hl-punct: #d4d4d4;
+  --vscode-hl-text: #d4d4d4;
+  --vscode-hl-func: #dcdcaa;
+  --vscode-hl-type: #4ec9b0;
+  --vscode-hl-entry: #4fc1ff;
+  /* Type-along reads its own palette, which the light theme sets on :root. */
+  --tal-fg: #d4d4d4;
+  --tal-kw: #569cd6;
+  --tal-ctrl: #c586c0;
+  --tal-type: #4ec9b0;
+  --tal-fn: #dcdcaa;
+  --tal-var: #9cdcfe;
+  --tal-str: #ce9178;
+  --tal-comment: #6a9955;
+  --tal-num: #b5cea8;
+  background: #06090c;
+  color: var(--mroom-ink);
+  animation: mroom-immersive-in 180ms ease-out;
+}
+
+/* Out-specifies typealong.css's light-theme high-contrast set. */
+:root .mroom-immersive .tal-root.tal-root[data-contrast='1'] {
+  --tal-fg: #f4f4f4;
+  --tal-kw: #7cc4ff;
+  --tal-ctrl: #e59be0;
+  --tal-type: #74e6cc;
+  --tal-fn: #f2e9a8;
+  --tal-var: #b9e4ff;
+  --tal-str: #ffb38a;
+  --tal-comment: #9fd08a;
+  --tal-num: #cfe8b4;
+}
+
+@keyframes mroom-immersive-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.mroom-immersive__strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  padding: 0.55rem max(0.9rem, env(safe-area-inset-right)) 0.55rem
+    max(0.9rem, env(safe-area-inset-left));
+  border-bottom: 1px solid var(--mroom-edge);
+  background: rgb(255 255 255 / 0.03);
+}
+
+.mroom-immersive__where {
+  min-width: 0;
+}
+
+.mroom-immersive__crumb {
+  margin: 0;
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mroom-ink-3);
+}
+
+.mroom-immersive__where h2 {
+  margin: 0;
+  overflow: hidden;
+  font-size: 1rem;
+  font-weight: 620;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mroom-immersive__turn {
+  margin: 0.1rem 0 0;
+  font-size: 0.8rem;
+  color: var(--mroom-accent-ink);
+}
+
+.mroom-immersive__actions {
+  display: flex;
+  gap: 0.3rem;
+}
+
+.mroom-immersive__control {
+  display: grid;
+  place-items: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  border: 1px solid var(--mroom-edge);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--mroom-ink);
+  cursor: pointer;
+}
+
+.mroom-immersive__control:hover {
+  background: rgb(255 255 255 / 0.08);
+}
+
+.mroom-immersive__control svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.mroom-immersive__body {
+  position: relative;
+  display: grid;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.mroom-immersive__stage {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.55rem;
+  min-height: 0;
+  padding: clamp(0.6rem, 1.5vw, 1.4rem);
+  transition: padding-right 200ms ease;
+}
+
+/* The sentence strip under the full plate: same row, dark ground. */
+.mroom-immersive__strip-row {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.mroom-immersive[data-code-open='true'] .mroom-immersive__stage {
+  padding-right: calc(var(--mroom-drawer-w, 30rem) + 1rem);
+}
+
+.mroom-immersive__plate {
+  /* Header strip (~4.2rem) + sentence strip (~2rem) + stage padding. The
+     immersive layer keeps its own chrome, so it only gains what the plate gap
+     and the strip gave back (~0.45rem). */
+  --mroom-plate-reserve: 10rem;
+  width: min(100%, calc((100dvh - var(--mroom-plate-reserve)) * var(--mroom-plate-ar, 1.78)));
+}
+
+.mroom-immersive[data-code-open='true'] .mroom-immersive__plate {
+  width: min(
+    100%,
+    calc((100dvh - var(--mroom-plate-reserve)) * var(--mroom-plate-ar, 1.78)),
+    calc(100vw - var(--mroom-drawer-w, 30rem) - 3rem)
+  );
+}
+
+.mroom-immersive__plate .mroom-plate__media {
+  border-color: var(--mroom-edge-strong);
+}
+
+.mroom-immersive__drawer {
+  --mroom-drawer-w: min(30rem, 42vw);
+  position: absolute;
+  top: 0.8rem;
+  right: 0.8rem;
+  bottom: 0.8rem;
+  width: var(--mroom-drawer-w);
+  display: grid;
+  grid-template-rows: minmax(0, auto) auto;
+  align-content: start;
+  gap: 0.4rem;
+  animation: mroom-drawer-in 200ms ease-out;
+}
+
+.mroom-immersive__drawer .mroom-code-pane {
+  max-height: calc(100dvh - 7.5rem);
+}
+
+.mroom-immersive {
+  --mroom-drawer-w: min(30rem, 42vw);
+}
+
+@keyframes mroom-drawer-in {
+  from {
+    translate: 1.5rem 0;
+    opacity: 0;
+  }
+}
+
+.mroom-immersive__code {
+  background: rgb(17 21 25 / 0.92);
+  backdrop-filter: blur(14px);
+}
+
+.mroom-immersive__drawer-close {
+  justify-self: end;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--mroom-edge);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--mroom-ink-2);
+  font: inherit;
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+/* =================================================================== media */
+
+@media (max-width: 1100px) {
+  .mroom-plate {
+    width: 100%;
+  }
+
+  /* The rail keeps its own scroller here: with the page scrolling, an
+     unbounded clue list would push the rest of the page out of reach. */
+  .mroom-rail {
+    max-height: 34rem;
+  }
+}
+
+@media (max-width: 720px) {
+  .mroom-cue {
+    width: min(22rem, 92%);
+  }
+
+  .mroom-rail__passport {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mroom-tools[data-compact='true'] .mroom-tools__button kbd {
+    display: none;
+  }
+
+  .mroom-immersive__strip {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .mroom-immersive__strip .mroom-tools {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+
+  .mroom-immersive__actions {
+    grid-row: 1;
+    grid-column: 2;
+  }
+
+  /* The drawer takes the lower half of the BODY; the stage reserves the same
+     height (a percentage padding would resolve against the width). */
+  .mroom-immersive__drawer {
+    --mroom-drawer-w: calc(100vw - 1.6rem);
+    top: auto;
+    height: calc(52% - 0.8rem);
+  }
+
+  .mroom-immersive[data-code-open='true'] .mroom-immersive__body {
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .mroom-immersive[data-code-open='true'] .mroom-immersive__stage {
+    padding-right: clamp(0.6rem, 1.5vw, 1.4rem);
+    height: 48%;
+    align-self: start;
+  }
+
+  .mroom-immersive[data-code-open='true'] .mroom-immersive__plate {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mroom-cue,
+  .mroom-immersive,
+  .mroom-immersive__drawer,
+  .mroom-rail-sheet,
+  .mroom-plate .memory-room-photo-stage__hotspot[data-ghost='true'] .memory-room-photo-stage__dot {
+    animation: none;
+  }
+
+  .mroom-immersive__stage,
+  .mroom-rail__clue,
+  .mroom-rail__character,
+  .mroom-tools__button,
+  .mroom-code-pane__source .piece-code-line,
+  .mroom-code-pane__source .tal-line {
+    transition: none;
+  }
+}

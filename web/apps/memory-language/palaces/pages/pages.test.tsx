@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
@@ -167,10 +168,17 @@ describe('play page', () => {
 });
 
 describe('room chrome', () => {
-  const read = (path: string) =>
-    readFileSync(fileURLToPath(new URL(path, import.meta.url).href), 'utf8');
+  const resolvePath = (path: string) => fileURLToPath(new URL(path, import.meta.url).href);
+  const read = (path: string) => readFileSync(resolvePath(path), 'utf8');
+  const readCss = (filePath: string): string => {
+    const dir = dirname(filePath);
+    return readFileSync(filePath, 'utf8').replace(
+      /^@import\s+['"](\.\/[^'"]+)['"];[ \t]*$/gm,
+      (_, rel: string) => readCss(join(dir, rel)).trimEnd(),
+    );
+  };
   const game = `${read('../game/PalaceGame.tsx')}\n${read('../game/PalaceHudOverlays.tsx')}`;
-  const styles = read('../palaces.css');
+  const styles = readCss(resolvePath('../palaces.css'));
   const library = read('../library.css');
   const portrait = read('../portrait.css');
 
