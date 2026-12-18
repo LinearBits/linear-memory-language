@@ -265,7 +265,7 @@ describe('MemoryLanguageBiblePage', () => {
       within(path)
         .getByRole('link', { name: /Read chapter/ })
         .getAttribute('href'),
-    ).toBe('/learn/memory-language/keepers-and-first-signs');
+    ).toBe('/learn/memory/grammar/keepers-and-first-signs');
     fireEvent.change(screen.getByRole('searchbox', { name: 'Find a chapter' }), {
       target: { value: 'no such chapter' },
     });

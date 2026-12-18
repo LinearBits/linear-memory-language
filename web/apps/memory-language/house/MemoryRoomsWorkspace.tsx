@@ -142,22 +142,15 @@ export function MemoryRoomsWorkspace({
   onGoHome,
   plan,
   onEndPlan,
+  inlineStrip = false,
 }: Readonly<{
   door: MemoryRoomDoor;
   compareDoor: MemoryRoomDoor | null;
   walk: EntitledMemoryRoomWalk;
-  /** What the arrows step: the due queue when it is on, else the house. */
   pagerWalk: MemoryRoomWalk;
-  /** The due chip is pressed. Says nothing about what the pager ended up with. */
   dueMode: boolean;
-  /**
-   * The pager is ACTUALLY stepping the due queue / the session plan. Distinct
-   * from the flags on purpose: a stale `#due` whose queue is empty degrades to
-   * the browse walk, and calling that "N due today" is a lie the hash told.
-   */
   reviewing: boolean;
   planning: boolean;
-  /** The arrows walk the Practice set this room was opened from. */
   practicing?: boolean;
   practiceTitle?: string;
   dueQueue: DueMemoryRoomWalk;
@@ -166,26 +159,20 @@ export function MemoryRoomsWorkspace({
   sidePanel: SidePanel;
   onSidePanel: (panel: SidePanel) => void;
   onStepDoor: (delta: number) => void;
-  /** Plate pinned by the hash when arriving from another surface. */
   platePin?: string | null;
   onGo: (next: Partial<MemoryRoomsHashTarget>, opts?: { replace?: boolean }) => void;
-  /** Every room that exists, so the map can grey the ones this viewer cannot open. */
   house: MemoryRoomWalk;
   scope: WalkScope;
   onScope: (scope: WalkScope) => void;
-  /** The entitled walk narrowed by the scope alone, for telling suspended from empty. */
   scopedWalk: EntitledMemoryRoomWalk;
-  /** The doors the scope matches — empty when it matches none. */
   scopeDoors: readonly MemoryRoomDoor[];
   onOpenPalette: () => void;
   onOpenSweep: () => void;
-  /** Fired when a session plan starts or is cleared; the page walks to its first room. */
   onPlanChange: (itemIds: readonly string[] | null) => void;
-  /** Clears the hash and returns to the foyer. */
   onGoHome: () => void;
-  /** Tonight's walk, whether or not it is the walk the arrows follow. */
   plan: SessionPlan | null;
   onEndPlan: () => void;
+  inlineStrip?: boolean;
 }>) {
   const [roomPin, setRoomPin] = useState<string | null>(platePin ?? null);
   const [comparePin, setComparePin] = useState<string | null>(null);
@@ -535,6 +522,7 @@ export function MemoryRoomsWorkspace({
                 houseOpen={houseOpen}
                 onToggleHouse={() => (houseOpen ? closeHouse() : openHousePanel(housePanel))}
                 onOpenPalette={onOpenPalette}
+                inlineStrip={inlineStrip}
                 identityConcealed={identityConcealed}
                 onToggleIdentity={() =>
                   setConcealedInferenceItemId((current) =>

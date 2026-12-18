@@ -211,7 +211,7 @@ export function SpatialFace({
           </button>
           <a
             className="mroom-spatial__cipher"
-            href={buildAppUrl('memory-language')}
+            href={buildAppUrl('learn-memory')}
             target="_blank"
             rel="noreferrer"
           >

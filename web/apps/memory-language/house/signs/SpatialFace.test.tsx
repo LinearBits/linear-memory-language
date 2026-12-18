@@ -226,7 +226,7 @@ describe('SpatialFace', () => {
       within(region())
         .getByRole('link', { name: /Open the full cipher/ })
         .getAttribute('href'),
-    ).toMatch(/memory-language/);
+    ).toMatch(/\/learn\/memory/);
   });
 
   it('offers neither the trainer nor the cipher link without a trainSign', () => {

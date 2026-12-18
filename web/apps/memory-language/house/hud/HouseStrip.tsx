@@ -1,4 +1,4 @@
-import { lazy, Suspense, useMemo, type ReactNode } from 'react';
+import { useMemo, type ReactNode } from 'react';
 import { ChevronLeft, ChevronRight, Eye, House, Search } from 'lucide-react';
 import { AppHeaderPageBar, useAppHeaderPageBarInHeader } from '@/shell/AppHeaderContext';
 import { MemoryRoomDoorGlyph } from '../../rooms/MemoryRoomArt';
@@ -9,12 +9,6 @@ import type {
   MemoryRoomWalk,
 } from '@/surfaces/learning/learn/memory-rooms/useMemoryRoomWalk';
 import { WalkModePill, type WalkModePillProps } from './WalkModePill';
-
-const ProblemScratchButton = lazy(() =>
-  import('@/shell/ProblemScratchButton').then((module) => ({
-    default: module.ProblemScratchButton,
-  })),
-);
 
 export type HouseStripProps = Readonly<{
   door: MemoryRoomDoor;
@@ -41,6 +35,8 @@ export type HouseStripProps = Readonly<{
   onToggleIdentity?: () => void;
   /** What a comparison shows (room, rooms, code); null outside one. */
   views?: ReactNode;
+  /** Keep strip inline as Bar 1 of the workspace rather than moving into AppHeaderPageBar. */
+  inlineStrip?: boolean;
 }>;
 
 /**
@@ -64,6 +60,7 @@ export function HouseStrip({
   identityConcealed = false,
   onToggleIdentity,
   views = null,
+  inlineStrip = false,
 }: HouseStripProps) {
   /**
    * The address, read off the walk the ARROWS follow and NEVER mixed between
@@ -106,7 +103,7 @@ export function HouseStrip({
       compact: `${here.ordinal}/${walkTotal}`,
     };
   }, [here, planning, reviewing, walkNoun, walkTotal]);
-  const inHeader = useAppHeaderPageBarInHeader();
+  const inHeader = useAppHeaderPageBarInHeader() && !inlineStrip;
   const Strip = inHeader ? 'div' : 'header';
 
   const strip = (
@@ -205,16 +202,6 @@ export function HouseStrip({
             <Eye aria-hidden="true" />
             <span>{identityConcealed ? 'Reveal answer' : 'Hide answer'}</span>
           </button>
-        ) : null}
-        {!door.localPreviewOnly && !identityConcealed ? (
-          <Suspense fallback={null}>
-            <ProblemScratchButton
-              itemId={door.itemId}
-              itemTitle={door.title}
-              variant="masthead"
-              className="mroom-page__scratch shrink-0"
-            />
-          </Suspense>
         ) : null}
         <button
           type="button"

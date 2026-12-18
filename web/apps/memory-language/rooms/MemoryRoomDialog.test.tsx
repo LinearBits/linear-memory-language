@@ -591,9 +591,9 @@ describe('MemoryRoomDialog', () => {
     expect(screen.queryByRole('button', { name: `Next memory room for ${LABEL}` })).toBeNull();
     expect(
       screen.getByRole('link', { name: 'Open full memory room' }).getAttribute('href'),
-    ).toContain(`/learn/memory-rooms#p/two-sum-sorted/plate/${roomId}`);
+    ).toContain(`/learn/memory/rooms#p/two-sum-sorted/plate/${roomId}`);
     expect(screen.getByRole('link', { name: 'Open room page' }).getAttribute('href')).toContain(
-      `/learn/memory-rooms#p/two-sum-sorted/plate/${roomId}`,
+      `/learn/memory/rooms#p/two-sum-sorted/plate/${roomId}`,
     );
 
     expect(screen.queryByRole('button', { name: /^Play / })).toBeNull();

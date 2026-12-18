@@ -1,0 +1,312 @@
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { LayoutGrid, List } from 'lucide-react';
+import { cn, focusRing } from '@linearbits/sdk/ui';
+import { canonicalItemId } from '@/lib/content/itemAliases';
+import { memoryRoomPlateSrcAttrs, memoryRoomPlateThumb } from '@/lib/memory/memoryRoomPlate';
+import { countLabel } from '@/lib/utils/plural';
+import { ViewToggle } from '@memory/chrome/controls';
+import { SearchField } from '@memory/chrome/feedback';
+import {
+  loadRoomCatalog,
+  searchable,
+  type GalleryRoom,
+} from '@memory/chrome/roomCatalog';
+import { usePref } from '@memory/chrome/usePref';
+
+export interface FoyerWingEntry {
+  readonly courseId: string;
+  readonly courseTitle: string;
+  readonly count: number;
+}
+
+export interface FoyerCatalogDoor {
+  readonly itemId: string;
+  readonly title: string;
+  readonly difficulty?: string | undefined;
+  readonly courseId: string;
+  readonly courseTitle: string;
+  readonly topicTitle: string;
+  readonly previewImageUrl?: string | undefined;
+  readonly previewDomain?: string | undefined;
+  readonly previewCue?: string | undefined;
+  readonly plate?: string | null | undefined;
+  readonly visited: boolean;
+  readonly state?: 'faded' | 'fading' | 'firm' | 'fresh' | undefined;
+}
+
+const STATE_LABEL: Readonly<Record<NonNullable<FoyerCatalogDoor['state']>, string>> = {
+  faded: 'Due now',
+  fading: 'Fading',
+  firm: 'Firm',
+  fresh: 'New',
+};
+
+const VIEW_OPTIONS = [
+  { value: 'grid' as const, label: 'Cards view', icon: LayoutGrid },
+  { value: 'list' as const, label: 'Compact list', icon: List },
+];
+
+export interface FoyerSplitCatalogProps {
+  readonly doors: readonly FoyerCatalogDoor[];
+  readonly wings: readonly FoyerWingEntry[];
+  readonly dueCount: number;
+  readonly onOpenDoor: (itemId: string) => void;
+  readonly onOpenPalette: () => void;
+  readonly queueContent: ReactNode;
+}
+
+export function FoyerSplitCatalog({
+  doors,
+  wings,
+  dueCount,
+  onOpenDoor,
+  onOpenPalette,
+  queueContent,
+}: FoyerSplitCatalogProps) {
+  const [selectedWing, setSelectedWing] = useState<string>('all');
+  const [query, setQuery] = useState('');
+  const [view, setView] = usePref<'grid' | 'list'>('mroom.foyer.view', 'grid');
+  const [catalogMap, setCatalogMap] = useState<ReadonlyMap<string, GalleryRoom>>(new Map());
+
+  useEffect(() => {
+    let active = true;
+    loadRoomCatalog()
+      .then((rooms) => {
+        if (!active) return;
+        const map = new Map<string, GalleryRoom>();
+        for (const room of rooms) {
+          map.set(room.id, room);
+          map.set(canonicalItemId(room.id), room);
+        }
+        setCatalogMap(map);
+      })
+      .catch(() => {
+        // Static room catalog is optional (offline unit tests or restricted previews).
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const filtered = useMemo(() => {
+    const needle = searchable(query);
+    return doors.filter((door) => {
+      if (selectedWing === 'due' && door.state !== 'faded' && door.state !== 'fading') {
+        return false;
+      }
+      if (selectedWing !== 'all' && selectedWing !== 'due' && door.courseId !== selectedWing) {
+        return false;
+      }
+      if (!needle) return true;
+      const catalog = catalogMap.get(door.itemId) ?? catalogMap.get(canonicalItemId(door.itemId));
+      return searchable(
+        [
+          door.itemId,
+          door.title,
+          door.courseTitle,
+          door.topicTitle,
+          door.previewCue ?? '',
+          catalog?.pattern ?? '',
+          catalog?.setting ?? '',
+          catalog?.scene ?? '',
+        ].join(' '),
+      ).includes(needle);
+    });
+  }, [catalogMap, doors, query, selectedWing]);
+
+  const activeWingTitle =
+    selectedWing === 'all'
+      ? 'All wings & scenes'
+      : selectedWing === 'due'
+        ? 'Due for recall'
+        : wings.find((wing) => wing.courseId === selectedWing)?.courseTitle ?? 'Selected wing';
+
+  return (
+    <div className="mroom-foyer__split" data-testid="foyer-split-catalog">
+      <aside className="mroom-foyer__rail" aria-label="Room filters and tonight's queue">
+        <div className="mroom-foyer__rail-card">
+          <p className="mroom-foyer__rail-heading">Wings &amp; queues</p>
+          <ul className="mroom-foyer__filter-list">
+            <li>
+              <button
+                type="button"
+                aria-pressed={selectedWing === 'all'}
+                onClick={() => setSelectedWing('all')}
+              >
+                <span>All rooms</span>
+                <span>{doors.length}</span>
+              </button>
+            </li>
+            {dueCount > 0 ? (
+              <li>
+                <button
+                  type="button"
+                  aria-pressed={selectedWing === 'due'}
+                  onClick={() => setSelectedWing('due')}
+                >
+                  <span>Due &amp; fading</span>
+                  <span>{dueCount}</span>
+                </button>
+              </li>
+            ) : null}
+            {wings.map((wing) => (
+              <li key={wing.courseId}>
+                <button
+                  type="button"
+                  aria-pressed={selectedWing === wing.courseId}
+                  onClick={() => setSelectedWing(wing.courseId)}
+                >
+                  <span>{wing.courseTitle}</span>
+                  <span>{wing.count}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="mroom-foyer__rail-card">
+          <p className="mroom-foyer__rail-heading">Tonight&apos;s walk queue</p>
+          {queueContent}
+        </div>
+      </aside>
+
+      <div className="mroom-foyer__catalog">
+        <div className="mroom-foyer__catalog-bar">
+          <div>
+            <h2>{activeWingTitle}</h2>
+            <p className="mroom-foyer__note">{countLabel(filtered.length, 'room')}</p>
+          </div>
+          <div className="mroom-foyer__catalog-controls">
+            <SearchField
+              value={query}
+              onChange={setQuery}
+              onClear={() => setQuery('')}
+              label="Filter rooms and scenes"
+              placeholder="Search title, topic, pattern…"
+            />
+            <button
+              type="button"
+              className="mroom-foyer__btn"
+              aria-label="Search the house"
+              onClick={onOpenPalette}
+            >
+              Jump <kbd aria-hidden="true">/</kbd>
+            </button>
+            <ViewToggle
+              label="Room layout"
+              options={VIEW_OPTIONS}
+              value={view}
+              onChange={setView}
+            />
+          </div>
+        </div>
+
+        {filtered.length === 0 ? (
+          <div className="mroom-foyer__empty-grid">
+            <p>No rooms match this filter.</p>
+            {query || selectedWing !== 'all' ? (
+              <button
+                type="button"
+                className="mroom-foyer__btn"
+                onClick={() => {
+                  setQuery('');
+                  setSelectedWing('all');
+                }}
+              >
+                Reset filters
+              </button>
+            ) : null}
+          </div>
+        ) : view === 'list' ? (
+          <div className="mroom-foyer__table-wrap">
+            <ul className="mroom-foyer__room-list" aria-label="Memory rooms">
+              {filtered.map((door) => {
+                const catalog =
+                  catalogMap.get(door.itemId) ?? catalogMap.get(canonicalItemId(door.itemId));
+                return (
+                  <li key={door.itemId}>
+                    <button
+                      type="button"
+                      className={cn(focusRing, 'mroom-foyer__list-row')}
+                      onClick={() => onOpenDoor(door.itemId)}
+                    >
+                      <span className="mroom-foyer__list-title">{door.title}</span>
+                      <span className="mroom-foyer__list-meta">
+                        {catalog?.pattern || door.previewDomain || door.topicTitle} ·{' '}
+                        {door.courseTitle}
+                      </span>
+                      {catalog?.complexity ? (
+                        <span className="mroom-foyer__list-badge">{catalog.complexity}</span>
+                      ) : null}
+                      {door.state ? (
+                        <span
+                          className="mroom-foyer__list-state"
+                          data-state={door.state}
+                        >
+                          {STATE_LABEL[door.state]}
+                        </span>
+                      ) : null}
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ) : (
+          <ul className="mroom-foyer__room-grid" aria-label="Memory rooms">
+            {filtered.map((door) => {
+              const catalog =
+                catalogMap.get(door.itemId) ?? catalogMap.get(canonicalItemId(door.itemId));
+              const image = door.plate
+                ? memoryRoomPlateThumb(door.plate) ?? door.plate
+                : door.previewImageUrl;
+              const cue = door.previewCue ?? catalog?.scene ?? catalog?.setting;
+              return (
+                <li key={door.itemId}>
+                  <button
+                    type="button"
+                    className={cn(focusRing, 'mroom-foyer__room-card')}
+                    onClick={() => onOpenDoor(door.itemId)}
+                  >
+                    <span className="mroom-foyer__room-card-media">
+                      {image ? (
+                        <img
+                          src={image}
+                          alt=""
+                          loading="lazy"
+                          decoding="async"
+                          {...(door.plate ? memoryRoomPlateSrcAttrs(door.plate, '320px') ?? {} : {})}
+                        />
+                      ) : (
+                        <span className="mroom-foyer__room-card-placeholder" aria-hidden="true" />
+                      )}
+                      {door.state ? (
+                        <span
+                          className="mroom-foyer__room-card-state"
+                          data-state={door.state}
+                        >
+                          {STATE_LABEL[door.state]}
+                        </span>
+                      ) : null}
+                    </span>
+                    <span className="mroom-foyer__room-card-body">
+                      <span className="mroom-foyer__room-card-eyebrow">
+                        {door.courseTitle}
+                        {catalog?.complexity ? ` · ${catalog.complexity}` : ''}
+                      </span>
+                      <strong>{door.title}</strong>
+                      <span className="mroom-foyer__room-card-topic">
+                        {catalog?.pattern || door.previewDomain || door.topicTitle}
+                      </span>
+                      {cue ? <span className="mroom-foyer__room-card-cue">{cue}</span> : null}
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </div>
+    </div>
+  );
+}

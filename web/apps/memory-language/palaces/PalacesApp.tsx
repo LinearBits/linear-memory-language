@@ -1,8 +1,7 @@
 import { Suspense, lazy } from 'react';
-import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { Navigate, Route, Routes } from 'react-router-dom';
 import { Skeleton } from '@linearbits/sdk/ui';
 import { MemoryRouteBoundary } from '@memory/chrome/MemoryRouteBoundary';
-import { MemorySystemStrip } from '@memory/chrome/MemorySystemStrip';
 
 const PalacesPage = lazy(() => import('./pages/PalacesPage'));
 const PlayPalacePage = lazy(() => import('./pages/PlayPalacePage'));
@@ -16,10 +15,8 @@ function PalacesLoading() {
 }
 
 export function PalacesApp() {
-  const { pathname } = useLocation();
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <MemorySystemStrip activeHref={pathname} />
       <MemoryRouteBoundary label="Memory Palaces">
         <Suspense fallback={<PalacesLoading />}>
           <Routes>

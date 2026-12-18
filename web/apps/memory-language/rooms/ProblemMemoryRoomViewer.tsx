@@ -9,8 +9,8 @@ import {
   useState,
 } from "react";
 import { ExternalLink } from "lucide-react";
-import { buildAppUrl } from "@/lib/navigation/appRoute";
-import { memoryRoomsHashBody } from "@/lib/navigation/memoryRoomsRoute";
+import { memoryHubPath } from '@/lib/navigation/memoryHubRoute';
+import { memoryRoomsHashBody } from '@/lib/navigation/memoryRoomsRoute';
 import {
   MemoryRoomDialogShell,
   type MemoryRoomDialogContext,
@@ -245,18 +245,14 @@ function OpenViewer({
     [itemId, label, pluginId, sceneDifficulty, scene.turn],
   );
 
-  const pageHref = useMemo(
-    () =>
-      buildAppUrl(
-        "memory-rooms",
-        memoryRoomsHashBody({
-          problemId: itemId,
-          roomId: room.id,
-          view: "room",
-        }),
-      ),
-    [itemId, room.id],
-  );
+  const pageHref = useMemo(() => {
+    const body = memoryRoomsHashBody({
+      problemId: itemId,
+      roomId: room.id,
+      view: 'room',
+    });
+    return `${memoryHubPath('rooms')}${body ? `#${body}` : ''}`;
+  }, [itemId, room.id]);
 
   return (
     <MemoryRoomStudyProvider

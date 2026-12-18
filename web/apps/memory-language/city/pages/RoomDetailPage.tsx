@@ -93,7 +93,7 @@ function RoomSpecDetails({ room, spec }: { readonly room: GalleryRoom; readonly 
           Practice in Coding Studio
         </AppLink>
         <AppLink
-          href={`${pagePath('memory-rooms')}?room=${encodeURIComponent(room.id)}`}
+          href={`${pagePath('learn-memory')}/rooms/${encodeURIComponent(room.id)}`}
           className={linkClass}
         >
           <DoorOpen aria-hidden="true" className="size-3.5" />

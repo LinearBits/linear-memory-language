@@ -408,22 +408,15 @@ describe('RoomConsole', () => {
     expect(document.getElementById('mroom-console-panel-code')!.hasAttribute('inert')).toBe(true);
   });
 
-  it('docks Plate and Decode under Room modes, with one Full plate and one shortcuts button', () => {
+  it('docks Plate and Train under Room modes without duplicating panel tabs, with More menu in plaque', () => {
     render(<Harness />);
     const dock = screen.getByRole('group', { name: 'Room modes' });
     const plate = within(dock).getByRole('group', { name: 'Plate' });
     expect(within(plate).getByRole('button', { name: 'Annotations' })).toBeTruthy();
     expect(within(plate).getByRole('button', { name: 'Full plate' })).toBeTruthy();
     expect(document.querySelectorAll('[data-memory-room-immersive-toggle]')).toHaveLength(1);
-    expect(screen.getAllByRole('button', { name: 'Keyboard shortcuts' })).toHaveLength(1);
-
-    const decode = within(dock).getByRole('group', { name: 'Decode' });
-    const spatial = within(decode).getByRole('button', { name: /Spatial/ });
-    expect(spatial.getAttribute('aria-controls')).toBe('mroom-console-panel-spatial');
-    expect(spatial.getAttribute('aria-pressed')).toBe('false');
-    fireEvent.click(spatial);
-    expect(spatial.getAttribute('aria-pressed')).toBe('true');
-    expect(selectedFace()).toBe('Spatial');
+    expect(within(dock).queryByRole('group', { name: 'Decode' })).toBeNull();
+    expect(screen.getAllByRole('button', { name: 'More room tools' })).toHaveLength(1);
   });
 
   it('keeps the Train fold shut until asked, and open while a walk runs', () => {
@@ -574,16 +567,18 @@ describe('RoomConsole', () => {
     ]);
   });
 
-  it('keeps the launches in Room tools beside the turn', async () => {
+  it('keeps secondary launches inside the compact More menu in Room tools beside the turn', async () => {
     render(<Harness />);
     const tools = screen.getByRole('group', { name: 'Room tools' });
-    expect(await within(tools).findByRole('button', { name: 'Show animation' })).toBeTruthy();
     expect(tools.closest('.mroom-console__plaque')).toBeTruthy();
+    fireEvent.click(within(tools).getByRole('button', { name: 'More room tools' }));
+    expect(await within(tools).findByRole('button', { name: 'Show animation' })).toBeTruthy();
   });
 
   it('opens the cheat sheet with the page rows and the letter-keys switch', () => {
     render(<Harness />);
-    fireEvent.click(screen.getByRole('button', { name: 'Keyboard shortcuts' }));
+    fireEvent.click(screen.getByRole('button', { name: 'More room tools' }));
+    fireEvent.click(screen.getByRole('menuitem', { name: /Keyboard shortcuts/ }));
     const sheet = screen.getByRole('dialog', { name: /Keyboard/ });
     expect(within(sheet).getByRole('heading', { name: 'This page' })).toBeTruthy();
     expect(within(sheet).getByText('Spatial — the room, decoded')).toBeTruthy();

@@ -1,7 +1,6 @@
 import { Suspense, lazy, useEffect, useMemo, useState } from 'react';
 import { Skeleton } from '@linearbits/sdk/ui';
 import { MemoryRouteBoundary } from '@memory/chrome/MemoryRouteBoundary';
-import { MemorySystemStrip } from '@memory/chrome/MemorySystemStrip';
 import { publicAppUrl } from '@linearbits/shared/api/config';
 import { usePageSeo } from '@/hooks/useDocumentTitle';
 import { canOpenAdminConsole } from '@/lib/adminAccess';
@@ -72,7 +71,7 @@ function useMemoryLanguageChapterId(): string | null | undefined {
 
 /** The hub and a missing chapter: both answer from the light chapter index. */
 function MemoryLanguageIndexSeo({ missing }: { missing: boolean }) {
-  const route = seoRoute('learn-memory-language');
+  const route = seoRoute('learn-memory');
   usePageSeo(
     useMemo(
       () =>
@@ -131,7 +130,6 @@ export function MemoryLanguagePage() {
 
   return (
     <div className="memlang-page-gate" data-testid="memory-language-page" data-view="showcase">
-      <MemorySystemStrip activeHref="/learn/memory-language" />
       <MemoryLanguageIndexSeo missing={false} />
       {isAdmin ? (
         <div className="memlang-admin-switch">

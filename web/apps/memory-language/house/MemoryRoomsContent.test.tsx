@@ -368,8 +368,9 @@ describe('MemoryRoomsContent', () => {
     // Spatial is a face of the console: it decodes this room, it is not the quiz.
     // The workspace is a lazy chunk; under a loaded machine it can take
     // longer than findBy's one-second default to arrive.
-    const decode = await screen.findByRole('group', { name: 'Decode' }, { timeout: 5000 });
-    fireEvent.click(within(decode).getByRole('button', { name: 'Spatial' }));
+    const dock = await screen.findByRole('group', { name: 'Room modes' }, { timeout: 5000 });
+    expect(within(dock).queryByRole('group', { name: 'Decode' })).toBeNull();
+    fireEvent.click(consoleTab('Spatial'));
     expect(consoleTab('Spatial').getAttribute('aria-selected')).toBe('true');
     expect(screen.queryByTestId('memory-language-quiz-dialog')).toBeNull();
 
@@ -452,10 +453,12 @@ describe('MemoryRoomsContent', () => {
     expect(problem.getAttribute('href')).toContain('item=two-sum-sorted');
     expect(chrome?.contains(problem)).toBe(true);
     expect(document.querySelector('.mroom-page__breadcrumb')?.textContent).toMatch(/›/);
-    // The ways into this problem sit beside its turn.
-    const animation = await screen.findByRole('button', { name: 'Show animation' });
+    // Secondary launches sit in the compact More tools menu beside the turn.
+    const tools = screen.getByRole('group', { name: 'Room tools' });
+    fireEvent.click(within(tools).getByRole('button', { name: 'More room tools' }));
+    const animation = await within(tools).findByRole('button', { name: 'Show animation' });
     expect(strip?.contains(animation)).toBe(false);
-    expect(screen.getByRole('group', { name: 'Room tools' }).contains(animation)).toBe(true);
+    expect(tools.contains(animation)).toBe(true);
     expect(document.querySelector('.mroom-plate__alignment--pin')).toBeTruthy();
     expect(document.querySelector('.mroom-console__stage .mroom-sigrib')).toBeTruthy();
     expect(document.querySelector('.mroom-strip__walk')).toBeNull();
@@ -902,18 +905,13 @@ describe('MemoryRoomsContent', () => {
     expect(await screen.findByRole('region', { name: /solution for Two sum II/i })).toBeTruthy();
   });
 
-  it('docks the room modes under the plate: Plate, Decode and the Train fold', () => {
+  it('docks Plate and the Train fold without duplicating Decode tabs, keeping More tools in the plaque', () => {
     openAt('#p/two-sum-sorted');
     const dock = screen.getByRole('group', { name: 'Room modes' });
     const plate = within(dock).getByRole('group', { name: 'Plate' });
     expect(within(plate).getByRole('button', { name: 'Annotations' })).toBeTruthy();
     expect(within(plate).getByRole('button', { name: 'Full plate' })).toBeTruthy();
-    const decode = within(dock).getByRole('group', { name: 'Decode' });
-    expect(
-      within(decode)
-        .getAllByRole('button')
-        .map((button) => button.querySelector('span')?.textContent),
-    ).toEqual(['Spatial', 'Code', 'Similar']);
+    expect(within(dock).queryByRole('group', { name: 'Decode' })).toBeNull();
 
     // Practice is folded away until asked for, and folds out inside the dock.
     expect(screen.queryByRole('group', { name: 'Practice' })).toBeNull();
@@ -922,11 +920,10 @@ describe('MemoryRoomsContent', () => {
     for (const name of ['Walk', 'Read the room aloud', 'Place the dots', 'Recall']) {
       expect(within(practice).getByRole('button', { name })).toBeTruthy();
     }
-    expect(
-      screen.getByRole('group', { name: 'Room tools' }).closest('.mroom-console__plaque'),
-    ).toBeTruthy();
-    // One carrier each: a second is how a focus restore lands on the wrong one.
-    expect(screen.getAllByRole('button', { name: 'Keyboard shortcuts' })).toHaveLength(1);
+    const tools = screen.getByRole('group', { name: 'Room tools' });
+    expect(tools.closest('.mroom-console__plaque')).toBeTruthy();
+    fireEvent.click(within(tools).getByRole('button', { name: 'More room tools' }));
+    expect(screen.getAllByRole('menuitem', { name: /Keyboard shortcuts/ })).toHaveLength(1);
     expect(document.querySelectorAll('[data-memory-room-immersive-toggle]')).toHaveLength(1);
   });
 
