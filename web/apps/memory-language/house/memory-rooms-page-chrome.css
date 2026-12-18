@@ -1,0 +1,1050 @@
+.memory-rooms-page {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  background: var(--mroom-ground);
+  color: var(--mroom-ink);
+  position: relative;
+}
+
+.memory-rooms-page__loading {
+  min-height: 60vh;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  color: var(--mroom-ink-2);
+  font-size: 0.9rem;
+}
+
+.mroom-page__empty {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.6rem;
+  padding: 4rem 1.5rem;
+  text-align: center;
+  color: var(--mroom-ink-2);
+}
+
+.mroom-page__empty :is(h1, h2) {
+  margin: 0;
+  font-size: var(--mroom-fs-title, 1.25rem);
+  color: var(--mroom-ink);
+}
+
+.mroom-page__empty-glyph {
+  width: 3.25rem;
+  height: 3.25rem;
+  padding: 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--mroom-accent) 38%, transparent);
+  border-radius: 1rem;
+  background: var(--mroom-accent-soft);
+  color: var(--mroom-accent);
+}
+
+.mroom-page__empty[aria-busy='true'] .mroom-page__empty-glyph {
+  animation: mroom-empty-glow 1.6s ease-in-out infinite;
+}
+
+@keyframes mroom-empty-glow {
+  50% {
+    box-shadow: 0 0 0 0.6rem color-mix(in srgb, var(--mroom-accent) 9%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mroom-page__empty[aria-busy='true'] .mroom-page__empty-glyph {
+    animation: none;
+  }
+}
+
+.mroom-page__empty p {
+  margin: 0;
+  max-width: 34rem;
+}
+
+/* ------------------------------------------------------------ guest preview */
+
+/* The public-plate walk a viewer with no open door gets instead of the empty
+   state. The painting is the argument, so it takes the height the workspace
+   plate would have and everything else is a caption around it. */
+.mroom-preview {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  align-content: start;
+  justify-items: center;
+  gap: 0.55rem;
+  min-height: 0;
+  height: 100%;
+  padding: 0 0 1.25rem;
+  text-align: center;
+  color: var(--mroom-ink-2);
+}
+
+.mroom-preview .mroom-page__house-strip {
+  width: 100%;
+}
+
+.mroom-preview__frame {
+  display: grid;
+  justify-items: center;
+  gap: 0.55rem;
+  width: min(100%, 46rem);
+  min-width: 0;
+  margin: 0;
+  padding: 0 1.25rem;
+}
+
+.mroom-preview__frame .mroom-page__caption {
+  justify-items: center;
+  text-align: center;
+}
+
+.mroom-preview__eyebrow {
+  margin: 0;
+  color: var(--mroom-accent-ink);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.mroom-preview__title {
+  margin: 0;
+  color: var(--mroom-ink);
+  font-size: clamp(1.05rem, 2.2vw, 1.35rem);
+}
+
+.mroom-preview__address {
+  margin: 0;
+  color: var(--mroom-ink-3);
+  font-size: 0.78rem;
+}
+
+.mroom-preview__plate {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: min(48dvh, 22rem);
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--mroom-edge-strong) 70%, var(--mroom-ink));
+  border-radius: var(--mroom-radius);
+  background: var(--mroom-plate-ground);
+  box-shadow:
+    0 0 0 6px color-mix(in srgb, var(--mroom-surface) 88%, transparent),
+    0 22px 48px rgb(0 0 0 / 0.28);
+}
+
+.mroom-preview__plate img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: min(52vh, 34rem);
+  object-fit: contain;
+}
+
+.mroom-preview__missing {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 3rem 1rem;
+  color: var(--mroom-ink-3);
+  font-size: 0.85rem;
+}
+
+.mroom-preview__count {
+  min-width: 4rem;
+  padding-inline: 0.35rem;
+  color: var(--mroom-ink-2);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.mroom-preview__note {
+  max-width: 40rem;
+  margin: 0;
+  padding: 0 1.25rem;
+  font-size: 0.82rem;
+}
+
+.mroom-preview__cta {
+  margin-top: 0.2rem;
+}
+
+/* ---------------------------------------------------------------- workspace */
+
+.mroom-page__workspace {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
+}
+
+.mroom-page__chrome {
+  display: grid;
+  min-width: 0;
+}
+
+/* In the app header's page bar the header supplies the glass and the edge. */
+.mroom-chrome {
+  color: var(--mroom-ink);
+}
+
+.mroom-page__house-strip[data-placement='header'] {
+  flex: 1 1 auto;
+  gap: 0.375rem 0.5rem;
+  padding-inline: 0;
+  border-bottom: 0;
+  background: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+}
+
+/* A comparison's view switch rides in the HUD, before search and the House. */
+.mroom-page__house-strip .mroom-page__views {
+  flex: none;
+  padding: 0.125rem;
+  box-shadow: none;
+}
+
+/*
+ * The HUD: one glass row over the room — wordmark, pager and door identity on
+ * the left, what the walk is limited to in the middle, search and the House on
+ * the right. Narrow bars shed labels (see the `mroom-bar` queries); on a
+ * phone the action group can wrap when the touch targets no longer fit.
+ */
+.mroom-page__home-walk {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.mroom-page__wordmark {
+  flex: 0 0 auto;
+  margin: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill, 999px);
+  background: transparent;
+  padding: 0.22rem 0.55rem 0.22rem 0.45rem;
+  font: inherit;
+  font-size: var(--mroom-fs-micro, 0.625rem);
+  font-weight: 750;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mroom-ink-2);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+/* The house mark: a lit diamond, the one neon glyph the HUD keeps. */
+/* The house's door, drawn: the same glyph the room dialog wears. */
+.mroom-page__wordmark-glyph {
+  width: 1.05rem;
+  height: 1.05rem;
+  flex: none;
+  color: var(--mroom-accent);
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--mroom-accent) 35%, transparent));
+  transition: translate 220ms var(--mroom-ease);
+}
+
+.mroom-page__wordmark:hover {
+  color: var(--mroom-ink);
+  background: var(--mroom-accent-soft);
+  border-color: var(--mroom-hud-line);
+}
+
+.mroom-page__wordmark:hover .mroom-page__wordmark-glyph {
+  translate: 0 -1px;
+}
+
+.mroom-page__wordmark:focus-visible {
+  outline: 2px solid var(--mroom-accent);
+  outline-offset: 3px;
+  border-radius: var(--radius-pill, 999px);
+}
+
+.mroom-page__house-strip {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem 0.75rem;
+  min-width: 0;
+  min-height: var(--mroom-hud-h, var(--studio-header-h, 2.75rem));
+  overflow: hidden;
+  padding: 0.3rem clamp(0.75rem, 1.6vw, 1.25rem);
+  border-bottom: 1px solid var(--border-default, var(--mroom-hud-line, var(--mroom-edge)));
+  background: var(--studio, var(--mroom-holo, var(--mroom-surface)));
+  backdrop-filter: blur(var(--mroom-holo-blur, 12px)) saturate(1.15);
+  -webkit-backdrop-filter: blur(var(--mroom-holo-blur, 12px)) saturate(1.15);
+  box-shadow: var(--elevation-1, 0 0 transparent);
+  container-type: inline-size;
+  container-name: mroom-bar;
+  z-index: 10;
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .mroom-page__house-strip {
+    background-color: var(--surface-elevated, var(--mroom-surface));
+  }
+}
+
+.mroom-page__controls {
+  display: flex;
+  flex: 0 1 auto;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.35rem;
+  min-width: 0;
+  /* Only a bar too short for the wordmark, the pager and the chips together
+     squeezes this; the chips clip here rather than spill over the pager. */
+  overflow: clip;
+  overflow-clip-margin: 0.3rem;
+}
+
+/* Search and the House: the two ways out of this room, fenced off from the
+   walk chips by a rule so they never read as modes. */
+.mroom-page__hud-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.35rem;
+  padding-inline-start: 0.65rem;
+  border-inline-start: 1px solid var(--mroom-hud-line, var(--mroom-edge));
+}
+
+/*
+ * Tonight's plan. The ring is done / total; the count beside it is the same
+ * number in words for anyone who cannot read a ring. A plan from yesterday
+ * still steers the arrows, so an old one turns amber AND dashed — the hue is
+ * never the only thing that says it.
+ */
+.mroom-page__plan {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.18rem 0.22rem 0.18rem 0.42rem;
+  border: 1px solid var(--mroom-hud-line, var(--mroom-edge));
+  border-radius: var(--radius-pill, 999px);
+  background: color-mix(in srgb, var(--mroom-accent) 9%, transparent);
+  color: var(--mroom-ink);
+  font-size: var(--mroom-fs-meta, 0.75rem);
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+/* Registered so the ring can ease to its new share when a room is done. */
+@property --mroom-plan-done {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+
+.mroom-page__plan-ring {
+  --mroom-plan-fill: var(--mroom-accent);
+  flex: none;
+  width: 0.95rem;
+  height: 0.95rem;
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--mroom-plan-fill) var(--mroom-plan-done, 0%),
+    color-mix(in srgb, var(--mroom-ink) 16%, transparent) 0
+  );
+  -webkit-mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - 0.2rem),
+    black calc(100% - 0.18rem)
+  );
+  mask: radial-gradient(farthest-side, transparent calc(100% - 0.2rem), black calc(100% - 0.18rem));
+}
+
+.mroom-page__plan-count {
+  font-family: var(--mroom-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+
+.mroom-page__plan button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--mroom-ink-2);
+  cursor: pointer;
+}
+
+.mroom-page__plan button:hover {
+  background: color-mix(in srgb, var(--mroom-ink) 10%, transparent);
+  color: var(--mroom-ink);
+}
+
+.mroom-page__plan button:focus-visible {
+  outline: 2px solid var(--mroom-accent);
+  outline-offset: 1px;
+}
+
+.mroom-page__plan svg {
+  width: 0.8rem;
+  height: 0.8rem;
+}
+
+.mroom-page__plan[data-paused='true'] {
+  border-color: var(--mroom-edge);
+  background: var(--mroom-surface-2);
+  color: var(--mroom-ink-2);
+}
+
+.mroom-page__plan[data-stale='true'] {
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--mroom-warn) 70%, transparent);
+  background: color-mix(in srgb, var(--mroom-warn) 12%, transparent);
+  color: var(--mroom-warn-ink);
+}
+
+.mroom-page__plan[data-stale='true'] .mroom-page__plan-ring {
+  --mroom-plan-fill: var(--mroom-warn);
+}
+
+.mroom-page__limit-cta {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid color-mix(in srgb, var(--mroom-accent) 55%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--mroom-accent) 20%, transparent);
+  color: var(--mroom-ink);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 140ms ease,
+    transform 140ms ease;
+}
+
+.mroom-page__limit-cta:hover {
+  background: color-mix(in srgb, var(--mroom-accent) 32%, transparent);
+  transform: translateY(-1px);
+}
+
+.mroom-page__limit-cta svg {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+/*
+ * Museum plaque under the painting (guest / compare) or the turn-only page
+ * plaque. Type comes off the app's scale; the breadcrumb is the one line set
+ * at the micro size, and it is uppercase and tracked so it stays legible.
+ */
+.mroom-page__caption {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 0;
+  padding: 0.15rem 0.15rem 0.05rem;
+}
+
+/*
+ * Door identity in the house strip: the title takes the leftover width and
+ * ellipsizes in it. `width: 0` keeps it out of the bar's sums, so the walk
+ * chips are never squeezed to make room for a long title, and the home-walk
+ * group cannot shrink past its wordmark and pager.
+ */
+.mroom-page__caption--chrome {
+  display: flex;
+  flex: 1 1 auto;
+  width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.05rem;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0;
+  white-space: nowrap;
+}
+
+.mroom-page__caption--chrome .mroom-page__breadcrumb {
+  flex: 0 1 auto;
+  max-width: 100%;
+}
+
+.mroom-page__caption--chrome .mroom-page__name {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.mroom-page__caption--chrome .mroom-page__name h1,
+.mroom-page__caption--chrome .mroom-page__name h3 {
+  font-size: 1.02rem;
+  font-weight: 650;
+}
+
+.mroom-page__caption--plaque {
+  display: block;
+  padding: 0.15rem 0.2rem 0.05rem;
+}
+
+/* Animation + dojo sit beside the title and turn and fill those two rows. */
+.mroom-page__caption:has(> .mroom-launches:not(:empty)) {
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 0.45rem;
+  align-items: start;
+}
+
+.mroom-page__caption:has(> .mroom-launches:not(:empty)) > .mroom-page__breadcrumb {
+  grid-column: 1 / -1;
+}
+
+.mroom-page__caption:has(> .mroom-launches:not(:empty)) > .mroom-page__name,
+.mroom-page__caption:has(> .mroom-launches:not(:empty)) > .mroom-page__turn,
+.mroom-page__caption:has(> .mroom-launches:not(:empty)) > .mroom-preview__address {
+  grid-column: 1;
+}
+
+.mroom-page__breadcrumb {
+  margin: 0;
+  max-width: 100%;
+  overflow: hidden;
+  font-size: var(--fs-2xs, 0.625rem);
+  letter-spacing: 0.1em;
+  line-height: 1.25;
+  text-transform: uppercase;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--mroom-ink-3);
+}
+
+.mroom-page__name {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.mroom-page__name h1,
+.mroom-page__name h3 {
+  flex: 0 1 auto;
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  font-size: clamp(1.05rem, 1.8vw, 1.35rem);
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.mroom-page__problem {
+  display: block;
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mroom-page__problem:hover {
+  color: var(--mroom-accent-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
+}
+
+.mroom-launches {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.12rem;
+}
+
+.mroom-launches:empty {
+  display: none;
+}
+
+.mroom-page__caption > .mroom-launches {
+  grid-column: 2;
+  grid-row: 2 / span 2;
+  align-self: stretch;
+  align-items: stretch;
+  gap: 0.28rem;
+}
+
+.mroom-page__caption > .mroom-launches .problem-dojo-launchers {
+  align-self: stretch;
+  align-items: stretch;
+  gap: 0.28rem;
+}
+
+.mroom-launches .two-sum-steps__anim-btn,
+.mroom-launches__anim {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: none;
+  border-radius: 0.4rem;
+  background: color-mix(in srgb, var(--mroom-accent) 16%, var(--mroom-surface));
+  box-shadow: none;
+  color: var(--mroom-accent-ink);
+  cursor: pointer;
+}
+
+.mroom-page__caption > .mroom-launches .two-sum-steps__anim-btn,
+.mroom-page__caption > .mroom-launches .mroom-launches__anim,
+.mroom-page__caption > .mroom-launches .open-dojo-button--icon {
+  width: auto;
+  height: auto;
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  aspect-ratio: 1;
+  align-self: stretch;
+  border-radius: 0.55rem;
+}
+
+.mroom-launches .two-sum-steps__anim-btn:hover,
+.mroom-launches__anim:hover {
+  background: color-mix(in srgb, var(--mroom-accent) 26%, var(--mroom-surface));
+}
+
+.mroom-launches .two-sum-steps__anim-btn:focus-visible,
+.mroom-launches__anim:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--mroom-accent) 55%, transparent);
+  outline-offset: 2px;
+}
+
+.mroom-launches .two-sum-steps__anim-btn svg,
+.mroom-launches__anim svg {
+  width: 0.82rem;
+  height: 0.82rem;
+}
+
+.mroom-page__caption > .mroom-launches .two-sum-steps__anim-btn svg,
+.mroom-page__caption > .mroom-launches .mroom-launches__anim svg,
+.mroom-page__caption > .mroom-launches .open-dojo-button--icon svg {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+.mroom-page__caption--chrome > .mroom-launches {
+  grid-column: auto;
+  grid-row: auto;
+  align-self: center;
+  align-items: center;
+}
+
+.mroom-page__caption--chrome > .mroom-launches .two-sum-steps__anim-btn,
+.mroom-page__caption--chrome > .mroom-launches .mroom-launches__anim,
+.mroom-page__caption--chrome > .mroom-launches .open-dojo-button--icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  min-width: 1.5rem;
+  min-height: 1.5rem;
+  aspect-ratio: auto;
+  align-self: center;
+}
+
+.mroom-page__caption--chrome > .mroom-launches .two-sum-steps__anim-btn svg,
+.mroom-page__caption--chrome > .mroom-launches .mroom-launches__anim svg,
+.mroom-page__caption--chrome > .mroom-launches .open-dojo-button--icon svg {
+  width: 0.82rem;
+  height: 0.82rem;
+}
+
+.mroom-launches .open-dojo-button--icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+/*
+ * The five-word turn is the room's whole point — the sentence a learner is
+ * meant to leave with — so it sits under the name as the identity subtitle.
+ */
+.mroom-page__turn {
+  margin: 0;
+  max-width: 100%;
+  font-size: var(--fs-sm, 0.8125rem);
+  line-height: 1.4;
+  color: var(--mroom-accent-ink);
+}
+
+.mroom-page__pager {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.08rem;
+  min-width: 5.25rem;
+  max-width: min(100%, 16rem);
+  padding: 0.1rem 0.14rem;
+  border: 1px solid var(--mroom-hud-line, var(--mroom-edge));
+  border-radius: var(--radius-pill, 999px);
+  background: color-mix(in srgb, var(--mroom-surface-2) 70%, transparent);
+  box-shadow: inset 0 1px 2px color-mix(in srgb, var(--mroom-ink) 8%, transparent);
+  white-space: nowrap;
+}
+
+.mroom-page__pager:hover {
+  border-color: color-mix(in srgb, var(--mroom-accent) 50%, var(--mroom-edge));
+}
+
+/* The address is a readout: monospaced, tabular, so stepping 9 → 10 does not
+   nudge the arrows sideways. */
+.mroom-page__pager-pos {
+  position: relative;
+  min-width: 2.2rem;
+  overflow: hidden;
+  padding-inline: 0.32rem;
+  font-family: var(--mroom-mono);
+  font-size: var(--mroom-fs-meta, 0.75rem);
+  font-weight: 650;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--mroom-ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.mroom-page__pager-pos[data-kind='away'] {
+  color: var(--mroom-ink-2);
+  font-style: italic;
+}
+
+/* Words inside a readout are its labels: small tracked caps between the
+   figures, so "DOOR 7 OF 24" reads like an instrument, not a sentence. */
+.mroom-page__pager-noun,
+.mroom-page__pager-sep,
+.mroom-page__plan-word {
+  color: var(--mroom-ink-2);
+  font-family: var(--sans, inherit);
+  font-size: var(--mroom-fs-micro, 0.625rem);
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/*
+ * Clip, do not `display: none`: the live region and the tests still read the
+ * full sentence ("Door 1 of 24", "Off tonight's walk · 12 planned"). Sighted
+ * layout sees the compact form until the bar is wide enough to spare it.
+ */
+.mroom-page__pager-noun,
+.mroom-page__pager-wide {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.mroom-page__pager button,
+.mroom-page__views button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.28rem 0.6rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--mroom-ink-2);
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    color 140ms ease,
+    border-color 140ms ease;
+}
+
+.mroom-page__pager button:hover,
+.mroom-page__views button:hover:not(:disabled) {
+  background: var(--mroom-accent-soft);
+  color: var(--mroom-ink);
+}
+
+.mroom-page__views button[aria-pressed='true'] {
+  border-color: color-mix(in srgb, var(--mroom-accent) 45%, transparent);
+  background: var(--mroom-accent-soft);
+  color: var(--mroom-ink);
+}
+
+.mroom-page__views button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.mroom-page__pager svg,
+.mroom-page__views svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.mroom-page__pager button {
+  flex: none;
+  padding: 0.18rem;
+}
+
+.mroom-page__pager svg {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+/*
+ * The address follows the BAR, not the viewport: a split pane, a second-room
+ * compare, or the control cluster wrapping all shrink the same container.
+ * 80rem is a wide bar, so "Door" / the long away phrase only return when
+ * the identity stack is no longer competing with them for width.
+ */
+@container mroom-bar (min-width: 80rem) {
+  .mroom-page__pager-noun,
+  .mroom-page__pager-wide {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+  }
+
+  .mroom-page__pager-tight {
+    display: none;
+  }
+
+  .mroom-page__pager-pos {
+    padding-inline: 0.28rem;
+  }
+}
+
+@container mroom-bar (max-width: 56rem) {
+  .mroom-page__caption--chrome .mroom-page__breadcrumb {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}
+
+@container mroom-bar (max-width: 36rem) {
+  .mroom-page__pager-sep {
+    font-size: 0;
+  }
+
+  .mroom-page__pager-sep::after {
+    content: '/';
+    font-size: 0.62rem;
+  }
+
+  .mroom-page__pager {
+    gap: 0;
+    padding: 0.04rem;
+  }
+
+  .mroom-page__pager-pos {
+    padding-inline: 0.12rem;
+    font-size: var(--mroom-fs-micro, 0.625rem);
+  }
+
+  .mroom-page__pager button {
+    padding: 0.14rem;
+  }
+
+  .mroom-page__pager svg {
+    width: 0.78rem;
+    height: 0.78rem;
+  }
+
+  /* A phone-width bar keeps where you are and the ways out. The walk chips
+     step aside: the House's Plan tab and the palette's `>` actions carry the
+     same controls. */
+  .mroom-page__controls {
+    display: none;
+  }
+}
+
+.mroom-page__views {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.2rem;
+  border: 1px solid var(--mroom-edge);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--mroom-surface-2) 88%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/*
+ * Search, the House, and the House's Blitz button: glass keys on the HUD.
+ *
+ * One recipe for all three so the ways out of a room read as one family.
+ * `flex: none` and `nowrap` on all of them — the bar is one row and a key
+ * that wraps its own label is how a one-row bar becomes three.
+ */
+.mroom-page__house,
+.mroom-page__jump,
+.mroom-page__sweep {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: var(--studio-control-h, 2rem);
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--mroom-hud-line, var(--mroom-glass-border));
+  border-radius: var(--studio-control, 0.375rem);
+  background: color-mix(in srgb, var(--mroom-surface-2) 72%, transparent);
+  color: var(--mroom-ink-2);
+  font: inherit;
+  font-size: var(--mroom-fs-meta, 0.75rem);
+  font-weight: 650;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: var(--mroom-holo-rim, none);
+}
+
+.mroom-page__house:hover:not(:disabled),
+.mroom-page__jump:hover:not(:disabled),
+.mroom-page__sweep:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--mroom-accent) 14%, var(--mroom-surface-2));
+  border-color: color-mix(in srgb, var(--mroom-accent) 55%, transparent);
+  color: var(--mroom-ink);
+}
+
+.mroom-page__house:focus-visible,
+.mroom-page__jump:focus-visible,
+.mroom-page__sweep:focus-visible {
+  outline: 2px solid var(--mroom-accent);
+  outline-offset: 2px;
+}
+
+.mroom-page__house:disabled,
+.mroom-page__jump:disabled,
+.mroom-page__sweep:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.mroom-page__house svg,
+.mroom-page__jump svg,
+.mroom-page__sweep svg {
+  flex: none;
+  width: var(--studio-nav-icon, 1rem);
+  height: var(--studio-nav-icon, 1rem);
+}
+
+.mroom-page__jump kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.1rem;
+  height: 1.1rem;
+  padding: 0 0.25rem;
+  border: 1px solid var(--mroom-hud-line, var(--mroom-edge));
+  border-radius: 0.3rem;
+  background: color-mix(in srgb, var(--mroom-ink) 6%, transparent);
+  box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--mroom-ink) 14%, transparent);
+  color: var(--mroom-ink-2);
+  font-family: var(--mroom-mono);
+  font-size: var(--mroom-fs-micro, 0.625rem);
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Open: the HUD's one "this is on" mark — an accent bar under the key, the
+   same under-glow the console's active face and dock mode wear. */
+.mroom-page__house[aria-expanded='true'] {
+  border-color: color-mix(in srgb, var(--mroom-accent) 60%, transparent);
+  background: color-mix(in srgb, var(--mroom-accent) 18%, var(--mroom-surface-2));
+  color: var(--mroom-ink);
+  box-shadow:
+    inset 0 -2px 0 var(--mroom-accent),
+    var(--mroom-holo-rim, 0 0 transparent);
+}
+
+/*
+ * A narrower bar sheds words before it sheds anything else: the wordmark keeps
+ * its mark, the plan chip its ring and count, the keys their icons. These sit
+ * after the rules they trim so they win on order, not on specificity.
+ */
+@container mroom-bar (max-width: 56rem) {
+  .mroom-page__wordmark {
+    padding: 0.4rem;
+  }
+
+  .mroom-page__wordmark-text,
+  .mroom-page__plan-word {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+
+  .mroom-page__views button span,
+  .mroom-page__house span,
+  .mroom-page__jump span,
+  .mroom-page__jump kbd,
+  .mroom-page__sweep span {
+    display: none;
+  }
+
+  .mroom-page__house,
+  .mroom-page__jump,
+  .mroom-page__sweep {
+    padding: 0.34rem;
+  }
+
+  .mroom-page__hud-actions {
+    padding-inline-start: 0.45rem;
+  }
+}
+
+@container mroom-bar (max-width: 36rem) {
+  .mroom-page__hud-actions {
+    padding-inline-start: 0;
+    border-inline-start: 0;
+  }
+}
+
+/* Too narrow for a readable title: it leaves the bar (the plaque under the
+   painting prints it instead) but stays the page's heading for a reader. */
+@container mroom-bar (max-width: 30rem) {
+  .mroom-page__caption--chrome {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+}

@@ -1,0 +1,358 @@
+/* =============================================================== code pane */
+
+.mroom-code-pane {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--mroom-glass-border);
+  border-radius: var(--mroom-radius);
+  background: var(--mroom-panel-bg, var(--mroom-glass-panel));
+  backdrop-filter: blur(20px) saturate(1.2);
+  -webkit-backdrop-filter: blur(20px) saturate(1.2);
+  box-shadow:
+    var(--mroom-glass-highlight),
+    var(--mroom-panel-shadow, 0 10px 36px rgba(0, 0, 0, 0.45)),
+    0 0 30px -12px var(--mroom-glow-accent);
+}
+
+.mroom-code-pane__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.55rem 0.8rem;
+  border-bottom: 1px solid var(--mroom-glass-border);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--mroom-surface-2) 55%, transparent) 0%,
+    transparent 100%
+  );
+  box-shadow: var(--mroom-glass-highlight);
+}
+
+.mroom-code-pane__title {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 620;
+  color: var(--mroom-ink);
+}
+
+.mroom-code-pane__title svg {
+  flex: none;
+  width: 0.95rem;
+  height: 0.95rem;
+  color: var(--mroom-accent-ink);
+}
+
+.mroom-code-pane__pointing {
+  overflow: hidden;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 0.72rem;
+  color: var(--mroom-accent-ink);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mroom-code-pane__body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.mroom-code-pane__cue-hint {
+  margin: 0;
+  padding: 0.36rem 0.8rem;
+  border-bottom: 1px solid var(--mroom-glass-border);
+  background: color-mix(in srgb, #c99448 11%, var(--mroom-surface));
+  color: var(--mroom-ink-2);
+  font-size: 0.69rem;
+  line-height: 1.35;
+}
+
+/* Local author-preview rooms list the room's own code steps above the
+   solution. Capped and scrolled on their own so the source keeps its share
+   of the pane; folding them gives the whole pane back to the source. */
+.mroom-code-pane__steps {
+  flex: none;
+  max-block-size: 45%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  border-bottom: 1px solid var(--mroom-glass-border);
+}
+
+/* No source below: the steps are the pane. */
+.mroom-code-pane__steps[data-fill='true'][open] {
+  flex: 1;
+  max-block-size: none;
+  border-bottom: 0;
+}
+
+.mroom-code-pane__steps:not([open]) {
+  overflow: hidden;
+}
+
+.mroom-code-pane__steps > summary {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.8rem;
+  list-style: none;
+  cursor: pointer;
+  background: var(--mroom-surface);
+  color: var(--mroom-ink-2);
+  font-size: var(--mroom-fs-micro, 0.625rem);
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.mroom-code-pane__steps > summary::-webkit-details-marker {
+  display: none;
+}
+
+.mroom-code-pane__steps > summary:hover {
+  color: var(--mroom-ink);
+}
+
+.mroom-code-pane__steps > summary:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--mroom-accent) 70%, transparent);
+  outline-offset: -2px;
+}
+
+.mroom-code-pane__steps > summary svg {
+  flex: none;
+  width: 0.85rem;
+  height: 0.85rem;
+  transform: rotate(180deg);
+  transition: transform 140ms ease;
+}
+
+.mroom-code-pane__steps[open] > summary svg {
+  transform: none;
+}
+
+.mroom-code-pane__steps > summary em {
+  min-inline-size: 1.1rem;
+  padding: 0 0.3rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--mroom-accent) 14%, transparent);
+  color: var(--mroom-accent-ink);
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  text-align: center;
+}
+
+.mroom-code-pane__steps > ol {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.1rem 0.8rem 0.75rem;
+  list-style: none;
+}
+
+.mroom-code-pane__step {
+  display: grid;
+  gap: 0.3rem;
+  min-width: 0;
+  padding: 0.5rem 0.6rem 0.55rem 0.7rem;
+  border: 1px solid var(--mroom-glass-border);
+  border-inline-start: 3px solid var(--mroom-wire, var(--mroom-accent));
+  border-radius: 0.5rem;
+  background: color-mix(in srgb, var(--mroom-wire, var(--mroom-accent)) 6%, transparent);
+}
+
+.mroom-code-pane__step > strong {
+  color: var(--mroom-ink);
+  font-size: 0.78rem;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.mroom-code-pane__step > p {
+  margin: 0;
+  color: var(--mroom-ink-2);
+  font-size: 0.74rem;
+  line-height: 1.45;
+}
+
+.mroom-code-pane__step .highlighted-code.piece-code,
+.mroom-code-pane__step .highlighted-code {
+  --node-fs: 0.72rem;
+  min-width: 0;
+  margin: 0.15rem 0 0;
+  padding: 0.4rem 0;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  border: 1px solid var(--mroom-glass-border);
+  border-radius: 0.4rem;
+  background: color-mix(in srgb, var(--mroom-surface-2) 70%, transparent);
+  box-shadow: none;
+  font-size: 0.72rem;
+}
+
+.mroom-code-pane__step .piece-code-line {
+  padding-inline: 0.6rem;
+}
+
+.mroom-code-pane__langs-dock {
+  position: absolute;
+  right: 0.55rem;
+  bottom: 0.55rem;
+  z-index: 2;
+  pointer-events: none;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--mroom-surface) 82%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--mroom-glass-border);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  padding: 0.15rem;
+}
+
+.mroom-code-pane__langs-dock > * {
+  pointer-events: auto;
+}
+
+.mroom-code-pane__source {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding-bottom: 2.6rem;
+}
+
+.mroom-code-pane__source:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--mroom-accent) 70%, transparent);
+  outline-offset: -2px;
+}
+
+/* `.highlighted-code.piece-code` in the deferred theme.css sets the size
+   from `--node-fs`; setting the variable wins regardless of load order. */
+.mroom-code-pane__source {
+  --node-fs: 0.76rem;
+}
+
+.mroom-code-pane__source .highlighted-code.piece-code,
+.mroom-code-pane__source .highlighted-code {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  font-size: 0.76rem;
+}
+
+/* Size to the solution (same as HighlightedCode). A flex-1 / min-height: 0
+   chain here collapses: the pane's 1fr row has no definite height until the
+   source has intrinsic content. The source stays the only scroller. */
+.mroom-code-pane__source .tal-root--embed {
+  width: 100%;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.mroom-code-pane__source .tal-root--embed .tal-surface {
+  max-height: none;
+  padding-bottom: 2.6rem;
+}
+
+.mroom-code-pane__source .piece-code-line,
+.mroom-code-pane__source .tal-line {
+  padding-inline: 0.5rem;
+  transition: background-color 140ms ease;
+}
+
+.mroom-code-pane__source .piece-code-line[data-mroom-hit='true'],
+.mroom-code-pane__source .tal-line[data-mroom-hit='true'] {
+  background: color-mix(in srgb, var(--mroom-accent) 16%, transparent);
+  box-shadow: inset 3px 0 0 var(--mroom-accent);
+}
+
+.mroom-code-pane__source .piece-code-line[data-mroom-flash='true'],
+.mroom-code-pane__source .tal-line[data-mroom-flash='true'] {
+  background: color-mix(in srgb, var(--mroom-pin) 30%, transparent);
+}
+
+.mroom-code-pane__cover {
+  display: grid;
+  flex: 1;
+  align-content: center;
+  justify-items: center;
+  gap: 0.35rem;
+  min-height: 8rem;
+  padding: 1.25rem;
+  text-align: center;
+  color: var(--mroom-ink-2);
+}
+
+.mroom-code-pane__cover svg {
+  width: 1.4rem;
+  height: 1.4rem;
+  color: var(--mroom-accent-ink);
+}
+
+.mroom-code-pane__cover strong {
+  font-size: 0.84rem;
+  color: var(--mroom-ink);
+}
+
+.mroom-code-pane__cover span {
+  max-width: 24rem;
+  font-size: 0.74rem;
+  line-height: 1.45;
+}
+
+.mroom-code-pane__status {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 1rem 0.9rem;
+  font-size: 0.8rem;
+  color: var(--mroom-ink-2);
+}
+
+.mroom-code-pane__retry {
+  flex: none;
+  border: 1px solid var(--mroom-edge);
+  border-radius: 0.5rem;
+  padding: 0.2rem 0.55rem;
+  color: var(--mroom-ink-2);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mroom-code-pane__retry:hover {
+  color: var(--mroom-ink);
+}
+
+.mroom-code-pane__status svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  animation: mroom-spin 900ms linear infinite;
+}
+
+@keyframes mroom-spin {
+  to {
+    rotate: 360deg;
+  }
+}

@@ -5,9 +5,17 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterEach, describe, expect, it } from 'vitest';
 
+function readCss(filePath: string): string {
+  const dir = dirname(filePath);
+  return readFileSync(filePath, 'utf8').replace(
+    /^@import\s+['"](\.\/[^'"]+)['"];[ \t]*$/gm,
+    (_, rel: string) => readCss(join(dir, rel)).trimEnd(),
+  );
+}
+
 const here = dirname(fileURLToPath(import.meta.url));
 const css = ['memory-rooms-page.css', 'console/memory-rooms-console.css']
-  .map((file) => readFileSync(join(here, file), 'utf8'))
+  .map((file) => readCss(join(here, file)))
   .join('\n');
 
 /**

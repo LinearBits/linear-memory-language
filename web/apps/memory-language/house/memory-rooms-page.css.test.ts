@@ -3,7 +3,14 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
-const css = readFileSync(new URL('./memory-rooms-page.css', import.meta.url), 'utf8');
+function readCss(url: URL): string {
+  return readFileSync(url, 'utf8').replace(
+    /^@import\s+['"](\.\/[^'"]+)['"];[ \t]*$/gm,
+    (_, rel: string) => readCss(new URL(rel, url)).trimEnd(),
+  );
+}
+
+const css = readCss(new URL('./memory-rooms-page.css', import.meta.url));
 
 /** The body of the top-level rule whose selector list is exactly `selector`. */
 function rule(selector: string): string {

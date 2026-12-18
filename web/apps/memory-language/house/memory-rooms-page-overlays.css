@@ -1,0 +1,788 @@
+/* ----------------------------------------------------------- house minimap */
+
+/*
+ * The house, wing by wing — a House drawer panel that is ALSO its own scroller.
+ *
+ * `scrollIntoView({ block: 'nearest' })` on the current door walks up to the
+ * NEAREST scroll container. If the scroller lived on an ancestor instead,
+ * stepping to the next door would scroll the whole drawer — tabs and footer
+ * included. The box that holds the doors is the box that scrolls.
+ */
+.mroom-map {
+  display: grid;
+  align-content: start;
+  gap: 0.45rem;
+  min-height: 0;
+  /*
+   * A real number, not `100%`. The rail panel now scrolls, but a percentage
+   * max-height still needs a definite containing block. `dvh` resolves
+   * everywhere and keeps the map under the rail's share of the window.
+   */
+  max-height: min(52dvh, 30rem);
+  padding: 0.55rem 0.7rem 0.7rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.mroom-map__summary {
+  margin: 0;
+  font-size: 0.72rem;
+  color: var(--mroom-ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.mroom-map__wing {
+  display: grid;
+  align-content: start;
+  gap: 0.2rem;
+}
+
+.mroom-map__floor {
+  display: grid;
+  align-content: start;
+  gap: 0.15rem;
+}
+
+.mroom-map__wing-head,
+.mroom-map__floor-head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.2rem 0.45rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--mroom-ink-2);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    color 140ms ease,
+    border-color 140ms ease;
+}
+
+/* The title takes the slack, which is what pushes the door count to the end. */
+.mroom-map__wing-head > span,
+.mroom-map__floor-head > span {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mroom-map__wing-head > small,
+.mroom-map__floor-head > small {
+  flex: none;
+  color: var(--mroom-ink-3);
+  font-size: 0.65rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* A wing head reads as the heading of its group — same uppercase tracking the
+   breadcrumb uses for the house address. */
+.mroom-map__wing-head {
+  color: var(--mroom-ink);
+  font-size: 0.7rem;
+  font-weight: 620;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* A floor is a step down: quieter, and indented under its wing. */
+.mroom-map__floor-head {
+  margin-left: 0.5rem;
+  font-size: 0.75rem;
+}
+
+.mroom-map__wing-head:hover,
+.mroom-map__floor-head:hover {
+  background: var(--mroom-accent-soft);
+  color: var(--mroom-ink);
+}
+
+.mroom-map__wing-head[aria-pressed='true'],
+.mroom-map__floor-head[aria-pressed='true'] {
+  border-color: color-mix(in srgb, var(--mroom-accent) 45%, transparent);
+  background: var(--mroom-accent-soft);
+  color: var(--mroom-ink);
+}
+
+.mroom-map__wing-head:focus-visible,
+.mroom-map__floor-head:focus-visible {
+  outline: 2px solid var(--mroom-accent-ink);
+  outline-offset: 1px;
+}
+
+.mroom-map__doors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+  padding: 0.05rem 0 0.2rem 0.5rem;
+}
+
+/*
+ * A door is a mark, not a button with a label: 118 of them have to read as a
+ * floor plan inside a 22rem rail. Tabular numerals keep the marks the same
+ * optical width whether the ordinal is 7 or 371.
+ */
+.mroom-map__door {
+  display: grid;
+  place-items: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  padding: 0;
+  border: 1px solid var(--mroom-edge);
+  border-radius: 0.35rem;
+  background: var(--mroom-surface-2);
+  color: var(--mroom-ink-3);
+  font: inherit;
+  font-size: 0.6rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  cursor: pointer;
+  content-visibility: auto;
+  contain-intrinsic-size: 1.35rem 1.35rem;
+  transition:
+    background-color 140ms ease,
+    color 140ms ease,
+    border-color 140ms ease;
+}
+
+.mroom-map__door[data-state='fresh'] {
+  border-color: var(--mroom-edge);
+  background: var(--mroom-surface-2);
+  color: var(--mroom-ink-3);
+}
+
+.mroom-map__door[data-state='walked'] {
+  border-color: color-mix(in srgb, var(--mroom-accent) 30%, transparent);
+  background: var(--mroom-accent-soft);
+  color: var(--mroom-accent-ink);
+}
+
+/* Ahead of the rest by more than a tint: the ring lifts the current mark off
+   the plan so it is findable without reading a single number. */
+.mroom-map__door[data-state='current'] {
+  position: relative;
+  z-index: 1;
+  border-color: var(--mroom-accent);
+  background: var(--mroom-accent-soft);
+  color: var(--mroom-ink);
+  font-weight: 700;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--mroom-accent) 30%, transparent);
+}
+
+.mroom-map__door:hover:not([aria-disabled='true']) {
+  border-color: color-mix(in srgb, var(--mroom-accent) 55%, transparent);
+  color: var(--mroom-ink);
+}
+
+/* Withheld. It keeps its place in the plan — the floor is the shape it is —
+   but it is not a target. */
+.mroom-map__door[aria-disabled='true'] {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+/* The map is the primary keyboard surface on this page: roving tabindex, one
+   stop, arrows to move. The ring has to be unmissable at 1.35rem. */
+.mroom-map__door:focus-visible {
+  outline: 2px solid var(--mroom-accent-ink);
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------ jump palette */
+
+/*
+ * The palette and the sweep both paint outside the page root — the sweep is
+ * portalled to `document.body` — so they carry the page's token block rather
+ * than inheriting it. Same recipes, same fallbacks: see the header of this
+ * file for why `--mroom-accent-ink` exists and why the on-plate pair is fixed.
+ */
+.mroom-jump,
+.mroom-blitz {
+  /* Portaled to document.body — do not inherit the app theme or a light
+     surface can wash out the dark-room palette. */
+  --mroom-ink: #e8eaec;
+  --mroom-ink-2: #b4b4b4;
+  --mroom-ink-3: #898989;
+  --mroom-surface: #242424;
+  --mroom-surface-2: #1f1f1f;
+  --mroom-edge: #2e2e2e;
+  --mroom-edge-strong: #3e3e3e;
+  --mroom-accent: #3ecf8e;
+  --mroom-accent-soft: color-mix(in srgb, #3ecf8e 14%, transparent);
+  --mroom-accent-ink: color-mix(in oklab, #3ecf8e 65%, #e8eaec);
+  --mroom-on-plate: #ffffff;
+  --mroom-plate-ground: #171717;
+  --mroom-radius: 0.5rem;
+  --mroom-mono: var(--font-mono, var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace));
+}
+
+/*
+ * Above the page, below the plate's own fullscreen layer. `.mroom-immersive`
+ * sits at 95 and the cheat sheet at 96 in the study sheet; a palette that
+ * covered the full-plate view would be a palette you could not see the room
+ * behind.
+ */
+.mroom-jump {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: grid;
+  align-items: start;
+  justify-items: center;
+  padding: 1rem;
+  /* Toward the top, not centred: the list grows downward as the query narrows,
+     and a centred panel would walk the input up the screen as it does. */
+  padding-block-start: 12vh;
+  background: color-mix(in srgb, var(--mroom-plate-ground) 62%, transparent);
+}
+
+.mroom-jump__panel {
+  display: flex;
+  flex-direction: column;
+  width: min(40rem, 100vw - 2rem);
+  max-height: 70vh;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--mroom-edge-strong);
+  border-radius: var(--mroom-radius);
+  background: var(--mroom-surface);
+  color: var(--mroom-ink);
+  box-shadow: 0 24px 64px rgb(0 0 0 / 0.45);
+}
+
+.mroom-jump__input {
+  flex: none;
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 0;
+  border-bottom: 1px solid var(--mroom-edge);
+  border-radius: 0;
+  background: transparent;
+  color: var(--mroom-ink);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.mroom-jump__input::placeholder {
+  color: var(--mroom-ink-3);
+}
+
+/* Autofocused on open, but focus can be moved back to it by pointer or by
+   Escape-and-retype, and a borderless field with no ring is a field with no
+   visible focus at all. */
+.mroom-jump__input:focus-visible {
+  outline: 2px solid var(--mroom-accent-ink);
+  outline-offset: -2px;
+}
+
+.mroom-jump__list {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 0.3rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+/*
+ * A row is a `<div role="option"`, not a button: the panel keeps exactly one
+ * focusable node (the input drives the listbox through
+ * `aria-activedescendant`), so the pointer affordance has to be drawn rather
+ * than inherited from a control.
+ *
+ * Two rows deep on the left, badges on the right. The rows are explicit
+ * because the badge count varies — difficulty, locked, both or neither — and
+ * auto-placement would push a second badge onto a third row.
+ */
+.mroom-jump__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-rows: auto auto;
+  align-items: center;
+  gap: 0 0.5rem;
+  padding: 0.32rem 0.5rem;
+  /* Reserved, not added on selection: a border that appears would shift every
+     row's text by 2px as the highlight moves. */
+  border-left: 2px solid transparent;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: background-color 140ms ease;
+}
+
+.mroom-jump__row-title {
+  grid-area: 1 / 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--mroom-ink);
+  font-size: 0.88rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mroom-jump__row-where {
+  grid-area: 2 / 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--mroom-ink-3);
+  font-size: 0.72rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mroom-jump__row-badge {
+  display: inline-flex;
+  grid-row: 1 / -1;
+  align-items: center;
+  align-self: center;
+  gap: 0.25rem;
+  padding: 0.08rem 0.45rem;
+  border: 1px solid var(--mroom-edge);
+  border-radius: 999px;
+  color: var(--mroom-ink-2);
+  font-size: 0.65rem;
+  white-space: nowrap;
+}
+
+/* Whichever badge is present takes the next free column. */
+.mroom-jump__row-badge:nth-child(3) {
+  grid-column: 2;
+}
+
+.mroom-jump__row-badge:nth-child(4) {
+  grid-column: 3;
+}
+
+.mroom-jump__row-badge svg {
+  width: 0.8rem;
+  height: 0.8rem;
+}
+
+.mroom-jump__row[aria-selected='true'],
+.mroom-jump__scope-row[aria-selected='true'] {
+  border-left-color: var(--mroom-accent);
+  background: var(--mroom-accent-soft);
+}
+
+/* A door you cannot open is still worth showing — it says the house is bigger
+   than this walk — but it must not read as a live target. */
+.mroom-jump__row[data-locked='true'] {
+  opacity: 0.55;
+}
+
+/* Not a door: a whole wing or floor to narrow the walk to. Set apart by a rule
+   above it and by taking the accent as ink. */
+.mroom-jump__scope-row {
+  margin-top: 0.25rem;
+  padding: 0.4rem 0.5rem;
+  border-top: 1px solid color-mix(in srgb, var(--mroom-accent) 40%, transparent);
+  border-left: 2px solid transparent;
+  border-radius: 0.5rem;
+  color: var(--mroom-accent-ink);
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: background-color 140ms ease;
+}
+
+.mroom-jump__hint {
+  flex: none;
+  margin: 0;
+  padding: 0.35rem 1rem;
+  color: var(--mroom-ink-3);
+  font-size: 0.7rem;
+  line-height: 1.55;
+}
+
+.mroom-jump__hint[role='status'] {
+  border-bottom: 1px solid var(--mroom-edge);
+  font-variant-numeric: tabular-nums;
+}
+
+.mroom-jump__hint:last-child {
+  border-top: 1px solid var(--mroom-edge);
+}
+
+.mroom-jump__hint kbd,
+.mroom-jump__hint code,
+.mroom-jump__empty kbd,
+.mroom-jump__action-keys {
+  display: inline-block;
+  padding: 0.03rem 0.3rem;
+  border: 1px solid var(--mroom-edge);
+  border-radius: 0.3rem;
+  background: var(--mroom-surface-2);
+  color: var(--mroom-ink-2);
+  font-family: var(--mroom-mono);
+  font-size: 0.66rem;
+}
+
+.mroom-jump__empty {
+  margin: 0;
+  padding: 1.6rem 1rem;
+  color: var(--mroom-ink-3);
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+/*
+ * Command mode (`>`): actions, grouped by what they act on. Same row grammar
+ * as a door — the reserved accent edge, the soft wash when active — so the
+ * two lists read as one palette in two modes.
+ */
+.mroom-jump__group {
+  display: grid;
+  gap: 0.1rem;
+  padding-block: 0.15rem 0.3rem;
+}
+
+.mroom-jump__group + .mroom-jump__group {
+  margin-top: 0.15rem;
+  padding-top: 0.4rem;
+  border-top: 1px solid var(--mroom-edge);
+}
+
+.mroom-jump__group-label {
+  padding: 0.15rem 0.6rem 0.2rem;
+  color: var(--mroom-ink-3);
+  font-size: var(--fs-2xs, 0.625rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.mroom-jump__action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 2.25rem;
+  padding: 0.35rem 0.5rem;
+  border-left: 2px solid transparent;
+  border-radius: 0.5rem;
+  color: var(--mroom-ink);
+  font-size: var(--fs-sm, 0.8125rem);
+  cursor: pointer;
+}
+
+.mroom-jump__action-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mroom-jump__action-keys {
+  flex: none;
+}
+
+.mroom-jump__action[aria-selected='true'] {
+  border-left-color: var(--mroom-accent);
+  background: var(--mroom-accent-soft);
+}
+
+/* Listed, so the learner learns it exists; inert until the room allows it. */
+.mroom-jump__action[aria-disabled='true'] {
+  color: var(--mroom-ink-3);
+  cursor: not-allowed;
+}
+
+.mroom-jump__action[aria-disabled='true'][aria-selected='true'] {
+  border-left-color: var(--mroom-edge-strong);
+  background: color-mix(in srgb, var(--mroom-ink) 5%, transparent);
+}
+
+@media (forced-colors: active) {
+  .mroom-jump__row[aria-selected='true'],
+  .mroom-jump__scope-row[aria-selected='true'],
+  .mroom-jump__action[aria-selected='true'] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  .mroom-jump__action[aria-disabled='true'] {
+    color: GrayText;
+  }
+}
+
+/* --------------------------------------------------------- confusion pairs */
+
+.mroom-pairs {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  padding: 0.55rem 0.7rem 0.7rem;
+}
+
+.mroom-pairs__prompt {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.mroom-pairs__prompt p {
+  margin: 0;
+  color: var(--mroom-ink-3);
+  font-size: 0.74rem;
+  line-height: 1.45;
+}
+
+.mroom-pairs__prompt p:first-child {
+  color: var(--mroom-ink);
+  font-size: 0.84rem;
+}
+
+.mroom-pairs__prompt strong {
+  color: var(--mroom-accent-ink);
+  font-weight: 620;
+}
+
+/*
+ * Stacked, and staying stacked.
+ *
+ * The honest read: this drill lives in the rail, and the rail is a fixed
+ * `var(--mroom-rail-w)` = 22rem at every viewport width. Two plates side by
+ * side inside 22rem are two thumbnails, and a mnemonic you cannot see is a
+ * mnemonic you cannot choose between — the whole round would come down to
+ * guessing. A `min-width` query would not help either: the rail does not grow
+ * when the window does, so the query would fire on a column that is still
+ * 22rem wide. So there is no two-up breakpoint here on purpose. If this drill
+ * is ever given the stage instead of the rail, add one THERE, scoped to that
+ * host, where the width query and the column width actually agree.
+ */
+.mroom-pairs__panes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.mroom-pairs__pane {
+  display: grid;
+  align-content: start;
+  gap: 0.3rem;
+  margin: 0;
+  min-width: 0;
+}
+
+/* Matted like the stage's own plate: shown whole, never cropped. The stage
+   root brings no ground of its own — every host paints it. */
+.mroom-pairs__pane .memory-room-photo-stage {
+  overflow: hidden;
+  border: 1px solid var(--mroom-edge-strong);
+  border-radius: calc(var(--mroom-radius) - 0.25rem);
+  background: var(--mroom-plate-ground);
+}
+
+.mroom-pairs__pane img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.mroom-pairs__pane .memory-room-photo-stage p {
+  display: grid;
+  justify-items: center;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 2rem 1rem;
+  color: color-mix(in srgb, var(--mroom-on-plate) 76%, transparent);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.mroom-pairs__pane .memory-room-photo-stage p svg {
+  width: 1.3rem;
+  height: 1.3rem;
+  opacity: 0.7;
+}
+
+.mroom-pairs__pane figcaption {
+  display: grid;
+  gap: 0.05rem;
+  min-width: 0;
+  color: var(--mroom-ink-3);
+  font-size: 0.74rem;
+}
+
+.mroom-pairs__pane figcaption strong {
+  overflow: hidden;
+  color: var(--mroom-ink);
+  font-size: 0.8rem;
+  font-weight: 620;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mroom-pairs__pane figcaption span {
+  font-size: 0.7rem;
+}
+
+.mroom-pairs__choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.mroom-pairs__choice label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.26rem 0.7rem;
+  border: 1px solid var(--mroom-edge);
+  border-radius: 999px;
+  background: var(--mroom-surface-2);
+  color: var(--mroom-ink-2);
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    color 140ms ease,
+    border-color 140ms ease;
+}
+
+/*
+ * The native radio stays in the tab order and stays in the radiogroup's
+ * arrow-key ring — it is only invisible. `display: none` or `visibility:
+ * hidden` would drop it out of both, and the group would stop being operable
+ * from the keyboard at the exact moment the learner is deciding.
+ *
+ * Its own outline is suppressed because the ring is drawn on the label below,
+ * which is the box the learner can actually see.
+ */
+.mroom-pairs__choice input {
+  appearance: none;
+  width: 0;
+  height: 0;
+  margin: 0;
+  border: 0;
+  outline: none;
+  opacity: 0;
+}
+
+/* Chosen is a SHAPE change first — hollow ring to filled disc — and heavier
+   type second. The tint is the third signal, not the only one. */
+.mroom-pairs__choice label::before {
+  content: '';
+  flex: none;
+  width: 0.6rem;
+  height: 0.6rem;
+  border: 1px solid var(--mroom-edge-strong);
+  border-radius: 999px;
+}
+
+.mroom-pairs__choice label:has(:checked) {
+  border-color: var(--mroom-accent);
+  background: var(--mroom-accent-soft);
+  color: var(--mroom-ink);
+  font-weight: 650;
+}
+
+.mroom-pairs__choice label:has(:checked)::before {
+  border-color: var(--mroom-accent);
+  background: var(--mroom-accent);
+  box-shadow: inset 0 0 0 2px var(--mroom-surface-2);
+}
+
+.mroom-pairs__choice label:hover {
+  border-color: color-mix(in srgb, var(--mroom-accent) 45%, transparent);
+  color: var(--mroom-ink);
+}
+
+.mroom-pairs__choice label:has(:focus-visible) {
+  outline: 2px solid var(--mroom-accent-ink);
+  outline-offset: 2px;
+}
+
+/*
+ * Always rendered, always occupying its box.
+ *
+ * `display: none` would collapse the row and shove the actions up under the
+ * pointer the instant an answer lands — and it would also tear the live region
+ * out of the accessibility tree, which is how a `role="status"` stops
+ * announcing anything at all.
+ */
+.mroom-pairs__verdict {
+  margin: 0;
+  min-height: 1.25rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.mroom-pairs__verdict[data-verdict='idle'] {
+  visibility: hidden;
+}
+
+.mroom-pairs__verdict[data-verdict='right'] {
+  color: var(--mroom-accent-ink);
+}
+
+/* The page block defines no warn ink of its own; this is the same recipe the
+   `legacy` alignment badge above uses — warn mixed toward the theme's text so
+   it clears the contrast floor on a light ground. */
+.mroom-pairs__verdict[data-verdict='wrong'] {
+  color: color-mix(in oklab, var(--warn, #fec84b) 50%, var(--text, #e8eaec));
+}
+
+.mroom-pairs__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.mroom-pairs__actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.26rem 0.65rem;
+  border: 1px solid var(--mroom-edge);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--mroom-ink-2);
+  font: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    color 140ms ease,
+    border-color 140ms ease;
+}
+
+.mroom-pairs__actions button:hover {
+  border-color: color-mix(in srgb, var(--mroom-accent) 45%, transparent);
+  background: var(--mroom-accent-soft);
+  color: var(--mroom-ink);
+}
+
+.mroom-pairs__actions svg {
+  width: 0.8rem;
+  height: 0.8rem;
+}
+
+.mroom-pairs__tally {
+  margin: 0;
+  color: var(--mroom-ink-3);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.mroom-pairs__save,
+.mroom-blitz__save,
+.mroom-plan__save {
+  margin: 0;
+  color: var(--mroom-ink-3);
+  font-size: 0.72rem;
+  line-height: 1.45;
+}
+
+.mroom-pairs__empty {
+  margin: 0;
+  color: var(--mroom-ink-3);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}

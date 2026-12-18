@@ -1,0 +1,716 @@
+/* ------------------------------------------------------------- blitz sweep */
+
+/* Centred, unlike the palette: the sweep is one room at a time and the plate
+   is the thing being looked at, so it wants the middle of the screen. */
+.mroom-blitz {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: color-mix(in srgb, var(--mroom-plate-ground) 66%, transparent);
+}
+
+.mroom-blitz__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: min(52rem, 100vw - 2rem);
+  max-height: 90dvh;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 0.7rem 0.85rem 0.85rem;
+  border: 1px solid var(--mroom-edge-strong);
+  border-radius: var(--mroom-radius);
+  background: var(--mroom-surface);
+  color: var(--mroom-ink);
+  box-shadow: 0 24px 64px rgb(0 0 0 / 0.45);
+}
+
+/* Nothing to sweep: a sentence and a button do not need 52rem of panel. */
+.mroom-blitz__panel[data-phase='empty'] {
+  width: min(28rem, 100vw - 2rem);
+}
+
+.mroom-blitz__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.6rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--mroom-edge);
+}
+
+.mroom-blitz__head h2 {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 620;
+}
+
+.mroom-blitz__progress {
+  margin: 0;
+  color: var(--mroom-ink-3);
+  font-size: 0.76rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Big, because it is the only thing in the panel that is running out. */
+.mroom-blitz__clock {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3rem;
+  margin: 0;
+  color: var(--mroom-accent-ink);
+  font-size: 1.6rem;
+  font-weight: 620;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.mroom-blitz__clock svg {
+  width: 1rem;
+  height: 1rem;
+  align-self: center;
+}
+
+.mroom-blitz__clock span {
+  font-size: 0.9rem;
+}
+
+/* Pause, stop and close carry `aria-label` only — icon buttons, pushed to the
+   end of the row by the first of them. */
+.mroom-blitz__head button {
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--mroom-ink-2);
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    color 140ms ease,
+    border-color 140ms ease;
+}
+
+.mroom-blitz__head button:first-of-type {
+  margin-left: auto;
+}
+
+.mroom-blitz__head button:hover {
+  border-color: var(--mroom-edge);
+  color: var(--mroom-ink);
+}
+
+.mroom-blitz__head button[aria-pressed='true'] {
+  border-color: color-mix(in srgb, var(--mroom-accent) 45%, transparent);
+  background: var(--mroom-accent-soft);
+  color: var(--mroom-ink);
+}
+
+.mroom-blitz__head button svg {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+.mroom-blitz__plate {
+  display: grid;
+  place-items: center;
+  margin: 0;
+  min-height: 0;
+  flex: none;
+  padding: 0.4rem;
+  border: 1px solid var(--mroom-edge);
+  border-radius: var(--mroom-radius);
+  background: var(--mroom-plate-ground);
+}
+
+/* Whole, never cropped, and never taller than half the screen — the turn and
+   the grade row have to stay visible with it. */
+.mroom-blitz__plate img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  max-height: 50dvh;
+  border-radius: calc(var(--mroom-radius) - 0.4rem);
+  object-fit: contain;
+}
+
+.mroom-blitz__plate p {
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 2.5rem 1.5rem;
+  color: color-mix(in srgb, var(--mroom-on-plate) 76%, transparent);
+  text-align: center;
+}
+
+.mroom-blitz__plate p svg {
+  width: 1.6rem;
+  height: 1.6rem;
+  opacity: 0.7;
+}
+
+.mroom-blitz__plate p span {
+  max-width: 26rem;
+  font-size: 0.82rem;
+}
+
+/* Reserved height. The turn arrives on a keypress, and a box that grows on
+   reveal would move the grade buttons out from under the finger already on
+   its way to one of them. */
+.mroom-blitz__turn {
+  display: grid;
+  align-content: center;
+  gap: 0.15rem;
+  min-height: 3.1rem;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--mroom-edge);
+  border-radius: calc(var(--mroom-radius) - 0.35rem);
+  background: var(--mroom-surface-2);
+}
+
+.mroom-blitz__turn strong {
+  color: var(--mroom-ink);
+  font-size: 0.88rem;
+  font-weight: 620;
+}
+
+.mroom-blitz__turn span {
+  color: var(--mroom-ink-2);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.mroom-blitz__grade {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.mroom-blitz__grade button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--mroom-edge);
+  border-radius: 999px;
+  background: var(--mroom-surface-2);
+  color: var(--mroom-ink);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease;
+}
+
+.mroom-blitz__grade button[data-blitz-primary] {
+  border-color: color-mix(in srgb, var(--mroom-accent) 55%, transparent);
+  background: color-mix(in srgb, var(--mroom-accent) 20%, transparent);
+}
+
+.mroom-blitz__grade button:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--mroom-accent) 55%, transparent);
+}
+
+.mroom-blitz__grade button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.mroom-blitz__grade button svg {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+/* The key hint rides the end of the same row rather than claiming one. */
+.mroom-blitz__grade small {
+  margin-left: auto;
+  color: var(--mroom-ink-3);
+  font-size: 0.7rem;
+}
+
+.mroom-blitz__summary {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+  color: var(--mroom-ink-2);
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.mroom-blitz__summary p {
+  margin: 0;
+}
+
+.mroom-blitz__misses {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0;
+  padding: 0;
+  min-height: 0;
+  flex: none;
+  max-height: 40dvh;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  list-style: none;
+}
+
+.mroom-blitz__misses button {
+  display: grid;
+  gap: 0.1rem;
+  width: 100%;
+  padding: 0.32rem 0.5rem;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--mroom-ink);
+  font: inherit;
+  font-size: 0.82rem;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease;
+}
+
+.mroom-blitz__misses button:hover {
+  border-color: var(--mroom-edge);
+  background: var(--mroom-surface-2);
+}
+
+.mroom-blitz__misses small {
+  color: var(--mroom-ink-3);
+  font-size: 0.7rem;
+}
+
+/* --------------------------------------------------------- session planner */
+
+.mroom-plan {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  padding: 0.55rem 0.7rem 0.7rem;
+}
+
+.mroom-plan__idle {
+  display: grid;
+  gap: 0.45rem;
+  justify-items: start;
+}
+
+.mroom-plan__idle > p {
+  margin: 0;
+  color: var(--mroom-ink-2);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+/* A segmented control, same shape as the view switch in the bar. */
+.mroom-plan__sizes {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.2rem;
+  border: 1px solid var(--mroom-edge);
+  border-radius: 999px;
+  background: var(--mroom-surface-2);
+}
+
+.mroom-plan__sizes button {
+  padding: 0.24rem 0.7rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--mroom-ink-2);
+  font: inherit;
+  font-size: 0.76rem;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    color 140ms ease,
+    border-color 140ms ease;
+}
+
+.mroom-plan__sizes button:hover {
+  background: var(--mroom-accent-soft);
+  color: var(--mroom-ink);
+}
+
+.mroom-plan__sizes button[aria-pressed='true'] {
+  border-color: color-mix(in srgb, var(--mroom-accent) 45%, transparent);
+  background: var(--mroom-accent-soft);
+  color: var(--mroom-ink);
+}
+
+/* Beats `.mroom-plan__idle > p` on specificity, which is the point: the
+   preview is the quiet line under the loud one. */
+.mroom-plan__idle > p.mroom-plan__preview {
+  color: var(--mroom-ink-3);
+  font-size: 0.74rem;
+}
+
+.mroom-plan__progress {
+  margin: 0;
+  color: var(--mroom-accent-ink);
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.mroom-plan__list {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mroom-plan__row {
+  display: grid;
+  min-width: 0;
+}
+
+.mroom-plan__row button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.4rem;
+  width: 100%;
+  padding: 0.32rem 0.5rem;
+  border: 1px solid transparent;
+  border-radius: 0.55rem;
+  background: transparent;
+  color: var(--mroom-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease;
+}
+
+.mroom-plan__row button:hover:not(:disabled) {
+  border-color: var(--mroom-edge);
+  background: var(--mroom-surface-2);
+}
+
+.mroom-plan__row button:disabled {
+  color: var(--mroom-ink-3);
+  cursor: not-allowed;
+}
+
+.mroom-plan__row strong {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 0.8rem;
+  font-weight: 560;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Dimmed, and nothing else. A line through a finished room's name reads as
+   "removed from the plan", which is the opposite of what it means. */
+.mroom-plan__row[data-done='true'] {
+  opacity: 0.55;
+}
+
+/* The step you are on. The inset bar carries it as well as the tint does, so
+   it survives the colourblind layer and a printed page. */
+.mroom-plan__row button[aria-current='step'] {
+  border-color: color-mix(in srgb, var(--mroom-accent) 50%, transparent);
+  background: var(--mroom-accent-soft);
+  box-shadow: inset 2px 0 0 var(--mroom-accent);
+}
+
+.mroom-plan__row button[aria-current='step'] strong {
+  font-weight: 650;
+}
+
+/*
+ * Why this room is on tonight's list. Four sources, four treatments — and the
+ * border STYLE changes with each, not just the tint, so the four are still
+ * four when hue is unavailable.
+ */
+.mroom-plan__why {
+  flex: none;
+  padding: 0.04rem 0.4rem;
+  border: 1px solid var(--mroom-edge);
+  border-radius: 999px;
+  color: var(--mroom-ink-3);
+  font-size: 0.62rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.mroom-plan__why[data-source='due'] {
+  border-style: solid;
+  border-color: color-mix(in srgb, var(--mroom-accent) 55%, transparent);
+  background: var(--mroom-accent-soft);
+  color: var(--mroom-accent-ink);
+}
+
+.mroom-plan__why[data-source='weak'] {
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--warn, #fec84b) 50%, transparent);
+  background: color-mix(in srgb, var(--warn, #fec84b) 12%, transparent);
+  color: color-mix(in oklab, var(--warn, #fec84b) 50%, var(--text, #e8eaec));
+}
+
+.mroom-plan__why[data-source='fresh'] {
+  border-style: dotted;
+  border-color: var(--mroom-edge-strong);
+  background: var(--mroom-surface-2);
+  color: var(--mroom-ink-2);
+}
+
+.mroom-plan__why[data-source='planned'] {
+  border-style: solid;
+  border-color: var(--mroom-edge);
+  background: transparent;
+  color: var(--mroom-ink-3);
+}
+
+.mroom-plan__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.mroom-plan__actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.26rem 0.7rem;
+  border: 1px solid var(--mroom-edge);
+  border-radius: 999px;
+  background: var(--mroom-surface-2);
+  color: var(--mroom-ink);
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease;
+}
+
+.mroom-plan__actions button:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--mroom-accent) 55%, transparent);
+  background: var(--mroom-accent-soft);
+}
+
+.mroom-plan__actions button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.mroom-plan__wrap {
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.5rem 0.65rem 0.6rem;
+  border: 1px solid var(--mroom-edge);
+  border-radius: var(--mroom-radius);
+  background: var(--mroom-surface-2);
+}
+
+.mroom-plan__wrap h3 {
+  margin: 0;
+  color: var(--mroom-ink-2);
+  font-size: 0.7rem;
+  font-weight: 620;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.mroom-plan__wrap p {
+  margin: 0;
+  color: var(--mroom-ink-2);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.mroom-plan__wrap ul {
+  display: grid;
+  gap: 0.1rem;
+  margin: 0;
+  padding-left: 1rem;
+  color: var(--mroom-ink-3);
+  font-size: 0.76rem;
+}
+
+/* ------------------------------------------------------------ house record */
+
+.mroom-record {
+  display: grid;
+  align-content: start;
+  gap: 0.45rem;
+  padding: 0.55rem 0.7rem 0.7rem;
+}
+
+.mroom-record h3 {
+  margin: 0.3rem 0 0;
+  color: var(--mroom-ink-2);
+  font-size: 0.7rem;
+  font-weight: 620;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.mroom-record p {
+  margin: 0;
+  color: var(--mroom-ink-2);
+  font-size: 0.76rem;
+  line-height: 1.5;
+}
+
+/* Scoped, not bare: `.mroom-record p` above is one class plus one type and
+   would outrank a lone class selector here. */
+.mroom-record .mroom-record__line,
+.mroom-record .mroom-record__streak {
+  font-size: 0.8rem;
+}
+
+.mroom-record .mroom-record__summary {
+  color: var(--mroom-ink-3);
+  font-size: 0.72rem;
+}
+
+.mroom-record__stat {
+  color: var(--mroom-accent-ink);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.mroom-record__boxes {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/*
+ * interval | bar | count. The middle track is `minmax(0, 1fr)` because the
+ * Meter inside it is `w-full`: an `auto` track would size to a 100%-wide child
+ * — circular — and the count would be pushed out of the 22rem rail.
+ */
+.mroom-record__box {
+  display: grid;
+  grid-template-columns: 2.2rem minmax(0, 1fr) 2rem;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.mroom-record__box small {
+  color: var(--mroom-ink-3);
+  font-size: 0.66rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.mroom-record__box .mroom-record__stat {
+  font-size: 0.72rem;
+  text-align: right;
+}
+
+/*
+ * Column-major, and FLAT: the cells arrive as one list, emitted Sun→Sat down
+ * each column with the oldest column first. `grid-auto-flow: column` is what
+ * makes the list read that way — and the row track has to be EXPLICIT, because
+ * an implicit `auto` row against zero-content divs collapses to nothing and
+ * the whole map disappears. Twenty columns overrun 22rem, so the map scrolls
+ * sideways inside its own box rather than making the page do it.
+ */
+.mroom-record__grid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(7, 0.55rem);
+  grid-auto-columns: 0.55rem;
+  gap: 2px;
+  justify-content: start;
+  padding-bottom: 0.2rem;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.mroom-record__cell {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 2px;
+  background: var(--mroom-surface-2);
+}
+
+/* A day with nothing on it is still a day. The hairline keeps level 0 legible
+   against the rail's own ground, which is only a shade away from it. */
+.mroom-record__cell[data-level='0'] {
+  background: var(--mroom-surface-2);
+  box-shadow: inset 0 0 0 1px var(--mroom-edge);
+}
+
+.mroom-record__cell[data-level='1'] {
+  background: color-mix(in srgb, var(--mroom-accent) 22%, var(--mroom-surface-2));
+}
+
+.mroom-record__cell[data-level='2'] {
+  background: color-mix(in srgb, var(--mroom-accent) 45%, var(--mroom-surface-2));
+}
+
+.mroom-record__cell[data-level='3'] {
+  background: color-mix(in srgb, var(--mroom-accent) 70%, var(--mroom-surface-2));
+}
+
+.mroom-record__cell[data-level='4'] {
+  background: var(--mroom-accent);
+}
+
+/* ------------------------------------- new surfaces, responsive and motion */
+
+/*
+ * Phones. The ≤480 block above is where this page keeps its touch targets, so
+ * the surfaces added here grow rather than shrink: a 1.35rem door mark is a
+ * fine mouse target and a poor thumb one, and the palette gives back the 12vh
+ * it holds above the panel because a phone has no vertical room to spare.
+ */
+@media (max-width: 480px) {
+  .mroom-map__door {
+    width: 1.8rem;
+    height: 1.8rem;
+    font-size: 0.68rem;
+  }
+
+  .mroom-jump {
+    padding-block-start: 6vh;
+  }
+}
+
+/*
+ * The global reduced-motion rule flattens animation duration but cannot flatten
+ * a transition on colour, so — as with the block above it — the states these
+ * surfaces add are neutralised explicitly rather than left to it.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .mroom-map__wing-head,
+  .mroom-map__floor-head,
+  .mroom-map__door,
+  .mroom-jump__row,
+  .mroom-jump__scope-row,
+  .mroom-pairs__choice label,
+  .mroom-pairs__actions button,
+  .mroom-blitz__head button,
+  .mroom-blitz__grade button,
+  .mroom-blitz__misses button,
+  .mroom-plan__sizes button,
+  .mroom-plan__row button,
+  .mroom-plan__actions button {
+    transition: none;
+  }
+}

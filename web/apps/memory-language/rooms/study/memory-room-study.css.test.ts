@@ -3,7 +3,14 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
-const css = readFileSync(new URL('./memory-room-study.css', import.meta.url), 'utf8');
+function readCss(url: URL): string {
+  return readFileSync(url, 'utf8').replace(
+    /^@import\s+['"](\.\/[^'"]+)['"];[ \t]*$/gm,
+    (_, rel: string) => readCss(new URL(rel, url)).trimEnd(),
+  );
+}
+
+const css = readCss(new URL('./memory-room-study.css', import.meta.url));
 
 describe('memory room study layout', () => {
   it('keeps the plate alignment control operable at compact sizes', () => {

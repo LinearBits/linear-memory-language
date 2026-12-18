@@ -1,0 +1,289 @@
+/* ------------------------------------------------------------- responsive */
+
+@media (max-width: 1180px) {
+  .mroom-page__body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  .mroom-page__rail {
+    max-height: 26rem;
+    padding: 0 clamp(0.85rem, 2vw, 1.5rem) clamp(0.85rem, 2vw, 1.5rem);
+  }
+}
+
+@media (max-width: 1100px) {
+  .mroom-page__workspace {
+    grid-template-rows: auto auto;
+    overflow: auto;
+  }
+
+  /* Compare and code keep the stage and the rail as separate scrollers.
+     A clue's scrollIntoView must not drag the plates with it. */
+  .mroom-page__workspace[data-view='compare'],
+  .mroom-page__workspace[data-view='code'] {
+    overflow: visible;
+  }
+
+  .mroom-page__study {
+    height: auto;
+    overflow: visible;
+    align-self: start;
+  }
+}
+
+/*
+ * Phones: the stage keeps most of the height. A 1fr stage over a 22rem rail
+ * left the plates a sliver, so the rail row is capped at a share of the body.
+ * Stage and rail stay two scrollers: tapping a dot makes the scene explorer
+ * `scrollIntoView` its clue card, which scrolls every scroll container around
+ * the card, so a scroller holding both the plates and the rail would carry the
+ * tapped plate off screen.
+ */
+@media (max-width: 640px) {
+  .mroom-page__body {
+    grid-template-rows: minmax(0, 1fr) fit-content(55%);
+  }
+
+  /* The plates' own captions already say which two rooms these are. */
+  .mroom-compare-rail__pair p {
+    display: none;
+  }
+
+  /* A comparison's view switch takes a row of its own under a phone's HUD,
+     so search and the House are never clipped off the end of the bar. */
+  .mroom-page__house-strip:has(> .mroom-page__views) {
+    flex-wrap: wrap;
+  }
+
+  .mroom-page__house-strip > .mroom-page__views {
+    order: 1;
+    flex: 1 0 100%;
+    justify-content: center;
+  }
+
+  /* A row of its own has room for the words the narrow bar sheds. */
+  .mroom-page__house-strip > .mroom-page__views button span {
+    display: inline;
+  }
+
+  /* The pairs drill is a round of its own, not a companion to the plates:
+     the rail takes its full height for it. */
+  .mroom-page__body:has(.mroom-kin[data-pairs='open']) {
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+}
+
+@media (max-width: 960px) {
+  .mroom-compare__plates {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mroom-compare__axes dl > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.15rem;
+  }
+
+  .mroom-compare__who {
+    display: block;
+    color: var(--mroom-ink-3);
+    font-size: 0.68rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+}
+
+@media (max-height: 800px) {
+  .mroom-page__house-strip {
+    padding-block: 0.22rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .mroom-page__house-strip {
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    overflow: visible;
+    min-height: 3rem;
+    padding-inline: 1rem;
+  }
+
+  .mroom-page__home-walk {
+    gap: 0.3rem;
+  }
+
+  .mroom-page__hud-actions {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.25rem;
+    max-inline-size: 100%;
+    margin-inline-start: auto;
+  }
+
+  /* Thumb-sized: every HUD key is a 2.75rem target on a phone. */
+  .mroom-page__wordmark,
+  .mroom-page__jump,
+  .mroom-page__house,
+  .mroom-page__scratch {
+    justify-content: center;
+    min-width: var(--studio-target-h, 2.75rem);
+    min-height: var(--studio-target-h, 2.75rem);
+  }
+
+  .mroom-house__tabs button,
+  .mroom-house__close,
+  .mroom-page__sweep {
+    min-height: 2.75rem;
+  }
+
+  .mroom-page__views button span,
+  .mroom-page__views button {
+    font-size: 0.74rem;
+  }
+
+  .mroom-page__pager button {
+    justify-content: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding: 0.32rem;
+  }
+
+  .mroom-page__pager svg {
+    width: 0.9rem;
+    height: 0.9rem;
+  }
+
+  .mroom-house {
+    padding: 0.5rem;
+    align-items: end;
+  }
+
+  .mroom-house__panel {
+    width: 100%;
+    height: min(40rem, 86dvh);
+  }
+}
+
+/*
+ * The global reduced-motion rule flattens animation duration but cannot flatten
+ * a transition on colour or a rotate keyframe's presence, so the states this
+ * page adds are neutralised explicitly.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .mroom-page__pager button,
+  .mroom-page__views button,
+  .mroom-similar__row,
+  .mroom-stage__nav {
+    transition: none;
+  }
+}
+
+/*
+ * HUD motion, opted into rather than switched off: hover settles, the house
+ * mark turns, the drawer slides in from the edge it is docked to. Nothing
+ * loops.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .mroom-page__wordmark,
+  .mroom-page__house,
+  .mroom-page__jump,
+  .mroom-page__sweep,
+  .mroom-page__due,
+  .mroom-page__plan button,
+  .mroom-page__scope button,
+  .mroom-house__tabs button,
+  .mroom-house__close {
+    transition:
+      background-color var(--mroom-dur-fast, 120ms) var(--mroom-ease),
+      border-color var(--mroom-dur-fast, 120ms) var(--mroom-ease),
+      color var(--mroom-dur-fast, 120ms) var(--mroom-ease),
+      box-shadow var(--mroom-dur, 220ms) var(--mroom-ease);
+  }
+
+  .mroom-page__wordmark::before {
+    transition: transform var(--mroom-dur, 220ms) var(--mroom-ease);
+  }
+
+  .mroom-page__plan-ring {
+    transition: --mroom-plan-done var(--mroom-dur, 220ms) var(--mroom-ease);
+  }
+
+  .mroom-house {
+    animation: mroom-house-scrim var(--mroom-dur-fast, 120ms) ease-out;
+  }
+
+  .mroom-house__panel {
+    animation: mroom-house-in var(--mroom-dur, 220ms) var(--mroom-ease);
+  }
+
+  @media (max-width: 480px) {
+    .mroom-house__panel {
+      animation-name: mroom-house-rise;
+    }
+  }
+}
+
+@keyframes mroom-house-scrim {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes mroom-house-in {
+  from {
+    opacity: 0;
+    translate: 1.25rem 0;
+  }
+}
+
+@keyframes mroom-house-rise {
+  from {
+    opacity: 0;
+    translate: 0 1.25rem;
+  }
+}
+
+/*
+ * Forced colours: the glass, the scan line and every tint are gone, so state
+ * moves onto outlines in system colours, and the plan ring is redrawn in them
+ * rather than lost.
+ */
+@media (forced-colors: active) {
+  .mroom-page__house-strip,
+  .mroom-house__panel {
+    border: 1px solid CanvasText;
+    backdrop-filter: none;
+  }
+
+  .mroom-page__hud-actions {
+    border-inline-start-color: CanvasText;
+  }
+
+  .mroom-page__pager,
+  .mroom-page__plan,
+  .mroom-page__scope,
+  .mroom-page__due,
+  .mroom-page__house,
+  .mroom-page__jump,
+  .mroom-page__sweep,
+  .mroom-house__tabs {
+    border: 1px solid ButtonText;
+  }
+
+  .mroom-page__plan-ring {
+    forced-color-adjust: none;
+    background: conic-gradient(Highlight var(--mroom-plan-done, 0%), GrayText 0);
+  }
+
+  .mroom-page__house[aria-expanded='true'],
+  .mroom-page__due[aria-pressed='true'],
+  .mroom-house__tabs button[aria-selected='true'] {
+    outline: 2px solid Highlight;
+    outline-offset: 1px;
+  }
+
+  .mroom-page__wordmark::before {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+}

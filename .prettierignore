@@ -1,0 +1,12 @@
+node_modules
+dist
+build
+coverage
+.cache
+city/dist
+catalog/designed
+catalog/generated
+docs/memory-room-specs
+docs/memory-language-book.md
+docs/memory-room-grammar.md
+docs/memory-room-grammar-v3-human-inference.md
