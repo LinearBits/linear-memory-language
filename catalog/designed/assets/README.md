@@ -26,7 +26,7 @@ the catalog and its private image copies. The import source is the local code an
 audit supplied to `scripts/import-memory-language-photo-catalog.py --audit-root <audit-directory>`.
 
 [`STYLE.md`](./STYLE.md) documents the retained v2 sheets. New static picture options
-follow the [v3.1 Human Inference grammar](../../../web/docs/memory-room-grammar-v3-human-inference.md)
+follow the [v3.1 Human Inference grammar](../../../docs/memory-room-grammar-v3-human-inference.md)
 and keep earlier art available for comparison.
 
 ## Settings — the rooms (one per data structure)
