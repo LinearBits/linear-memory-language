@@ -47,6 +47,8 @@ const ChapterReaderDrawer = lazy(() =>
 );
 
 export interface MemoryLanguageBiblePageProps {
+  /** True when mounted inside MemoryHubPage, which already owns the page `<h1>`. */
+  readonly embedded?: boolean | undefined;
   /** Controlled chapter id for the slide-over chapter reader drawer. */
   readonly activeChapterId?: string | null | undefined;
   readonly onOpenChapter?: ((chapterId: string) => void) | undefined;
@@ -73,6 +75,7 @@ function decoderQuizFrom(param: string | null): { chapterId?: string } | null {
 }
 
 export function MemoryLanguageBiblePage({
+  embedded = false,
   activeChapterId,
   onOpenChapter,
   onCloseChapter,
@@ -80,6 +83,7 @@ export function MemoryLanguageBiblePage({
   onExploreRooms,
   mark,
 }: MemoryLanguageBiblePageProps = {}) {
+  const HeroHeading = embedded ? 'h2' : 'h1';
   const quizParam = useOverlayParam('quiz');
   const quiz = useMemo(() => decoderQuizFrom(quizParam), [quizParam]);
   const codeGuideOpen = quizParam === 'code-guide';
@@ -144,9 +148,9 @@ export function MemoryLanguageBiblePage({
             <p className="mlbible-eyebrow">
               <span aria-hidden>◉</span> {MEMORY_LANGUAGE_HUB_EYEBROW}
             </p>
-            <h1>
+            <HeroHeading className="mlbible-hero-title">
               Read the <em>room</em>. Remember the code.
-            </h1>
+            </HeroHeading>
             <p className="mlbible-lede">
               The setting reveals the data structure. The action reveals the method. Decode the
               scene, then carry the pattern into practice.
