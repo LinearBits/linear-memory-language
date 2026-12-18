@@ -35,15 +35,27 @@ const MemoryRoomsWorkspace = lazy(() =>
  * scoped walk opens the study workspace. Every view is shareable and survives
  * a reload.
  */
-export function MemoryRoomsContent() {
-  const page = useMemoryRoomsPageState();
+export interface MemoryRoomsContentProps {
+  readonly embedded?: boolean | undefined;
+  readonly requestedRoomSlug?: string | undefined;
+  readonly onGoFoyer?: (() => void) | undefined;
+}
+
+export function MemoryRoomsContent({
+  embedded = false,
+  requestedRoomSlug,
+  onGoFoyer,
+}: MemoryRoomsContentProps = {}) {
+  const page = useMemoryRoomsPageState({ requestedRoomSlug, onGoFoyer });
   const plan = useSessionPlan();
   const { canSave: savePersonalization } = usePersonalizationAccess();
 
   const roomTitle = page.withheldPageTitle ?? page.door?.title;
-  useAppHeader({
-    title: roomTitle ? `Memory room · ${roomTitle}` : 'Memory House',
-  });
+  useAppHeader(
+    embedded
+      ? { title: '', enabled: false }
+      : { title: roomTitle ? `Memory room · ${roomTitle}` : 'Memory House' },
+  );
 
   // The house-wide `>` actions: each one is a control the HUD or the House
   // already shows, offered by name. The room console adds its own.
@@ -115,6 +127,7 @@ export function MemoryRoomsContent() {
           onGoHome={page.goHome}
           plan={plan}
           onEndPlan={() => clearSessionPlan(savePersonalization)}
+          inlineStrip={embedded}
         />
       ) : page.foyer ? (
         <MemoryRoomsFoyer

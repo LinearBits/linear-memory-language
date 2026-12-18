@@ -14,20 +14,20 @@ describe('Memory Language SEO', () => {
   it('lists all 15 public chapter URLs on the course root', () => {
     const seo = buildMemoryLanguageSeo({
       origin: ORIGIN,
-      route: seoRoute('learn-memory-language'),
+      route: seoRoute('learn-memory'),
       chapters: MEMORY_LANGUAGE_QUIZ_CHAPTERS,
     });
     const list = seo.structuredData?.find((node) => node['@type'] === 'ItemList');
     expect(MEMORY_LANGUAGE_QUIZ_CHAPTERS).toHaveLength(15);
     expect(list?.numberOfItems).toBe(15);
-    expect(JSON.stringify(list)).toContain(`${ORIGIN}/learn/memory-language/separate-the-signals`);
+    expect(JSON.stringify(list)).toContain(`${ORIGIN}/learn/memory/grammar/separate-the-signals`);
   });
 
   it('builds unique canonical metadata and LearningResource data per chapter', () => {
     const chapter = MEMORY_LANGUAGE_QUIZ_CHAPTERS[1]!;
     const seo = buildMemoryLanguageSeo({
       origin: ORIGIN,
-      route: seoRoute('learn-memory-language'),
+      route: seoRoute('learn-memory'),
       chapters: MEMORY_LANGUAGE_QUIZ_CHAPTERS,
       chapter: memoryLanguageSeoChapter(chapter),
     });

@@ -102,11 +102,11 @@ describe("ProblemMemoryRoomViewer header", () => {
       name: "Open full memory room",
     });
     expect(fullRoomLink.getAttribute("href")).toBe(
-      "/learn/memory-rooms#p/prep-arrays-two-sum/plate/problem",
+      "/learn/memory/rooms#p/prep-arrays-two-sum/plate/problem",
     );
     expect(providerSpy).toHaveBeenCalledWith(
       expect.objectContaining({
-        pageHref: "/learn/memory-rooms#p/prep-arrays-two-sum/plate/problem",
+        pageHref: "/learn/memory/rooms#p/prep-arrays-two-sum/plate/problem",
         controls: expect.arrayContaining(["page"]),
       }),
     );

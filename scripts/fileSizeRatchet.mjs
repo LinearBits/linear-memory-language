@@ -8,9 +8,8 @@ export const MAX_PRODUCTION_FILE_LINES = 600;
 export const FILE_SIZE_RATCHET = {
   'apps/memory-language/house/BlitzSweep.tsx': 604,
   'apps/memory-language/house/CodeSplit.tsx': 1165,
-  'apps/memory-language/house/MemoryRoomsWorkspace.tsx': 694,
-  'apps/memory-language/house/foyer/MemoryRoomsFoyer.tsx': 602,
-  'apps/memory-language/house/useMemoryRoomsPageState.ts': 670,
+  'apps/memory-language/house/MemoryRoomsWorkspace.tsx': 684,
+  'apps/memory-language/house/useMemoryRoomsPageState.ts': 665,
   'apps/memory-language/palaces/game/renderer/roomArchitecture.ts': 970,
   'apps/memory-language/palaces/game/renderer/roomResident.ts': 996,
   'apps/memory-language/palaces/game/roomArt.ts': 1179,

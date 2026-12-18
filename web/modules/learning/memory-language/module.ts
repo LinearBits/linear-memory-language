@@ -15,8 +15,8 @@ export default defineModule({
   pages: [
     {
       path: '',
-      href: '/learn/memory-language',
-      title: 'Memory Language',
+      href: '/learn/memory',
+      title: 'Memory System',
       icon: BookOpenText,
     },
   ],

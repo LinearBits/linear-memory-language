@@ -1,0 +1,91 @@
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { Keyboard, MoreHorizontal } from 'lucide-react';
+
+export interface RoomToolsMenuProps {
+  readonly onOpenShortcuts: () => void;
+  readonly operatorInfo: ReactNode;
+  readonly launches: ReactNode;
+  readonly discussion: ReactNode;
+  readonly reactions: ReactNode;
+  readonly scratch?: ReactNode;
+}
+
+/**
+ * Compact `More` menu in the Room Console plaque bundling secondary launches,
+ * operator metadata, Quick Scratch, reactions, and keyboard shortcuts so the
+ * top workspace stays uncluttered.
+ */
+export function RoomToolsMenu({
+  onOpenShortcuts,
+  operatorInfo,
+  launches,
+  discussion,
+  reactions,
+  scratch,
+}: RoomToolsMenuProps) {
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onPointerDown = (event: PointerEvent) => {
+      if (rootRef.current && !rootRef.current.contains(event.target as Node)) {
+        setOpen(false);
+      }
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setOpen(false);
+      }
+    };
+    document.addEventListener('pointerdown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [open]);
+
+  return (
+    <div ref={rootRef} className="mroom-console__more">
+      <button
+        type="button"
+        className="mroom-console__more-trigger"
+        aria-expanded={open}
+        aria-haspopup="menu"
+        aria-label="More room tools"
+        onClick={() => setOpen((was) => !was)}
+      >
+        <MoreHorizontal aria-hidden="true" className="size-4" />
+        <span>More</span>
+      </button>
+
+      {open ? (
+        <div className="mroom-console__more-popover" role="menu" aria-label="Room actions">
+          {launches ? <div className="mroom-console__more-group">{launches}</div> : null}
+          {scratch ? <div className="mroom-console__more-group">{scratch}</div> : null}
+          {operatorInfo ? <div className="mroom-console__more-group">{operatorInfo}</div> : null}
+          {discussion || reactions ? (
+            <div className="mroom-console__more-group">
+              {discussion}
+              {reactions}
+            </div>
+          ) : null}
+          <button
+            type="button"
+            className="mroom-console__more-item"
+            role="menuitem"
+            onClick={() => {
+              setOpen(false);
+              onOpenShortcuts();
+            }}
+          >
+            <Keyboard aria-hidden="true" className="size-4" />
+            <span>Keyboard shortcuts</span>
+            <kbd aria-hidden="true">?</kbd>
+          </button>
+        </div>
+      ) : null}
+    </div>
+  );
+}

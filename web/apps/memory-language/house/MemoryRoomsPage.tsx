@@ -1,5 +1,4 @@
 import { lazy, Suspense, useEffect } from 'react';
-import { MemorySystemStrip } from '@memory/chrome/MemorySystemStrip';
 import { useSeoRoute } from '@/hooks/useSeoRoute';
 import { breadcrumbNode, learningResourceNode, webPageNode } from '@/lib/seo';
 import { useAppHeader } from '@/shell/AppHeaderContext';
@@ -89,7 +88,7 @@ export function MemoryRoomsSurface() {
 }
 
 export function MemoryRoomsPage() {
-  useSeoRoute('learn-memory-rooms', ({ origin, route }) => [
+  useSeoRoute('learn-memory', ({ origin, route }) => [
     webPageNode(origin, {
       path: route.path,
       name: route.title,
@@ -111,7 +110,6 @@ export function MemoryRoomsPage() {
   useAppHeader({ title: 'Memory House' });
   return (
     <div className="flex h-full min-h-0 flex-1 flex-col bg-studio">
-      <MemorySystemStrip activeHref="/learn/memory-rooms" />
       <div className="min-h-0 flex-1">
         <MemoryRoomsSurface />
       </div>

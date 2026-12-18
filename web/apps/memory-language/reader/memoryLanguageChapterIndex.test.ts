@@ -54,7 +54,7 @@ describe('memory language chapter index', () => {
   });
 
   it('gives the course root the same SEO as the full chapters would', () => {
-    const route = seoRoute('learn-memory-language');
+    const route = seoRoute('learn-memory');
     const origin = 'https://linearbits.com';
     expect(
       buildMemoryLanguageSeo({ origin, route, chapters: MEMORY_LANGUAGE_CHAPTER_INDEX }),

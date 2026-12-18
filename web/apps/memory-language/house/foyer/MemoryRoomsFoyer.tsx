@@ -25,7 +25,7 @@ import {
 } from '@/surfaces/learning/learn/memory-rooms/useMemoryRoomWalk';
 import { ROOMS_FREE_LINE, foyerStatement, foyerTitleParts } from './foyerCopy';
 import { FoyerHouseMark, FoyerIdeaLoop, FoyerRoomScene } from './FoyerMarks';
-import { HouseIndex } from './HouseIndex';
+import { FoyerSplitCatalog, type FoyerCatalogDoor } from './FoyerSplitCatalog';
 import { memoryRoomDoorPlate, TonightQueue, type TonightQueueRow } from './TonightQueue';
 import { memoryRoomPlateSrcAttrs } from '@/lib/memory/memoryRoomPlate';
 import '../memory-rooms-foyer.css';
@@ -180,13 +180,18 @@ export function MemoryRoomsFoyer({
     [dueQueue.dueIds, now, preview, recallLog, rosterWalk],
   );
 
-  // Resolving a plate walks the whole published manifest, so it follows the
-  // rows and the admin overrides rather than running again on every render.
+  // Resolve each door's plate once per (overlays, roster) and share across queue + split catalog.
   const overlays = useMemoryRoomOverlayVersion();
-  const faces = useMemo(() => {
+  const plateById = useMemo(() => {
     void overlays;
-    return rows.map((row) => (row.door ? memoryRoomDoorPlate(row.door) : null));
-  }, [overlays, rows]);
+    const map = new Map<string, string | null>();
+    for (const door of roster) map.set(door.itemId, memoryRoomDoorPlate(door));
+    return map;
+  }, [overlays, roster]);
+  const faces = useMemo(
+    () => rows.map((row) => (row.door ? (plateById.get(row.door.itemId) ?? null) : null)),
+    [plateById, rows],
+  );
   const heroIndex = rows.findIndex((row) => row.door);
   const heroRow = heroIndex >= 0 ? rows[heroIndex] : undefined;
   const heroDoor = heroRow?.door;
@@ -249,39 +254,84 @@ export function MemoryRoomsFoyer({
     if (canContinue && lastDoor) onOpenDoor(lastDoor.itemId);
   };
 
+  const rowStateById = useMemo(() => {
+    const map = new Map<string, TonightQueueRow['state']>();
+    for (const row of rows) map.set(row.itemId, row.state);
+    return map;
+  }, [rows]);
+
+  const catalogDoors: readonly FoyerCatalogDoor[] = useMemo(
+    () =>
+      roster.map((door) => {
+        const id = canonicalItemId(door.itemId);
+        const isDue = dueQueue.dueIds.has(door.itemId) || dueQueue.dueIds.has(id);
+        const rowState = rowStateById.get(door.itemId);
+        return {
+          itemId: door.itemId,
+          title: door.title,
+          difficulty: door.difficulty,
+          courseId: door.courseId,
+          courseTitle: door.courseTitle,
+          topicTitle: door.topicTitle,
+          previewImageUrl: door.previewImageUrl,
+          previewDomain: door.previewDomain,
+          previewCue: door.previewCue,
+          plate: plateById.get(door.itemId) ?? null,
+          visited: visited.has(id),
+          state: rowState ?? (isDue ? 'faded' : undefined),
+        };
+      }),
+    [dueQueue.dueIds, plateById, roster, rowStateById, visited],
+  );
+
   const wings = useMemo(() => groupDoorsByWing(roster), [roster]);
-  const authorBeastDoors = useMemo(
+  const devCollections = useMemo(
     () =>
       import.meta.env.DEV
-        ? roster.filter((door) => door.previewCollections?.includes('author-beast'))
-        : [],
-    [roster],
-  );
-  const designDoors = useMemo(
-    () =>
-      import.meta.env.DEV
-        ? roster.filter((door) => door.previewCollections?.includes('design'))
-        : [],
-    [roster],
-  );
-  const practiceDoors = useMemo(
-    () =>
-      import.meta.env.DEV
-        ? roster.filter((door) => door.previewCollections?.includes('practice'))
-        : [],
-    [roster],
-  );
-  const arraysDoors = useMemo(
-    () =>
-      import.meta.env.DEV
-        ? roster.filter((door) => door.previewCollections?.includes('arrays'))
-        : [],
-    [roster],
-  );
-  const dynamicProgrammingDoors = useMemo(
-    () =>
-      import.meta.env.DEV
-        ? roster.filter((door) => door.previewCollections?.includes('dynamic-programming'))
+        ? ([
+            {
+              key: 'practice',
+              headingId: 'mroom-practice-heading',
+              title: 'More practice memory rooms',
+              lead: 'Open a room to read the problem, its domain, and the code beside the painting.',
+              cta: 'Try a practice room',
+              doors: roster.filter((door) => door.previewCollections?.includes('practice')),
+            },
+            {
+              key: 'design',
+              headingId: 'mroom-design-heading',
+              title: 'Design memory rooms',
+              lead: 'Open a room to read the problem, its domain, and the code beside the painting.',
+              cta: 'Try a Design room',
+              doors: roster.filter((door) => door.previewCollections?.includes('design')),
+            },
+            {
+              key: 'arrays',
+              headingId: 'mroom-arrays-heading',
+              title: 'Arrays memory rooms',
+              lead: 'Open a room to read the array problem, its algorithm domain, and the code beside the painting.',
+              cta: 'Try an Arrays room',
+              doors: roster.filter((door) => door.previewCollections?.includes('arrays')),
+            },
+            {
+              key: 'dynamic-programming',
+              headingId: 'mroom-dynamic-programming-heading',
+              title: 'Dynamic Programming memory rooms',
+              lead: 'Open a room to read the problem, its technique, and the Go implementation beside the painting.',
+              cta: 'Try a Dynamic Programming room',
+              doors: roster.filter((door) =>
+                door.previewCollections?.includes('dynamic-programming'),
+              ),
+            },
+            {
+              key: 'author-beast',
+              headingId: 'mroom-author-beast-heading',
+              title: 'Author Beast rooms',
+              lead: 'Open a daily-life scene, infer its problem and domain, then follow the physical steps into code.',
+              cta: 'Open the first room',
+              doors: roster.filter((door) => door.previewCollections?.includes('author-beast')),
+            },
+          ] as const).filter((group) => group.doors.length > 0)
         : [],
     [roster],
   );
@@ -398,155 +448,72 @@ export function MemoryRoomsFoyer({
           </figure>
         </section>
 
-        {practiceDoors.length ? (
-          <section className="mroom-foyer__sec" aria-labelledby="mroom-practice-heading">
+        {devCollections.map((group) => (
+          <section
+            key={group.key}
+            className="mroom-foyer__sec"
+            aria-labelledby={group.headingId}
+          >
             <header className="mroom-foyer__sec-head">
-              <h2 id="mroom-practice-heading">More practice memory rooms</h2>
+              <h2 id={group.headingId}>{group.title}</h2>
               <span className="mroom-foyer__note">Local preview collection</span>
             </header>
-            <p className="mroom-foyer__lead">
-              Open a room to read the problem, its domain, and the code beside the painting.
-            </p>
+            <p className="mroom-foyer__lead">{group.lead}</p>
             <div className="mroom-foyer__acts">
               <button
                 type="button"
                 className="mroom-foyer__btn mroom-foyer__btn--go"
-                onClick={() => onOpenDoor(practiceDoors[0]!.itemId)}
+                onClick={() => onOpenDoor(group.doors[0]!.itemId)}
               >
-                Try a practice room <ArrowRight aria-hidden="true" />
+                {group.cta} <ArrowRight aria-hidden="true" />
               </button>
             </div>
             <details className="mroom-foyer__author-index">
-              <summary>Browse all {countLabel(practiceDoors.length, 'room')}</summary>
-              <PreviewRoomCards doors={practiceDoors} onOpen={onOpenDoor} />
+              <summary>Browse all {countLabel(group.doors.length, 'room')}</summary>
+              <PreviewRoomCards doors={group.doors} onOpen={onOpenDoor} />
             </details>
           </section>
-        ) : null}
-
-        {designDoors.length ? (
-          <section className="mroom-foyer__sec" aria-labelledby="mroom-design-heading">
-            <header className="mroom-foyer__sec-head">
-              <h2 id="mroom-design-heading">Design memory rooms</h2>
-              <span className="mroom-foyer__note">Local preview collection</span>
-            </header>
-            <p className="mroom-foyer__lead">
-              Open a room to read the problem, its domain, and the code beside the painting.
-            </p>
-            <div className="mroom-foyer__acts">
-              <button
-                type="button"
-                className="mroom-foyer__btn mroom-foyer__btn--go"
-                onClick={() => onOpenDoor(designDoors[0]!.itemId)}
-              >
-                Try a Design room <ArrowRight aria-hidden="true" />
-              </button>
-            </div>
-            <details className="mroom-foyer__author-index">
-              <summary>Browse all {countLabel(designDoors.length, 'room')}</summary>
-              <PreviewRoomCards doors={designDoors} onOpen={onOpenDoor} />
-            </details>
-          </section>
-        ) : null}
-
-        {arraysDoors.length ? (
-          <section className="mroom-foyer__sec" aria-labelledby="mroom-arrays-heading">
-            <header className="mroom-foyer__sec-head">
-              <h2 id="mroom-arrays-heading">Arrays memory rooms</h2>
-              <span className="mroom-foyer__note">Local preview collection</span>
-            </header>
-            <p className="mroom-foyer__lead">
-              Open a room to read the array problem, its algorithm domain, and the code beside the
-              painting.
-            </p>
-            <div className="mroom-foyer__acts">
-              <button
-                type="button"
-                className="mroom-foyer__btn mroom-foyer__btn--go"
-                onClick={() => onOpenDoor(arraysDoors[0]!.itemId)}
-              >
-                Try an Arrays room <ArrowRight aria-hidden="true" />
-              </button>
-            </div>
-            <details className="mroom-foyer__author-index">
-              <summary>Browse all {countLabel(arraysDoors.length, 'room')}</summary>
-              <PreviewRoomCards doors={arraysDoors} onOpen={onOpenDoor} />
-            </details>
-          </section>
-        ) : null}
-
-        {dynamicProgrammingDoors.length ? (
-          <section className="mroom-foyer__sec" aria-labelledby="mroom-dynamic-programming-heading">
-            <header className="mroom-foyer__sec-head">
-              <h2 id="mroom-dynamic-programming-heading">Dynamic Programming memory rooms</h2>
-              <span className="mroom-foyer__note">Local preview collection</span>
-            </header>
-            <p className="mroom-foyer__lead">
-              Open a room to read the problem, its technique, and the Go implementation beside the
-              painting.
-            </p>
-            <div className="mroom-foyer__acts">
-              <button
-                type="button"
-                className="mroom-foyer__btn mroom-foyer__btn--go"
-                onClick={() => onOpenDoor(dynamicProgrammingDoors[0]!.itemId)}
-              >
-                Try a Dynamic Programming room <ArrowRight aria-hidden="true" />
-              </button>
-            </div>
-            <details className="mroom-foyer__author-index">
-              <summary>Browse all {countLabel(dynamicProgrammingDoors.length, 'room')}</summary>
-              <PreviewRoomCards doors={dynamicProgrammingDoors} onOpen={onOpenDoor} />
-            </details>
-          </section>
-        ) : null}
-
-        {authorBeastDoors.length ? (
-          <section className="mroom-foyer__sec" aria-labelledby="mroom-author-beast-heading">
-            <header className="mroom-foyer__sec-head">
-              <h2 id="mroom-author-beast-heading">Author Beast rooms</h2>
-              <span className="mroom-foyer__note">Local preview collection</span>
-            </header>
-            <p className="mroom-foyer__lead">
-              Open a daily-life scene, infer its problem and domain, then follow the physical steps
-              into code.
-            </p>
-            <div className="mroom-foyer__acts">
-              <button
-                type="button"
-                className="mroom-foyer__btn mroom-foyer__btn--go"
-                onClick={() => onOpenDoor(authorBeastDoors[0]!.itemId)}
-              >
-                Open the first room <ArrowRight aria-hidden="true" />
-              </button>
-            </div>
-            <details className="mroom-foyer__author-index">
-              <summary>Browse all {countLabel(authorBeastDoors.length, 'room')}</summary>
-              <PreviewRoomCards doors={authorBeastDoors} onOpen={onOpenDoor} />
-            </details>
-          </section>
-        ) : null}
+        ))}
 
         <FoyerIdeaLoop />
 
-        {rows.length === 0 || rows.some((_, index) => index !== featuredIndex) ? (
-          <section className="mroom-foyer__sec" aria-labelledby="mroom-tonight-heading">
-            <header className="mroom-foyer__sec-head">
-              <h2 id="mroom-tonight-heading">
-                {featuredIndex === undefined ? "Tonight's walk" : 'The rest of the walk'}
-              </h2>
-              <span className="mroom-foyer__note">
-                Due · shaky · new
-                {walkMinutes ? (
-                  <>
-                    {' '}
-                    · ~<span className="mroom-foyer__num">{walkMinutes}</span> min
-                  </>
-                ) : null}
-              </span>
-            </header>
-            <TonightQueue rows={rows} faces={faces} onOpen={onOpenDoor} skipIndex={featuredIndex} />
-          </section>
-        ) : null}
+        <FoyerSplitCatalog
+          doors={catalogDoors}
+          wings={wings.map((wing) => ({
+            courseId: wing.id,
+            courseTitle: wing.title,
+            count: wing.floors.reduce((sum, floor) => sum + floor.doors.length, 0),
+          }))}
+          dueCount={dueQueue.dueIds.size}
+          onOpenDoor={onOpenDoor}
+          onOpenPalette={onOpenPalette}
+          queueContent={
+            rows.length === 0 || rows.some((_, index) => index !== featuredIndex) ? (
+              <section aria-labelledby="mroom-tonight-heading">
+                <div className="mroom-foyer__rail-meta">
+                  <h2 id="mroom-tonight-heading">
+                    {featuredIndex === undefined ? "Tonight's walk" : 'Up next'}
+                  </h2>
+                  <span className="mroom-foyer__note">
+                    {walkMinutes ? (
+                      <>
+                        ~<span className="mroom-foyer__num">{walkMinutes}</span> min
+                      </>
+                    ) : (
+                      'Due · shaky · new'
+                    )}
+                  </span>
+                </div>
+                <TonightQueue
+                  rows={rows}
+                  faces={faces}
+                  onOpen={onOpenDoor}
+                  skipIndex={featuredIndex}
+                />
+              </section>
+            ) : null
+          }
+        />
 
         {guest ? (
           <section className="mroom-foyer__sec" aria-labelledby="mroom-preview-heading">
@@ -574,27 +541,10 @@ export function MemoryRoomsFoyer({
           </section>
         ) : null}
 
-        <section className="mroom-foyer__sec" aria-labelledby="mroom-index-heading">
-          <header className="mroom-foyer__sec-head">
-            <h2 id="mroom-index-heading">The full index</h2>
-            <span className="mroom-foyer__note">
-              {roster.length} {roster.length === 1 ? 'room' : 'rooms'} · {wings.length}{' '}
-              {wings.length === 1 ? 'wing' : 'wings'}
-            </span>
-          </header>
-          <HouseIndex
-            wings={wings}
-            total={roster.length}
-            seen={visited}
-            onOpen={onOpenDoor}
-            onBrowse={onOpenPalette}
-          />
-        </section>
-
         <footer className="mroom-foyer__foot">
-          <span>Memory House</span>
+          <span>Rooms &amp; Scenes</span>
           <span aria-hidden="true">·</span>
-          <span>Tonight&apos;s walk brings each room back before it fades.</span>
+          <span>{roster.length} rooms across {wings.length} wings · Tonight&apos;s walk brings each room back before it fades.</span>
         </footer>
       </div>
     </div>

@@ -1,9 +1,9 @@
 import { assetsBaseUrl } from '@linearbits/shared/assets';
+export { ROOM_CATALOG_URL } from '@memory/chrome/roomCatalog';
 
 /** Static files Learn serves from its `web/public/erp-apps/big-o-city/`. */
 const ASSET_ROOT = '/erp-apps/big-o-city';
 
-export const ROOM_CATALOG_URL = `${ASSET_ROOT}/data/rooms.json`;
 export const GRAMMAR_URL = `${ASSET_ROOT}/content/memory-language/grammar.md`;
 
 /**

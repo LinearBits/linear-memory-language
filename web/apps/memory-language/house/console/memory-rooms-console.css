@@ -1433,3 +1433,77 @@ section.mroom-page__study {
 .mroom-console__face[data-face='depth'] > .mroom-structure-reference {
   margin-bottom: 0.75rem;
 }
+
+.mroom-console__more {
+  position: relative;
+}
+
+.mroom-console__more-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1px solid var(--border-default, rgba(255, 255, 255, 0.14));
+  border-radius: var(--radius, 6px);
+  padding: 0.32rem 0.65rem;
+  background: var(--surface-100, var(--mroom-surface));
+  color: var(--text, var(--mroom-ink));
+  font: inherit;
+  font-size: var(--mroom-fs-meta, 0.75rem);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.mroom-console__more-trigger:hover {
+  background: var(--surface-200, var(--mroom-surface-2));
+}
+
+.mroom-console__more-popover {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 6px);
+  z-index: 40;
+  display: grid;
+  gap: 0.5rem;
+  min-width: 16rem;
+  max-width: min(22rem, 90vw);
+  padding: 0.65rem;
+  border: 1px solid var(--border-overlay, rgba(255, 255, 255, 0.16));
+  border-radius: var(--radius, 8px);
+  background: var(--overlay, var(--mroom-surface));
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.mroom-console__more-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--border-default, rgba(255, 255, 255, 0.08));
+}
+
+.mroom-console__more-item {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  width: 100%;
+  border: 0;
+  border-radius: 5px;
+  padding: 0.4rem 0.5rem;
+  background: transparent;
+  color: var(--text, var(--mroom-ink));
+  font: inherit;
+  font-size: var(--mroom-fs-body, 0.8125rem);
+  text-align: left;
+  cursor: pointer;
+}
+
+.mroom-console__more-item:hover {
+  background: var(--surface-200, var(--mroom-surface-2));
+}
+
+.mroom-console__more-item kbd {
+  margin-left: auto;
+  font-size: var(--mroom-fs-meta, 0.75rem);
+  opacity: 0.75;
+}

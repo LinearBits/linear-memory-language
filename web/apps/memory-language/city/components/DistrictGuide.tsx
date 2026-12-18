@@ -1,12 +1,11 @@
-import { Link } from 'react-router-dom';
 import { BookOpenText, ChevronLeft, ChevronRight, LibraryBig, Route } from 'lucide-react';
 import { Btn, chromeText, cn, focusRing } from '@linearbits/sdk/ui';
 import type { Room } from '@linearbits/rooms-3d/types';
 import { formatCount } from '@memory/chrome/format';
 import { Grid, Stack } from '@memory/chrome/layout';
 import { Section } from '@memory/chrome/Section';
-import { GRAMMAR_PATH, LIBRARY_PATH, SOURCE_URL } from '../paths';
-import { eyebrowClass, Fact, linkClass, OutLink } from './parts';
+import { SOURCE_URL } from '../paths';
+import { AppLink, eyebrowClass, Fact, linkClass, OutLink } from './parts';
 
 /** A district's stop on the route, two digits wide ("03"). */
 export function routeNumber(order: number): string {
@@ -98,14 +97,14 @@ export function DistrictGuide({
       <section className={cn(chromeText.xs, 'grid gap-2 p-3 text-ink3')}>
         <p>{description}</p>
         <p className="flex flex-wrap gap-x-3">
-          <Link to={LIBRARY_PATH} className={linkClass}>
+          <AppLink href="/learn/memory/rooms" className={linkClass}>
             <LibraryBig aria-hidden="true" className="size-3.5" />
-            Room library
-          </Link>
-          <Link to={GRAMMAR_PATH} className={linkClass}>
+            Rooms &amp; Scenes
+          </AppLink>
+          <AppLink href="/learn/memory?drawer=grammar" className={linkClass}>
             <BookOpenText aria-hidden="true" className="size-3.5" />
             Grammar
-          </Link>
+          </AppLink>
           <OutLink href={SOURCE_URL} className={linkClass}>
             Source and licenses
           </OutLink>

@@ -46,12 +46,18 @@ import { ConsolePaletteActions } from './ConsolePaletteActions';
 import { ConsoleStateAttrs } from './ConsoleStateAttrs';
 import { RecallFaceSync } from './RecallFaceSync';
 import { RoomDock } from './RoomDock';
+import { RoomToolsMenu } from './RoomToolsMenu';
 import { useConsoleKeys } from './useConsoleKeys';
 import './memory-rooms-console.css';
 
 const MemoryRoomProblemLaunches = lazy(() =>
   import('../MemoryRoomProblemLaunches').then((module) => ({
     default: module.MemoryRoomProblemLaunches,
+  })),
+);
+const ProblemScratchButton = lazy(() =>
+  import('@/shell/ProblemScratchButton').then((module) => ({
+    default: module.ProblemScratchButton,
   })),
 );
 
@@ -134,7 +140,7 @@ export function RoomConsole({
   identityConcealed?: boolean;
 }>) {
   const { face, setFace } = useRoomConsole();
-  const { room } = useMemoryRoomStudy();
+  const { room, setHelpOpen } = useMemoryRoomStudy();
   const [visitedFaces, setVisitedFaces] = useState<ReadonlySet<ConsoleFace>>(() => new Set([face]));
   useEffect(() => {
     setVisitedFaces((visited) => (visited.has(face) ? visited : new Set([...visited, face])));
@@ -252,32 +258,55 @@ export function RoomConsole({
               }
             />
             <div className="mroom-console__tools" role="group" aria-label="Room tools">
-              <MemoryRoomOperatorInfo itemId={door.itemId} room={room} />
-              {!door.localPreviewOnly ? (
-                <>
-                  <Suspense fallback={null}>
-                    <MemoryRoomProblemLaunches
-                      itemId={door.itemId}
-                      pluginId={door.pluginId}
+              <RoomToolsMenu
+                onOpenShortcuts={() => setHelpOpen(true)}
+                operatorInfo={<MemoryRoomOperatorInfo itemId={door.itemId} room={room} />}
+                launches={
+                  !door.localPreviewOnly ? (
+                    <Suspense fallback={null}>
+                      <MemoryRoomProblemLaunches
+                        itemId={door.itemId}
+                        pluginId={door.pluginId}
+                        title={door.title}
+                        difficulty={door.difficulty}
+                      />
+                    </Suspense>
+                  ) : null
+                }
+                scratch={
+                  !door.localPreviewOnly && !identityConcealed ? (
+                    <Suspense fallback={null}>
+                      <ProblemScratchButton
+                        itemId={door.itemId}
+                        itemTitle={door.title}
+                        variant="masthead"
+                        className="mroom-page__scratch shrink-0"
+                      />
+                    </Suspense>
+                  ) : null
+                }
+                discussion={
+                  !door.localPreviewOnly ? (
+                    <OrbitButton
+                      entityType="memory_room"
+                      entityId={door.itemId}
                       title={door.title}
-                      difficulty={door.difficulty}
+                      label="Room discussion"
+                      variant="chip"
                     />
-                  </Suspense>
-                  <OrbitButton
-                    entityType="memory_room"
-                    entityId={door.itemId}
-                    title={door.title}
-                    label="Room discussion"
-                    variant="chip"
-                  />
-                  <OrbitReactionBar
-                    entityType="memory_room"
-                    entityId={door.itemId}
-                    label="React to this memory room"
-                    className="mroom-console__reactions"
-                  />
-                </>
-              ) : null}
+                  ) : null
+                }
+                reactions={
+                  !door.localPreviewOnly ? (
+                    <OrbitReactionBar
+                      entityType="memory_room"
+                      entityId={door.itemId}
+                      label="React to this memory room"
+                      className="mroom-console__reactions"
+                    />
+                  ) : null
+                }
+              />
             </div>
           </div>
           <LensBar />

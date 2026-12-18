@@ -2,33 +2,20 @@ import { useCallback, useEffect, useState } from 'react';
 import {
   Blend,
   ChevronDown,
-  Code2,
   Dumbbell,
   GraduationCap,
-  Keyboard,
-  Layers,
-  Sparkles,
   Timer,
-  type LucideIcon,
 } from 'lucide-react';
-import { useMemoryRoomStudy } from '../../rooms/house';
 import {
   MemoryRoomStudyToolbar,
   useMemoryRoomScene,
   useMemoryRoomStudyActivity,
 } from '../../rooms/houseConsole';
 import { useRoomSigns } from '../signs/roomSigns';
-import { useLetterKeysPref } from './useConsoleKeys';
-import { consolePanelId, useRoomConsole, type ConsoleFace } from './consoleContext';
-import { FACE_KEY, FACE_LABEL, PLATE_CONTROLS, PRACTICE_CONTROLS } from './consoleControls';
+import { useRoomConsole } from './consoleContext';
+import { PLATE_CONTROLS, PRACTICE_CONTROLS } from './consoleControls';
 
 const TRAIN_PANEL_ID = 'mroom-train';
-
-const DECODE_FACES: readonly { face: ConsoleFace; Icon: LucideIcon; title: string }[] = [
-  { face: 'spatial', Icon: Sparkles, title: 'The room, decoded in the memory language' },
-  { face: 'code', Icon: Code2, title: 'The solution, with the lines each sign mentions' },
-  { face: 'similar', Icon: Layers, title: 'Rooms solved alike, and rooms remembered alike' },
-];
 
 /** Any practice that owns the plate keeps the fold open, so its controls stay reachable. */
 function usePracticeRunning(): boolean {
@@ -155,40 +142,14 @@ function TrainPanel({
   );
 }
 
-function ShortcutsButton() {
-  const { setHelpOpen } = useMemoryRoomStudy();
-  return (
-    <button
-      type="button"
-      className="mroom-dock__help"
-      aria-label="Keyboard shortcuts"
-      aria-haspopup="dialog"
-      title="Keyboard shortcuts (?)"
-      onClick={() => setHelpOpen(true)}
-    >
-      <Keyboard aria-hidden="true" />
-      <kbd aria-hidden="true">?</kbd>
-    </button>
-  );
-}
-
 /**
- * The floating instrument dock under the plate: how to look at the painting
- * (Plate), which face of the console to read it through (Decode), the Train
- * fold, and the one keyboard sheet.
- *
- * Reads only the console context; everything that moves with the scene (the
- * practice state, the toolbar's pressed states) sits in the small leaves
- * above, so hovering the plate does not re-render the dock.
+ * The floating instrument dock under the plate: Plate controls and the Practice
+ * fold (`Train`). Panel face switching lives directly in the console tabs.
  */
 export function RoomDock({
   onOpenSweep,
   blitzDisabled,
 }: Readonly<{ onOpenSweep: () => void; blitzDisabled: boolean }>) {
-  const { face, setFace } = useRoomConsole();
-  // The key hints follow the cheat sheet's switch: no printed letter that
-  // does nothing.
-  const [letterKeys] = useLetterKeysPref();
   const [trainOpen, setTrainOpen] = useState(false);
   const toggleTrain = useCallback(() => setTrainOpen((open) => !open), []);
   const engageTrain = useCallback(() => setTrainOpen(true), []);
@@ -202,30 +163,7 @@ export function RoomDock({
           help={false}
           className="mroom-dock__plate"
         />
-        <div className="mroom-dock__decode" role="group" aria-label="Decode">
-          {DECODE_FACES.map(({ face: candidate, Icon, title }) => (
-            <button
-              key={candidate}
-              type="button"
-              className="mroom-dock__face"
-              aria-pressed={face === candidate}
-              aria-controls={consolePanelId(candidate)}
-              title={
-                letterKeys || candidate === 'code' ? `${title} (${FACE_KEY[candidate]})` : title
-              }
-              onClick={() => setFace(candidate, { reveal: true })}
-            >
-              <Icon aria-hidden="true" />
-              <span>{FACE_LABEL[candidate]}</span>
-              {/* C belongs to the study keys, which the switch leaves alone. */}
-              {letterKeys || candidate === 'code' ? (
-                <kbd aria-hidden="true">{FACE_KEY[candidate]}</kbd>
-              ) : null}
-            </button>
-          ))}
-        </div>
         <TrainToggle open={trainOpen} onToggle={toggleTrain} />
-        <ShortcutsButton />
       </div>
       <TrainPanel
         open={trainOpen}

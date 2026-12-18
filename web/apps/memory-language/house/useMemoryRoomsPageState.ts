@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useCatalog } from '@/content/catalogLive';
+import { canonicalItemId } from '@/lib/content/itemAliases';
 import { hasMemoryRoomSpecIdentity } from '@/content/memoryRoomSpecIdentities';
 import { subscribeAppUrl } from '@/lib/navigation/appRoute';
 import {
@@ -43,12 +44,24 @@ import {
 } from '@/surfaces/learning/learn/memory-rooms/useMemoryRoomWalk';
 import type { SidePanel } from './MemoryRoomsWorkspace';
 
-function readTarget(): MemoryRoomsHashTarget {
-  if (typeof location === 'undefined') return { view: 'room' };
-  return parseMemoryRoomsHash(location.hash, location.pathname) ?? { view: 'room' };
+function readTarget(requestedRoomSlug?: string): MemoryRoomsHashTarget {
+  const fallback = requestedRoomSlug
+    ? { problemId: canonicalItemId(requestedRoomSlug), view: 'room' as const }
+    : { view: 'room' as const };
+  if (typeof location === 'undefined') return fallback;
+  const parsed = parseMemoryRoomsHash(location.hash, location.pathname) ?? { view: 'room' as const };
+  return requestedRoomSlug && isMemoryRoomsFoyerTarget(parsed) ? fallback : parsed;
 }
 
-export function useMemoryRoomsPageState() {
+export interface MemoryRoomsPageStateOptions {
+  readonly requestedRoomSlug?: string | undefined;
+  readonly onGoFoyer?: (() => void) | undefined;
+}
+
+export function useMemoryRoomsPageState({
+  requestedRoomSlug,
+  onGoFoyer,
+}: MemoryRoomsPageStateOptions = {}) {
   const { source: catalogSource, loading: catalogLoading } = useCatalog();
   const { canMark: savePersonalization } = usePersonalizationAccess();
   const walk = useEntitledMemoryRoomWalk();
@@ -60,7 +73,7 @@ export function useMemoryRoomsPageState() {
   const everyRoom = scenesAllowed && libraryAllowed;
   const premiumUpgrade = useOptionalPremiumUpgrade();
   const auth = useAuthOptional();
-  const [target, setTarget] = useState<MemoryRoomsHashTarget>(readTarget);
+  const [target, setTarget] = useState<MemoryRoomsHashTarget>(() => readTarget(requestedRoomSlug));
   const targetRef = useRef(target);
   targetRef.current = target;
   const [sidePanel, setSidePanel] = useState<SidePanel>('decode');
@@ -87,25 +100,17 @@ export function useMemoryRoomsPageState() {
     return doors.length ? buildMemoryRoomWalk(doors) : null;
   }, [plan, walk]);
 
-  // A Practice set the learner opened this room from: the arrows walk that
-  // set's rooms, in its order, instead of the whole house. Only while the room
-  // on screen belongs to the set and no house scope was picked here — a jump
-  // to another room, or an explicit wing/floor, hands the walk back.
+  // A Practice set this room came from scopes the arrows until the user jumps elsewhere.
   const pagerSession = useGalleryPagerSession();
   const scopeDeps = usePagerScopeDeps();
   const practiceProblemId = target.problemId;
   const practiceWalk = useMemo(() => {
-    // Same walk the studio pager takes, "Skip done" included.
     const ids = practiceWalkIds(practiceProblemId);
     if (!ids) return null;
     const seen = new Set<string>();
     const doors = ids
       .map((itemId) => walk.door(itemId))
-      .filter((entry): entry is MemoryRoomDoor => {
-        if (!entry || seen.has(entry.itemId)) return false;
-        seen.add(entry.itemId);
-        return true;
-      });
+      .filter((entry): entry is MemoryRoomDoor => Boolean(entry && !seen.has(entry.itemId) && seen.add(entry.itemId)));
     return doors.length ? buildMemoryRoomWalk(doors) : null;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [practiceProblemId, walk, ...scopeDeps]);
@@ -116,11 +121,7 @@ export function useMemoryRoomsPageState() {
     !(planWalk && target.problemId && planWalk.door(target.problemId));
 
   const pagerWalk =
-    dueMode && dueQueue.walk.doors.length
-      ? dueQueue.walk
-      : practicing && practiceWalk
-        ? practiceWalk
-        : (planWalk ?? scopedWalk);
+    dueMode && dueQueue.walk.doors.length ? dueQueue.walk : practicing && practiceWalk ? practiceWalk : (planWalk ?? scopedWalk);
 
   useEffect(() => {
     const sync = () => {
@@ -164,18 +165,11 @@ export function useMemoryRoomsPageState() {
       : null,
   );
 
-  // A link to a room the house has not finished loading waits for it. Standing
-  // the first door in for it painted the wrong room — Two Sum, on every cold
-  // open — and the normalise effect below then wrote that stand-in into the
-  // URL, so the room asked for was lost until a reload found it already loaded.
-  // Still loading: the API catalog, the dev preview rooms, or — for a room the
-  // house has but this viewer's walk does not — the entitlements that open it.
+  // Wait for API catalog, dev preview rooms, or entitlements before standing in another door.
   const stillLoading = (id: string | undefined) =>
     Boolean(id) &&
     !walk.door(id) &&
-    (house.door(id)
-      ? !accessResolved || !libraryResolved || Boolean(walk.settling)
-      : catalogLoading || house.settling);
+    (house.door(id) ? !accessResolved || !libraryResolved || Boolean(walk.settling) : catalogLoading || house.settling);
   // Latched per link: once its door has been decided, a later re-check (a
   // session revalidation on tab focus, a catalog refresh on sign-in) must not
   // tear the workspace back down to the loading state.
@@ -484,19 +478,18 @@ export function useMemoryRoomsPageState() {
     [go],
   );
 
+  useEffect(() => {
+    if (!requestedRoomSlug || !isMemoryRoomsFoyerTarget(targetRef.current)) return;
+    setTarget({ problemId: canonicalItemId(requestedRoomSlug), view: 'room' });
+  }, [requestedRoomSlug]);
+
   const goHome = useCallback(() => {
     go(
-      {
-        problemId: undefined,
-        compareId: undefined,
-        roomId: undefined,
-        due: undefined,
-        scope: undefined,
-        view: 'room',
-      },
+      { problemId: undefined, compareId: undefined, roomId: undefined, due: undefined, scope: undefined, view: 'room' },
       { replace: false },
     );
-  }, [go]);
+    onGoFoyer?.();
+  }, [go, onGoFoyer]);
 
   const onPlanChange = useCallback(
     (itemIds: readonly string[] | null) => {
