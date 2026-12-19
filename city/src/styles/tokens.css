@@ -1,0 +1,173 @@
+@font-face {
+  font-family: 'Fraunces';
+  src: url('../assets/fonts/fraunces-latin-normal-500.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Fraunces';
+  src: url('../assets/fonts/fraunces-latin-italic-600.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url('../assets/fonts/inter-latin-normal-400.woff2') format('woff2');
+  font-weight: 400 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url('../assets/fonts/inter-latin-normal-700.woff2') format('woff2');
+  font-weight: 600 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('../assets/fonts/jetbrains-mono-latin-normal-400.woff2') format('woff2');
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+
+  /* Obsidian Museum / Diorama Dark palette */
+  --canvas: #090e0b;
+  --canvas-deep: #060a08;
+  --surface: #111a14;
+  --surface-raised: #17231b;
+  --surface-glass: rgba(9, 14, 11, 0.86);
+
+  --ink: #edf3ef;
+  --ink-secondary: #b9cabf;
+  --ink-muted: #8ea396;
+  --ink-dim: #667d70;
+
+  --accent: #3ddc84;
+  --accent-strong: #5ee99b;
+  --accent-soft: rgba(61, 220, 132, 0.12);
+  --accent-border: rgba(61, 220, 132, 0.34);
+
+  --brass: #e8b04b;
+  --brass-soft: rgba(232, 176, 75, 0.13);
+  --brass-border: rgba(232, 176, 75, 0.36);
+
+  --crimson: #e56a5a;
+  --crimson-soft: rgba(229, 106, 90, 0.12);
+
+  --teal: #57c4be;
+  --rule: rgba(190, 224, 202, 0.11);
+  --rule-strong: rgba(190, 224, 202, 0.22);
+
+  /* Typography */
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Motion (emil-design-eng) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --t-fast: 140ms;
+  --t-base: 210ms;
+  --t-modal: 260ms;
+
+  /* Layout */
+  --max-w: 1280px;
+  --measure: 68ch;
+  --header-h: 64px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background:
+    radial-gradient(980px 460px at 14% -8%, rgba(61, 220, 132, 0.065), transparent 62%),
+    radial-gradient(760px 420px at 88% 0%, rgba(232, 176, 75, 0.055), transparent 60%),
+    var(--canvas);
+  color: var(--ink);
+  overflow-x: clip;
+}
+
+img,
+svg,
+canvas {
+  display: block;
+}
+
+img {
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

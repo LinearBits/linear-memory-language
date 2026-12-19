@@ -1,0 +1,303 @@
+{
+  "version": "v2.0",
+  "counts": {
+    "settings": 19,
+    "beacons": 32,
+    "props": 43,
+    "musicSignatures": 25,
+    "channels": 3,
+    "characters": 14,
+    "inferenceCues": 26
+  },
+  "settings": [
+    {
+      "id": "pantry-run",
+      "name": "Pantry / locker wall / shoe-cubby wall",
+      "structure": "Array / list"
+    },
+    {
+      "id": "compositor-bench",
+      "name": "Compositor's bench",
+      "structure": "String"
+    },
+    {
+      "id": "key-cabinet",
+      "name": "Entry-hall key cabinet",
+      "structure": "Hash map / set"
+    },
+    {
+      "id": "plate-tower",
+      "name": "Plain tower of stacked plates",
+      "structure": "Stack"
+    },
+    {
+      "id": "ticket-hallway",
+      "name": "Ticket hallway",
+      "structure": "Queue"
+    },
+    {
+      "id": "chain-workshop",
+      "name": "Chain workshop",
+      "structure": "Linked list"
+    },
+    {
+      "id": "stairwell-landing",
+      "name": "Stairwell landing (split staircase)",
+      "structure": "Tree"
+    },
+    {
+      "id": "detective-corkboard",
+      "name": "Detective case room",
+      "structure": "Graph"
+    },
+    {
+      "id": "partition-maze",
+      "name": "Partition maze",
+      "structure": "Maze"
+    },
+    {
+      "id": "tiled-floor",
+      "name": "Tiled floor room",
+      "structure": "Grid / matrix"
+    },
+    {
+      "id": "trophy-shelf",
+      "name": "Trophy shelf",
+      "structure": "Heap"
+    },
+    {
+      "id": "nesting-drawers",
+      "name": "Wall of tiny nesting drawers",
+      "structure": "Trie"
+    },
+    {
+      "id": "hotel-booking-board",
+      "name": "Hotel booking board",
+      "structure": "Intervals / ranges"
+    },
+    {
+      "id": "conveyor-slot",
+      "name": "Conveyor — the parcel slot",
+      "structure": "Stream"
+    },
+    {
+      "id": "gear-machine",
+      "name": "Gears inside a real functioning machine",
+      "structure": "Recursion / call stack"
+    },
+    {
+      "id": "lantern-corridors",
+      "name": "Lantern corridor junction",
+      "structure": "Weighted graph / shortest path"
+    },
+    {
+      "id": "breaker-panel",
+      "name": "Breaker panel",
+      "structure": "Range query / segment tree"
+    },
+    {
+      "id": "workshop-bench",
+      "name": "Workshop bench (design)",
+      "structure": "Design / system"
+    },
+    {
+      "id": "bike-stand",
+      "name": "The bike assembly stand (topological sort)",
+      "structure": "Topological sort (mandated analogy)"
+    }
+  ],
+  "beacons": [
+    {
+      "id": "big-head",
+      "name": "DP direction proportions",
+      "family": "Paradigm",
+      "meaning": "Dynamic-programming direction: enlarged mind/head means top-down memoization; enlarged waist-down lower body means bottom-up construction"
+    },
+    {
+      "id": "rolled-sheet",
+      "name": "Rolled sheet",
+      "family": "Paradigm",
+      "meaning": "Rolled-state DP: the running best-so-far in `O(1)` space"
+    },
+    {
+      "id": "greedy-grab",
+      "name": "Greedy grab",
+      "family": "Paradigm",
+      "meaning": "Greedy choice: the locally best pick every step, never revisited"
+    },
+    {
+      "id": "minions",
+      "name": "Minions",
+      "family": "Paradigm",
+      "meaning": "Divide and conquer: subproblems return partial results"
+    },
+    {
+      "id": "minion-basket",
+      "name": "Laughing minion with a basket",
+      "family": "Paradigm",
+      "meaning": "A subproblem has succeeded and is returning a value for combination"
+    },
+    {
+      "id": "sad-return",
+      "name": "Sad empty-handed return",
+      "family": "Paradigm",
+      "meaning": "A failed recursive branch: undo the latest choice and backtrack"
+    },
+    {
+      "id": "barrier",
+      "name": "Barrier before the walk",
+      "family": "Paradigm",
+      "meaning": "Pruning / branch-and-bound: cut the branch before descending"
+    },
+    {
+      "id": "gear-nest",
+      "name": "Gear nest",
+      "family": "Paradigm",
+      "meaning": "Pure recursion: smaller gears repeat the same job and the smallest gear is the base case"
+    },
+    {
+      "id": "family-table",
+      "name": "Family table",
+      "family": "Structure-transform",
+      "meaning": "Union-find: join two sets; the root is the family head"
+    },
+    {
+      "id": "shortest-rope",
+      "name": "Shortest rope first",
+      "family": "Structure-transform",
+      "meaning": "Minimum spanning tree (Kruskal): cheapest edge first; skip any edge that closes a loop"
+    },
+    {
+      "id": "re-link",
+      "name": "Re-link",
+      "family": "Structure-transform",
+      "meaning": "Linked-list surgery: pointer rewiring"
+    },
+    {
+      "id": "booking-board",
+      "name": "Hotel booking board",
+      "family": "Structure-transform",
+      "meaning": "Sweep line, active intervals, overlap counting, room allocation; merging = overlapping bookings fused into one longer slat"
+    },
+    {
+      "id": "tile-march",
+      "name": "Tile march",
+      "family": "Traversal",
+      "meaning": "Matrix simulation: the same rule applied cell by cell, in place — each tile changes by the board's _current_ state alone (neighbours' present values, a fixed rule)"
+    },
+    {
+      "id": "looping-footprints",
+      "name": "Looping footprints",
+      "family": "Traversal",
+      "meaning": "Cycle detection by a visited set: you have been here before"
+    },
+    {
+      "id": "two-walkers",
+      "name": "Two walkers",
+      "family": "Traversal",
+      "meaning": "Cycle detection by fast and slow pointers (Floyd)"
+    },
+    {
+      "id": "lamp-carrier",
+      "name": "Lamp at the junction",
+      "family": "Traversal",
+      "meaning": "Shortest path on a weighted graph (Dijkstra family): settle the nearest unsettled node next"
+    },
+    {
+      "id": "sliding-window",
+      "name": "One real sliding window",
+      "family": "Search & order",
+      "meaning": "Sliding-window technique"
+    },
+    {
+      "id": "two-windows",
+      "name": "Two real sliding windows",
+      "family": "Search & order",
+      "meaning": "Two-pointer technique — two independent indices over two sequences (selector below)"
+    },
+    {
+      "id": "long-arms",
+      "name": "Long reaching arms",
+      "family": "Search & order",
+      "meaning": "Two pointers spanning a sequence or interval"
+    },
+    {
+      "id": "too-hot-too-cold",
+      "name": "Too hot, too cold",
+      "family": "Search & order",
+      "meaning": "Binary search: test the midpoint and discard the impossible half"
+    },
+    {
+      "id": "split-staircase",
+      "name": "Split staircase",
+      "family": "Search & order",
+      "meaning": "Binary-search-tree lookup: compare at the node, discard one subtree, descend into the other"
+    },
+    {
+      "id": "taller-arrival",
+      "name": "Taller arrival",
+      "family": "Search & order",
+      "meaning": "Monotonic stack: pop until order is restored"
+    },
+    {
+      "id": "shorter-arrival",
+      "name": "Shorter arrival",
+      "family": "Search & order",
+      "meaning": "Monotonic increasing histogram stack: a shorter height pops taller bars"
+    },
+    {
+      "id": "shelf-rank",
+      "name": "Shelf rank",
+      "family": "Search & order",
+      "meaning": "Heap push/pop loop (size-k heap, k-th largest, top-k, merge-k, a priority queue popped in order)"
+    },
+    {
+      "id": "shuffled-deck",
+      "name": "Shuffled deck",
+      "family": "Search & order",
+      "meaning": "Random choice or randomized selection (a quickselect pivot, a reservoir keep, a shuffle)"
+    },
+    {
+      "id": "height-lineup",
+      "name": "Height lineup",
+      "family": "Data cue",
+      "meaning": "Greater value — a data cue, not a technique: it stages comparisons"
+    },
+    {
+      "id": "prefix-suffix-pass",
+      "name": "Prefix and suffix pass",
+      "family": "Natural modifier anchor",
+      "meaning": "Prefix and suffix accumulation when the two passes are the whole solution"
+    },
+    {
+      "id": "chalk-pair",
+      "name": "Chalk pair",
+      "family": "Substrate & structure-star",
+      "meaning": "Math / cipher: a closed-form mapping"
+    },
+    {
+      "id": "byte-switches",
+      "name": "Byte switches",
+      "family": "Substrate & structure-star",
+      "meaning": "Bit manipulation"
+    },
+    {
+      "id": "magnifying-glass",
+      "name": "Magnifying glass",
+      "family": "Substrate & structure-star",
+      "meaning": "The data structure itself is the idea (structure-star rooms, §4.3)"
+    },
+    {
+      "id": "open-machine",
+      "name": "Open machine",
+      "family": "Substrate & structure-star",
+      "meaning": "Designing the object: its API is the room, its internals are the structures"
+    },
+    {
+      "id": "null-doorway",
+      "name": "Mr. Null through a doorway",
+      "family": "Validity marker",
+      "meaning": "That placement or choice is invalid"
+    }
+  ]
+}
