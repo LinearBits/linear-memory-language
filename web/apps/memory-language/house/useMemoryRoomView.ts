@@ -12,6 +12,7 @@ import { hasPublishedSceneBookMemoryRooms } from "@/content/memoryRooms/sceneBoo
 import { roomHookLine } from "@/lib/memory/roomHookCopy";
 import { useMemoryRoomChoice } from "@/store/persistence/memoryRoomChoices";
 import { usePersonalizationAccess } from "@/hooks/usePersonalizationAccess";
+import { useAuthOptional } from "@/platform/session/authContext";
 import type { ProblemMemoryRoom } from "@/surfaces/learning/learn/memory-room/problemMemoryRooms";
 import {
   problemMemoryRoomsForPayload,
@@ -79,7 +80,8 @@ export function useMemoryRoomView(
   const chosen = canMark ? storedChoice : undefined;
   const { allowed: scenesAllowed } = usePremiumFeature(PROBLEM_SCENES);
   const { allowed: libraryAllowed } = usePremiumFeature(PREMIUM_CONTENT);
-  const everyRoom = scenesAllowed && libraryAllowed;
+  const auth = useAuthOptional();
+  const everyRoom = scenesAllowed && libraryAllowed && auth?.isAnonymous !== true;
   const hasPublishedReplacement = hasPublishedSceneBookMemoryRooms([
     door.itemId,
     door.pluginId,

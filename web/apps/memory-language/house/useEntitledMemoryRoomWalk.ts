@@ -32,6 +32,7 @@
 import { useMemo } from 'react';
 import { useCatalog } from '@/content/catalogLive';
 import type { CatalogAccessVerdict } from '@/content/catalogLock';
+import { useAuthOptional } from '@/platform/session/authContext';
 import { useCatalogItemVerdict } from '@/surfaces/learning/learn/premium/CatalogItemGate';
 import {
   PREMIUM_CONTENT,
@@ -97,10 +98,11 @@ export function useEntitledMemoryRoomWalkFrom(walk: HouseMemoryRoomWalk): Entitl
   const { catalog } = useCatalog();
   const { allowed: scenesAllowed } = usePremiumFeature(PROBLEM_SCENES);
   const { allowed: libraryAllowed } = usePremiumFeature(PREMIUM_CONTENT);
-  // Every plan holds problem_scenes (migration 270); only premium_content
-  // (migration 306) opens the Pro library's rooms. Anyone short of both walks
-  // door by door on the catalog verdict below.
-  const everyRoom = scenesAllowed && libraryAllowed;
+  const auth = useAuthOptional();
+  // Both flags now sit on the Free plan, so `freePlanIncludes` makes them true
+  // before sign-in too. Mirror `CatalogItemGate`: a signed-out visitor still
+  // walks door by door so `requires_auth` rooms stay withheld instead of 401ing.
+  const everyRoom = scenesAllowed && libraryAllowed && auth?.isAnonymous !== true;
   const verdictFor = useCatalogItemVerdict();
 
   return useMemo(() => {
