@@ -8,6 +8,7 @@ import {
   type RoomSceneRooms,
 } from '@linearbits/rooms-3d/RoomScene';
 import { RoomSceneHost } from '../RoomSceneHost';
+import { IconArrowLeft, IconArrowRight } from '../components/Icons';
 
 const CITY_ROOMS: RoomSceneRooms = { kits: BIG_O_CITY_KIT_ROOMS };
 const SCENE_CLASSES: RoomSceneClassNames = {
@@ -52,7 +53,6 @@ export function CityPage({ embedded, chamber, onSelectChamber }: CityPageProps) 
   const [stageInView, setStageInView] = useState(true);
 
   const room = roomFor(city, chamber);
-  const roomIndex = city.rooms.findIndex((candidate) => candidate.id === room.id);
 
   useEffect(() => {
     if (!embedded) return;
@@ -119,11 +119,12 @@ export function CityPage({ embedded, chamber, onSelectChamber }: CityPageProps) 
         }
       >
         <RoomScene
-          palace={city}
           room={room}
+          palace={city}
           rooms={CITY_ROOMS}
-          classNames={SCENE_CLASSES}
           active={pageVisible && stageInView}
+          classNames={SCENE_CLASSES}
+          rendererFallback={embedded ? 'The 3D view is unavailable.' : DISTRICT_FALLBACK}
         />
       </RoomSceneHost>
     </div>
@@ -150,7 +151,7 @@ export function CityPage({ embedded, chamber, onSelectChamber }: CityPageProps) 
         <aside className="city-plaque" aria-live="polite">
           <div>
             <span className="pill pill-brass mono">
-              District {roomIndex + 1} of {city.rooms.length}
+              District {room.order} of {city.rooms.length}
             </span>
             <h2>{room.title}</h2>
           </div>
@@ -181,6 +182,29 @@ export function CityPage({ embedded, chamber, onSelectChamber }: CityPageProps) 
               </p>
             </div>
           )}
+
+          <div style={{ display: 'flex', gap: '8px', paddingTop: '6px' }}>
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm"
+              style={{ flex: 1 }}
+              onClick={() =>
+                handleSelect(city.rooms[(room.order + city.rooms.length - 2) % city.rooms.length]!.id)
+              }
+            >
+              <IconArrowLeft width={15} height={15} />
+              Previous
+            </button>
+            <button
+              type="button"
+              className="btn btn-primary btn-sm"
+              style={{ flex: 1 }}
+              onClick={() => handleSelect(city.rooms[room.order % city.rooms.length]!.id)}
+            >
+              Next
+              <IconArrowRight width={15} height={15} />
+            </button>
+          </div>
         </aside>
       </div>
 
@@ -196,7 +220,7 @@ export function CityPage({ embedded, chamber, onSelectChamber }: CityPageProps) 
           All {city.rooms.length} districts
         </h2>
         <div className="district-grid">
-          {city.rooms.map((candidate, idx) => (
+          {city.rooms.map((candidate) => (
             <button
               key={candidate.id}
               type="button"
@@ -205,7 +229,7 @@ export function CityPage({ embedded, chamber, onSelectChamber }: CityPageProps) 
               onClick={() => handleSelect(candidate.id)}
             >
               <strong>
-                {idx + 1}. {candidate.title}
+                {String(candidate.order).padStart(2, '0')}. {candidate.title}
               </strong>
               <span>{candidate.complexity || candidate.id}</span>
             </button>
