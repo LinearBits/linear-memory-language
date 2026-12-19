@@ -70,9 +70,9 @@ export function useMemoryRoomsPageState({
   const verdictFor = useCatalogItemVerdict();
   const { allowed: scenesAllowed, resolved: accessResolved } = usePremiumFeature(PROBLEM_SCENES);
   const { allowed: libraryAllowed, resolved: libraryResolved } = usePremiumFeature(PREMIUM_CONTENT);
-  const everyRoom = scenesAllowed && libraryAllowed;
-  const premiumUpgrade = useOptionalPremiumUpgrade();
   const auth = useAuthOptional();
+  const everyRoom = scenesAllowed && libraryAllowed && auth?.isAnonymous !== true;
+  const premiumUpgrade = useOptionalPremiumUpgrade();
   const [target, setTarget] = useState<MemoryRoomsHashTarget>(() => readTarget(requestedRoomSlug));
   const targetRef = useRef(target);
   targetRef.current = target;
@@ -532,10 +532,8 @@ export function useMemoryRoomsPageState({
       candidate: MemoryRoomDoor | null | undefined,
     ): candidate is MemoryRoomDoor => {
       if (!candidate || candidate.localPreviewOnly || candidate.previewImageUrl) return false;
-      if (import.meta.env.DEV && import.meta.env.MODE !== 'test') {
-        const verdict = verdictFor(candidate.itemId);
-        if (!everyRoom && (verdict.locked || verdict.reason !== undefined)) return false;
-      }
+      const verdict = verdictFor(candidate.itemId);
+      if (!everyRoom && (verdict.locked || verdict.reason !== undefined)) return false;
       return true;
     };
     const next = pagerWalk.step(door.itemId, 1);

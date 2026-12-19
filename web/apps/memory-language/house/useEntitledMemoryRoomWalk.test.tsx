@@ -18,8 +18,13 @@ const walled = (reason: "sign-in" | "plan"): CatalogAccessVerdict => ({
 
 const viewer = {
   everyRoom: false,
+  isAnonymous: false,
   verdict: (_itemId: string): CatalogAccessVerdict => OPEN,
 };
+
+vi.mock("@/platform/session/authContext", () => ({
+  useAuthOptional: () => ({ isAnonymous: viewer.isAnonymous }),
+}));
 
 vi.mock("@/surfaces/learning/learn/premium/premiumFeatures", () => ({
   DEPTH_ROOMS: "depth_rooms",
@@ -151,8 +156,21 @@ describe("useEntitledMemoryRoomWalk", () => {
     // boots empty — an empty house would make every assertion below vacuous.
     setLiveCatalog(staticCatalog, "static");
     viewer.everyRoom = false;
+    viewer.isAnonymous = false;
     viewer.verdict = () => OPEN;
     house.extra = [];
+  });
+
+  it("withholds sign-in-gated rooms for anonymous visitors even when both flags sit on the Free plan", () => {
+    const total = partition(1, 5);
+    viewer.everyRoom = true;
+    viewer.isAnonymous = true;
+
+    const { result } = renderHook(() => useEntitledMemoryRoomWalk());
+    expect(result.current.doors).toHaveLength(1);
+    expect(result.current.total).toBe(total);
+    expect(result.current.withheld).toBe(total - 1);
+    expect(result.current.limit).toBe("sign-in");
   });
 
   it("walks the whole house for a problem_scenes holder", () => {

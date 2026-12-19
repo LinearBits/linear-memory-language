@@ -166,6 +166,8 @@ export function CityWorldStage({
 
           <div className="flex flex-wrap items-center gap-1.5">
             <select
+              id="city-district-select"
+              name="district"
               aria-label="Choose a district"
               value={room.id}
               onChange={(event) => selectChamber(event.target.value)}
