@@ -1,14 +1,20 @@
-# Big O City · LinearBits Memory Language
+# The Memory Language & Big O City · LinearBits
 
-> Interactive 3D city and open Memory Room library mapping 380 coding interview problems across 22 topics to visual rooms, patterns, and Big-O complexity cues.
+> Open human language for visual-spatial learning: 40-section grammar (v3.1 Human Inference + v2.19), 36-peg Memory Alphabet, 14-character cast, 26 causal inference cues, and Big O City — Dialect 01 (380 rooms across 22 topics and 16 3D districts).
 
 ## Surfaces
 
-- [Big O City (3D world)](https://city.linearbits.com/): Explore 16 architectural districts representing algorithmic paradigms and data structures.
-- [Memory Room Gallery](https://city.linearbits.com/?view=gallery): Browse and filter 380 illustrated problem rooms by topic, pattern, and complexity.
+- [Overview](https://city.linearbits.com/): Manifesto, four-step causal inference contract, and language layers.
+- [The Grammar](https://city.linearbits.com/?page=grammar): Topic-by-topic reader across all 40 sections.
+- [Memory Alphabet](https://city.linearbits.com/?page=alphabet): 36 physical pegs (0–9, A–Z) with addresses, actions, and prompts.
+- [The Cast](https://city.linearbits.com/?page=cast): 14 recurring owners, free cast, and trap devil.
+- [Inference Cues](https://city.linearbits.com/?page=cues): 26 interactive 1–2 hop visual inference puzzles.
+- [Big O City 3D](https://city.linearbits.com/?page=city): 16 interactive 3D architectural districts.
+- [Room Library](https://city.linearbits.com/?view=gallery): Browse and filter 380 illustrated rooms.
+- [Extend](https://city.linearbits.com/?page=extend): Adapt the grammar to any domain with the v3.1 room spec template.
 - [Room catalog JSON](https://city.linearbits.com/data/rooms.json): Machine-readable index of all 380 rooms.
 
-## Topics
+## Dialect 01 Topics
 
 - **arrays** (29 rooms): https://city.linearbits.com/?view=gallery&course=arrays
 - **strings** (39 rooms): https://city.linearbits.com/?view=gallery&course=strings
@@ -35,5 +41,5 @@
 
 ## Optional
 
-- [LinearBits Memory System](https://linearbits.com/learn/memory): Interactive Memory Language lessons, quizzes, and study workspace.
-- [Full room directory](https://city.linearbits.com/llms-full.txt): Plain-text list of all 380 rooms with patterns, complexities, and scene cues.
+- [LinearBits Learn Reader](https://linearbits.com/learn/memory-language): Interactive lessons, quizzes, and study workspace.
+- [Full room directory](https://city.linearbits.com/llms-full.txt): Plain-text list of all 380 rooms.

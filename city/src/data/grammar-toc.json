@@ -1,0 +1,402 @@
+[
+  {
+    "id": "v3-0-revision-map-and-precedence",
+    "num": "v3.0",
+    "title": "Revision map and precedence",
+    "fullTitle": "0. Revision map and precedence — 2026-10-24",
+    "group": "Human Inference v3.1",
+    "summary": "This is the consolidated authoring contract for new Memory Room plates. The v2.19 grammar remains the source for room addresses, owners, beacons, modifiers, setti…",
+    "bytes": 3953,
+    "edition": "v3"
+  },
+  {
+    "id": "v3-1-the-core-philosophy-invariant-bound-strangeness",
+    "num": "v3.1",
+    "title": "The Core Philosophy: Invariant-Bound Strangeness",
+    "fullTitle": "1. The Core Philosophy: Invariant-Bound Strangeness",
+    "group": "Human Inference v3.1",
+    "summary": "The foundational law of human mnemonics (the Von Restorff bizarreness effect) is: humans remember strange things. An ordinary room of a person writing in a notebo…",
+    "bytes": 11562,
+    "edition": "v3"
+  },
+  {
+    "id": "v3-2-the-four-temporal-staging-modes",
+    "num": "v3.2",
+    "title": "The Four Temporal Staging Modes",
+    "fullTitle": "2. The Four Temporal Staging Modes",
+    "group": "Human Inference v3.1",
+    "summary": "An algorithm is a dynamic process across time ($t0 \\to t{\\text{curr}} \\to t{\\text{end}}$), whereas a plate is a single frozen frame. To enable a human to infer th…",
+    "bytes": 4528,
+    "edition": "v3"
+  },
+  {
+    "id": "v3-3-style-archetype-modes",
+    "num": "v3.3",
+    "title": "Style & Archetype Modes",
+    "fullTitle": "3. Style & Archetype Modes",
+    "group": "Human Inference v3.1",
+    "summary": "To balance mnemonic recall with grounded physical realism, v3.1 supports four Archetype Modes:",
+    "bytes": 1186,
+    "edition": "v3"
+  },
+  {
+    "id": "v3-4-meta-attributes-legacy-markers-and-physical-work",
+    "num": "v3.4",
+    "title": "Meta-Attributes: Legacy Markers and Physical Work",
+    "fullTitle": "4. Meta-Attributes: Legacy Markers and Physical Work",
+    "group": "Human Inference v3.1",
+    "summary": "Retain v2.19 rug stripes for difficulty and the verified environmental growth family. New plates may also show work through tangible physical friction and scale. …",
+    "bytes": 1825,
+    "edition": "v3"
+  },
+  {
+    "id": "v3-5-the-unified-3-7-inference-engine-the-4-meta-families",
+    "num": "v3.5",
+    "title": "The Unified §3.7 Inference Engine & The 4 Meta-Families",
+    "fullTitle": "5. The Unified §3.7 Inference Engine & The 4 Meta-Families",
+    "group": "Human Inference v3.1",
+    "summary": "The 26 formal inference cues from v2.19 are organized into four Cognitive Meta-Families. Each family addresses a fundamental category of algorithmic reasoning:",
+    "bytes": 2953,
+    "edition": "v3"
+  },
+  {
+    "id": "v3-6-the-4-step-causal-deduction-ladder-counterfactual-simulator",
+    "num": "v3.6",
+    "title": "The 4-Step Causal Deduction Ladder & Counterfactual Simulator",
+    "fullTitle": "6. The 4-Step Causal Deduction Ladder & Counterfactual Simulator",
+    "group": "Human Inference v3.1",
+    "summary": "The v3.1 Retrieval Loop extends the v2.19 recall sequence with an Active Causal Deduction Ladder:",
+    "bytes": 1609,
+    "edition": "v3"
+  },
+  {
+    "id": "v3-7-the-v3-1-additive-spec-schema",
+    "num": "v3.7",
+    "title": "The v3.1 Additive Spec Schema",
+    "fullTitle": "7. The v3.1 Additive Spec Schema",
+    "group": "Human Inference v3.1",
+    "summary": "yaml room:   # Metadata   problem: string               # Problem slug (e.g. 'trapping-rain-water')   id: string                    # Canonical problem id   gramm…",
+    "bytes": 3822,
+    "edition": "v3"
+  },
+  {
+    "id": "v3-8-automated-prompt-generation-engine",
+    "num": "v3.8",
+    "title": "Automated Prompt Generation Engine",
+    "fullTitle": "8. Automated Prompt Generation Engine",
+    "group": "Human Inference v3.1",
+    "summary": "In v3.1, authors keep one source of truth for spec facts and compile or reconcile the render prompt from room::",
+    "bytes": 545,
+    "edition": "v3"
+  },
+  {
+    "id": "v3-9-qa-verification-checklist-for-human-inference",
+    "num": "v3.9",
+    "title": "QA & Verification Checklist for Human Inference",
+    "fullTitle": "9. QA & Verification Checklist for Human Inference",
+    "group": "Human Inference v3.1",
+    "summary": "A v3.1 room ships only if it passes these tests:",
+    "bytes": 1681,
+    "edition": "v3"
+  },
+  {
+    "id": "v3-10-the-major-programming-paradigm-visual-paradox-catalog",
+    "num": "v3.10",
+    "title": "The Major Programming Paradigm Visual Paradox Catalog",
+    "fullTitle": "10. The Major Programming Paradigm Visual Paradox Catalog",
+    "group": "Human Inference v3.1",
+    "summary": "To make memory rooms immediately recognizable across all software engineering domains, v3.0 maps the core invariants of major programming styles into canonical vi…",
+    "bytes": 5583,
+    "edition": "v3"
+  },
+  {
+    "id": "v3-11-the-expanded-12-weird-data-structure-appliances-comedic-whiteboard-reconstructors",
+    "num": "v3.11",
+    "title": "The Expanded 12 Weird Data Structure Appliances (Comedic Whiteboard Reconstructors)",
+    "fullTitle": "11. The Expanded 12 Weird Data Structure Appliances (Comedic Whiteboard Reconstructors)",
+    "group": "Human Inference v3.1",
+    "summary": "To recreate the core implementation of any problem on a whiteboard without memorizing line-by-line syntax, memory rooms use bizarre, comedic appliances. Each appl…",
+    "bytes": 13938,
+    "edition": "v3"
+  },
+  {
+    "id": "v3-12-the-palace-wings-architectural-typology-category-to-style-system",
+    "num": "v3.12",
+    "title": "The Palace Wings Architectural Typology (Category-to-Style System)",
+    "fullTitle": "12. The Palace Wings Architectural Typology (Category-to-Style System)",
+    "group": "Human Inference v3.1",
+    "summary": "Every problem category is housed in a distinct Palace Wing of Big O City. The architecture, materials, and lighting immediately inform the learner of the problem'…",
+    "bytes": 8818,
+    "edition": "v3"
+  },
+  {
+    "id": "v3-13-the-standardized-sequential-creation-flow-for-new-rooms",
+    "num": "v3.13",
+    "title": "The Standardized Sequential Creation Flow for New Rooms",
+    "fullTitle": "13. The Standardized Sequential Creation Flow for New Rooms",
+    "group": "Human Inference v3.1",
+    "summary": "When authoring or generating any new Memory Room, follow this strict 7-step sequence:",
+    "bytes": 1763,
+    "edition": "v3"
+  },
+  {
+    "id": "v3-14-visual-cast-role-prompts-for-micro-apps-tactile-stop-motion-puppets",
+    "num": "v3.14",
+    "title": "Visual Cast & Role Prompts for Micro-Apps (Tactile Stop-Motion Puppets)",
+    "fullTitle": "14. Visual Cast & Role Prompts for Micro-Apps (Tactile Stop-Motion Puppets)",
+    "group": "Human Inference v3.1",
+    "summary": "To render consistent character assets, micro-app avatars, and cast cards, LinearBits strictly employs the Handcrafted 1:12 Miniature Diorama & Tactile Stop-Motion…",
+    "bytes": 8308,
+    "edition": "v3"
+  },
+  {
+    "id": "v3-15-version-2-artwork-review-rules-additive-v3-1-clarification",
+    "num": "v3.15",
+    "title": "Version-2 artwork review rules (additive v3.1 clarification)",
+    "fullTitle": "15. Version-2 artwork review rules (additive v3.1 clarification)",
+    "group": "Human Inference v3.1",
+    "summary": "This section governs new human-inference asset variants. Existing room plates, character sheets, grammar v2.19 cues, and published choices remain available. A new…",
+    "bytes": 5845,
+    "edition": "v3"
+  },
+  {
+    "id": "00-intro",
+    "num": "Intro",
+    "title": "Overview & Four Layers",
+    "fullTitle": "The Memory Room Grammar — v2.19",
+    "group": "Foundation",
+    "summary": "The encoding standard for every problem memory room. A room is a realistic, walkable, human-scale interior that silently tells you how the problem is solved. A le…",
+    "bytes": 3321,
+    "edition": "v2"
+  },
+  {
+    "id": "01-1-prime-rules",
+    "num": "1",
+    "title": "Prime Rules",
+    "fullTitle": "1. Prime Rules",
+    "group": "Foundation",
+    "summary": "1. Walkable. Every room is a believable interior a person could step into: a floor, a    light source, a door or window, furniture at human scale. No abstract voi…",
+    "bytes": 4775,
+    "edition": "v2"
+  },
+  {
+    "id": "02-2-the-room-sentence",
+    "num": "2",
+    "title": "The Room Sentence",
+    "fullTitle": "2. The Room Sentence",
+    "group": "Foundation",
+    "summary": "Every room is one sentence in a fixed grammar:",
+    "bytes": 5531,
+    "edition": "v2"
+  },
+  {
+    "id": "03-3-owners-beacons-the-free-cast",
+    "num": "3",
+    "title": "Owners, Beacons & the Free Cast",
+    "fullTitle": "3. Owners, Beacons & the Free Cast",
+    "group": "Cast & Symbols",
+    "summary": "Owners, beacons and modifiers carry technique meaning; inference cues add a bounded relationship under those techniques:",
+    "bytes": 208238,
+    "edition": "v2"
+  },
+  {
+    "id": "04-3a-the-gear-law",
+    "num": "3a",
+    "title": "The Gear Law",
+    "fullTitle": "3a. The Gear Law — how the gearworks read",
+    "group": "Cast & Symbols",
+    "summary": "Recursion is never one gear: it is a cog turning a smaller cog turning a smaller cog, so the gearworks are only ever drawn with more than one cog visible — inside…",
+    "bytes": 2804,
+    "edition": "v2"
+  },
+  {
+    "id": "05-3b-the-light-law",
+    "num": "3b",
+    "title": "The Light Law",
+    "fullTitle": "3b. The Light Law — how the key light reads",
+    "group": "Cast & Symbols",
+    "summary": "Every room owes the grammar exactly one primary light source (§1.1, §9), and tone rides on its temperature (§8a). This law fixes where that source sits and what i…",
+    "bytes": 3696,
+    "edition": "v2"
+  },
+  {
+    "id": "06-4-choosing-the-anchor",
+    "num": "4",
+    "title": "Choosing the Anchor",
+    "fullTitle": "4. Choosing the Anchor",
+    "group": "Cast & Symbols",
+    "summary": "Resolution is mechanical. Rules fire for owners and beacons (§3.1–3.2) — never for humans, who fire nothing and certify nothing.",
+    "bytes": 6042,
+    "edition": "v2"
+  },
+  {
+    "id": "07-5-settings-lexicon",
+    "num": "5",
+    "title": "Settings Lexicon",
+    "fullTitle": "5. Settings Lexicon — structure → room",
+    "group": "World & Staging",
+    "summary": "The SETTING encodes the invariant-carrying structure — the one the solution maintains or queries. Input-delivery structures (the stream slot, the scanned array) n…",
+    "bytes": 85169,
+    "edition": "v2"
+  },
+  {
+    "id": "08-5a-mandated-analogies",
+    "num": "5a",
+    "title": "Mandated Analogies",
+    "fullTitle": "5a. Mandated Analogies — figures that ride along with a technique",
+    "group": "World & Staging",
+    "summary": "A handful of techniques are bound to one fixed figure. Where the technique appears, the figure appears: in the room, in the spec notes, in lesson copy, in narrati…",
+    "bytes": 3755,
+    "edition": "v2"
+  },
+  {
+    "id": "09-5b-the-house-the-route",
+    "num": "5b",
+    "title": "The House & the Route",
+    "fullTitle": "5b. The House & the Route — what makes this a memory system",
+    "group": "World & Staging",
+    "summary": "A room encodes one problem. A palace is rooms in a fixed order you can walk. Without the walk, 381 rooms are 381 islands and nothing indexes them — so the route i…",
+    "bytes": 2878,
+    "edition": "v2"
+  },
+  {
+    "id": "10-6-data-staging",
+    "num": "6",
+    "title": "Data Staging",
+    "fullTitle": "6. Data Staging",
+    "group": "World & Staging",
+    "summary": "The problem's data appears as physical objects the characters handle — or, when values are what the solution compares, as people:",
+    "bytes": 9206,
+    "edition": "v2"
+  },
+  {
+    "id": "11-7-difficulty-tint",
+    "num": "7",
+    "title": "Difficulty",
+    "fullTitle": "7. Difficulty — the rug's border stripes",
+    "group": "Signals & Emotion",
+    "summary": "Every room has one neutral rug or floor mat. Its countable border stripes alone encode catalog difficulty: Easy = 1, Medium = 2, Hard = 3. The base material is un…",
+    "bytes": 675,
+    "edition": "v2"
+  },
+  {
+    "id": "12-7a-complexity",
+    "num": "7a",
+    "title": "Runtime danger",
+    "fullTitle": "7a. Runtime danger — the whole room",
+    "group": "Signals & Emotion",
+    "summary": "The reference solution's verified time-complexity bound determines how dangerous the walkable interior feels. This is an environmental state, not a second prop, s…",
+    "bytes": 5316,
+    "edition": "v2"
+  },
+  {
+    "id": "13-8-the-oddity",
+    "num": "8",
+    "title": "The Oddity",
+    "fullTitle": "8. The Oddity — the turn, made impossible",
+    "group": "Signals & Emotion",
+    "summary": "Exactly one problem-specific impossible detail per room, beyond the fixed technique-bearing distortions already required by the grammar (DP body proportions, long…",
+    "bytes": 2814,
+    "edition": "v2"
+  },
+  {
+    "id": "14-8a-the-emotional-score",
+    "num": "8a",
+    "title": "The Emotional Score",
+    "fullTitle": "8a. The Emotional Score — faces, state & tone",
+    "group": "Signals & Emotion",
+    "summary": "Emotion rides on characters already counted in the density budget, so it is never left blank — and every face has a job. Three jobs, never confused:",
+    "bytes": 41325,
+    "edition": "v2"
+  },
+  {
+    "id": "15-8b-the-trap-door",
+    "num": "8b",
+    "title": "The Trap Door",
+    "fullTitle": "8b. The Trap Door — the wrong turn, optional",
+    "group": "Signals & Emotion",
+    "summary": "Rooms encode the solution; interviews are lost to the seductive wrong approach. When a problem has one canonical trap — the brute force everyone reaches for, the …",
+    "bytes": 3704,
+    "edition": "v2"
+  },
+  {
+    "id": "16-9-composition-readability",
+    "num": "9",
+    "title": "Composition & Readability",
+    "fullTitle": "9. Composition & Readability",
+    "group": "Authoring & Recall",
+    "summary": "Motion variants. When a room is animated (the video pipeline), the still is the law and motion may only replay it: the camera never leaves the doorway, there are …",
+    "bytes": 10040,
+    "edition": "v2"
+  },
+  {
+    "id": "17-10-the-encoder",
+    "num": "10",
+    "title": "The Encoder",
+    "fullTitle": "10. The Encoder — problem → room spec",
+    "group": "Authoring & Recall",
+    "summary": "Encoder inputs (provided, never inferred): the catalog slug, catalog difficulty, the course's designated reference solution, its exact time bound and any expected…",
+    "bytes": 10084,
+    "edition": "v2"
+  },
+  {
+    "id": "18-11-worked-examples",
+    "num": "11",
+    "title": "Worked Examples",
+    "fullTitle": "11. Worked Examples",
+    "group": "Authoring & Recall",
+    "summary": "These are current authoring examples. They use neutral difficulty stripes and the environmental danger of §7a; old published climb artwork remains legacy. Their r…",
+    "bytes": 42275,
+    "edition": "v2"
+  },
+  {
+    "id": "19-12-prompt-assembly",
+    "num": "12",
+    "title": "Prompt Assembly",
+    "fullTitle": "12. Prompt Assembly",
+    "group": "Authoring & Recall",
+    "summary": "Every render prompt is built from the spec, in this order, matching the house Veo/image conventions (paste-ready, [STYLE] verbatim, §3.6 paste blocks verbatim and…",
+    "bytes": 15132,
+    "edition": "v2"
+  },
+  {
+    "id": "20-13-qa-checklist",
+    "num": "13",
+    "title": "QA Checklist",
+    "fullTitle": "13. QA Checklist — a room ships only if all pass",
+    "group": "Authoring & Recall",
+    "summary": "",
+    "bytes": 21738,
+    "edition": "v2"
+  },
+  {
+    "id": "21-14-roster-notes-open-slots-owner-decisions",
+    "num": "14",
+    "title": "Roster Notes, Open Slots & Owner Decisions",
+    "fullTitle": "14. Roster Notes, Open Slots & Owner Decisions",
+    "group": "Authoring & Recall",
+    "summary": "The v2.0 roster (2026-08-19) — the ownership inversion:",
+    "bytes": 7724,
+    "edition": "v2"
+  },
+  {
+    "id": "22-15-the-retrieval-loop",
+    "num": "15",
+    "title": "The Retrieval Loop",
+    "fullTitle": "15. The Retrieval Loop — where the memory is actually built",
+    "group": "Authoring & Recall",
+    "summary": "Rooms encode; retrieval is what turns an illustration into a locus. This was a note in the appendix through v1.5, which had it exactly backwards: a memory system …",
+    "bytes": 3471,
+    "edition": "v2"
+  },
+  {
+    "id": "23-log-amendment-log",
+    "num": "Log",
+    "title": "Amendment Log",
+    "fullTitle": "23-log-amendment-log",
+    "group": "Reference",
+    "summary": "Amendments bump the version header and note the date; renders are traceable to the grammar version they followed.",
+    "bytes": 26577,
+    "edition": "v2"
+  }
+]
