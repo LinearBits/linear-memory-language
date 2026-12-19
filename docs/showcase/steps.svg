@@ -1,14 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="154" viewBox="0 0 720 154" role="img" aria-label="See the scene → Name the rule → Recover the code">
-<rect width="720" height="154" rx="20" fill="#101d2d"/>
-<circle cx="120" cy="39" r="21" fill="#c6a0ff"/><text x="120" y="48" fill="#0d1826" font-family="Inter, -apple-system, BlinkMacSystemFont, Arial, sans-serif" font-weight="700" font-size="25" text-anchor="middle">1</text>
-<path d="M170 39h140m-10-10 10 10-10 10" stroke="#c6a0ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-<text x="120" y="96" fill="#f8fafc" font-family="Inter, -apple-system, BlinkMacSystemFont, Arial, sans-serif" font-weight="700" font-size="28" text-anchor="middle">See</text>
-<text x="120" y="129" fill="#f8fafc" font-family="Inter, -apple-system, BlinkMacSystemFont, Arial, sans-serif" font-weight="700" font-size="28" text-anchor="middle">the scene</text>
-<circle cx="360" cy="39" r="21" fill="#c6a0ff"/><text x="360" y="48" fill="#0d1826" font-family="Inter, -apple-system, BlinkMacSystemFont, Arial, sans-serif" font-weight="700" font-size="25" text-anchor="middle">2</text>
-<path d="M410 39h140m-10-10 10 10-10 10" stroke="#c6a0ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-<text x="360" y="96" fill="#f8fafc" font-family="Inter, -apple-system, BlinkMacSystemFont, Arial, sans-serif" font-weight="700" font-size="28" text-anchor="middle">Name</text>
-<text x="360" y="129" fill="#f8fafc" font-family="Inter, -apple-system, BlinkMacSystemFont, Arial, sans-serif" font-weight="700" font-size="28" text-anchor="middle">the rule</text>
-<circle cx="600" cy="39" r="21" fill="#c6a0ff"/><text x="600" y="48" fill="#0d1826" font-family="Inter, -apple-system, BlinkMacSystemFont, Arial, sans-serif" font-weight="700" font-size="25" text-anchor="middle">3</text>
-<text x="600" y="96" fill="#f8fafc" font-family="Inter, -apple-system, BlinkMacSystemFont, Arial, sans-serif" font-weight="700" font-size="28" text-anchor="middle">Recover</text>
-<text x="600" y="129" fill="#f8fafc" font-family="Inter, -apple-system, BlinkMacSystemFont, Arial, sans-serif" font-weight="700" font-size="28" text-anchor="middle">the code</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="420" viewBox="0 0 520 420" role="img" aria-label="Visual paradox, constraint question, invariant rule, recover the concept">
+  <rect width="520" height="420" rx="18" fill="#090e0b" stroke="rgba(190,224,202,0.16)" stroke-width="1.5"/>
+  <g transform="translate(24 24)">
+    <rect width="472" height="80" rx="12" fill="#111a14" stroke="rgba(232,176,75,0.36)"/>
+    <text x="20" y="30" fill="#e8b04b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">STEP 01</text>
+    <text x="20" y="57" fill="#edf3ef" font-family="Fraunces, Georgia, serif" font-size="21">Visual paradox</text>
+  </g>
+  <g transform="translate(24 120)">
+    <rect width="472" height="80" rx="12" fill="#111a14" stroke="rgba(190,224,202,0.2)"/>
+    <text x="20" y="30" fill="#e8b04b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">STEP 02</text>
+    <text x="20" y="57" fill="#edf3ef" font-family="Fraunces, Georgia, serif" font-size="21">Constraint question</text>
+  </g>
+  <g transform="translate(24 216)">
+    <rect width="472" height="80" rx="12" fill="#111a14" stroke="rgba(190,224,202,0.2)"/>
+    <text x="20" y="30" fill="#3ddc84" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">STEP 03</text>
+    <text x="20" y="57" fill="#edf3ef" font-family="Fraunces, Georgia, serif" font-size="21">Invariant rule</text>
+  </g>
+  <g transform="translate(24 312)">
+    <rect width="472" height="80" rx="12" fill="#111a14" stroke="rgba(61,220,132,0.4)"/>
+    <text x="20" y="30" fill="#3ddc84" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">STEP 04</text>
+    <text x="20" y="57" fill="#edf3ef" font-family="Fraunces, Georgia, serif" font-size="21">Recover concept or code</text>
+  </g>
 </svg>

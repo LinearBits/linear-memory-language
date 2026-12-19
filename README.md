@@ -1,98 +1,82 @@
 # ![The Memory Language](docs/showcase/cover.svg)
 
-**What can two detectives teach you about two pointers?** Enter the first district of Big O City, inspect the object in the room and explain which pointer should move next.
+**A human language for turning abstract ideas into unforgettable rooms.** Put any concept inside a handcrafted physical scene, bind its rule to a visible consequence, and recall it by walking back through the door.
 
-[**Walk through Big O City**](https://city.linearbits.com/) · [Features](#features) · [First contribution](#first-contribution) · [Build the city](#build-big-o-city)
+[**Explore the site**](https://city.linearbits.com/) · [The Grammar](https://city.linearbits.com/?page=grammar) · [Alphabet](https://city.linearbits.com/?page=alphabet) · [Cast](https://city.linearbits.com/?page=cast) · [Cues](https://city.linearbits.com/?page=cues) · [Big O City 3D](https://city.linearbits.com/?page=city) · [Extend](https://city.linearbits.com/?page=extend)
 
 <a href="https://city.linearbits.com/">
-  <picture>
-    <source media="(max-width: 600px)" srcset="docs/showcase/narrow.png">
-    <img src="docs/showcase/city.png" alt="A cutaway of the Two Pointers district in Big O City beside the recall question and complexity notes" width="100%">
-  </picture>
+  <img src="docs/showcase/hero-diorama.png" alt="Three connected 1:12 handcrafted miniature walnut-and-brass Memory Palace rooms illuminated warmly against an obsidian-forest backdrop" width="100%">
 </a>
 
-## Features
+## Why a new human language for learning?
 
-- <img src="docs/showcase/map.svg" width="22" height="22" alt=""> **Walk the city.** Follow a route through 16 districts, from Two Pointers to the Big-O Clock Tower and the Core.
-- <img src="docs/showcase/book.svg" width="22" height="22" alt=""> **Read the scenes.** Work through the [field guide](docs/memory-language-book.md) and try the picture quizzes in [Learn](https://linearbits.com/learn/memory-language).
-- <img src="docs/showcase/box.svg" width="22" height="22" alt=""> **Explore the library.** Browse [room art](https://city.linearbits.com/?view=gallery) and match the visual clue to the algorithm.
-- <img src="docs/showcase/pen.svg" width="22" height="22" alt=""> **Design a room.** Use the [authoring grammar](docs/memory-room-grammar-v3-human-inference.md) to connect a physical event to a rule in code.
+Rote flashcards fade because they give memory no place, weight, or consequence. The Memory Language replaces abstract symbols with a shared visual grammar built in the **Handcrafted 1:12 Miniature Diorama** aesthetic:
 
-<a href="docs/showcase/workflow.svg">
-  <picture>
-    <source media="(max-width: 600px)" srcset="docs/showcase/steps.svg">
-    <img src="docs/showcase/workflow.svg" alt="See the scene → Name the rule → Recover the code" width="100%">
-  </picture>
-</a>
+1. **Architecture & Settings (`19` reusable rooms)** — pantry walls, key cabinets, tiled floors, spiral towers, and workshops make structure legible before you read a word.
+2. **Cast & Owners (`14` recurring characters)** — `4` technique-bound owners appear whenever their paradigm fires; `9` human performers carry emotion, effort, and facial reactions; Destiny stages the optional wrong turn.
+3. **Memory Alphabet & Props (`36` pegs, `32` beacons, `43` props)** — digits `0–9` and letters `A–Z` map to tactile physical objects paired with kinetic character actions.
+4. **Causal Inference (`26` multi-hop cues)** — every scene connects observation to rule in 1–2 mental steps, complete with explicit near-miss traps.
 
-<details>
-<summary><strong>Recall, examples and teaching materials</strong></summary>
+<picture>
+  <source media="(max-width: 640px)" srcset="docs/showcase/steps.svg">
+  <img src="docs/showcase/workflow.svg" alt="Step 01 Visual paradox → Step 02 Constraint question → Step 03 Invariant rule → Step 04 Concept or code" width="100%">
+</picture>
 
-- Inspect a district’s memory object. Read the recall question, check when to use the pattern and compare time and space costs.
-- Use the [technical cast](docs/TECHNICAL_CAST.md) and familiar settings to recognize a pattern across problems.
-- For Two Sum, imagine tags marked 2 and 7 meeting under the magnifying glass. The programming decision is to look for the complement before storing the current value.
+## Built to extend beyond algorithms
 
-</details>
+Algorithms and **Big O City** are simply **Dialect 01**—a full proof at scale across `16` interactive 3D districts, `380` published room specs, and `476` approved master paintings. The exact same `v3.1` contract adapts directly to any field where rules and structure matter:
 
-<details>
-<summary><strong>Room authoring and publication</strong></summary>
+| Domain | Example Palace Wing | Physical Staging |
+| --- | --- | --- |
+| **Algorithms & Systems** | Big O City (Dialect 01) | Two detectives closing in from opposite walls, hot-to-cold binary-search jars, Badger tunneling DFS trenches |
+| **Physics & Engineering** | Mechanics Foundry & Pressure Hall | Conservation laws, fields, and thermodynamics staged as brass carts, tensioned springs, and pressure valves |
+| **Medicine & Biology** | Apothecary Vault & Conservatory | Pathways, feedback loops, and anatomy built as lock-and-key glass vessels and connected chambers |
+| **Languages & History** | Typesetter Hall & Archive Wing | Roots, conjugations, treaties, and timelines anchored to the 36-peg cabinet and two-moment photographs |
 
-- Describe the visual paradox, constraint question, invariant and code mapping. Pick a palace wing, time sequence and visual style.
-- Keep [room specifications](docs/memory-room-specs), prompts and [designed assets](catalog/designed/README.md) aligned. The workstation organizes the cast, props and source corrections.
-- Separate test scenes from published rooms. The [city contribution guide](city/CONTRIBUTING.md) covers inventory checks, attribution and artwork review.
-- The reader, Memory House, room pages and review tools live in [web](web). Learn imports the teaching sources and generates its own integration files.
+<img src="docs/showcase/paradox-diorama.png" alt="Handcrafted miniature workshop where three clear glass cubes of still blue and emerald water hover calmly above dry felt pads beside a cast-iron rainwater trough" width="100%">
 
-</details>
+## Explore every wing page by page
 
-<details>
-<summary><strong>See a picture quiz chapter</strong></summary>
-
-In [Tell the searches apart](https://linearbits.com/learn/memory-language/search-and-order), read the pictures before naming the algorithm.
-
-![In Tell the searches apart, read the pictures before naming the algorithm.](docs/showcase/book.png)
-
-</details>
-
-## First contribution
-
-Choose one district and explain the recall question in your own words. If the clue suggests the wrong pointer or data structure, [report it](https://github.com/LinearBits/linear-memory-language/issues/new?template=documentation.yml) with the district name and your interpretation. For a local change, follow [Build Big O City](#build-big-o-city) and check the public content.
-
-```sh
-npm --prefix city run check:content
-```
-
-[Contributing](CONTRIBUTING.md) · [Open an issue](https://github.com/LinearBits/linear-memory-language/issues/new/choose) · [Discussions](https://github.com/LinearBits/linear-memory-language/discussions) · [Support](SUPPORT.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md) · [License map](LICENSE-MAP.md)
-
-<details>
-<summary><strong>Setup help</strong></summary>
-
-If the city works but the full artwork is missing, check Git LFS and the source release exclusions below. The optimized public build can run independently of Learn.
-
-</details>
-
-[City on a phone](docs/screenshots/big-o-city-mobile.png) · [Room library preview](docs/screenshots/room-library.png) · [Source release and 3D utilities](https://github.com/LinearBits/linear-memory-language/releases/tag/release/2026-12-15-oss)
-
-## What is here
-
-| Path | What it holds |
+| Page | What you can explore |
 | --- | --- |
-| [`docs/memory-room-grammar.md`](docs/memory-room-grammar.md) | The Memory Room Grammar v2.19: room addresses, owners, beacons, modifiers, settings, cast, trap doors, element budgets, and the retrieval loop |
-| [`docs/memory-room-grammar-v3-human-inference.md`](docs/memory-room-grammar-v3-human-inference.md) | Grammar v3.1, the current authoring contract: palace wings, the causal inference block (Visual Paradox → Constraint Question → Invariant Rule → Code Mapping), temporal and style modes |
-| [`docs/memory-language-book.md`](docs/memory-language-book.md) | *Read the Scene, Recover the Code*, the illustrated field guide, with its examples, rule summaries, and image prompts |
-| [`docs/memory-room-specs/`](docs/memory-room-specs) | 467 room specs: 457 current Grammar v3.1 specs (77 `published`, 380 `test`) for 390 problems, 39 of them with a published spec, plus 10 older specs marked `publication_state: archived`. A problem can have more than one room. Only a `published` spec may be served as a verified room |
-| [`docs/TECHNICAL_CAST.md`](docs/TECHNICAL_CAST.md) | The recurring cast and the guest sheets |
-| [`catalog/designed/`](catalog/designed/README.md) | The Designed-Asset workstation: grammar sections, cast, shared assets, and one folder per problem with its room spec and render prompt |
-| `catalog/room-backplates/`, `catalog/source-corrections/` | Room backplates and reviewed corrections to source paintings |
-| `assets/memory-scene-previews/` | Authoring previews of the rooms (Git LFS) |
-| [`city/`](city/README.md) | Big O City: the 3D city of algorithm districts and the public room library, with its own licenses |
+| [**Overview**](https://city.linearbits.com/) | Manifesto, interactive 4-step causal inference specimen, and the four grammar layers |
+| [**The Grammar**](https://city.linearbits.com/?page=grammar) | All **40 sections** (`16` v3.1 Human Inference + `24` v2.19 base reference) with searchable navigation |
+| [**Memory Alphabet**](https://city.linearbits.com/?page=alphabet) | All **36 physical pegs** (`0–9`, `A–Z`) with room addresses, kinetic actions, and canonical prompts |
+| [**The Cast**](https://city.linearbits.com/?page=cast) | All **14 characters** with portraits, prop kits, facial recipes, and verbatim paste blocks |
+| [**Inference Cues**](https://city.linearbits.com/?page=cues) | All **26 causal cues** as interactive self-test cards (Observation → Ask → Hint → Rule → Near-miss) |
+| [**Big O City 3D**](https://city.linearbits.com/?page=city) | **16 interactive 3D districts** built with `@linearbits/rooms-3d` |
+| [**Room Library**](https://city.linearbits.com/?view=gallery) | **380 searchable rooms** and **476 paintings** filtered by topic, pattern, setting, or complexity |
+| [**Extend**](https://city.linearbits.com/?page=extend) | Non-CS domain blueprints, minimal `v3.1` room spec JSON template, settings lexicon, and license map |
 
-Artwork is stored with Git LFS. Run `git lfs install` before cloning, or `git lfs pull` after.
+<img src="docs/showcase/alphabet-diorama.png" alt="Dark walnut specimen cabinet holding eight handcrafted miniature objects in forest-green velvet cubbies: anchor, bell, drum, skeleton key, hourglass, guitar, quill in inkwell, and trophy cup" width="100%">
 
-The source release omits unselected room candidates and the original book illustrations. The host can check the public examples and metadata without these files. Rendering the illustrated PDF requires the original images and their `sources.json` manifest.
+## What lives in this repository
 
-## Build Big O City
+| Path | Contents |
+| --- | --- |
+| [`docs/memory-room-grammar-v3-human-inference.md`](docs/memory-room-grammar-v3-human-inference.md) | **Grammar v3.1** — canonical Human Inference contract, palace wings, temporal & style modes |
+| [`docs/memory-room-grammar.md`](docs/memory-room-grammar.md) | **Grammar v2.19** — base vocabulary for addresses, owners, beacons, modifiers, settings, rugs, cast, and QA |
+| [`docs/memory-language-book.md`](docs/memory-language-book.md) | *Read the Scene, Recover the Code* — historical field guide and examples |
+| [`docs/memory-room-specs/`](docs/memory-room-specs) | `467` room specifications (`457` current v3.1: `77` published, `380` test; `10` archived) |
+| [`docs/TECHNICAL_CAST.md`](docs/TECHNICAL_CAST.md) | Recurring cast and guest reference sheets |
+| [`catalog/designed/memory-alphabet/`](catalog/designed/memory-alphabet/README.md) | The 36-peg Classic Memory Alphabet (`n0`–`n9`, `a`–`z`) |
+| [`catalog/designed/`](catalog/designed/README.md) | Designed-Asset workstation: grammar sections, cast, props, and problem rooms |
+| [`city/`](city/README.md) | Flagship public website: all 8 Obsidian Museum pages + Big O City 3D + 380-room gallery |
+| [`web/`](web/apps/memory-language/README.md) | Learn-mounted React suite (`@memory/*`, `@memory-platform/*`) |
+| [`assets/memory-scene-previews/`](assets/memory-scene-previews) | Authoring room previews (Git LFS) |
 
-Use Node.js 24.19 or newer and npm. You can build the public city and room library in a clean directory using the optimized images in the repository. The lockfile downloads the [3D utilities](https://github.com/LinearBits/linear-memory-language/releases/tag/release/2026-12-15-oss).
+<details>
+<summary><strong>Preview the Learn picture-quiz reader</strong></summary>
+
+In [Tell the searches apart](https://linearbits.com/learn/memory-language/search-and-order), learners read the miniature scenes before naming the algorithm.
+
+![Tell the searches apart in the LinearBits Learn reader](docs/showcase/book.png)
+
+</details>
+
+## Run locally
+
+Use Node.js `24.19` or newer. The public site builds standalone without downloading Git LFS artwork:
 
 ```sh
 GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/LinearBits/linear-memory-language.git
@@ -103,16 +87,13 @@ npm --prefix city run build
 npm --prefix city run dev
 ```
 
-For artwork inventory and export checks, see the [city guide](city/README.md).
-
-## Learn integration for maintainers
-
-The reader, room pages and review interface live in `web/`. To work with the Learn host, place this repository next to `linear-bits` or set `MEMORY_LANGUAGE_DIR` to this checkout. Learn's generators read the teaching sources and write their outputs to the host repository.
-
-After installing the host dependencies, run `make web-test` and `make check` here to verify the Learn integration, room specifications and Big O City pin.
+For full verification with the sibling `linear-bits` host checkout, run `make check` and `make web-test` from the repo root.
 
 ## Licenses
 
-The software uses [AGPL-3.0-or-later](LICENSE) with the attribution terms in [NOTICE](NOTICE). You can run it commercially under those terms. The grammar, book, room specs, prompts and other written material use CC BY-NC-SA 4.0. Artwork uses CC BY-NC-ND 4.0. Commercial reuse of material covered only by these [content licenses](LICENSE-CONTENT.md) requires separate permission. See [commercial licensing](COMMERCIAL-LICENSE.md), the [license map](LICENSE-MAP.md) and [Big O City’s earlier releases](city/LICENSE-MAP.md).
+- **Software & UI:** [AGPL-3.0-or-later](LICENSE) with attribution terms in [NOTICE](NOTICE)
+- **Grammar, specs, book, prompts:** [CC BY-NC-SA 4.0](LICENSE-CONTENT.md)
+- **Artwork:** [CC BY-NC-ND 4.0](LICENSE-CONTENT.md)
+- Commercial licensing & map: [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md) · [LICENSE-MAP.md](LICENSE-MAP.md) · [TRADEMARKS.md](TRADEMARKS.md)
 
-The [trademark policy](TRADEMARKS.md) covers names and logos. See [Contributing](CONTRIBUTING.md) and the [Contributor Assignment Agreement](CLA.md) for incoming work.
+[Contributing](CONTRIBUTING.md) · [CLA](CLA.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md) · [Support](SUPPORT.md) · [Discussions](https://github.com/LinearBits/linear-memory-language/discussions)
