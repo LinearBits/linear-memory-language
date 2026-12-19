@@ -55,6 +55,23 @@ function splitTableRow(row: string): string[] {
     .map((cell) => cell.trim());
 }
 
+export function InlineMarkdown({ text }: { text: string }) {
+  return <>{renderInline(text, 'inline')}</>;
+}
+
+export function stripMarkdownText(text: string): string {
+  return text
+    .replace(/\([^)]*§\d[^)]*\)/g, '')
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/\*\*([^*]+)\*\*/g, '$1')
+    .replace(/__([^_]+)__/g, '$1')
+    .replace(/\*([^*\n]+)\*/g, '$1')
+    .replace(/_([^_\n]+)_/g, '$1')
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 export function MarkdownView({ markdown }: { markdown: string }) {
   const lines = markdown.replace(/\r\n/g, '\n').split('\n');
   const blocks: ReactNode[] = [];

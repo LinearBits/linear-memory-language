@@ -14,6 +14,37 @@ function imageUrl(key: string): string {
   return `${cdnOrigin}/catalog/${key}`;
 }
 
+const TITLE_TOKENS: Record<string, string> = {
+  ii: 'II',
+  iii: 'III',
+  iv: 'IV',
+  v: 'V',
+  url: 'URL',
+  rle: 'RLE',
+  bst: 'BST',
+  bfs: 'BFS',
+  dfs: 'DFS',
+  dp: 'DP',
+  lru: 'LRU',
+  lfu: 'LFU',
+  api: 'API',
+  o1: 'O(1)',
+  k: 'K',
+  n: 'N',
+};
+
+function formatRoomTitle(raw: string): string {
+  return raw
+    .split(/\s+/)
+    .map((word) => {
+      const lower = word.toLowerCase();
+      if (TITLE_TOKENS[lower]) return TITLE_TOKENS[lower];
+      if (!word) return word;
+      return word[0].toUpperCase() + word.slice(1);
+    })
+    .join(' ');
+}
+
 interface LibraryPageProps {
   rooms: GalleryRoom[];
   catalogStatus: 'loading' | 'ready' | 'error';
@@ -225,7 +256,7 @@ export function LibraryPage({
                     <span className="room-meta">
                       {room.courseId.toUpperCase()} · {room.complexity}
                     </span>
-                    <h2 className="room-title">{room.title}</h2>
+                    <h2 className="room-title">{formatRoomTitle(room.title)}</h2>
                     <p className="room-pattern">{room.pattern}</p>
                   </div>
                 </button>
@@ -237,7 +268,7 @@ export function LibraryPage({
 
       {selectedRoom && (
         <Modal
-          title={selectedRoom.title}
+          title={formatRoomTitle(selectedRoom.title)}
           subtitle={`${selectedRoom.courseId} · ${selectedRoom.complexity}`}
           wide
           onClose={() => onSelectProblem(null)}

@@ -181,7 +181,7 @@ export function OverviewPage({ roomCount, paintingCount, onNavigate }: OverviewP
               </div>
               <div>
                 <div className="hero-stat-val">{roomCount || 380}</div>
-                <div className="hero-stat-label">{paintingCount || 476} dialect paintings</div>
+                <div className="hero-stat-label">Rooms · {paintingCount || 476} paintings</div>
               </div>
             </div>
           </div>
