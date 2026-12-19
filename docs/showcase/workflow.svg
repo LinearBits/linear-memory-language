@@ -1,8 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 104" width="1080" height="104" role="img" aria-label="See the scene → Name the rule → Recover the code">
-<rect width="1080" height="104" rx="18" fill="#101d2d"/>
-<circle cx="42" cy="52" r="21" fill="#c6a0ff"/><text x="42" y="60" fill="#0d1826" font-family="Inter, -apple-system, BlinkMacSystemFont, Arial, sans-serif" font-weight="700" font-size="23" text-anchor="middle">1</text><text x="75" y="61" fill="#f8fafc" font-family="Inter, -apple-system, BlinkMacSystemFont, Arial, sans-serif" font-weight="700" font-size="26" >See the scene</text>
-<path d="M319 52h27m-10-10 10 10-10 10" fill="none" stroke="#c6a0ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="402" cy="52" r="21" fill="#c6a0ff"/><text x="402" y="60" fill="#0d1826" font-family="Inter, -apple-system, BlinkMacSystemFont, Arial, sans-serif" font-weight="700" font-size="23" text-anchor="middle">2</text><text x="435" y="61" fill="#f8fafc" font-family="Inter, -apple-system, BlinkMacSystemFont, Arial, sans-serif" font-weight="700" font-size="26" >Name the rule</text>
-<path d="M679 52h27m-10-10 10 10-10 10" fill="none" stroke="#c6a0ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="762" cy="52" r="21" fill="#c6a0ff"/><text x="762" y="60" fill="#0d1826" font-family="Inter, -apple-system, BlinkMacSystemFont, Arial, sans-serif" font-weight="700" font-size="23" text-anchor="middle">3</text><text x="795" y="61" fill="#f8fafc" font-family="Inter, -apple-system, BlinkMacSystemFont, Arial, sans-serif" font-weight="700" font-size="26" >Recover the code</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="220" viewBox="0 0 1200 220" role="img" aria-label="Visual Paradox to Constraint Question to Invariant Rule to Recovered Concept">
+  <title>Four-step causal inference workflow</title>
+  <rect width="1200" height="220" rx="20" fill="#090e0b" stroke="rgba(190,224,202,0.16)" stroke-width="1.5"/>
+
+  <g transform="translate(36 34)">
+    <rect width="260" height="152" rx="14" fill="#111a14" stroke="rgba(232,176,75,0.38)" stroke-width="1.4"/>
+    <text x="22" y="34" fill="#e8b04b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.5">STEP 01</text>
+    <text x="22" y="70" fill="#edf3ef" font-family="Fraunces, Georgia, serif" font-size="25" font-weight="500">Visual paradox</text>
+    <text x="22" y="102" fill="#96ab9e" font-family="Inter, -apple-system, sans-serif" font-size="13.5">A physical contradiction</text>
+    <text x="22" y="122" fill="#96ab9e" font-family="Inter, -apple-system, sans-serif" font-size="13.5">that stops the eye.</text>
+  </g>
+
+  <path d="M306 110h24m-7-7 7 7-7 7" fill="none" stroke="#e8b04b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <g transform="translate(338 34)">
+    <rect width="260" height="152" rx="14" fill="#111a14" stroke="rgba(190,224,202,0.22)" stroke-width="1.4"/>
+    <text x="22" y="34" fill="#e8b04b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.5">STEP 02</text>
+    <text x="22" y="70" fill="#edf3ef" font-family="Fraunces, Georgia, serif" font-size="25" font-weight="500">Constraint</text>
+    <text x="22" y="102" fill="#96ab9e" font-family="Inter, -apple-system, sans-serif" font-size="13.5">One unmistakable question</text>
+    <text x="22" y="122" fill="#96ab9e" font-family="Inter, -apple-system, sans-serif" font-size="13.5">grounded in physical space.</text>
+  </g>
+
+  <path d="M608 110h24m-7-7 7 7-7 7" fill="none" stroke="#e8b04b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <g transform="translate(640 34)">
+    <rect width="260" height="152" rx="14" fill="#111a14" stroke="rgba(190,224,202,0.22)" stroke-width="1.4"/>
+    <text x="22" y="34" fill="#3ddc84" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.5">STEP 03</text>
+    <text x="22" y="70" fill="#edf3ef" font-family="Fraunces, Georgia, serif" font-size="25" font-weight="500">Invariant rule</text>
+    <text x="22" y="102" fill="#96ab9e" font-family="Inter, -apple-system, sans-serif" font-size="13.5">The plain-language rule</text>
+    <text x="22" y="122" fill="#96ab9e" font-family="Inter, -apple-system, sans-serif" font-size="13.5">that stays true at every step.</text>
+  </g>
+
+  <path d="M910 110h24m-7-7 7 7-7 7" fill="none" stroke="#3ddc84" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <g transform="translate(942 34)">
+    <rect width="222" height="152" rx="14" fill="#111a14" stroke="rgba(61,220,132,0.42)" stroke-width="1.4"/>
+    <text x="22" y="34" fill="#3ddc84" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.5">STEP 04</text>
+    <text x="22" y="70" fill="#edf3ef" font-family="Fraunces, Georgia, serif" font-size="25" font-weight="500">Concept / code</text>
+    <text x="22" y="102" fill="#96ab9e" font-family="Inter, -apple-system, sans-serif" font-size="13.5">Recover exact code, law,</text>
+    <text x="22" y="122" fill="#96ab9e" font-family="Inter, -apple-system, sans-serif" font-size="13.5">mechanism, or fact.</text>
+  </g>
 </svg>
