@@ -111,7 +111,10 @@ for (const slug of readdirSync(charsDir).sort()) {
     roleGroup,
     portrait: safePortrait,
     owns: extractBullet(md, 'Owns'),
-    recognize: extractBullet(md, 'Recognize at a glance'),
+    recognize:
+      extractBullet(md, 'Recognize at a glance') ||
+      extractBullet(md, 'Canonical look') ||
+      extractBullet(md, 'Look'),
     signatureVerb: extractBullet(md, 'Signature verb'),
     propKit: extractBullet(md, 'Prop kit'),
     studentInfers: extractBullet(md, 'What the student infers'),

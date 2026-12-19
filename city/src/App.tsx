@@ -203,7 +203,7 @@ export function App() {
             href={repoUrl}
             target="_blank"
             rel="noreferrer noopener"
-            className="mobile-nav-link"
+            className="mobile-nav-link mobile-nav-link--row"
             style={{ marginTop: '12px', borderColor: 'var(--rule-strong)' }}
           >
             <span>GitHub repository</span>

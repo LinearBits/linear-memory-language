@@ -172,27 +172,33 @@
   position: fixed;
   inset: var(--header-h) 0 0 0;
   z-index: 39;
-  background: rgba(6, 10, 8, 0.94);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  background: #090e0b;
   padding: 20px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
   overflow-y: auto;
 }
 
 .mobile-nav-link {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
   padding: 13px 16px;
   border-radius: var(--radius-md);
   text-decoration: none;
   font-size: 16px;
   font-weight: 500;
   color: var(--ink-secondary);
-  border: 1px solid transparent;
+  border: 1px solid var(--rule);
+  background: rgba(17, 26, 20, 0.55);
+}
+
+.mobile-nav-link--row {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
 }
 
 .mobile-nav-link[aria-current='page'] {
@@ -394,10 +400,15 @@
 
 .select-input {
   height: 42px;
-  padding: 0 14px;
+  padding: 0 38px 0 14px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--rule-strong);
-  background: var(--surface);
+  background-color: var(--surface);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2396ab9e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  appearance: none;
+  -webkit-appearance: none;
   color: var(--ink);
   font-size: 13.5px;
   cursor: pointer;

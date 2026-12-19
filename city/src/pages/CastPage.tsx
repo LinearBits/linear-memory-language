@@ -1,10 +1,14 @@
 import { useState } from 'react';
 import castRaw from '../data/cast.json';
+import badger512 from '../assets/cast/badger-512.webp';
 import type { CastMember } from '../data/types';
 import { IconCheck, IconCopy } from '../components/Icons';
 import { Modal } from '../components/Modal';
+import { InlineMarkdown, stripMarkdownText } from '../components/MarkdownView';
 
-const cast = castRaw as CastMember[];
+const cast = (castRaw as CastMember[]).map((member) =>
+  member.id === 'badger' ? { ...member, portrait: badger512 } : member,
+);
 
 const GROUPS: {
   key: CastMember['roleGroup'];
@@ -12,6 +16,7 @@ const GROUPS: {
   desc: string;
   badgeClass: string;
   badgeLabel: string;
+  gridClass: string;
 }[] = [
   {
     key: 'owner',
@@ -19,6 +24,7 @@ const GROUPS: {
     desc: 'Binding characters: when a room uses their technique, that owner must appear. One glance identifies the core paradigm.',
     badgeClass: 'pill pill-emerald',
     badgeLabel: 'Owner',
+    gridClass: 'cast-grid cast-grid--owners',
   },
   {
     key: 'trap',
@@ -26,6 +32,7 @@ const GROUPS: {
     desc: 'Appears only with the optional Trap Door (§8b) to stage the seductive wrong turn that learners must resist.',
     badgeClass: 'pill pill-crimson',
     badgeLabel: 'Trap',
+    gridClass: 'cast-grid cast-grid--trap',
   },
   {
     key: 'free-cast',
@@ -33,6 +40,7 @@ const GROUPS: {
     desc: 'Nine recurring performers who own no fixed algorithm. Cast them for physical fit, contrast, and unforgettable facial emotion.',
     badgeClass: 'pill pill-brass',
     badgeLabel: 'Free cast',
+    gridClass: 'cast-grid cast-grid--free',
   },
 ];
 
@@ -81,37 +89,40 @@ export function CastPage() {
               <h2>{group.title}</h2>
               <p>{group.desc}</p>
             </div>
-            <div className="cast-grid">
-              {members.map((member) => (
-                <button
-                  key={member.id}
-                  type="button"
-                  className="cast-card"
-                  onClick={() => {
-                    setCopied(false);
-                    setSelected(member);
-                  }}
-                >
-                  <div className="cast-portrait">
-                    {member.portrait ? (
-                      <img src={member.portrait} alt={`${member.name} portrait`} loading="lazy" />
-                    ) : (
-                      <div className="cast-monogram" aria-hidden="true">
-                        {initials(member.name)}
-                      </div>
-                    )}
-                  </div>
-                  <div className="cast-body">
-                    <div className="cast-name-row">
-                      <h3 className="cast-name">{member.name}</h3>
-                      <span className={group.badgeClass}>{group.badgeLabel}</span>
+            <div className={group.gridClass}>
+              {members.map((member) => {
+                const rawSummary = member.recognize || member.owns || '';
+                const summary = stripMarkdownText(rawSummary);
+                const isTrap = group.key === 'trap';
+                return (
+                  <button
+                    key={member.id}
+                    type="button"
+                    className={`cast-card${isTrap ? ' cast-card--spotlight' : ''}`}
+                    onClick={() => {
+                      setCopied(false);
+                      setSelected(member);
+                    }}
+                  >
+                    <div className="cast-portrait">
+                      {member.portrait ? (
+                        <img src={member.portrait} alt={`${member.name} portrait`} loading="lazy" />
+                      ) : (
+                        <div className="cast-monogram" aria-hidden="true">
+                          {initials(member.name)}
+                        </div>
+                      )}
                     </div>
-                    <p className="cast-summary">
-                      {member.recognize || member.owns || member.role}
-                    </p>
-                  </div>
-                </button>
-              ))}
+                    <div className="cast-body">
+                      <div className="cast-name-row">
+                        <h3 className="cast-name">{member.name}</h3>
+                        <span className={group.badgeClass}>{group.badgeLabel}</span>
+                      </div>
+                      {summary && <p className="cast-summary">{summary}</p>}
+                    </div>
+                  </button>
+                );
+              })}
             </div>
           </section>
         );
@@ -162,19 +173,19 @@ export function CastPage() {
                 {selected.owns && (
                   <div className="detail-kv">
                     <dt>Owns</dt>
-                    <dd>{selected.owns}</dd>
+                    <dd><InlineMarkdown text={selected.owns} /></dd>
                   </div>
                 )}
                 {selected.recognize && (
                   <div className="detail-kv">
                     <dt>At a glance</dt>
-                    <dd>{selected.recognize}</dd>
+                    <dd><InlineMarkdown text={selected.recognize.replace(/\s*\([^)]*§\d[^)]*\)/g, '')} /></dd>
                   </div>
                 )}
                 {selected.propKit && (
                   <div className="detail-kv">
                     <dt>Prop kit</dt>
-                    <dd>{selected.propKit}</dd>
+                    <dd><InlineMarkdown text={selected.propKit} /></dd>
                   </div>
                 )}
               </dl>
@@ -185,25 +196,25 @@ export function CastPage() {
             {selected.signatureVerb && (
               <div className="detail-kv">
                 <dt>Signature verb</dt>
-                <dd>{selected.signatureVerb}</dd>
+                <dd><InlineMarkdown text={selected.signatureVerb} /></dd>
               </div>
             )}
             {selected.studentInfers && (
               <div className="detail-kv">
                 <dt>Learner infers</dt>
-                <dd>{selected.studentInfers}</dd>
+                <dd><InlineMarkdown text={selected.studentInfers} /></dd>
               </div>
             )}
             {selected.workingFace && (
               <div className="detail-kv">
                 <dt>Working face</dt>
-                <dd>{selected.workingFace}</dd>
+                <dd><InlineMarkdown text={selected.workingFace} /></dd>
               </div>
             )}
             {selected.reactionFace && (
               <div className="detail-kv">
                 <dt>Reaction face</dt>
-                <dd>{selected.reactionFace}</dd>
+                <dd><InlineMarkdown text={selected.reactionFace} /></dd>
               </div>
             )}
             {selected.pasteBlock && (

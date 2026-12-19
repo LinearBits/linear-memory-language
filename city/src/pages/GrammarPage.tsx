@@ -33,6 +33,7 @@ export function GrammarPage() {
   const [activeId, setActiveId] = useState<string>(readInitialSection);
   const [loaded, setLoaded] = useState<Record<string, GrammarSectionData>>({});
   const [loading, setLoading] = useState(false);
+  const [tocOpen, setTocOpen] = useState(false);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -81,6 +82,7 @@ export function GrammarPage() {
 
   function selectSection(id: string) {
     setActiveId(id);
+    setTocOpen(false);
     const url = new URL(window.location.href);
     url.searchParams.set('section', id);
     window.history.replaceState(null, '', url);
@@ -109,6 +111,8 @@ export function GrammarPage() {
         <div className="search-wrap">
           <IconSearch className="search-icon" width={16} height={16} />
           <input
+            id="grammar-filter"
+            name="grammar-filter"
             type="search"
             className="search-input"
             placeholder="Filter grammar topics…"
@@ -139,7 +143,21 @@ export function GrammarPage() {
       </div>
 
       <div className="grammar-layout">
-        <aside className="grammar-sidebar" aria-label="Grammar table of contents">
+        <div>
+          <button
+            type="button"
+            className="btn btn-secondary btn-sm grammar-toc-toggle"
+            aria-expanded={tocOpen}
+            onClick={() => setTocOpen((v) => !v)}
+          >
+            <span>{tocOpen ? 'Hide table of contents' : `Browse ${filtered.length} sections`}</span>
+            <span className="mono" style={{ color: 'var(--brass)' }}>{activeMeta?.num}</span>
+          </button>
+          <aside
+            className="grammar-sidebar"
+            data-collapsed={tocOpen ? 'false' : 'true'}
+            aria-label="Grammar table of contents"
+          >
           {grouped.length === 0 ? (
             <p style={{ color: 'var(--ink-muted)', fontSize: '13.5px', padding: '12px 8px' }}>
               No sections match “{search}”.
@@ -164,6 +182,7 @@ export function GrammarPage() {
             ))
           )}
         </aside>
+        </div>
 
         <article className="grammar-article">
           {activeMeta && (

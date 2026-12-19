@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import assetsRaw from '../data/assets-summary.json';
 import type { AssetSummary } from '../data/types';
-import { IconCheck, IconCopy } from '../components/Icons';
+import { IconArrowRight, IconCheck, IconCopy } from '../components/Icons';
 
 const assets = assetsRaw as AssetSummary;
 
@@ -52,6 +52,37 @@ const BLUEPRINTS = [
       'Use doorway sequences and two-moment photographs (aged-wait) to connect causes, treaties, and precedents along a single walkable corridor.',
   },
 ];
+
+function JsonPreview({ source }: { source: string }) {
+  return (
+    <pre>
+      <code>
+        {source.split('\n').map((line, i) => {
+          const match = line.match(/^(\s*)("[^"]+")(: )(.*)$/);
+          if (!match) {
+            return (
+              <span key={i}>
+                {line}
+                {'\n'}
+              </span>
+            );
+          }
+          const [, indent, key, colon, value] = match;
+          const isStr = /^".*",?$/.test(value);
+          return (
+            <span key={i}>
+              {indent}
+              <span className="tok-key">{key}</span>
+              <span className="tok-punc">{colon}</span>
+              <span className={isStr ? 'tok-str' : undefined}>{value}</span>
+              {'\n'}
+            </span>
+          );
+        })}
+      </code>
+    </pre>
+  );
+}
 
 export function ExtendPage() {
   const [copied, setCopied] = useState(false);
@@ -130,9 +161,7 @@ export function ExtendPage() {
               {copied ? 'Copied' : 'Copy template'}
             </button>
           </div>
-          <pre>
-            <code>{SPEC_TEMPLATE}</code>
-          </pre>
+          <JsonPreview source={SPEC_TEMPLATE} />
         </div>
       </section>
 
@@ -158,6 +187,25 @@ export function ExtendPage() {
               <span>{setting.structure}</span>
             </div>
           ))}
+          <a
+            href="./?page=grammar&section=07-5-settings-lexicon"
+            className="lexicon-item"
+            style={{
+              textDecoration: 'none',
+              borderColor: 'var(--brass-border)',
+              background: 'var(--brass-soft)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: '10px',
+            }}
+          >
+            <div>
+              <strong style={{ color: 'var(--brass)' }}>Full Settings Lexicon</strong>
+              <span>Open Section 5 in the Grammar</span>
+            </div>
+            <IconArrowRight width={16} height={16} style={{ color: 'var(--brass)', flexShrink: 0 }} />
+          </a>
         </div>
       </section>
 

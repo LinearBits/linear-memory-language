@@ -46,11 +46,10 @@ export function AlphabetPage() {
         </p>
       </header>
 
-      <figure className="diorama-frame" style={{ margin: '0 0 36px' }}>
+      <figure className="diorama-frame" style={{ maxWidth: '920px', margin: '0 auto 36px' }}>
         <img
           src={alphabetDiorama}
           alt="Specimen cabinet holding handcrafted miniature anchor, bell, snare drum, skeleton key, hourglass, guitar, quill, and trophy"
-          style={{ maxHeight: '340px', objectFit: 'cover' }}
         />
         <figcaption className="diorama-caption">
           <strong>Classic Specimen Cabinet</strong>
@@ -184,7 +183,9 @@ export function AlphabetPage() {
               >
                 Canonical scene prompt
               </h3>
-              <MarkdownView markdown={selected.prompt} />
+              <MarkdownView
+                markdown={selected.prompt.replace(/^#\s+[^\n]+\n+/, '')}
+              />
             </div>
           )}
         </Modal>
