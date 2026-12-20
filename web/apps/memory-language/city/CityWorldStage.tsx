@@ -32,7 +32,7 @@ export const BIG_O_CITY_WORLD_CARD = {
   id: 'big-o-city',
   kind: '3d' as const,
   name: city.name,
-  eyebrow: '3D City · 12 Districts',
+  eyebrow: `3D City · ${city.rooms.length} Districts`,
   tagline: city.description,
   roomCount: city.rooms.length,
 } as const;

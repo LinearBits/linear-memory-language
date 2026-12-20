@@ -3,13 +3,15 @@ import { act, renderHook, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { MemoryRoomDoor } from "@/surfaces/learning/learn/memory-rooms/useMemoryRoomWalk";
 
-const viewer = { everyRoom: false };
+const viewer = { everyRoom: false, depthRooms: true };
 
 vi.mock("@/surfaces/learning/learn/premium/premiumFeatures", () => ({
+  DEPTH_ROOMS: "depth_rooms",
   PREMIUM_CONTENT: "premium_content",
   PROBLEM_SCENES: "problem_scenes",
-  usePremiumFeature: () => ({
-    allowed: viewer.everyRoom,
+  usePremiumFeature: (feature: string) => ({
+    allowed:
+      viewer.everyRoom && (feature !== "depth_rooms" || viewer.depthRooms),
     loading: false,
     resolved: true,
     minPlan: "pro",
@@ -90,6 +92,18 @@ describe("useMemoryRoomView in a production build", () => {
 
     expect(depth.fetch).not.toHaveBeenCalled();
     expect(depth.authoring).not.toHaveBeenCalled();
+  });
+
+  it("never asks for depth rooms when the plan has every room but not those", async () => {
+    viewer.everyRoom = true;
+    viewer.depthRooms = false;
+    renderHook(() => useMemoryRoomView(door));
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
+    viewer.depthRooms = true;
+
+    expect(depth.fetch).not.toHaveBeenCalled();
   });
 
   it("asks the API, never the authoring modules, for a viewer who walks every room", async () => {

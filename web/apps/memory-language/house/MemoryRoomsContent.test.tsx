@@ -185,6 +185,7 @@ const wallet = vi.hoisted(() => ({
   spend: vi.fn(async (_action: string, _targetId: string) => ({ ok: true }) as { ok: boolean }),
 }));
 vi.mock('@/hooks/useTokens', () => ({
+  useTokensUnlimited: () => false,
   useTokens: () => ({
     identityResolved: true,
     ready: true,

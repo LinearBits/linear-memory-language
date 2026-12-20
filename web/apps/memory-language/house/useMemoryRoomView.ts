@@ -30,6 +30,7 @@ import type { MemoryRoomSceneBase, MemoryRoomSceneSpec } from "../rooms";
 import { useMemoryRoomPayload } from "../rooms/house";
 import { useCatalogItemVerdict } from "@/surfaces/learning/learn/premium/CatalogItemGate";
 import {
+  DEPTH_ROOMS,
   PREMIUM_CONTENT,
   PROBLEM_SCENES,
   usePremiumFeature,
@@ -80,6 +81,7 @@ export function useMemoryRoomView(
   const chosen = canMark ? storedChoice : undefined;
   const { allowed: scenesAllowed } = usePremiumFeature(PROBLEM_SCENES);
   const { allowed: libraryAllowed } = usePremiumFeature(PREMIUM_CONTENT);
+  const { allowed: depthAllowed } = usePremiumFeature(DEPTH_ROOMS);
   const auth = useAuthOptional();
   const everyRoom = scenesAllowed && libraryAllowed && auth?.isAnonymous !== true;
   const hasPublishedReplacement = hasPublishedSceneBookMemoryRooms([
@@ -91,7 +93,7 @@ export function useMemoryRoomView(
     door.itemId,
     door.pluginId,
     door.title,
-    loadsLocalDepthPreviews(everyRoom),
+    loadsLocalDepthPreviews(everyRoom && depthAllowed),
   );
   const localPreview = hasPublishedReplacement ? null : depth.primary;
   const localSecondPreview = hasPublishedReplacement ? null : depth.second;
