@@ -34,6 +34,7 @@ import { useOptionalEntitlements } from "@linearbits/shared/billing/Entitlements
 import { planPayloadUnread } from "@linearbits/shared/billing/helpers";
 import { useCatalogItemAccess } from "@/surfaces/learning/learn/premium/CatalogItemGate";
 import {
+  DEPTH_ROOMS,
   PREMIUM_CONTENT,
   PROBLEM_SCENES,
   usePremiumFeature,
@@ -43,6 +44,7 @@ import { useUnlockPrompt } from "@/surfaces/learning/learn/premium/unlockPrompt"
 import { useTokens } from "@/hooks/useTokens";
 import { ProblemMemoryRoomViewer } from "./ProblemMemoryRoomViewer";
 import { localWoodenRodRoom } from "./localWoodenRodRoom";
+import { DepthRoomLockChip } from "./DepthRoomLockChip";
 import { useDepthRooms } from "@/surfaces/learning/learn/memory-room/useDepthRooms";
 import { depthSceneOf } from "@/surfaces/learning/learn/memory-room/depthRoomScene";
 import { MemoryRoomDialogShell } from "@/surfaces/learning/learn/memory-room/MemoryRoomDialogShell";
@@ -186,12 +188,13 @@ export function ProblemMemoryRoomButton({
   );
   // The depth rooms carry Pro specs, so this button, mounted on every problem
   // page, asks for them by the walk's rule: only for a viewer who opens every
-  // room (the API checks the same), or in a local authoring build. A plan that
+  // room and holds Depth Rooms (the API checks the same), or in a local authoring build. A plan that
   // lapses mid-visit drops rooms already loaded, as the walk does.
   const { allowed: scenesAllowed } = usePremiumFeature(PROBLEM_SCENES);
   const { allowed: libraryAllowed } = usePremiumFeature(PREMIUM_CONTENT);
+  const { allowed: depthAllowed } = usePremiumFeature(DEPTH_ROOMS);
   const loadsDepthRooms =
-    (scenesAllowed && libraryAllowed) || import.meta.env.DEV;
+    (scenesAllowed && libraryAllowed && depthAllowed) || import.meta.env.DEV;
   const depth = useDepthRooms(itemId, pluginId, label, loadsDepthRooms);
   const localAuthorPreview = depth.primary;
   const localSecondPreview = depth.second;
@@ -447,6 +450,7 @@ export function ProblemMemoryRoomButton({
           }}
         />
       </button>
+      <DepthRoomLockChip itemId={itemId} pluginId={pluginId} label={label} />
       {claimed && roomAllowed && !canOpenDialog ? (
         // The frame opens on the click (and on a refreshed `?memroom=`); the
         // room fills it when the payload lands. A failed read says so and
