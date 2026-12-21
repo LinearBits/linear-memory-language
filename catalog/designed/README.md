@@ -6,10 +6,10 @@ holding its room spec and paste-ready render prompt — nested so that problems 
 room and an anchor (and therefore the same assets) sit together.
 
 ```
-Designed-Asset/
+catalog/designed/
 ├── README.md                      ← this file
-├── memory-language/               ← the grammar (source of truth is docs/memory-room-grammar.md)
-│   │                                (canonical doc stays in ../../docs)
+├── memory-language/               ← the grammar (source of truth is city/content/memory-language/grammar.md)
+│   │                                (this folder is a generated mirror)
 │   ├── sections/                  ← one file per section (00-intro … 23-log)
 │   ├── grammar.json · showcase.json  ← machine form (what the tools read)
 │   └── characters/<id>/<id>.md    ← 13 cast specs + Destiny's trap-door design + ART DROP FOLDERS
@@ -62,12 +62,18 @@ Designed-Asset/
 4. **Change a spec, not a prompt.** Edit `problems/rooms.json`, then:
 
    ```bash
-   node tools/validate-rooms.mjs && node tools/assemble-rooms.mjs && node tools/build-groupings.mjs
+   node tools/validate-rooms.mjs
+   node tools/assemble-rooms.mjs --only-ids=<problem-id>
+   node tools/build-groupings.mjs
    ```
 
-   Every prompt.md, README and index regenerates. Amend the grammar itself in
-   `docs/memory-room-grammar.md` (then `npm --prefix ../linear-bits/web run build-memory-room-grammar`)
-   and refresh `memory-language/`.
+   The second command overwrites that room's `prompt.md`. Without `--only-ids` it rewrites
+   every prompt, including reviewed wording that `rooms.json` does not hold, so read the diff.
+   See [Editing a catalog problem room](../../docs/AUTHORING.md#editing-a-catalog-problem-room).
+   Amend the grammar itself in
+   `city/content/memory-language/grammar.md`, then follow the
+   [grammar update steps](../../docs/ARCHITECTURE.md#the-grammar-and-its-copies), which also
+   refresh `memory-language/`.
 
 ### Google enhanced extra rooms
 
@@ -78,7 +84,8 @@ without changing algorithm meaning. It saves `variants/room-google-enhanced.png`
 exact submitted prompt, and a hash/provenance record; it never replaces `room.png`.
 
 Inspect a draft beside the authored room, character sheets, and §13 checklist. After approval,
-register that problem's image with `scripts/register-google-memory-room.mjs`, then use the
+set `publication` to `approved` in that problem's `variants/google-enhanced.json`, run
+`npm --prefix ../linear-bits run assets:sync-designed-rooms`, then use the
 existing `assets:publish` workflow. Two Sum publishes only its approved Destiny parent and
 book-scene alternate, so do not register a Google alternate for it.
 

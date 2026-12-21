@@ -1,15 +1,49 @@
-# Memory Language Web Suite
+# Memory Language screens for Learn
 
-Mounted into Learn as the `@memory/*` sibling suite (`memory-language`). See
-[docs/README.md](../../../docs/README.md) and [AGENTS.md](../../../AGENTS.md) for grammar rules,
-host-import boundaries, and verification (`make web-arch`, `make web-test`).
+React screens that LinearBits Learn mounts for the Memory Language: the grammar reader, memory rooms, the Memory House, Big O City and Memory Palaces. This folder has no `package.json`, dev server or build of its own. Learn compiles it, and the code imports Learn's shared modules through `@/`.
 
-## Sub-surfaces
+If you want the public site at [city.linearbits.com](https://city.linearbits.com/) instead, go to [`city/`](../../../city/README.md).
 
-- `chrome/` — Shared suite shell, navigation chrome, and cross-surface UI primitives.
-- `city/` — Big O City map, districts, and progression views.
-- `house/` — Memory House foyer, room directory, comparison views, and `signs/` overlays.
-- `palaces/` — Interactive Memory Palaces catalog, canvas game loop, and hallway/room renderers.
-- `reader/` — Memory Language book reader and quiz dialogs.
-- `rooms/` — Individual room study surfaces, drills, and authoring previews.
-- `similar/` — Problem-similarity lookup and cross-room matching dialogs.
+## Where each folder appears
+
+| Folder | What it holds | In Learn |
+| --- | --- | --- |
+| `reader/` | The grammar reference, chapter pages and picture quizzes | `/learn/memory` and `/learn/memory/grammar/<chapter>` |
+| `rooms/` | One memory room: the dialog, `decoder/` for the picture and its labeled parts, and `study/` for code, recall and notes | Opened from a problem or from the house |
+| `house/` | The Memory House: the foyer, walks between rooms, side-by-side comparison and timed drills | `/learn/memory/rooms` |
+| `similar/` | The dialog that compares a problem with related ones | Opened from a problem |
+| `city/` | Big O City: the 3D stage, the room library and the grammar pages | `/learn/memory/worlds` |
+| `palaces/` | Memory Palaces: a 2D game with three worlds. Progress is stored under the `lb.erp.palaces.` prefix | `/learn/memory/worlds` |
+| `chrome/` | The page frame, sections, error boundaries and hooks the other folders share | — |
+
+Two neighbors complete the suite. `web/memoryPlatform/` holds a review screen for the admin console. `web/modules/learning/` holds the three module manifests, all behind the `memory_language` feature flag.
+
+## Run it
+
+Clone [`linear-bits`](https://github.com/LinearBits/linear-bits) beside this repository and start Learn from there, following its [development guide](https://github.com/LinearBits/linear-bits/blob/main/docs/DEVELOPMENT.md). Learn finds this folder on its own and picks up your edits. Without this checkout, Learn uses stubs and hides the Memory Language.
+
+## Test it
+
+Run these from the root of `linear-memory-language`:
+
+```sh
+make web-arch
+make web-test
+```
+
+`make web-arch` needs only the `linear-bits` checkout. `make web-test` also needs its dependencies installed; it runs every `*.test.ts` and `*.test.tsx` file under `web/` with Learn's Vitest setup.
+
+## Import rules
+
+- `reader` may import `chrome`. `rooms` may import `reader`. `house` may import `rooms`, `reader` and `chrome`. `similar` may import `house`, `rooms` and `reader`.
+- `city` and `palaces` may import only `chrome`. They do not import each other or the rooms.
+- From Learn, import only `@/lib`, `@/platform`, `@/design` and `@/shell`. Older exceptions are frozen, and that list only shrinks.
+- In `house/`, import a room through `rooms/house.ts` or `rooms/houseConsole.ts` where you can. The `decoder/` and `study/` barrels pull registry modules and study styles into every page that uses them. `rooms/index.ts` exports types only, so importing it does not load the decoder.
+- A module manifest loads pages lazily, and only from `city/pages/` and `palaces/pages/`.
+- Keep files under 600 lines.
+
+If you change an export that Learn imports, update its stub in `../linear-bits/web/src/lib/memory/unavailableMemoryLanguage/` in the same change.
+
+## Data
+
+These screens hold no room content. Room specs, the grammar and image manifests are generated into Learn from this repository's sources. The exceptions are the quiz chapters in `reader/memoryLanguageQuiz*.ts` and the palace worlds in `palaces/data/`, which are written here. After changing a quiz chapter, run `build-memory-language-chapters` in `linear-bits`. See [Generators](../../../docs/ARCHITECTURE.md#generators).

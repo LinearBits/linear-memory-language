@@ -7,7 +7,7 @@ Each stable peg ID owns two source artifacts:
 - `<peg-id>/prompt.md` — canon references, fixed address, action, camera, exclusions, and retrieval check.
 - `<peg-id>/room.png` — 1376 × 768, 8-bit RGB master.
 
-`index.json` is the ordered route manifest. These scenes are separate from the fixed problem-room corpus and must not be added to `problems/rooms.json`.
+`index.json` is the ordered route manifest. These scenes are separate from the fixed problem-room corpus and must not be added to [`../problems/rooms.json`](../problems/rooms.json).
 
 Validate the complete family from the repo root with:
 
