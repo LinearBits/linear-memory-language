@@ -3,8 +3,8 @@
 Read [AGENTS.md](AGENTS.md) and the [Memory Room Grammar v3.1](docs/memory-room-grammar-v3-human-inference.md) before you change a room, a spec or the workstation. Big O City has its own checks; see [city/CONTRIBUTING.md](city/CONTRIBUTING.md).
 
 1. Describe the room, spec or behavior you want to change, and why.
-2. Keep each room's spec and render prompt in step, and record the source of any artwork or text you did not create.
-3. For city changes, follow the [public build and test steps](README.md#build-big-o-city). Maintainers with the private Learn checkout can also run `make check` for the integration. Describe the checks you ran in the pull request.
+2. Follow the [authoring guide](docs/AUTHORING.md) for a new or changed room. Keep each room's spec and render prompt in step, and record the source of any artwork or text you did not create.
+3. For city changes, follow the [public build and test steps](README.md#build-big-o-city). For specs, the grammar or `web/`, check out [`linear-bits`](https://github.com/LinearBits/linear-bits) beside this repository and run the matching [gate](docs/ARCHITECTURE.md#gates). Describe the checks you ran in the pull request.
 
 Do not submit problem statements copied from other sites, private learner data, credentials, or artwork with unclear publication rights.
 

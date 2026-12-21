@@ -1,33 +1,55 @@
-# Documentation Index — `linear-memory-language`
+# Documentation
 
-Canonical map for **The Memory Language** specification, field guide, room catalog, flagship public site (`city/`), and sibling Learn UI (`web/`).
+Every guide and reference for the Memory Language, grouped by what you want to do. Start with the [repository overview](../README.md) if you are new.
 
-## Core Specification & Guides
+## Learn the language
 
-| Concern | Document |
+| Document | Use it for |
 | --- | --- |
-| Repository overview & showcase | [README.md](../README.md) |
-| Agent & authoring contract | [AGENTS.md](../AGENTS.md) |
-| Memory Room Grammar v3.1 (Human Inference) | [memory-room-grammar-v3-human-inference.md](memory-room-grammar-v3-human-inference.md) |
-| Memory Room Grammar v2.19 (base vocabulary) | [memory-room-grammar.md](memory-room-grammar.md) |
-| Field Grammar reference (standalone HTML) | [memory-room-language.html](memory-room-language.html) |
-| The Memory Language Book (*historical artifact*) | [memory-language-book.md](memory-language-book.md) |
-| Technical Cast reference | [TECHNICAL_CAST.md](TECHNICAL_CAST.md) |
-| Classic Memory Alphabet (36 pegs) | [`catalog/designed/memory-alphabet/`](../catalog/designed/memory-alphabet/README.md) |
-| Room specifications catalog | [`docs/memory-room-specs/`](memory-room-specs) |
-| Big O City & 8-page public site | [`city/README.md`](../city/README.md) |
-| License mapping | [LICENSE-MAP.md](../LICENSE-MAP.md) |
+| [Memory Room Grammar v3.1](memory-room-grammar-v3-human-inference.md) | The current authoring rules: causal chain, palace wings, temporal and style modes, review checklist |
+| [Memory Room Grammar v2.19](memory-room-grammar.md) | The base vocabulary: settings, owners, beacons, modifiers, rugs, cast and prompt assembly |
+| [Field Grammar](memory-room-language.html) | A standalone HTML reference. Open the file in a browser |
+| [Technical cast](TECHNICAL_CAST.md) | Guest characters for interview and system-design rooms |
+| [Memory Alphabet](../catalog/designed/memory-alphabet/README.md) | The 36 pegs for digits and letters |
+| [The Memory Language book](memory-language-book.md) | A historical field guide, kept as published. The grammars above replace its rules |
 
-## Verification Commands
+When two documents disagree, section 0 of the v3.1 grammar sets the order of precedence.
 
-Run `make help` from the repository root:
+## Write and review rooms
 
-- `make check` — grammar checks, room specs checks, Big O City pin & content checks, and web architecture gate
-- `make web-arch` — web layer order, module isolation, frozen host imports, and file-size ratchet (`scripts/check-arch.mjs`)
-- `make web-test` — run Memory Language UI tests via sibling `linear-bits`
-- `npm --prefix city test` — Big O City export integrity, gallery filter, and manifest tests
+| Document | Use it for |
+| --- | --- |
+| [Authoring a room specification](AUTHORING.md) | Writing, linting, illustrating and handing over a v3.1 room |
+| [Room specifications](memory-room-specs) | 467 finished and candidate rooms to read or copy |
+| [Graph workshop family](graph-workshop-family-v3-2026-11-10.md) | A record of eight related graph rooms and their traces |
+| [Asset workstation](../catalog/designed/README.md) | Settings, beacons, props, cast sheets and the catalog problem rooms |
+| [Asset library](../catalog/designed/assets/README.md) | Every setting, beacon and prop, with its brief |
 
-## Visual Assets
+## Work on the code
 
-- `docs/showcase/` — Obsidian Museum diorama showcase plates (`hero-diorama.png`, `paradox-diorama.png`, `alphabet-diorama.png`), editorial SVG banner & workflow diagram, and live screenshots
-- `docs/screenshots/` — mobile & gallery reference captures
+| Document | Use it for |
+| --- | --- |
+| [Architecture](ARCHITECTURE.md) | Sources of truth, generators, the city release pin, web layers and gates |
+| [Big O City](../city/README.md) | Running, updating, checking and embedding the public site |
+| [Learn screens](../web/apps/memory-language/README.md) | The reader, rooms, house, similar, city and palaces folders |
+| [Repository scripts](../scripts/README.md) | The architecture gate and the photo-catalog tools |
+
+## Project
+
+| Document | Use it for |
+| --- | --- |
+| [Contributing](../CONTRIBUTING.md) and [city contributions](../city/CONTRIBUTING.md) | Proposing a change |
+| [Agent instructions](../AGENTS.md) | Rules for coding agents and cross-repository changes |
+| [License map](../LICENSE-MAP.md) | Which license covers which files |
+| [Support](../SUPPORT.md) and [Security](../SECURITY.md) | Getting help and reporting a vulnerability |
+
+## Supporting files
+
+| Path | Contents |
+| --- | --- |
+| `memory-language-rule-summaries.json`, `memory-language-book-examples.json` | Inputs to the book generator in `linear-bits` |
+| `memory-language-book-image-prompts.json` | The prompts behind the book's illustrations |
+| `showcase/` | Images used by the repository README |
+| `screenshots/` | Reference captures of the public site |
+
+Run `make help` in the repository root to list the checks. [Gates](ARCHITECTURE.md#gates) explains what each one needs.
