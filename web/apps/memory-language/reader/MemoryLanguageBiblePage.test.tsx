@@ -15,6 +15,18 @@ import {
   MEMORY_LANGUAGE_QUIZ_QUESTION_COUNT,
 } from './memoryLanguageQuizData';
 
+const paint = vi.hoisted(() => ({ settled: undefined as (() => void) | undefined }));
+vi.mock('@/lib/runtime/afterRoutePaint', () => ({
+  afterRoutePaint: (task: () => void) => {
+    const previous = paint.settled;
+    paint.settled = () => {
+      previous?.();
+      task();
+    };
+    return () => {};
+  },
+}));
+
 const progressKey = MEMORY_LANGUAGE_PROGRESS_STORAGE_KEY;
 const COUNT = MEMORY_LANGUAGE_QUIZ_QUESTION_COUNT;
 const firstQuestion = MEMORY_LANGUAGE_QUIZ_CHAPTERS[0]!.questions[0]!;
@@ -42,6 +54,7 @@ beforeEach(() => {
   history.replaceState(null, '', '/learn/memory-language');
   window.localStorage.clear();
   vi.clearAllMocks();
+  paint.settled = undefined;
 });
 
 describe('MemoryLanguageBiblePage', () => {
@@ -133,7 +146,7 @@ describe('MemoryLanguageBiblePage', () => {
     expect(rail!.querySelector('pre')).toBeNull();
   });
 
-  it('loads the decorative video only while the hero is visible', () => {
+  it('loads the decorative video only once the page settled and while the hero is visible', () => {
     let notify: ((visible: boolean) => void) | undefined;
     const callbacks: IntersectionObserverCallback[] = [];
     const disconnect = vi.fn();
@@ -165,6 +178,9 @@ describe('MemoryLanguageBiblePage', () => {
       expect(demo.querySelector('video')).toBeNull();
 
       act(() => notify?.(true));
+      expect(document.querySelector('video')).toBeNull();
+
+      act(() => paint.settled?.());
       const gigabyteClip = document.querySelector('.mlbible-hero-scene video');
       expect(gigabyteClip?.getAttribute('src')).toContain('memory-language/hero/gigabyte-jump.mp4');
       expect(

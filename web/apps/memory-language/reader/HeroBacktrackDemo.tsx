@@ -1,6 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
 import { ContentMark } from '@/components/shared/ContentMark';
-import { useReducedMotion } from '@/lib/utils/useReducedMotion';
+import { useDecorativeClip } from './useDecorativeClip';
 
 /**
  * The second hero cipher: backtracking as a room you walk.
@@ -24,31 +23,7 @@ const CLIP = {
 } as const;
 
 export function HeroBacktrackDemo() {
-  const reducedMotion = useReducedMotion();
-  const frameRef = useRef<HTMLElement>(null);
-  const [inView, setInView] = useState(false);
-  const [pageVisible, setPageVisible] = useState(
-    () => typeof document === 'undefined' || !document.hidden,
-  );
-
-  useEffect(() => {
-    const frame = frameRef.current;
-    if (!frame || typeof IntersectionObserver === 'undefined') return;
-    const observer = new IntersectionObserver(
-      ([entry]) => setInView(Boolean(entry && entry.intersectionRatio >= 0.25)),
-      { threshold: 0.25 },
-    );
-    observer.observe(frame);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    const sync = () => setPageVisible(!document.hidden);
-    document.addEventListener('visibilitychange', sync);
-    return () => document.removeEventListener('visibilitychange', sync);
-  }, []);
-
-  const playVideo = !reducedMotion && inView && pageVisible;
+  const { frameRef, playVideo } = useDecorativeClip<HTMLElement>();
   return (
     <article
       ref={frameRef}
