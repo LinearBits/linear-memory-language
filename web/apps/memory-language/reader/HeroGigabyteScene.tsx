@@ -1,6 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
 import { ContentMark } from '@/components/shared/ContentMark';
-import { useReducedMotion } from '@/lib/utils/useReducedMotion';
+import { useDecorativeClip } from './useDecorativeClip';
 
 /**
  * The first hero cipher: Gigabyte's landing, played as the clip beside the
@@ -30,31 +29,7 @@ const STILL = {
 const CLIP = asset('hero/gigabyte-jump.mp4');
 
 export function HeroGigabyteScene() {
-  const reducedMotion = useReducedMotion();
-  const frameRef = useRef<HTMLDivElement>(null);
-  const [inView, setInView] = useState(false);
-  const [pageVisible, setPageVisible] = useState(
-    () => typeof document === 'undefined' || !document.hidden,
-  );
-
-  useEffect(() => {
-    const frame = frameRef.current;
-    if (!frame || typeof IntersectionObserver === 'undefined') return;
-    const observer = new IntersectionObserver(
-      ([entry]) => setInView(Boolean(entry && entry.intersectionRatio >= 0.25)),
-      { threshold: 0.25 },
-    );
-    observer.observe(frame);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    const sync = () => setPageVisible(!document.hidden);
-    document.addEventListener('visibilitychange', sync);
-    return () => document.removeEventListener('visibilitychange', sync);
-  }, []);
-
-  const playVideo = !reducedMotion && inView && pageVisible;
+  const { frameRef, playVideo } = useDecorativeClip<HTMLDivElement>();
 
   return (
     <div
