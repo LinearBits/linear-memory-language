@@ -1,11 +1,11 @@
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { createReadStream, existsSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import { readFile, readdir, lstat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { indexCatalog, checkSpec, managed } from './export-integrity.mjs';
+import { indexCatalog, checkSpec, fileDigest, managed } from './export-integrity.mjs';
 import { rooms3d } from './site-notices.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -68,25 +68,22 @@ for (const directory of ['art', 'content', 'public', ...managed]) {
 for (const directory of [...managed.filter((dir) => !dir.startsWith('public/')), 'public']) {
   await walkManagedDirectory(directory);
 }
+let pointers = 0;
 for (const file of manifest.files) {
   if (forbiddenNames.test(file.path)) errors.push(`Forbidden filename: ${file.path}`);
   if (!actualFiles.has(file.path)) throw new Error(`Missing inventory path: ${file.path}`);
   const filename = path.join(root, file.path);
-  let hash;
+  let sha256;
   try {
-    const digest = createHash('sha256');
-    let bytes = 0;
-    for await (const chunk of createReadStream(filename)) {
-      bytes += chunk.length;
-      digest.update(chunk);
-    }
-    sizes.set(file.path, bytes);
-    hash = digest.digest('hex');
+    const found = await fileDigest(filename);
+    sizes.set(file.path, found.bytes);
+    sha256 = found.sha256;
+    if (found.pointer) pointers += 1;
   } catch {
     errors.push(`Missing file: ${file.path}`);
     continue;
   }
-  if (hash !== file.sha256) errors.push(`Hash mismatch: ${file.path}`);
+  if (sha256 !== file.sha256) errors.push(`Hash mismatch: ${file.path}`);
 }
 
 let selectedImages = 0;
@@ -148,6 +145,7 @@ for (const file of artFiles) {
 }
 const pending = provenance.files.filter((file) => file.status !== 'cleared');
 if (process.argv.includes('--release')) {
+  if (pointers) errors.push(`${pointers} files are Git LFS pointers; run git lfs pull before a release`);
   if (pending.length) errors.push(`${pending.length} art files still need documented publication rights`);
   const approval = provenance.artworkApproval;
   const inventory = provenance.files.map(({ sha256, path }) => `${sha256}  ${path}\n`).sort().join('');
@@ -159,6 +157,7 @@ if (process.argv.includes('--release')) {
 }
 
 console.log(`Checked 16 districts, ${gallery.length} room specs, ${selectedImages} selected images, ${manifest.files.length} inventory files`);
+if (pointers) console.log(`Git LFS pointers: ${pointers} files checked by their recorded hash`);
 console.log(`Rights review: ${pending.length} pending files`);
 if (errors.length) {
   for (const error of errors.slice(0, 30)) console.error(error);
