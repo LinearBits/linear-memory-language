@@ -9,6 +9,7 @@ room:
   source_room_id: "department-salaries-core"
   grammar: "v3.1"
   asset_version: "v5"
+  draft_preview_asset: /assets/memory-scene-previews/prep-database-department-top-three-salaries-diorama-v1.png
   reviewed_preview_asset: "/assets/memory-scene-previews/free-department-salaries-depth-v5-rug-2026-10-29.png"
   publication_state: "test"
   difficulty: "Hard"

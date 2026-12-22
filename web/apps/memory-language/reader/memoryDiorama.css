@@ -1,0 +1,388 @@
+/*
+ * Warm Archival Diorama styles for the v3.1 Palace Wings Atlas,
+ * 12 Weird Appliances Shelf, and Causal Inference reveal loop.
+ * Uses semantic theme tokens + --serif / --diorama-* helpers from Learn's
+ * archival-diorama.css so every preset stays WCAG AA readable.
+ */
+
+.mldio-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding-block: 1.75rem;
+  border-top: 1px solid var(--diorama-brass-line, var(--border));
+}
+
+.mldio-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.mldio-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--diorama-brass, var(--warn));
+}
+
+.mldio-title {
+  margin: 0.25rem 0 0;
+  font-family: var(--serif, Georgia, serif);
+  font-size: clamp(1.375rem, 2.2vw, 1.875rem);
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.mldio-sub {
+  margin: 0.35rem 0 0;
+  max-width: 66ch;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--text-2);
+}
+
+/* Wing index strip — balanced 5x2 grid on desktop */
+.mldio-wing-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  gap: 0.5rem;
+}
+
+@media (min-width: 960px) {
+  .mldio-wing-strip {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.mldio-wing-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  padding: 0.5rem 0.625rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm, 0.375rem);
+  background: var(--surface);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform 160ms var(--ease-diorama, ease-out),
+    border-color 160ms ease,
+    background-color 160ms ease;
+}
+
+.mldio-wing-chip:active {
+  transform: scale(0.98);
+}
+
+.mldio-wing-chip[aria-pressed='true'] {
+  border-color: var(--diorama-brass, var(--accent));
+  background: var(--diorama-brass-soft, var(--accent-bg));
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--diorama-brass, var(--accent)) 20%, transparent);
+}
+
+.mldio-wing-chip__num {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--diorama-brass, var(--warn));
+}
+
+.mldio-wing-chip__label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--text);
+}
+
+.mldio-wing-chip__cat {
+  font-size: 0.75rem;
+  line-height: 1.25;
+  color: var(--text-3);
+}
+
+/* Featured Wing shadowbox stage */
+.mldio-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 1.25rem;
+  padding: 1rem;
+  border: 1px solid var(--diorama-brass-line, var(--border));
+  border-radius: var(--radius-md, 0.5rem);
+  background: var(--surface);
+  box-shadow: var(--diorama-shadowbox, none);
+}
+
+@media (max-width: 960px) {
+  .mldio-stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.mldio-stage__plate {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--radius-sm, 0.375rem);
+  border: 1px solid var(--diorama-brass-line, var(--border));
+  background: var(--surface-2);
+}
+
+.mldio-stage__plate img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.mldio-stage__caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.625rem;
+  font-size: 0.75rem;
+  color: var(--text-2);
+}
+
+.mldio-stage__materials {
+  color: var(--text-3);
+}
+
+/* Causal Inference 4-Step Loop */
+.mldio-inference {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.mldio-inference__step {
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm, 0.375rem);
+  background: var(--surface-75, var(--bg));
+}
+
+.mldio-inference__step.is-invariant {
+  border-color: color-mix(in oklab, var(--accent) 42%, var(--border));
+  background: color-mix(in oklab, var(--accent) 8%, var(--surface));
+}
+
+.mldio-inference__label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--diorama-brass, var(--warn));
+  margin-bottom: 0.25rem;
+}
+
+.mldio-inference__text {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.48;
+  color: var(--text);
+}
+
+.mldio-code {
+  margin: 0;
+  padding: 0.65rem 0.75rem;
+  overflow-x: auto;
+  border-radius: var(--radius-sm, 0.375rem);
+  border: 1px solid var(--border);
+  background: var(--code-bg, var(--surface-2));
+  color: var(--code-foreground, var(--text));
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+  tab-size: 4;
+}
+
+/* Compound specificity beats `.mlbible button { color: inherit }` */
+.mlbible button.mldio-reveal-btn,
+.mldio-reveal-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 2.25rem;
+  padding: 0.4rem 0.85rem;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm, 0.375rem);
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    transform 160ms var(--ease-diorama, ease-out),
+    opacity 160ms ease;
+}
+
+.mlbible button.mldio-reveal-btn:active,
+.mldio-reveal-btn:active {
+  transform: scale(0.98);
+}
+
+.mlbible button.mldio-reveal-btn.is-ghost,
+.mldio-reveal-btn.is-ghost {
+  background: transparent;
+  color: var(--accent-text, var(--accent));
+  border-color: var(--diorama-brass-line, var(--border));
+}
+
+.mldio-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.25rem;
+}
+
+.mldio-link-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm, 0.375rem);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease;
+}
+
+/* 12 Weird Appliances grid — balanced 3-up desktop width so code never clips */
+.mldio-appliance-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+  gap: 1rem;
+}
+
+.mldio-appliance-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--diorama-brass-line, var(--border));
+  border-radius: var(--radius-md, 0.5rem);
+  background: var(--surface);
+  box-shadow: var(--diorama-shadowbox, none);
+}
+
+.mldio-appliance-card__media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-bottom: 1px solid var(--diorama-brass-line, var(--border));
+  background: var(--surface-2);
+}
+
+.mldio-appliance-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 280ms var(--ease-diorama, ease-out);
+}
+
+.mldio-appliance-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.75rem 0.875rem 0.875rem;
+  flex: 1;
+}
+
+.mldio-appliance-card__struct {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--diorama-brass, var(--warn));
+}
+
+.mldio-appliance-card__name {
+  margin: 0;
+  font-family: var(--serif, Georgia, serif);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--text);
+}
+
+.mldio-appliance-card__story {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.48;
+  color: var(--text-2);
+}
+
+.mldio-appliance-card__prompt {
+  margin: 0;
+  padding: 0.5rem 0.6rem;
+  border-left: 2px solid var(--diorama-brass, var(--warn));
+  background: var(--surface-75, var(--bg));
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+/* Chapter hero plate thumbnail inside QuizLauncher cards */
+.mlquiz-launch-card__plate {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-bottom: 1px solid var(--diorama-brass-line, var(--border));
+  background: var(--surface-2);
+}
+
+.mlquiz-launch-card__plate img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mldio-wing-chip:hover {
+    border-color: var(--diorama-brass, var(--accent));
+  }
+
+  .mldio-link-chip:hover {
+    border-color: var(--diorama-brass, var(--accent));
+    background: var(--diorama-brass-soft, var(--accent-bg));
+  }
+
+  .mldio-appliance-card:hover .mldio-appliance-card__media img {
+    transform: scale(1.03);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mldio-wing-chip,
+  .mldio-reveal-btn,
+  .mldio-appliance-card__media img {
+    transition: none;
+  }
+
+  .mldio-wing-chip:active,
+  .mldio-reveal-btn:active,
+  .mldio-appliance-card:hover .mldio-appliance-card__media img {
+    transform: none;
+  }
+}

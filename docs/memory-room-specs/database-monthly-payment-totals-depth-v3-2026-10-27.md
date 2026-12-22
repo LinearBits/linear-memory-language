@@ -10,6 +10,7 @@ room:
   source_problem_id: prep-database-monthly-payment-totals
   grammar: v3.1
   asset_version: v4
+  draft_preview_asset: /assets/memory-scene-previews/prep-database-monthly-payment-totals-diorama-v1.png
   reviewed_preview_asset: /assets/memory-scene-previews/database-monthly-payment-totals-depth-v4-2026-10-28.png
   publication_state: test
   difficulty: Medium

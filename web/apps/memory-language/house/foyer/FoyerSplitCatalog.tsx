@@ -55,6 +55,15 @@ export interface FoyerSplitCatalogProps {
   readonly queueContent: ReactNode;
 }
 
+function formatSettingLabel(setting: string | undefined): string | undefined {
+  if (!setting) return undefined;
+  const trimmed = setting.trim();
+  if (!trimmed) return undefined;
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)+$/.test(trimmed)) return trimmed;
+  const spaced = trimmed.replace(/-/g, ' ');
+  return spaced.charAt(0).toUpperCase() + spaced.slice(1);
+}
+
 export function FoyerSplitCatalog({
   doors,
   wings,
@@ -270,7 +279,8 @@ export function FoyerSplitCatalog({
               const image = door.plate
                 ? memoryRoomPlateThumb(door.plate) ?? door.plate
                 : door.previewImageUrl;
-              const cue = door.previewCue ?? catalog?.scene ?? catalog?.setting;
+              const cue =
+                door.previewCue ?? catalog?.scene ?? formatSettingLabel(catalog?.setting);
               return (
                 <li key={door.itemId}>
                   <button

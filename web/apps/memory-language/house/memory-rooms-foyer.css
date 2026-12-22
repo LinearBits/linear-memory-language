@@ -68,13 +68,13 @@
   display: block;
   width: 100%;
   margin: 0;
-  border: 0;
-  border-radius: 1.15rem;
+  border: 1px solid var(--diorama-brass-line, var(--mroom-edge));
+  border-radius: var(--radius-md, 0.5rem);
   overflow: hidden;
   aspect-ratio: 16 / 10;
   padding: 0;
   background: var(--mroom-plate-ground);
-  box-shadow: var(--mroom-shadow-plate);
+  box-shadow: var(--diorama-shadowbox, var(--mroom-shadow-plate));
   cursor: pointer;
   font: inherit;
   color: var(--mroom-on-plate);
@@ -413,10 +413,11 @@
 .mroom-foyer__statement h1 {
   margin: 0;
   max-width: 16ch;
-  font-size: clamp(1.625rem, 3vw, 2.25rem);
+  font-family: var(--serif, Georgia, serif);
+  font-size: clamp(1.75rem, 3.1vw, 2.35rem);
   font-weight: 560;
-  letter-spacing: -0.042em;
-  line-height: 1.02;
+  letter-spacing: -0.025em;
+  line-height: 1.06;
   text-wrap: balance;
   color: var(--mroom-ink);
 }
@@ -533,9 +534,10 @@
 
 .mroom-foyer__sec-head h2 {
   margin: 0;
-  font-size: 1.15rem;
+  font-family: var(--serif, Georgia, serif);
+  font-size: 1.25rem;
   font-weight: 600;
-  letter-spacing: -0.028em;
+  letter-spacing: -0.018em;
   color: var(--mroom-ink);
 }
 

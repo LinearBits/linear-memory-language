@@ -105,6 +105,7 @@ function PreviewRoomCards({
 }
 
 export function MemoryRoomsFoyer({
+  embedded = false,
   walk,
   dueQueue,
   lastDoor,
@@ -113,6 +114,8 @@ export function MemoryRoomsFoyer({
   onOpenDoor,
   onOpenPalette,
 }: Readonly<{
+  /** True when mounted inside MemoryHubPage, which already owns the page `<h1>`. */
+  embedded?: boolean;
   walk: EntitledMemoryRoomWalk;
   dueQueue: DueMemoryRoomWalk;
   lastDoor: MemoryRoomDoor | undefined;
@@ -335,6 +338,7 @@ export function MemoryRoomsFoyer({
         : [],
     [roster],
   );
+  const FoyerTitle = embedded ? 'h2' : 'h1';
   const walkMinutes = rows.length ? rows.length * 3 : 0;
   const houseCount = walk.total > 0 ? walk.total : roster.length;
 
@@ -353,11 +357,11 @@ export function MemoryRoomsFoyer({
                 </>
               ) : null}
             </p>
-            <h1>
+            <FoyerTitle>
               {titleBefore}
               {titleEm ? <em>{titleEm}</em> : null}
               {titleAfter}
-            </h1>
+            </FoyerTitle>
             <p className="mroom-foyer__lead">{statement.lead}</p>
             <div className="mroom-foyer__acts">
               <button
@@ -469,7 +473,11 @@ export function MemoryRoomsFoyer({
               </button>
             </div>
             <details className="mroom-foyer__author-index">
-              <summary>Browse all {countLabel(group.doors.length, 'room')}</summary>
+              <summary>
+                {group.doors.length === 1
+                  ? 'Browse 1 room'
+                  : `Browse all ${countLabel(group.doors.length, 'room')}`}
+              </summary>
               <PreviewRoomCards doors={group.doors} onOpen={onOpenDoor} />
             </details>
           </section>

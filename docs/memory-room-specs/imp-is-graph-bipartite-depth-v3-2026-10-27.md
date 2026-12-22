@@ -9,6 +9,7 @@ room:
   source_room_id: "imp-7-is-graph-bipartite"
   grammar: "v3.1"
   asset_version: "v4"
+  draft_preview_asset: /assets/memory-scene-previews/is-bipartite-diorama-v1.png
   reviewed_preview_asset: "/assets/memory-scene-previews/imp-is-graph-bipartite-depth-v4-2026-10-28.png"
   publication_state: "test"
   difficulty: "Medium"

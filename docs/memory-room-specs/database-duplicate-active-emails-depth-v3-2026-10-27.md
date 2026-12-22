@@ -10,6 +10,7 @@ room:
   source_problem_id: prep-database-duplicate-active-emails
   grammar: v3.1
   asset_version: v4
+  draft_preview_asset: /assets/memory-scene-previews/prep-database-duplicate-active-emails-diorama-v1.png
   reviewed_preview_asset: /assets/memory-scene-previews/database-duplicate-active-emails-depth-v4-2026-10-28.png
   publication_state: test
   difficulty: Easy

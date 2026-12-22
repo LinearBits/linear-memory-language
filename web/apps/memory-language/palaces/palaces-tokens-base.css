@@ -60,7 +60,7 @@
   --pl-cyan: #76dce8;
   --pl-muted: #a9adbb;
   --pl-line: rgba(255, 255, 255, 0.12);
-  --pl-display: 'Iowan Old Style', 'Baskerville', 'Times New Roman', serif;
+  --pl-display: var(--serif, 'Fraunces', 'Iowan Old Style', 'Baskerville', Georgia, serif);
 }
 
 .erp-palaces .palace-game button,

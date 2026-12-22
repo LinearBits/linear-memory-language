@@ -10,6 +10,7 @@ room:
   source_problem_id: prep-database-employee-department-roster
   grammar: v3.1
   asset_version: v4
+  draft_preview_asset: /assets/memory-scene-previews/prep-database-employee-department-roster-diorama-v1.png
   reviewed_preview_asset: /assets/memory-scene-previews/database-employee-department-roster-depth-v4-2026-10-28.png
   publication_state: test
   difficulty: Easy

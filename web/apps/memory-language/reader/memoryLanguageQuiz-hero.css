@@ -57,13 +57,12 @@
 
 .mlbible-eyebrow,
 .mlbible-mini-label {
-  color: var(--ml-green-ink);
-  font-family: var(--ml-mono);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.15em;
+  color: var(--diorama-brass, var(--ml-green-ink));
+  font-family: var(--ml-sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
   line-height: 1.3;
-  text-transform: uppercase;
 }
 
 .mlbible-eyebrow {
@@ -180,10 +179,11 @@
 
 .mlbible-stats span {
   min-width: 0;
-  border: 1px solid var(--ml-line);
-  border-radius: 8px;
+  border: 1px solid var(--diorama-brass-line, var(--ml-line));
+  border-radius: 6px;
   padding: 10px 12px;
   background: var(--ml-panel);
+  box-shadow: var(--diorama-shadowbox, none);
   color: var(--ml-mut);
   font-size: 12px;
   overflow-wrap: anywhere;
