@@ -132,6 +132,7 @@ export function MemoryRoomsContent({
         />
       ) : page.foyer ? (
         <MemoryRoomsFoyer
+          embedded={embedded}
           walk={page.walk}
           dueQueue={page.dueQueue}
           lastDoor={page.lastDoor}

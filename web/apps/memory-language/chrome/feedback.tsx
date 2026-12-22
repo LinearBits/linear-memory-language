@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode, type Ref, type RefObject } from 'react';
+import { useEffect, useId, useRef, type ReactNode, type Ref, type RefObject } from 'react';
 import { CloudOff, Search, SearchX, X } from 'lucide-react';
 import {
   Btn,
@@ -187,6 +187,7 @@ export function SearchField({
   readonly onClear?: (() => void) | undefined;
 }) {
   const ownRef = useRef<HTMLInputElement | null>(null);
+  const inputId = useId();
   useKeys({ '/': () => ownRef.current?.focus() }, slashFocus);
   const setRef = (node: HTMLInputElement | null) => {
     ownRef.current = node;
@@ -201,6 +202,8 @@ export function SearchField({
         className="pointer-events-none absolute start-2.5 top-1/2 size-3.5 -translate-y-1/2 text-ink3"
       />
       <input
+        id={inputId}
+        name="search"
         ref={setRef}
         type="search"
         aria-label={label}
