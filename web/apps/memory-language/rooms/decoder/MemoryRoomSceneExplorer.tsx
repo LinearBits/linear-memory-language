@@ -20,7 +20,7 @@ import {
   orderedFacts,
   relatedHotspot,
 } from '../study/studyFocus';
-import { MemoryRoomCausalChain } from './MemoryRoomCausalChain';
+import { causalChainProps, MemoryRoomCausalChain } from './MemoryRoomCausalChain';
 import { MemoryRoomCharacterCard } from './MemoryRoomCharacterCard';
 import { useMemoryRoomFocusTarget } from './MemoryRoomFocusTargets';
 import { useMemoryRoomScene } from './MemoryRoomSceneProvider';
@@ -251,7 +251,7 @@ function StudyPanel({
           })}
         </div>
         <MemoryRoomCausalChain
-          chain={spec.causal_inference}
+          {...causalChainProps(spec)}
           headingId={domId('panel', 'causal-chain')}
         />
       </section>

@@ -3,21 +3,21 @@
   "id": "prep-arrays-find-duplicate-and-missing",
   "setting": "pantry-run",
   "kit": "byte-switches",
-  "settingLine": "Deep galley pantry with a low worktable on the walkable route, far shelves, and eight toggle levers on a pale birch right-wall board.",
+  "settingLine": "Sunlit whitewashed linear pantry with a cedar team-shirt sorting bench showing expected plaques [1,2,3,4,5] above delivered jerseys [3,1,3,4,5], a brass toggle split rail routing survivor bowls 3 and 2, a neutral one-stripe Easy jute rug, a continuous green moss aisle to a far sunlit archway, and an ajar boarded trap door on the near right flank.",
   "anchor": {
    "owner": null,
    "beacon": "byte-switches",
-   "performer": "dex",
-   "action": "Dex flips one plain bit lever; a two-channel gate separates the unmatched 3 and 2 after equal expected and actual values cancel.",
-   "face": "working focus: one finger on a lever, arm along the row, head still, eyes on that lever, brows level, lips pressed; other hand free."
+   "performer": "bruno",
+   "action": "Bruno pulls the brass toggle split rail routing unlabeled survivors 3 and 2 into opposite bowls while glancing back at the doubled delivered 3 jersey.",
+   "face": "steady strength: feet wide, chin level, warm focused certainty eyeing survivor 3 beside the doubled jersey"
   },
   "support": [],
   "cast": [
-   "dex"
+   "bruno"
   ],
   "witness": null,
   "null_marker": null,
-  "data": "Back expected cubbies read [1,2,3,4], with no jar in the 3 cubby. Front actual jars read [1,2,2,4], both 2 jars visible. The left candidate bowl holds 3; the right holds 2. Scanning the actual jars confirms [duplicate, missing] = [2,3].",
+  "data": "Expected template plaques [1,2,3,4,5], delivered jerseys [3,1,3,4,5] (two 3s, zero 2), two brass survivor bowls holding tokens 3 and 2. Strict minimal-text rule: raw numerals 1,2,3,4,5 only (plus canonical UNO tee).",
   "modifiers": [
    {
     "name": "partitioning",
@@ -25,8 +25,8 @@
    }
   ],
   "props": [],
-  "turn": "one set bit splits pairs",
-  "oddity": "The plain lever rocks the table gate; matched 1, one 2, and 4 cancel across the rows while a wooden 3 and glass 2 remain in opposite bowls.",
+  "turn": "XOR split, verify duplicate",
+  "oddity": "unlabeled survivors 3 and 2 drop into opposite bowls after matching pairs cancel, requiring Bruno to verify which sits doubled on the bench",
   "tone": {
    "register": "steady craft",
    "intensity": "focused",
@@ -36,14 +36,14 @@
   "climb": {
    "complexity": "O(n)"
   },
-  "trap": "Build a second n-slot counting tray to find the duplicate and missing value; it spends O(n) auxiliary space instead of O(1).",
+  "trap": "one near-right flank boarded door stands ajar with tiny russet Destiny holding two phantom 2 tags beside an empty 3 hook (swapped answer wrong turn)",
   "probe": {
-   "room": "the deep galley pantry with two four-position number rows and eight plain toggles on the wall",
-   "who": "Dex, the wild-haired wizard, holds one unlit lever with his eyes on it",
-   "impossible": "one lever rocks a two-channel gate and leaves 3 and 2 in opposite bowls beneath matching expected and actual rows",
-   "means": "XOR [1,2,3,4] with [1,2,2,4] to get 2^3; its lowest set bit splits odd and even numbers, leaving candidate 3 in the odd bucket and 2 in the even bucket; scan the actual array to confirm 2 occurs twice and return [2,3]"
+   "room": "sunlit pantry with shirt bench showing expected 1..5, delivered [3,1,3,4,5], brass split rail, and bowls 3 and 2",
+   "who": "Bruno rocks the brass toggle split rail separating 3 and 2",
+   "impossible": "matching pairs cancel leaving unlabeled survivors until checked against the doubled delivered 3",
+   "means": "xorAll = XOR(1..n)^XOR(nums); split by rightBit=xorAll&-xorAll into x,y; scan nums for x -> (x,y) else (y,x); O(n) time, O(1) space"
   },
-  "notes": "The source example is [1,2,2,4] -> [2,3]. XOR of expected and actual is 2^3=1; rightBit=1. Odd expected 1,3 versus actual 1 leaves 3; even expected 2,4 versus actual 2,2,4 leaves 2. The reference solution scans the actual array to identify 2 as duplicate. Byte switches anchor bit manipulation: exactly eight plain levers, no lamps or glow. Two row tracks preserve the full input and expected set; the gate and bowls cue bucketing and cancellation without replacing the final scan. Warm practical light, amber two-stripe rug, modest unlettered O(n) stair picture on the side wall, foreground-to-far-shelves depth. Destiny peeks behind the ajar boarded side door; an n-slot counting tray sits in its dark recess. O(n) time, O(1) auxiliary space."
+  "notes": "Canonical Deep Recall v1 room (Easy, synced with docs/memory-room-specs/arrays-find-duplicate-and-missing-depth-v3-2026-10-27.md). Strict minimal-text rule: raw numerals only. Canonical cast: Bruno and russet Destiny. Neutral Easy rug (1 stripe), green moss O(n) aisle. Companion solution-2 preserved."
  },
  {
   "id": "prep-arrays-find-duplicate-number",
@@ -96,25 +96,21 @@
   "id": "prep-arrays-find-intersection-of-two-sorted",
   "setting": "pantry-run",
   "kit": "two-windows",
-  "settingLine": "Cold cellar pantry with two parallel stone shelves of jars, a plain output trestle bench at the right light end, and a deep walkable aisle.",
+  "settingLine": "Sunlit whitewashed linear jam pantry with two parallel sorted glass jar rails ([1,2,2,3,5] and [2,3,3,5,6]), two sliding brass windows, a side output tray [2,3,5], a neutral one-stripe Easy jute rug, a continuous green moss aisle to a far sunlit archway, and an ajar boarded trap door on the near right flank.",
   "anchor": {
    "owner": null,
    "beacon": "two-windows",
-   "performer": null,
-   "action": "Upper [1,2,2,4] and lower [2,2,3] each frame their second 2; the first matched 2 sits on the output bench while the second matched 2 slides into the next slot, completing [2,2].",
-   "face": "Furniture beacon, no performer face; the two unlit wooden frames are untouched, and Tya carries the reaction."
+   "performer": "tya",
+   "action": "Tya slides only smaller top-rail jar 1 past its brass window while lower-rail jar 2 waits locked; far tray holds matched [2,3,5].",
+   "face": "bright crisp focus: brows level, eyes locked on the mismatched 1 vs 2 heads, small closed-mouth smile"
   },
   "support": [],
   "cast": [
    "tya"
   ],
-  "witness": {
-   "human": "tya",
-   "doing": "Tya stands beside the shelves, body twisted toward the second matching pair of 2 jars as its copy slides toward the result.",
-   "face": "shock: round wide eyes, distinct O-shaped mouth, whole body twisted toward the second matching pair; no smile"
-  },
+  "witness": null,
   "null_marker": null,
-  "data": "Upper sorted row [1,2,2,4]; lower sorted row [2,2,3]. After skipping upper 1, the first tie at upper index 1 and lower index 0 seats one 2. Frames now mark the second tie at upper index 2 and lower index 1 while its second 2 enters the output, yielding [2,2].",
+  "data": "Upper sorted rail [1,2,2,3,5], lower sorted rail [2,3,3,5,6], far output tray [2,3,5]. Strict minimal-text rule: raw numerals 1,2,3,5,6 only.",
   "modifiers": [
    {
     "name": "sorting",
@@ -127,8 +123,8 @@
     "where": "plain trestle bench at the right light end; first output 2 seated, second output 2 visibly mid-placement into the next slot"
    }
   ],
-  "turn": "tie takes, else advance smaller",
-  "oddity": "The second matched 2 appears on the output chute while the original second 2 jars remain framed on both shelves, as if one tie briefly echoes itself.",
+  "turn": "advance smaller, both on tie",
+  "oddity": "Tya discards jar 1 after checking only jar 2, and far tray holds strictly one 2 and one 3 despite duplicate copies in both rails",
   "tone": {
    "register": "steady craft",
    "intensity": "subtle",
@@ -138,39 +134,34 @@
   "climb": {
    "complexity": "O(n+m)"
   },
-  "trap": "One ajar human-height boarded doorway near the entry flank: tiny Destiny peeks out; two dim nested pair-testing stands inside cue the O(n*m) every-pair comparison wrong turn.",
+  "trap": "one near-right flank boarded door stands ajar with tiny russet Destiny beside a counting-tag cabinet (wasting O(n) space on sorted inputs)",
   "probe": {
-   "room": "the deep cellar pantry with two parallel sorted jar shelves and a green one-stripe rug",
-   "who": "two unlit honey-pine one-jar frames, one per shelf, with shocked Tya beside them",
-   "impossible": "each second 2 stays framed on its shelf while another 2 from that tie slides onto the output bench beside the first 2",
-   "means": "i and j move independently across sorted runs; equal: append one value and advance both; otherwise advance the smaller pointer; [1,2,2,4] intersect [2,2,3] gives [2,2]"
+   "room": "sunlit jam pantry with twin sorted jar rails [1,2,2,3,5] and [2,3,3,5,6]",
+   "who": "Tya slides smaller top-rail jar 1 past its brass window while 2 waits",
+   "impossible": "smaller jar discarded without scanning the other rail; equal copies emitted strictly 1-for-1",
+   "means": "while i<len(a) && j<len(b): tie -> emit, i++, j++; a[i]<b[j] -> i++; else j++; O(m+n) time, O(1) aux space"
   },
-  "notes": "Freeze on the second equality after the first 2 has been collected: upper index 2 and lower index 1. The following 4 versus 3 advances the lower pointer to exhaustion. Two unlit, glassless honey-pine frames are the furniture beacon; no arrows, glow, or hands. Tya alone reacts with the canonical shock face. One green Easy rug has one cream stripe. A small unlettered stair picture on the far wall cues O(n+m) time; auxiliary space is O(1) excluding output. One ajar door and one nested-loop trap. Keep a near/middle/far walkable aisle."
+  "notes": "Canonical Deep Recall v1 room (Easy, synced with docs/memory-room-specs/arrays-find-intersection-of-two-sorted-depth-v3-2026-10-27.md). Strict minimal-text rule: raw numerals only. Canonical cast: Tya and russet Destiny. Neutral Easy rug (1 stripe), green moss O(m+n) aisle. Companion solution-2 preserved."
  },
  {
   "id": "prep-arrays-find-majority-element",
   "setting": "pantry-run",
   "kit": "magnifying-glass",
-  "settingLine": "A greengrocer's deep back pantry: seven fruit bins run along a whitewashed wall beneath a low stone ceiling, with a walkable aisle from the near rug to the far shelves.",
+  "settingLine": "Sunlit whitewashed linear pantry workshop with one waist-high cedar ballot table holding seven felt tokens [2,2,1,1,1,2,2], a central hammered brass pair-discard bowl, a far brass survivor bowl holding lone pink 2, a neutral one-stripe Easy jute rug, a continuous green moss aisle to a far sunlit archway, and an ajar boarded trap door on the near right flank.",
   "anchor": {
    "owner": null,
    "beacon": "magnifying-glass",
-   "performer": "prof-quest",
-   "action": "At the first cancellation in [2,2,1,1,1,2,2], a red 2 vote and green 1 vote crush together under the lens; candidate 2 keeps one vote after count falls from 2 to 1. The guaranteed majority of the full array is 2.",
-   "face": "Detail fascination: Quest leans over the dinner-plate lens, head craned, lids wide, mouth slightly open, brush paused, weight forward."
+   "performer": "tya",
+   "action": "Tya drops exactly one opposing pair — one pink felt 2 and one blue felt 1 — together into the central brass discard bowl while one lone pink 2 sits safe in the far brass survivor bowl.",
+   "face": "bright crisp focus: brows level, big dark eyes locked on the falling opposing pair, small closed-mouth smile"
   },
   "support": [],
   "cast": [
-   "prof-quest",
-   "link"
+   "tya"
   ],
-  "witness": {
-   "human": "link",
-   "doing": "Link stands one pace inside the entry with an empty crate on his hip, turning toward the vote-token collision.",
-   "face": "wince: shoulders raised, teeth showing, head turned to the cancellation, body flinching back"
-  },
+  "witness": null,
   "null_marker": null,
-  "data": "Seven fixed bin fronts read [2,2,1,1,1,2,2] left to right. Red apples stand for 2 and green apples for 1; each of the first three open bins still contains its apple, with four closed bins ahead. After reading [2,2,1], candidate 2 has count 1; four of the seven input values are 2, so the guaranteed final majority is 2.",
+  "data": "Seven felt ballot tokens in a straight row [2,2,1,1,1,2,2] (pink 2s and blue 1s), one central brass pair-discard bowl receiving one pink 2 and one blue 1, and one far brass survivor bowl holding pink 2. Strict minimal-text painting rule: raw numerals 1 and 2 only.",
   "modifiers": [],
   "props": [
    {
@@ -178,8 +169,8 @@
     "where": "first two processed bins open and full, third current bin open and full, four future bins closed; one lid boundary at Quest's hip between bins three and four"
    }
   ],
-  "turn": "rivals cancel, survivor is majority",
-  "oddity": "Under the lens, a separate red 2 vote token and green 1 vote token crush to dust while all seven source apples remain in their bins; one red vote peg survives beside the candidate 2 medallion.",
+  "turn": "rivals cancel, majority survives",
+  "oddity": "opposing pink 2 and blue 1 ballots destroy each other in matched pairs with zero tally sheet, yet lone pink 2 still emerges safe in the far survivor bowl",
   "tone": {
    "register": "comic chaos",
    "intensity": "theatrical",
@@ -189,14 +180,14 @@
   "climb": {
    "complexity": "O(n)"
   },
-  "trap": "One human-height boarded doorway stands ajar at the near entry flank, tiny Destiny peeking behind its leaf; a cabinet of hanging counting tags inside shows a valid frequency-map route that spends O(n) extra space instead of the O(1) vote.",
+  "trap": "one near-right flank boarded door stands ajar with tiny russet Destiny (tousled auburn hair, short rough charcoal horns, amber eyes, one small fang, ragged charcoal vest and trousers, thin arrow-tipped tail) peeking from darkness; a wall cabinet of counting tags tallies every value separately (O(n) extra-space wrong turn)",
   "probe": {
-   "room": "the deep greengrocer's pantry with seven numbered fruit bins and a green one-stripe rug",
-   "who": "Prof. Quest holds a plate-sized clear lens over colliding vote tokens, brush paused; Link winces with an empty crate",
-   "impossible": "opposing 2 and 1 vote tokens crush away while their source apples stay in full bins and one red vote peg remains",
-   "means": "When the count is zero, choose the current value; add one for a match, subtract one for a rival. At this third input the 2 vote count falls from 2 to 1. The problem guarantees a majority, so the final candidate is 2 without a verification pass."
+   "room": "sunlit whitewashed pantry with a seven-token ballot table, central discard bowl, and far survivor bowl",
+   "who": "Tya drops one opposing pink 2 and blue 1 pair into the discard bowl",
+   "impossible": "matched opposing pairs vanish without any tally sheet while the true majority pink 2 remains in the far bowl",
+   "means": "count,cand=0,0; separate ifs: if count==0 cand=v; if v==cand count++ else count--; return cand (add 2nd verify pass if >n/2 not guaranteed); O(n) time, O(1) space"
   },
-  "notes": "Boyer-Moore voting with candidate and count, O(n) time and O(1) auxiliary space. Input [2,2,1,1,1,2,2] has four 2s. Freeze after indices 0..2: candidate 2 and count 1. Continue: the next 1 takes count to 0; the following 1 becomes candidate with count 1; the next 2 cancels it to 0; the final 2 becomes candidate with count 1. The guarantee makes final candidate 2 the answer; no second-pass verification occurs. All seven values remain on fixed bin fronts. First three bins open and full, four ahead closed, boundary at Quest's hip. The lens encloses the physical vote-token cancellation and casts no light; brush paused. Quest fascinates, Link alone winces. One green Easy rug has one cream stripe, a small unlettered stair picture on the far wall cues linear time, and one boarded door holds Destiny and the frequency-map space-cost trap. Near rug, middle action and far pantry establish walkable depth."
+  "notes": "Canonical Deep Recall v1 room (Easy, synced with docs/memory-room-specs/arrays-find-majority-element-depth-v3-2026-10-27.md). Strict minimal-text painting rule: raw numerals 1 and 2 only. Canonical cast: Tya and russet Destiny. Neutral Easy rug (1 dark-tan stripe), green moss O(n) aisle. Companion solution-2 spec preserved."
  },
  {
   "id": "prep-arrays-jump-game",
@@ -308,30 +299,25 @@
   "id": "prep-arrays-max-profit-selling-stocks",
   "setting": "pantry-run",
   "kit": "rolled-sheet",
-  "settingLine": "Walkable market-stall coin pantry with six fixed price crates under canvas, a neutral foreground rug, and a green route to a far opening.",
+  "settingLine": "Sunlit whitewashed linear fruit-market pantry with six hanging wooden price tags [5,2,8,4,1,3] along a cedar rail, an anchored brass buy basket under tag 2, a hanging brass profit clasp stamped 6, a neutral one-stripe Easy jute rug, a continuous green moss aisle to a far sunlit archway, and an ajar boarded trap door on the near right flank.",
   "anchor": {
    "owner": null,
    "beacon": "rolled-sheet",
-   "performer": "leo",
-   "action": "Leo carries only the live minimum price and best profit across [7,1,5,3,6,4]; a remembered one-coin tray follows him from price 1 to the later price 6, where the gain is 5.",
-   "face": "Calm upward build: brows level, lids half-lowered, small closed smile, compact head toward the next crate while one hand holds the two-mark sheet and the other drops a blank torn page without looking."
+   "performer": "ness",
+   "action": "Ness lifts later price tag 8 tethered left-to-right from the anchored brass buy basket beneath earlier tag 2 to hanging profit clasp 6, ignoring cheaper future tag 1 farther right.",
+   "face": "wry appraising focus: brows level, chin tucked, one eye narrowed toward clasp 6 while leaving future tag 1 disconnected"
   },
   "support": [],
   "cast": [
-   "leo",
-   "prof-quest"
+   "ness"
   ],
-  "witness": {
-   "human": "prof-quest",
-   "doing": "Quest holds a small payout stack beside the later price-6 crate and turns toward the impossible one-coin tray following Leo.",
-   "face": "Flustered double-take: wide eyes and open mouth aimed at the moving tray, shoulders pulled toward it while the coin gain stays in both hands."
-  },
+  "witness": null,
   "null_marker": null,
-  "data": "Six fixed day prices [7,1,5,3,6,4]. Buy at day index 1 for 1 and sell later at day index 4 for 6; maximum profit is 5. A separate moving memory tray is not a seventh input crate.",
+  "data": "Six hanging time-ordered wooden market price tags [5,2,8,4,1,3] left-to-right, heavy brass buy basket under earlier tag 2, lifted tag 8, taut brass cord linking basket 2 -> tag 8 -> hanging clasp 6. Future tag 1 sits disconnected. Strict minimal-text painting rule: raw numerals 5,2,8,4,1,3,6 only.",
   "modifiers": [],
   "props": [],
-  "turn": "cheapest buy follows behind you",
-  "oddity": "A separate wheeled brass memory tray carrying one coin rolls after Leo's heel, tethered by a curved trail to the fixed second price-1 crate as he reaches the later price-6 crate.",
+  "turn": "cheapest past buy sets profit",
+  "oddity": "rock-bottom tag 1 hangs visibly cheaper than 2, yet the buy basket stays anchored to earlier 2 and linked forward to 8 (clasp 6), refusing to jump backward in time",
   "tone": {
    "register": "steady craft",
    "intensity": "subtle",
@@ -341,14 +327,14 @@
   "climb": {
    "complexity": "O(n)"
   },
-  "trap": "Check every buy-and-sell pair: the second loop that never needed to exist.",
+  "trap": "one near-right flank boarded door stands ajar with tiny russet Destiny (tousled auburn hair, short rough charcoal horns, amber eyes, one small fang, ragged charcoal vest and trousers, thin arrow-tipped tail) peeking from darkness; repeated paired-tag trays test every (buy,sell) pair (O(n²) wrong turn)",
   "probe": {
-   "room": "the market coin pantry with a canvas wall",
-   "who": "Leo in huge glasses with a compact upper body and long bottom-heavy legs, one two-mark clipboard, and a bin of blank torn pages at his boot",
-   "impossible": "a copied one-coin minimum tray rolling after Leo while its original price-1 crate stays fixed in the six-price run",
-   "means": "one pass; minP = min(minP, p); best = max(best, p - minP)"
+   "room": "sunlit fruit-market pantry with six time-ordered price tags [5,2,8,4,1,3] and hanging clasp 6",
+   "who": "Ness lifts later tag 8 linked forward from earlier basket 2 while ignoring future low tag 1",
+   "impossible": "the buy basket ignores cheaper tag 1 because 1 lies after 8 along the one-way timeline",
+   "means": "minP=+INF, best=0; for p in prices: minP=min(minP,p), best=max(best,p-minP); return best (never global max-min, never negative); O(n) time, O(1) space"
   },
-  "notes": "One-pass stock walk in O(n) worst-case time and O(1) auxiliary space: rolled-sheet anchors with compact upper body, 3:1 waist-down silhouette, one sheet carrying only the live minimum price and best-profit marks, and blank torn pages falling into a bin; no retained table or best-so-far peg. Six fixed crate labels [7,1,5,3,6,4] retain input order; their graded coin-pile heights show relative prices, not literal counts. The small following one-coin tray is copied state, not a seventh input. Price 1 at day 1 precedes price 6 at day 4, so best=5. Quest witnesses the tray while holding a payout stack above a bowl marked 5. Easy uses one neutral rug with one border stripe. O(n) appears only as continuous green moss and leaves along the walkable route, never wall art or text; climb.complexity remains catalog metadata. At the near flanking wall Destiny peeks behind an ajar boarded door; repeated paired trays in its dim recess cue the wasteful every-pair trap. Foreground rug, middle action, and far market passage preserve depth. Element count 7."
+  "notes": "Canonical Deep Recall v1 room (Easy, synced with docs/memory-room-specs/arrays-max-profit-selling-stocks-depth-v3-2026-10-27.md). Strict minimal-text painting rule: raw numerals 1,2,3,4,5,6,8 only (no currency symbols or equations). Canonical cast: Ness and russet Destiny. Neutral Easy rug (1 dark-tan stripe), green moss O(n) aisle. Companion solution-2 spec preserved."
  },
  {
   "id": "prep-arrays-max-rectangle-in-histogram",
@@ -402,21 +388,21 @@
   "id": "prep-arrays-max-sum-of-subarray-size-k",
   "setting": "pantry-run",
   "kit": "sliding-window",
-  "settingLine": "Long sloped-roof attic pantry with six fixed pebble bins across the middle ground, side shelves, and a walkable aisle receding to a bright far passage.",
+  "settingLine": "Sunlit whitewashed linear picnic pantry with nine weighted fruit baskets [1,4,2,10,2,3,1,0,20], a rigid four-slot frame stamped 4, a hanging brass peak latch stamped 24, a neutral one-stripe Easy jute rug, a continuous green moss aisle to a far sunlit archway, and an ajar boarded trap door on the near right flank.",
   "anchor": {
    "owner": null,
    "beacon": "sliding-window",
-   "performer": "h",
-   "action": "H slides one glassless width-three frame from [1,5,1] to [5,1,3] across [2,1,5,1,3,2]; dropping 1 and adding 3 changes the riding sum from 7 to the new best 9.",
-   "face": "Leading-edge focus with a measured double-take: brows slightly raised, eyes on the entering right edge, mouth closed, one hand flat on each upright, weight forward."
+   "performer": "ben",
+   "action": "Ben holds his canonical pink frosted donut in his left hand and nudges the rigid four-slot frame stamped 4 with his right hand onto [3,1,0,20], dropping basket 2 and capturing heavy basket 20 as latch locks at 24.",
+   "face": "delighted certainty: brows high and relaxed, wide open grin, chest out"
   },
   "support": [],
   "cast": [
-   "h"
+   "ben"
   ],
   "witness": null,
   "null_marker": null,
-  "data": "Exactly six fixed equal-width bins labeled [2,1,5,1,3,2] left to right. The sole frame spans exactly indices 2..4, [5,1,3], so k=3 and the sum cup reads 9; the preceding [1,5,1] totaled 7.",
+  "data": "Nine wicker fruit baskets [1,4,2,10,2,3,1,0,20] (0 visibly empty, 20 large), rigid four-slot frame stamped 4 enclosing [3,1,0,20], brass peak latch stamped 24. Strict minimal-text rule: raw numerals 0,1,2,3,4,10,20,24 only.",
   "modifiers": [],
   "props": [
    {
@@ -424,8 +410,8 @@
     "where": "one small dark peg at its highest position on a modest freestanding pale wooden post left of the bin rail; it records the new best 9 without a numeral or wall chart"
    }
   ],
-  "turn": "add entering, drop the leaving",
-  "oddity": "A spare tally pebble bursts out of the trailing 1 into an exit bowl while a three-pebble burst from the entering 3 reaches the riding sum cup marked 9; the six source bins stay fixed and full.",
+  "turn": "guard short row, slide edges",
+  "oddity": "peak latch 24 locks as heavy 20 enters while empty basket 0 still consumes a full slot inside the rigid frame",
   "tone": {
    "register": "steady craft",
    "intensity": "medium",
@@ -435,38 +421,34 @@
   "climb": {
    "complexity": "O(n)"
   },
-  "trap": "Re-sum every k-slice from scratch: redundant little three-bin counting trays in the ajar door recess physically repeat the same work.",
+  "trap": "one near-right flank boarded door stands ajar with tiny russet Destiny beside a short two-basket row where a four-slot frame overhangs off the edge (missing len<k guard -> return 0)",
   "probe": {
-   "room": "the deep attic pantry with six numbered pebble bins and a bright far passage",
-   "who": "H leaning over one glassless frame spanning only 5,1,3, both hands flat on its uprights",
-   "impossible": "one tally pebble flies out to a bowl and three fly in to a riding cup that becomes 9",
-   "means": "seed the first k=3, then slide by sum += entering - leaving; 7 - 1 + 3 = 9, and best = max(best, sum)"
+   "room": "sunlit picnic pantry with nine fruit baskets [1,4,2,10,2,3,1,0,20] and rigid four-slot frame stamped 4",
+   "who": "Ben nudges the frame onto [3,1,0,20] with one hand (donut in the other)",
+   "impossible": "latch snaps to 24 with empty basket 0 still occupying a slot inside",
+   "means": "if len<k return 0; seed first k into sum & best; slide +nums[i]-nums[i-k]; never stop early on dips; O(n) time, O(1) space"
   },
-  "notes": "Fixed-size sliding-window beacon anchors alone: one upright glassless honey-pine frame spans exactly three of the six fixed bins, with H's hand flat on each upright. The six input values remain 2,1,5,1,3,2; the previous complete window [1,5,1] has sum 7, then its left 1 exits and the right 3 enters for 9, the maximum over all four windows (8,7,9,6). Tally pebbles are copies, not removal of source data. The sum cup reads 9 and a small freestanding high-water peg marks the new best. Easy rug is neutral with exactly one quiet border stripe. O(n) appears only as a broad continuous green moss-and-foliage floor route, never a wall picture or runtime text; climb.complexity remains catalog metadata. The near flanking boarded door stands ajar, Destiny peeks from behind it, and repeated three-bin trays in its recess cue the re-sum trap. No glazed architectural window or second frame. Foreground rug, middle action, and far passage create walkable depth; no other words or explanatory panels."
+  "notes": "Canonical Deep Recall v1 room (Easy, synced with docs/memory-room-specs/arrays-max-sum-of-subarray-size-k-depth-v3-2026-10-27.md). Strict minimal-text rule: raw numerals only. Canonical cast: Ben (donut in left hand) and russet Destiny. Neutral Easy rug (1 stripe), green moss O(n) aisle. Companion solution-2 preserved."
  },
  {
   "id": "prep-arrays-merge-two-sorted-arrays",
   "setting": "pantry-run",
   "kit": "two-windows",
-  "settingLine": "A deep linen cupboard with two parallel numbered towel rails: six cubbies above, three below, and a bright passage beyond the shelves.",
+  "settingLine": "Sunlit whitewashed linear pantry with one seven-cubby cedar comic shelf [3,5,8,0,0,0,0], a lower sorted supply box [1,4,6,9], a quiet upper finished rail [1,3,4,5,6,8,9], a neutral one-stripe Easy jute rug, a continuous green moss aisle to a far sunlit archway, and an ajar boarded trap door on the near right flank.",
   "anchor": {
    "owner": null,
    "beacon": "two-windows",
-   "performer": null,
-   "action": "After 6, 5, and 3 have filled the right end of the upper rail, two backward one-slot frames each face a 2. A copy of the lower 2 flies into upper slot 2, while the lower 2 stays put.",
-   "face": "The furniture beacon has no face; Bruno reacts with a protective frown while Destiny peeks from the flank door. The frames stand untouched."
+   "performer": "link",
+   "action": "Link (chains clipped at his belt, hands free on books) lowers tallest box comic 9 into far-right empty cubby 6 of shelf a while left books 3,5,8 stay undisturbed.",
+   "face": "careful craft calm: brows knit slightly, lips pressed, hands steady over comic 9"
   },
   "support": [],
   "cast": [
-   "bruno"
+   "link"
   ],
-  "witness": {
-   "human": "bruno",
-   "doing": "mid-depth beside the shelves, a stack of towels across his forearms",
-   "face": "protective frown: brows down, mouth pressed tight, stance widened, weight dropped, chest turned to the floating towel"
-  },
+  "witness": null,
   "null_marker": null,
-  "data": "First sorted array [1,2,3,_,_,_] has three vacant tail slots; second sorted array is [2,5,6]. Filling from the right yields [1,2,2,3,5,6].",
+  "data": "Shelf a [3,5,8,0,0,0,0], supply box b [1,4,6,9], upper finished echo rail [1,3,4,5,6,8,9]. Strict minimal-text rule: raw numerals 0,1,3,4,5,6,8,9 only.",
   "modifiers": [
    {
     "name": "sorting",
@@ -479,8 +461,8 @@
     "where": "the upper rail's third cubby is shown bare at the overwrite instant, between its original 2 and the finished 3,5,6 suffix; the old 3 was already copied one slot right"
    }
   ],
-  "turn": "fill from back, larger first",
-  "oddity": "A blue 2 copies itself from the lower frame into the upper rail's third cubby; the source 2 remains below, and the already-placed 3,5,6 stay fixed to its right.",
+  "turn": "fill backward while j >= 0",
+  "oddity": "tallest book 9 drops straight into the far-right empty cubby while unread smaller books 3,5,8 stay completely safe at left",
   "tone": {
    "register": "warm triumph",
    "intensity": "medium",
@@ -490,43 +472,38 @@
   "climb": {
    "complexity": "O(n+m)"
   },
-  "trap": "A third shelf in the ajar flank-door recess jams two front-first towels against an unplaced value: merging from the front destroys source data or consumes extra storage.",
+  "trap": "one near-right flank boarded door stands ajar with tiny russet Destiny beside a cluttered extra merge table copying both rows outward (O(m+n) extra space wrong turn)",
   "probe": {
-   "room": "the deep linen cupboard with two numbered rails and a green floor route",
-   "who": "one untouched one-slot frame per rail; Bruno beside the rails with towels across his forearms, frowning at the flying copy",
-   "impossible": "the lower 2 copies itself into the upper third cubby while its source stays below",
-   "means": "start i,j,k at the ends; fill a[k] from the larger tail and step backward. After copying 6,5,3, the tied lower 2 can overwrite the old 3 at a[2], producing [1,2,2,3,5,6]"
+   "room": "sunlit pantry with seven-cubby shelf [3,5,8,0,0,0,0] and supply box [1,4,6,9]",
+   "who": "Link places tallest comic 9 into far-right empty cubby 6",
+   "impossible": "largest book goes in the back first so unread books at left are never overwritten",
+   "means": "i=m-1,j=n-1,k=m+n-1; while j>=0: if i>=0 && a[i]>b[j] place a[i],i-- else place b[j],j--; k--; O(m+n) time, O(1) space"
   },
-  "notes": "Exact input: a=[1,2,3,_,_,_], b=[2,5,6]; exact output: a=[1,2,2,3,5,6]. Fill from the right: copy 6 to a[5], 5 to a[4], and original 3 to a[3]. At the pictured tie, i points to upper 2 and j to lower 2; choosing b[j] copies 2 into a[2], safely overwriting the old 3 because it was copied right. The pictured bare third cubby is a visual instant of the overwrite, not an algorithmic clearing operation. The lower 2 remains as the source of the copy; no third output shelf. Two independent one-slot glassless frames remain untouched, one per rail; Bruno witnesses beside the rails with a protective frown. Foreground neutral Easy rug has exactly one stripe, middle action, and bright far passage create walkable depth. O(n+m) is catalog metadata and appears visually only as one broad continuous green moss-and-foliage route across the floor, never runtime lettering or wall art. Near flanking boarded door ajar with Destiny behind the leaf and the front-first third-shelf trap in its recess. No architectural glass window or explanatory text."
+  "notes": "Canonical Deep Recall v1 room (Easy, synced with docs/memory-room-specs/arrays-merge-two-sorted-arrays-depth-v3-2026-10-27.md). Strict minimal-text rule: raw numerals only. Canonical cast: Link (chains at belt) and russet Destiny. Neutral Easy rug (1 stripe), green moss O(m+n) aisle. Companion solution-2 preserved."
  },
  {
   "id": "prep-arrays-move-all-zeros-to-end",
   "setting": "pantry-run",
   "kit": "long-arms",
-  "settingLine": "A deep whitewashed pantry with one five-cubby honey-pine rail across a waist-high table and a bright open passage beyond the receding shelves.",
+  "settingLine": "Sunlit whitewashed linear pantry workshop with one waist-high seven-cubby cedar marble tray, colored glass marbles and dull cork zero plugs, a sliding brass write divider w, a neutral one-stripe Easy jute rug, a continuous green moss aisle to a far sunlit archway, and an ajar boarded trap door on the near right flank.",
   "anchor": {
    "owner": null,
    "beacon": "long-arms",
-   "performer": "tya",
-   "action": "After copying 1 into the first cubby, Tya's trailing write hand marks cubby two while her read hand marks the original 3 in cubby four; a copy of 3 flies left into the write slot, with 12 still ahead.",
-   "face": "brows raised, lips pressed, head and eyes tracking the copy of 3 from her planted read hand toward her anchored write hand, weight square"
+   "performer": "h",
+   "action": "H slides colored glass marble 2 leftward into write slot 3 right behind compacted marbles 3, 5, and 1 ahead of the sliding brass divider; three dull cork 0 plugs cap the tail slots beyond the divider.",
+   "face": "appraising focus: one eye narrowed, slight chin tuck, tilted toward the ordered marble run as he guides marble 2 into slot 3"
   },
   "support": [],
   "cast": [
-   "tya",
-   "dex"
+   "h"
   ],
-  "witness": {
-   "human": "dex",
-   "doing": "beside the table with one ladle, normal arms drawn close as he looks at the flying copy",
-   "face": "sheepish startled reaction: shoulders lifted, eyebrows high, mouth open, eyes fixed on the copied 3"
-  },
+  "witness": null,
   "null_marker": null,
-  "data": "Five original positions [0,1,0,3,12] are engraved along the same rail. Stable writes copy 1,3,12 to the front in that order, then zero-fill the tail: [1,3,12,0,0].",
+  "data": "One seven-cubby cedar tray with small engraved original numerals [0,3,0,5,1,0,2] along the front lip; live front holds colored marbles [3,5,1,2], sliding brass divider sits after slot 4, tail holds dull cork plugs [0,0,0]. Strict minimal-text painting rule: raw numerals 0,1,2,3,5 only.",
   "modifiers": [],
   "props": [],
-  "turn": "non-zeros rake forward, zeros trail",
-  "oddity": "A glowing copy of jar 3 flies left into the second cubby while its source jar 3 remains in the fourth; the visible zero jar in the third cubby stays still.",
+  "turn": "compact non-zeros, zero-fill tail",
+  "oddity": "all colored marbles (3,5,1,2) pack left in exact original relative order while dull cork plugs (0,0,0) cap the tail of the same tray above unchanged engraved 0,3,0,5,1,0,2",
   "tone": {
    "register": "steady craft",
    "intensity": "subtle",
@@ -536,14 +513,14 @@
   "climb": {
    "complexity": "O(n)"
   },
-  "trap": "A cramped duplicate five-bin shelf inside the ajar boarded-door recess tempts building a second array of nonzeros and copying it back instead of writing in place.",
+  "trap": "one near-right flank boarded door stands ajar with tiny russet Destiny (tousled auburn hair, short rough charcoal horns, amber eyes, one small fang, ragged charcoal vest and trousers, thin arrow-tipped tail) peeking from darkness; a cramped duplicate seven-bin shelf sits inside (O(n) extra-space wrong turn)",
   "probe": {
-   "room": "the deep whitewashed pantry with one five-cubby rail and a green floor route",
-   "who": "Tya behind the rail with long flat hands on write cubby two and read cubby four; Dex recoils beside her",
-   "impossible": "a copy of the 3 jar flies left while the original 3 and the zero jar remain in their cubbies",
-   "means": "read [0,1,0,3,12] once; copy each nonzero to the next write slot in order, then fill the remaining tail with zeros to get [1,3,12,0,0]"
+   "room": "sunlit whitewashed pantry with one seven-cubby marble tray, brass write divider, and engraved rim 0,3,0,5,1,0,2",
+   "who": "H slides glass marble 2 leftward behind compacted marbles 3,5,1 while three cork 0 plugs cap the tail",
+   "impossible": "colored marbles pack tightly left in original order while dull cork 0 plugs fill the back of the same tray with no spare tray",
+   "means": "Pass 1: w=0; if v!=0 write nums[w]=v, w++. Pass 2: fill nums[w..n-1]=0 to clear stale overwritten values; O(n) time, O(1) space"
   },
-  "notes": "Exact Learn input [0,1,0,3,12], output [1,3,12,0,0]. The five engraved numerals on the front of the SAME rail preserve the original input; the active jars above show a single later instant. After copying 1 into position zero, the literal array can be [1,1,0,3,12]; the pictured bare second cubby is visual shorthand for the stale 1 being overwritten, not a separate clear operation. The read hand marks original 3 at index three, the write hand marks index one, and a COPY of 3 flies left while source 3 stays. Next copy 12 to index two, then zero-fill indices three and four. Nonzero jars contain uncountable sand; the numeral tags alone encode values. The zero is a present empty glass jar, never an absent bin. The long-arms beacon spans one sequence with Tya's two straight pink sleeves and flat hands at the two pointer positions; Dex alone reacts with normal arms. Do not use open-lids-behind or skipped-lid: their canonical staging requires more bins than this exact five-value example and would hide the zero. Foreground neutral Easy rug has exactly one border stripe; a broad continuous green moss-and-foliage route carries O(n) through the middle action into the far open passage. Near flanking boarded door ajar, Destiny peeks behind its leaf, and the cramped duplicate rail in its dim recess cues the extra-array trap. No architectural glass window, wall runtime picture, second output shelf, or prose labels."
+  "notes": "Canonical Deep Recall v1 room (Easy, synced with docs/memory-room-specs/arrays-move-all-zeros-to-end-depth-v3-2026-10-27.md). Strict minimal-text painting rule: raw numerals 0,1,2,3,5 only. Canonical cast: H and russet Destiny. Neutral Easy rug (1 dark-tan stripe), green moss O(n) aisle. Companion solution-2 spec preserved."
  },
  {
   "id": "prep-arrays-next-permutation",
@@ -595,26 +572,21 @@
   "id": "prep-arrays-remove-duplicates-in-place",
   "setting": "pantry-run",
   "kit": "long-arms",
-  "settingLine": "Walkable brick cellar pantry with a neutral one-stripe rug near the doorway, one waist-high five-slot jar run in the middle, and a floor passage into a distinct pantry room beyond.",
+  "settingLine": "Sunlit whitewashed linear pantry workshop with one waist-high eight-slot cedar cup shelf, a wooden prefix stop stamped 4, a neutral one-stripe Easy jute rug, a continuous green moss aisle to a far sunlit archway, and an ajar boarded trap hatch on the near right flank.",
   "anchor": {
    "owner": null,
    "beacon": "long-arms",
-   "performer": "link",
-   "action": "Link's long straight write arm ends on slot three, where he has copied the 3 from slot five under his long straight read arm. The five live slots read [1,2,3,2,3]; both tail jars remain physically present. His empty hands rest flat on the two relevant lids, with no extra arm or carried prop.",
-   "face": "brows raised, lips pressed, eyes following the read hand at the fifth slot while his feet remain planted"
+   "performer": "ness",
+   "action": "Ness leans along the eight-cup sorted shelf sliding the first cup 5 leftward into write slot 3 between brass read and write clips while the wooden prefix stop stamped 4 ratchets down behind it; four stale tail cups stay untouched past the stop.",
+   "face": "investigative intent: brows drawn, head craned toward the first-of-group cup boundary as the stop drops"
   },
   "support": [],
   "cast": [
-   "link",
-   "prof-quest"
+   "ness"
   ],
-  "witness": {
-   "human": "prof-quest",
-   "doing": "standing clear of the run at mid-depth with empty hands and goggles on his forehead",
-   "face": "eyes wide and mouth open at the wooden prefix stop moving by itself after the third slot"
-  },
+  "witness": null,
   "null_marker": null,
-  "data": "Original sorted input [1,1,2,2,3] is engraved in small numerals beneath the five positions. After the final distinct 3 is copied from slot five to slot three, the live array is [1,2,3,2,3]. The wooden stop after slot three marks retained prefix [1,2,3] and return value 3; slots four and five remain visible.",
+  "data": "One eight-slot cedar shelf with engraved sorted original numerals [1,1,2,3,3,3,5,5]; live prefix cups [1,2,3,5] precede wooden stop stamped 4; stale tail cups [3,3,5,5] remain visible behind the stop. Strict minimal-text painting rule: raw numerals 1,2,3,4,5 only.",
   "modifiers": [
    {
     "name": "sorting",
@@ -626,8 +598,8 @@
    }
   ],
   "props": [],
-  "turn": "write only when value changes",
-  "oddity": "a wooden prefix stop has ratcheted into the divider after slot three on its own, marked only with the numeral 3; it marks how much to return without removing either tail jar",
+  "turn": "new neighbor writes at w",
+  "oddity": "a wooden prefix stop stamped 4 ratchets down on its own after the four distinct cups (1,2,3,5) while four stale tail cups stay untouched on the same shelf",
   "tone": {
    "register": "steady craft",
    "intensity": "medium",
@@ -637,34 +609,34 @@
   "climb": {
    "complexity": "O(n)"
   },
-  "trap": "one near-flank boarded door stands ajar with tiny Destiny behind its leaf; inside, a cramped wrong-turn shelf physically shows removed duplicate jars and the remaining jars being shoved left repeatedly",
+  "trap": "one near-right flank boarded hatch stands ajar with tiny russet Destiny (tousled auburn hair, short rough charcoal horns, amber eyes, one small fang, ragged charcoal vest and trousers, thin arrow-tipped tail) reaching into an empty rail (missing len==0 guard) and shifting cups left repeatedly (O(n²) wrong turn)",
   "probe": {
-   "room": "brick pantry with a five-slot jar run, a stop after slot three, and two tail jars still there",
-   "who": "Link touches source slot five and destination slot three with his two stretched arms while Quest watches the stop",
-   "impossible": "the wooden prefix stop ratchets itself into place after the third slot without shrinking the run",
-   "means": "scan the sorted array once; copy each new value forward, keep the tail physically present, and return the prefix length 3"
+   "room": "sunlit whitewashed pantry with one eight-slot sorted cup shelf and ratcheted wooden prefix stop stamped 4",
+   "who": "Ness slides only the first 5 cup leftward into slot 3 while matching neighbors stay grouped",
+   "impossible": "wooden stop 4 drops automatically sealing [1,2,3,5] in front while four leftover cups stay untouched behind it",
+   "means": "Guard len==0 -> 0; w=1; for i=1..n-1 if nums[i]!=nums[i-1] write nums[w]=nums[i], w++; return w (never w-1); O(n) time, O(1) space"
   },
-  "notes": "Learn Example 1 uses [1,1,2,2,3] and returns 3. The pictured post-write array is [1,2,3,2,3], not a shortened array. The fifth 3 is the read source and the third 3 is the write destination. The stop marks the logical prefix only. Lid-state props open-lids-behind and skipped-lid demand a longer run and misstate the five-value example, so neither belongs here. Keep Link's belt chains off his hands. Easy uses a neutral rug with one border stripe; O(n) is one broad continuous green floor route through the far passage, never a wall picture. No magical copy effect or prose labels."
+  "notes": "Canonical Deep Recall v1 room (Easy, synced with docs/memory-room-specs/arrays-remove-duplicates-in-place-depth-v4-2026-10-28.md). Duplicate v3 spec consolidated. Strict minimal-text painting rule: raw numerals 1..5 only. Canonical cast: Ness and russet Destiny. Neutral Easy rug (1 dark-tan stripe), green moss O(n) aisle. Companion solution-2 spec preserved."
  },
  {
   "id": "prep-arrays-reverse-array",
   "setting": "pantry-run",
   "kit": "long-arms",
-  "settingLine": "Enterable warm-wood mudroom with a modest waist-high five-cubby boot run at mid-depth, a neutral one-stripe rug near the doorway, and a floor passage into a distinct indoor mudroom beyond.",
+  "settingLine": "Sunlit whitewashed linear pantry workshop with one waist-high five-slot cedar photo-card rack, a neutral one-stripe Easy jute rug near the doorway, a continuous green moss aisle to a far sunlit archway, and an ajar boarded trap door on the near right flank.",
   "anchor": {
    "owner": null,
    "beacon": "long-arms",
-   "performer": "dex",
-   "action": "Dex's exactly two impossibly long straight purple sleeves end in flat empty palms on boot pair 4 in slot two and boot pair 2 in slot four, the final inner pair just swapped. Outer values 5 and 1 are already settled; center 3 has not moved. All five pairs stay in the same five cubbies.",
-   "face": "shoulders lifted, raised brows and a tight sheepish half-smile, eyes on the two inner values under his palms"
+   "performer": "tya",
+   "action": "Tya leans over the five-slot rack gripping one crossing brass-ring ribbon handle that simultaneously swaps inner card 4 and card 2 between her two inward brass clips; outer cards 5 and 1 rest settled and center card 3 stays untouched.",
+   "face": "bright crisp focus: brows level, eyes locked on the crossing inner cards, small closed-mouth smile leaning onto her toes"
   },
   "support": [],
   "cast": [
-   "dex"
+   "tya"
   ],
   "witness": null,
   "null_marker": null,
-  "data": "Learn Example 1 starts [1,2,3,4,5], engraved as five small original numerals beneath the five cubbies. The five large live boot numerals now read [5,4,3,2,1] after outer swap 1↔5 and final inner swap 2↔4. The 3 remains in the center; the same array is reversed in place and nothing is returned.",
+  "data": "One five-slot cedar rack with small engraved original numerals [1,2,3,4,5] along the base lip and live photo cards [5,4,3,2,1] above (inner 4 and 2 mid-cross; center 3 fixed). Strict minimal-text painting rule: raw numerals 1,2,3,4,5 only.",
   "modifiers": [
    {
     "name": "reversal",
@@ -672,8 +644,8 @@
    }
   ],
   "props": [],
-  "turn": "swap the ends, step inward",
-  "oddity": "the five boot pairs have exchanged into exact reverse order above their unchanged original position engravings without any cubby becoming empty or a duplicate appearing; Dex's long palms still pin the final inner pair",
+  "turn": "swap ends while i < j",
+  "oddity": "five cards stand reversed (5,4,3,2,1) directly above unchanged engraved base numerals (1,2,3,4,5) with zero spare rack and center 3 unmoved",
   "tone": {
    "register": "comic chaos",
    "intensity": "medium",
@@ -683,14 +655,14 @@
   "climb": {
    "complexity": "O(n)"
   },
-  "trap": "one near-right flank boarded door stands ajar with tiny Destiny behind its leaf; a small separate shelf of unnumbered copied boots inside its recess shows the wrong extra-array approach and wasted space",
+  "trap": "one near-right flank boarded door stands ajar with tiny russet Destiny (tousled auburn hair, short rough charcoal horns, amber eyes, one small fang, ragged charcoal vest and trousers, thin arrow-tipped tail) peeking from darkness; a cramped duplicate five-slot rack sits inside (O(n) extra-space wrong turn)",
   "probe": {
-   "room": "walkable mudroom with one five-cubby boot run and an unchanged center 3",
-   "who": "Dex reaches with two stretched arms to the 4 and 2 boots after the final inner swap",
-   "impossible": "the boots stand in exact reverse order above their original position engravings with no second main row",
-   "means": "swap the ends, step both pointers inward, leave the odd center alone, and reverse the same array using constant extra space"
+   "room": "sunlit whitewashed pantry with one five-slot photo-card rack above engraved original numerals 1,2,3,4,5",
+   "who": "Tya pulls a single crossing ribbon handle exchanging inner cards 4 and 2 while outer 5 and 1 are settled",
+   "impossible": "five cards sit reversed directly above their unchanged engraved slots with no spare rack and center 3 unmoved",
+   "means": "simultaneous swap nums[i], nums[j] = nums[j], nums[i]; step i++, j--; stop strictly at i < j to avoid double-swapping; O(n) time, O(1) space"
   },
-  "notes": "Use exact Learn Example 1 [1,2,3,4,5] → [5,4,3,2,1]. The historical six-cubby draft and six-value extension review do not establish this example. One boot pair represents one value, so there are exactly five array positions. The original numerals under those positions show input without adding a second working array. The live numerals show the completed in-place result; Dex's hands identify the last inner pair. Do not stage under-arm-temp here because its tucked item and both-hands-local action conflict with the two straight long-arms pointer span. Easy uses a neutral rug with one border stripe; O(n) is one continuous green floor route to a far indoor room, never wall art. The copied boots belong only behind Destiny's near-flank trap door. The reviewed scene-texture painting is the selected room image."
+  "notes": "Canonical Deep Recall v1 room (Easy, synced with docs/memory-room-specs/arrays-reverse-array-depth-v3-2026-10-27.md). Strict minimal-text painting rule: raw numerals 1..5 only. Canonical cast: Tya and russet Destiny. Neutral Easy rug (1 dark-tan stripe), green moss O(n) aisle. Companion solution-2 spec preserved."
  },
  {
   "id": "prep-arrays-rotate-array",
@@ -950,13 +922,13 @@
   "id": "prep-arrays-two-sum",
   "setting": "key-cabinet",
   "kit": "magnifying-glass",
-  "settingLine": "Timber-panelled entry hall with a wide low free-standing open-lattice key cabinet, a compact four-slot input tray at floor level, an umbrella stand, and a far indoor arch.",
+  "settingLine": "Timber-panelled sunlit entry hall with a wide low free-standing open-lattice key cabinet, a compact four-slot input tray at floor level, an umbrella stand, and a far sunlit indoor arch holding an empty velvet exit tray.",
   "anchor": {
    "owner": null,
    "beacon": "magnifying-glass",
    "performer": "prof-quest",
-   "action": "Quest peers through the lens at stored 2 from index 1; the arriving 7 at index 3 finds its complement to make target 9, and their tied tags reveal [1,3].",
-   "face": "flustered scramble: knees bent, arms juggling lens and brush, mouth open, eyes and goggles turned to the tapping tags"
+   "action": "Quest peers through a clean magnifying lens (linked by a plumb cord to overhead target medallion 9) at stored value tag 2 with grey index pouch 1 beneath; arriving tag 7 with small plate 3 is barred from the empty right hook by a closed brass flip-latch, and the twin cord threads pouch 1 left and plate 3 right into clasp [1,3].",
+   "face": "flustered scramble: knees bent, arms juggling lens and brush, mouth open, eyes and goggles turned to the snapping tags"
   },
   "support": [],
   "cast": [
@@ -964,16 +936,16 @@
   ],
   "witness": null,
   "null_marker": null,
-  "data": "One compact input tray reads [11,2,15,7] left to right, with separate small zero-based index markers [0,1,2,3] aligned beneath; target 9. At index 3, values 11, 2, and 15 have been seen; arriving 7 finds stored 2 from index 1 and returns [1,3].",
+  "data": "One compact unsorted input tray reads [11,2,15,7] left to right (slot 3 recessed slightly empty while Quest holds 7), with smaller aligned zero-based index plates [0,1,2,3] beneath; overhead target medallion 9; hanging clasp [1,3]. Strict minimal-text painting rule: raw numerals and [1,3] only — no equations or words in the image.",
   "modifiers": [],
   "props": [
    {
     "id": "map-bare-tag-vs-keyed-tag",
-    "where": "MAP: the matching value-2 tag hangs on the visible lattice hook, with its small grey pouch on a short cord; the aligned input-tray marker shows its zero-based index 1. Previously seen 11 and 15 are not the focal tags. Arriving 7 is loose, not an earlier map entry."
+    "where": "MAP: wooden value tags 11, 2, and 15 sit on the hook shafts (keys), each carrying a smaller grey canvas pouch stamped with its zero-based index 0, 1, and 2 beneath (values). Hook 2 lifts actively; hooks 11 and 15 stay still; arriving 7 (plate 3) is blocked from the empty right hook by a closed hinged brass flip-latch."
    }
   ],
   "turn": "complement already on its hook",
-  "oddity": "the tied 2 and 7 tags swing up and tap the magnifying lens, the only motion in the main room",
+  "oddity": "only stored value tag 2 (with pouch 1) swings up on a taut cord to tap arriving tag 7 behind the clean lens while hooks 11 and 15 stay still and the empty right hook stays bolted behind a closed brass flip-latch",
   "tone": {
    "register": "quiet suspense",
    "intensity": "medium",
@@ -983,14 +955,14 @@
   "climb": {
    "complexity": "O(n)"
   },
-  "trap": "one near-flank boarded door stands ajar with tiny horned Destiny behind its leaf; repeated two-tag trials on short stands recede through its dim passage, the wrong quadratic every-pair search",
+  "trap": "one near-flank boarded door stands ajar with tiny russet Destiny (tousled auburn hair, short rough charcoal horns, amber eyes, one small fang, ragged charcoal vest and trousers, thin arrow-tipped tail) peeking from darkness; repeated two-tag stands recede inside, the quadratic every-pair wrong turn",
   "probe": {
-   "room": "the panelled entry hall with the open-lattice key cabinet and far indoor arch",
-   "who": "Quest peers at the stored 2 tag with his magnifying glass while arriving 7 taps the lens",
-   "impossible": "two tags knotted together, swinging up to tap the lens",
-   "means": "one pass: at each value v check whether target - v is already stored; here 7 at index 3 finds 2 at index 1, so return zero-based indices [1,3]; otherwise store v with its index"
+   "room": "the panelled entry hall with the open-lattice key cabinet, empty sunlit velvet exit tray, and ajar trap door",
+   "who": "Quest holds arriving 7 (plate 3) beside the latched empty hook while peering through a clean lens at stored 2 (pouch 1)",
+   "impossible": "stored tag 2 leaps off its hook to meet arriving 7 while 11 and 15 stay still and the empty right hook stays latched shut",
+   "means": "one pass: seen maps value -> zero-based index; check target - v BEFORE inserting v (prevents self-pairing and protects duplicates like [3,3]); return [j, i] earlier index first, or nil if the loop ends at the empty tray"
   },
-  "notes": "The selected scene-texture example uses unsorted [11,2,15,7], target 9, and zero-based result [1,3]; the aligned 0,1,2,3 tray markers make the index mapping explicit. Quest checks the complement before storing the arriving 7. The MAP pouch marks stored state; 11 and 15 were scanned earlier but the painting highlights only the matching 2. A neutral Easy rug has one dark-tan border stripe; broad green moss marks the continuous O(n) route to the far indoor arch. Tiny Destiny and repeated pair trials occupy the near-flank wrong-turn door. Older sorted plates remain valid alternate inputs, not the selected example."
+  "notes": "Canonical Deep Recall v1 room (Easy, synced with docs/memory-room-specs/arrays-two-sum-depth-v4-2026-10-28.md). Strict minimal-text painting rule: only raw numerals (11,2,15,7,0,1,2,3,9,[1,3]); no equations (9-7=2, 2+7=9), no Ø, no word plaques. Canonical cast: Prof. Quest and russet Destiny. Neutral Easy rug has 1 dark-tan border stripe; green moss aisle marks O(n) time; cabinet growing one hook per miss marks O(n) space. Companion brute-force room preserved separately."
  },
  {
   "id": "two-sum-sorted",
@@ -1104,21 +1076,21 @@
   "id": "max-subarray-sum-k",
   "setting": "pantry-run",
   "kit": "sliding-window",
-  "settingLine": "Whitewashed pantry, one run of open lidless bins along a counter, a plain wall post at the run's far end.",
+  "settingLine": "Sunlit whitewashed linear breakfast pantry with an eight-cubby cedar rail [2,1,5,1,3,2,7,1], a rigid three-slot wheeled tray stamped 3, an overhead brass balance stamped 12, a neutral one-stripe Easy jute rug, a continuous green moss aisle to a far sunlit archway, and an ajar boarded trap door on the near right flank.",
   "anchor": {
    "owner": null,
    "beacon": "sliding-window",
-   "performer": "link",
-   "action": "Link frames the first width-three window [2,1,3] in [2,1,3,1]; its sum 6 is the best before the frame slides to [1,3,1] with sum 5.",
-   "face": "Wince: shoulders up, teeth showing, head turned to the pouring jars, flinching lean-back, both hands still flat on the uprights"
+   "performer": "leo",
+   "action": "Leo slides the rigid three-slot wheeled wooden tray stamped 3 one cubby right onto [3,2,7], admitting parcel 7 and dropping parcel 1 while middle parcel 2 stays untouched and overhead balance locks at 12.",
+   "face": "quiet recognition: soft closed smile, relaxed lids behind huge round glasses, head tilted toward balance 12"
   },
   "support": [],
   "cast": [
-   "link"
+   "leo"
   ],
   "witness": null,
   "null_marker": null,
-  "data": "Four values [2,1,3,1] and k=3. The first fixed window [2,1,3] sums to best 6; sliding once gives [1,3,1] with sum 5.",
+  "data": "Eight wrapped breakfast parcels [2,1,5,1,3,2,7,1], rigid three-slot tray stamped 3 spanning [3,2,7], overhead brass balance plate stamped 12. Strict minimal-text rule: raw numerals 1,2,3,5,7,12 only.",
   "modifiers": [
    {
     "name": "running total or prefix accumulation",
@@ -1131,8 +1103,8 @@
     "where": "a sliding peg on the wall post at the height of the best window sum passed, no hand on it"
    }
   ],
-  "turn": "add entering, subtract leaving, keep max",
-  "oddity": "The wooden three-bin frame locks around 2,1,3 while the graduated vessel above it holds the best sum 6.",
+  "turn": "add entering, drop leaving",
+  "oddity": "balance 12 locks instantly as Leo touches only entering 7 and leaving 1 while middle parcel 2 never moves",
   "tone": {
    "register": "steady craft",
    "intensity": "medium",
@@ -1142,14 +1114,14 @@
   "climb": {
    "complexity": "O(n)"
   },
-  "trap": "re-sum each window from scratch: k work per step instead of one add and one subtract",
+  "trap": "one near-right flank boarded door stands ajar with tiny russet Destiny peeking from darkness; parcels are re-weighed from scratch on every slide (O(n·k) wrong turn)",
   "probe": {
-   "room": "the pantry counter with a three-bin frame standing on it",
-   "who": "a goggled boy in a green jacket sliding a three-wide frame, a vessel riding on its top rail (Link, as cast)",
-   "impossible": "the entering jar pouring itself into the vessel while the leaving jar drinks its share back out",
-   "means": "sum the first k; each step add the entering value and subtract the leaving one; keep the max"
+   "room": "sunlit breakfast pantry with eight parcels [2,1,5,1,3,2,7,1] and rigid three-slot tray stamped 3",
+   "who": "Leo slides the tray onto [3,2,7] admitting 7 and dropping 1",
+   "impossible": "balance 12 updates without re-weighing untouched middle parcel 2",
+   "means": "seed first k into sum & best (not 0!); for right=k..n-1: sum += values[right]-values[right-k]; best=max(best,sum); O(n) time, O(1) space"
   },
-  "notes": "One rule fires: sliding-window (fixed width k = 3); the window sum is the running-total modifier staged as the vessel, and best is the high-water peg. Array setting = pantry. Direct contact (the jars pour into the vessel on the frame in his hands): not a state beacon, Link takes the reaction; the frame keeps the beacon legible. Cast Link for variety (Leo stars the neighbouring window room, Tya the house one). Element count 5: Link, jars, peg, rug, climb."
+  "notes": "Canonical Deep Recall v1 room (Easy, synced with docs/memory-room-specs/arrays-max-subarray-sum-k-depth-v3-2026-10-27.md). Strict minimal-text rule: raw numerals only. Canonical cast: Leo and russet Destiny. Neutral Easy rug (1 stripe), green moss O(n) aisle. Companion solution-2 preserved."
  },
  {
   "id": "bubble-sort",

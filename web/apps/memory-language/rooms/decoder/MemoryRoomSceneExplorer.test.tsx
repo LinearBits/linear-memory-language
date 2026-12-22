@@ -176,6 +176,20 @@ describe('MemoryRoomSceneExplorer', () => {
           consequence: 'Every board is walked.',
         },
       },
+      worked_trace: { input: 'n=4', three_stages: ['place row 0', 'prune col', 'emit board'] },
+      extra_inferences: [
+        {
+          id: 'diag-index',
+          question: 'How do diagonals collide?',
+          visual_cue: 'Matching r-c cords light together.',
+          rule: 'Track r-c and r+c sets.',
+          bug_prevented: 'Checking only rows and columns.',
+        },
+      ],
+      edge_case_probes: [
+        { case: 'n=2', trace: 'No safe second row.', lesson: 'Returns empty slice.' },
+      ],
+      recall_probe: [{ q: 'Which sets mark diagonals?', a: 'row-col and row+col.' }],
     } satisfies MemoryRoomSceneSpec;
     render(<SceneHarness spec={v31} />);
 
@@ -187,6 +201,10 @@ describe('MemoryRoomSceneExplorer', () => {
       'Code mapping',
     ]);
     expect(chain.querySelector('code')?.textContent).toBe('if !safe(row, col) { continue }');
+    expect(screen.getByText('Worked trace (n=4)')).toBeTruthy();
+    expect(screen.getByText('Deep recall inferences (1)')).toBeTruthy();
+    expect(screen.getByText('Edge-case probes (1)')).toBeTruthy();
+    expect(screen.getByText('Active recall quiz (1)')).toBeTruthy();
     expect(screen.getByText('Authored · unreviewed')).toBeTruthy();
     expect(screen.queryByText('Authored · photo verified')).toBeNull();
     expect(screen.getByRole('button', { name: /^Ness, the anchor/ })).toBeTruthy();
