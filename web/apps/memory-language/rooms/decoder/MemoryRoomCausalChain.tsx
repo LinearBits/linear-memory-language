@@ -73,11 +73,11 @@ export function MemoryRoomCausalChain({
   recallProbe,
 }: Readonly<{
   chain: CausalInference | undefined;
-  headingId?: string;
-  workedTrace?: WorkedTrace;
-  extraInferences?: readonly ExtraInference[];
-  edgeCaseProbes?: readonly EdgeCaseProbe[];
-  recallProbe?: readonly RecallProbeItem[];
+  headingId?: string | undefined;
+  workedTrace?: WorkedTrace | undefined;
+  extraInferences?: readonly ExtraInference[] | undefined;
+  edgeCaseProbes?: readonly EdgeCaseProbe[] | undefined;
+  recallProbe?: readonly RecallProbeItem[] | undefined;
 }>) {
   if (!chain) return null;
   return (
