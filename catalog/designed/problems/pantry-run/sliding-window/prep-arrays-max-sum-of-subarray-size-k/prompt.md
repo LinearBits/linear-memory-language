@@ -1,25 +1,32 @@
 # Max sum of subarray size K — memory room
 
-> **Selected scene-texture painting:** [`room-audit-scene-texture-v1.png`](variants/room-audit-scene-texture-v1.png) teaches this room.
+> **Canonical Deep Recall v1 spec:** [`arrays-max-sum-of-subarray-size-k-depth-v3-2026-10-27.md`](../../../../../docs/memory-room-specs/arrays-max-sum-of-subarray-size-k-depth-v3-2026-10-27.md) · **Reference plate:** `assets/memory-scene-previews/arrays-max-sum-of-subarray-size-k-depth-v6-2026-10-28.png` (`publication_state: test` pending updated minimal-text plate review).
+> Easy · Arrays · pattern: Fixed sliding window (guarded) · O(n) time · O(1) space
 
-> Easy · Arrays · fixed-size sliding window · O(n)
-> Canonical source: [rooms.json](../../../rooms.json), entry prep-arrays-max-sum-of-subarray-size-k
-> Local review image: [room-audit-scene-texture-v1.png](variants/room-audit-scene-texture-v1.png). The existing published hero and visual cue are unchanged.
+## The problem, in one breath
+- **Ask:** Return the largest sum of any `k` consecutive elements (return `0` if `len(nums) < k`).
+- **Idea:** Guard short arrays first, seed `k`, slide edge-by-edge counting zeros as real slots.
+- **Recipe:** `if len<k: return 0; sum=seed(k); best=sum; slide +nums[i]-nums[i-k]`
 
-## Algorithm checkpoint
+## The turn
+**guard short row, slide edges**
 
-For input [2,1,5,1,3,2] and k=3, the four complete window sums are 8, 7, 9, and 6. The frame moves from [1,5,1] at indices 1..3 to [5,1,3] at indices 2..4. Its running sum changes by 7 - 1 + 3 = 9, the maximum. The six source bins never move or lose their data.
+## Render prompt — paste-ready (§12 order, strict minimal-text rule)
 
-## Room
+```
+[STYLE] Handcrafted 1:12 scale physical miniature diorama stop-motion still — carved basswood, sculpted polymer clay, woven miniature wicker baskets, sculpted fruit, patinated antique brass, hand-woven jute. Macro 50mm prime lens, f/4 deep focus, warm sunlit picnic pantry key, eye-level camera, 16:9 widescreen. Big O City stop-motion chibi proportions. No Pixar/glossy CGI, no words, no equations, no captions — raw numerals 0, 1, 2, 3, 4, 10, 20, and 24 only.
+[SETTING] Sunlit whitewashed linear picnic pantry with one long waist-high nine-basket cedar bench, a neutral one-stripe Easy jute rug underfoot, a continuous green moss corridor straight to a bright sunlit archway, and an ajar cobwebbed boarded wooden door on the near right flank.
+[CAST:BEN] Canonical Ben — big kid, navy hoodie with a badge, warm grin, pink frosted donut held firmly in his LEFT hand; broad frame; stop-motion puppet chibi proportions.
+[BEACON:sliding-window performed by BEN] Ben holds his donut in his left hand and nudges the rigid four-slot wooden frame (stamped `4`) with his RIGHT hand onto `3`, `1`, `0`, `20` — basket `2` departing left as heavy basket `20` enters right.
+[DATA] Nine miniature wicker fruit baskets left-to-right: 1, 4, 2, 10, 2, 3, 1, 0 (empty basket), 20 (large overflowing). Overhead brass peak latch stamped 24.
+[ODDITY] Peak latch 24 locks as heavy basket 20 enters while empty basket 0 still consumes a full slot inside the rigid frame.
+[RUG] Neutral undyed woven jute rug underfoot with EXACTLY ONE dark-tan border stripe (Easy).
+[DANGER] O(n): one continuous broad walkable green moss route runs straight to the far sunlit archway.
+[TRAP] Near right flank ajar cobwebbed boarded door with canonical russet Destiny peeking dimly beside a short two-basket shelf where a four-slot frame overhangs off the edge (missing len < k guard).
+```
 
-A long attic pantry recedes beneath sloped beams to a bright open passage. One low rail crosses the middle ground with exactly six equal-width pebble bins, labeled left to right 2, 1, 5, 1, 3, 2. One upright glassless honey-pine [sliding-window frame](../../../../assets/beacons/sliding-window/prompt.md) spans precisely the three bins 5, 1, 3. Its uprights stand on the bin rail, with the three bin fronts visible through the opening. [H](../../../../memory-language/characters/h/sheet.png) stands behind it with one hand flat on each upright, forward weight, a closed mouth, and his eyes on the entering right edge.
-
-A spare tally pebble springs from the trailing 1 into a small exit bowl at the left. Three spare tally pebbles spring from the entering 3 to the riding sum cup, which shows 9. They are copies for the update, so every numbered source bin retains its contents. A small freestanding [high-water peg](../../../../assets/props/high-water-peg/prompt.md) beside the left rail rises to the new best without a numeral or wall chart. This physical exchange is the memorable action: drop the leaving value, add the entering value, keep the best complete window.
-
-The Easy rug is neutral, with exactly one quiet border stripe, in the foreground. A broad continuous green moss-and-foliage route follows the open floor toward the far passage to show O(n), with no runtime writing or framed stair picture. At the near right flanking wall, a boarded door stands visibly ajar; [Destiny](../../../../memory-language/characters/destiny/sheet.png) peeks from behind its leaf. Redundant little three-bin counting trays in the dim recess show the wasteful re-sum trap. Keep foreground rug, middle action, and far passage distinct and walkable. Use no glazed architectural window, second frame, arrows, captions, or words; only the six bin numerals and the cup's 9 may be added to the image.
-
-Scene texture under grammar v2.14: a visible jagged chip in the right wooden frame upright above entering `3`, and a frayed cut in the rug's plain field, clear of the one Easy stripe. The marks stay below the sliding sum exchange in salience, with every bin value and the cup's `9` legible. The attic remains a 3D scene.
-
-## Recall
-
-**Room:** deep sloped-roof pantry, six numbered bins, far lit passage. **Who:** H slides one three-bin frame with a hand on each upright. **Impossible action:** a one-pebble tally exits while a three-pebble tally enters and the riding cup becomes 9. **Meaning:** seed the first k=3 sum, then update each step by adding the entering value and subtracting the leaving value; keep the largest sum.
+## Recall probe (§15)
+1. **Which room?** sunlit picnic pantry with nine fruit baskets `[1,4,2,10,2,3,1,0,20]` and rigid four-slot frame stamped 4
+2. **Who is in it, doing what?** Ben nudges the frame onto `[3,1,0,20]` with one hand (donut in the other)
+3. **What is impossible?** latch snaps to 24 with empty basket 0 still occupying a slot inside
+4. **What does it mean?** `if len<k return 0`; seed first `k` into `sum` & `best`; slide `+nums[i]-nums[i-k]`; never stop early on dips; O(n) time, O(1) space

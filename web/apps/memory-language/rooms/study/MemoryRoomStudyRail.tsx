@@ -40,7 +40,7 @@ import {
 import { useFocusTrap } from '@/lib/utils/useFocusTrap';
 import { RoomNotesTab } from './RoomNotesTab';
 import { RecallRefusalNotice } from './RecallRefusalNotice';
-import { MemoryRoomCausalChain } from '../decoder/MemoryRoomCausalChain';
+import { causalChainProps, MemoryRoomCausalChain } from '../decoder/MemoryRoomCausalChain';
 import { MemoryRoomCharacterCard } from '../decoder/MemoryRoomCharacterCard';
 import { useMemoryRoomFocusTarget } from '../decoder/MemoryRoomFocusTargets';
 import { useMemoryRoomScene } from '../decoder/MemoryRoomSceneProvider';
@@ -264,7 +264,7 @@ function CluesTab({ spec }: Readonly<{ spec: MemoryRoomSceneSpec }>) {
           <ClueChip fact={fact} index={index} key={fact.id} />
         ))}
       </ol>
-      <MemoryRoomCausalChain chain={spec.causal_inference} />
+      <MemoryRoomCausalChain {...causalChainProps(spec)} />
       {/* The toolbar owns "Annotations"; this explains pointing while it is off. */}
       {!cluesVisible && spec.hotspots.length ? (
         <p className="mroom-rail__note">

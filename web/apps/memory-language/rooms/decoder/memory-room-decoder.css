@@ -1212,3 +1212,73 @@
   font-size: 0.7rem;
   line-height: 1.4;
 }
+
+.memory-room-deep-recall {
+  border-top: 1px solid color-mix(in srgb, var(--border, #394149) 48%, transparent);
+  padding-top: 0.42rem;
+  color: var(--ink, #f3f5f4);
+  font-size: 0.74rem;
+  line-height: 1.42;
+}
+
+.memory-room-deep-recall > summary {
+  cursor: pointer;
+  color: var(--muted-foreground, #a4adb3);
+  font-size: 0.68rem;
+  font-weight: 750;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.memory-room-deep-recall__body {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0.42rem 0 0;
+}
+
+.memory-room-deep-recall__item,
+.memory-room-deep-recall__card p {
+  margin: 0;
+}
+
+.memory-room-deep-recall__card {
+  display: grid;
+  gap: 0.18rem;
+  padding: 0.42rem 0.5rem;
+  border: 1px solid color-mix(in srgb, var(--border, #394149) 48%, transparent);
+  border-radius: 0.48rem;
+  background: color-mix(in srgb, var(--memory-room-decoder-panel-2, #20282e) 65%, transparent);
+}
+
+.memory-room-deep-recall__card dt,
+.memory-room-deep-recall__card > strong {
+  color: var(--ink, #f3f5f4);
+  font-size: 0.74rem;
+  font-weight: 750;
+}
+
+.memory-room-deep-recall__card dd {
+  display: grid;
+  gap: 0.14rem;
+  margin: 0;
+  color: var(--muted-foreground, #a4adb3);
+  font-size: 0.71rem;
+}
+
+.memory-room-deep-recall__quiz {
+  padding: 0.34rem 0.48rem;
+  border: 1px solid color-mix(in srgb, var(--border, #394149) 42%, transparent);
+  border-radius: 0.45rem;
+}
+
+.memory-room-deep-recall__quiz > summary {
+  cursor: pointer;
+  color: var(--ink, #f3f5f4);
+  font-weight: 650;
+}
+
+.memory-room-deep-recall__quiz > p {
+  margin: 0.3rem 0 0;
+  color: var(--muted-foreground, #a4adb3);
+  font-size: 0.72rem;
+}

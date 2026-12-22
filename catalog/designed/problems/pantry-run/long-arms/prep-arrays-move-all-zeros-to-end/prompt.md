@@ -1,27 +1,43 @@
-# Move All Zeros to End — memory room
+# Move all zeros to end — memory room
 
-> **Selected scene-texture painting:** [`room-audit-scene-texture-v1.png`](variants/room-audit-scene-texture-v1.png) teaches this room.
+> **Canonical Deep Recall v1 spec:** [`arrays-move-all-zeros-to-end-depth-v3-2026-10-27.md`](../../../../../docs/memory-room-specs/arrays-move-all-zeros-to-end-depth-v3-2026-10-27.md) · **Reference plate:** `assets/memory-scene-previews/arrays-move-all-zeros-to-end-depth-v4-2026-10-28.png` (`publication_state: test` pending updated minimal-text plate review).
+> Easy · Arrays / Arrays · pattern: Two pointers (write pointer) · O(n) time · O(1) space
+> Folder: `problems/pantry-run/long-arms/prep-arrays-move-all-zeros-to-end/` · runtime path: `memory-scenes/problems/arrays/move-all-zeros-to-end.webp`
 
-> Easy · Arrays · long-arms · O(n)
-> Canonical room record: `catalog/designed/problems/rooms.json` → `prep-arrays-move-all-zeros-to-end`
-> Selected source: `variants/room-extended.png`
+## The problem, in one breath
+- **Ask:** Given an integer array nums, move every 0 to the end in place so that the non-zero values keep their original relative order; return nothing.
+- **Idea:** Write-pointer `w` compacts non-zeros to the front; second loop back-fills `[w..n-1]` with zeros.
+- **Recipe:** `w = 0; for v in nums: if v != 0: nums[w]=v; w++; for i in range(w, n): nums[i]=0`
 
-## Algorithm checkpoint
+## The turn
+**compact non-zeros, zero-fill tail**
 
-Input: `[0,1,0,3,12]`. Output after the in-place operation: `[1,3,12,0,0]`. Scan once with read index `i` and trailing write index `w`. Whenever `nums[i] != 0`, copy it to `nums[w]` and advance `w`; after the scan, fill indices `w` through the end with zeros. The nonzero order `1,3,12` is preserved.
+## Render prompt — paste-ready (§12 order, strict minimal-text rule)
 
-The illustration freezes the write of `3` to position two, after `1` has already been copied to position one. The row of five engraved numerals `0,1,0,3,12` on the SAME table preserves the original input. Above it, the active row shows `1, [bare overwrite instant], 0, 3, 12`. A copy of the source `3` flies left from the fourth cubby into the second. The original `3` remains in its source cubby. In a literal array, the second slot holds a stale `1` until it is overwritten; the bare cubby is visual shorthand, not an extra algorithm step. Next `12` goes into the third slot, then the last two slots become zero.
+_Raw numerals `0, 1, 2, 3, 5` only — no words, captions, or equations inside the image._
 
-## Render prompt
+```
+[STYLE] Handcrafted 1:12 scale physical miniature diorama stop-motion still — carved basswood, sculpted polymer clay, hand-blown colored glass marbles, matte cork, patinated antique brass, hand-woven jute. Macro 50mm prime lens, f/4 deep focus, warm daylight key from the far open passage, eye-level camera, 16:9 widescreen. Big O City stop-motion chibi proportions. No Pixar/glossy CGI, no words, no captions, no equations — raw numerals 0, 1, 2, 3, 5 only.
 
-Wide cinematic 3D Memory Room still, eye level, deep focus. A walkable whitewashed pantry has receding shelves and a bright open far passage; no architectural window frame. Across the middle distance stands ONE waist-high honey-pine table with EXACTLY FIVE cubbies in a single straight rail. Small engraved numerals on its front edge read exactly `0 1 0 3 12`, preserving the original input without a second array. Above them, the active jars read `1`, bare second cubby, `0`, `3`, `12`. Each present jar has a clear numeral tag. Nonzero jars may hold uncountable fine sand; the `0` jar is present, transparent, and completely empty. The airborne copy of jar `3` flies LEFT into the bare second cubby while its source `3` stays in the fourth; the `0` jar remains still. No other motion or extra cubbies.
+[SETTING] Sunlit whitewashed linear pantry workshop with one waist-high seven-cubby cedar marble tray, a neutral one-stripe Easy jute rug underfoot, a continuous green moss corridor straight to a bright sunlit archway, and an ajar cobwebbed boarded wooden door on the near right flank.
 
-Tya stands behind the rail, smaller chibi body in her pink hoodie and `T` shirt, high dark ponytail. ONLY her two pink-sleeved arms are impossibly long, at least three times ordinary length, straight and horizontal at shoulder height, elbows locked. Her flat left palm marks write cubby two; flat right palm marks read cubby four. Her raised brows, pressed lips, and gaze follow the copied `3`. Dex, the purple-haired boy with round glasses and rune coat, stands to one side holding a single ladle, normal arms drawn in, shoulders raised and eyes wide at the flying copy. No third worker.
+[CAST:H] Canonical H — the tallest human in the cast, tall dad build, navy shirt, gold star badge on a chain, short dark hair; stop-motion puppet chibi proportions.
 
-One neutral woven Easy rug in the near foreground has exactly ONE visible border stripe. `O(n)` is a broad continuous green moss-and-foliage floor route through the room to the far passage, never writing or a picture on a wall. At the near flank, a small boarded door stands ajar; Destiny peeks from behind its leaf. A cramped duplicate five-bin shelf in the dim recess embodies the wrong extra-array solution, and remains peripheral. Warm light from the far passage. Preserve foreground, middle action, and far destination. No wall signs, runtime staircase, green difficulty rug, output shelf, detached hands, extra arms, extra jars, or prose labels. The only text in the image is the permitted example numerals and Tya's costume `T`.
+[BEACON:long-arms performed by H] H stands behind the seven-cubby tray with appraising focus, sliding bright colored glass marble `2` leftward into cubby 4 (index 3) right behind compacted glass marbles `3`, `5`, `1`.
 
-Scene texture: a jagged splintered crack in the table's front wooden rail below the bare second write cubby, and a frayed cut in the rug's plain field away from its Easy stripe. The second cubby is only a visual overwrite instant, so it gets no dark recess or black hole. The marks leave the original input engraving, airborne copy `3`, and all present jars clear in the 3D pantry.
+[DATA] One single seven-cubby cedar tray. Front rim engraved 0, 3, 0, 5, 1, 0, 2. Live state above: first four cubbies hold colored glass marbles 3, 5, 1, 2; sliding brass divider sits after slot 4; last three cubbies hold dull matte cork plugs stamped 0. NO second tray in the main room.
 
-## Recall
+[ODDITY] All colored marbles (3,5,1,2) pack left in original order while dull cork plugs (0,0,0) cap the tail of the SAME tray above unchanged engraved rim 0,3,0,5,1,0,2.
 
-What moves first, and why are zeros at the end? Read every input position, write only nonzeros to the next front slot in their original order, then fill the unwritten tail with zero. Here `3` copies from read position four into write position two, followed by `12` into position three.
+[RUG] Neutral undyed woven jute rug underfoot with EXACTLY ONE dark-tan border stripe (Easy).
+
+[DANGER] O(n): one continuous broad walkable green moss route runs straight to the far sunlit archway.
+
+[TRAP] Near right flank ajar cobwebbed boarded door with canonical russet Destiny peeking dimly from darkness; cramped duplicate seven-bin shelf inside (O(n) extra-space wrong turn).
+```
+
+## Recall probe (§15)
+1. **Which room?** sunlit whitewashed pantry with one seven-cubby marble tray, brass write divider, and engraved rim 0,3,0,5,1,0,2
+2. **Who is in it, doing what?** H slides glass marble 2 leftward behind compacted marbles 3,5,1 while three cork 0 plugs cap the tail
+3. **What is impossible?** colored marbles pack tightly left in original order while dull cork 0 plugs fill the back of the same tray with no spare tray
+4. **What does it mean?** Pass 1: `w=0`; if `v!=0` write `nums[w]=v, w++`. Pass 2: fill `nums[w..n-1]=0` to clear stale overwritten values; O(n) time, O(1) space
