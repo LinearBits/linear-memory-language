@@ -4,7 +4,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
-import { indexCatalog, checkSpec } from './export-integrity.mjs';
+import { indexCatalog, checkSpec, fileDigest } from './export-integrity.mjs';
 import { writeSiteNotices } from './site-notices.mjs';
 
 test('site notices cover both license maps and both dependency notices', t => {
@@ -31,6 +31,21 @@ test('site notices cover both license maps and both dependency notices', t => {
   for (const name of extras) {
     assert.equal(manifest.additionalNotices[name].sha256, createHash('sha256').update(readFileSync(join(output, name))).digest('hex'));
   }
+});
+
+test('a file digest reads the real hash and size from a Git LFS pointer', async t => {
+  const folder = mkdtempSync(join(tmpdir(), 'city-digest-'));
+  t.after(() => rmSync(folder, { recursive: true, force: true }));
+  const image = Buffer.from('not really a picture');
+  const sha256 = createHash('sha256').update(image).digest('hex');
+  const file = join(folder, 'room.png');
+  writeFileSync(file, image);
+  assert.deepEqual(await fileDigest(file), { sha256, bytes: image.length, pointer: false });
+  const pointer = `version https://git-lfs.github.com/spec/v1\noid sha256:${sha256}\nsize ${image.length}\n`;
+  writeFileSync(file, pointer);
+  assert.deepEqual(await fileDigest(file), { sha256, bytes: image.length, pointer: true });
+  writeFileSync(file, `${pointer}extra\n`);
+  assert.equal((await fileDigest(file)).pointer, false);
 });
 
 function fixture() {

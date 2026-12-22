@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto';
+import { createReadStream } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
 
 export const managed = [
@@ -16,6 +18,28 @@ const safePath = (name) =>
   typeof name === 'string' &&
   !/[\\\0]/.test(name) &&
   name.split('/').every((part) => part && part !== '.' && part !== '..');
+
+const lfsPointer =
+  /^version https:\/\/git-lfs\.github\.com\/spec\/v1\noid sha256:([a-f0-9]{64})\nsize (\d+)\n$/;
+
+/**
+ * SHA-256 and size of a file. A checkout made without Git LFS holds a short
+ * pointer that names the hash and size of the real file, so those are returned
+ * with `pointer: true`.
+ */
+export async function fileDigest(filename) {
+  const digest = createHash('sha256');
+  const start = [];
+  let bytes = 0;
+  for await (const chunk of createReadStream(filename)) {
+    if (bytes < 256) start.push(chunk);
+    bytes += chunk.length;
+    digest.update(chunk);
+  }
+  const pointer = bytes < 256 && lfsPointer.exec(Buffer.concat(start).toString('utf8'));
+  if (pointer) return { sha256: pointer[1], bytes: Number(pointer[2]), pointer: true };
+  return { sha256: digest.digest('hex'), bytes, pointer: false };
+}
 
 export function checkMasterPath(name) {
   if (!safePath(name) || !name.startsWith('art/rooms/problems/'))
