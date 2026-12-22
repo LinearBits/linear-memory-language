@@ -499,6 +499,22 @@ describe('MemoryLanguageBiblePage', () => {
     expect(await screen.findByRole('dialog', { name: 'Code ↔ picture guide' })).toBeTruthy();
   });
 
+  it('says so when a chapter link names no chapter, instead of loading forever', async () => {
+    const onCloseChapter = vi.fn();
+    render(
+      <MemoryLanguageBiblePage
+        activeChapterId="no-such-chapter"
+        onOpenChapter={vi.fn()}
+        onCloseChapter={onCloseChapter}
+      />,
+    );
+    const drawer = within(await screen.findByRole('dialog', { name: 'Memory language chapter' }));
+    expect(drawer.getByRole('heading', { name: 'Chapter not found' })).toBeTruthy();
+    expect(drawer.queryByLabelText('Loading chapter')).toBeNull();
+    fireEvent.click(drawer.getByRole('button', { name: 'Browse all chapters' }));
+    expect(onCloseChapter).toHaveBeenCalledTimes(1);
+  });
+
   it('does not introduce a nested main landmark', () => {
     const { container } = renderPage();
     expect(container.querySelector('main')).toBeNull();
