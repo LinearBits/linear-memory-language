@@ -27,6 +27,10 @@ import {
   CharacterCastGallery,
   CodePillarsBlueprint,
 } from './MemoryGrammarCastAndPillars';
+import { PalaceWingsAtlas } from './PalaceWingsAtlas';
+import { ApplianceShelf } from './ApplianceShelf';
+import { CraftedRoomsGallery } from './CraftedRoomsGallery';
+import { chapterHeroImage } from '@/lib/memory/memoryDioramaCatalog';
 import './memoryLanguagePage.css';
 import './memoryLanguageQuiz.css';
 import '@memory/chrome/drawer.css';
@@ -141,7 +145,7 @@ export function MemoryLanguageBiblePage({
   const openCodeGuideDialog = useCallback(() => openOverlay('quiz', 'code-guide'), []);
 
   return (
-    <div className="memlang-page mlbible" data-testid="memory-language-showcase">
+    <div className="memlang-page mlbible diorama-surface" data-testid="memory-language-showcase">
       <div className="mlbible-wrap">
         <header className="mlbible-hero">
           <div className="mlbible-hero-copy">
@@ -238,6 +242,15 @@ export function MemoryLanguageBiblePage({
           </div>
           <b>{completion}%</b>
         </section>
+
+        <PalaceWingsAtlas
+          onOpenChapter={openChapterDrawer}
+          onExploreRooms={goExploreRooms}
+        />
+
+        <ApplianceShelf />
+
+        <CraftedRoomsGallery />
 
         <QuizLauncher
           chapters={chapters}
@@ -446,11 +459,17 @@ function QuizChapterCard({
   const detailId = useId();
   const total = chapter.questionIds.length;
   const mastered = done === total;
+  const plateSrc = chapterHeroImage(chapter.id);
   return (
     <article
       className={`mlquiz-launch-card${mastered ? ' is-mastered' : ''}`}
       style={{ ['--district-accent' as string]: chapter.accent }}
     >
+      {plateSrc ? (
+        <div className="mlquiz-launch-card__plate">
+          <img src={plateSrc} alt="" loading="lazy" decoding="async" />
+        </div>
+      ) : null}
       <button
         type="button"
         className="mlquiz-launch-card__main"

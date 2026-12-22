@@ -15,6 +15,7 @@ room:
   id: two-sum-sorted
   grammar: v3.1
   asset_version: v2
+  draft_preview_asset: /assets/memory-scene-previews/two-sum-sorted-v2-diorama-v1.png
   publication_state: published
   difficulty: Medium
   complexity:

@@ -15,6 +15,7 @@ room:
   id: prep-sorting-3sum
   grammar: v3.1
   asset_version: v2
+  draft_preview_asset: /assets/memory-scene-previews/three-sum-v2-diorama-v1.png
   publication_state: published
   difficulty: Medium
   complexity:

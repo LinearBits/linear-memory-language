@@ -10,6 +10,7 @@ room:
   source_problem_id: prep-database-customers-above-average-spend
   grammar: v3.1
   asset_version: v4
+  draft_preview_asset: /assets/memory-scene-previews/prep-database-customers-above-average-spend-diorama-v1.png
   reviewed_preview_asset: /assets/memory-scene-previews/database-customers-above-average-spend-depth-v4-2026-10-28.png
   publication_state: test
   difficulty: Medium

@@ -10,6 +10,7 @@ room:
   source_problem_id: prep-database-latest-order-per-customer
   grammar: v3.1
   asset_version: v4
+  draft_preview_asset: /assets/memory-scene-previews/prep-database-latest-order-per-customer-diorama-v1.png
   reviewed_preview_asset: /assets/memory-scene-previews/database-latest-order-per-customer-depth-v4-2026-10-28.png
   publication_state: test
   difficulty: Medium

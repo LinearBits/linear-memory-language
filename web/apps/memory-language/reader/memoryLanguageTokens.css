@@ -24,7 +24,7 @@
   --ml-hot-ink: var(--accent-contrast);
   --ml-green-ink: var(--accent-text);
   --ml-red-light: var(--bad-text);
-  --ml-serif: var(--sans, 'Inter', ui-sans-serif, system-ui, sans-serif);
+  --ml-serif: var(--serif, 'Fraunces', ui-serif, Georgia, Cambria, serif);
   --ml-sans: var(--sans, 'Inter', ui-sans-serif, system-ui, sans-serif);
-  --ml-mono: var(--mono, 'Source Code Pro', 'JetBrains Mono', ui-monospace, Menlo, monospace);
+  --ml-mono: var(--mono, 'JetBrains Mono', 'Source Code Pro', ui-monospace, Menlo, monospace);
 }

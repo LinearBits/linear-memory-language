@@ -9,6 +9,7 @@ room:
   source_room_id: "imp-60-coin-change-ii"
   grammar: v3.1
   asset_version: v5
+  draft_preview_asset: /assets/memory-scene-previews/imp-60-coin-change-ii-diorama-v1.png
   reviewed_preview_asset: "/assets/memory-scene-previews/dp-coin-change-ii-depth-v5-2026-10-29.png"
   publication_state: test
   difficulty: Medium

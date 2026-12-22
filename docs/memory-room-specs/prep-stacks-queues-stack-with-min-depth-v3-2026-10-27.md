@@ -9,6 +9,7 @@ room:
   source_room_id: "prep-stacks-queues-implement-stack-with-min"
   grammar: "v3.1"
   asset_version: "v4"
+  draft_preview_asset: /assets/memory-scene-previews/prep-stacks-queues-implement-stack-with-min-linked-v1.png
   reviewed_preview_asset: "/assets/memory-scene-previews/prep-stacks-queues-stack-with-min-depth-v4-2026-10-29.png"
   publication_state: "test"
   difficulty: "Medium"
