@@ -173,19 +173,20 @@ export function useCodeCuePreview<T>({
 }
 
 export function resolveStudyInsight<
-  TScene extends {
-    hotspots: readonly {
-      id: string;
-      factId?: string | undefined;
-      characterId?: string | undefined;
-      code?: string | undefined;
-    }[];
-    facts: readonly { id: string; code?: string | undefined }[];
-    cueCodeLanguage?: string | undefined;
+  TFact extends { id: string; code?: string | undefined },
+  THotspot extends {
+    id: string;
+    factId?: string | undefined;
+    characterId?: string | undefined;
+    code?: string | undefined;
   },
   TMatch extends { lines: readonly number[]; matched: readonly string[] },
 >(
-  scene: TScene,
+  scene: {
+    hotspots: readonly THotspot[];
+    facts: readonly TFact[];
+    cueCodeLanguage?: string | undefined;
+  },
   focus: MemoryRoomSceneFocus | null,
   source: string | undefined,
   cueLines: ReadonlyMap<string, TMatch>,
@@ -194,7 +195,7 @@ export function resolveStudyInsight<
     code: string | null,
     lang: string | undefined,
   ) => TMatch,
-) {
+): { fact: TFact | null; hotspot: THotspot | null; code: string | null; match: TMatch } {
   if (!focus)
     return {
       fact: null,
