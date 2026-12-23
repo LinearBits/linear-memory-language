@@ -86,14 +86,17 @@ function JsonPreview({ source }: { source: string }) {
 
 export function ExtendPage() {
   const [copied, setCopied] = useState(false);
+  const [copyError, setCopyError] = useState(false);
 
   async function copyTemplate() {
     try {
       await navigator.clipboard.writeText(SPEC_TEMPLATE);
+      setCopyError(false);
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1800);
     } catch {
-      // Clipboard may be unavailable
+      setCopyError(true);
+      window.setTimeout(() => setCopyError(false), 2400);
     }
   }
 
@@ -158,7 +161,7 @@ export function ExtendPage() {
             <span>room-spec.example.json</span>
             <button type="button" className="btn btn-secondary btn-sm" onClick={copyTemplate}>
               {copied ? <IconCheck width={14} height={14} /> : <IconCopy width={14} height={14} />}
-              {copied ? 'Copied' : 'Copy template'}
+              {copied ? 'Copied' : copyError ? 'Copy failed' : 'Copy template'}
             </button>
           </div>
           <JsonPreview source={SPEC_TEMPLATE} />

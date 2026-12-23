@@ -58,14 +58,17 @@ function initials(name: string): string {
 export function CastPage() {
   const [selected, setSelected] = useState<CastMember | null>(null);
   const [copied, setCopied] = useState(false);
+  const [copyError, setCopyError] = useState(false);
 
   async function copyText(text: string) {
     try {
       await navigator.clipboard.writeText(text);
+      setCopyError(false);
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1800);
     } catch {
-      // Clipboard may be unavailable
+      setCopyError(true);
+      window.setTimeout(() => setCopyError(false), 2400);
     }
   }
 
@@ -146,7 +149,11 @@ export function CastPage() {
                   onClick={() => copyText(selected.pasteBlock)}
                 >
                   {copied ? <IconCheck width={15} height={15} /> : <IconCopy width={15} height={15} />}
-                  {copied ? 'Paste block copied' : 'Copy verbatim paste block'}
+                  {copied
+                    ? 'Paste block copied'
+                    : copyError
+                      ? 'Copy failed'
+                      : 'Copy verbatim paste block'}
                 </button>
               )}
             </>
