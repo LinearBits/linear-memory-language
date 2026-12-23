@@ -9,6 +9,7 @@
 import { useCallback, useSyncExternalStore } from 'react';
 import { normalizeProgrammingLanguage, type ProgrammingLanguage } from '@/lib/programmingLanguage';
 import { createRuntimeToken, type AppRuntime } from '@/lib/runtime/appRuntimeTypes';
+import { currentAppRuntime } from '@/lib/runtime/currentAppRuntime';
 import { useAppRuntime } from '@/lib/runtime/RuntimeContext';
 import {
   readStorageText,
@@ -77,7 +78,7 @@ function read(key: string): string | null {
   return readStorageText(key);
 }
 
-function write(key: string, value: string | null, runtime?: AppRuntime) {
+function write(key: string, value: string | null, runtime: AppRuntime = currentAppRuntime()) {
   if (value === null) removeStorageValue(key);
   else writeStorageText(key, value);
   if (runtime) studyPrefsStore(runtime).emit();
@@ -88,7 +89,7 @@ export function readAnnotationsPref(): boolean {
   return read(MEMORY_ROOM_ANNOTATIONS_KEY) !== 'off';
 }
 
-export function writeAnnotationsPref(on: boolean, runtime?: AppRuntime): void {
+export function writeAnnotationsPref(on: boolean, runtime: AppRuntime = currentAppRuntime()): void {
   write(MEMORY_ROOM_ANNOTATIONS_KEY, on ? null : 'off', runtime);
 }
 
@@ -96,7 +97,10 @@ export function readCodeLanguagePref(): ProgrammingLanguage | null {
   return normalizeProgrammingLanguage(read(MEMORY_ROOM_CODE_LANGUAGE_KEY));
 }
 
-export function writeCodeLanguagePref(lang: string | null, runtime?: AppRuntime): void {
+export function writeCodeLanguagePref(
+  lang: string | null,
+  runtime: AppRuntime = currentAppRuntime(),
+): void {
   write(MEMORY_ROOM_CODE_LANGUAGE_KEY, normalizeProgrammingLanguage(lang), runtime);
 }
 
@@ -145,7 +149,7 @@ export function useCodeLanguagePref(): [ProgrammingLanguage | null, (lang: strin
 }
 
 /** Test hygiene: clear both choices. */
-export function resetMemoryRoomStudyPrefsForTests(runtime?: AppRuntime): void {
+export function resetMemoryRoomStudyPrefsForTests(runtime: AppRuntime = currentAppRuntime()): void {
   write(MEMORY_ROOM_ANNOTATIONS_KEY, null);
   write(MEMORY_ROOM_CODE_LANGUAGE_KEY, null);
   if (runtime) {

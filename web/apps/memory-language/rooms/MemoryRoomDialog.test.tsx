@@ -13,11 +13,13 @@ import { PracticeAccessContext } from '@/surfaces/learning/learn/premium/practic
 import { ProblemMemoryRoomButton } from './MemoryRoomDialog';
 import { registerMemoryLanguageQuizDialog } from '@/lib/memory/memoryLanguageQuizHost';
 
-registerMemoryLanguageQuizDialog(() =>
-  import('../reader/MemoryLanguageQuizDialog').then((module) => ({
-    default: module.MemoryLanguageQuizDialog,
-  })),
-);
+function registerQuizDialog() {
+  registerMemoryLanguageQuizDialog(() =>
+    import('../reader/MemoryLanguageQuizDialog').then((module) => ({
+      default: module.MemoryLanguageQuizDialog,
+    })),
+  );
+}
 
 const LABEL = 'Two sum II (sorted)';
 const ROOM_NAME = LABEL;
@@ -281,6 +283,7 @@ function renderDialog(itemId = 'two-sum-sorted', label = LABEL) {
 }
 
 beforeEach(() => {
+  registerQuizDialog();
   loadMirrors.mockClear();
   window.history.replaceState(null, '', '/learn/studio');
   roomsFlag.on = true;

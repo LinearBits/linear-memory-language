@@ -131,6 +131,7 @@ describe('MemoryRoomPlatformDefaultControl', () => {
         'n-queens',
         'problem-extended',
         'Better visual cue for this approach',
+        expect.anything(),
       ),
     );
     await waitFor(() =>

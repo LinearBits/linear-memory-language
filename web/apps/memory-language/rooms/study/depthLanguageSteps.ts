@@ -48,7 +48,7 @@ export function useDepthRoomLanguageSteps(
     {
       queryKey: ['memory-language', 'depth-language-steps', roomId ?? '', contentId],
       // A shard that fails to load is the same as no translation: Go stays.
-      queryFn: () => loadDepthRoomLanguageSteps(roomId!, contentId).catch(() => null),
+      queryFn: () => loadDepthRoomLanguageSteps(roomId!, contentId),
       enabled: Boolean(roomId),
       staleTime: Infinity,
       retry: false,

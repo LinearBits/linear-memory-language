@@ -30,11 +30,15 @@ import { learningEventQueueSize } from '@/store/persistence/learningEventQueue';
 import { progressSnapshot } from '@/store/persistence/progress';
 import { registerMemoryLanguageQuizDialog } from '@/lib/memory/memoryLanguageQuizHost';
 
-registerMemoryLanguageQuizDialog(() =>
-  import('../reader/MemoryLanguageQuizDialog').then((module) => ({
-    default: module.MemoryLanguageQuizDialog,
-  })),
-);
+function registerQuizDialog() {
+  registerMemoryLanguageQuizDialog(
+    () =>
+      import('../reader/MemoryLanguageQuizDialog').then((module) => ({
+        default: module.MemoryLanguageQuizDialog,
+      })),
+    runtime,
+  );
+}
 import {
   readSessionPlan,
   resetMemoryRoomSessionPlanForTests,
@@ -222,14 +226,13 @@ vi.mock('@/surfaces/learning/learn/tokens/useProblemTokenAccess', () => ({
 }));
 
 let runtime: AppRuntime;
+const wrapper = ({ children }: { children: ReactNode }) => (
+  <RuntimeProvider runtime={runtime}>{children}</RuntimeProvider>
+);
 
 function openAt(hash: string) {
   window.history.replaceState(null, '', `/learn/memory-rooms${hash}`);
-  return render(
-    <RuntimeProvider runtime={runtime}>
-      <MemoryRoomsContent />
-    </RuntimeProvider>,
-  );
+  return render(<MemoryRoomsContent />, { wrapper });
 }
 
 function openHouse(panel: 'Map' | 'Plan' | 'Record' = 'Map') {
@@ -326,6 +329,7 @@ beforeAll(async () => {
 }, 90_000);
 
 beforeEach(() => {
+  registerQuizDialog();
   resetAuthDialogForTests();
   Object.assign(wallet, {
     signedIn: false,
@@ -1244,6 +1248,7 @@ describe('MemoryRoomsContent', () => {
       <PremiumUpgradeContext.Provider value={upgrade}>
         <MemoryRoomsContent />
       </PremiumUpgradeContext.Provider>,
+      { wrapper },
     );
     await waitFor(() => expect(upgrade.open).toHaveBeenCalledTimes(1));
     // Plan flavor: the hash falls back right away (no dismissal signal to
@@ -1305,6 +1310,7 @@ describe('MemoryRoomsContent', () => {
       <PremiumUpgradeContext.Provider value={{ open, close: vi.fn() }}>
         <MemoryRoomsContent />
       </PremiumUpgradeContext.Provider>,
+      { wrapper },
     );
 
     await waitFor(() => expect(isAuthDialogOpen()).toBe(true));
@@ -1321,6 +1327,7 @@ describe('MemoryRoomsContent', () => {
       <PremiumUpgradeContext.Provider value={{ open, close: vi.fn() }}>
         <MemoryRoomsContent />
       </PremiumUpgradeContext.Provider>,
+      { wrapper },
     );
 
     await waitFor(() => expect(isAuthDialogOpen()).toBe(true));
@@ -1353,6 +1360,7 @@ describe('MemoryRoomsContent', () => {
       <PremiumUpgradeContext.Provider value={{ open, close: vi.fn() }}>
         <MemoryRoomsContent />
       </PremiumUpgradeContext.Provider>,
+      { wrapper },
     );
 
     expect(authDialogRequest()?.id).toBe(priorRequest);
@@ -1382,6 +1390,7 @@ describe('MemoryRoomsContent', () => {
       <PremiumUpgradeContext.Provider value={{ open, close: vi.fn() }}>
         <MemoryRoomsContent />
       </PremiumUpgradeContext.Provider>,
+      { wrapper },
     );
 
     await screen.findByRole('heading', { name: 'Two Sum II - Input Array Is Sorted' });
@@ -1406,6 +1415,7 @@ describe('MemoryRoomsContent', () => {
       <PremiumUpgradeContext.Provider value={{ open, close: vi.fn() }}>
         <MemoryRoomsContent />
       </PremiumUpgradeContext.Provider>,
+      { wrapper },
     );
 
     await waitFor(() => expect(open).toHaveBeenCalledTimes(1));
@@ -1427,6 +1437,7 @@ describe('MemoryRoomsContent', () => {
       <PremiumUpgradeContext.Provider value={{ open, close: vi.fn() }}>
         <MemoryRoomsContent />
       </PremiumUpgradeContext.Provider>,
+      { wrapper },
     );
 
     await waitFor(() => expect(open).toHaveBeenCalledTimes(1));
@@ -1459,6 +1470,7 @@ describe('MemoryRoomsContent', () => {
         <PremiumUpgradeContext.Provider value={{ open, close: vi.fn() }}>
           <MemoryRoomsContent />
         </PremiumUpgradeContext.Provider>,
+        { wrapper },
       );
 
       await waitFor(() => expect(open).toHaveBeenCalledTimes(1));
@@ -1491,6 +1503,7 @@ describe('MemoryRoomsContent', () => {
       <PremiumUpgradeContext.Provider value={{ open, close: vi.fn() }}>
         <MemoryRoomsContent />
       </PremiumUpgradeContext.Provider>,
+      { wrapper },
     );
 
     await waitFor(() =>

@@ -73,6 +73,7 @@ export function useMemoryRoomPayload(
       queryFn: ({ signal }) => fetchMemoryRoomPayload(itemId, pluginId, signal, runtime),
       enabled: canFetch,
       staleTime: 0,
+      gcTime: 0,
       retry: false,
     },
     runtime.queryClient,

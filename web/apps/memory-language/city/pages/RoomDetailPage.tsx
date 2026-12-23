@@ -159,6 +159,7 @@ export default function RoomDetailPage() {
         }
       },
       staleTime: Infinity,
+      gcTime: 0,
       retry: false,
     },
     runtime.queryClient,

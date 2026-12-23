@@ -48,14 +48,18 @@ vi.mock(
 const handed: MemoryLanguageQuizDialogProps[] = [];
 
 // The real dialog, observed: the launcher only reaches it through the host seam.
-registerMemoryLanguageQuizDialog(() =>
-  import('../../reader/MemoryLanguageQuizDialog').then((module) => ({
-    default: (props: MemoryLanguageQuizDialogProps) => {
-      handed.push(props);
-      return <module.MemoryLanguageQuizDialog {...props} />;
-    },
-  })),
-);
+function registerQuizDialog() {
+  registerMemoryLanguageQuizDialog(
+    () =>
+      import('../../reader/MemoryLanguageQuizDialog').then((module) => ({
+        default: (props: MemoryLanguageQuizDialogProps) => {
+          handed.push(props);
+          return <module.MemoryLanguageQuizDialog {...props} />;
+        },
+      })),
+    runtime,
+  );
+}
 
 const ROOM_ID = 'two-sum-sorted';
 
@@ -106,6 +110,7 @@ let runtime = createTestRuntime();
 
 beforeEach(() => {
   runtime = createTestRuntime();
+  registerQuizDialog();
   handed.length = 0;
   onClose.mockClear();
 });

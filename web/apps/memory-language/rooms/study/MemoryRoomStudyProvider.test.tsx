@@ -15,23 +15,27 @@ import { registerSurfaceSlots } from '@/components/shared/surfaceSlotRegistry';
 import { TypeAlongSurface } from '@/surfaces/learning/learn/studio/components/typealong/TypeAlongSurface';
 import type { MemoryRoomNote } from '@/surfaces/learning/learn/studio/components/typealong/memoryRoomNotes';
 
-registerSurfaceSlots({
-  TypeAlongSurface: ({ fallback: _fallback, memoryNotesOverride, ...rest }) => (
-    <TypeAlongSurface
-      {...rest}
-      {...(memoryNotesOverride !== undefined
-        ? { memoryNotesOverride: memoryNotesOverride as ReadonlyMap<number, MemoryRoomNote> }
-        : {})}
-    />
-  ),
-});
+function registerTypeAlong() {
+  registerSurfaceSlots({
+    TypeAlongSurface: ({ fallback: _fallback, memoryNotesOverride, ...rest }) => (
+      <TypeAlongSurface
+        {...rest}
+        {...(memoryNotesOverride !== undefined
+          ? { memoryNotesOverride: memoryNotesOverride as ReadonlyMap<number, MemoryRoomNote> }
+          : {})}
+      />
+    ),
+  });
+}
 import { MEMORY_ROOM_ANNOTATIONS_KEY, resetMemoryRoomStudyPrefsForTests } from './studyPrefs';
 
-registerMemoryLanguageQuizDialog(() =>
-  import('../../reader/MemoryLanguageQuizDialog').then((module) => ({
-    default: module.MemoryLanguageQuizDialog,
-  })),
-);
+function registerQuizDialog() {
+  registerMemoryLanguageQuizDialog(() =>
+    import('../../reader/MemoryLanguageQuizDialog').then((module) => ({
+      default: module.MemoryLanguageQuizDialog,
+    })),
+  );
+}
 
 const SOLUTION_TEXT =
   'slow := head\nfast := head\nfor fast != nil {\n slow = slow.next\n fast = fast.next.next\n}';
@@ -264,6 +268,8 @@ const key = (key: string, target: Element | Document = document) =>
   fireEvent.keyDown(target, { key, bubbles: true });
 
 beforeEach(() => {
+  registerTypeAlong();
+  registerQuizDialog();
   variants.list = [{ lang: 'go', text: SOLUTION_TEXT }];
   variants.read = 'ok';
   variants.retry.mockClear();
