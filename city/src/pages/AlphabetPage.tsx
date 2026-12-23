@@ -25,13 +25,17 @@ export function AlphabetPage() {
     });
   }, [kind, search]);
 
+  const [copyError, setCopyError] = useState(false);
+
   async function copyPrompt(text: string) {
     try {
       await navigator.clipboard.writeText(text);
+      setCopyError(false);
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1800);
     } catch {
-      // Clipboard may be blocked in non-HTTPS frames
+      setCopyError(true);
+      window.setTimeout(() => setCopyError(false), 2400);
     }
   }
 
@@ -151,7 +155,7 @@ export function AlphabetPage() {
                   onClick={() => copyPrompt(selected.prompt)}
                 >
                   {copied ? <IconCheck width={15} height={15} /> : <IconCopy width={15} height={15} />}
-                  {copied ? 'Prompt copied' : 'Copy prompt'}
+                  {copied ? 'Prompt copied' : copyError ? 'Copy failed' : 'Copy prompt'}
                 </button>
               )}
             </>
