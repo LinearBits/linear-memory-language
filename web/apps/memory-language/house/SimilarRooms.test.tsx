@@ -1,5 +1,6 @@
 /** @vitest-environment happy-dom */
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import type { ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 // The catalog's kinship graph is not the subject here: this suite is about
@@ -51,6 +52,9 @@ function walkWith(withheld: number): EntitledMemoryRoomWalk {
 }
 
 let runtime: AppRuntime;
+const wrapper = ({ children }: { children: ReactNode }) => (
+  <RuntimeProvider runtime={runtime}>{children}</RuntimeProvider>
+);
 
 function renderPanel(withheld: number) {
   return render(
@@ -123,6 +127,7 @@ describe('SimilarRooms', () => {
         onCompareRoom={onCompareRoom}
         onCompareCode={onCompareCode}
       />,
+      { wrapper },
     );
 
     fireEvent.click(screen.getByRole('button', { name: /Same pattern/ }));
@@ -162,6 +167,7 @@ describe('SimilarRooms', () => {
         onCompareCode={vi.fn()}
         renderRowExtras={renderRowExtras}
       />,
+      { wrapper },
     );
 
     const extras = screen.getByTestId('extras');
@@ -186,6 +192,7 @@ describe('SimilarRooms', () => {
         onCompareCode={vi.fn()}
         rememberedAlike={<p>Computed collisions</p>}
       />,
+      { wrapper },
     );
     const heading = screen.getByRole('heading', { name: /Remembered alike/ });
     const section = heading.closest('section')!;
@@ -215,6 +222,7 @@ describe('SimilarRooms', () => {
         onCompareRoom={vi.fn()}
         onCompareCode={vi.fn()}
       />,
+      { wrapper },
     );
 
     expect(container.querySelectorAll('li.mroom-similar__row')).toHaveLength(1);

@@ -116,13 +116,18 @@ import {
 } from '@/surfaces/learning/learn/memory-rooms/useMemoryRoomWalk';
 import { isFreeAccountMemoryRoom, useEntitledMemoryRoomWalk } from './useEntitledMemoryRoomWalk';
 
+let runtime: AppRuntime;
+const wrapper = ({ children }: { children: ReactNode }) => (
+  <RuntimeProvider runtime={runtime}>{children}</RuntimeProvider>
+);
+
 /**
  * Partition the real house into "open to this viewer" / "sign-in would open" /
  * "Pro only" by position, so the assertions do not depend on which problems the
  * bundled catalog happens to carry.
  */
 function partition(openCount: number, signInCount: number) {
-  const { result } = renderHook(() => useMemoryRoomWalk());
+  const { result } = renderHook(() => useMemoryRoomWalk(), { wrapper });
   const ids = result.current.doors.map((door) => door.itemId);
   const open = new Set(ids.slice(0, openCount));
   const signIn = new Set(ids.slice(openCount, openCount + signInCount));
@@ -140,10 +145,6 @@ describe('isFreeAccountMemoryRoom', () => {
 });
 
 describe('useEntitledMemoryRoomWalk', () => {
-  let runtime: AppRuntime;
-  const wrapper = ({ children }: { children: ReactNode }) => (
-    <RuntimeProvider runtime={runtime}>{children}</RuntimeProvider>
-  );
   beforeEach(() => {
     runtime = createTestRuntime();
     // Without a CatalogProvider the walk reads the live catalog store, which
@@ -283,12 +284,11 @@ describe('useEntitledMemoryRoomWalk', () => {
 });
 
 function staticDoor(): MemoryRoomDoor {
-  const { result } = renderHook(() => useMemoryRoomWalk());
+  const { result } = renderHook(() => useMemoryRoomWalk(), { wrapper });
   return result.current.doors[0]!;
 }
 
 describe('local depth previews in a production build', () => {
-  let runtime: AppRuntime;
   beforeEach(() => {
     runtime = createTestRuntime();
     setLiveCatalog(staticCatalog, 'static', runtime);
@@ -323,7 +323,7 @@ describe('local depth previews in a production build', () => {
 
   it('never loads the Pro depth specs for a free viewer', async () => {
     viewer.everyRoom = false;
-    const { result } = renderHook(() => useMemoryRoomWalk());
+    const { result } = renderHook(() => useMemoryRoomWalk(), { wrapper });
     await act(async () => {
       await new Promise((resolve) => setTimeout(resolve, 0));
     });
@@ -337,7 +337,7 @@ describe('local depth previews in a production build', () => {
 
   it('reads the published cards, never the specs, for a viewer who walks every room', async () => {
     viewer.everyRoom = true;
-    const { result } = renderHook(() => useMemoryRoomWalk());
+    const { result } = renderHook(() => useMemoryRoomWalk(), { wrapper });
     expect(result.current.settling).toBe(true);
 
     await waitFor(() => expect(result.current.settling).toBe(false));
@@ -365,7 +365,7 @@ describe('local depth previews in a production build', () => {
       },
     ];
     viewer.everyRoom = true;
-    const { result } = renderHook(() => useMemoryRoomWalk());
+    const { result } = renderHook(() => useMemoryRoomWalk(), { wrapper });
 
     await waitFor(() => expect(result.current.settling).toBe(false));
     expect(result.current.door(itemId)?.previewImageUrl).toBeTruthy();
@@ -376,7 +376,7 @@ describe('local depth previews in a production build', () => {
     vi.stubEnv('MODE', 'development');
     vi.stubEnv('DEV', true);
     viewer.everyRoom = false;
-    const { result } = renderHook(() => useMemoryRoomWalk());
+    const { result } = renderHook(() => useMemoryRoomWalk(), { wrapper });
 
     await waitFor(() => expect(result.current.settling).toBe(false));
     expect(result.current.door('lc-327-count-of-range-sum')?.localPreviewOnly).toBe(true);
