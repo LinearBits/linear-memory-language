@@ -12,6 +12,7 @@ import {
   useOverlayParam,
 } from '@/lib/navigation/overlayRoute';
 import { canonicalItemId } from '@/lib/content/itemAliases';
+import { useAppRuntime } from '@/lib/runtime/RuntimeContext';
 import {
   type StudioPagerDirection,
   useMemoryRoomChoices,
@@ -158,6 +159,7 @@ export function ProblemMemoryRoomButton({
   tags?: readonly string[] | undefined;
   className?: string;
 }>) {
+  const runtime = useAppRuntime();
   const roomsEnabled = useFeatureFlag('memory_rooms');
   // A memory room is the picture of a PROBLEM, so it follows that problem's
   // access — the same rule /learn/memory-rooms walks by and the one the server
@@ -441,7 +443,7 @@ export function ProblemMemoryRoomButton({
                     : 'The room could not be loaded right now.'}
               </p>
               {roomPayload.status === 401 || roomPayload.status === 402 ? null : (
-                <button tabIndex={0} type="button" onClick={() => clearMemoryRoomCache()}>
+                <button tabIndex={0} type="button" onClick={() => clearMemoryRoomCache(runtime)}>
                   Try again
                 </button>
               )}

@@ -7,6 +7,7 @@ import {
   type MemoryRoomsHashTarget,
 } from '@/lib/navigation/memoryRoomsRoute';
 import { isEditableTarget } from '@/lib/utils/keyboard';
+import { useAppRuntime } from '@/lib/runtime/RuntimeContext';
 import { pullMemoryRoom } from '@/platform/api/memoryRoomsApi';
 import { walkScopesEqual } from './walkScope';
 
@@ -118,6 +119,7 @@ export function useAdjacentDoorPrefetch<T extends PrefetchDoor>({
   step: (itemId: string, delta: number) => T | null | undefined;
   verdictFor: (itemId: string) => { locked?: boolean | undefined; reason?: unknown };
 }>) {
+  const runtime = useAppRuntime();
   useEffect(() => {
     if (!door || settling) return;
     const canPrefetch = (candidate: T | null | undefined): candidate is T => {
@@ -128,9 +130,9 @@ export function useAdjacentDoorPrefetch<T extends PrefetchDoor>({
     };
     const next = step(door.itemId, 1);
     const previous = step(door.itemId, -1);
-    if (canPrefetch(next)) void pullMemoryRoom(next.itemId);
-    if (canPrefetch(previous)) void pullMemoryRoom(previous.itemId);
-  }, [door, everyRoom, settling, step, verdictFor]);
+    if (canPrefetch(next)) void pullMemoryRoom(next.itemId, undefined, runtime);
+    if (canPrefetch(previous)) void pullMemoryRoom(previous.itemId, undefined, runtime);
+  }, [door, everyRoom, runtime, settling, step, verdictFor]);
 }
 
 export function useDueWalkControls<T extends { itemId: string }>({

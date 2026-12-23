@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { withRoomHookCopy } from '@/lib/memory/roomHookCopy';
 import type { MemoryRoomPayload } from '@/lib/memory/roomSpec';
+import type { AppRuntime } from '@/lib/runtime/appRuntimeTypes';
 import { useAppRuntime } from '@/lib/runtime/RuntimeContext';
 import { useAuthOptional } from '@/platform/session/authContext';
 import {
@@ -23,11 +24,12 @@ async function fetchMemoryRoomPayload(
   itemId: string,
   pluginId: string | undefined,
   signal: AbortSignal,
+  runtime: AppRuntime,
 ): Promise<MemoryRoomFetchResult> {
   try {
-    let result = await pullMemoryRoom(itemId, signal);
+    let result = await pullMemoryRoom(itemId, signal, runtime);
     if (!result.ok && result.status === 404 && pluginId && pluginId !== itemId) {
-      result = await pullMemoryRoom(pluginId, signal);
+      result = await pullMemoryRoom(pluginId, signal, runtime);
     }
     if (result.ok && result.data) {
       return {
@@ -60,7 +62,7 @@ export function useMemoryRoomPayload(
   const auth = useAuthOptional();
   const authReady = auth?.loading !== true;
   const [epoch, setEpoch] = useState(0);
-  const audienceKey = memoryRoomCacheAudience();
+  const audienceKey = memoryRoomCacheAudience(runtime);
 
   useEffect(() => subscribeMemoryRoomCacheInvalidation(() => setEpoch((value) => value + 1)), []);
 
@@ -68,7 +70,7 @@ export function useMemoryRoomPayload(
   const query = useQuery<MemoryRoomFetchResult>(
     {
       queryKey: ['memory-language', 'room-payload', audienceKey, itemId, pluginId ?? '', epoch],
-      queryFn: ({ signal }) => fetchMemoryRoomPayload(itemId, pluginId, signal),
+      queryFn: ({ signal }) => fetchMemoryRoomPayload(itemId, pluginId, signal, runtime),
       enabled: canFetch,
       staleTime: 0,
       retry: false,
