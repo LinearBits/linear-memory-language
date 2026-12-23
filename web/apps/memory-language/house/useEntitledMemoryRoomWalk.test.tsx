@@ -106,6 +106,10 @@ vi.mock('@/surfaces/learning/learn/memory-room/depthRoomSummaries', () => ({
 
 import { setLiveCatalog } from '@/content/catalogStore';
 import { staticCatalog } from '@/content/staticCatalog';
+import type { AppRuntime } from '@/lib/runtime/appRuntimeTypes';
+import { createTestRuntime } from '@/lib/runtime/createAppRuntime';
+import { RuntimeProvider } from '@/lib/runtime/RuntimeContext';
+import type { ReactNode } from 'react';
 import {
   loadsLocalDepthPreviews,
   useMemoryRoomWalk,
@@ -136,10 +140,15 @@ describe('isFreeAccountMemoryRoom', () => {
 });
 
 describe('useEntitledMemoryRoomWalk', () => {
+  let runtime: AppRuntime;
+  const wrapper = ({ children }: { children: ReactNode }) => (
+    <RuntimeProvider runtime={runtime}>{children}</RuntimeProvider>
+  );
   beforeEach(() => {
+    runtime = createTestRuntime();
     // Without a CatalogProvider the walk reads the live catalog store, which
     // boots empty — an empty house would make every assertion below vacuous.
-    setLiveCatalog(staticCatalog, 'static');
+    setLiveCatalog(staticCatalog, 'static', runtime);
     viewer.everyRoom = false;
     viewer.isAnonymous = false;
     viewer.verdict = () => OPEN;
@@ -151,7 +160,7 @@ describe('useEntitledMemoryRoomWalk', () => {
     viewer.everyRoom = true;
     viewer.isAnonymous = true;
 
-    const { result } = renderHook(() => useEntitledMemoryRoomWalk());
+    const { result } = renderHook(() => useEntitledMemoryRoomWalk(), { wrapper });
     expect(result.current.doors).toHaveLength(1);
     expect(result.current.total).toBe(total);
     expect(result.current.withheld).toBe(total - 1);
@@ -162,7 +171,7 @@ describe('useEntitledMemoryRoomWalk', () => {
     const total = partition(1, 5);
     viewer.everyRoom = true;
 
-    const { result } = renderHook(() => useEntitledMemoryRoomWalk());
+    const { result } = renderHook(() => useEntitledMemoryRoomWalk(), { wrapper });
     expect(result.current.doors).toHaveLength(total);
     expect(result.current.total).toBe(total);
     expect(result.current.withheld).toBe(0);
@@ -174,7 +183,7 @@ describe('useEntitledMemoryRoomWalk', () => {
     vi.stubEnv('DEV', true);
     vi.stubEnv('MODE', 'development');
     try {
-      const { result } = renderHook(() => useEntitledMemoryRoomWalk());
+      const { result } = renderHook(() => useEntitledMemoryRoomWalk(), { wrapper });
       expect(result.current.doors).toHaveLength(1);
       expect(result.current.withheld).toBe(total - 1);
       expect(result.current.limit).toBe('sign-in');
@@ -186,7 +195,7 @@ describe('useEntitledMemoryRoomWalk', () => {
   it('narrows a signed-out visitor to the taste room and offers an account', () => {
     const total = partition(1, 5);
 
-    const { result } = renderHook(() => useEntitledMemoryRoomWalk());
+    const { result } = renderHook(() => useEntitledMemoryRoomWalk(), { wrapper });
     expect(result.current.doors).toHaveLength(1);
     expect(result.current.total).toBe(total);
     expect(result.current.withheld).toBe(total - 1);
@@ -203,7 +212,7 @@ describe('useEntitledMemoryRoomWalk', () => {
   it('narrows a free account to the curated set and offers Pro', () => {
     const total = partition(6, 0);
 
-    const { result } = renderHook(() => useEntitledMemoryRoomWalk());
+    const { result } = renderHook(() => useEntitledMemoryRoomWalk(), { wrapper });
     expect(result.current.doors).toHaveLength(6);
     expect(result.current.withheld).toBe(total - 6);
     expect(result.current.limit).toBe('plan');
@@ -216,7 +225,7 @@ describe('useEntitledMemoryRoomWalk', () => {
   it('renumbers the narrowed walk so the pager reads its own length', () => {
     partition(6, 0);
 
-    const { result } = renderHook(() => useEntitledMemoryRoomWalk());
+    const { result } = renderHook(() => useEntitledMemoryRoomWalk(), { wrapper });
     const { doors, step } = result.current;
     // "Door 143 of 6" is what house-wide ordinals would produce here.
     expect(doors.map((door) => door.ordinal)).toEqual([1, 2, 3, 4, 5, 6]);
@@ -229,7 +238,7 @@ describe('useEntitledMemoryRoomWalk', () => {
   it('leaves the walk whole when nothing is withheld', () => {
     const total = partition(Number.MAX_SAFE_INTEGER, 0);
 
-    const { result } = renderHook(() => useEntitledMemoryRoomWalk());
+    const { result } = renderHook(() => useEntitledMemoryRoomWalk(), { wrapper });
     expect(result.current.doors).toHaveLength(total);
     expect(result.current.limit).toBe('none');
   });
@@ -255,7 +264,7 @@ describe('useEntitledMemoryRoomWalk', () => {
       },
     ];
 
-    const { result } = renderHook(() => useEntitledMemoryRoomWalk());
+    const { result } = renderHook(() => useEntitledMemoryRoomWalk(), { wrapper });
     expect(result.current.total).toBe(total + 2);
     expect(result.current.doors).toHaveLength(6);
     expect(result.current.withheld).toBe(total - 6 + 2);
@@ -267,7 +276,7 @@ describe('useEntitledMemoryRoomWalk', () => {
     expect(result.current.limit).toBe('plan');
 
     viewer.everyRoom = true;
-    const pro = renderHook(() => useEntitledMemoryRoomWalk());
+    const pro = renderHook(() => useEntitledMemoryRoomWalk(), { wrapper });
     expect(pro.result.current.door('lc-327-count-of-range-sum')).toBeDefined();
     expect(pro.result.current.withheld).toBe(0);
   });
@@ -279,8 +288,10 @@ function staticDoor(): MemoryRoomDoor {
 }
 
 describe('local depth previews in a production build', () => {
+  let runtime: AppRuntime;
   beforeEach(() => {
-    setLiveCatalog(staticCatalog, 'static');
+    runtime = createTestRuntime();
+    setLiveCatalog(staticCatalog, 'static', runtime);
     house.extra = [];
     depth.summaries.mockReset();
     depth.summaries.mockReturnValue([

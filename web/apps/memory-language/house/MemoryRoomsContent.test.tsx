@@ -4,6 +4,9 @@ import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testi
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { setLiveCatalog } from '@/content/catalogStore';
 import { CatalogContextProvider, type CatalogState } from '@/content/catalogLive';
+import type { AppRuntime } from '@/lib/runtime/appRuntimeTypes';
+import { createTestRuntime } from '@/lib/runtime/createAppRuntime';
+import { RuntimeProvider } from '@/lib/runtime/RuntimeContext';
 import { buildCatalog } from '@/content/catalog';
 import { staticCatalog } from '@/content/staticCatalog';
 import { resetMemoryRoomRecallLogForTests } from '../rooms/house';
@@ -218,9 +221,15 @@ vi.mock('@/surfaces/learning/learn/tokens/useProblemTokenAccess', () => ({
   }),
 }));
 
+let runtime: AppRuntime;
+
 function openAt(hash: string) {
   window.history.replaceState(null, '', `/learn/memory-rooms${hash}`);
-  return render(<MemoryRoomsContent />);
+  return render(
+    <RuntimeProvider runtime={runtime}>
+      <MemoryRoomsContent />
+    </RuntimeProvider>,
+  );
 }
 
 function openHouse(panel: 'Map' | 'Plan' | 'Record' = 'Map') {
@@ -265,6 +274,7 @@ function openGuestPreviewAt(hash: string) {
       },
     } as typeof staticCatalog,
     'api',
+    runtime,
   );
   return openAt(hash);
 }
@@ -294,6 +304,7 @@ function paintProWalk(openId = 'two-sum-sorted') {
       },
     } as typeof walkCatalog,
     'api',
+    runtime,
   );
   catalogAccess.override = (_catalog, itemId) => (itemId === openId ? OPEN_VERDICT : PLAN_WALL);
 }
@@ -303,7 +314,8 @@ function paintProWalk(openId = 'two-sum-sorted') {
 // rather than in whichever test happens to run first — on a busy machine the
 // first load outlasts any one test's findBy window and fails every test after.
 beforeAll(async () => {
-  setLiveCatalog(walkCatalog, 'static');
+  runtime = createTestRuntime();
+  setLiveCatalog(walkCatalog, 'static', runtime);
   hideMemoryLanguageQuizToday();
   pullMemoryRoom.mockResolvedValue({ ok: false, status: 404, error: 'warm-up' });
   openAt('#p/two-sum-sorted');
@@ -325,7 +337,7 @@ beforeEach(() => {
   });
   wallet.spend.mockClear();
   viewer.everyRoom = true;
-  setLiveCatalog(walkCatalog, 'static');
+  setLiveCatalog(walkCatalog, 'static', runtime);
   resetMemoryRoomChoicesForTests();
   // Opening a room stays on the painting. Hide remains so an opted-in prompt
   // cannot steal Escape, /, and House from the walk under test.
@@ -551,7 +563,7 @@ describe('MemoryRoomsContent', () => {
         ],
       },
     ]);
-    act(() => setLiveCatalog(hydrated, 'api'));
+    act(() => setLiveCatalog(hydrated, 'api', runtime));
     await waitFor(() =>
       expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Move all zeros to end'),
     );
@@ -591,20 +603,24 @@ describe('MemoryRoomsContent', () => {
     });
     window.history.replaceState(null, '', `/learn/memory-rooms#p/${id}`);
     const view = render(
-      <CatalogContextProvider value={catalogState(staticCatalog, 'static', true)}>
-        <MemoryRoomsContent />
-      </CatalogContextProvider>,
+      <RuntimeProvider runtime={runtime}>
+        <CatalogContextProvider value={catalogState(staticCatalog, 'static', true)}>
+          <MemoryRoomsContent />
+        </CatalogContextProvider>
+      </RuntimeProvider>,
     );
     expect(screen.getByRole('heading', { name: 'Opening the room…' })).toBeTruthy();
     expect(screen.queryByRole('tablist', { name: 'Room console' })).toBeNull();
     expect(screen.queryByText('Two Sum II - Input Array Is Sorted')).toBeNull();
     expect(location.hash).toBe(`#p/${id}`);
 
-    act(() => setLiveCatalog(hydrated, 'api'));
+    act(() => setLiveCatalog(hydrated, 'api', runtime));
     view.rerender(
-      <CatalogContextProvider value={catalogState(hydrated, 'api', false)}>
-        <MemoryRoomsContent />
-      </CatalogContextProvider>,
+      <RuntimeProvider runtime={runtime}>
+        <CatalogContextProvider value={catalogState(hydrated, 'api', false)}>
+          <MemoryRoomsContent />
+        </CatalogContextProvider>
+      </RuntimeProvider>,
     );
     await waitFor(() =>
       expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Move all zeros to end'),
@@ -641,7 +657,7 @@ describe('MemoryRoomsContent', () => {
         ],
       },
     ]);
-    act(() => setLiveCatalog(hydrated, 'api'));
+    act(() => setLiveCatalog(hydrated, 'api', runtime));
     await waitFor(() =>
       expect(
         screen.getByRole('region', { name: /Second room: Move all zeros to end/ }),

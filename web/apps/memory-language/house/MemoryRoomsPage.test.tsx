@@ -4,6 +4,8 @@ import { render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { setLiveCatalog } from '@/content/catalogStore';
 import { staticCatalog } from '@/content/staticCatalog';
+import { createTestRuntime } from '@/lib/runtime/createAppRuntime';
+import { RuntimeProvider } from '@/lib/runtime/RuntimeContext';
 
 const entitlementsState = {
   allowed: false,
@@ -98,10 +100,15 @@ describe('MemoryRoomsPage', () => {
   it.each(['down', 'offline'] as const)(
     'opens the public house when the backend is %s',
     async (health) => {
+      const runtime = createTestRuntime();
       entitlementsState.loading = true;
       backendStatus.health = health;
-      setLiveCatalog(staticCatalog, 'static');
-      render(<MemoryRoomsPage />);
+      setLiveCatalog(staticCatalog, 'static', runtime);
+      render(
+        <RuntimeProvider runtime={runtime}>
+          <MemoryRoomsPage />
+        </RuntimeProvider>,
+      );
 
       expect(
         await screen.findByRole('heading', { name: /Every algorithm lives in a room/i }),

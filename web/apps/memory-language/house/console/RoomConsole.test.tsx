@@ -57,6 +57,7 @@ vi.mock('../MemoryRoomProblemLaunches', () => ({
 
 import { setLiveCatalog } from '@/content/catalogStore';
 import { staticCatalog } from '@/content/staticCatalog';
+import type { AppRuntime } from '@/lib/runtime/appRuntimeTypes';
 import { MemoryRoomHost } from '../../rooms/house';
 import {
   MemoryRoomStudySlotsContext,
@@ -262,7 +263,11 @@ function Harness({
   const focusCodeFace = useCallback(() => setFace('code'), [setFace]);
   const clearFocusItem = useCallback(() => setFocusSimilarItem(null), []);
 
-  const [runtime] = useState(() => createTestRuntime());
+  const [runtime] = useState(() => {
+    const rt = createTestRuntime();
+    setLiveCatalog(staticCatalog, 'static', rt);
+    return rt;
+  });
 
   return (
     <RuntimeProvider runtime={runtime}>
@@ -321,9 +326,11 @@ const firstRecallQuestion = () =>
     '#mroom-console-panel-dossier .mroom-rail__questions button:not(:disabled)',
   );
 
+let runtime: AppRuntime;
 beforeEach(() => {
+  runtime = createTestRuntime();
   similar.list = [{ itemId: KIN.itemId, relation: 'pattern', relationLabel: 'Same pattern' }];
-  setLiveCatalog(staticCatalog, 'static');
+  setLiveCatalog(staticCatalog, 'static', runtime);
   vi.stubGlobal('IntersectionObserver', undefined);
   writeLetterKeysPref(createTestRuntime(), true);
   onGo.mockClear();
