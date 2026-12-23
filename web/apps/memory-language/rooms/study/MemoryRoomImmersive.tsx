@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { MonitorUp, X } from 'lucide-react';
+import { MonitorUpIcon, XIcon } from 'lucide-react';
 import {
   enterFullscreen,
   exitFullscreen,
@@ -171,6 +171,7 @@ export function MemoryRoomImmersive() {
         <div className="mroom-immersive__actions">
           {canNativeFullscreen ? (
             <button
+              tabIndex={0}
               type="button"
               className="mroom-immersive__control"
               aria-pressed={nativeFullscreen}
@@ -178,17 +179,18 @@ export function MemoryRoomImmersive() {
               title="Let the plate use the whole computer screen"
               onClick={toggleNativeFullscreen}
             >
-              <MonitorUp aria-hidden="true" />
+              <MonitorUpIcon aria-hidden="true" />
             </button>
           ) : null}
           <button
+            tabIndex={0}
             type="button"
             className="mroom-immersive__control"
             data-memory-room-leave
             aria-label="Leave the full plate"
             onClick={leave}
           >
-            <X aria-hidden="true" />
+            <XIcon aria-hidden="true" />
           </button>
         </div>
       </header>
@@ -214,6 +216,7 @@ export function MemoryRoomImmersive() {
           <aside className="mroom-immersive__drawer" aria-label="Solution">
             <MemoryRoomStudyCode compact className="mroom-immersive__code" />
             <button
+              tabIndex={0}
               type="button"
               className="mroom-immersive__drawer-close"
               onClick={() => setCodeOpen(false)}

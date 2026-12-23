@@ -103,7 +103,9 @@ describe('MemoryLanguageBiblePage', () => {
     render(<MemoryLanguageBiblePage embedded />);
     expect(screen.queryByRole('heading', { level: 1 })).toBeNull();
     expect(
-      screen.getAllByRole('heading', { level: 2 }).some((h) => h.textContent === MEMORY_LANGUAGE_HUB_H1),
+      screen
+        .getAllByRole('heading', { level: 2 })
+        .some((h) => h.textContent === MEMORY_LANGUAGE_HUB_H1),
     ).toBe(true);
   });
 

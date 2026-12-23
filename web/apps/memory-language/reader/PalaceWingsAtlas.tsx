@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState, type KeyboardEvent } from 'react';
-import { Eye, EyeOff, BookOpen, DoorOpen } from 'lucide-react';
+import { EyeIcon, EyeOffIcon, BookOpenIcon, DoorOpenIcon } from 'lucide-react';
 import {
   PALACE_WINGS,
   appliancesForWing,
@@ -31,8 +31,7 @@ export function PalaceWingsAtlas({ onOpenChapter, onExploreRooms }: PalaceWingsA
   const [revealed, setRevealed] = useState<boolean>(false);
   const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
-  const active: PalaceWingSpec =
-    PALACE_WINGS.find((w) => w.id === selectedId) ?? PALACE_WINGS[0]!;
+  const active: PalaceWingSpec = PALACE_WINGS.find((w) => w.id === selectedId) ?? PALACE_WINGS[0]!;
   const matchingAppliances = appliancesForWing(active.id);
 
   const selectWing = useCallback((id: string) => {
@@ -78,8 +77,13 @@ export function PalaceWingsAtlas({ onOpenChapter, onExploreRooms }: PalaceWingsA
           </p>
         </div>
         {onExploreRooms ? (
-          <button type="button" className="mldio-reveal-btn is-ghost" onClick={onExploreRooms}>
-            <DoorOpen size={14} aria-hidden="true" />
+          <button
+            tabIndex={0}
+            type="button"
+            className="mldio-reveal-btn is-ghost"
+            onClick={onExploreRooms}
+          >
+            <DoorOpenIcon size={14} aria-hidden="true" />
             <span>Open Memory House</span>
           </button>
         ) : null}
@@ -95,6 +99,7 @@ export function PalaceWingsAtlas({ onOpenChapter, onExploreRooms }: PalaceWingsA
           const isActive = wing.id === active.id;
           return (
             <button
+              tabIndex={0}
               key={wing.id}
               ref={(node) => {
                 tabRefs.current[wing.id] = node;
@@ -161,6 +166,7 @@ export function PalaceWingsAtlas({ onOpenChapter, onExploreRooms }: PalaceWingsA
           ) : null}
 
           <button
+            tabIndex={0}
             type="button"
             className={`mldio-reveal-btn${revealed ? ' is-ghost' : ''}`}
             aria-expanded={revealed}
@@ -168,12 +174,12 @@ export function PalaceWingsAtlas({ onOpenChapter, onExploreRooms }: PalaceWingsA
           >
             {revealed ? (
               <>
-                <EyeOff size={14} aria-hidden="true" />
+                <EyeOffIcon size={14} aria-hidden="true" />
                 <span>Hide invariant &amp; code</span>
               </>
             ) : (
               <>
-                <Eye size={14} aria-hidden="true" />
+                <EyeIcon size={14} aria-hidden="true" />
                 <span>Reveal invariant &amp; code</span>
               </>
             )}
@@ -183,12 +189,13 @@ export function PalaceWingsAtlas({ onOpenChapter, onExploreRooms }: PalaceWingsA
             {onOpenChapter
               ? active.chapterIds.map((chId) => (
                   <button
+                    tabIndex={0}
                     key={chId}
                     type="button"
                     className="mldio-link-chip"
                     onClick={() => onOpenChapter(chId)}
                   >
-                    <BookOpen size={12} aria-hidden="true" />
+                    <BookOpenIcon size={12} aria-hidden="true" />
                     <span>{CHAPTER_LABELS.get(chId) ?? chId}</span>
                   </button>
                 ))

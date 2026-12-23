@@ -1,5 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { BookOpenText, ExternalLink, FileText, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
+import {
+  BookOpenTextIcon,
+  ExternalLinkIcon,
+  FileTextIcon,
+  PanelLeftCloseIcon,
+  PanelLeftOpenIcon,
+} from 'lucide-react';
 import { Btn, chromeText, cn, focusRing, Skeleton, SkeletonText } from '@linearbits/sdk/ui';
 import { LoadFailed } from '@memory/chrome/feedback';
 import { Stack } from '@memory/chrome/layout';
@@ -111,7 +117,7 @@ export function GrammarDocumentView({
       {showToolbar ? (
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border-default bg-surface-75 px-3 py-1.5">
           <div className="flex items-center gap-2 text-xs text-foreground-light">
-            <BookOpenText aria-hidden="true" className="size-3.5 text-[var(--eh-ink)]" />
+            <BookOpenTextIcon aria-hidden="true" className="size-3.5 text-[var(--eh-ink)]" />
             <span>The open standard every memory room follows.</span>
           </div>
           <div className="flex items-center gap-1.5">
@@ -119,9 +125,9 @@ export function GrammarDocumentView({
               <Btn
                 icon={
                   contentsOpen ? (
-                    <PanelLeftClose aria-hidden="true" className="rtl:-scale-x-100" />
+                    <PanelLeftCloseIcon aria-hidden="true" className="rtl:-scale-x-100" />
                   ) : (
-                    <PanelLeftOpen aria-hidden="true" className="rtl:-scale-x-100" />
+                    <PanelLeftOpenIcon aria-hidden="true" className="rtl:-scale-x-100" />
                   )
                 }
                 onClick={onToggleContents}
@@ -132,11 +138,11 @@ export function GrammarDocumentView({
               </Btn>
             )}
             <OutLink href={GRAMMAR_URL} className={headerLinkClass}>
-              <FileText aria-hidden="true" className="size-3.5" />
+              <FileTextIcon aria-hidden="true" className="size-3.5" />
               Markdown
             </OutLink>
             <OutLink href={SOURCE_URL} className={headerLinkClass}>
-              <ExternalLink aria-hidden="true" className="size-3.5" />
+              <ExternalLinkIcon aria-hidden="true" className="size-3.5" />
               Source and licenses
             </OutLink>
           </div>

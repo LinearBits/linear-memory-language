@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Check, TriangleAlert } from 'lucide-react';
+import { CheckIcon, TriangleAlertIcon } from 'lucide-react';
 import type { MemoryRoomPayload } from '@/lib/memory/roomSpec';
 import { useMemoryRoomPayload } from '../../rooms/house';
 import { useMemoryRoomScene } from '../../rooms/houseConsole';
@@ -161,7 +161,11 @@ function KinReadout({
       {shown.length ? <KinChips signs={shown} more={signs.length - shown.length} /> : null}
       <span className="mroom-kin__differs">· differs: {differingLabels(kinship)}</span>
       <span className="mroom-kin__verdict" data-pass={verdict.passes ? 'true' : 'false'}>
-        {verdict.passes ? <Check aria-hidden="true" /> : <TriangleAlert aria-hidden="true" />}
+        {verdict.passes ? (
+          <CheckIcon aria-hidden="true" />
+        ) : (
+          <TriangleAlertIcon aria-hidden="true" />
+        )}
         {verdict.passes ? 'Distinct in memory' : 'May blur in memory'}
       </span>
     </div>

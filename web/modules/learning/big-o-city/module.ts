@@ -1,4 +1,4 @@
-import { BookOpenText, Building2, DoorOpen, LibraryBig } from 'lucide-react';
+import { BookOpenTextIcon, Building2Icon, DoorOpenIcon, LibraryBigIcon } from 'lucide-react';
 import { defineModule } from '@linearbits/sdk';
 
 /**
@@ -14,7 +14,7 @@ export default defineModule({
   title: 'Big O City',
   description:
     'An explorable 3D city of algorithm districts, the Memory Language room library, and its grammar.',
-  icon: Building2,
+  icon: Building2Icon,
   category: 'Learning',
   order: 60,
   scope: 'both',
@@ -25,26 +25,26 @@ export default defineModule({
     {
       path: '',
       title: 'The city',
-      icon: Building2,
+      icon: Building2Icon,
       load: () => import('@memory/city/pages/CityPage'),
     },
     {
       path: 'rooms',
       title: 'Room library',
-      icon: LibraryBig,
+      icon: LibraryBigIcon,
       load: () => import('@memory/city/pages/RoomLibraryPage'),
     },
     {
       path: 'rooms/:slug',
       title: 'Memory room',
-      icon: DoorOpen,
+      icon: DoorOpenIcon,
       nav: false,
       load: () => import('@memory/city/pages/RoomDetailPage'),
     },
     {
       path: 'grammar',
       title: 'Memory Language grammar',
-      icon: BookOpenText,
+      icon: BookOpenTextIcon,
       load: () => import('@memory/city/pages/GrammarPage'),
     },
   ],

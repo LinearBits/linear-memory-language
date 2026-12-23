@@ -37,7 +37,7 @@ vi.mock('../game/PalaceGame', async () => {
       const [stumbled, setStumbled] = useState(false);
       if (broken.game || stumbled) throw new Error('game exploded');
       return (
-        <button type="button" onClick={() => setStumbled(true)}>
+        <button tabIndex={0} type="button" onClick={() => setStumbled(true)}>
           {`Walking ${palace.name}`}
         </button>
       );

@@ -1,5 +1,11 @@
 import { useEffect, useMemo, useRef, useState, type FocusEvent, type KeyboardEvent } from 'react';
-import { BrainCircuit, Check, ChevronLeft, ChevronRight, X } from 'lucide-react';
+import {
+  BrainCircuitIcon,
+  CheckIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  XIcon,
+} from 'lucide-react';
 import { rovingKeyDown } from '@/lib/utils/rovingFocus';
 import { readReducedMotion } from '@/lib/utils/useReducedMotion';
 import { useMemoryRoomStudy } from '../../rooms/house';
@@ -166,6 +172,7 @@ export function SignRibbon() {
             <div className="mroom-sigrib__legend" role="group" aria-label="Lane spotlight">
               {lanes.map((lane) => (
                 <button
+                  tabIndex={0}
                   key={lane}
                   type="button"
                   className="mroom-sigrib__lane-key"
@@ -191,6 +198,7 @@ export function SignRibbon() {
                 {walk.index + 1} / {walk.length}
               </span>
               <button
+                tabIndex={0}
                 type="button"
                 className="mroom-sigrib__step"
                 aria-label="Previous cue"
@@ -202,47 +210,51 @@ export function SignRibbon() {
                   stepWalk(-1);
                 }}
               >
-                <ChevronLeft aria-hidden="true" />
+                <ChevronLeftIcon aria-hidden="true" />
               </button>
               <button
+                tabIndex={0}
                 ref={nextCueRef}
                 type="button"
                 className="mroom-sigrib__step"
                 aria-label={walk.index + 1 === walk.length ? 'Finish the walk' : 'Next cue'}
                 onClick={() => stepWalk(1)}
               >
-                <ChevronRight aria-hidden="true" />
+                <ChevronRightIcon aria-hidden="true" />
               </button>
               <button
+                tabIndex={0}
                 type="button"
                 className="mroom-sigrib__step"
                 aria-label="Stop the walk"
                 onClick={stopWalk}
               >
-                <X aria-hidden="true" />
+                <XIcon aria-hidden="true" />
               </button>
             </span>
           ) : walkable && walkDone ? (
             <span className="mroom-sigrib__done" onFocus={holdFocus} onBlur={releaseFocus}>
-              <Check aria-hidden="true" />
+              <CheckIcon aria-hidden="true" />
               <span>Sentence walked</span>
               {recallOffered ? (
                 <button
+                  tabIndex={0}
                   type="button"
                   className="mroom-sigrib__recall"
                   onClick={() => setMode('recall')}
                 >
-                  <BrainCircuit aria-hidden="true" /> Recall it
+                  <BrainCircuitIcon aria-hidden="true" /> Recall it
                   <kbd aria-hidden="true">R</kbd>
                 </button>
               ) : null}
               <button
+                tabIndex={0}
                 type="button"
                 className="mroom-sigrib__step"
                 aria-label="Dismiss"
                 onClick={stopWalk}
               >
-                <X aria-hidden="true" />
+                <XIcon aria-hidden="true" />
               </button>
             </span>
           ) : null}

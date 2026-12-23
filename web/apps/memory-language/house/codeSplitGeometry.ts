@@ -205,7 +205,11 @@ export function projectSpan(box: PaneBox, span: { top: number; bottom: number })
   };
 }
 
-export function linkState(id: string, hot: string | null, active: string | null): string | undefined {
+export function linkState(
+  id: string,
+  hot: string | null,
+  active: string | null,
+): string | undefined {
   if (active === id) return 'active';
   if (hot === id) return 'hot';
   if (hot || active) return 'dim';

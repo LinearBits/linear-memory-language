@@ -21,7 +21,7 @@ function AnnotationsReader({ id }: { id: string }) {
 function AnnotationsWriter() {
   const [, setOn] = useAnnotationsPref();
   return (
-    <button type="button" onClick={() => setOn(false)}>
+    <button tabIndex={0} type="button" onClick={() => setOn(false)}>
       hide
     </button>
   );

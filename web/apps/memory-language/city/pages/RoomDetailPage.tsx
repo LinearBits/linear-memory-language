@@ -1,15 +1,15 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import {
-  ArrowLeft,
-  Bookmark,
-  ChevronLeft,
-  ChevronRight,
-  Code2,
-  DoorOpen,
-  ExternalLink,
-  Images,
-  Lock,
+  ArrowLeftIcon,
+  BookmarkIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  Code2Icon,
+  DoorOpenIcon,
+  ExternalLinkIcon,
+  ImagesIcon,
+  LockIcon,
 } from 'lucide-react';
 import {
   Btn,
@@ -89,18 +89,18 @@ function RoomSpecDetails({ room, spec }: { readonly room: GalleryRoom; readonly 
         )}
       >
         <AppLink href={studioProblemHref} className={linkClass}>
-          <Code2 aria-hidden="true" className="size-3.5" />
+          <Code2Icon aria-hidden="true" className="size-3.5" />
           Practice in Coding Studio
         </AppLink>
         <AppLink
           href={`${pagePath('learn-memory')}/rooms/${encodeURIComponent(room.id)}`}
           className={linkClass}
         >
-          <DoorOpen aria-hidden="true" className="size-3.5" />
+          <DoorOpenIcon aria-hidden="true" className="size-3.5" />
           Open in Memory House
         </AppLink>
         <OutLink href={SOURCE_URL} className={linkClass}>
-          <ExternalLink aria-hidden="true" className="size-3.5" />
+          <ExternalLinkIcon aria-hidden="true" className="size-3.5" />
           Big O City source
         </OutLink>
       </p>
@@ -179,12 +179,12 @@ export default function RoomDetailPage() {
   if (load.status !== 'ready') {
     return (
       <Page
-        icon={DoorOpen}
+        icon={DoorOpenIcon}
         title="Memory room"
         actions={
           <ButtonLink
             to={LIBRARY_PATH}
-            icon={<ArrowLeft aria-hidden="true" className="rtl:-scale-x-100" />}
+            icon={<ArrowLeftIcon aria-hidden="true" className="rtl:-scale-x-100" />}
           >
             Room library
           </ButtonLink>
@@ -198,7 +198,7 @@ export default function RoomDetailPage() {
           </Stack>
         ) : load.status === 'locked' ? (
           <EmptyState
-            icon={<Lock />}
+            icon={<LockIcon />}
             title="This room opens with LinearBits Pro"
             hint="Memory room scenes beyond the free set are part of Pro. The library still lists every room."
             action={
@@ -214,7 +214,7 @@ export default function RoomDetailPage() {
           />
         ) : load.status === 'missing' ? (
           <EmptyState
-            icon={<DoorOpen />}
+            icon={<DoorOpenIcon />}
             title="This room is not in the library"
             hint="It may have been renamed. Search the library instead."
             action={<ButtonLink to={LIBRARY_PATH}>Open the room library</ButtonLink>}
@@ -237,7 +237,7 @@ export default function RoomDetailPage() {
   const paintingCount = room.imageKeys.length;
   return (
     <Page
-      icon={DoorOpen}
+      icon={DoorOpenIcon}
       title={titleCase(room.title)}
       description={`${room.pattern} · ${room.complexity} · ${humanize(room.courseId)}`}
       actions={
@@ -245,7 +245,7 @@ export default function RoomDetailPage() {
           <Btn
             aria-pressed={bookmarked}
             icon={
-              <Bookmark
+              <BookmarkIcon
                 aria-hidden="true"
                 className={cn('size-3.5', bookmarked && 'fill-current')}
               />
@@ -256,14 +256,14 @@ export default function RoomDetailPage() {
           </Btn>
           <ButtonLink
             to={LIBRARY_PATH}
-            icon={<ArrowLeft aria-hidden="true" className="rtl:-scale-x-100" />}
+            icon={<ArrowLeftIcon aria-hidden="true" className="rtl:-scale-x-100" />}
           >
             Room library
           </ButtonLink>
           {previous && (
             <ButtonLink
               to={roomPath(previous.id)}
-              icon={<ChevronLeft aria-hidden="true" className="rtl:-scale-x-100" />}
+              icon={<ChevronLeftIcon aria-hidden="true" className="rtl:-scale-x-100" />}
               title={`${titleCase(previous.title)} (←)`}
               aria-keyshortcuts="ArrowLeft"
             >
@@ -274,7 +274,7 @@ export default function RoomDetailPage() {
           {next && (
             <ButtonLink
               to={roomPath(next.id)}
-              icon={<ChevronRight aria-hidden="true" className="rtl:-scale-x-100" />}
+              icon={<ChevronRightIcon aria-hidden="true" className="rtl:-scale-x-100" />}
               title={`${titleCase(next.title)} (→)`}
               aria-keyshortcuts="ArrowRight"
             >
@@ -308,7 +308,7 @@ export default function RoomDetailPage() {
           {paintingCount > 0 && (
             <Section
               title={plural(paintingCount, 'Room painting')}
-              icon={Images}
+              icon={ImagesIcon}
               count={paintingCount > 1 ? paintingCount : undefined}
               landmark
               padded

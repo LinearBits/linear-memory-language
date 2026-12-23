@@ -49,6 +49,7 @@ export function MemoryRoomCharacterCard({
 
   return (
     <button
+      tabIndex={0}
       type="button"
       className={classes.root}
       id={targetId}

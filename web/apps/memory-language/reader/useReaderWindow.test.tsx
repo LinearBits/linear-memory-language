@@ -21,16 +21,24 @@ function Reader({ step }: { step: (delta: number) => void }) {
   return (
     <div ref={scrimRef}>
       <div role="dialog" aria-modal="true" ref={panelRef}>
-        <button type="button">Close</button>
+        <button tabIndex={0} type="button">
+          Close
+        </button>
         <input aria-label="Answer" />
         <div role="radiogroup">
-          <button type="button">Choice</button>
+          <button tabIndex={0} type="button">
+            Choice
+          </button>
         </div>
         <div role="region">
-          <button type="button">Code</button>
+          <button tabIndex={0} type="button">
+            Code
+          </button>
         </div>
         <div role="dialog" aria-modal="true">
-          <button type="button">Upgrade</button>
+          <button tabIndex={0} type="button">
+            Upgrade
+          </button>
         </div>
       </div>
     </div>

@@ -111,7 +111,7 @@ function PinnedProbe() {
   return (
     <>
       <output data-testid="pinned">{pinnedFocus?.factId ?? 'none'}</output>
-      <button type="button" onClick={() => setMode('recall')}>
+      <button tabIndex={0} type="button" onClick={() => setMode('recall')}>
         Cover
       </button>
     </>

@@ -1,6 +1,6 @@
 import { useEffect, useId, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronRight, type LucideIcon } from 'lucide-react';
+import { ChevronRightIcon, type LucideIcon } from 'lucide-react';
 import { chromeText, cn, focusRing, useModuleScreen } from '@linearbits/sdk/ui';
 import { pageTitle } from '@/lib/seo/site';
 
@@ -28,7 +28,10 @@ function Crumb({
   if (!parent && !eyebrow) return null;
   return (
     <span
-      className={cn(chromeText.xs, 'inline-flex min-w-0 items-center gap-1 text-foreground-lighter')}
+      className={cn(
+        chromeText.xs,
+        'inline-flex min-w-0 items-center gap-1 text-foreground-lighter',
+      )}
     >
       {parent ? (
         <Link
@@ -43,7 +46,7 @@ function Crumb({
       ) : (
         <span className="truncate">{eyebrow}</span>
       )}
-      <ChevronRight
+      <ChevronRightIcon
         aria-hidden="true"
         className="size-3 shrink-0 text-foreground-muted rtl:-scale-x-100"
       />
@@ -94,12 +97,20 @@ export function Page({
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-x-1.5">
               <Crumb eyebrow={eyebrow} title={title} />
-              <h1 id={titleId} className="text-sm leading-tight font-semibold tracking-tight text-text">
+              <h1
+                id={titleId}
+                className="text-sm leading-tight font-semibold tracking-tight text-text"
+              >
                 {title}
               </h1>
             </div>
             {description && (
-              <p className={cn(chromeText.xs, 'mt-0.5 line-clamp-2 max-w-[65ch] text-foreground-light')}>
+              <p
+                className={cn(
+                  chromeText.xs,
+                  'mt-0.5 line-clamp-2 max-w-[65ch] text-foreground-light',
+                )}
+              >
                 {description}
               </p>
             )}

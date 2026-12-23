@@ -121,10 +121,11 @@ function Controller({ onMountCommit }: Readonly<{ onMountCommit: (lines: number)
   const [show, setShow] = useState(true);
   return (
     <>
-      <button type="button" onClick={() => setShow(false)}>
+      <button tabIndex={0} type="button" onClick={() => setShow(false)}>
         hide
       </button>
       <button
+        tabIndex={0}
         type="button"
         onClick={() => {
           setShow(true);
@@ -133,10 +134,10 @@ function Controller({ onMountCommit }: Readonly<{ onMountCommit: (lines: number)
       >
         jump
       </button>
-      <button type="button" onClick={() => pinFocus({ factId: 'anchor' })}>
+      <button tabIndex={0} type="button" onClick={() => pinFocus({ factId: 'anchor' })}>
         pin
       </button>
-      <button type="button" onClick={() => setShow(true)}>
+      <button tabIndex={0} type="button" onClick={() => setShow(true)}>
         show
       </button>
       {show ? (

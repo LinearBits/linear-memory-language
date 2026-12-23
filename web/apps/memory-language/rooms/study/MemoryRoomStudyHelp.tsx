@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { Keyboard, X } from 'lucide-react';
+import { KeyboardIcon, XIcon } from 'lucide-react';
 import { useBodyScrollLock } from '@/lib/utils/useBodyScrollLock';
 import { useFocusTrap } from '@/lib/utils/useFocusTrap';
 import { useMemoryRoomScene } from '../decoder/MemoryRoomSceneProvider';
@@ -105,15 +105,16 @@ export function MemoryRoomStudyHelp({
       <div className="mroom-help__card">
         <header className="mroom-help__head">
           <p id={titleId}>
-            <Keyboard aria-hidden="true" /> Keyboard
+            <KeyboardIcon aria-hidden="true" /> Keyboard
           </p>
           <button
+            tabIndex={0}
             type="button"
             data-memory-room-help-close
             aria-label="Close the keyboard sheet"
             onClick={close}
           >
-            <X aria-hidden="true" />
+            <XIcon aria-hidden="true" />
           </button>
         </header>
         <dl className="mroom-help__keys">

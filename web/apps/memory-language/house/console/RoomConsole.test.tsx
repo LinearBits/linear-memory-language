@@ -50,7 +50,9 @@ vi.mock('@/surfaces/learning/learn/orbit/OrbitReactionBar', () => ({
 }));
 
 vi.mock('../MemoryRoomProblemLaunches', () => ({
-  MemoryRoomProblemLaunches: () => <button type="button" aria-label="Show animation" />,
+  MemoryRoomProblemLaunches: () => (
+    <button tabIndex={0} type="button" aria-label="Show animation" />
+  ),
 }));
 
 import { setLiveCatalog } from '@/content/catalogStore';

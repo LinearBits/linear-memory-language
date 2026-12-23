@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef } from 'react';
 import { TypeAlongSurfaceSlot } from '@/components/shared/surfaceSlots';
-import { BrainCircuit, ChevronUp, Code2, Loader2 } from 'lucide-react';
+import { BrainCircuitIcon, ChevronUpIcon, Code2Icon, Loader2Icon } from 'lucide-react';
 import { readReducedMotion } from '@/lib/utils/useReducedMotion';
 // The leaf, not the `@/components/code` barrel: the barrel re-exports the
 // CodeMirror editors, and this pane is mounted from every problem masthead.
@@ -372,7 +372,7 @@ export function MemoryRoomStudyCode({
     >
       <header className="mroom-code-pane__head">
         <p className="mroom-code-pane__title">
-          <Code2 aria-hidden="true" />
+          <Code2Icon aria-hidden="true" />
           <span>{solutionLabel}</span>
           {insight.hotspot && insight.match.lines.length ? (
             <em className="mroom-code-pane__pointing">
@@ -384,13 +384,14 @@ export function MemoryRoomStudyCode({
         </p>
         {collapsible ? (
           <button
+            tabIndex={0}
             type="button"
             className="mroom-code-pane__fold"
             aria-label="Hide the solution"
             title="Hide the solution (C)"
             onClick={() => setCodeOpen(false)}
           >
-            <ChevronUp aria-hidden="true" />
+            <ChevronUpIcon aria-hidden="true" />
           </button>
         ) : null}
       </header>
@@ -404,7 +405,7 @@ export function MemoryRoomStudyCode({
             open
           >
             <summary>
-              <ChevronUp aria-hidden="true" />
+              <ChevronUpIcon aria-hidden="true" />
               <span>Room implementation steps</span>
               <em>{localImplementationSteps.length}</em>
             </summary>
@@ -426,7 +427,7 @@ export function MemoryRoomStudyCode({
         ) : null}
         {covered ? (
           <div className="mroom-code-pane__cover" role="status">
-            <BrainCircuit aria-hidden="true" />
+            <BrainCircuitIcon aria-hidden="true" />
             <strong>Code covered for recall</strong>
             <span>Say what the room means first. The solution comes back with the scene key.</span>
           </div>
@@ -466,13 +467,18 @@ export function MemoryRoomStudyCode({
           </div>
         ) : localImplementationSteps.length ? null : !solution ? (
           <p className="mroom-code-pane__status" role="status">
-            <Loader2 aria-hidden="true" /> Loading the solution…
+            <Loader2Icon aria-hidden="true" /> Loading the solution…
           </p>
         ) : solution.unreachable ? (
           // An outage is not an absent solution — say which one it is.
           <p className="mroom-code-pane__status" role="status">
             The solution couldn’t load — the content service is unreachable.{' '}
-            <button type="button" className="mroom-code-pane__retry" onClick={retrySolution}>
+            <button
+              tabIndex={0}
+              type="button"
+              className="mroom-code-pane__retry"
+              onClick={retrySolution}
+            >
               Try again
             </button>
           </p>

@@ -76,6 +76,7 @@ export function MemoryRoomAnnotationHint() {
         ))}
       </div>
       <button
+        tabIndex={0}
         type="button"
         className="mroom-hint__chip"
         aria-label={`Show the ${count} ${noun} in this painting`}

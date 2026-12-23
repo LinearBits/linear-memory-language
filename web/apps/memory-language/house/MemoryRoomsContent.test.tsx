@@ -167,7 +167,9 @@ vi.mock('@/platform/api/contentApi', () => ({
 }));
 
 vi.mock('./MemoryRoomProblemLaunches', () => ({
-  MemoryRoomProblemLaunches: () => <button type="button" aria-label="Show animation" />,
+  MemoryRoomProblemLaunches: () => (
+    <button tabIndex={0} type="button" aria-label="Show animation" />
+  ),
 }));
 
 /**

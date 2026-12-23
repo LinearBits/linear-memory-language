@@ -8,7 +8,14 @@ import {
   type FocusEvent,
   type ReactNode,
 } from 'react';
-import { Code2, Layers, Layers3, NotebookText, Sparkles, type LucideIcon } from 'lucide-react';
+import {
+  Code2Icon,
+  LayersIcon,
+  Layers3Icon,
+  NotebookTextIcon,
+  SparklesIcon,
+  type LucideIcon,
+} from 'lucide-react';
 import type { MemoryRoomsHashTarget } from '@/lib/navigation/memoryRoomsRoute';
 import { rovingKeyDown } from '@/lib/utils/rovingFocus';
 import {
@@ -62,11 +69,11 @@ const ProblemScratchButton = lazy(() =>
 );
 
 const FACE_ICON: Readonly<Record<ConsoleFace, LucideIcon>> = {
-  code: Code2,
-  depth: Layers3,
-  spatial: Sparkles,
-  similar: Layers,
-  dossier: NotebookText,
+  code: Code2Icon,
+  depth: Layers3Icon,
+  spatial: SparklesIcon,
+  similar: LayersIcon,
+  dossier: NotebookTextIcon,
 };
 
 /** An attribute-selector value, quoted: item ids are slugs, but a quote must not end it. */

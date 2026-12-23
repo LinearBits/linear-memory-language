@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { Bookmark } from 'lucide-react';
+import { BookmarkIcon } from 'lucide-react';
 import { chromeText, cn, DataTable, focusRing, type DataTableColumn } from '@linearbits/sdk/ui';
 import { formatCount } from '@memory/chrome/format';
 import { Grid } from '@memory/chrome/layout';
@@ -18,7 +18,7 @@ type RoomListProps = {
 function BookmarkMark({ className }: { readonly className?: string }) {
   return (
     <>
-      <Bookmark
+      <BookmarkIcon
         aria-hidden="true"
         className={cn('size-3 shrink-0 fill-current text-[var(--eh-ink)]', className)}
       />
@@ -54,7 +54,10 @@ function RoomCard({
             {bookmarked && <BookmarkMark className="ms-auto" />}
           </span>
           <span
-            className={cn(chromeText.sm, 'font-semibold text-text capitalize group-hover:underline')}
+            className={cn(
+              chromeText.sm,
+              'font-semibold text-text capitalize group-hover:underline',
+            )}
           >
             {room.title}
           </span>

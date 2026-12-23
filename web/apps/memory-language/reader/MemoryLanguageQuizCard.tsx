@@ -82,6 +82,7 @@ export function MemoryLanguageQuizCard({
             const state = selected ? answer.state : 'idle';
             return (
               <button
+                tabIndex={0}
                 key={choice.id}
                 type="button"
                 className={`mlbible-choice is-${state}`}
@@ -98,6 +99,7 @@ export function MemoryLanguageQuizCard({
         </div>
 
         <button
+          tabIndex={0}
           type="button"
           className="mlbible-hint-button"
           aria-expanded={answer.hintOpen}

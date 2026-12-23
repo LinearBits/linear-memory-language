@@ -6,45 +6,42 @@
  * comparing, and a comparison is only honest if both sides were assembled the
  * same way.
  */
-import { useMemo } from "react";
-import { useMemoryRoomOverlayVersion } from "@/lib/memory/memoryRoomOverlayStore";
-import { hasPublishedSceneBookMemoryRooms } from "@/content/memoryRooms/sceneBookMemoryRoomVariants";
-import { roomHookLine } from "@/lib/memory/roomHookCopy";
-import { useMemoryRoomChoice } from "@/store/persistence/memoryRoomChoices";
-import { usePersonalizationAccess } from "@/hooks/usePersonalizationAccess";
-import { useAuthOptional } from "@/platform/session/authContext";
-import type { ProblemMemoryRoom } from "@/surfaces/learning/learn/memory-room/problemMemoryRooms";
+import { useMemo } from 'react';
+import { useMemoryRoomOverlayVersion } from '@/lib/memory/memoryRoomOverlayStore';
+import { hasPublishedSceneBookMemoryRooms } from '@/content/memoryRooms/sceneBookMemoryRoomVariants';
+import { roomHookLine } from '@/lib/memory/roomHookCopy';
+import { useMemoryRoomChoice } from '@/store/persistence/memoryRoomChoices';
+import { usePersonalizationAccess } from '@/hooks/usePersonalizationAccess';
+import { useAuthOptional } from '@/platform/session/authContext';
+import type { ProblemMemoryRoom } from '@/surfaces/learning/learn/memory-room/problemMemoryRooms';
 import {
   problemMemoryRoomsForPayload,
   problemMemoryRoomsFromPublicArt,
   resolveEntitledProblemMemoryRoom,
-} from "@/surfaces/learning/learn/memory-room/entitledProblemMemoryRooms";
-import { useMemoryRoomSceneSpec } from "../rooms/useMemoryRoomSceneSpec";
-import { withSceneBookMemoryRoom } from "@/surfaces/learning/learn/memory-room/localSceneBookMemoryRooms";
+} from '@/surfaces/learning/learn/memory-room/entitledProblemMemoryRooms';
+import { useMemoryRoomSceneSpec } from '../rooms/useMemoryRoomSceneSpec';
+import { withSceneBookMemoryRoom } from '@/surfaces/learning/learn/memory-room/localSceneBookMemoryRooms';
 import {
   localLegacySortingLineupRoom,
   resolveLocalSortingLineupRooms,
   withLegacySortingLineupScene,
-} from "../rooms/localLegacySortingLineupRooms";
-import type { MemoryRoomSceneBase, MemoryRoomSceneSpec } from "../rooms";
-import { useMemoryRoomPayload } from "../rooms/house";
-import { useCatalogItemVerdict } from "@/surfaces/learning/learn/premium/CatalogItemGate";
+} from '../rooms/localLegacySortingLineupRooms';
+import type { MemoryRoomSceneBase, MemoryRoomSceneSpec } from '../rooms';
+import { useMemoryRoomPayload } from '../rooms/house';
+import { useCatalogItemVerdict } from '@/surfaces/learning/learn/premium/CatalogItemGate';
 import {
   DEPTH_ROOMS,
   PREMIUM_CONTENT,
   PROBLEM_SCENES,
   usePremiumFeature,
-} from "@/surfaces/learning/learn/premium/premiumFeatures";
-import type { MemoryRoomPayload } from "@/lib/memory/roomSpec";
+} from '@/surfaces/learning/learn/premium/premiumFeatures';
+import type { MemoryRoomPayload } from '@/lib/memory/roomSpec';
 import {
   loadsLocalDepthPreviews,
   type MemoryRoomDoor,
-} from "@/surfaces/learning/learn/memory-rooms/useMemoryRoomWalk";
-import {
-  depthSceneOf,
-  withDepthScene,
-} from "@/surfaces/learning/learn/memory-room/depthRoomScene";
-import { useDepthRooms } from "@/surfaces/learning/learn/memory-room/useDepthRooms";
+} from '@/surfaces/learning/learn/memory-rooms/useMemoryRoomWalk';
+import { depthSceneOf, withDepthScene } from '@/surfaces/learning/learn/memory-room/depthRoomScene';
+import { useDepthRooms } from '@/surfaces/learning/learn/memory-room/useDepthRooms';
 
 export type MemoryRoomView = Readonly<{
   door: MemoryRoomDoor;
@@ -58,10 +55,10 @@ export type MemoryRoomView = Readonly<{
 }>;
 
 function kindLabel(room: ProblemMemoryRoom | null): string {
-  if (!room) return "Problem room";
-  if (room.kind === "problem") return "Problem room";
-  if (room.kind === "structure") return "Structure room";
-  return "Technique room";
+  if (!room) return 'Problem room';
+  if (room.kind === 'problem') return 'Problem room';
+  if (room.kind === 'structure') return 'Structure room';
+  return 'Technique room';
 }
 
 /**
@@ -84,10 +81,7 @@ export function useMemoryRoomView(
   const { allowed: depthAllowed } = usePremiumFeature(DEPTH_ROOMS);
   const auth = useAuthOptional();
   const everyRoom = scenesAllowed && libraryAllowed && auth?.isAnonymous !== true;
-  const hasPublishedReplacement = hasPublishedSceneBookMemoryRooms([
-    door.itemId,
-    door.pluginId,
-  ]);
+  const hasPublishedReplacement = hasPublishedSceneBookMemoryRooms([door.itemId, door.pluginId]);
   const verdictFor = useCatalogItemVerdict();
   const depth = useDepthRooms(
     door.itemId,
@@ -101,12 +95,10 @@ export function useMemoryRoomView(
     () => (depth.loaded ? localLegacySortingLineupRoom(door.itemId) : null),
     [depth.loaded, door.itemId],
   );
-  const devBypass = import.meta.env.DEV && import.meta.env.MODE !== "test";
+  const devBypass = import.meta.env.DEV && import.meta.env.MODE !== 'test';
   const verdict = verdictFor(door.itemId);
   const serverEntitled =
-    !devBypass ||
-    everyRoom ||
-    (!verdict.locked && verdict.reason === undefined);
+    !devBypass || everyRoom || (!verdict.locked && verdict.reason === undefined);
   const previewsReady = !devBypass || depth.loaded;
   const hasLocalPreview =
     Boolean(door.previewImageUrl) ||
@@ -135,11 +127,7 @@ export function useMemoryRoomView(
     const published = payloadState.payload
       ? problemMemoryRoomsForPayload(payloadState.payload, identity)
       : problemMemoryRoomsFromPublicArt(identity);
-    const resolved = resolveLocalSortingLineupRooms(
-      localPreview,
-      legacyLineupPreview,
-      published,
-    );
+    const resolved = resolveLocalSortingLineupRooms(localPreview, legacyLineupPreview, published);
     return localSecondPreview ? [...resolved, localSecondPreview] : resolved;
   }, [
     door.courseId,
@@ -160,10 +148,8 @@ export function useMemoryRoomView(
     const selected = resolveEntitledProblemMemoryRoom(rooms, chosen);
     const selectedLocalPreview =
       selected &&
-      (selected.id.startsWith("scene-book-memory-") ||
-        [localPreview, localSecondPreview].some(
-          (option) => option?.id === selected.id,
-        ));
+      (selected.id.startsWith('scene-book-memory-') ||
+        [localPreview, localSecondPreview].some((option) => option?.id === selected.id));
     return (
       pinned ??
       (payloadState.payload || payloadState.loading
@@ -184,19 +170,18 @@ export function useMemoryRoomView(
   ]);
 
   const roomIndex = useMemo(
-    () =>
-      room ? rooms.findIndex((candidate) => candidate.id === room.id) : -1,
+    () => (room ? rooms.findIndex((candidate) => candidate.id === room.id) : -1),
     [room, rooms],
   );
-  const sceneBookRoom = Boolean(room?.id.startsWith("scene-book-memory-"));
+  const sceneBookRoom = Boolean(room?.id.startsWith('scene-book-memory-'));
   const base = useMemo<MemoryRoomSceneBase>(
     () => ({
       // Keyed on the plate as well as the problem: the decoder resets its whole
       // study/recall state when this changes, which is right when you step to
       // another painting and wrong if it churned on every render.
-      key: `${door.itemId}:${room?.imageAssetKey ?? "no-plate"}`,
-      assetPath: room?.imageLogicalPath ?? "",
-      assetKey: room?.imageAssetKey ?? "",
+      key: `${door.itemId}:${room?.imageAssetKey ?? 'no-plate'}`,
+      assetPath: room?.imageLogicalPath ?? '',
+      assetKey: room?.imageAssetKey ?? '',
       title: door.title,
       roomName: room?.name ?? door.title,
       kindLabel: kindLabel(room),
@@ -205,9 +190,8 @@ export function useMemoryRoomView(
         (localPreview && room?.id === localPreview.id) ||
         (localSecondPreview && room?.id === localSecondPreview.id) ||
         (legacyLineupPreview && room?.id === legacyLineupPreview.id)
-          ? (room?.blurb ?? "")
-          : (payloadState.payload?.summary.turn ??
-            "Authored room cues are loading."),
+          ? (room?.blurb ?? '')
+          : (payloadState.payload?.summary.turn ?? 'Authored room cues are loading.'),
       route: `${door.courseTitle} / ${door.previewDomain ?? door.topicTitle} / door ${door.ordinal}`,
       // Real arity, not a floor of 1: a room with no published plate reported
       // "1/1 plates", claiming a painting that does not exist.
@@ -235,7 +219,7 @@ export function useMemoryRoomView(
   const baseScene = useMemoryRoomSceneSpec({
     base,
     itemId: door.itemId,
-    roomId: room?.id ?? "problem",
+    roomId: room?.id ?? 'problem',
     payload:
       sceneBookRoom ||
       (localPreview && room?.id === localPreview.id) ||
@@ -260,9 +244,7 @@ export function useMemoryRoomView(
       (localPreview && room.id === localPreview.id) ||
       (localSecondPreview && room.id === localSecondPreview.id);
     const depthScene = showingDepth ? depthSceneOf(room) : null;
-    return depthScene
-      ? withDepthScene(baseScene, depthScene, room.name)
-      : baseScene;
+    return depthScene ? withDepthScene(baseScene, depthScene, room.name) : baseScene;
   }, [
     baseScene,
     door.itemId,
@@ -277,8 +259,7 @@ export function useMemoryRoomView(
   // reaches the page through here, so the hook line is put in house style once.
   const scene = useMemo(() => {
     const turn = roomHookLine(decoratedScene.turn);
-    if (turn === undefined || turn === decoratedScene.turn)
-      return decoratedScene;
+    if (turn === undefined || turn === decoratedScene.turn) return decoratedScene;
     return { ...decoratedScene, turn };
   }, [decoratedScene]);
 

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { X } from 'lucide-react';
+import { XIcon } from 'lucide-react';
 import { usePref } from '@memory/chrome/usePref';
 import { GrammarDocumentView } from './GrammarDocumentView';
 import '@memory/chrome/drawer.css';
@@ -46,12 +46,13 @@ export function GrammarSpecDrawer({ open, onClose }: GrammarSpecDrawerProps) {
           </div>
           <div className="mlbible-drawer__actions">
             <button
+              tabIndex={0}
               type="button"
               className="mlbible-drawer__close"
               aria-label="Close grammar spec drawer"
               onClick={onClose}
             >
-              <X aria-hidden="true" className="size-4" />
+              <XIcon aria-hidden="true" className="size-4" />
             </button>
           </div>
         </header>

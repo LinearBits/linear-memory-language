@@ -350,6 +350,7 @@ function MemoryLanguageQuizSession({
           }}
         >
           <button
+            tabIndex={0}
             ref={dockOpenRef}
             type="button"
             className="mlqd-dock-open"
@@ -369,6 +370,7 @@ function MemoryLanguageQuizSession({
             <span style={{ width: `${completion}%` }} />
           </span>
           <button
+            tabIndex={0}
             type="button"
             className="mlqd-close"
             aria-label="Close the quiz"
@@ -435,6 +437,7 @@ function MemoryLanguageQuizSession({
               const active = spread?.chapter.id === chapter.id;
               return (
                 <button
+                  tabIndex={0}
                   key={chapter.id}
                   type="button"
                   className={`mlqd-chapter${done === chapter.questions.length ? ' is-mastered' : ''}`}
@@ -492,6 +495,7 @@ function MemoryLanguageQuizSession({
               <div className="mlqd-finale-actions">
                 {!allComplete ? (
                   <button
+                    tabIndex={0}
                     type="button"
                     className="mlbible-primary"
                     onClick={() => changeSpread(firstUnmasteredSpread(completeSet))}
@@ -500,11 +504,16 @@ function MemoryLanguageQuizSession({
                   </button>
                 ) : null}
                 {finale ? (
-                  <button type="button" className="mlbible-secondary" onClick={finale.onAction}>
+                  <button
+                    tabIndex={0}
+                    type="button"
+                    className="mlbible-secondary"
+                    onClick={finale.onAction}
+                  >
                     {finale.label}
                   </button>
                 ) : null}
-                <button type="button" className="mlbible-secondary" onClick={onClose}>
+                <button tabIndex={0} type="button" className="mlbible-secondary" onClick={onClose}>
                   Close
                 </button>
               </div>
@@ -513,12 +522,13 @@ function MemoryLanguageQuizSession({
 
           <footer className="mlqd-foot">
             {onHideToday ? (
-              <button type="button" className="mlqd-hide-today" onClick={onHideToday}>
+              <button tabIndex={0} type="button" className="mlqd-hide-today" onClick={onHideToday}>
                 Don't show the dialog today
               </button>
             ) : null}
             {showSaveProgress ? (
               <button
+                tabIndex={0}
                 type="button"
                 className="mlqd-hide-today mlqd-save-progress"
                 onClick={() => access.requireAccount()}
@@ -527,6 +537,7 @@ function MemoryLanguageQuizSession({
               </button>
             ) : null}
             <button
+              tabIndex={0}
               type="button"
               className="mlqd-page-button"
               disabled={index === 0}
@@ -548,6 +559,7 @@ function MemoryLanguageQuizSession({
               )}
             </div>
             <button
+              tabIndex={atFinale ? -1 : 0}
               type="button"
               className={`mlqd-page-button mlqd-page-next${spreadSolved ? ' is-ready' : ''}`}
               disabled={atFinale}

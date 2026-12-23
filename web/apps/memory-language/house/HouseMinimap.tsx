@@ -114,6 +114,7 @@ export const HouseMinimap = memo(function HouseMinimap({
             aria-label={`${wing.courseTitle} wing, ${doorCountLabel(wing.open, wing.doors)}`}
           >
             <button
+              tabIndex={0}
               type="button"
               className="mroom-map__wing-head"
               aria-pressed={wingActive}
@@ -140,6 +141,7 @@ export const HouseMinimap = memo(function HouseMinimap({
                   aria-label={`${floor.topicTitle} floor, ${doorCountLabel(floor.open, floor.doors.length)}`}
                 >
                   <button
+                    tabIndex={0}
                     type="button"
                     className="mroom-map__floor-head"
                     title={floor.topicTitle}

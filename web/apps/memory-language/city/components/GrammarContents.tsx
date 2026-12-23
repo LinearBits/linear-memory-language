@@ -1,4 +1,4 @@
-import { ListTree } from 'lucide-react';
+import { ListTreeIcon } from 'lucide-react';
 import { cn, EmptyState, focusRing } from '@linearbits/sdk/ui';
 import { Switch } from '@memory/chrome/controls';
 import { noMatchesEmpty, SearchField } from '@memory/chrome/feedback';
@@ -101,7 +101,7 @@ export function GrammarContents({
       ) : (
         <EmptyState
           className="min-h-0 overflow-y-auto"
-          icon={<ListTree />}
+          icon={<ListTreeIcon />}
           title="This document has no sections"
         />
       )}

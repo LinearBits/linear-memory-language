@@ -1,4 +1,4 @@
-import { Castle, Footprints } from 'lucide-react';
+import { CastleIcon, FootprintsIcon } from 'lucide-react';
 import { defineModule } from '@linearbits/sdk';
 
 /**
@@ -15,7 +15,7 @@ export default defineModule({
   title: 'Memory Palaces',
   description:
     'Walk hand-built memory worlds room by room and recall every idea where you left it.',
-  icon: Castle,
+  icon: CastleIcon,
   category: 'Learning',
   order: 70,
   scope: 'both',
@@ -26,13 +26,13 @@ export default defineModule({
     {
       path: '',
       title: 'Memory Palaces',
-      icon: Castle,
+      icon: CastleIcon,
       load: () => import('@memory/palaces/pages/PalacesPage'),
     },
     {
       path: 'play/:worldId',
       title: 'Walk a palace',
-      icon: Footprints,
+      icon: FootprintsIcon,
       nav: false,
       load: () => import('@memory/palaces/pages/PlayPalacePage'),
     },

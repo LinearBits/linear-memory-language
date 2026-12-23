@@ -10,7 +10,10 @@ afterEach(() => {
 
 describe('FoyerSplitCatalog', () => {
   it('precomputes normalized door haystacks once and filters synchronously per keystroke', () => {
-    vi.stubGlobal('fetch', vi.fn(async () => new Response('', { status: 404 })));
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => new Response('', { status: 404 })),
+    );
 
     let cueReads = 0;
     const doors: FoyerCatalogDoor[] = [

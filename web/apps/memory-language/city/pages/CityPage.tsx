@@ -1,5 +1,11 @@
 import { useCallback, useEffect, useState, useSyncExternalStore, type ReactNode } from 'react';
-import { Building2, ChevronLeft, ChevronRight, PanelRightClose, PanelRightOpen } from 'lucide-react';
+import {
+  Building2Icon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  PanelRightCloseIcon,
+  PanelRightOpenIcon,
+} from 'lucide-react';
 import { Btn, chromeText, cn, INPUT_CLS } from '@linearbits/sdk/ui';
 import { BIG_O_CITY_KIT_ROOMS } from '@linearbits/rooms-3d/kitRooms';
 import {
@@ -128,7 +134,7 @@ export default function CityPage() {
 
   return (
     <Page
-      icon={Building2}
+      icon={Building2Icon}
       title="Big O City"
       description={`Learn the city. Remember the code. ${countOf(count, 'district')} · one route.`}
       fill
@@ -150,14 +156,14 @@ export default function CityPage() {
             ))}
           </select>
           <Btn
-            icon={<ChevronLeft aria-hidden="true" className="rtl:-scale-x-100" />}
+            icon={<ChevronLeftIcon aria-hidden="true" className="rtl:-scale-x-100" />}
             onClick={() => selectChamber(previous.id)}
             title="Previous district (←)"
             aria-label="Previous district"
             aria-keyshortcuts="ArrowLeft"
           />
           <Btn
-            icon={<ChevronRight aria-hidden="true" className="rtl:-scale-x-100" />}
+            icon={<ChevronRightIcon aria-hidden="true" className="rtl:-scale-x-100" />}
             onClick={() => selectChamber(next.id)}
             title="Next district (→)"
             aria-label="Next district"
@@ -166,9 +172,9 @@ export default function CityPage() {
           <Btn
             icon={
               guideOpen ? (
-                <PanelRightClose aria-hidden="true" className="rtl:-scale-x-100" />
+                <PanelRightCloseIcon aria-hidden="true" className="rtl:-scale-x-100" />
               ) : (
-                <PanelRightOpen aria-hidden="true" className="rtl:-scale-x-100" />
+                <PanelRightOpenIcon aria-hidden="true" className="rtl:-scale-x-100" />
               )
             }
             onClick={toggleGuide}

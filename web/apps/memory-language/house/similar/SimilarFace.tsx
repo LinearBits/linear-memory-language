@@ -1,6 +1,6 @@
 import './kin.css';
 import { lazy, Suspense, useCallback, useState, type ReactNode } from 'react';
-import { Blend, Columns2 } from 'lucide-react';
+import { BlendIcon, Columns2Icon } from 'lucide-react';
 import type { MemoryRoomPayload } from '@/lib/memory/roomSpec';
 import { MemoryRoomStudyRailSheet } from '../../rooms/house';
 import { useMemoryRoomScene } from '../../rooms/houseConsole';
@@ -123,13 +123,17 @@ function RememberedAlike({
                 <span className="mroom-kin__collision-title">{entry.door.title}</span>
                 <CollisionWhy verdict={verdict} />
                 <span className="mroom-kin__collision-actions">
-                  <button type="button" onClick={() => onCompareRoom(entry.door.itemId)}>
-                    <Columns2 aria-hidden="true" />
+                  <button
+                    tabIndex={0}
+                    type="button"
+                    onClick={() => onCompareRoom(entry.door.itemId)}
+                  >
+                    <Columns2Icon aria-hidden="true" />
                     Compare rooms
                     <span className="sr-only"> with {entry.door.title}</span>
                   </button>
-                  <button type="button" onClick={() => onDrill(entry.door.itemId)}>
-                    <Blend aria-hidden="true" />
+                  <button tabIndex={0} type="button" onClick={() => onDrill(entry.door.itemId)}>
+                    <BlendIcon aria-hidden="true" />
                     Drill as a pair
                     <span className="sr-only"> with {entry.door.title}</span>
                   </button>
@@ -233,6 +237,7 @@ function SimilarFaceBody({
           data-kicker="Similar · Solved alike · Remembered alike"
         />
         <button
+          tabIndex={0}
           type="button"
           className="mroom-kin__drill"
           // Both panes show their paintings, one of them this room's — the
@@ -243,7 +248,7 @@ function SimilarFaceBody({
           }
           onClick={() => openPairs()}
         >
-          <Blend aria-hidden="true" />
+          <BlendIcon aria-hidden="true" />
           Drill pairs
         </button>
       </header>

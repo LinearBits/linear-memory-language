@@ -1,5 +1,12 @@
 import { useEffect, useMemo, useRef } from 'react';
-import { BrainCircuit, Check, ChevronLeft, ChevronRight, Footprints, X } from 'lucide-react';
+import {
+  BrainCircuitIcon,
+  CheckIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  FootprintsIcon,
+  XIcon,
+} from 'lucide-react';
 import { useMemoryRoomScene } from '../decoder/MemoryRoomSceneProvider';
 import { useMemoryRoomStudy, useMemoryRoomStudyActivity } from './MemoryRoomStudyContext';
 import { useMemoryRoomStudySlots } from './MemoryRoomStudySlots';
@@ -64,29 +71,32 @@ export function MemoryRoomSentenceStrip({
               {walk.index + 1} / {walk.length}
             </span>
             <button
+              tabIndex={0}
               type="button"
               className="mroom-strip__step"
               aria-label="Previous cue"
               disabled={walk.index === 0}
               onClick={() => stepWalk(-1)}
             >
-              <ChevronLeft aria-hidden="true" />
+              <ChevronLeftIcon aria-hidden="true" />
             </button>
             <button
+              tabIndex={0}
               type="button"
               className="mroom-strip__step"
               aria-label={walk.index + 1 === walk.length ? 'Finish the walk' : 'Next cue'}
               onClick={() => stepWalk(1)}
             >
-              <ChevronRight aria-hidden="true" />
+              <ChevronRightIcon aria-hidden="true" />
             </button>
             <button
+              tabIndex={0}
               type="button"
               className="mroom-strip__step"
               aria-label="Stop the walk"
               onClick={stopWalk}
             >
-              <X aria-hidden="true" />
+              <XIcon aria-hidden="true" />
             </button>
           </span>
         ) : walkDone ? (
@@ -94,31 +104,33 @@ export function MemoryRoomSentenceStrip({
           // point of reading it is to try to give it back. Announced politely
           // — completion and abort must not be indistinguishable.
           <span className="mroom-strip__done" role="status">
-            <Check aria-hidden="true" />
+            <CheckIcon aria-hidden="true" />
             <span>Sentence walked</span>
             {recallOffered ? (
-              <button type="button" onClick={() => setMode('recall')}>
-                <BrainCircuit aria-hidden="true" /> Recall it
+              <button tabIndex={0} type="button" onClick={() => setMode('recall')}>
+                <BrainCircuitIcon aria-hidden="true" /> Recall it
                 <kbd aria-hidden="true">R</kbd>
               </button>
             ) : null}
             <button
+              tabIndex={0}
               type="button"
               className="mroom-strip__step"
               aria-label="Dismiss"
               onClick={stopWalk}
             >
-              <X aria-hidden="true" />
+              <XIcon aria-hidden="true" />
             </button>
           </span>
         ) : offerWalk ? (
           <button
+            tabIndex={0}
             type="button"
             className="mroom-strip__walk"
             title="Read the room one cue at a time (W)"
             onClick={() => startWalk()}
           >
-            <Footprints aria-hidden="true" />
+            <FootprintsIcon aria-hidden="true" />
             <span>Walk</span>
             <kbd aria-hidden="true">W</kbd>
           </button>
@@ -136,6 +148,7 @@ export function MemoryRoomSentenceStrip({
           return (
             <li key={fact.id}>
               <button
+                tabIndex={0}
                 type="button"
                 data-mroom-slot={fact.slot}
                 data-active={active ? 'true' : 'false'}

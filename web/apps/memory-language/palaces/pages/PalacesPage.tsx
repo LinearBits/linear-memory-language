@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { Castle, Footprints, LayoutGrid, List, Settings2 } from 'lucide-react';
+import { CastleIcon, FootprintsIcon, LayoutGridIcon, ListIcon, Settings2Icon } from 'lucide-react';
 import {
   ButtonLink,
   Menu,
@@ -29,8 +29,8 @@ type LibraryView = 'gallery' | 'list';
 const LIBRARY_VIEWS = ['gallery', 'list'] as const satisfies readonly LibraryView[];
 
 const VIEW_OPTIONS: readonly ViewToggleOption<LibraryView>[] = [
-  { value: 'gallery', label: 'Gallery', icon: LayoutGrid },
-  { value: 'list', label: 'List', icon: List },
+  { value: 'gallery', label: 'Gallery', icon: LayoutGridIcon },
+  { value: 'list', label: 'List', icon: ListIcon },
 ];
 
 /** World picker: every palace, what this device remembers of it, and how to play. */
@@ -46,14 +46,14 @@ export default function PalacesPage() {
 
   return (
     <Page
-      icon={Castle}
+      icon={CastleIcon}
       title="Memory Palaces"
       description="Walk hand-built memory worlds room by room, and turn every difficult idea into a place your mind can find again."
       actions={
         <ButtonLink
           to={palacePlayPath(featured.id)}
           variant="primary"
-          icon={<Footprints aria-hidden="true" className="size-3.5" />}
+          icon={<FootprintsIcon aria-hidden="true" className="size-3.5" />}
         >
           {resuming ? 'Continue journey' : 'Enter a palace'}
         </ButtonLink>
@@ -91,7 +91,7 @@ export default function PalacesPage() {
               />
               <Menu
                 label="Palace library preferences"
-                icon={<Settings2 aria-hidden="true" className="size-3.5" />}
+                icon={<Settings2Icon aria-hidden="true" className="size-3.5" />}
                 text="Preferences"
               >
                 <div className="w-72 max-w-[calc(100vw-2rem)] p-1.5">

@@ -33,11 +33,7 @@ export class MemoryRouteBoundary extends Component<Props, State> {
           A network error or recent update interrupted loading this page. Try again or reload.
         </p>
         <div className="flex flex-wrap gap-2">
-          <Button
-            variant="primary"
-            size="sm"
-            onClick={() => this.setState({ failed: false })}
-          >
+          <Button variant="primary" size="sm" onClick={() => this.setState({ failed: false })}>
             Try again
           </Button>
           <Button variant="quiet" size="sm" onClick={() => window.location.reload()}>

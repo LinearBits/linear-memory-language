@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Eye, EyeOff } from 'lucide-react';
+import { EyeIcon, EyeOffIcon } from 'lucide-react';
 import { APPLIANCES, type ApplianceSpec } from '@/lib/memory/memoryDioramaCatalog';
 import './memoryDiorama.css';
 
@@ -31,6 +31,7 @@ function ApplianceCard({ appliance }: { readonly appliance: ApplianceSpec }) {
           </pre>
         ) : null}
         <button
+          tabIndex={0}
           type="button"
           className="mldio-reveal-btn is-ghost"
           style={{ marginTop: 'auto' }}
@@ -39,12 +40,12 @@ function ApplianceCard({ appliance }: { readonly appliance: ApplianceSpec }) {
         >
           {open ? (
             <>
-              <EyeOff size={13} aria-hidden="true" />
+              <EyeOffIcon size={13} aria-hidden="true" />
               <span>Hide whiteboard code</span>
             </>
           ) : (
             <>
-              <Eye size={13} aria-hidden="true" />
+              <EyeIcon size={13} aria-hidden="true" />
               <span>Test &amp; reveal code</span>
             </>
           )}

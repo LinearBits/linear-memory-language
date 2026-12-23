@@ -70,9 +70,7 @@ function levelLabel(level: number): string {
   return `Level ${level} · transfer`;
 }
 
-export function filterAndGroupRail<
-  Row extends Readonly<{ neighbour: SimilarProblem }>,
->(
+export function filterAndGroupRail<Row extends Readonly<{ neighbour: SimilarProblem }>>(
   rows: readonly Row[],
   activeFilter: string | null,
   searchQuery: string,

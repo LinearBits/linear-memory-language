@@ -81,6 +81,7 @@ function VersionGallery({ entry, onSpec }: { entry: Entry; onSpec: (name: string
       <div className="mlreview-choices" aria-label={`${entry.title} versions`}>
         {entry.versions.map((version, index) => (
           <button
+            tabIndex={0}
             key={version.file}
             type="button"
             aria-pressed={index === selected}
@@ -92,7 +93,12 @@ function VersionGallery({ entry, onSpec }: { entry: Entry; onSpec: (name: string
         ))}
       </div>
       {entry.spec ? (
-        <button type="button" className="mlreview-spec-link" onClick={() => onSpec(entry.spec!)}>
+        <button
+          tabIndex={0}
+          type="button"
+          className="mlreview-spec-link"
+          onClick={() => onSpec(entry.spec!)}
+        >
           Review room specification →
         </button>
       ) : null}
@@ -230,6 +236,7 @@ export function MemoryLanguageReview2026_10_24() {
           ] as const
         ).map(([id, label]) => (
           <button
+            tabIndex={0}
             key={id}
             type="button"
             aria-pressed={section === id}
@@ -279,6 +286,7 @@ export function MemoryLanguageReview2026_10_24() {
           <div className="mlreview-doc-picker" role="group" aria-label="Review documents">
             {manifest.documents.map((doc) => (
               <button
+                tabIndex={0}
                 key={doc.file}
                 type="button"
                 aria-pressed={documentName === doc.file}

@@ -1,6 +1,6 @@
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Bookmark, LayoutGrid, LibraryBig, List } from 'lucide-react';
+import { BookmarkIcon, LayoutGridIcon, LibraryBigIcon, ListIcon } from 'lucide-react';
 import { Btn, chromeText, cn, EmptyState, INPUT_CLS, Skeleton } from '@linearbits/sdk/ui';
 import { Switch, ViewToggle, type ViewToggleOption } from '@memory/chrome/controls';
 import { LoadFailed, noMatchesEmpty, SearchField } from '@memory/chrome/feedback';
@@ -35,8 +35,8 @@ type Load =
 type LibraryView = 'cards' | 'list';
 
 const VIEWS: readonly ViewToggleOption<LibraryView>[] = [
-  { value: 'cards', label: 'Cards', icon: LayoutGrid },
-  { value: 'list', label: 'List', icon: List },
+  { value: 'cards', label: 'Cards', icon: LayoutGridIcon },
+  { value: 'list', label: 'List', icon: ListIcon },
 ];
 const VIEW_MODES: readonly LibraryView[] = ['cards', 'list'];
 
@@ -122,7 +122,7 @@ export default function RoomLibraryPage() {
 
   return (
     <Page
-      icon={LibraryBig}
+      icon={LibraryBigIcon}
       title="Room library"
       description={
         load.status === 'ready'
@@ -223,7 +223,7 @@ export default function RoomLibraryPage() {
           />
         ) : rooms.length === 0 ? (
           <EmptyState
-            icon={<LibraryBig />}
+            icon={<LibraryBigIcon />}
             title="The library has no rooms yet"
             hint="Rooms appear here once the room catalog is published."
           />
@@ -239,7 +239,7 @@ export default function RoomLibraryPage() {
               onClear: () => setBookmarkedOnly(false),
               clearLabel: 'Show every room',
               focusAfterClear: bookmarkedRef,
-              icon: <Bookmark />,
+              icon: <BookmarkIcon />,
               title: 'No bookmarked rooms here',
               hint: 'Bookmark a room from its page to keep it in this list.',
               action: searching && (

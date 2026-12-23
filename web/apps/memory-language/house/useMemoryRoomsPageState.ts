@@ -2,16 +2,12 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useCatalog } from '@/content/catalogLive';
 import { canonicalItemId } from '@/lib/content/itemAliases';
 import { hasMemoryRoomSpecIdentity } from '@/content/memoryRoomSpecIdentities';
-import { subscribeAppUrl } from '@/lib/navigation/appRoute';
 import {
   isMemoryRoomsFoyerTarget,
   memoryRoomsUrlIsHosted,
-  parseMemoryRoomsHash,
   writeMemoryRoomsHash,
   type MemoryRoomsHashTarget,
 } from '@/lib/navigation/memoryRoomsRoute';
-import { isEditableTarget } from '@/lib/utils/keyboard';
-import { pullMemoryRoom } from '@/platform/api/memoryRoomsApi';
 import { closeAuthDialog, openAuthDialog } from '@/platform/session/authDialogStore';
 import { useAuthOptional } from '@/platform/session/authContext';
 import { usePersonalizationAccess } from '@/hooks/usePersonalizationAccess';
@@ -38,20 +34,18 @@ import { doorInScope, walkScopesEqual, type WalkScope } from './walkScope';
 import { useDueMemoryRoomWalk } from './useDueMemoryRoomWalk';
 import { useEntitledMemoryRoomWalk } from './useEntitledMemoryRoomWalk';
 import {
+  readMemoryRoomsTarget,
+  useAdjacentDoorPrefetch,
+  useDueWalkControls,
+  useMemoryRoomsShortcuts,
+  useMemoryRoomsUrlSync,
+} from './useMemoryRoomsShortcuts';
+import {
   buildMemoryRoomWalk,
   useMemoryRoomWalk,
   type MemoryRoomDoor,
 } from '@/surfaces/learning/learn/memory-rooms/useMemoryRoomWalk';
 import type { SidePanel } from './MemoryRoomsWorkspace';
-
-function readTarget(requestedRoomSlug?: string): MemoryRoomsHashTarget {
-  const fallback = requestedRoomSlug
-    ? { problemId: canonicalItemId(requestedRoomSlug), view: 'room' as const }
-    : { view: 'room' as const };
-  if (typeof location === 'undefined') return fallback;
-  const parsed = parseMemoryRoomsHash(location.hash, location.pathname) ?? { view: 'room' as const };
-  return requestedRoomSlug && isMemoryRoomsFoyerTarget(parsed) ? fallback : parsed;
-}
 
 export interface MemoryRoomsPageStateOptions {
   readonly requestedRoomSlug?: string | undefined;
@@ -73,7 +67,9 @@ export function useMemoryRoomsPageState({
   const auth = useAuthOptional();
   const everyRoom = scenesAllowed && libraryAllowed && auth?.isAnonymous !== true;
   const premiumUpgrade = useOptionalPremiumUpgrade();
-  const [target, setTarget] = useState<MemoryRoomsHashTarget>(() => readTarget(requestedRoomSlug));
+  const [target, setTarget] = useState<MemoryRoomsHashTarget>(() =>
+    readMemoryRoomsTarget(requestedRoomSlug),
+  );
   const targetRef = useRef(target);
   targetRef.current = target;
   const [sidePanel, setSidePanel] = useState<SidePanel>('decode');
@@ -110,7 +106,9 @@ export function useMemoryRoomsPageState({
     const seen = new Set<string>();
     const doors = ids
       .map((itemId) => walk.door(itemId))
-      .filter((entry): entry is MemoryRoomDoor => Boolean(entry && !seen.has(entry.itemId) && seen.add(entry.itemId)));
+      .filter((entry): entry is MemoryRoomDoor =>
+        Boolean(entry && !seen.has(entry.itemId) && seen.add(entry.itemId)),
+      );
     return doors.length ? buildMemoryRoomWalk(doors) : null;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [practiceProblemId, walk, ...scopeDeps]);
@@ -121,26 +119,13 @@ export function useMemoryRoomsPageState({
     !(planWalk && target.problemId && planWalk.door(target.problemId));
 
   const pagerWalk =
-    dueMode && dueQueue.walk.doors.length ? dueQueue.walk : practicing && practiceWalk ? practiceWalk : (planWalk ?? scopedWalk);
+    dueMode && dueQueue.walk.doors.length
+      ? dueQueue.walk
+      : practicing && practiceWalk
+        ? practiceWalk
+        : (planWalk ?? scopedWalk);
 
-  useEffect(() => {
-    const sync = () => {
-      const next = readTarget();
-      setTarget((prev) =>
-        prev.scope && next.scope && walkScopesEqual(prev.scope, next.scope)
-          ? { ...next, scope: prev.scope }
-          : next,
-      );
-    };
-    window.addEventListener('popstate', sync);
-    window.addEventListener('hashchange', sync);
-    const unsubscribe = subscribeAppUrl(sync);
-    return () => {
-      window.removeEventListener('popstate', sync);
-      window.removeEventListener('hashchange', sync);
-      unsubscribe();
-    };
-  }, []);
+  useMemoryRoomsUrlSync(setTarget);
 
   const withheldMainDoor =
     target.problemId && !walk.door(target.problemId)
@@ -169,7 +154,9 @@ export function useMemoryRoomsPageState({
   const stillLoading = (id: string | undefined) =>
     Boolean(id) &&
     !walk.door(id) &&
-    (house.door(id) ? !accessResolved || !libraryResolved || Boolean(walk.settling) : catalogLoading || house.settling);
+    (house.door(id)
+      ? !accessResolved || !libraryResolved || Boolean(walk.settling)
+      : catalogLoading || house.settling);
   // Latched per link: once its door has been decided, a later re-check (a
   // session revalidation on tab focus, a catalog refresh on sign-in) must not
   // tear the workspace back down to the loading state.
@@ -455,22 +442,7 @@ export function useMemoryRoomsPageState({
   const sweepSeed = door?.itemId;
   const sweepWalk = (pagerWalk === walk ? walk : { ...walk, ...pagerWalk }) as typeof walk;
 
-  useEffect(() => {
-    const onKey = (event: KeyboardEvent) => {
-      if (event.altKey || event.ctrlKey || event.metaKey) return;
-      // CapsLock sends 'G' with no shiftKey; fold it as the study keys do. `/`
-      // takes Shift on some layouts, so Shift only rules out the letter.
-      const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
-      if (key !== '/' && (key !== 'g' || event.shiftKey)) return;
-      if (event.repeat || event.isComposing || isEditableTarget(event.target)) return;
-      if (event.defaultPrevented) return;
-      if (document.querySelector('[aria-modal="true"]')) return;
-      event.preventDefault();
-      setPaletteOpen(true);
-    };
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, []);
+  const openPalette = useCallback(() => setPaletteOpen(true), []);
 
   const openDoor = useCallback(
     (itemId: string) =>
@@ -485,7 +457,14 @@ export function useMemoryRoomsPageState({
 
   const goHome = useCallback(() => {
     go(
-      { problemId: undefined, compareId: undefined, roomId: undefined, due: undefined, scope: undefined, view: 'room' },
+      {
+        problemId: undefined,
+        compareId: undefined,
+        roomId: undefined,
+        due: undefined,
+        scope: undefined,
+        view: 'room',
+      },
       { replace: false },
     );
     onGoFoyer?.();
@@ -526,53 +505,21 @@ export function useMemoryRoomsPageState({
     [door?.itemId, go, pagerWalk],
   );
 
-  useEffect(() => {
-    if (!door || walk.settling) return;
-    const canPrefetch = (
-      candidate: MemoryRoomDoor | null | undefined,
-    ): candidate is MemoryRoomDoor => {
-      if (!candidate || candidate.localPreviewOnly || candidate.previewImageUrl) return false;
-      const verdict = verdictFor(candidate.itemId);
-      if (!everyRoom && (verdict.locked || verdict.reason !== undefined)) return false;
-      return true;
-    };
-    const next = pagerWalk.step(door.itemId, 1);
-    const previous = pagerWalk.step(door.itemId, -1);
-    if (canPrefetch(next)) void pullMemoryRoom(next.itemId);
-    if (canPrefetch(previous)) void pullMemoryRoom(previous.itemId);
-  }, [door, everyRoom, pagerWalk, verdictFor, walk.settling]);
+  useAdjacentDoorPrefetch({
+    door,
+    settling: walk.settling,
+    everyRoom,
+    step: pagerWalk.step,
+    verdictFor,
+  });
 
-  const doorIsDue = door ? dueQueue.dueIds.has(door.itemId) : false;
-  const dueSeenRef = useRef<{ itemId: string; due: boolean } | null>(null);
-  useEffect(() => {
-    const seen = dueSeenRef.current;
-    dueSeenRef.current = door ? { itemId: door.itemId, due: doorIsDue } : null;
-    if (!dueMode || !door || !seen) return;
-    if (seen.itemId !== door.itemId || !seen.due || doorIsDue) return;
-    const next = dueQueue.nextDueAfter(door.itemId);
-    if (next)
-      go({ problemId: next.itemId, compareId: undefined, roomId: undefined }, { replace: true });
-    else go({ due: undefined }, { replace: true });
-  }, [door, doorIsDue, dueMode, dueQueue, go]);
-
-  const toggleDue = useCallback(() => {
-    if (dueMode) {
-      go({ due: undefined }, { replace: false });
-      return;
-    }
-    const next =
-      door && dueQueue.dueIds.has(door.itemId) ? door : dueQueue.nextDueAfter(door?.itemId);
-    go(
-      {
-        due: true,
-        problemId: (next ?? door)?.itemId,
-        compareId: undefined,
-        roomId: undefined,
-        view: 'room',
-      },
-      { replace: false },
-    );
-  }, [door, dueMode, dueQueue, go]);
+  const toggleDue = useDueWalkControls({
+    door,
+    dueMode,
+    dueIds: dueQueue.dueIds,
+    nextDueAfter: dueQueue.nextDueAfter,
+    go,
+  });
 
   useEffect(() => {
     if (door) writeLastDoor(door.itemId, savePersonalization);
@@ -582,31 +529,12 @@ export function useMemoryRoomsPageState({
     target.view === 'code' && !compareDoor && withheldCompareDoor ? 'room' : target.view;
 
   const comparisonOpen = effectiveView === 'code' || Boolean(compareDoor);
-  const arrowWalk = useRef({ stepDoor, comparisonOpen, armed: Boolean(door) });
-  arrowWalk.current = { stepDoor, comparisonOpen, armed: Boolean(door) };
-
-  useEffect(() => {
-    const onKey = (event: KeyboardEvent) => {
-      if (!arrowWalk.current.armed || arrowWalk.current.comparisonOpen) return;
-      if (event.defaultPrevented) return;
-      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
-      if (document.querySelector('[aria-modal="true"]:not(.mroom-immersive)')) return;
-      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-      if (isEditableTarget(event.target) || event.isComposing) return;
-      if (
-        event.target instanceof Element &&
-        event.target.closest(
-          '[role="slider"], [role="tablist"], [role="radiogroup"], [role="listbox"], [role="menu"], [role="spinbutton"], [data-mroom-scroller]',
-        )
-      ) {
-        return;
-      }
-      event.preventDefault();
-      arrowWalk.current.stepDoor(event.key === 'ArrowLeft' ? -1 : 1);
-    };
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, []);
+  useMemoryRoomsShortcuts({
+    onOpenPalette: openPalette,
+    stepDoor,
+    comparisonOpen,
+    armed: Boolean(door),
+  });
 
   const lastDoorId = readLastDoor(savePersonalization);
   // Continue is only honest when that door is still on this walk. A withheld

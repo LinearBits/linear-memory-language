@@ -256,6 +256,7 @@ export function SessionPlanner({
           {rows.map((row, index) => (
             <li key={row.itemId} className="mroom-plan__row" data-done={row.done || undefined}>
               <button
+                tabIndex={!row.door ? -1 : 0}
                 type="button"
                 aria-current={index === activeIndex ? 'step' : undefined}
                 disabled={!row.door}
@@ -279,10 +280,10 @@ export function SessionPlanner({
           className="mroom-plan__save"
         />
         <div className="mroom-plan__actions">
-          <button type="button" onClick={finish}>
+          <button tabIndex={0} type="button" onClick={finish}>
             Finish
           </button>
-          <button type="button" onClick={abandon}>
+          <button tabIndex={0} type="button" onClick={abandon}>
             Abandon
           </button>
         </div>
@@ -325,6 +326,7 @@ export function SessionPlanner({
         <div className="mroom-plan__sizes" role="group" aria-label="Rooms tonight">
           {SIZES.map((option) => (
             <button
+              tabIndex={0}
               key={option}
               type="button"
               title={rooms(option)}
@@ -339,7 +341,12 @@ export function SessionPlanner({
           {preview.length ? previewLabel(preview) : emptyPreviewLabel(walk)}
         </p>
         <div className="mroom-plan__actions">
-          <button type="button" onClick={start} disabled={!preview.length}>
+          <button
+            tabIndex={!preview.length ? -1 : 0}
+            type="button"
+            onClick={start}
+            disabled={!preview.length}
+          >
             {wrapUp ? 'Plan another walk' : 'Plan tonight’s walk'}
           </button>
         </div>

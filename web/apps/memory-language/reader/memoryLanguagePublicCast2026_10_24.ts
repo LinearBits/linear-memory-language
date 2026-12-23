@@ -72,7 +72,9 @@ export const MEMORY_LANGUAGE_PUBLIC_CAST_2026_10_24: readonly PublicCharacter[] 
       title: 'Linked District',
       pattern: 'Linked lists',
       clue: 'Each building points to the next, so the route survives after the labels fade.',
-      image: requireCatalogAssetUrl('pattern-verse/city-room-samples/linked-list-district-ness.webp'),
+      image: requireCatalogAssetUrl(
+        'pattern-verse/city-room-samples/linked-list-district-ness.webp',
+      ),
     },
   },
   {
@@ -164,7 +166,9 @@ export const MEMORY_LANGUAGE_PUBLIC_CAST_2026_10_24: readonly PublicCharacter[] 
       title: 'Binary Ridge',
       pattern: 'Binary',
       clue: 'A mountain of bits gives shape to powers, masks, and digital state.',
-      image: requireCatalogAssetUrl('pattern-verse/city-room-samples/binary-mountain-gigabyte.webp'),
+      image: requireCatalogAssetUrl(
+        'pattern-verse/city-room-samples/binary-mountain-gigabyte.webp',
+      ),
     },
   },
   {

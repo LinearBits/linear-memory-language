@@ -1,5 +1,5 @@
 import { useCallback, useEffect, type ReactNode } from 'react';
-import { ArrowLeft, Castle, SearchX } from 'lucide-react';
+import { ArrowLeftIcon, CastleIcon, SearchXIcon } from 'lucide-react';
 import { Btn, EmptyState } from '@linearbits/sdk/ui';
 import { PanelBoundary } from '@memory/chrome/PanelBoundary';
 import { LoadFailed } from '@memory/chrome/feedback';
@@ -71,7 +71,7 @@ export function PalaceWorldStage({
 
   const defaultExitAction = (
     <Btn
-      icon={<ArrowLeft aria-hidden="true" className="rtl:-scale-x-100" />}
+      icon={<ArrowLeftIcon aria-hidden="true" className="rtl:-scale-x-100" />}
       onClick={handleExit}
     >
       All Worlds
@@ -82,7 +82,7 @@ export function PalaceWorldStage({
     return (
       <div className={CENTRED}>
         <EmptyState
-          icon={<SearchX />}
+          icon={<SearchXIcon />}
           title="This palace does not exist"
           hint="Choose one of the worlds in the gallery."
           action={exitAction ?? defaultExitAction}
@@ -97,7 +97,7 @@ export function PalaceWorldStage({
         <header className="flex min-h-[2.75rem] shrink-0 flex-wrap items-center justify-between gap-2 border-b border-border-default bg-studio px-3 py-1.5">
           <div className="flex min-w-0 items-center gap-2">
             <Btn
-              icon={<ArrowLeft aria-hidden="true" className="rtl:-scale-x-100" />}
+              icon={<ArrowLeftIcon aria-hidden="true" className="rtl:-scale-x-100" />}
               onClick={handleExit}
             >
               All Worlds
@@ -106,7 +106,7 @@ export function PalaceWorldStage({
               aria-hidden="true"
               className="grid size-7 shrink-0 place-items-center rounded-[var(--radius,6px)] border border-border-brand bg-accent-bg text-accent-text"
             >
-              <Castle className="size-4" />
+              <CastleIcon className="size-4" />
             </span>
             <div className="min-w-0">
               <h2 className="truncate text-sm font-semibold text-text">{palace.name}</h2>

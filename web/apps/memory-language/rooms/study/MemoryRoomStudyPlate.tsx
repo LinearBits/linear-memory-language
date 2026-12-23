@@ -1,7 +1,14 @@
 import './memory-room-plate-chrome.css';
 
 import { type CSSProperties, useEffect, useId, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, MapPin, Pause, Play, ScanLine } from 'lucide-react';
+import {
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  MapPinIcon,
+  PauseIcon,
+  PlayIcon,
+  ScanLineIcon,
+} from 'lucide-react';
 import { UnpaintedFrameGlyph } from '../MemoryRoomArt';
 import { MemoryRoomPhotoStage } from '../decoder/MemoryRoomPhotoStage';
 import { MemoryRoomPlateFooter } from '../decoder/MemoryRoomPlateFooter';
@@ -229,6 +236,7 @@ export function MemoryRoomStudyPlate({
               {pinCaption ? (
                 <div className="mroom-plate__pin">
                   <button
+                    tabIndex={0}
                     type="button"
                     className="mroom-plate__alignment mroom-plate__alignment--pin"
                     data-alignment={alignment.key}
@@ -239,9 +247,9 @@ export function MemoryRoomStudyPlate({
                     onClick={() => setDetailOpen((open) => !open)}
                   >
                     {alignment.derived ? (
-                      <ScanLine aria-hidden="true" />
+                      <ScanLineIcon aria-hidden="true" />
                     ) : (
-                      <MapPin aria-hidden="true" />
+                      <MapPinIcon aria-hidden="true" />
                     )}
                   </button>
                   {detailOpen ? (
@@ -328,6 +336,7 @@ export function MemoryRoomStudyPlate({
 
         {canPlayVideo && !codeCue ? (
           <button
+            tabIndex={0}
             type="button"
             className="mroom-plate__play"
             aria-label={
@@ -344,7 +353,7 @@ export function MemoryRoomStudyPlate({
               setPlayingRoomKey((key) => (key === roomKey ? null : roomKey));
             }}
           >
-            {playVideo ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
+            {playVideo ? <PauseIcon aria-hidden="true" /> : <PlayIcon aria-hidden="true" />}
           </button>
         ) : null}
 
@@ -385,6 +394,7 @@ export function MemoryRoomStudyPlate({
           {/* The honesty badge is a real button: focusable, with the full
               explanation on its accessible name, not in a mouse-only title. */}
           <button
+            tabIndex={0}
             type="button"
             className="mroom-plate__alignment"
             data-alignment={alignment.key}
@@ -394,7 +404,11 @@ export function MemoryRoomStudyPlate({
             aria-controls={detailOpen ? detailId : undefined}
             onClick={() => setDetailOpen((open) => !open)}
           >
-            {alignment.derived ? <ScanLine aria-hidden="true" /> : <MapPin aria-hidden="true" />}
+            {alignment.derived ? (
+              <ScanLineIcon aria-hidden="true" />
+            ) : (
+              <MapPinIcon aria-hidden="true" />
+            )}
             {alignment.label}
           </button>
           {room?.variant ? <span className="mroom-plate__variant">{room.variant}</span> : null}
@@ -444,6 +458,7 @@ function PlateNavigation({
       <span className="mroom-plate__edge mroom-plate__edge--prev" aria-hidden="true" />
       <span className="mroom-plate__edge mroom-plate__edge--next" aria-hidden="true" />
       <button
+        tabIndex={0}
         type="button"
         className="mroom-plate__nav mroom-plate__nav--prev"
         aria-label={
@@ -452,16 +467,17 @@ function PlateNavigation({
         data-peek={labelAt(placed ? at - 1 : total - 1)}
         onClick={() => onStepRoom(-1)}
       >
-        <ChevronLeft aria-hidden="true" />
+        <ChevronLeftIcon aria-hidden="true" />
       </button>
       <button
+        tabIndex={0}
         type="button"
         className="mroom-plate__nav mroom-plate__nav--next"
         aria-label={concealIdentity ? 'Next painting' : `Next memory room for ${subject.title}`}
         data-peek={labelAt(placed ? at + 1 : 0)}
         onClick={() => onStepRoom(1)}
       >
-        <ChevronRight aria-hidden="true" />
+        <ChevronRightIcon aria-hidden="true" />
       </button>
       {/* An empty capsule (hidden identity, no dots) is drawn not at all. */}
       {showDots || showCount ? (
@@ -469,6 +485,7 @@ function PlateNavigation({
           {showDots
             ? rooms.map((option, index) => (
                 <button
+                  tabIndex={0}
                   key={option.id}
                   type="button"
                   className="mroom-plate__pager-dot"

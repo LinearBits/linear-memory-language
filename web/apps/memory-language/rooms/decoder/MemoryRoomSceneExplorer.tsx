@@ -2,15 +2,15 @@ import { useEffect, useId, useMemo, useRef } from 'react';
 import { rovingKeyDown } from '@/lib/utils/rovingFocus';
 import { readReducedMotion } from '@/lib/utils/useReducedMotion';
 import {
-  BadgeCheck,
-  BrainCircuit,
-  CircleAlert,
-  Eye,
-  EyeOff,
-  Footprints,
-  Image as ImageIcon,
-  Sparkles,
-  Users,
+  BadgeCheckIcon,
+  BrainCircuitIcon,
+  CircleAlertIcon,
+  EyeIcon,
+  EyeOffIcon,
+  FootprintsIcon,
+  ImageIcon as ImageIcon,
+  SparklesIcon,
+  UsersIcon,
 } from 'lucide-react';
 import {
   focusFor,
@@ -58,6 +58,7 @@ function FactCard({ fact }: Readonly<{ fact: MemoryRoomSceneFact }>) {
 
   return (
     <button
+      tabIndex={0}
       type="button"
       className="memory-room-scene-explorer__fact memory-room-scene-explorer__fact--linked"
       id={targetId}
@@ -88,7 +89,7 @@ const EXPLORER_CHARACTER_CLASSES = {
 function EmptyDecode({ spec }: Readonly<{ spec: MemoryRoomSceneSpec | null }>) {
   return (
     <div className="memory-room-scene-explorer__empty" role="status">
-      <CircleAlert aria-hidden="true" />
+      <CircleAlertIcon aria-hidden="true" />
       <div>
         <p>Scene clues not authored for this plate yet</p>
         <h3>{spec?.title ?? 'This memory-room plate'}</h3>
@@ -106,13 +107,13 @@ function ReviewHeader({ spec }: Readonly<{ spec: MemoryRoomSceneSpec }>) {
     <header className="memory-room-scene-explorer__header memory-room-scene-explorer__header--review">
       <div>
         <p className="memory-room-scene-explorer__eyebrow">
-          <BrainCircuit aria-hidden="true" /> Scene decoder
+          <BrainCircuitIcon aria-hidden="true" /> Scene decoder
         </p>
         <h3>{spec.title}</h3>
         <p>{spec.route ?? `Memory House / ${spec.kindLabel} / ${spec.roomName}`}</p>
       </div>
       <span className="memory-room-scene-explorer__verified" data-verified="false">
-        <CircleAlert aria-hidden="true" /> Needs photo review
+        <CircleAlertIcon aria-hidden="true" /> Needs photo review
       </span>
     </header>
   );
@@ -125,7 +126,7 @@ function SceneHeader({ spec }: Readonly<{ spec: MemoryRoomSceneSpec }>) {
     <header className="memory-room-scene-explorer__header">
       <div>
         <p className="memory-room-scene-explorer__eyebrow">
-          <BrainCircuit aria-hidden="true" /> Scene decoder
+          <BrainCircuitIcon aria-hidden="true" /> Scene decoder
         </p>
         <h3>{spec.title}</h3>
         <p>{spec.route ?? `Memory House / ${spec.kindLabel} / ${spec.roomName}`}</p>
@@ -139,7 +140,11 @@ function SceneHeader({ spec }: Readonly<{ spec: MemoryRoomSceneSpec }>) {
         data-verified={claim.verified ? 'true' : 'false'}
         title={claim.title}
       >
-        {claim.verified ? <BadgeCheck aria-hidden="true" /> : <CircleAlert aria-hidden="true" />}
+        {claim.verified ? (
+          <BadgeCheckIcon aria-hidden="true" />
+        ) : (
+          <CircleAlertIcon aria-hidden="true" />
+        )}
         {claim.label}
       </span>
       {/* Roving tabIndex without arrow keys left the unselected tab unreachable
@@ -212,13 +217,14 @@ function StudyPanel({
           </div>
           {spec.hotspots.length ? (
             <button
+              tabIndex={0}
               type="button"
               className="memory-room-scene-explorer__clue-toggle"
               aria-pressed={cluesVisible}
               aria-controls={domId('panel', 'clues')}
               onClick={() => setCluesVisible(!cluesVisible)}
             >
-              {cluesVisible ? <EyeOff aria-hidden="true" /> : <Eye aria-hidden="true" />}
+              {cluesVisible ? <EyeOffIcon aria-hidden="true" /> : <EyeIcon aria-hidden="true" />}
               {cluesVisible ? 'Hide scene clues' : 'Show scene clues'}
             </button>
           ) : null}
@@ -231,6 +237,7 @@ function StudyPanel({
             const pinned = focusMatches(pinnedFocus, focus);
             return (
               <button
+                tabIndex={0}
                 type="button"
                 key={fact.id}
                 data-active={active ? 'true' : 'false'}
@@ -263,7 +270,7 @@ function StudyPanel({
         <div className="memory-room-scene-explorer__section-heading">
           <div>
             <p id={domId('panel', 'cast')}>
-              <Users aria-hidden="true" /> Characters in this scene
+              <UsersIcon aria-hidden="true" /> Characters in this scene
             </p>
             <span>identity, role, action, and recognition cue</span>
           </div>
@@ -296,7 +303,7 @@ function StudyPanel({
         <div className="memory-room-scene-explorer__section-heading">
           <div>
             <p id={domId('panel', 'clues-heading')}>
-              <Sparkles aria-hidden="true" /> Scene clues
+              <SparklesIcon aria-hidden="true" /> Scene clues
             </p>
             <span>
               {plateOnScreen
@@ -375,7 +382,7 @@ function PhotoInformation({
         ))}
       </dl>
       <p className="memory-room-scene-explorer__asset">
-        <Footprints aria-hidden="true" /> {plateFileName(spec.assetPath)}
+        <FootprintsIcon aria-hidden="true" /> {plateFileName(spec.assetPath)}
       </p>
     </section>
   );
@@ -408,7 +415,7 @@ function RecallPanel({ spec }: Readonly<{ spec: MemoryRoomSceneSpec }>) {
       tabIndex={0}
     >
       <div className="memory-room-scene-explorer__recall-intro">
-        <BrainCircuit aria-hidden="true" />
+        <BrainCircuitIcon aria-hidden="true" />
         <div>
           <p>Attempt before reveal</p>
           <span>The photo and its clue dots stay concealed until you reveal the scene key.</span>
@@ -420,6 +427,7 @@ function RecallPanel({ spec }: Readonly<{ spec: MemoryRoomSceneSpec }>) {
           return (
             <li key={question} data-revealed={revealed ? 'true' : 'false'}>
               <button
+                tabIndex={0}
                 type="button"
                 aria-expanded={revealed}
                 aria-controls={domId('panel', `answer-${index}`)}
@@ -435,15 +443,17 @@ function RecallPanel({ spec }: Readonly<{ spec: MemoryRoomSceneSpec }>) {
         })}
       </ol>
       <button
+        tabIndex={0}
         type="button"
         className="memory-room-scene-explorer__reveal"
         aria-pressed={recallSceneRevealed}
         onClick={revealScene}
       >
-        <Eye aria-hidden="true" />
+        <EyeIcon aria-hidden="true" />
         {recallSceneRevealed ? 'Scene key revealed' : 'Reveal the scene key'}
       </button>
       <button
+        tabIndex={0}
         type="button"
         className="memory-room-scene-explorer__return"
         onClick={() => setMode('study')}

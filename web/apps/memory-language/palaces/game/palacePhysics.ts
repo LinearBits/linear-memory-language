@@ -248,16 +248,8 @@ export function resolvePointerWaypoint({
   }
 
   const destination = {
-    x: clamp(
-      roomPoint.x,
-      walkable.x + PLAYER_RADIUS,
-      walkable.x + walkable.width - PLAYER_RADIUS,
-    ),
-    y: clamp(
-      roomPoint.y,
-      walkable.y + PLAYER_RADIUS,
-      walkable.y + walkable.height - PLAYER_RADIUS,
-    ),
+    x: clamp(roomPoint.x, walkable.x + PLAYER_RADIUS, walkable.x + walkable.width - PLAYER_RADIUS),
+    y: clamp(roomPoint.y, walkable.y + PLAYER_RADIUS, walkable.y + walkable.height - PLAYER_RADIUS),
   };
   const route = findPath(player, destination, PLAYER_RADIUS, walkable, obstacles);
   return {
@@ -499,7 +491,9 @@ export function stepPalaceSimulation({
     setNearestHallTarget(closestHallTarget);
   }
 
-  const cameraAmount = refs.reducedMotionRef.current ? 1 : 1 - Math.exp(-CAMERA_EASE * deltaSeconds);
+  const cameraAmount = refs.reducedMotionRef.current
+    ? 1
+    : 1 - Math.exp(-CAMERA_EASE * deltaSeconds);
   refs.cameraRef.current.x += (refs.playerRef.current.x - refs.cameraRef.current.x) * cameraAmount;
   refs.cameraRef.current.y += (refs.playerRef.current.y - refs.cameraRef.current.y) * cameraAmount;
 }

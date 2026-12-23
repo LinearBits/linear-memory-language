@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRightIcon } from 'lucide-react';
 import { cn, focusRing } from '@linearbits/sdk/ui';
 import { plural } from '@/lib/utils/plural';
 import { countOf, formatCount } from '@memory/chrome/format';
@@ -45,7 +45,7 @@ export function FeaturedPalace({
             data-print="hide"
           >
             {resuming ? `Resume ${palace.name}` : `Begin with ${palace.name}`}
-            <ArrowRight aria-hidden="true" className="size-4 rtl:-scale-x-100" />
+            <ArrowRightIcon aria-hidden="true" className="size-4 rtl:-scale-x-100" />
           </Link>
           <span className="palaces-featured__note">
             {formatCount(remembered)} of {countOf(palace.sceneCount, 'scene')} remembered

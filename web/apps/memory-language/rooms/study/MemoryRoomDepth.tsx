@@ -2,20 +2,16 @@ import './memory-room-depth.css';
 
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
-  ArrowRight,
-  Ban,
-  Code2,
-  DoorClosed,
-  Eye,
-  EyeOff,
-  Gauge,
-  Hammer,
-  Layers3,
-  Scale,
+  ArrowRightIcon,
+  Code2Icon,
+  DoorClosedIcon,
+  EyeIcon,
+  EyeOffIcon,
+  GaugeIcon,
+  Layers3Icon,
   type LucideIcon,
 } from 'lucide-react';
 import { problemContentIdForItem } from '@/lib/content/itemAliases';
-import { rovingKeyDown } from '@/lib/utils/rovingFocus';
 import { useMemoryRoomScene } from '../decoder/MemoryRoomSceneProvider';
 import type { MemoryRoomSceneSpec } from '@/surfaces/learning/learn/memory-room/decoder/types';
 import {
@@ -32,6 +28,7 @@ import {
   useDepthRoomLanguageSteps,
   type DepthRoomLanguageSteps,
 } from './depthLanguageSteps';
+import { MemoryRoomDepthBar, RUNG_META, type DepthLayout } from './MemoryRoomDepthBar';
 import { useMemoryRoomStudy, useMemoryRoomStudyActivity } from './MemoryRoomStudyContext';
 import { focusFor, focusMatches, relatedHotspot } from './studyFocus';
 
@@ -52,21 +49,6 @@ import { focusFor, focusMatches, relatedHotspot } from './studyFocus';
  * folds it again.
  */
 
-const RUNG_META: Readonly<
-  Record<MemoryRoomDepthRungId, Readonly<{ label: string; icon: LucideIcon; hint: string }>>
-> = {
-  notice: { label: 'Notice', icon: Eye, hint: 'the impossible detail' },
-  ask: { label: 'Ask', icon: Ban, hint: 'what the room rules out' },
-  rule: { label: 'Rule', icon: Scale, hint: 'what must stay true' },
-  build: { label: 'Build', icon: Hammer, hint: 'the code you write from it' },
-};
-
-/**
- * `rail` is the panel turned on its side for a narrow column: the rungs stack
- * as a vertical stepper, each with its hint, and the open rung reads below.
- */
-type DepthLayout = 'panel' | 'strip' | 'rail';
-
 export function MemoryRoomDepth({
   layout = 'panel',
   className = '',
@@ -77,7 +59,7 @@ export function MemoryRoomDepth({
     return (
       <section className={`mroom-depth ${className}`.trim()} data-layout={layout}>
         <p className="mroom-depth__note" role="status">
-          <EyeOff aria-hidden="true" /> The plate is covered for recall. The depth ladder waits
+          <EyeOffIcon aria-hidden="true" /> The plate is covered for recall. The depth ladder waits
           until you return to study.
         </p>
       </section>
@@ -164,8 +146,8 @@ function DepthLadder({
     return (
       <section className={`mroom-depth ${className}`.trim()} data-layout={layout}>
         <p className="mroom-depth__note">
-          <Layers3 aria-hidden="true" /> This room has no authored depth yet — its clues and code
-          cues are still in review.
+          <Layers3Icon aria-hidden="true" /> This room has no authored depth yet — its clues and
+          code cues are still in review.
         </p>
       </section>
     );
@@ -183,71 +165,22 @@ function DepthLadder({
       data-open={open ? 'true' : 'false'}
       aria-label="Room in depth"
     >
-      <div className="mroom-depth__bar">
-        <div
-          className="mroom-depth__steps"
-          role="tablist"
-          aria-label="Depth"
-          aria-orientation={layout === 'rail' ? 'vertical' : 'horizontal'}
-          onKeyDown={(event) =>
-            rovingKeyDown(event, '[role="tab"]', {
-              orientation: layout === 'rail' ? 'vertical' : 'horizontal',
-              activate: false,
-            })
-          }
-        >
-          {rungIds.map((id, index) => {
-            const meta = RUNG_META[id];
-            const Icon = meta.icon;
-            const selected = open === id;
-            return (
-              <button
-                key={id}
-                type="button"
-                role="tab"
-                id={tabId(id)}
-                className="mroom-depth__step"
-                data-rung={id}
-                data-passed={depth > index ? 'true' : 'false'}
-                aria-selected={selected}
-                aria-controls={selected ? panelId : undefined}
-                // Named by the label alone: on a phone the label is hidden.
-                aria-label={meta.label}
-                tabIndex={selected || (open === null && index === 0) ? 0 : -1}
-                title={`${meta.label} — ${meta.hint}`}
-                onClick={() => select(id, { toggle: true })}
-              >
-                <span className="mroom-depth__step-index" aria-hidden="true">
-                  {index + 1}
-                </span>
-                <Icon aria-hidden="true" />
-                <span className="mroom-depth__step-label">{meta.label}</span>
-                {layout === 'rail' ? (
-                  <span className="mroom-depth__step-hint" aria-hidden="true">
-                    {meta.hint}
-                  </span>
-                ) : null}
-              </button>
-            );
-          })}
-        </div>
-        <button
-          type="button"
-          className="mroom-depth__practice"
-          aria-pressed={practice}
-          aria-label="Try it first"
-          title="Hide every answer and line of code until you have tried it"
-          onClick={() => {
-            // A pin left up from reading would answer the first question.
-            if (!practice) clearFocus();
-            setPractice((on) => !on);
-            setRevealed(new Set());
-          }}
-        >
-          {practice ? <EyeOff aria-hidden="true" /> : <Eye aria-hidden="true" />}
-          <span className="mroom-depth__practice-label">Try it first</span>
-        </button>
-      </div>
+      <MemoryRoomDepthBar
+        rungIds={rungIds}
+        open={open}
+        depth={depth}
+        layout={layout}
+        practice={practice}
+        panelId={panelId}
+        tabId={tabId}
+        onSelect={select}
+        onTogglePractice={() => {
+          // A pin left up from reading would answer the first question.
+          if (!practice) clearFocus();
+          setPractice((on) => !on);
+          setRevealed(new Set());
+        }}
+      />
       {open ? (
         <div
           className="mroom-depth__panel"
@@ -278,6 +211,7 @@ function DepthLadder({
           ) : null}
           {next ? (
             <button
+              tabIndex={0}
               type="button"
               className="mroom-depth__deeper"
               onClick={() => {
@@ -288,7 +222,7 @@ function DepthLadder({
             >
               Go deeper: {RUNG_META[next].label}
               <span>{RUNG_META[next].hint}</span>
-              <ArrowRight aria-hidden="true" />
+              <ArrowRightIcon aria-hidden="true" />
             </button>
           ) : null}
         </div>
@@ -338,6 +272,7 @@ function QuestionRung({
         </>
       ) : (
         <button
+          tabIndex={0}
           type="button"
           className="mroom-depth__reveal"
           onClick={() => {
@@ -345,7 +280,7 @@ function QuestionRung({
             onReveal();
           }}
         >
-          <Eye aria-hidden="true" /> Answer it, then reveal
+          <EyeIcon aria-hidden="true" /> Answer it, then reveal
         </button>
       )}
     </div>
@@ -405,13 +340,13 @@ function BuildRung({
       <h3 className="mroom-depth__question">What do you write, and where is it in the room?</h3>
       {stepLang ? (
         <p className="mroom-depth__lang" data-step-lang={stepLang}>
-          <Code2 aria-hidden="true" />
+          <Code2Icon aria-hidden="true" />
           <span>
             Steps written in {codeLanguageName(stepLang)}
             {otherLang ? ` · your solution is in ${codeLanguageName(otherLang)}` : ''}
           </span>
           {otherLang && languages.includes(stepLang) ? (
-            <button type="button" onClick={() => setLang(stepLang)}>
+            <button tabIndex={0} type="button" onClick={() => setLang(stepLang)}>
               Show the {codeLanguageName(stepLang)} solution
             </button>
           ) : null}
@@ -437,7 +372,7 @@ function BuildRung({
           <div className="mroom-depth__checks" ref={checksRef} tabIndex={-1}>
             {ladder.guard ? (
               <Check
-                icon={DoorClosed}
+                icon={DoorClosedIcon}
                 tone="trap"
                 label={
                   guardLang ? `Never write · in ${codeLanguageName(guardLang)}` : 'Never write'
@@ -452,13 +387,14 @@ function BuildRung({
               </Check>
             ) : null}
             {ladder.cost ? (
-              <Check icon={Gauge} tone="cost" label="Must meet">
+              <Check icon={GaugeIcon} tone="cost" label="Must meet">
                 {ladder.cost.value}
               </Check>
             ) : null}
           </div>
         ) : (
           <button
+            tabIndex={0}
             type="button"
             className="mroom-depth__reveal"
             onClick={() => {
@@ -466,11 +402,12 @@ function BuildRung({
               reveal('checks');
             }}
           >
-            <Eye aria-hidden="true" /> Name the trap and the cost, then reveal
+            <EyeIcon aria-hidden="true" /> Name the trap and the cost, then reveal
           </button>
         )
       ) : null}
       <button
+        tabIndex={0}
         type="button"
         className="mroom-depth__solution"
         onClick={() => {
@@ -479,7 +416,7 @@ function BuildRung({
           setCodeOpen(true);
         }}
       >
-        <Code2 aria-hidden="true" /> Check it against the solution
+        <Code2Icon aria-hidden="true" /> Check it against the solution
       </button>
     </div>
   );
@@ -517,6 +454,7 @@ function BuildStepRow({
   return (
     <li className="mroom-depth__build-step" data-pinned={pinned ? 'true' : 'false'}>
       <button
+        tabIndex={!hotspot || (hasCode && !shown) ? -1 : 0}
         type="button"
         className="mroom-depth__build-head"
         aria-pressed={pinned}
@@ -544,6 +482,7 @@ function BuildStepRow({
       </button>
       {hasCode && !shown ? (
         <button
+          tabIndex={0}
           type="button"
           className="mroom-depth__reveal"
           onClick={() => {
@@ -551,7 +490,7 @@ function BuildStepRow({
             onReveal();
           }}
         >
-          <Code2 aria-hidden="true" /> Write it yourself, then reveal
+          <Code2Icon aria-hidden="true" /> Write it yourself, then reveal
         </button>
       ) : hasCode || step.why ? (
         <div className="mroom-depth__build-code" ref={codeRef} tabIndex={-1}>
@@ -564,6 +503,7 @@ function BuildStepRow({
           {step.why ? <p className="mroom-depth__why">{step.why}</p> : null}
           {lines && lines.lines.length ? (
             <button
+              tabIndex={0}
               type="button"
               className="mroom-depth__jump"
               onClick={() => {
@@ -574,7 +514,7 @@ function BuildStepRow({
             >
               Line {lines.lines[0]! + 1} of your solution
               {lines.lines.length > 1 ? ` (+${lines.lines.length - 1})` : ''}
-              <ArrowRight aria-hidden="true" />
+              <ArrowRightIcon aria-hidden="true" />
             </button>
           ) : null}
         </div>

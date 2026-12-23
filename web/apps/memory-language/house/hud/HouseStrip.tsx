@@ -1,5 +1,5 @@
 import { useMemo, type ReactNode } from 'react';
-import { ChevronLeft, ChevronRight, Eye, House, Search } from 'lucide-react';
+import { ChevronLeftIcon, ChevronRightIcon, EyeIcon, HouseIcon, SearchIcon } from 'lucide-react';
 import { MemoryRoomDoorGlyph } from '../../rooms/MemoryRoomArt';
 import { TOUR_ANCHORS, tourAnchor } from '@/surfaces/learning/learn/tour';
 import { MemoryRoomsCaption } from '../MemoryRoomsCaption';
@@ -105,6 +105,7 @@ export function HouseStrip({
     <header className="mroom-page__house-strip">
       <div className="mroom-page__home-walk">
         <button
+          tabIndex={0}
           type="button"
           className="mroom-page__wordmark"
           aria-label="Back to the Memory House"
@@ -120,6 +121,7 @@ export function HouseStrip({
           {...tourAnchor(TOUR_ANCHORS.roomsWalk)}
         >
           <button
+            tabIndex={stuck ? -1 : 0}
             type="button"
             onClick={() => onStepDoor(-1)}
             // Nowhere to step: an empty walk, or a one-door walk already on
@@ -128,7 +130,7 @@ export function HouseStrip({
             aria-label="Previous room"
             title={identityConcealed ? 'Previous room' : pagerWalk.step(door.itemId, -1)?.title}
           >
-            <ChevronLeft aria-hidden="true" />
+            <ChevronLeftIcon aria-hidden="true" />
           </button>
           <span
             className="mroom-page__pager-pos"
@@ -162,13 +164,14 @@ export function HouseStrip({
             )}
           </span>
           <button
+            tabIndex={stuck ? -1 : 0}
             type="button"
             onClick={() => onStepDoor(1)}
             disabled={stuck}
             aria-label="Next room"
             title={identityConcealed ? 'Next room' : pagerWalk.step(door.itemId, 1)?.title}
           >
-            <ChevronRight aria-hidden="true" />
+            <ChevronRightIcon aria-hidden="true" />
           </button>
         </nav>
         <MemoryRoomsCaption density="chrome" door={door} concealIdentity={identityConcealed} />
@@ -181,6 +184,7 @@ export function HouseStrip({
       <div className="mroom-page__hud-actions">
         {import.meta.env.DEV && door.previewInferenceLabel && onToggleIdentity ? (
           <button
+            tabIndex={0}
             type="button"
             className="mroom-page__jump mroom-page__reveal"
             aria-pressed={!identityConcealed}
@@ -194,18 +198,19 @@ export function HouseStrip({
             }
             onClick={onToggleIdentity}
           >
-            <Eye aria-hidden="true" />
+            <EyeIcon aria-hidden="true" />
             <span>{identityConcealed ? 'Reveal answer' : 'Hide answer'}</span>
           </button>
         ) : null}
         <button
+          tabIndex={0}
           type="button"
           className="mroom-page__jump"
           aria-label="Search the house"
           title="Jump to a room by name (/)"
           onClick={onOpenPalette}
         >
-          <Search aria-hidden="true" />
+          <SearchIcon aria-hidden="true" />
           <span>Search</span>
           <kbd aria-hidden="true">/</kbd>
         </button>
@@ -214,6 +219,7 @@ export function HouseStrip({
           className="mroom-page__house"
           data-mroom-house-toggle
           data-blitz-toggle
+          tabIndex={0}
           {...tourAnchor(TOUR_ANCHORS.roomsHouse)}
           aria-expanded={houseOpen}
           aria-controls={houseOpen ? 'mroom-house-panel' : undefined}
@@ -221,7 +227,7 @@ export function HouseStrip({
           title="The house map, tonight's plan, and the record"
           onClick={onToggleHouse}
         >
-          <House aria-hidden="true" />
+          <HouseIcon aria-hidden="true" />
           <span>House</span>
         </button>
       </div>

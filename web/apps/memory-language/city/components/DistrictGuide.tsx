@@ -1,4 +1,10 @@
-import { BookOpenText, ChevronLeft, ChevronRight, LibraryBig, Route } from 'lucide-react';
+import {
+  BookOpenTextIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  LibraryBigIcon,
+  RouteIcon,
+} from 'lucide-react';
 import { Btn, chromeText, cn, focusRing } from '@linearbits/sdk/ui';
 import type { Room } from '@linearbits/rooms-3d/types';
 import { formatCount } from '@memory/chrome/format';
@@ -46,20 +52,20 @@ export function DistrictGuide({
         </Stack>
         <Grid min="6rem" fit className="mt-4">
           <Btn
-            icon={<ChevronLeft aria-hidden="true" className="rtl:-scale-x-100" />}
+            icon={<ChevronLeftIcon aria-hidden="true" className="rtl:-scale-x-100" />}
             onClick={() => onSelect(previousId)}
           >
             Previous
           </Btn>
           <Btn onClick={() => onSelect(nextId)}>
             Next
-            <ChevronRight aria-hidden="true" className="size-3.5 rtl:-scale-x-100" />
+            <ChevronRightIcon aria-hidden="true" className="size-3.5 rtl:-scale-x-100" />
           </Btn>
         </Grid>
       </section>
       <Section
         title="Route"
-        icon={Route}
+        icon={RouteIcon}
         count={rooms.length}
         resetKeys={[room.id]}
         flush
@@ -72,6 +78,7 @@ export function DistrictGuide({
               return (
                 <li key={entry.id}>
                   <button
+                    tabIndex={0}
                     type="button"
                     aria-current={current ? 'true' : undefined}
                     onClick={() => onSelect(entry.id)}
@@ -98,11 +105,11 @@ export function DistrictGuide({
         <p>{description}</p>
         <p className="flex flex-wrap gap-x-3">
           <AppLink href="/learn/memory/rooms" className={linkClass}>
-            <LibraryBig aria-hidden="true" className="size-3.5" />
+            <LibraryBigIcon aria-hidden="true" className="size-3.5" />
             Rooms &amp; Scenes
           </AppLink>
           <AppLink href="/learn/memory?drawer=grammar" className={linkClass}>
-            <BookOpenText aria-hidden="true" className="size-3.5" />
+            <BookOpenTextIcon aria-hidden="true" className="size-3.5" />
             Grammar
           </AppLink>
           <OutLink href={SOURCE_URL} className={linkClass}>

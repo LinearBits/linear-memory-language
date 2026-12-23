@@ -1,5 +1,5 @@
 import { useMemo, type ReactNode } from 'react';
-import { ArrowLeftRight, Equal, Lock } from 'lucide-react';
+import { ArrowLeftRightIcon, EqualIcon, LockIcon } from 'lucide-react';
 import { SkeletonText } from '@linearbits/design/components';
 import { useProblemBrief } from '@/surfaces/learning/sync/useProblemBrief';
 import type { ProblemBrief } from '@/content/runtimeProblemBriefs';
@@ -135,7 +135,7 @@ function Cell({
     if (side.locked) {
       return (
         <p className="psim-approach__empty">
-          <Lock aria-hidden="true" /> Locked
+          <LockIcon aria-hidden="true" /> Locked
         </p>
       );
     }
@@ -168,9 +168,9 @@ export function SimilarApproachSplit({
       if (bothSettled && leftValue == null && rightValue == null) return [];
       const same = Boolean(
         row.same &&
-          leftBrief &&
-          rightBrief &&
-          row.same(leftBrief, rightBrief, left.item, right.item),
+        leftBrief &&
+        rightBrief &&
+        row.same(leftBrief, rightBrief, left.item, right.item),
       );
       return [{ row, leftValue, rightValue, same }];
     });
@@ -184,7 +184,8 @@ export function SimilarApproachSplit({
         <p className="psim-approach__summary">
           {sameCount > 0 ? (
             <>
-              <Equal aria-hidden="true" /> {sameCount} shared {sameCount === 1 ? 'aspect' : 'aspects'}
+              <EqualIcon aria-hidden="true" /> {sameCount} shared{' '}
+              {sameCount === 1 ? 'aspect' : 'aspects'}
             </>
           ) : (
             'Side-by-side brief comparison'
@@ -192,12 +193,13 @@ export function SimilarApproachSplit({
         </p>
         {onSwap ? (
           <button
+            tabIndex={0}
             type="button"
             className="psim-approach__swap"
             aria-pressed={swapped}
             onClick={onSwap}
           >
-            <ArrowLeftRight aria-hidden="true" /> Swap sides
+            <ArrowLeftRightIcon aria-hidden="true" /> Swap sides
           </button>
         ) : null}
       </div>
@@ -220,7 +222,7 @@ export function SimilarApproachSplit({
               {row.label}
               {same ? (
                 <span className="psim-approach__same">
-                  <Equal aria-hidden="true" /> Same
+                  <EqualIcon aria-hidden="true" /> Same
                 </span>
               ) : null}
             </span>
@@ -228,7 +230,11 @@ export function SimilarApproachSplit({
               <Cell side={firstSide} brief={firstBrief} value={swapped ? rightValue : leftValue} />
             </div>
             <div role="cell" className="psim-approach__cell">
-              <Cell side={secondSide} brief={secondBrief} value={swapped ? leftValue : rightValue} />
+              <Cell
+                side={secondSide}
+                brief={secondBrief}
+                value={swapped ? leftValue : rightValue}
+              />
             </div>
           </div>
         ))}

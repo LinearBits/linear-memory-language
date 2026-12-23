@@ -100,6 +100,7 @@ export function TonightQueue({
         return (
           <li key={row.itemId}>
             <button
+              tabIndex={!row.door ? -1 : 0}
               type="button"
               className="mroom-tonight__row"
               data-state={row.state}

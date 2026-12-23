@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
 import {
-  Blend,
-  ChevronDown,
-  Dumbbell,
-  GraduationCap,
-  Timer,
+  BlendIcon,
+  ChevronDownIcon,
+  DumbbellIcon,
+  GraduationCapIcon,
+  TimerIcon,
 } from 'lucide-react';
 import {
   MemoryRoomStudyToolbar,
@@ -30,6 +30,7 @@ function TrainToggle({ open, onToggle }: Readonly<{ open: boolean; onToggle: () 
   const expanded = open || running;
   return (
     <button
+      tabIndex={0}
       type="button"
       className="mroom-dock__train"
       aria-expanded={expanded}
@@ -42,9 +43,9 @@ function TrainToggle({ open, onToggle }: Readonly<{ open: boolean; onToggle: () 
         if (!running) onToggle();
       }}
     >
-      <Dumbbell aria-hidden="true" />
+      <DumbbellIcon aria-hidden="true" />
       <span>{walk ? `Walking ${walk.index + 1}/${walk.length}` : 'Train'}</span>
-      <ChevronDown className="mroom-dock__chevron" aria-hidden="true" />
+      <ChevronDownIcon className="mroom-dock__chevron" aria-hidden="true" />
     </button>
   );
 }
@@ -94,6 +95,7 @@ function TrainPanel({
       <div className="mroom-dock__extras">
         {trainSign && hasSigns ? (
           <button
+            tabIndex={0}
             type="button"
             className="mroom-dock__extra"
             // Every sign is an answer while the plate is covered.
@@ -105,11 +107,12 @@ function TrainPanel({
             }
             onClick={() => trainSign(null)}
           >
-            <GraduationCap aria-hidden="true" />
+            <GraduationCapIcon aria-hidden="true" />
             <span>Train these signs</span>
           </button>
         ) : null}
         <button
+          tabIndex={0}
           type="button"
           className="mroom-dock__extra"
           // Both panes of a pair show their paintings, and one is this room's.
@@ -124,17 +127,18 @@ function TrainPanel({
             openPairs();
           }}
         >
-          <Blend aria-hidden="true" />
+          <BlendIcon aria-hidden="true" />
           <span>Drill pairs</span>
         </button>
         <button
+          tabIndex={blitzDisabled ? -1 : 0}
           type="button"
           className="mroom-dock__extra"
           disabled={blitzDisabled}
           title="Name the turn against the clock, across many rooms"
           onClick={onOpenSweep}
         >
-          <Timer aria-hidden="true" />
+          <TimerIcon aria-hidden="true" />
           <span>Blitz sweep</span>
         </button>
       </div>

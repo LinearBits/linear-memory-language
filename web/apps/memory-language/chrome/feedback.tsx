@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, type ReactNode, type Ref, type RefObject } from 'react';
-import { CloudOff, Search, SearchX, X } from 'lucide-react';
+import { CloudOffIcon, SearchIcon, SearchXIcon, XIcon } from 'lucide-react';
 import {
   Btn,
   cn,
@@ -33,7 +33,7 @@ export function LoadFailed({
 }) {
   return (
     <ErrorDisplay
-      icon={<CloudOff aria-hidden="true" />}
+      icon={<CloudOffIcon aria-hidden="true" />}
       title={title}
       {...(error ? { errorMessage: error } : {})}
       {...(hint ? { description: hint } : {})}
@@ -127,7 +127,7 @@ export function noMatchesEmpty({
   clearLabel = 'Clear filters',
   title,
   hint = 'Try fewer filters or a different search.',
-  icon = <SearchX />,
+  icon = <SearchXIcon />,
   action,
   focusAfterClear,
 }: {
@@ -197,7 +197,7 @@ export function SearchField({
   const clearable = Boolean(onClear && value);
   return (
     <div className={cn('relative min-w-0', className)}>
-      <Search
+      <SearchIcon
         aria-hidden="true"
         className="pointer-events-none absolute start-2.5 top-1/2 size-3.5 -translate-y-1/2 text-ink3"
       />
@@ -220,6 +220,7 @@ export function SearchField({
       />
       {clearable ? (
         <button
+          tabIndex={0}
           type="button"
           aria-label="Clear search"
           title="Clear search"
@@ -233,7 +234,7 @@ export function SearchField({
             'absolute end-1.5 top-1/2 grid size-6 -translate-y-1/2 place-items-center text-ink3 hover:bg-panel2 hover:text-ink pointer-coarse:end-0 pointer-coarse:size-[var(--studio-target-h,2.75rem)]',
           )}
         >
-          <X aria-hidden="true" className="size-3.5" />
+          <XIcon aria-hidden="true" className="size-3.5" />
         </button>
       ) : (
         slashFocus &&

@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { ArrowLeftRight, Equal, Split } from 'lucide-react';
+import { ArrowLeftRightIcon, EqualIcon, SplitIcon } from 'lucide-react';
 import { MemoryRoomSceneProvider } from '../rooms/house';
 import { MemoryRoomsCaption } from './MemoryRoomsCaption';
 import { RoomStage } from './RoomStage';
@@ -69,10 +69,10 @@ export function RoomCompare({
   const specless = !left.payload || !right.payload;
   const tools = (
     <span className="mroom-compare__tools">
-      <button type="button" onClick={onSwap}>
+      <button tabIndex={0} type="button" onClick={onSwap}>
         Swap sides
       </button>
-      <button type="button" onClick={onClear}>
+      <button tabIndex={0} type="button" onClick={onClear}>
         Close comparison
       </button>
     </span>
@@ -120,7 +120,7 @@ export function RoomCompare({
         <section className="mroom-compare__axes" aria-label="How these two rooms differ">
           <header>
             <h3>
-              <ArrowLeftRight aria-hidden="true" />
+              <ArrowLeftRightIcon aria-hidden="true" />
               No authored spec to compare
             </h3>
             <p role="status">
@@ -141,7 +141,7 @@ export function RoomCompare({
               anchor are judged on the three axes §13 says separate them, not on
               nine axes most of which they were never going to share. */}
               <h3>
-                <ArrowLeftRight aria-hidden="true" />
+                <ArrowLeftRightIcon aria-hidden="true" />
                 {sharesAnchor
                   ? `Same anchor · ${corpusDifferences} of 3 distinguishing axes ${corpusDifferences === 1 ? 'differs' : 'differ'}`
                   : `${differences} of ${rows.length} axes ${differences === 1 ? 'differs' : 'differ'}`}
@@ -161,7 +161,7 @@ export function RoomCompare({
               {rows.map((row) => (
                 <div key={row.axis} data-same={row.same ? 'true' : 'false'}>
                   <dt>
-                    {row.same ? <Equal aria-hidden="true" /> : <Split aria-hidden="true" />}
+                    {row.same ? <EqualIcon aria-hidden="true" /> : <SplitIcon aria-hidden="true" />}
                     {row.label}
                     <span className="sr-only">{row.same ? ' — the same' : ' — differs'}</span>
                   </dt>

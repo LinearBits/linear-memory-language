@@ -170,7 +170,11 @@ describe('MemoryRoomStudySlots', () => {
         { keys: 'L', label: 'Spatial' },
         { keys: 'S', label: 'Similar' },
       ],
-      helpFooter: <button type="button">Letter keys</button>,
+      helpFooter: (
+        <button tabIndex={0} type="button">
+          Letter keys
+        </button>
+      ),
     });
     const sheet = openHelp();
     const title = sheet.querySelector('h3.mroom-help__extras-title')!;
@@ -200,7 +204,11 @@ describe('MemoryRoomStudySlots', () => {
         { keys: 'L', label: 'Spatial' },
         { keys: 'S', label: 'Similar' },
       ],
-      helpFooter: <button type="button">Letter keys</button>,
+      helpFooter: (
+        <button tabIndex={0} type="button">
+          Letter keys
+        </button>
+      ),
     });
     const layer = openFullPlate();
     const sheet = openHelp();

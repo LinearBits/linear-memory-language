@@ -95,7 +95,7 @@ const noCode = sceneWith([
 function PointAt({ factId }: Readonly<{ factId: string }>) {
   const { previewFocus } = useMemoryRoomScene();
   return (
-    <button type="button" onClick={() => previewFocus({ factId })}>
+    <button tabIndex={0} type="button" onClick={() => previewFocus({ factId })}>
       Point at {factId}
     </button>
   );

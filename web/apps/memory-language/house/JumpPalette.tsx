@@ -16,7 +16,7 @@
  * palette never has to hunt for the button.
  */
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
-import { Lock, X } from 'lucide-react';
+import { LockIcon, XIcon } from 'lucide-react';
 import type { WalkScope } from '@/lib/navigation/memoryRoomsRoute';
 import { countLabel } from '@/lib/utils/plural';
 import { useFocusTrap } from '@/lib/utils/useFocusTrap';
@@ -251,6 +251,7 @@ export function JumpPalette({
           />
           {query ? (
             <button
+              tabIndex={0}
               type="button"
               aria-label="Clear room filter"
               onClick={() => {
@@ -260,7 +261,7 @@ export function JumpPalette({
               }}
               className="absolute right-2 grid h-6 w-6 place-items-center rounded text-ink3 hover:text-ink"
             >
-              <X className="h-3.5 w-3.5" aria-hidden="true" />
+              <XIcon className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
           ) : null}
         </div>
@@ -324,7 +325,7 @@ export function JumpPalette({
                   ) : null}
                   {entry.locked ? (
                     <span className="mroom-jump__row-badge">
-                      <Lock aria-hidden="true" /> Locked
+                      <LockIcon aria-hidden="true" /> Locked
                     </span>
                   ) : null}
                 </div>

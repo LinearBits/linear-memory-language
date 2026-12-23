@@ -65,8 +65,7 @@ export function filterRooms(
   const needle = searchable(query);
   return rooms.filter(
     (room) =>
-      (!courseId || room.courseId === courseId) &&
-      (!needle || roomHaystack(room).includes(needle)),
+      (!courseId || room.courseId === courseId) && (!needle || roomHaystack(room).includes(needle)),
   );
 }
 

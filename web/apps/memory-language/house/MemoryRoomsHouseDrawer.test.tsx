@@ -15,7 +15,7 @@ function renderDrawer({
   const handlers = { onPanel: vi.fn(), onClose: vi.fn(), onBlitz: vi.fn() };
   const view = render(
     <>
-      <button type="button" data-mroom-house-toggle>
+      <button tabIndex={0} type="button" data-mroom-house-toggle>
         House
       </button>
       <MemoryRoomsHouseDrawer open={open} panel={panel} blitzDisabled={blitzDisabled} {...handlers}>
@@ -82,7 +82,7 @@ describe('MemoryRoomsHouseDrawer', () => {
 
     rerender(
       <>
-        <button type="button" data-mroom-house-toggle>
+        <button tabIndex={0} type="button" data-mroom-house-toggle>
           House
         </button>
         <MemoryRoomsHouseDrawer

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Eye, EyeOff } from 'lucide-react';
+import { EyeIcon, EyeOffIcon } from 'lucide-react';
 import {
   CRAFTED_DIORAMA_ROOMS,
   type CraftedRoomPlateSpec,
@@ -33,6 +33,7 @@ function RoomPlateCard({ room }: { readonly room: CraftedRoomPlateSpec }) {
           </>
         ) : null}
         <button
+          tabIndex={0}
           type="button"
           className="mldio-reveal-btn is-ghost"
           style={{ marginTop: 'auto' }}
@@ -41,12 +42,12 @@ function RoomPlateCard({ room }: { readonly room: CraftedRoomPlateSpec }) {
         >
           {open ? (
             <>
-              <EyeOff size={13} aria-hidden="true" />
+              <EyeOffIcon size={13} aria-hidden="true" />
               <span>Hide invariant</span>
             </>
           ) : (
             <>
-              <Eye size={13} aria-hidden="true" />
+              <EyeIcon size={13} aria-hidden="true" />
               <span>Reveal invariant &amp; code</span>
             </>
           )}
@@ -90,6 +91,7 @@ export function CraftedRoomsGallery() {
         <div className="mldio-links" role="group" aria-label="Filter crafted room plates">
           {(['all', 'SQL & Relational', 'Core Missing & Fixed'] as const).map((item) => (
             <button
+              tabIndex={0}
               key={item}
               type="button"
               aria-pressed={group === item}

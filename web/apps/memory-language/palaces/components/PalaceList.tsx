@@ -1,4 +1,4 @@
-import { Footprints } from 'lucide-react';
+import { FootprintsIcon } from 'lucide-react';
 import { Badge, chromeText, cn } from '@linearbits/sdk/ui';
 import { ButtonLink } from '@memory/chrome/controls';
 import { formatCount } from '@memory/chrome/format';
@@ -94,7 +94,7 @@ export function PalaceList({
                 <td className={cn(CELL, 'text-end')} data-print="hide">
                   <ButtonLink
                     to={palacePlayPath(palace.id)}
-                    icon={<Footprints aria-hidden="true" className="size-3.5" />}
+                    icon={<FootprintsIcon aria-hidden="true" className="size-3.5" />}
                   >
                     {done > 0 ? 'Continue' : 'Walk'}
                     <span className="sr-only"> {palace.name}</span>

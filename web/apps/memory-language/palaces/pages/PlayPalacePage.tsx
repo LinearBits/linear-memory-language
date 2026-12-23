@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, Castle } from 'lucide-react';
+import { ArrowLeftIcon, CastleIcon } from 'lucide-react';
 import { ButtonLink } from '@memory/chrome/controls';
 import { Page } from '@memory/chrome/Page';
 import { PalaceWorldStage } from '../PalaceWorldStage';
@@ -11,7 +11,7 @@ function GalleryLink() {
   return (
     <ButtonLink
       to={PALACES_HOME}
-      icon={<ArrowLeft aria-hidden="true" className="rtl:-scale-x-100" />}
+      icon={<ArrowLeftIcon aria-hidden="true" className="rtl:-scale-x-100" />}
     >
       Palace gallery
     </ButtonLink>
@@ -28,7 +28,7 @@ export default function PlayPalacePage() {
 
   if (!palace) {
     return (
-      <Page icon={Castle} eyebrow="Memory Palaces" title="Palace not found">
+      <Page icon={CastleIcon} eyebrow="Memory Palaces" title="Palace not found">
         <PalaceWorldStage
           worldId={worldId}
           onExit={exit}
@@ -40,7 +40,7 @@ export default function PlayPalacePage() {
   }
 
   return (
-    <Page icon={Castle} eyebrow="Memory Palaces" title={palace.name} fill>
+    <Page icon={CastleIcon} eyebrow="Memory Palaces" title={palace.name} fill>
       <PalaceWorldStage
         worldId={palace.id}
         onExit={exit}

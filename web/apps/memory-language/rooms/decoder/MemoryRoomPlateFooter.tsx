@@ -324,6 +324,7 @@ export function MemoryRoomPlateFooter({
           return (
             <li key={person.id} data-character={person.id}>
               <button
+                tabIndex={0}
                 type="button"
                 className="mroom-plate-footer__person"
                 data-role={person.roleId}

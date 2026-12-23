@@ -110,22 +110,34 @@ function Controls() {
   const { setDotsDrill } = useMemoryRoomStudyActivity();
   return (
     <div>
-      <button type="button" onClick={() => pinFocus({ hotspotId: 'walkers', factId: 'anchor' })}>
+      <button
+        tabIndex={0}
+        type="button"
+        onClick={() => pinFocus({ hotspotId: 'walkers', factId: 'anchor' })}
+      >
         Pin walkers
       </button>
-      <button type="button" onClick={() => pinFocus({ hotspotId: 'book', factId: 'ledger' })}>
+      <button
+        tabIndex={0}
+        type="button"
+        onClick={() => pinFocus({ hotspotId: 'book', factId: 'ledger' })}
+      >
         Pin ledger
       </button>
-      <button type="button" onClick={() => pinFocus({ hotspotId: 'gate', factId: 'door' })}>
+      <button
+        tabIndex={0}
+        type="button"
+        onClick={() => pinFocus({ hotspotId: 'gate', factId: 'door' })}
+      >
         Pin gate
       </button>
-      <button type="button" onClick={clearFocus}>
+      <button tabIndex={0} type="button" onClick={clearFocus}>
         Clear
       </button>
-      <button type="button" onClick={() => setMode('recall')}>
+      <button tabIndex={0} type="button" onClick={() => setMode('recall')}>
         Recall
       </button>
-      <button type="button" onClick={() => setDotsDrill(true)}>
+      <button tabIndex={0} type="button" onClick={() => setDotsDrill(true)}>
         Drill
       </button>
     </div>

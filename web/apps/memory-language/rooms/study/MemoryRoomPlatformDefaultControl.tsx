@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Globe2, Star } from 'lucide-react';
+import { Globe2Icon, StarIcon } from 'lucide-react';
 import {
   adminEmailAllowedForProfile,
   isAdminTier,
@@ -63,7 +63,7 @@ export function MemoryRoomPlatformDefaultControl({
     if (!showBadge) return null;
     return (
       <span className="mroom-plate__pick-badge" data-pick="platform">
-        <Globe2 aria-hidden="true" /> Platform default
+        <Globe2Icon aria-hidden="true" /> Platform default
       </span>
     );
   }
@@ -71,6 +71,7 @@ export function MemoryRoomPlatformDefaultControl({
   return (
     <>
       <button
+        tabIndex={0}
         ref={buttonRef}
         type="button"
         className="mroom-plate__pick-action"
@@ -79,7 +80,7 @@ export function MemoryRoomPlatformDefaultControl({
         aria-controls={open ? id : undefined}
         onClick={() => setOpen((value) => !value)}
       >
-        <Star aria-hidden="true" />
+        <StarIcon aria-hidden="true" />
         <span className="mroom-plate__platform-action-label">Set platform default</span>
       </button>
       {open && typeof document !== 'undefined'
@@ -153,6 +154,7 @@ export function MemoryRoomPlatformDefaultControl({
                 />
                 <div className="mroom-plate__platform-actions">
                   <button
+                    tabIndex={saving ? -1 : 0}
                     type="button"
                     disabled={saving}
                     onClick={() => {
@@ -162,7 +164,7 @@ export function MemoryRoomPlatformDefaultControl({
                   >
                     Cancel
                   </button>
-                  <button type="submit" disabled={saving || Boolean(reasonError)}>
+                  <button tabIndex={0} type="submit" disabled={saving || Boolean(reasonError)}>
                     {saving ? 'Saving…' : 'Save default'}
                   </button>
                 </div>

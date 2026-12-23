@@ -1,16 +1,16 @@
 import {
-  BrainCircuit,
-  Code2,
-  Crosshair,
-  ExternalLink,
-  Footprints,
-  Keyboard,
-  Languages,
-  Lightbulb,
-  Maximize2,
-  Minimize2,
-  Tags,
-  Volume2,
+  BrainCircuitIcon,
+  Code2Icon,
+  CrosshairIcon,
+  ExternalLinkIcon,
+  FootprintsIcon,
+  KeyboardIcon,
+  LanguagesIcon,
+  LightbulbIcon,
+  Maximize2Icon,
+  Minimize2Icon,
+  TagsIcon,
+  Volume2Icon,
 } from 'lucide-react';
 import { useMemoryRoomScene } from '../decoder/MemoryRoomSceneProvider';
 import { memoryRoomDotsDrillReady } from './DotsDrill';
@@ -131,6 +131,7 @@ export function MemoryRoomStudyToolbar({
     >
       {controls.includes('annotations') ? (
         <button
+          tabIndex={!hasDots || dotsDrill ? -1 : 0}
           type="button"
           className="mroom-tools__button"
           data-cluster={STUDY_CLUSTER.annotations}
@@ -149,7 +150,7 @@ export function MemoryRoomStudyToolbar({
           }
           onClick={() => setAnnotations(!annotations)}
         >
-          <Tags aria-hidden="true" />
+          <TagsIcon aria-hidden="true" />
           <span>Annotations</span>
           <Hint control="annotations" show={list} />
           <kbd aria-hidden="true">A</kbd>
@@ -158,6 +159,7 @@ export function MemoryRoomStudyToolbar({
 
       {controls.includes('walk') ? (
         <button
+          tabIndex={!isVerified || (dotsDrill && !walk) ? -1 : 0}
           type="button"
           className="mroom-tools__button"
           data-cluster={STUDY_CLUSTER.walk}
@@ -175,7 +177,7 @@ export function MemoryRoomStudyToolbar({
           }
           onClick={() => (walk ? stopWalk() : startWalk())}
         >
-          <Footprints aria-hidden="true" />
+          <FootprintsIcon aria-hidden="true" />
           <span>Walk</span>
           <Hint control="walk" show={list} />
           <kbd aria-hidden="true">W</kbd>
@@ -184,6 +186,7 @@ export function MemoryRoomStudyToolbar({
 
       {controls.includes('clues') && rail ? (
         <button
+          tabIndex={0}
           type="button"
           className="mroom-tools__button"
           data-cluster={STUDY_CLUSTER.clues}
@@ -206,7 +209,7 @@ export function MemoryRoomStudyToolbar({
             rail.selectTab('clues');
           }}
         >
-          <Lightbulb aria-hidden="true" />
+          <LightbulbIcon aria-hidden="true" />
           <span>Clues</span>
           <Hint control="clues" show={list} />
         </button>
@@ -214,6 +217,7 @@ export function MemoryRoomStudyToolbar({
 
       {narrationEnabled && controls.includes('narrate') ? (
         <button
+          tabIndex={0}
           type="button"
           className="mroom-tools__button"
           data-cluster={STUDY_CLUSTER.narrate}
@@ -234,7 +238,7 @@ export function MemoryRoomStudyToolbar({
             if (next && !walk) startWalk();
           }}
         >
-          <Volume2 aria-hidden="true" />
+          <Volume2Icon aria-hidden="true" />
           <span>Aloud</span>
           <Hint control="narrate" show={list} />
           <kbd aria-hidden="true">N</kbd>
@@ -243,6 +247,7 @@ export function MemoryRoomStudyToolbar({
 
       {controls.includes('dots-drill') ? (
         <button
+          tabIndex={0}
           type="button"
           className="mroom-tools__button"
           data-cluster={STUDY_CLUSTER['dots-drill']}
@@ -260,7 +265,7 @@ export function MemoryRoomStudyToolbar({
             setDotsDrill(!dotsDrill);
           }}
         >
-          <Crosshair aria-hidden="true" />
+          <CrosshairIcon aria-hidden="true" />
           <span>Place</span>
           <Hint control="dots-drill" show={list} />
           <kbd aria-hidden="true">D</kbd>
@@ -269,6 +274,7 @@ export function MemoryRoomStudyToolbar({
 
       {controls.includes('recall') ? (
         <button
+          tabIndex={!isVerified ? -1 : 0}
           type="button"
           className="mroom-tools__button"
           data-cluster={STUDY_CLUSTER.recall}
@@ -282,7 +288,7 @@ export function MemoryRoomStudyToolbar({
           }
           onClick={() => setMode(mode === 'recall' ? 'study' : 'recall')}
         >
-          <BrainCircuit aria-hidden="true" />
+          <BrainCircuitIcon aria-hidden="true" />
           <span>Recall</span>
           <Hint control="recall" show={list} />
           <kbd aria-hidden="true">R</kbd>
@@ -291,6 +297,7 @@ export function MemoryRoomStudyToolbar({
 
       {controls.includes('code') ? (
         <button
+          tabIndex={0}
           type="button"
           className="mroom-tools__button"
           data-cluster={STUDY_CLUSTER.code}
@@ -299,7 +306,7 @@ export function MemoryRoomStudyToolbar({
           title={`${codeOpen ? 'Hide' : 'Show'} the solution (C)`}
           onClick={() => setCodeOpen(!codeOpen)}
         >
-          <Code2 aria-hidden="true" />
+          <Code2Icon aria-hidden="true" />
           <span>Code</span>
           <Hint control="code" show={list} />
           <kbd aria-hidden="true">C</kbd>
@@ -308,6 +315,7 @@ export function MemoryRoomStudyToolbar({
 
       {controls.includes('immersive') ? (
         <button
+          tabIndex={0}
           type="button"
           className="mroom-tools__button"
           data-cluster={STUDY_CLUSTER.immersive}
@@ -317,7 +325,7 @@ export function MemoryRoomStudyToolbar({
           title={immersive ? 'Leave the full plate (F)' : 'Fill the screen with the plate (F)'}
           onClick={() => setImmersive(!immersive)}
         >
-          {immersive ? <Minimize2 aria-hidden="true" /> : <Maximize2 aria-hidden="true" />}
+          {immersive ? <Minimize2Icon aria-hidden="true" /> : <Maximize2Icon aria-hidden="true" />}
           <span>{immersive ? (compact ? 'Leave' : 'Leave full plate') : 'Full plate'}</span>
           <Hint control="immersive" show={list} />
           <kbd aria-hidden="true">F</kbd>
@@ -326,6 +334,7 @@ export function MemoryRoomStudyToolbar({
 
       {controls.includes('language') && languageEnabled ? (
         <button
+          tabIndex={0}
           type="button"
           className="mroom-tools__button"
           data-cluster={STUDY_CLUSTER.language}
@@ -334,7 +343,7 @@ export function MemoryRoomStudyToolbar({
           title="Learn Spatial — the City Decoder picture quiz"
           onClick={() => setLanguageQuizOpen(true)}
         >
-          <Languages aria-hidden="true" />
+          <LanguagesIcon aria-hidden="true" />
           <span>Spatial</span>
           <Hint control="language" show={list} />
         </button>
@@ -347,7 +356,7 @@ export function MemoryRoomStudyToolbar({
           href={pageHref}
           aria-label="Open room page"
         >
-          <ExternalLink aria-hidden="true" />
+          <ExternalLinkIcon aria-hidden="true" />
           <span>Open room page</span>
           <Hint control="page" show={list} />
         </a>
@@ -355,6 +364,7 @@ export function MemoryRoomStudyToolbar({
 
       {help ? (
         <button
+          tabIndex={0}
           type="button"
           className="mroom-tools__button mroom-tools__button--quiet"
           aria-pressed={helpOpen}
@@ -362,7 +372,7 @@ export function MemoryRoomStudyToolbar({
           title="Keyboard shortcuts (?)"
           onClick={() => setHelpOpen(!helpOpen)}
         >
-          <Keyboard aria-hidden="true" />
+          <KeyboardIcon aria-hidden="true" />
           {list ? (
             <>
               <span aria-hidden="true">Shortcuts</span>

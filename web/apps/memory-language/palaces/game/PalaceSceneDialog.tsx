@@ -51,6 +51,7 @@ export function PalaceSceneDialog({
             <h2 id="scene-dialog-title">{activeScene.scene.title}</h2>
           </div>
           <button
+            tabIndex={0}
             className="scene-dialog__close"
             type="button"
             onClick={onClose}
@@ -85,6 +86,7 @@ export function PalaceSceneDialog({
             </div>
           ) : (
             <button
+              tabIndex={0}
               ref={firstDialogButtonRef}
               className="scene-dialog__reveal"
               type="button"
@@ -171,6 +173,7 @@ export function PalaceSceneDialog({
         ) : null}
         <div className="scene-dialog__actions">
           <button
+            tabIndex={!answerRevealed || activeRemembered ? -1 : 0}
             ref={answerRevealed ? firstDialogButtonRef : undefined}
             className={`scene-dialog__remember${activeRemembered ? ' is-complete' : ''}`}
             type="button"
@@ -180,6 +183,7 @@ export function PalaceSceneDialog({
             {activeRemembered ? '✓ Remembered' : 'Mark as remembered'}
           </button>
           <button
+            tabIndex={0}
             ref={continueDialogButtonRef}
             className="scene-dialog__continue"
             type="button"
@@ -229,10 +233,10 @@ export function PalaceMasteryDialog({
           Ada and Bit have restored all {sceneCount} objects in {palaceName}.
         </p>
         <div className="mastery-panel__actions">
-          <button ref={masteryButtonRef} type="button" onClick={onReplay}>
+          <button tabIndex={0} ref={masteryButtonRef} type="button" onClick={onReplay}>
             Walk it again
           </button>
-          <button type="button" onClick={onExit}>
+          <button tabIndex={0} type="button" onClick={onExit}>
             Choose another palace
           </button>
         </div>
