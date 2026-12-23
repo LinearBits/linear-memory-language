@@ -1,4 +1,6 @@
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
+import { useQuery } from '@tanstack/react-query';
+import { useAppRuntime } from '@/lib/runtime/RuntimeContext';
 import { LayoutGridIcon, ListIcon } from 'lucide-react';
 import { cn, focusRing } from '@linearbits/sdk/ui';
 import { canonicalItemId } from '@/lib/content/itemAliases';
@@ -68,30 +70,30 @@ export function FoyerSplitCatalog({
   onOpenPalette,
   queueContent,
 }: FoyerSplitCatalogProps) {
+  const runtime = useAppRuntime();
   const [selectedWing, setSelectedWing] = useState<string>('all');
   const [query, setQuery] = useState('');
   const [view, setView] = usePref<'grid' | 'list'>('mroom.foyer.view', 'grid');
-  const [catalogMap, setCatalogMap] = useState<ReadonlyMap<string, GalleryRoom>>(new Map());
 
-  useEffect(() => {
-    let active = true;
-    loadRoomCatalog()
-      .then((rooms) => {
-        if (!active) return;
-        const map = new Map<string, GalleryRoom>();
-        for (const room of rooms) {
-          map.set(room.id, room);
-          map.set(canonicalItemId(room.id), room);
-        }
-        setCatalogMap(map);
-      })
-      .catch(() => {
-        // Static room catalog is optional (offline unit tests or restricted previews).
-      });
-    return () => {
-      active = false;
-    };
-  }, []);
+  const catalogQuery = useQuery(
+    {
+      queryKey: ['memory-language', 'room-catalog'],
+      // Static room catalog is optional (offline unit tests or restricted previews).
+      queryFn: ({ signal }) => loadRoomCatalog(signal),
+      staleTime: Infinity,
+      retry: false,
+    },
+    runtime.queryClient,
+  );
+
+  const catalogMap = useMemo<ReadonlyMap<string, GalleryRoom>>(() => {
+    const map = new Map<string, GalleryRoom>();
+    for (const room of catalogQuery.data ?? []) {
+      map.set(room.id, room);
+      map.set(canonicalItemId(room.id), room);
+    }
+    return map;
+  }, [catalogQuery.data]);
 
   const doorSearchIndex = useMemo(() => {
     const index = new Map<

@@ -8,6 +8,8 @@
  * and capped so a long walk through the house cannot grow it without bound.
  */
 import { useCallback, useSyncExternalStore } from 'react';
+import { createRuntimeToken, type AppRuntime } from '@/lib/runtime/appRuntimeTypes';
+import { useAppRuntime } from '@/lib/runtime/RuntimeContext';
 import {
   readStorageText,
   removeStorageValue,
@@ -29,24 +31,19 @@ export type SignsMetLog = Readonly<Record<string, readonly string[]>>;
 const EMPTY_LOG: SignsMetLog = {};
 
 type Listener = () => void;
-const listeners = new Set<Listener>();
 
-function emit() {
-  for (const listener of listeners) listener();
+interface SignsMetStore {
+  readonly listeners: Set<Listener>;
+  /** Identity-stable: useSyncExternalStore re-renders forever on a fresh object per read. */
+  cacheRaw: string | null;
+  cacheLog: SignsMetLog;
+  temporaryLog: SignsMetLog;
+  readonly emit: () => void;
+  readonly subscribe: (listener: Listener) => () => void;
+  readonly snapshot: () => SignsMetLog;
 }
 
-function onStorageEvent(event: StorageEvent) {
-  if (event.key === KEY || event.key === null) emit();
-}
-
-function subscribe(listener: Listener) {
-  if (listeners.size === 0) window.addEventListener('storage', onStorageEvent);
-  listeners.add(listener);
-  return () => {
-    listeners.delete(listener);
-    if (listeners.size === 0) window.removeEventListener('storage', onStorageEvent);
-  };
-}
+const SIGNS_MET_TOKEN = createRuntimeToken<SignsMetStore>('memory-language/signsMet');
 
 function readRaw(): string | null {
   try {
@@ -78,32 +75,57 @@ function parse(raw: string | null): SignsMetLog {
   }
 }
 
-/** Identity-stable: useSyncExternalStore re-renders forever on a fresh object per read. */
-let cacheRaw: string | null = null;
-let cacheLog: SignsMetLog = EMPTY_LOG;
-let temporaryLog: SignsMetLog = EMPTY_LOG;
-
-onAccountStateCleared(() => {
-  temporaryLog = EMPTY_LOG;
-  emit();
-});
-
-function snapshot(): SignsMetLog {
-  const raw = readRaw();
-  if (raw !== cacheRaw) {
-    cacheRaw = raw;
-    cacheLog = parse(raw);
-  }
-  return cacheLog;
+function signsMetStore(runtime: AppRuntime): SignsMetStore {
+  return runtime.get(SIGNS_MET_TOKEN, (rt) => {
+    const onStorageEvent = (event: StorageEvent) => {
+      if (event.key === KEY || event.key === null) store.emit();
+    };
+    const store: SignsMetStore = {
+      listeners: new Set<Listener>(),
+      cacheRaw: null,
+      cacheLog: EMPTY_LOG,
+      temporaryLog: EMPTY_LOG,
+      emit() {
+        for (const listener of store.listeners) listener();
+      },
+      subscribe(listener: Listener) {
+        if (store.listeners.size === 0) window.addEventListener('storage', onStorageEvent);
+        store.listeners.add(listener);
+        return () => {
+          store.listeners.delete(listener);
+          if (store.listeners.size === 0) window.removeEventListener('storage', onStorageEvent);
+        };
+      },
+      snapshot() {
+        const raw = readRaw();
+        if (raw !== store.cacheRaw) {
+          store.cacheRaw = raw;
+          store.cacheLog = parse(raw);
+        }
+        return store.cacheLog;
+      },
+    };
+    const clear = () => {
+      store.cacheRaw = null;
+      store.cacheLog = EMPTY_LOG;
+      store.temporaryLog = EMPTY_LOG;
+      store.emit();
+    };
+    rt.onAccountReset(clear);
+    onAccountStateCleared(clear);
+    return store;
+  });
 }
 
 export function recordSignsMet(
+  runtime: AppRuntime,
   itemId: string,
   artKeys: readonly string[],
   savePersonalization = true,
 ): void {
   if (!itemId || !artKeys.length) return;
-  const log = savePersonalization ? snapshot() : temporaryLog;
+  const store = signsMetStore(runtime);
+  const log = savePersonalization ? store.snapshot() : store.temporaryLog;
   // A room already logged as the latest visit of every one of its signs has
   // nothing to add; rewriting it on every remount would churn other tabs.
   if (artKeys.every((artKey) => log[artKey]?.at(-1) === itemId)) return;
@@ -123,15 +145,16 @@ export function recordSignsMet(
       // Private mode or a full store: the room simply is not remembered.
     }
   } else {
-    temporaryLog = keys;
+    store.temporaryLog = keys;
   }
-  emit();
+  store.emit();
 }
 
 export function useSignsMetLog(): SignsMetLog {
+  const store = signsMetStore(useAppRuntime());
   const { canMark } = usePersonalizationAccess();
-  const read = useCallback(() => (canMark ? snapshot() : temporaryLog), [canMark]);
-  return useSyncExternalStore(subscribe, read, () => EMPTY_LOG);
+  const read = useCallback(() => (canMark ? store.snapshot() : store.temporaryLog), [canMark, store]);
+  return useSyncExternalStore(store.subscribe, read, () => EMPTY_LOG);
 }
 
 /**
@@ -148,14 +171,15 @@ export function signsMetSummary(
   return { total: keys.length, met, fresh: keys.length - met };
 }
 
-export function resetSignsMetForTests(): void {
+export function resetSignsMetForTests(runtime: AppRuntime): void {
   try {
     removeStorageValue(KEY);
   } catch {
     // Nothing to clear.
   }
-  cacheRaw = null;
-  cacheLog = EMPTY_LOG;
-  temporaryLog = EMPTY_LOG;
-  emit();
+  const store = signsMetStore(runtime);
+  store.cacheRaw = null;
+  store.cacheLog = EMPTY_LOG;
+  store.temporaryLog = EMPTY_LOG;
+  store.emit();
 }

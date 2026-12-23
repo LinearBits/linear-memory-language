@@ -1,6 +1,7 @@
 import type { PalaceDefinition } from '../../palaces';
 import type { Facing, RoomArtDirection, SpriteAtlasDefinition } from '../roomArt';
 import type { Point } from '../roomEngine';
+import type { BoundedCanvasCache } from './canvasCache';
 
 export type AssetMap = ReadonlyMap<string, HTMLImageElement>;
 
@@ -22,6 +23,7 @@ export type RoomRenderState = CharacterRenderState & {
   nearestSceneId: string | null;
   guidedSceneId: string | null;
   routeDestination: Point | null;
+  staticCache?: BoundedCanvasCache;
 };
 
 /** Converts `#rrggbb` hex strings to `rgba(...)`, passing other colors through unchanged. */

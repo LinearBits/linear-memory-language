@@ -2,6 +2,8 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { createTestRuntime } from '@/lib/runtime/createAppRuntime';
+import { RuntimeProvider } from '@/lib/runtime/RuntimeContext';
 import type { GalleryRoom, RoomSpec } from '../lib/catalog';
 import CityPage from './CityPage';
 import GrammarPage from './GrammarPage';
@@ -77,16 +79,19 @@ function Search() {
 }
 
 function renderAt(path: string) {
+  const runtime = createTestRuntime();
   return render(
-    <MemoryRouter initialEntries={[path]}>
-      <Routes>
-        <Route path="/learn/memory/city" element={<CityPage />} />
-        <Route path="/learn/memory/city/rooms" element={<RoomLibraryPage />} />
-        <Route path="/learn/memory/city/rooms/:slug" element={<RoomDetailPage />} />
-        <Route path="/learn/memory/city/grammar" element={<GrammarPage />} />
-      </Routes>
-      <Search />
-    </MemoryRouter>,
+    <RuntimeProvider runtime={runtime}>
+      <MemoryRouter initialEntries={[path]}>
+        <Routes>
+          <Route path="/learn/memory/city" element={<CityPage />} />
+          <Route path="/learn/memory/city/rooms" element={<RoomLibraryPage />} />
+          <Route path="/learn/memory/city/rooms/:slug" element={<RoomDetailPage />} />
+          <Route path="/learn/memory/city/grammar" element={<GrammarPage />} />
+        </Routes>
+        <Search />
+      </MemoryRouter>
+    </RuntimeProvider>,
   );
 }
 

@@ -1,10 +1,17 @@
 /** @vitest-environment happy-dom */
-import { act, renderHook } from '@testing-library/react';
+import { createElement, type ReactNode } from 'react';
+import { act, cleanup, renderHook } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { createTestRuntime } from '@/lib/runtime/createAppRuntime';
+import { RuntimeProvider } from '@/lib/runtime/RuntimeContext';
 import { STORAGE_KEYS } from '@/store/storageKeys';
 import { recordSignsMet, resetSignsMetForTests, signsMetSummary, useSignsMetLog } from './signsMet';
 
 const KEY = STORAGE_KEYS.MEMORY_ROOMS_SIGNS_MET;
+
+let runtime = createTestRuntime();
+const wrapper = ({ children }: { children: ReactNode }) =>
+  createElement(RuntimeProvider, { runtime }, children);
 
 function stored() {
   return JSON.parse(localStorage.getItem(KEY) ?? 'null') as {
@@ -14,23 +21,26 @@ function stored() {
 }
 
 afterEach(() => {
+  cleanup();
   vi.restoreAllMocks();
-  resetSignsMetForTests();
+  resetSignsMetForTests(runtime);
+  runtime.dispose();
+  runtime = createTestRuntime();
   localStorage.clear();
 });
 
 describe('signs met', () => {
   it('keeps free visits out of the saved signs log', () => {
-    recordSignsMet('free-room', ['beacon/long-arms'], false);
+    recordSignsMet(runtime, 'free-room', ['beacon/long-arms'], false);
     expect(stored()).toBeNull();
-    recordSignsMet('pro-room', ['beacon/long-arms']);
+    recordSignsMet(runtime, 'pro-room', ['beacon/long-arms']);
     expect(stored()?.keys['beacon/long-arms']).toEqual(['pro-room']);
   });
 
   it('logs art keys per room under a versioned key', () => {
     expect(KEY).toBe('linear-pad:memory-rooms:signs-met:v1');
-    recordSignsMet('two-sum-sorted', ['beacon/long-arms', 'setting/pantry-run']);
-    recordSignsMet('3sum', ['beacon/long-arms']);
+    recordSignsMet(runtime, 'two-sum-sorted', ['beacon/long-arms', 'setting/pantry-run']);
+    recordSignsMet(runtime, '3sum', ['beacon/long-arms']);
     expect(stored()).toEqual({
       version: 1,
       keys: {
@@ -41,7 +51,8 @@ describe('signs met', () => {
   });
 
   it('keeps the latest fifty rooms per sign', () => {
-    for (let index = 0; index < 60; index += 1) recordSignsMet(`room-${index}`, ['prop/bare-hook']);
+    for (let index = 0; index < 60; index += 1)
+      recordSignsMet(runtime, `room-${index}`, ['prop/bare-hook']);
     const rooms = stored()!.keys['prop/bare-hook']!;
     expect(rooms).toHaveLength(50);
     expect(rooms[0]).toBe('room-10');
@@ -49,7 +60,7 @@ describe('signs met', () => {
   });
 
   it('forgets the least recently met signs past four hundred', () => {
-    for (let index = 0; index < 405; index += 1) recordSignsMet('room', [`prop/p${index}`]);
+    for (let index = 0; index < 405; index += 1) recordSignsMet(runtime, 'room', [`prop/p${index}`]);
     const keys = Object.keys(stored()!.keys);
     expect(keys).toHaveLength(400);
     expect(keys[0]).toBe('prop/p5');
@@ -57,7 +68,7 @@ describe('signs met', () => {
 
   it('ignores garbage and a log from another version', () => {
     localStorage.setItem(KEY, '{"version":0,"keys":{"a":["x"]}}');
-    const { result } = renderHook(() => useSignsMetLog());
+    const { result } = renderHook(() => useSignsMetLog(), { wrapper });
     expect(result.current).toEqual({});
     localStorage.setItem(KEY, 'not json');
     act(() => window.dispatchEvent(new StorageEvent('storage', { key: KEY })));
@@ -79,8 +90,8 @@ describe('signs met', () => {
     const real = globalThis.localStorage;
     Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: throwing });
     try {
-      const { result, unmount } = renderHook(() => useSignsMetLog());
-      expect(() => recordSignsMet('two-sum-sorted', ['beacon/long-arms'])).not.toThrow();
+      const { result, unmount } = renderHook(() => useSignsMetLog(), { wrapper });
+      expect(() => recordSignsMet(runtime, 'two-sum-sorted', ['beacon/long-arms'])).not.toThrow();
       expect(throwing.getItem).toHaveBeenCalled();
       expect(throwing.setItem).toHaveBeenCalled();
       expect(result.current).toEqual({});
@@ -91,8 +102,8 @@ describe('signs met', () => {
   });
 
   it('re-renders when a room is recorded', () => {
-    const { result } = renderHook(() => useSignsMetLog());
-    act(() => recordSignsMet('two-sum-sorted', ['beacon/long-arms']));
+    const { result } = renderHook(() => useSignsMetLog(), { wrapper });
+    act(() => recordSignsMet(runtime, 'two-sum-sorted', ['beacon/long-arms']));
     expect(result.current).toEqual({ 'beacon/long-arms': ['two-sum-sorted'] });
   });
 });

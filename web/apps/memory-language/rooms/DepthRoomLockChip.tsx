@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { LayersIcon, LockIcon } from 'lucide-react';
+import { useAppRuntime } from '@/lib/runtime/RuntimeContext';
 import {
   DEPTH_ROOMS,
   publishedDepthRoomIds,
@@ -16,22 +17,21 @@ export function DepthRoomLockChip({
   pluginId,
   label,
 }: Readonly<{ itemId: string; pluginId?: string | undefined; label: string }>) {
+  const runtime = useAppRuntime();
   const { allowed, resolved, minPlan } = usePremiumFeature(DEPTH_ROOMS);
   const upgrade = useOptionalPremiumUpgrade();
   const locked = resolved && !allowed && upgrade !== null;
-  const [ids, setIds] = useState<ReadonlySet<string> | null>(null);
-  useEffect(() => {
-    if (!locked) return;
-    let active = true;
-    void publishedDepthRoomIds()
-      .then((next) => {
-        if (active) setIds(next);
-      })
-      .catch(() => undefined);
-    return () => {
-      active = false;
-    };
-  }, [locked]);
+  const idsQuery = useQuery(
+    {
+      queryKey: ['memory-language', 'published-depth-room-ids'],
+      queryFn: () => publishedDepthRoomIds(),
+      enabled: locked,
+      staleTime: Infinity,
+      retry: false,
+    },
+    runtime.queryClient,
+  );
+  const ids = idsQuery.data ?? null;
 
   if (!locked || !(ids?.has(itemId) || (pluginId && ids?.has(pluginId)))) return null;
   const title = `${label} has a Depth Room, included with Pro`;

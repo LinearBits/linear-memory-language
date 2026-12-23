@@ -1,6 +1,8 @@
 /** @vitest-environment happy-dom */
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { createTestRuntime } from '@/lib/runtime/createAppRuntime';
+import { RuntimeProvider } from '@/lib/runtime/RuntimeContext';
 import { MEMORY_ROOM_LEXICON } from '@/content/_generated/memoryRoomLexicon';
 import { loadMemoryRoomSpec, memoryRoomSpecSummary } from '@/content/memoryRoomSpecs';
 import type { MemoryRoomPayload } from '@/lib/memory/roomSpec';
@@ -86,13 +88,17 @@ beforeAll(async () => {
   };
 });
 
+let runtime = createTestRuntime();
+
 beforeEach(() => {
+  runtime = createTestRuntime();
   trainSign.mockClear();
-  resetSignsMetForTests();
+  resetSignsMetForTests(runtime);
 });
 
 afterEach(() => {
   cleanup();
+  runtime.dispose();
   localStorage.clear();
 });
 
@@ -124,21 +130,23 @@ function renderFace({
     closePairs: () => {},
   };
   return render(
-    <RoomConsoleContext.Provider value={value}>
-      <MemoryRoomStudyProvider
-        subject={{ itemId: ROOM_ID, title: 'Two sum II (sorted)' }}
-        rooms={[ROOM]}
-        room={ROOM}
-        roomIndex={0}
-        scene={plate}
-        withSolution="never"
-        controls={['annotations', 'walk', 'recall', 'dots-drill']}
-      >
-        <MemoryRoomStudyPlate />
-        {ribbon ? <SignRibbon /> : null}
-        <SpatialFace active={active} variant={variant} />
-      </MemoryRoomStudyProvider>
-    </RoomConsoleContext.Provider>,
+    <RuntimeProvider runtime={runtime}>
+      <RoomConsoleContext.Provider value={value}>
+        <MemoryRoomStudyProvider
+          subject={{ itemId: ROOM_ID, title: 'Two sum II (sorted)' }}
+          rooms={[ROOM]}
+          room={ROOM}
+          roomIndex={0}
+          scene={plate}
+          withSolution="never"
+          controls={['annotations', 'walk', 'recall', 'dots-drill']}
+        >
+          <MemoryRoomStudyPlate />
+          {ribbon ? <SignRibbon /> : null}
+          <SpatialFace active={active} variant={variant} />
+        </MemoryRoomStudyProvider>
+      </RoomConsoleContext.Provider>
+    </RuntimeProvider>,
   );
 }
 
@@ -251,7 +259,7 @@ describe('SpatialFace', () => {
       ),
     ).toBeTruthy();
 
-    act(() => recordSignsMet('another-room', keys.slice(0, 2)));
+    act(() => recordSignsMet(runtime, 'another-room', keys.slice(0, 2)));
     expect(region().textContent).toMatch(
       new RegExp(
         `2 of ${keys.length} signs already met in other rooms · this room costs ${keys.length - 2} new signs`,

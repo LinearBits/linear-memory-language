@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useAppRuntime } from '@/lib/runtime/RuntimeContext';
 import { hasMemoryRoomSpecIdentity, useCatalog } from '@/shell/memoryLanguageContentSeam';
 import { canonicalItemId } from '@/lib/content/itemAliases';
 import {
@@ -56,6 +57,7 @@ export function useMemoryRoomsPageState({
   requestedRoomSlug,
   onGoFoyer,
 }: MemoryRoomsPageStateOptions = {}) {
+  const runtime = useAppRuntime();
   const { source: catalogSource, loading: catalogLoading } = useCatalog();
   const { canMark: savePersonalization } = usePersonalizationAccess();
   const walk = useEntitledMemoryRoomWalk();
@@ -522,8 +524,8 @@ export function useMemoryRoomsPageState({
   });
 
   useEffect(() => {
-    if (door) writeLastDoor(door.itemId, savePersonalization);
-  }, [door, savePersonalization]);
+    if (door) writeLastDoor(runtime, door.itemId, savePersonalization);
+  }, [door, runtime, savePersonalization]);
 
   const effectiveView =
     target.view === 'code' && !compareDoor && withheldCompareDoor ? 'room' : target.view;
@@ -536,7 +538,7 @@ export function useMemoryRoomsPageState({
     armed: Boolean(door),
   });
 
-  const lastDoorId = readLastDoor(savePersonalization);
+  const lastDoorId = readLastDoor(runtime, savePersonalization);
   // Continue is only honest when that door is still on this walk. A withheld
   // last visit must not become a CTA or a "Continue {title}" sentence.
   const lastDoor = lastDoorId ? walk.door(lastDoorId) : undefined;

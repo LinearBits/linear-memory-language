@@ -1,5 +1,7 @@
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
+import { useAppRuntime } from '@/lib/runtime/RuntimeContext';
 import { BookmarkIcon, LayoutGridIcon, LibraryBigIcon, ListIcon } from 'lucide-react';
 import { Btn, chromeText, cn, EmptyState, INPUT_CLS, Skeleton } from '@linearbits/sdk/ui';
 import { Switch, ViewToggle, type ViewToggleOption } from '@memory/chrome/controls';
@@ -27,11 +29,6 @@ import {
 } from '../lib/roomSort';
 import { RoomCards, RoomTable } from '../components/RoomViews';
 
-type Load =
-  | { readonly status: 'loading' }
-  | { readonly status: 'error' }
-  | { readonly status: 'ready'; readonly rooms: readonly GalleryRoom[] };
-
 type LibraryView = 'cards' | 'list';
 
 const VIEWS: readonly ViewToggleOption<LibraryView>[] = [
@@ -50,8 +47,7 @@ const LEDE =
  * cards).
  */
 export default function RoomLibraryPage() {
-  const [load, setLoad] = useState<Load>({ status: 'loading' });
-  const [attempt, setAttempt] = useState(0);
+  const runtime = useAppRuntime();
   const [bookmarks, setBookmarks] = useState<ReadonlySet<string>>(readBookmarkedRooms);
   useEffect(() => subscribeBigOCityCloudHydration(() => setBookmarks(readBookmarkedRooms())), []);
   const [view, setView] = usePref<LibraryView>('big-o-city.rooms.layout', 'cards', VIEW_MODES);
@@ -68,19 +64,29 @@ export default function RoomLibraryPage() {
   const searching = query.trim() !== '' || course !== '';
   const deferredQuery = useDeferredValue(query);
 
-  useEffect(() => {
-    let live = true;
-    loadRoomCatalog().then(
-      (rooms) => live && setLoad({ status: 'ready', rooms }),
-      (error: unknown) => {
-        console.error('[big-o-city] room library unavailable', error);
-        if (live) setLoad({ status: 'error' });
+  const catalogQuery = useQuery(
+    {
+      queryKey: ['memory-language', 'room-catalog'],
+      queryFn: async ({ signal }) => {
+        try {
+          return await loadRoomCatalog(signal);
+        } catch (error: unknown) {
+          if (!signal.aborted) {
+            console.error('[big-o-city] room library unavailable', error);
+          }
+          throw error;
+        }
       },
-    );
-    return () => {
-      live = false;
-    };
-  }, [attempt]);
+      staleTime: Infinity,
+      retry: false,
+    },
+    runtime.queryClient,
+  );
+  const load = catalogQuery.isError
+    ? ({ status: 'error' } as const)
+    : catalogQuery.data
+      ? ({ status: 'ready', rooms: catalogQuery.data } as const)
+      : ({ status: 'loading' } as const);
 
   const rooms = load.status === 'ready' ? load.rooms : NO_ROOMS;
   const courses = useMemo(() => courseCounts(rooms), [rooms]);
@@ -216,10 +222,7 @@ export default function RoomLibraryPage() {
           <LoadFailed
             title="The room library could not be loaded"
             error="Check your connection and try again."
-            onRetry={() => {
-              setLoad({ status: 'loading' });
-              setAttempt((n) => n + 1);
-            }}
+            onRetry={() => void catalogQuery.refetch()}
           />
         ) : rooms.length === 0 ? (
           <EmptyState

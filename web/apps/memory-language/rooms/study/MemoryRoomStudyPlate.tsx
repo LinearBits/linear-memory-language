@@ -37,6 +37,18 @@ import { PhotoSceneOverlay } from '@/shell/memoryLanguageUiSeam';
  * Still-first. A room with motion shows its still and a play badge; the
  * `<video>` is not mounted until asked for, including when reduced motion is on.
  */
+function startMutedVideoPlayback(video: HTMLVideoElement, onFailure: () => void): () => void {
+  let stopped = false;
+  video.muted = true;
+  void video.play().catch((error: unknown) => {
+    if (stopped || (error instanceof DOMException && error.name === 'AbortError')) return;
+    onFailure();
+  });
+  return () => {
+    stopped = true;
+  };
+}
+
 export function MemoryRoomStudyPlate({
   caption = 'full',
   presentation = 'expanded',
@@ -124,19 +136,11 @@ export function MemoryRoomStudyPlate({
   }, [room?.id, room?.imageUrl, room?.videoUrl]);
 
   useEffect(() => {
-    if (!playVideo) return;
-    const video = videoRef.current;
-    if (!video) return;
-    let current = true;
-    video.muted = true;
-    void video.play().catch((error: unknown) => {
-      if (!current || (error instanceof DOMException && error.name === 'AbortError')) return;
+    if (!playVideo || !videoRef.current) return;
+    return startMutedVideoPlayback(videoRef.current, () => {
       setPlayingRoomKey(null);
       setVideoFailed(true);
     });
-    return () => {
-      current = false;
-    };
   }, [playVideo, room?.videoUrl]);
 
   // Three states, three announcements. Naming the room while the image is a

@@ -1,6 +1,8 @@
 /** @vitest-environment happy-dom */
 import { cleanup, fireEvent, render } from '@testing-library/react';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { createTestRuntime } from '@/lib/runtime/createAppRuntime';
+import { RuntimeProvider } from '@/lib/runtime/RuntimeContext';
 import { MEMORY_ROOM_LEXICON } from '@/content/_generated/memoryRoomLexicon';
 import { loadMemoryRoomSpec, memoryRoomSpecSummary } from '@/content/memoryRoomSpecs';
 import type { MemoryRoomPayload } from '@/lib/memory/roomSpec';
@@ -78,10 +80,16 @@ beforeAll(async () => {
   );
 });
 
-beforeEach(() => resetSignsMetForTests());
+let runtime = createTestRuntime();
+
+beforeEach(() => {
+  runtime = createTestRuntime();
+  resetSignsMetForTests(runtime);
+});
 
 afterEach(() => {
   cleanup();
+  runtime.dispose();
   vi.restoreAllMocks();
   localStorage.clear();
 });
@@ -107,19 +115,21 @@ function tree(
     closePairs: () => {},
   };
   return (
-    <RoomConsoleContext.Provider value={value}>
-      <MemoryRoomStudyProvider
-        subject={{ itemId: ROOM_ID, title: 'Two sum II (sorted)' }}
-        rooms={[ROOM]}
-        room={ROOM}
-        roomIndex={0}
-        scene={options.scene ?? scene}
-        withSolution="never"
-        controls={['walk', 'recall']}
-      >
-        <SignsMetRecorder />
-      </MemoryRoomStudyProvider>
-    </RoomConsoleContext.Provider>
+    <RuntimeProvider runtime={runtime}>
+      <RoomConsoleContext.Provider value={value}>
+        <MemoryRoomStudyProvider
+          subject={{ itemId: ROOM_ID, title: 'Two sum II (sorted)' }}
+          rooms={[ROOM]}
+          room={ROOM}
+          roomIndex={0}
+          scene={options.scene ?? scene}
+          withSolution="never"
+          controls={['walk', 'recall']}
+        >
+          <SignsMetRecorder />
+        </MemoryRoomStudyProvider>
+      </RoomConsoleContext.Provider>
+    </RuntimeProvider>
   );
 }
 

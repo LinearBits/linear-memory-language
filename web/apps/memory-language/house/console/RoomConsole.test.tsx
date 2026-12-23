@@ -83,6 +83,8 @@ import {
 import { HoloDecode } from './HoloDecode';
 import { LetterKeysToggle } from './LetterKeysToggle';
 import { RoomConsole } from './RoomConsole';
+import { createTestRuntime } from '@/lib/runtime/createAppRuntime';
+import { RuntimeProvider } from '@/lib/runtime/RuntimeContext';
 import { writeLetterKeysPref } from './useConsoleKeys';
 
 function doorAt(itemId: string, title: string, ordinal: number): MemoryRoomDoor {
@@ -260,42 +262,46 @@ function Harness({
   const focusCodeFace = useCallback(() => setFace('code'), [setFace]);
   const clearFocusItem = useCallback(() => setFocusSimilarItem(null), []);
 
+  const [runtime] = useState(() => createTestRuntime());
+
   return (
-    <RoomConsoleContext.Provider value={value}>
-      <MemoryRoomStudySlotsContext.Provider value={slots}>
-        <MemoryRoomHost
-          subject={{ itemId: door.itemId, title: door.title, turn: 'The sum meets in the middle.' }}
-          rooms={[ROOM]}
-          room={ROOM}
-          roomIndex={0}
-          scene={scene}
-          controls={PAGE_STUDY_CONTROLS}
-          defaultCodeOpen
-          onFocusSolution={focusCodeFace}
-          leadingTabs={NO_LEADING_TABS}
-          omitTabIds={DOSSIER_OMIT_TAB_IDS}
-        >
-          <section className="mroom-page__study" aria-labelledby="mroom-stage-heading">
-            <h2 className="sr-only" id="mroom-stage-heading">
-              This room
-            </h2>
-            <RoomConsole
-              door={door}
-              walk={WALK}
-              turn="The sum meets in the middle."
-              onGo={onGo}
-              onOpenSweep={onOpenSweep}
-              blitzDisabled={false}
-              onOpenHousePanel={onOpenHousePanel}
-              revealTick={revealTick}
-              focusSimilarItem={focusSimilarItem}
-              onFocusedSimilarItem={clearFocusItem}
-            />
-          </section>
-          {children}
-        </MemoryRoomHost>
-      </MemoryRoomStudySlotsContext.Provider>
-    </RoomConsoleContext.Provider>
+    <RuntimeProvider runtime={runtime}>
+      <RoomConsoleContext.Provider value={value}>
+        <MemoryRoomStudySlotsContext.Provider value={slots}>
+          <MemoryRoomHost
+            subject={{ itemId: door.itemId, title: door.title, turn: 'The sum meets in the middle.' }}
+            rooms={[ROOM]}
+            room={ROOM}
+            roomIndex={0}
+            scene={scene}
+            controls={PAGE_STUDY_CONTROLS}
+            defaultCodeOpen
+            onFocusSolution={focusCodeFace}
+            leadingTabs={NO_LEADING_TABS}
+            omitTabIds={DOSSIER_OMIT_TAB_IDS}
+          >
+            <section className="mroom-page__study" aria-labelledby="mroom-stage-heading">
+              <h2 className="sr-only" id="mroom-stage-heading">
+                This room
+              </h2>
+              <RoomConsole
+                door={door}
+                walk={WALK}
+                turn="The sum meets in the middle."
+                onGo={onGo}
+                onOpenSweep={onOpenSweep}
+                blitzDisabled={false}
+                onOpenHousePanel={onOpenHousePanel}
+                revealTick={revealTick}
+                focusSimilarItem={focusSimilarItem}
+                onFocusedSimilarItem={clearFocusItem}
+              />
+            </section>
+            {children}
+          </MemoryRoomHost>
+        </MemoryRoomStudySlotsContext.Provider>
+      </RoomConsoleContext.Provider>
+    </RuntimeProvider>
   );
 }
 
@@ -319,7 +325,7 @@ beforeEach(() => {
   similar.list = [{ itemId: KIN.itemId, relation: 'pattern', relationLabel: 'Same pattern' }];
   setLiveCatalog(staticCatalog, 'static');
   vi.stubGlobal('IntersectionObserver', undefined);
-  writeLetterKeysPref(true);
+  writeLetterKeysPref(createTestRuntime(), true);
   onGo.mockClear();
   onOpenSweep.mockClear();
   onOpenHousePanel.mockClear();

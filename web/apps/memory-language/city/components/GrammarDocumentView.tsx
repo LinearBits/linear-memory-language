@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
+import { useAppRuntime } from '@/lib/runtime/RuntimeContext';
 import {
   BookOpenTextIcon,
   ExternalLinkIcon,
@@ -18,11 +20,6 @@ import { outlineEntries } from '../lib/outline';
 import { GrammarContents } from './GrammarContents';
 import { MarkdownDocument, scrollToHeading } from './MarkdownDocument';
 import { OutLink } from './parts';
-
-type Load =
-  | { readonly status: 'loading' }
-  | { readonly status: 'error' }
-  | { readonly status: 'ready'; readonly blocks: readonly Block[] };
 
 const headerLinkClass = cn(
   chromeText.xs,
@@ -53,8 +50,7 @@ export function GrammarDocumentView({
   onSubsectionsChange,
   showToolbar = true,
 }: GrammarDocumentViewProps) {
-  const [load, setLoad] = useState<Load>({ status: 'loading' });
-  const [attempt, setAttempt] = useState(0);
+  const runtime = useAppRuntime();
   const [filter, setFilter] = useState('');
   const focusFilterOnMount = useRef(false);
   const scrolledTo = useRef<string | null>(null);
@@ -66,6 +62,31 @@ export function GrammarDocumentView({
     }
   }, []);
 
+  const grammarQuery = useQuery(
+    {
+      queryKey: ['memory-language', 'grammar-doc', GRAMMAR_URL],
+      queryFn: async ({ signal }) => {
+        try {
+          const response = await fetchStatic(GRAMMAR_URL, signal);
+          return parseMarkdown(await response.text());
+        } catch (error: unknown) {
+          if (!signal.aborted) {
+            console.error('[big-o-city] grammar unavailable', error);
+          }
+          throw error;
+        }
+      },
+      staleTime: Infinity,
+      retry: false,
+    },
+    runtime.queryClient,
+  );
+  const load = grammarQuery.isError
+    ? ({ status: 'error' } as const)
+    : grammarQuery.data
+      ? ({ status: 'ready', blocks: grammarQuery.data } as const)
+      : ({ status: 'loading' } as const);
+
   useKeys(
     {
       '/': () => {
@@ -75,21 +96,6 @@ export function GrammarDocumentView({
     },
     !contentsOpen && load.status === 'ready',
   );
-
-  useEffect(() => {
-    const controller = new AbortController();
-    fetchStatic(GRAMMAR_URL, controller.signal)
-      .then((response) => response.text())
-      .then(
-        (text) => setLoad({ status: 'ready', blocks: parseMarkdown(text) }),
-        (error: unknown) => {
-          if (controller.signal.aborted) return;
-          console.error('[big-o-city] grammar unavailable', error);
-          setLoad({ status: 'error' });
-        },
-      );
-    return () => controller.abort();
-  }, [attempt]);
 
   const headings = useMemo(
     () => (load.status === 'ready' ? load.blocks.filter(isHeading) : []),
@@ -170,10 +176,7 @@ export function GrammarDocumentView({
           <LoadFailed
             title="The grammar could not be loaded"
             error="Check your connection and try again."
-            onRetry={() => {
-              setLoad({ status: 'loading' });
-              setAttempt((n) => n + 1);
-            }}
+            onRetry={() => void grammarQuery.refetch()}
             className="w-full max-w-lg"
           />
         </div>

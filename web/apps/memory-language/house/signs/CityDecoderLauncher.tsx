@@ -1,4 +1,5 @@
 import { lazy, Suspense, useCallback } from 'react';
+import { useAppRuntime } from '@/lib/runtime/RuntimeContext';
 import { loadMemoryLanguageQuizDialog } from '@/lib/memory/memoryLanguageQuizHost';
 import { hideMemoryLanguageQuizToday } from '@/lib/memory/memoryLanguageQuizPrompt';
 import { quizQuestionIdFor } from '@/lib/memory/memoryLanguageSigns';
@@ -18,14 +19,15 @@ export function CityDecoderLauncher({
   request,
   onClose,
 }: Readonly<{ request: Readonly<{ artKey: string | null }> | null; onClose: () => void }>) {
+  const runtime = useAppRuntime();
   const signs = useRoomSigns();
   const { mastered } = useSignMastery();
   const { subject } = useMemoryRoomStudy();
 
   const close = useCallback(() => {
-    refreshSignMastery();
+    refreshSignMastery(runtime);
     onClose();
-  }, [onClose]);
+  }, [onClose, runtime]);
   const hideToday = useCallback(() => {
     hideMemoryLanguageQuizToday();
     close();

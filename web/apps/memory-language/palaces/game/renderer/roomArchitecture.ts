@@ -1,6 +1,5 @@
 import { FLOOR_HORIZON, ROOM_HEIGHT, ROOM_WIDTH, type RoomArtDirection } from '../roomArt';
 import { getRoomDoorLayout, ROOM_SIDE_WALL_DEPTH } from '../roomVisualContracts';
-import { createBoundedCanvasCache } from './canvasCache';
 import { polygon, rgba, roundRect, type RoomRenderState } from './canvasPrimitives';
 import {
   drawBayArchitecture,
@@ -10,8 +9,6 @@ import {
   drawWainscotPattern,
   drawWallMaterial,
 } from './roomArchitectureDetails';
-
-const staticRoomCache = createBoundedCanvasCache(8);
 
 const perspectiveY = (row: number, rows: number) =>
   FLOOR_HORIZON + (ROOM_HEIGHT - FLOOR_HORIZON) * Math.pow(row / rows, 1.58);
@@ -336,7 +333,7 @@ const drawWindow = (
 /** Returns a cached offscreen canvas containing the static shell, floor, motif, and landmark. */
 export const drawStaticRoom = (state: RoomRenderState) => {
   const cacheKey = `${state.palace.id}:${state.roomArt.room.id}:${state.roomArt.wall.signature}:${state.roomArt.room.accent}`;
-  const cached = staticRoomCache.get(cacheKey);
+  const cached = state.staticCache?.get(cacheKey);
   if (cached) return cached;
   const canvas = document.createElement('canvas');
   canvas.width = ROOM_WIDTH;
@@ -534,6 +531,6 @@ export const drawStaticRoom = (state: RoomRenderState) => {
   context.fillStyle = cornerShade;
   context.fillRect(0, 0, ROOM_WIDTH, ROOM_HEIGHT);
 
-  staticRoomCache.set(cacheKey, canvas);
+  state.staticCache?.set(cacheKey, canvas);
   return canvas;
 };

@@ -11,10 +11,12 @@
  * pay for decoder code until a room opens. Authored data itself is never part
  * of that chunk: the caller passes the entitlement-checked server payload.
  */
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useRef } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { memoryRoomPlacements } from '@/lib/memory/memoryRoomAnnotations';
 import type { MemoryRoomPayload } from '@/lib/memory/roomSpec';
 import { useMemoryRoomOverlayVersion } from '@/lib/memory/memoryRoomOverlayStore';
+import { useAppRuntime } from '@/lib/runtime/RuntimeContext';
 // Leaf modules, not the decoder barrel: this hook is re-exported by the
 // memory-room barrel, and the decoder barrel's components and stylesheet would
 // follow it into every dialog host that only wants the shell.
@@ -47,51 +49,42 @@ function useAuthoredScene(
   payload: MemoryRoomPayload | null,
   enabled: boolean,
 ): MemoryRoomSceneSpec | null {
-  const [decoded, setDecoded] = useState<{
-    payload: MemoryRoomPayload;
-    scene: MemoryRoomSceneSpec | null;
-  } | null>(null);
+  const runtime = useAppRuntime();
+  const baseRef = useRef(base);
+  baseRef.current = base;
 
-  useEffect(() => {
-    if (!enabled || !payload) {
-      setDecoded(null);
-      return;
-    }
-    let cancelled = false;
-    void loadMemoryRoomSpecDecode()
-      .then((module) =>
-        // A room closed before the decoder chunk arrived must not process its
-        // old payload. No published plate means there is nothing
-        // for the dots to be right or wrong ABOUT — `legacy` would claim a
-        // painting exists and is merely out of date. The stage renders its own
-        // "no painting yet" state from the same signal.
-        cancelled
-          ? null
-          : module.memoryRoomSceneSpecFromRoomSpec(
-              payload.spec,
-              base,
-              base.assetKey ? 'legacy' : 'unknown',
-              payload.referencedLexicon,
-            ),
-      )
-      .then((scene) => {
-        if (!cancelled) setDecoded({ payload, scene });
-      })
-      .catch(() => {
-        // A failed chunk fetch leaves the catalog passport, which is a usable
-        // room card rather than an error state.
-        if (!cancelled) setDecoded({ payload, scene: null });
-      });
-    return () => {
-      cancelled = true;
-    };
+  const decoderQuery = useQuery(
+    {
+      queryKey: ['memory-language', 'spec-decode-module'],
+      queryFn: () => loadMemoryRoomSpecDecode(),
+      enabled: enabled && Boolean(payload),
+      staleTime: Infinity,
+      retry: false,
+    },
+    runtime.queryClient,
+  );
+  const decoder = decoderQuery.data ?? null;
+
+  return useMemo(() => {
+    if (!enabled || !payload || !decoder) return null;
     // Keyed on what the decode keeps, not the whole object: `buildMemoryRoomSceneSpec`
     // re-overlays the live `base` on every render, so only the fields that survive
     // that overlay (the room name, the measured-dot plate, the route, the optional
     // labels) can go stale — and `base` re-mints when the payload's turn lands,
     // which must not decode the same plate twice.
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- see above.
+    const currentBase = baseRef.current;
+    // No published plate means there is nothing for the dots to be right or
+    // wrong ABOUT — `legacy` would claim a painting exists and is merely out
+    // of date. The stage renders its own "no painting yet" state from the same
+    // signal.
+    return decoder.memoryRoomSceneSpecFromRoomSpec(
+      payload.spec,
+      currentBase,
+      currentBase.assetKey ? 'legacy' : 'unknown',
+      payload.referencedLexicon,
+    );
   }, [
+    decoder,
     enabled,
     payload,
     base.key,
@@ -101,9 +94,6 @@ function useAuthoredScene(
     base.variantLabel,
     base.difficulty,
   ]);
-
-  // A prior audience or plate must not show its scene while the new payload decodes.
-  return decoded?.payload === payload && decoded.scene?.key === base.key ? decoded.scene : null;
 }
 
 export function useMemoryRoomSceneSpec({

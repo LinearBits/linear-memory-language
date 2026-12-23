@@ -1,6 +1,9 @@
 /** @vitest-environment happy-dom */
+import type { ReactNode } from 'react';
 import { act, cleanup, render, renderHook, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { createTestRuntime } from '@/lib/runtime/createAppRuntime';
+import { RuntimeProvider } from '@/lib/runtime/RuntimeContext';
 import {
   MEMORY_ROOM_ANNOTATIONS_KEY,
   MEMORY_ROOM_CODE_LANGUAGE_KEY,
@@ -27,14 +30,21 @@ function AnnotationsWriter() {
   );
 }
 
+let runtime = createTestRuntime();
+const wrapper = ({ children }: { children: ReactNode }) => (
+  <RuntimeProvider runtime={runtime}>{children}</RuntimeProvider>
+);
+
 describe('studyPrefs', () => {
   beforeEach(() => {
+    runtime = createTestRuntime();
     localStorage.clear();
-    resetMemoryRoomStudyPrefsForTests();
+    resetMemoryRoomStudyPrefsForTests(runtime);
   });
 
   afterEach(() => {
     cleanup();
+    runtime.dispose();
     localStorage.clear();
   });
 
@@ -64,11 +74,11 @@ describe('studyPrefs', () => {
 
     it('re-renders every consumer when another hook instance writes', () => {
       render(
-        <>
+        <RuntimeProvider runtime={runtime}>
           <AnnotationsReader id="a" />
           <AnnotationsReader id="b" />
           <AnnotationsWriter />
-        </>,
+        </RuntimeProvider>,
       );
       expect(screen.getByTestId('a').textContent).toBe('on');
       expect(screen.getByTestId('b').textContent).toBe('on');
@@ -193,12 +203,12 @@ describe('studyPrefs', () => {
     it('clears both choices and notifies subscribers', () => {
       writeAnnotationsPref(false);
       writeCodeLanguagePref('java');
-      const annotations = renderHook(() => useAnnotationsPref());
-      const language = renderHook(() => useCodeLanguagePref());
+      const annotations = renderHook(() => useAnnotationsPref(), { wrapper });
+      const language = renderHook(() => useCodeLanguagePref(), { wrapper });
       expect(annotations.result.current[0]).toBe(false);
       expect(language.result.current[0]).toBe('java');
 
-      act(() => resetMemoryRoomStudyPrefsForTests());
+      act(() => resetMemoryRoomStudyPrefsForTests(runtime));
 
       expect(localStorage.getItem(MEMORY_ROOM_ANNOTATIONS_KEY)).toBeNull();
       expect(localStorage.getItem(MEMORY_ROOM_CODE_LANGUAGE_KEY)).toBeNull();

@@ -15,6 +15,7 @@
  * onto this page's graph for two functions.
  */
 import { createHouseStore } from './houseStore';
+import { memoizeByObject } from '@/lib/utils/pureMemo';
 import {
   readStorageText,
   removeStorageValue,
@@ -132,12 +133,8 @@ export function doorMatchesJumpFacets(door: MemoryRoomDoor, facets: JumpFacets):
  * blobs: this runs over the whole house on every keystroke, and a door object
  * is stable for as long as the catalog snapshot that built it.
  */
-const documents = new WeakMap<MemoryRoomDoor, SearchDocument>();
-
-function jumpDocument(door: MemoryRoomDoor): SearchDocument {
-  const cached = documents.get(door);
-  if (cached) return cached;
-  const doc: SearchDocument = {
+const jumpDocument = memoizeByObject(
+  (door: MemoryRoomDoor): SearchDocument => ({
     kind: 'problem',
     id: door.itemId,
     title: door.title,
@@ -145,10 +142,8 @@ function jumpDocument(door: MemoryRoomDoor): SearchDocument {
     keywords: [door.difficulty ?? '', door.courseTitle, door.topicTitle, door.itemId].filter(
       Boolean,
     ),
-  };
-  documents.set(door, doc);
-  return doc;
-}
+  }),
+);
 
 /**
  * Doors for a query, best first.

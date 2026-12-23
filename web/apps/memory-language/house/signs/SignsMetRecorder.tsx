@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { useAppRuntime } from '@/lib/runtime/RuntimeContext';
 import { useMemoryRoomScene } from '../../rooms/houseConsole';
 import { usePersonalizationAccess } from '@/shell/memoryLanguageHostSeam';
 import { useRoomConsole } from '../console/consoleContext';
@@ -13,6 +14,7 @@ import { recordSignsMet } from './signsMet';
  * or opened straight into recall has not shown its signs to anyone.
  */
 export function SignsMetRecorder(): null {
+  const runtime = useAppRuntime();
   const { door, payload } = useRoomConsole();
   const { isVerified, mode } = useMemoryRoomScene();
   const signs = useRoomSigns();
@@ -33,8 +35,8 @@ export function SignsMetRecorder(): null {
     const artKeys = signKeysOf(signs);
     if (!artKeys.length) return;
     recorded.current = { payload, canMark };
-    recordSignsMet(door.itemId, artKeys, canMark);
-  }, [canMark, door.itemId, door.pluginId, isVerified, mode, payload, signs]);
+    recordSignsMet(runtime, door.itemId, artKeys, canMark);
+  }, [canMark, door.itemId, door.pluginId, isVerified, mode, payload, runtime, signs]);
 
   return null;
 }

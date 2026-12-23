@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { useNavigate, useParams } from 'react-router-dom';
+import { useAppRuntime } from '@/lib/runtime/RuntimeContext';
 import {
   ArrowLeftIcon,
   BookmarkIcon,
@@ -110,15 +112,11 @@ function RoomSpecDetails({ room, spec }: { readonly room: GalleryRoom; readonly 
 
 /** `/learn/memory/city/rooms/:slug`: one memory room's scene, meaning, and paintings; ← and → step rooms. */
 export default function RoomDetailPage() {
+  const runtime = useAppRuntime();
   const { slug = '' } = useParams();
   const navigate = useNavigate();
-  const [result, setResult] = useState<{ readonly slug: string; readonly load: Load }>({
-    slug,
-    load: { status: 'loading' },
-  });
   const [attempt, setAttempt] = useState(0);
   const [bookmarked, setBookmarked] = useState<boolean>(() => readBookmarkedRooms().has(slug));
-  const load: Load = result.slug === slug ? result.load : { status: 'loading' };
 
   useEffect(() => {
     setBookmarked(readBookmarkedRooms().has(slug));
@@ -130,11 +128,42 @@ export default function RoomDetailPage() {
   useEffect(
     () =>
       subscribeBigOCitySessionRefresh(() => {
-        setResult({ slug, load: { status: 'loading' } });
         setAttempt((value) => value + 1);
       }),
     [slug],
   );
+
+  const detailQuery = useQuery<Load>(
+    {
+      queryKey: ['memory-language', 'room-detail', slug, attempt],
+      queryFn: async ({ signal }) => {
+        try {
+          const rooms = await loadRoomCatalog(signal);
+          const index = rooms.findIndex((room) => room.id === slug);
+          const room = rooms[index];
+          if (!room) throw new MissingFile(slug);
+          const spec = await loadRoomSpec(slug, signal);
+          return {
+            status: 'ready',
+            room,
+            spec,
+            previous: rooms[index - 1],
+            next: rooms[index + 1],
+          };
+        } catch (error: unknown) {
+          if (signal.aborted) throw error;
+          if (error instanceof MissingFile) return { status: 'missing' };
+          if (error instanceof LockedRoom) return { status: 'locked' };
+          console.error('[big-o-city] room unavailable', error);
+          return { status: 'error' };
+        }
+      },
+      staleTime: Infinity,
+      retry: false,
+    },
+    runtime.queryClient,
+  );
+  const load: Load = detailQuery.data ?? { status: 'loading' };
 
   const loadedRoomId = load.status === 'ready' ? load.room.id : null;
   const previousId = load.status === 'ready' ? load.previous?.id : undefined;
@@ -150,31 +179,6 @@ export default function RoomDetailPage() {
       recordVisitedRoom(loadedRoomId);
     }
   }, [loadedRoomId]);
-
-  useEffect(() => {
-    const controller = new AbortController();
-    loadRoomCatalog()
-      .then(async (rooms) => {
-        const index = rooms.findIndex((room) => room.id === slug);
-        const room = rooms[index];
-        if (!room) throw new MissingFile(slug);
-        const spec = await loadRoomSpec(slug, controller.signal);
-        return { room, spec, previous: rooms[index - 1], next: rooms[index + 1] };
-      })
-      .then(
-        (found) => setResult({ slug, load: { status: 'ready', ...found } }),
-        (error: unknown) => {
-          if (controller.signal.aborted) return;
-          if (error instanceof MissingFile) setResult({ slug, load: { status: 'missing' } });
-          else if (error instanceof LockedRoom) setResult({ slug, load: { status: 'locked' } });
-          else {
-            console.error('[big-o-city] room unavailable', error);
-            setResult({ slug, load: { status: 'error' } });
-          }
-        },
-      );
-    return () => controller.abort();
-  }, [slug, attempt]);
 
   if (load.status !== 'ready') {
     return (
@@ -223,10 +227,7 @@ export default function RoomDetailPage() {
           <LoadFailed
             title="This room could not be loaded"
             error="Check your connection and try again."
-            onRetry={() => {
-              setResult({ slug, load: { status: 'loading' } });
-              setAttempt((n) => n + 1);
-            }}
+            onRetry={() => setAttempt((n) => n + 1)}
           />
         )}
       </Page>

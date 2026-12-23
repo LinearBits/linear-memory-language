@@ -2,17 +2,17 @@ import { useEffect, useMemo, useRef, type RefObject } from 'react';
 import { listFocusables } from '@linearbits/shared/ui/focusable';
 import type { PalaceDefinition } from '../palaces';
 import type { HallwayTarget } from './hallwayArt';
-import { renderHallway } from './hallwayRenderer';
+import { startPalaceAssetPreload, startPalaceRenderLoop } from './palaceLoopController';
 import {
   followerSpawnForFacing,
   isEditableTarget,
-  stepPalaceSimulation,
   type CanvasMetrics,
   type PalaceSimulationRefs,
   type ResolvedHallwayArt,
   type ResolvedRoomArt,
   type RoomTransition,
 } from './palacePhysics';
+import { createBoundedCanvasCache } from './renderer/canvasCache';
 import {
   getAllArtAssetSources,
   ROOM_HEIGHT,
@@ -22,7 +22,7 @@ import {
   type SceneVisual,
 } from './roomArt';
 import { createViewTransform, type Point, type Rect, type ViewTransform } from './roomEngine';
-import { renderRoom, type AssetMap } from './roomRenderer';
+import type { AssetMap } from './roomRenderer';
 
 /** Allocates all mutable DOM, simulation, and timer refs used across a PalaceGame instance. */
 export function usePalaceSimulationRefs(
@@ -191,6 +191,18 @@ export function usePalaceGameLoop({
   const ensureLoopRunningRef = useRef<() => void>(() => {});
   const pauseLoopRef = useRef<() => void>(() => {});
   const drawSnapshotRef = useRef<() => void>(() => {});
+  const staticRoomCacheRef = useRef<ReturnType<typeof createBoundedCanvasCache> | null>(null);
+  const staticHallwayCacheRef = useRef<ReturnType<typeof createBoundedCanvasCache> | null>(null);
+  if (!staticRoomCacheRef.current) staticRoomCacheRef.current = createBoundedCanvasCache(8);
+  if (!staticHallwayCacheRef.current) staticHallwayCacheRef.current = createBoundedCanvasCache(8);
+
+  useEffect(
+    () => () => {
+      staticRoomCacheRef.current?.clear();
+      staticHallwayCacheRef.current?.clear();
+    },
+    [],
+  );
 
   useEffect(() => {
     const media = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -202,44 +214,21 @@ export function usePalaceGameLoop({
     return () => media.removeEventListener('change', updatePreference);
   }, [refs.reducedMotionRef]);
 
-  useEffect(() => {
-    const sources = getAllArtAssetSources(palace.id);
-    let cancelled = false;
-    const load = async () => {
-      setAssetsReady(false);
-      const images = new Map<string, HTMLImageElement>();
-      let failures = 0;
-      await Promise.all(
-        sources.map(
-          (src) =>
-            new Promise<void>((resolve) => {
-              const image = new Image();
-              image.decoding = 'async';
-              image.onload = () => {
-                images.set(src, image);
-                resolve();
-              };
-              image.onerror = () => {
-                failures += 1;
-                resolve();
-              };
-              image.src = src;
-            }),
-        ),
-      );
-      if (cancelled) return;
-      refs.assetsRef.current = images;
-      setAssetFailures(failures);
-      setAssetsReady(true);
-      drawSnapshotRef.current();
-      ensureLoopRunningRef.current();
-    };
-    const timer = window.setTimeout(() => void load(), 0);
-    return () => {
-      cancelled = true;
-      window.clearTimeout(timer);
-    };
-  }, [palace.id, refs.assetsRef, setAssetFailures, setAssetsReady]);
+  useEffect(
+    () =>
+      startPalaceAssetPreload({
+        sources: getAllArtAssetSources(palace.id),
+        onStart: () => setAssetsReady(false),
+        onComplete: (images, failures) => {
+          refs.assetsRef.current = images;
+          setAssetFailures(failures);
+          setAssetsReady(true);
+          drawSnapshotRef.current();
+          ensureLoopRunningRef.current();
+        },
+      }),
+    [palace.id, refs.assetsRef, setAssetFailures, setAssetsReady],
+  );
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -415,123 +404,38 @@ export function usePalaceGameLoop({
     if (!canvas) return;
     const context = canvas.getContext('2d');
     if (!context) return;
-    let frame = 0;
-    let disposed = false;
-    let lastTime = performance.now();
-
-    const shouldPause = () =>
-      refs.hiddenRef.current ||
-      !inViewRef.current ||
-      refs.activeSceneRef.current !== null ||
-      masteryOpenRef.current;
-
-    const renderFrame = (time: number, deltaSeconds: number) => {
-      stepPalaceSimulation({
-        time,
-        deltaSeconds,
-        refs,
-        walkable,
-        obstacles,
-        roomArt,
-        hallwayArt,
-        setNearestScene,
-        setNearestHallTarget,
-        setAnnouncement,
-        beginDoorTransition,
-        beginHallwayTransition,
-      });
-
-      const { width, height, dpr } = refs.metricsRef.current;
-      const transform = createViewTransform(
-        width,
-        height,
-        ROOM_WIDTH,
-        ROOM_HEIGHT,
-        refs.cameraRef.current,
-      );
-      refs.transformRef.current = transform;
-      context.setTransform(dpr, 0, 0, dpr, 0, 0);
-      context.clearRect(0, 0, width, height);
-      context.fillStyle = palace.palette.background;
-      context.fillRect(0, 0, width, height);
-      context.save();
-      context.translate(transform.offsetX, transform.offsetY);
-      context.scale(transform.scale, transform.scale);
-      const characterState = {
-        player: refs.playerRef.current,
-        bit: refs.bitRef.current,
-        facing: refs.facingRef.current,
-        moving: refs.movingRef.current,
-        assets: refs.assetsRef.current,
-        time,
-        reducedMotion: refs.reducedMotionRef.current,
-      };
-      if (roomArt) {
-        renderRoom(context, {
-          palace,
-          roomArt,
-          ...characterState,
-          completed: refs.completedRef.current,
-          nearestSceneId: refs.nearestSceneRef.current?.scene.id ?? null,
-          guidedSceneId,
-          routeDestination: refs.routeRef.current.at(-1) ?? null,
-        });
-      } else if (hallwayArt) {
-        renderHallway(context, {
-          palace,
-          hallwayArt,
-          ...characterState,
-          completed: refs.completedRef.current,
-          nearestTargetId: refs.nearestHallTargetRef.current?.id ?? null,
-          guidedRoomIndex: nextRoomIndex,
-          routeDestination: refs.routeRef.current.at(-1) ?? null,
-        });
-      }
-      context.restore();
-    };
-
-    const update = (time: number) => {
-      frame = 0;
-      if (disposed) return;
-      const deltaSeconds = Math.min(0.034, Math.max(0, (time - lastTime) / 1000));
-      lastTime = time;
-      renderFrame(time, deltaSeconds);
-      if (!shouldPause()) {
-        frame = window.requestAnimationFrame(update);
-      }
-    };
-
-    const ensureLoopRunning = () => {
-      if (disposed || frame !== 0 || shouldPause()) return;
-      lastTime = performance.now();
-      frame = window.requestAnimationFrame(update);
-    };
-
-    const pauseLoop = () => {
-      if (frame !== 0 && shouldPause()) {
-        window.cancelAnimationFrame(frame);
-        frame = 0;
-      }
-    };
-
-    ensureLoopRunningRef.current = ensureLoopRunning;
-    pauseLoopRef.current = pauseLoop;
-    drawSnapshotRef.current = () => {
-      if (!disposed) renderFrame(performance.now(), 0);
-    };
-
-    renderFrame(lastTime, 0);
-    ensureLoopRunning();
-
+    const controller = startPalaceRenderLoop({
+      canvas,
+      context,
+      palace,
+      roomArt,
+      hallwayArt,
+      walkable,
+      obstacles,
+      guidedSceneId,
+      nextRoomIndex,
+      refs,
+      staticRoomCache: staticRoomCacheRef.current!,
+      staticHallwayCache: staticHallwayCacheRef.current!,
+      shouldPause: () =>
+        refs.hiddenRef.current ||
+        !inViewRef.current ||
+        refs.activeSceneRef.current !== null ||
+        masteryOpenRef.current,
+      setNearestScene,
+      setNearestHallTarget,
+      setAnnouncement,
+      beginDoorTransition,
+      beginHallwayTransition,
+    });
+    ensureLoopRunningRef.current = controller.ensureLoopRunning;
+    pauseLoopRef.current = controller.pauseLoop;
+    drawSnapshotRef.current = controller.drawSnapshot;
     return () => {
-      disposed = true;
+      controller.dispose();
       ensureLoopRunningRef.current = () => {};
       pauseLoopRef.current = () => {};
       drawSnapshotRef.current = () => {};
-      if (frame !== 0) {
-        window.cancelAnimationFrame(frame);
-        frame = 0;
-      }
     };
   }, [
     beginDoorTransition,
