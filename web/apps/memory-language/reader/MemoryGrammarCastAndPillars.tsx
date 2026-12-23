@@ -101,7 +101,7 @@ export function CodePillarsBlueprint({
             core state transition, and the return guard are built directly into the room.
           </p>
         </div>
-        <button type="button" className="mlbible-secondary" onClick={onOpenCodeGuide}>
+        <button tabIndex={0} type="button" className="mlbible-secondary" onClick={onOpenCodeGuide}>
           Browse all 74 code ↔ picture mappings <span aria-hidden>→</span>
         </button>
       </div>

@@ -1,4 +1,4 @@
-import { Check, Code2, GraduationCap } from 'lucide-react';
+import { CheckIcon, Code2Icon, GraduationCapIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useMemoryRoomStudy } from '../../rooms/house';
 import { cueCodeBlock, humanizeSlot, useMemoryRoomScene } from '../../rooms/houseConsole';
@@ -295,8 +295,13 @@ export function DecodeLens({
                   ))}
                 </div>
                 {codeLink ? (
-                  <button type="button" className="mroom-lens__show" onClick={showInCode}>
-                    <Code2 aria-hidden="true" /> Show in code
+                  <button
+                    tabIndex={0}
+                    type="button"
+                    className="mroom-lens__show"
+                    onClick={showInCode}
+                  >
+                    <Code2Icon aria-hidden="true" /> Show in code
                   </button>
                 ) : null}
               </>
@@ -308,6 +313,7 @@ export function DecodeLens({
       {trainSign ? (
         <footer className="mroom-lens__foot">
           <button
+            tabIndex={!sign.questionId ? -1 : 0}
             type="button"
             className="mroom-lens__train"
             disabled={!sign.questionId}
@@ -316,11 +322,11 @@ export function DecodeLens({
             }
             onClick={() => trainSign(sign.trainKey)}
           >
-            <GraduationCap aria-hidden="true" /> Train this sign
+            <GraduationCapIcon aria-hidden="true" /> Train this sign
           </button>
           {trained ? (
             <span className="mroom-lens__trained">
-              <Check aria-hidden="true" /> Trained
+              <CheckIcon aria-hidden="true" /> Trained
             </span>
           ) : null}
         </footer>

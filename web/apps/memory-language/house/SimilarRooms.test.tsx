@@ -14,6 +14,9 @@ vi.mock('@/content/similarProblems', () => ({
 
 import { setLiveCatalog } from '@/content/catalogStore';
 import { staticCatalog } from '@/content/staticCatalog';
+import type { AppRuntime } from '@/lib/runtime/appRuntimeTypes';
+import { createTestRuntime } from '@/lib/runtime/createAppRuntime';
+import { RuntimeProvider } from '@/lib/runtime/RuntimeContext';
 import { SimilarRooms, type SimilarRoomEntry } from './SimilarRooms';
 import {
   buildMemoryRoomWalk,
@@ -47,22 +50,27 @@ function walkWith(withheld: number): EntitledMemoryRoomWalk {
   };
 }
 
+let runtime: AppRuntime;
+
 function renderPanel(withheld: number) {
   return render(
-    <SimilarRooms
-      door={DOOR}
-      walk={walkWith(withheld)}
-      onOpen={vi.fn()}
-      onCompareRoom={vi.fn()}
-      onCompareCode={vi.fn()}
-    />,
+    <RuntimeProvider runtime={runtime}>
+      <SimilarRooms
+        door={DOOR}
+        walk={walkWith(withheld)}
+        onOpen={vi.fn()}
+        onCompareRoom={vi.fn()}
+        onCompareCode={vi.fn()}
+      />
+    </RuntimeProvider>,
   );
 }
 
 beforeEach(() => {
+  runtime = createTestRuntime();
   similar.list = [];
   // The full house resolves withheld neighbours against the live catalog.
-  setLiveCatalog(staticCatalog, 'static');
+  setLiveCatalog(staticCatalog, 'static', runtime);
 });
 afterEach(cleanup);
 

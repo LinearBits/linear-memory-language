@@ -1,5 +1,10 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
-import { ChevronRight, PanelRightClose, PanelRightOpen, type LucideIcon } from 'lucide-react';
+import {
+  ChevronRightIcon,
+  PanelRightCloseIcon,
+  PanelRightOpenIcon,
+  type LucideIcon,
+} from 'lucide-react';
 import { chromeText, cn, focusRing, RADIUS_CTRL, RADIUS_SHELL } from '@linearbits/sdk/ui';
 import { formatCount } from './format';
 import { PanelBoundary } from './PanelBoundary';
@@ -61,6 +66,7 @@ export function Section({
         <div className="min-w-[min(12rem,100%)] flex-1">
           <h2 id={headingId} className={cn(chromeText.sm, 'm-0 font-semibold text-ink')}>
             <button
+              tabIndex={0}
               type="button"
               aria-expanded={!folded}
               aria-controls={folded ? undefined : bodyId}
@@ -70,7 +76,7 @@ export function Section({
                 'group -mx-1 flex max-w-full items-center gap-1.5 rounded-sm px-1 text-start hover:text-[var(--eh-ink)]',
               )}
             >
-              <ChevronRight
+              <ChevronRightIcon
                 aria-hidden="true"
                 className={cn(
                   'size-3.5 shrink-0 text-ink3 transition-transform motion-reduce:transition-none rtl:-scale-x-100',
@@ -167,6 +173,7 @@ export function SplitView({
               {inspectorTitle}
             </h2>
             <button
+              tabIndex={0}
               ref={hideRef}
               type="button"
               aria-expanded
@@ -180,7 +187,7 @@ export function SplitView({
                 'grid size-7 place-items-center text-ink3 hover:bg-panel2 hover:text-ink',
               )}
             >
-              <PanelRightClose aria-hidden="true" className="size-3.5 rtl:-scale-x-100" />
+              <PanelRightCloseIcon aria-hidden="true" className="size-3.5 rtl:-scale-x-100" />
             </button>
           </header>
           <PanelBoundary
@@ -193,6 +200,7 @@ export function SplitView({
         </aside>
       ) : (
         <button
+          tabIndex={0}
           ref={showRef}
           type="button"
           aria-expanded={false}
@@ -205,7 +213,7 @@ export function SplitView({
             'inline-flex items-center gap-1.5 self-start border border-border-default bg-overlay px-2 py-1.5 text-foreground-light hover:border-border-stronger hover:text-text',
           )}
         >
-          <PanelRightOpen aria-hidden="true" className="size-3.5 rtl:-scale-x-100" />
+          <PanelRightOpenIcon aria-hidden="true" className="size-3.5 rtl:-scale-x-100" />
           <span className={cn(chromeText.xs, 'font-medium lg:sr-only')}>{inspectorTitle}</span>
         </button>
       )}

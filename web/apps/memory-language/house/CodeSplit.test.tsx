@@ -434,8 +434,12 @@ describe('CodeSplit', () => {
 
   it('disables toolbar controls when neither solution has code to display', () => {
     renderSplit('unpublished', 'unpublished');
-    expect((screen.getByRole('button', { name: 'Line numbers' }) as HTMLButtonElement).disabled).toBe(true);
-    expect((screen.getByRole('button', { name: /Linked scroll/ }) as HTMLButtonElement).disabled).toBe(true);
+    expect(
+      (screen.getByRole('button', { name: 'Line numbers' }) as HTMLButtonElement).disabled,
+    ).toBe(true);
+    expect(
+      (screen.getByRole('button', { name: /Linked scroll/ }) as HTMLButtonElement).disabled,
+    ).toBe(true);
     expect((screen.getByRole('button', { name: /Swap/ }) as HTMLButtonElement).disabled).toBe(true);
   });
 });

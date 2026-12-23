@@ -5,18 +5,24 @@ import {
   useRef,
   useState,
   type KeyboardEvent as ReactKeyboardEvent,
-  type ReactNode,
 } from 'react';
-import { createPortal } from 'react-dom';
-import { Check, Eye, ImageOff, Pause, Play, Square, Timer, X } from 'lucide-react';
+import {
+  CheckIcon,
+  EyeIcon,
+  ImageOffIcon,
+  PauseIcon,
+  PlayIcon,
+  SquareIcon,
+  TimerIcon,
+  XIcon,
+} from 'lucide-react';
 // Live, not sampled: the countdown must stop the moment the OS setting flips.
 import { useReducedMotion } from '@/lib/utils/useReducedMotion';
-import { useFocusTrap } from '@/lib/utils/useFocusTrap';
 import { writeMemoryRoomsHash } from '@/lib/navigation/memoryRoomsRoute';
-import { ContentMark } from '@/components/shared/ContentMark';
+import { ContentMark } from '@/shell/memoryLanguageUiSeam';
 import { memoryRoomPlateSrcAttrs } from '@/lib/memory/memoryRoomPlate';
 import { MEMORY_ROOM_HOUSE_SCORE_ID, recordDrillScore } from '../rooms/house';
-import { usePersonalizationAccess } from '@/hooks/usePersonalizationAccess';
+import { usePersonalizationAccess } from '@/shell/memoryLanguageHostSeam';
 import { SaveToAccountHint } from '@/shell/SaveToAccountHint';
 import {
   buildSweep,
@@ -26,9 +32,10 @@ import {
   sweepScore,
   type SweepState,
 } from './blitzSweepEngine';
+import { BlitzSweepEmpty, BlitzSweepShell } from './BlitzSweepShell';
 import type { EntitledMemoryRoomWalk } from './useEntitledMemoryRoomWalk';
 import { useMemoryRoomView } from './useMemoryRoomView';
-import type { MemoryRoomDoor } from '@/surfaces/learning/learn/memory-rooms/useMemoryRoomWalk';
+import type { MemoryRoomDoor } from '@/shell/memoryLanguageRoomSeam';
 
 /**
  * Blitz sweep — name the turn, against the clock, across many rooms.
@@ -93,96 +100,6 @@ export function BlitzSweep({
       startAt={startAt}
       onOpenRoom={onOpenRoom}
     />
-  );
-}
-
-function BlitzSweepShell({
-  children,
-  labelledBy,
-  onEscape,
-  onKeyDown,
-  phase,
-}: Readonly<{
-  children: ReactNode;
-  labelledBy: string;
-  onEscape: () => void;
-  /**
-   * The drill's keyboard surface. It hangs on the dialog itself rather than on
-   * a wrapper inside it, so the panel's children stay direct children and a
-   * host laying them out does not have to reach through a div it never styled.
-   */
-  onKeyDown?: ((event: ReactKeyboardEvent<HTMLDivElement>) => void) | undefined;
-  phase: SweepState['phase'] | 'empty';
-}>) {
-  const panelRef = useRef<HTMLDivElement>(null);
-
-  // Hide the page behind the scrim from assistive tech, unless something
-  // already did — then its bookkeeping stands and this adds nothing to undo.
-  //
-  // Declared BEFORE the focus trap: cleanups run in declaration order, and the
-  // trap's cleanup restores focus to the control that opened the sweep, which
-  // is a focus() that would be refused while its subtree is still inert.
-  useEffect(() => {
-    const panel = panelRef.current?.parentElement ?? null;
-    const siblings = [...document.body.children].filter(
-      (node): node is HTMLElement =>
-        node instanceof HTMLElement && node !== panel && !node.hasAttribute('inert'),
-    );
-    const previous = siblings.map((node) => [node, node.getAttribute('aria-hidden')] as const);
-    for (const node of siblings) {
-      node.setAttribute('aria-hidden', 'true');
-      node.setAttribute('inert', '');
-    }
-    return () => {
-      for (const [node, ariaHidden] of previous) {
-        if (ariaHidden === null) node.removeAttribute('aria-hidden');
-        else node.setAttribute('aria-hidden', ariaHidden);
-        node.removeAttribute('inert');
-      }
-    };
-  }, []);
-
-  useFocusTrap(true, panelRef, {
-    onEscape,
-    initialFocusSelector: '[data-blitz-primary]',
-    restoreFocusSelector: '[data-blitz-toggle]',
-  });
-
-  return createPortal(
-    <div className="mroom-blitz">
-      <div
-        ref={panelRef}
-        className="mroom-blitz__panel"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby={labelledBy}
-        data-phase={phase}
-        onKeyDown={onKeyDown}
-      >
-        {children}
-      </div>
-    </div>,
-    document.body,
-  );
-}
-
-function BlitzSweepEmpty({ onClose }: Readonly<{ onClose: () => void }>) {
-  const titleId = useId();
-  return (
-    <BlitzSweepShell labelledBy={titleId} onEscape={onClose} phase="empty">
-      <header className="mroom-blitz__head">
-        <h2 id={titleId}>Blitz sweep</h2>
-      </header>
-      <p className="mroom-blitz__summary" role="status">
-        There are no rooms on this walk to sweep. Open a wing with rooms in it, or widen the walk,
-        and start the sweep from there.
-      </p>
-      <div className="mroom-blitz__grade">
-        <button type="button" data-blitz-primary onClick={onClose}>
-          Close
-        </button>
-      </div>
-    </BlitzSweepShell>
   );
 }
 
@@ -419,13 +336,14 @@ function BlitzSweepRun({
           // role="timer" is aria-live="off" by definition; the explicit
           // attribute is here so nobody "fixes" it into polite later.
           <p className="mroom-blitz__clock" role="timer" aria-live="off">
-            <Timer aria-hidden="true" />
+            <TimerIcon aria-hidden="true" />
             {secondsLeft}
             <span aria-hidden="true">s</span>
           </p>
         ) : null}
         {state.phase !== 'done' ? (
           <button
+            tabIndex={0}
             ref={pauseRef}
             type="button"
             aria-label={state.paused ? 'Resume the sweep' : 'Pause the sweep'}
@@ -437,21 +355,27 @@ function BlitzSweepRun({
               )
             }
           >
-            {state.paused ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
+            {state.paused ? <PlayIcon aria-hidden="true" /> : <PauseIcon aria-hidden="true" />}
           </button>
         ) : null}
         {state.phase !== 'done' ? (
-          <button type="button" aria-label="Stop the sweep and see the results" onClick={stop}>
-            <Square aria-hidden="true" />
+          <button
+            tabIndex={0}
+            type="button"
+            aria-label="Stop the sweep and see the results"
+            onClick={stop}
+          >
+            <SquareIcon aria-hidden="true" />
           </button>
         ) : null}
         <button
+          tabIndex={0}
           type="button"
           aria-label="Close the blitz sweep"
           aria-keyshortcuts="Escape"
           onClick={onClose}
         >
-          <X aria-hidden="true" />
+          <XIcon aria-hidden="true" />
         </button>
         <span className="sr-only" role="status">
           {mark}
@@ -484,7 +408,7 @@ function BlitzSweepRun({
                 if (!missed) return null;
                 return (
                   <li key={missed.roomKey}>
-                    <button type="button" onClick={() => openRoom(missed.itemId)}>
+                    <button tabIndex={0} type="button" onClick={() => openRoom(missed.itemId)}>
                       {missed.title}
                       <small>
                         {missed.courseTitle} · {missed.topicTitle}
@@ -497,10 +421,16 @@ function BlitzSweepRun({
             </ul>
           ) : null}
           <div className="mroom-blitz__grade">
-            <button type="button" data-blitz-primary ref={primaryRef} onClick={onAgain}>
+            <button
+              tabIndex={0}
+              type="button"
+              data-blitz-primary
+              ref={primaryRef}
+              onClick={onAgain}
+            >
               Sweep again
             </button>
-            <button type="button" onClick={onClose}>
+            <button tabIndex={0} type="button" onClick={onClose}>
               Close
             </button>
           </div>
@@ -532,7 +462,7 @@ function BlitzSweepRun({
               </p>
             ) : (
               <p role="img" aria-label={plateLabel}>
-                <ImageOff aria-hidden="true" />
+                <ImageOffIcon aria-hidden="true" />
                 <span>
                   {room
                     ? 'The plate could not be loaded. Name the turn from the room instead.'
@@ -565,28 +495,30 @@ function BlitzSweepRun({
           <div className="mroom-blitz__grade">
             {state.phase === 'hidden' ? (
               <button
+                tabIndex={state.paused ? -1 : 0}
                 type="button"
                 data-blitz-primary
                 ref={primaryRef}
                 disabled={state.paused}
                 onClick={reveal}
               >
-                <Eye aria-hidden="true" />
+                <EyeIcon aria-hidden="true" />
                 Reveal the turn
               </button>
             ) : (
               <>
                 <button
+                  tabIndex={0}
                   type="button"
                   data-blitz-primary
                   ref={primaryRef}
                   onClick={() => grade(true)}
                 >
-                  <Check aria-hidden="true" />
+                  <CheckIcon aria-hidden="true" />
                   Got it
                 </button>
-                <button type="button" onClick={() => grade(false)}>
-                  <X aria-hidden="true" />
+                <button tabIndex={0} type="button" onClick={() => grade(false)}>
+                  <XIcon aria-hidden="true" />
                   Missed it
                 </button>
               </>

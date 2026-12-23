@@ -1,28 +1,31 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { canonicalItemId } from '@/lib/content/itemAliases';
-import { ContentMark } from '@/components/shared/ContentMark';
-import { ArrowRight, LogIn } from 'lucide-react';
+import { ContentMark } from '@/shell/memoryLanguageUiSeam';
+import { ArrowRightIcon, LogInIcon } from 'lucide-react';
 import { useMemoryRoomOverlayVersion } from '@/lib/memory/memoryRoomOverlayStore';
 import { countLabel } from '@/lib/utils/plural';
 import { openAuthDialog } from '@/platform/session/authDialogStore';
 import { useAuthOptional } from '@/platform/session/authContext';
-import { usePersonalizationAccess } from '@/hooks/usePersonalizationAccess';
-import { useLockHold } from '@/surfaces/commerce/billing/cards/ContentLockChip';
-import { useTokenPriceSheet } from '@/hooks/tokenPriceSheet';
-import { liveMeterLine, tokenCount } from '@/surfaces/learning/learn/premium/unlockOutcome';
+import { usePersonalizationAccess, useTokenPriceSheet } from '@/shell/memoryLanguageHostSeam';
+import {
+  liveMeterLine,
+  tokenCount,
+  TOUR_ANCHORS,
+  tourAnchor,
+  useLockHold,
+} from '@/shell/memoryLanguageAccessSeam';
 import { leitnerStateFor, localDaysBetween, useRecallLog } from '../../rooms/house';
-import { TOUR_ANCHORS, tourAnchor } from '@/surfaces/learning/learn/tour';
-import { buildTonightsWalk } from '@/surfaces/learning/learn/memory-rooms/buildTonightsWalk';
-import { groupDoorsByWing } from '@/surfaces/learning/learn/memory-rooms/houseIndex';
+import {
+  buildMemoryRoomWalk,
+  buildTonightsWalk,
+  groupDoorsByWing,
+  type MemoryRoomDoor,
+} from '@/shell/memoryLanguageRoomSeam';
 import { MemoryRoomsGuestPreview } from '../MemoryRoomsGuestPreview';
 import { startSessionPlan, useSessionPlan } from '../sessionPlan';
 import { useTonightWalkInput } from '../tonightWalkInput';
 import type { DueMemoryRoomWalk } from '../useDueMemoryRoomWalk';
 import type { EntitledMemoryRoomWalk } from '../useEntitledMemoryRoomWalk';
-import {
-  buildMemoryRoomWalk,
-  type MemoryRoomDoor,
-} from '@/surfaces/learning/learn/memory-rooms/useMemoryRoomWalk';
 import { ROOMS_FREE_LINE, foyerStatement, foyerTitleParts } from './foyerCopy';
 import { FoyerHouseMark, FoyerIdeaLoop, FoyerRoomScene } from './FoyerMarks';
 import { FoyerSplitCatalog, type FoyerCatalogDoor } from './FoyerSplitCatalog';
@@ -87,7 +90,7 @@ function PreviewRoomCards({
     <ul className="mroom-foyer__author-list mroom-foyer__author-list--inference">
       {doors.map((door) => (
         <li key={door.itemId}>
-          <button type="button" onClick={() => onOpen(door.itemId)}>
+          <button tabIndex={0} type="button" onClick={() => onOpen(door.itemId)}>
             <PreviewCardPlate src={door.previewImageUrl} />
             <span>
               <strong>{door.title}</strong>
@@ -291,50 +294,52 @@ export function MemoryRoomsFoyer({
   const devCollections = useMemo(
     () =>
       import.meta.env.DEV
-        ? ([
-            {
-              key: 'practice',
-              headingId: 'mroom-practice-heading',
-              title: 'More practice memory rooms',
-              lead: 'Open a room to read the problem, its domain, and the code beside the painting.',
-              cta: 'Try a practice room',
-              doors: roster.filter((door) => door.previewCollections?.includes('practice')),
-            },
-            {
-              key: 'design',
-              headingId: 'mroom-design-heading',
-              title: 'Design memory rooms',
-              lead: 'Open a room to read the problem, its domain, and the code beside the painting.',
-              cta: 'Try a Design room',
-              doors: roster.filter((door) => door.previewCollections?.includes('design')),
-            },
-            {
-              key: 'arrays',
-              headingId: 'mroom-arrays-heading',
-              title: 'Arrays memory rooms',
-              lead: 'Open a room to read the array problem, its algorithm domain, and the code beside the painting.',
-              cta: 'Try an Arrays room',
-              doors: roster.filter((door) => door.previewCollections?.includes('arrays')),
-            },
-            {
-              key: 'dynamic-programming',
-              headingId: 'mroom-dynamic-programming-heading',
-              title: 'Dynamic Programming memory rooms',
-              lead: 'Open a room to read the problem, its technique, and the Go implementation beside the painting.',
-              cta: 'Try a Dynamic Programming room',
-              doors: roster.filter((door) =>
-                door.previewCollections?.includes('dynamic-programming'),
-              ),
-            },
-            {
-              key: 'author-beast',
-              headingId: 'mroom-author-beast-heading',
-              title: 'Author Beast rooms',
-              lead: 'Open a daily-life scene, infer its problem and domain, then follow the physical steps into code.',
-              cta: 'Open the first room',
-              doors: roster.filter((door) => door.previewCollections?.includes('author-beast')),
-            },
-          ] as const).filter((group) => group.doors.length > 0)
+        ? (
+            [
+              {
+                key: 'practice',
+                headingId: 'mroom-practice-heading',
+                title: 'More practice memory rooms',
+                lead: 'Open a room to read the problem, its domain, and the code beside the painting.',
+                cta: 'Try a practice room',
+                doors: roster.filter((door) => door.previewCollections?.includes('practice')),
+              },
+              {
+                key: 'design',
+                headingId: 'mroom-design-heading',
+                title: 'Design memory rooms',
+                lead: 'Open a room to read the problem, its domain, and the code beside the painting.',
+                cta: 'Try a Design room',
+                doors: roster.filter((door) => door.previewCollections?.includes('design')),
+              },
+              {
+                key: 'arrays',
+                headingId: 'mroom-arrays-heading',
+                title: 'Arrays memory rooms',
+                lead: 'Open a room to read the array problem, its algorithm domain, and the code beside the painting.',
+                cta: 'Try an Arrays room',
+                doors: roster.filter((door) => door.previewCollections?.includes('arrays')),
+              },
+              {
+                key: 'dynamic-programming',
+                headingId: 'mroom-dynamic-programming-heading',
+                title: 'Dynamic Programming memory rooms',
+                lead: 'Open a room to read the problem, its technique, and the Go implementation beside the painting.',
+                cta: 'Try a Dynamic Programming room',
+                doors: roster.filter((door) =>
+                  door.previewCollections?.includes('dynamic-programming'),
+                ),
+              },
+              {
+                key: 'author-beast',
+                headingId: 'mroom-author-beast-heading',
+                title: 'Author Beast rooms',
+                lead: 'Open a daily-life scene, infer its problem and domain, then follow the physical steps into code.',
+                cta: 'Open the first room',
+                doors: roster.filter((door) => door.previewCollections?.includes('author-beast')),
+              },
+            ] as const
+          ).filter((group) => group.doors.length > 0)
         : [],
     [roster],
   );
@@ -365,6 +370,7 @@ export function MemoryRoomsFoyer({
             <p className="mroom-foyer__lead">{statement.lead}</p>
             <div className="mroom-foyer__acts">
               <button
+                tabIndex={0}
                 type="button"
                 className="mroom-foyer__btn mroom-foyer__btn--go"
                 onClick={planHold ? undefined : startWalk}
@@ -376,22 +382,23 @@ export function MemoryRoomsFoyer({
                   'Plan could not be confirmed'
                 ) : askSignIn ? (
                   <>
-                    <LogIn aria-hidden="true" /> Sign in free to walk
+                    <LogInIcon aria-hidden="true" /> Sign in free to walk
                   </>
                 ) : resumeId ? (
                   <>
                     Resume tonight&apos;s walk · {countLabel(planLeft.length, 'room')} left
-                    <ArrowRight aria-hidden="true" />
+                    <ArrowRightIcon aria-hidden="true" />
                   </>
                 ) : (
                   <>
                     Start tonight&apos;s walk{preview.length ? ` · ${preview.length}` : ''}
-                    <ArrowRight aria-hidden="true" />
+                    <ArrowRightIcon aria-hidden="true" />
                   </>
                 )}
               </button>
               {canContinue ? (
                 <button
+                  tabIndex={0}
                   type="button"
                   className="mroom-foyer__btn mroom-foyer__btn--continue"
                   onClick={continueLast}
@@ -399,7 +406,12 @@ export function MemoryRoomsFoyer({
                   Continue {lastDoor!.title}
                 </button>
               ) : null}
-              <button type="button" className="mroom-foyer__btn" onClick={onOpenPalette}>
+              <button
+                tabIndex={0}
+                type="button"
+                className="mroom-foyer__btn"
+                onClick={onOpenPalette}
+              >
                 Browse
                 <kbd aria-hidden="true">/</kbd>
               </button>
@@ -408,6 +420,7 @@ export function MemoryRoomsFoyer({
           <figure className={`mroom-foyer__scene${heroPlate ? ' mroom-foyer__scene--plate' : ''}`}>
             {heroPlate && heroDoor ? (
               <button
+                tabIndex={0}
                 type="button"
                 className="mroom-foyer__stage"
                 onClick={
@@ -453,11 +466,7 @@ export function MemoryRoomsFoyer({
         </section>
 
         {devCollections.map((group) => (
-          <section
-            key={group.key}
-            className="mroom-foyer__sec"
-            aria-labelledby={group.headingId}
-          >
+          <section key={group.key} className="mroom-foyer__sec" aria-labelledby={group.headingId}>
             <header className="mroom-foyer__sec-head">
               <h2 id={group.headingId}>{group.title}</h2>
               <span className="mroom-foyer__note">Local preview collection</span>
@@ -465,11 +474,12 @@ export function MemoryRoomsFoyer({
             <p className="mroom-foyer__lead">{group.lead}</p>
             <div className="mroom-foyer__acts">
               <button
+                tabIndex={0}
                 type="button"
                 className="mroom-foyer__btn mroom-foyer__btn--go"
                 onClick={() => onOpenDoor(group.doors[0]!.itemId)}
               >
-                {group.cta} <ArrowRight aria-hidden="true" />
+                {group.cta} <ArrowRightIcon aria-hidden="true" />
               </button>
             </div>
             <details className="mroom-foyer__author-index">
@@ -552,7 +562,10 @@ export function MemoryRoomsFoyer({
         <footer className="mroom-foyer__foot">
           <span>Rooms &amp; Scenes</span>
           <span aria-hidden="true">·</span>
-          <span>{roster.length} rooms across {wings.length} wings · Tonight&apos;s walk brings each room back before it fades.</span>
+          <span>
+            {roster.length} rooms across {wings.length} wings · Tonight&apos;s walk brings each room
+            back before it fades.
+          </span>
         </footer>
       </div>
     </div>

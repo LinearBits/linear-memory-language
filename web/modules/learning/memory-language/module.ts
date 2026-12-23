@@ -1,4 +1,4 @@
-import { BookOpenText } from 'lucide-react';
+import { BookOpenTextIcon } from 'lucide-react';
 import { defineModule } from '@linearbits/sdk';
 
 export default defineModule({
@@ -6,7 +6,7 @@ export default defineModule({
   suite: 'kernel',
   title: 'Memory Language',
   description: 'The BigO City field grammar: read a scene, name the pattern, then practice it.',
-  icon: BookOpenText,
+  icon: BookOpenTextIcon,
   category: 'Learning',
   order: 31,
   scope: 'both',
@@ -17,7 +17,7 @@ export default defineModule({
       path: '',
       href: '/learn/memory',
       title: 'Memory System',
-      icon: BookOpenText,
+      icon: BookOpenTextIcon,
     },
   ],
 });

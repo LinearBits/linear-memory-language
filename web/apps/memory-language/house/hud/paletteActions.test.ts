@@ -1,6 +1,9 @@
 /** @vitest-environment happy-dom */
+import { createElement, type ReactNode } from 'react';
 import { act, cleanup, renderHook } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { createTestRuntime } from '@/lib/runtime/createAppRuntime';
+import { RuntimeProvider } from '@/lib/runtime/RuntimeContext';
 import {
   registerPaletteActions,
   usePaletteActions,
@@ -11,21 +14,29 @@ function action(id: string, group: JumpPaletteAction['group'] = 'Room'): JumpPal
   return { id, label: `Action ${id}`, group, run: vi.fn() };
 }
 
+let runtime = createTestRuntime();
+const wrapper = ({ children }: { children: ReactNode }) =>
+  createElement(RuntimeProvider, { runtime }, children);
+
 const cleanups: (() => void)[] = [];
 function register(owner: string, actions: readonly JumpPaletteAction[]) {
-  const unregister = registerPaletteActions(owner, actions);
+  const unregister = registerPaletteActions(runtime, owner, actions);
   cleanups.push(unregister);
   return unregister;
 }
 
 afterEach(() => {
-  for (const unregister of cleanups.splice(0)) unregister();
+  act(() => {
+    for (const unregister of cleanups.splice(0)) unregister();
+  });
   cleanup();
+  runtime.dispose();
+  runtime = createTestRuntime();
 });
 
 describe('palette actions store', () => {
   it('lists what each owner registered, in registration order', () => {
-    const { result } = renderHook(() => usePaletteActions());
+    const { result } = renderHook(() => usePaletteActions(), { wrapper });
     expect(result.current).toEqual([]);
 
     act(() => {
@@ -37,7 +48,7 @@ describe('palette actions store', () => {
   });
 
   it("replaces an owner's list in place rather than appending to it", () => {
-    const { result } = renderHook(() => usePaletteActions());
+    const { result } = renderHook(() => usePaletteActions(), { wrapper });
     act(() => {
       register('console', [action('spatial'), action('similar')]);
     });
@@ -49,7 +60,7 @@ describe('palette actions store', () => {
   });
 
   it('withdraws a list on unregister, but never the list that replaced it', () => {
-    const { result } = renderHook(() => usePaletteActions());
+    const { result } = renderHook(() => usePaletteActions(), { wrapper });
     let first = () => {};
     act(() => {
       first = register('console', [action('spatial')]);
@@ -70,7 +81,7 @@ describe('palette actions store', () => {
   });
 
   it('hands back the same array until a registration changes it', () => {
-    const { result, rerender } = renderHook(() => usePaletteActions());
+    const { result, rerender } = renderHook(() => usePaletteActions(), { wrapper });
     const empty = result.current;
     rerender();
     expect(result.current).toBe(empty);

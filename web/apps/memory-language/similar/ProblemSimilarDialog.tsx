@@ -10,27 +10,16 @@ import {
   useMemo,
   useRef,
   useState,
-  type KeyboardEvent,
   type ReactNode,
 } from 'react';
+import { ArrowRightIcon, BrainIcon, Code2Icon, LockIcon, RouteIcon } from 'lucide-react';
 import {
-  ArrowRight,
-  BookOpenText,
-  Brain,
-  CircleCheck,
-  CircleDashed,
-  Code2,
-  Columns2,
-  LayoutPanelLeft,
-  Lock,
-  Route,
-  type LucideIcon,
-} from 'lucide-react';
-import { useCatalog } from '@/content/catalogLive';
-import type { Item } from '@/content/types';
-import type { SimilarProblem, SimilarRelation } from '@/content/similarProblems';
-import { TWO_POINTER_MEMORY_BY_ID } from '@/content/twoPointerMemoryFamily';
-import { isEditableTarget } from '@/lib/utils/keyboard';
+  type Item,
+  type SimilarProblem,
+  type SimilarRelation,
+  TWO_POINTER_MEMORY_BY_ID,
+  useCatalog,
+} from '@/shell/memoryLanguageContentSeam';
 import { recordEngagement } from '@/lib/analytics/engagement';
 import { closeOverlay } from '@/lib/navigation/overlayRoute';
 import {
@@ -38,38 +27,44 @@ import {
   problemSourceLookupId,
 } from '@/lib/run/problemSourceAvailability';
 import { cn } from '@/lib/utils/cn';
-import { useOptionalWorkspaceNavigation } from '@/store/workspace';
-import { useLearningStateResolver } from '@/store/study';
+import {
+  useLearningStateResolver,
+  useOptionalWorkspaceNavigation,
+} from '@/shell/memoryLanguageHostSeam';
 import { useFeatureFlag } from '@/platform/config/useSiteConfigFeatures';
 import {
   catalogLockPresentation,
   ContentLockChip,
-  useLockHold,
-} from '@/surfaces/commerce/billing/cards/ContentLockChip';
-import { useCatalogItemVerdict } from '@/surfaces/learning/learn/premium/CatalogItemGate';
-import { MemoryRoomDialogShell } from '@/surfaces/learning/learn/memory-room/MemoryRoomDialogShell';
-import { MemoryRoomSceneProvider } from '../rooms/house';
-import { useEntitledMemoryRoomWalkFrom } from '../house/useEntitledMemoryRoomWalk';
-import { useMemoryRoomView } from '../house/useMemoryRoomView';
-import {
-  useMemoryRoomWalk,
-  type MemoryRoomDoor,
-} from '@/surfaces/learning/learn/memory-rooms/useMemoryRoomWalk';
-import {
   doorForItem,
+  PROGRESS_LABEL,
+  progressOf,
+  RELATION_ICON,
   roomAvailability,
   SIMILAR_MODE_LABEL,
   SIMILAR_MODES,
   type SimilarMode,
-} from '@/surfaces/learning/learn/similar/similarKinship';
-import { useSimilarDialogNeighbours } from '@/surfaces/learning/learn/similar/useSimilarDialogNeighbours';
-import {
-  PROGRESS_LABEL,
-  progressOf,
-  RELATION_ICON,
   SimilarNotice as Notice,
-  type SimilarProgress,
-} from '@/surfaces/learning/learn/similar/similarParts';
+  useCatalogItemVerdict,
+  useLockHold,
+  useSimilarDialogNeighbours,
+} from '@/shell/memoryLanguageAccessSeam';
+import {
+  MemoryRoomDialogShell,
+  type MemoryRoomDoor,
+  useMemoryRoomWalk,
+} from '@/shell/memoryLanguageRoomSeam';
+import { MemoryRoomSceneProvider } from '../rooms/house';
+import { useEntitledMemoryRoomWalkFrom } from '../house/useEntitledMemoryRoomWalk';
+import { useMemoryRoomView } from '../house/useMemoryRoomView';
+import {
+  createSimilarDialogKeyHandler,
+  MODE_ICON,
+  MODE_SHORT_LABEL,
+  ModeFallback,
+  PROGRESS_ICON,
+  RELATION_SHORT_LABEL,
+  SEARCH_THRESHOLD,
+} from './similarDialogParts';
 import { SimilarOverview, type SimilarSide } from './SimilarOverview';
 import {
   familyCodeShare,
@@ -89,8 +84,7 @@ import {
 } from './SimilarProblemRail';
 import type { CodeSplitControl } from '../house/CodeSplit';
 
-const loadCodeSplit = () =>
-  import('../house/CodeSplit').then((m) => ({ default: m.CodeSplit }));
+const loadCodeSplit = () => import('../house/CodeSplit').then((m) => ({ default: m.CodeSplit }));
 const loadRoomCompare = () =>
   import('../house/RoomCompare').then((m) => ({ default: m.RoomCompare }));
 
@@ -98,36 +92,6 @@ const loadRoomCompare = () =>
 // default tab), avoiding a serial dialog → CodeSplit chunk waterfall on open.
 const CodeSplit = lazy(loadCodeSplit);
 const RoomCompare = lazy(loadRoomCompare);
-
-const MODE_ICON: Readonly<Record<SimilarMode, LucideIcon>> = {
-  overview: LayoutPanelLeft,
-  approach: BookOpenText,
-  code: Code2,
-  rooms: Columns2,
-};
-
-const MODE_SHORT_LABEL: Readonly<Record<SimilarMode, string>> = {
-  overview: 'Overview',
-  approach: 'Approach',
-  code: 'Code',
-  rooms: 'Rooms',
-};
-
-const RELATION_SHORT_LABEL: Readonly<Record<SimilarRelation, string>> = {
-  echo: 'Code',
-  technique: 'Tech',
-  pattern: 'Pattern',
-  family: 'Family',
-  curriculum: 'Path',
-};
-
-const PROGRESS_ICON: Readonly<Record<SimilarProgress, LucideIcon | null>> = {
-  solved: CircleCheck,
-  attempted: CircleDashed,
-  todo: null,
-};
-
-const SEARCH_THRESHOLD = 6;
 
 function RoomSplit({
   left,
@@ -146,14 +110,6 @@ function RoomSplit({
     <MemoryRoomSceneProvider spec={primary.scene}>
       <RoomCompare left={primary} right={secondary} onSwap={onSwap} onClear={onClear} />
     </MemoryRoomSceneProvider>
-  );
-}
-
-function ModeFallback() {
-  return (
-    <p className="psim-loading" role="status">
-      Loading the comparison…
-    </p>
   );
 }
 
@@ -224,7 +180,16 @@ export function ProblemSimilarDialog({
           codeShare: familyMember ? familyCodeShare(familyMember.id, neighbour.itemId) : undefined,
         };
       }),
-    [catalog, familyMember, house.door, learningStateFor, lockHold, neighbours, verdictFor, walk.door],
+    [
+      catalog,
+      familyMember,
+      house.door,
+      learningStateFor,
+      lockHold,
+      neighbours,
+      verdictFor,
+      walk.door,
+    ],
   );
 
   const relations = useMemo<RailFilterEntry[]>(
@@ -272,7 +237,7 @@ export function ProblemSimilarDialog({
   const visible = useMemo(() => groups.flatMap((group) => group.rows), [groups]);
   const selectedRow =
     visible.find((row) => row.neighbour.itemId === selectedId) ??
-    (!trimmedSearch ? visible[0] : visible[0] ?? rows[0]);
+    (!trimmedSearch ? visible[0] : (visible[0] ?? rows[0]));
   const selected = selectedRow?.neighbour ?? null;
   const selectedIndex = selectedRow ? visible.indexOf(selectedRow) : -1;
 
@@ -320,68 +285,21 @@ export function ProblemSimilarDialog({
     [item.id, navigation, onClose],
   );
 
-  const focusRow = (index: number) => {
-    if (!visible.length) return;
-    const next = visible[(index + visible.length) % visible.length];
-    if (!next) return;
-    setSelectedId(next.neighbour.itemId);
-    listRef.current
-      ?.querySelector<HTMLButtonElement>(`[data-item-id="${CSS.escape(next.neighbour.itemId)}"]`)
-      ?.focus();
-  };
-
-  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
-    if (isEditableTarget(event.target) || event.nativeEvent.isComposing) return;
-    if (event.key === '/' && showSearch) {
-      searchInputRef.current?.focus();
-      event.preventDefault();
-      return;
-    }
-    const index = Number.parseInt(event.key, 10);
-    if (index >= 1 && index <= modes.length) {
-      setModeState(modes[index - 1]!);
-      event.preventDefault();
-      return;
-    }
-    if ((event.key === 'o' || event.key === 'O') && selected && navigation) {
-      openNeighbour(selected.itemId);
-      event.preventDefault();
-      return;
-    }
-    if (
-      (event.key === '[' || event.key === ']') &&
-      codeControl.current?.step(event.key === ']' ? 1 : -1)
-    ) {
-      event.preventDefault();
-      return;
-    }
-    const inList = event.target instanceof Element && listRef.current?.contains(event.target);
-    if (!inList) return;
-    if (event.key === 'ArrowDown' || event.key === 'j') {
-      focusRow(selectedIndex + 1);
-      event.preventDefault();
-    } else if (event.key === 'ArrowUp' || event.key === 'k') {
-      focusRow(selectedIndex - 1);
-      event.preventDefault();
-    } else if (event.key === 'Home') {
-      focusRow(0);
-      event.preventDefault();
-    } else if (event.key === 'End') {
-      focusRow(visible.length - 1);
-      event.preventDefault();
-    }
-  };
-
-  const onTabsKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
-    const at = modes.indexOf(activeMode);
-    const next = modes[(at + (event.key === 'ArrowRight' ? 1 : -1) + modes.length) % modes.length]!;
-    setModeState(next);
-    event.currentTarget.querySelector<HTMLButtonElement>(`[data-mode="${next}"]`)?.focus();
-    event.preventDefault();
-    event.stopPropagation();
-  };
+  const { onKeyDown, onTabsKeyDown } = createSimilarDialogKeyHandler({
+    modes,
+    activeMode,
+    showSearch,
+    searchInputRef,
+    codeControl,
+    listRef,
+    visibleIds: visible.map((row) => row.neighbour.itemId),
+    selectedId: selected?.itemId ?? null,
+    selectedIndex,
+    canOpenSelected: Boolean(navigation),
+    onSetMode: setModeState,
+    onSelectId: setSelectedId,
+    onOpenSelected: openNeighbour,
+  });
 
   const [a, b] = rightDoor && swapped ? [rightDoor, leftDoor] : [leftDoor, rightDoor];
   const swap = useCallback(() => setSwapped((value) => !value), []);
@@ -407,7 +325,7 @@ export function ProblemSimilarDialog({
         Finding similar problems…
       </p>
     ) : (
-      <Notice icon={Route} title="No similar problems yet">
+      <Notice icon={RouteIcon} title="No similar problems yet">
         <p>
           Nothing in this catalog is linked to this problem by pattern, technique or code shape.
         </p>
@@ -457,7 +375,7 @@ export function ProblemSimilarDialog({
     );
   } else if (leftLock.locked) {
     stage = (
-      <Notice icon={Lock} title={`${item.title} is locked`}>
+      <Notice icon={LockIcon} title={`${item.title} is locked`}>
         <p>
           {activeMode === 'code'
             ? 'Unlock this problem to read its solution beside a neighbour.'
@@ -468,7 +386,7 @@ export function ProblemSimilarDialog({
     );
   } else if (selectedRow.lock.locked) {
     stage = (
-      <Notice icon={Lock} title={`${selected.title} is locked`}>
+      <Notice icon={LockIcon} title={`${selected.title} is locked`}>
         <p>
           {activeMode === 'code'
             ? 'Open it to read its solution beside this one.'
@@ -477,18 +395,17 @@ export function ProblemSimilarDialog({
         <ContentLockChip unlock={selectedRow.lock.unlock} itemKind="problem" />
         {navigation ? (
           <button
+            tabIndex={0}
             type="button"
             className="psim-primary"
             onClick={() => openNeighbour(selected.itemId)}
           >
-            Open {selected.title} <ArrowRight aria-hidden="true" />
+            Open {selected.title} <ArrowRightIcon aria-hidden="true" />
           </button>
         ) : null}
       </Notice>
     );
   } else if (activeMode === 'code') {
-    // Keep CodeSplit mounted across neighbour switches so the left pane,
-    // Shiki tokens, and scroll/geometry engine stay warm.
     stageKey = 'code';
     stage = (
       <Suspense fallback={<ModeFallback />}>
@@ -515,13 +432,18 @@ export function ProblemSimilarDialog({
       selectedRow.room !== 'open' ? selected.title : null,
     ].filter(Boolean);
     stage = missing.length ? (
-      <Notice icon={Brain} title="Both problems need a room to compare">
+      <Notice icon={BrainIcon} title="Both problems need a room to compare">
         <p>
           {missing.join(' and ')} {missing.length === 1 ? 'has' : 'have'} no memory room you can
           open yet. Try the code split, or pick a neighbour marked with a brain.
         </p>
-        <button type="button" className="psim-primary" onClick={() => setModeState('code')}>
-          <Code2 aria-hidden="true" /> Compare the code
+        <button
+          tabIndex={0}
+          type="button"
+          className="psim-primary"
+          onClick={() => setModeState('code')}
+        >
+          <Code2Icon aria-hidden="true" /> Compare the code
         </button>
       </Notice>
     ) : b ? (
@@ -559,6 +481,7 @@ export function ProblemSimilarDialog({
             ) : null}
             {familyMember && navigation ? (
               <button
+                tabIndex={0}
                 type="button"
                 className="psim-head__class"
                 onClick={() => {
@@ -566,7 +489,7 @@ export function ProblemSimilarDialog({
                   navigation.enterCourseMap('pointer-memory-class');
                 }}
               >
-                Open the four-lesson class <ArrowRight aria-hidden="true" />
+                Open the four-lesson class <ArrowRightIcon aria-hidden="true" />
               </button>
             ) : null}
           </div>
@@ -643,12 +566,13 @@ export function ProblemSimilarDialog({
               </div>
               {navigation ? (
                 <button
+                  tabIndex={0}
                   type="button"
                   className={cn('psim-primary', 'psim-stage__open')}
                   aria-keyshortcuts="O"
                   onClick={() => openNeighbour(selected.itemId)}
                 >
-                  Open {selected.title} <ArrowRight aria-hidden="true" />
+                  Open {selected.title} <ArrowRightIcon aria-hidden="true" />
                 </button>
               ) : null}
             </header>

@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { Search } from 'lucide-react';
+import { SearchIcon } from 'lucide-react';
 import { canonicalItemId } from '@/lib/content/itemAliases';
-import type { HouseIndexWing } from '@/surfaces/learning/learn/memory-rooms/houseIndex';
+import type { HouseIndexWing } from '@/shell/memoryLanguageRoomSeam';
 
 const EXPAND_FLOORS_BELOW = 48;
 
@@ -50,8 +50,8 @@ export function HouseIndex({
   return (
     <div className="mroom-index">
       <div className="mroom-index__toolbar">
-        <button type="button" className="mroom-index__search" onClick={onBrowse}>
-          <Search aria-hidden="true" />
+        <button tabIndex={0} type="button" className="mroom-index__search" onClick={onBrowse}>
+          <SearchIcon aria-hidden="true" />
           <span>Search the house</span>
           <kbd aria-hidden="true">/</kbd>
         </button>
@@ -80,6 +80,7 @@ export function HouseIndex({
                     />
                     {collapse ? (
                       <button
+                        tabIndex={0}
                         type="button"
                         className="mroom-index__floor-toggle"
                         aria-expanded={expanded}
@@ -95,7 +96,7 @@ export function HouseIndex({
                     <ul>
                       {floor.doors.map((door) => (
                         <li key={door.itemId}>
-                          <button type="button" onClick={() => onOpen(door.itemId)}>
+                          <button tabIndex={0} type="button" onClick={() => onOpen(door.itemId)}>
                             <span className="mroom-index__name">{door.title}</span>
                             <span className="mroom-index__num">{door.ordinal}</span>
                           </button>

@@ -1,7 +1,6 @@
 import { Fragment, type ReactNode } from 'react';
 import { safeHref } from '@linearbits/shared/blocks';
-import type { MemoryRoomGrammar } from '@/content/memoryRoomGrammar/types';
-import { resolveSectionRef } from '@/content/memoryRoomGrammar/grammarModel';
+import { type MemoryRoomGrammar, resolveSectionRef } from '@/shell/memoryLanguageContentSeam';
 
 /**
  * Renders the grammar doc's inline markdown — `**bold**`, `_italic_`,

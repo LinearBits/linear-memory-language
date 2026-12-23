@@ -1,7 +1,8 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { apiUrl } from '@linearbits/shared/api/request';
-import { parseGrammarMarkdown } from '@/content/memoryRoomGrammar/parseGrammarMarkdown';
-import type { GrammarSection } from '@/content/memoryRoomGrammar/types';
+import { useAppRuntime } from '@/lib/runtime/RuntimeContext';
+import { type GrammarSection, parseGrammarMarkdown } from '@/shell/memoryLanguageContentSeam';
 import { GrammarBlocks } from '@memory/reader/GrammarBlocks';
 import { MemoryLanguageAssetExplorer, type PhotoCatalog } from './MemoryLanguageAssetExplorer';
 import './memoryLanguageReview2026_10_24.css';
@@ -81,6 +82,7 @@ function VersionGallery({ entry, onSpec }: { entry: Entry; onSpec: (name: string
       <div className="mlreview-choices" aria-label={`${entry.title} versions`}>
         {entry.versions.map((version, index) => (
           <button
+            tabIndex={0}
             key={version.file}
             type="button"
             aria-pressed={index === selected}
@@ -92,7 +94,12 @@ function VersionGallery({ entry, onSpec }: { entry: Entry; onSpec: (name: string
         ))}
       </div>
       {entry.spec ? (
-        <button type="button" className="mlreview-spec-link" onClick={() => onSpec(entry.spec!)}>
+        <button
+          tabIndex={0}
+          type="button"
+          className="mlreview-spec-link"
+          onClick={() => onSpec(entry.spec!)}
+        >
           Review room specification →
         </button>
       ) : null}
@@ -101,70 +108,83 @@ function VersionGallery({ entry, onSpec }: { entry: Entry; onSpec: (name: string
 }
 
 export function MemoryLanguageReview2026_10_24() {
-  const [manifest, setManifest] = useState<Manifest | null>(null);
-  const [photoCatalog, setPhotoCatalog] = useState<PhotoCatalog | null>(null);
-  const [error, setError] = useState('');
+  const runtime = useAppRuntime();
   const [section, setSection] = useState<'assets' | 'rooms' | 'cast' | 'rules'>('assets');
-  const [documentName, setDocumentName] = useState('');
-  const [source, setSource] = useState('');
-  const [documentError, setDocumentError] = useState('');
+  const [selectedDocumentName, setSelectedDocumentName] = useState('');
 
-  useEffect(() => {
-    const controller = new AbortController();
-    fetch(reviewFile('manifest', 'manifest-2026-10-24.json'), {
-      credentials: 'include',
-      signal: controller.signal,
-    })
-      .then((response) => {
+  const manifestQuery = useQuery<Manifest>(
+    {
+      queryKey: ['memory-language-review', 'manifest'],
+      queryFn: async ({ signal }) => {
+        const response = await fetch(reviewFile('manifest', 'manifest-2026-10-24.json'), {
+          credentials: 'include',
+          signal,
+        });
         if (!response.ok) throw new Error(`Review unavailable (${response.status})`);
-        return response.json() as Promise<Manifest>;
-      })
-      .then((data) => {
-        setManifest(data);
-        setDocumentName(data.documents[0]?.file ?? '');
-      })
-      .catch((reason: unknown) => {
-        if (!controller.signal.aborted)
-          setError(reason instanceof Error ? reason.message : 'Review unavailable');
-      });
-    return () => controller.abort();
-  }, []);
+        return (await response.json()) as Manifest;
+      },
+      staleTime: Infinity,
+      retry: false,
+    },
+    runtime.queryClient,
+  );
 
-  useEffect(() => {
-    const controller = new AbortController();
-    fetch(reviewFile('manifest', 'photo-catalog.json'), {
-      credentials: 'include',
-      signal: controller.signal,
-    })
-      .then((response) => {
+  const photoCatalogQuery = useQuery<PhotoCatalog>(
+    {
+      queryKey: ['memory-language-review', 'photo-catalog'],
+      queryFn: async ({ signal }) => {
+        const response = await fetch(reviewFile('manifest', 'photo-catalog.json'), {
+          credentials: 'include',
+          signal,
+        });
         if (!response.ok) throw new Error(`Asset catalog unavailable (${response.status})`);
-        return response.json() as Promise<PhotoCatalog>;
-      })
-      .then(setPhotoCatalog)
-      .catch((reason: unknown) => {
-        if (!controller.signal.aborted)
-          setError(reason instanceof Error ? reason.message : 'Asset catalog unavailable');
-      });
-    return () => controller.abort();
-  }, []);
+        return (await response.json()) as PhotoCatalog;
+      },
+      staleTime: Infinity,
+      retry: false,
+    },
+    runtime.queryClient,
+  );
 
-  useEffect(() => {
-    if (section !== 'rules' || !documentName) return;
-    const controller = new AbortController();
-    setSource('');
-    setDocumentError('');
-    fetch(reviewFile('docs', documentName), { credentials: 'include', signal: controller.signal })
-      .then((response) => {
+  const manifest = manifestQuery.data ?? null;
+  const photoCatalog = photoCatalogQuery.data ?? null;
+  const documentName = selectedDocumentName || manifest?.documents[0]?.file || '';
+  const error =
+    manifestQuery.error instanceof Error
+      ? manifestQuery.error.message
+      : manifestQuery.isError
+        ? 'Review unavailable'
+        : photoCatalogQuery.error instanceof Error
+          ? photoCatalogQuery.error.message
+          : photoCatalogQuery.isError
+            ? 'Asset catalog unavailable'
+            : '';
+
+  const documentQuery = useQuery<string>(
+    {
+      queryKey: ['memory-language-review', 'doc', documentName],
+      queryFn: async ({ signal }) => {
+        const response = await fetch(reviewFile('docs', documentName), {
+          credentials: 'include',
+          signal,
+        });
         if (!response.ok) throw new Error(`Document unavailable (${response.status})`);
         return response.text();
-      })
-      .then(setSource)
-      .catch((reason: unknown) => {
-        if (!controller.signal.aborted)
-          setDocumentError(reason instanceof Error ? reason.message : 'Document unavailable');
-      });
-    return () => controller.abort();
-  }, [documentName, section]);
+      },
+      enabled: section === 'rules' && Boolean(documentName),
+      staleTime: Infinity,
+      retry: false,
+    },
+    runtime.queryClient,
+  );
+
+  const source = documentQuery.data ?? '';
+  const documentError =
+    documentQuery.error instanceof Error
+      ? documentQuery.error.message
+      : documentQuery.isError
+        ? 'Document unavailable'
+        : '';
 
   const grammar = useMemo(
     () => parseGrammarMarkdown(source, { path: documentName }),
@@ -189,7 +209,7 @@ export function MemoryLanguageReview2026_10_24() {
     target?.scrollIntoView({ block: 'start' });
   }, []);
   const openSpec = useCallback((name: string) => {
-    setDocumentName(name);
+    setSelectedDocumentName(name);
     setSection('rules');
   }, []);
   if (error)
@@ -230,6 +250,7 @@ export function MemoryLanguageReview2026_10_24() {
           ] as const
         ).map(([id, label]) => (
           <button
+            tabIndex={0}
             key={id}
             type="button"
             aria-pressed={section === id}
@@ -279,10 +300,11 @@ export function MemoryLanguageReview2026_10_24() {
           <div className="mlreview-doc-picker" role="group" aria-label="Review documents">
             {manifest.documents.map((doc) => (
               <button
+                tabIndex={0}
                 key={doc.file}
                 type="button"
                 aria-pressed={documentName === doc.file}
-                onClick={() => setDocumentName(doc.file)}
+                onClick={() => setSelectedDocumentName(doc.file)}
               >
                 {doc.title}
               </button>

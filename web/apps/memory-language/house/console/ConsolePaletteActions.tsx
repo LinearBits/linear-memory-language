@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef } from 'react';
+import { useAppRuntime } from '@/lib/runtime/RuntimeContext';
 import { useMemoryRoomStudy } from '../../rooms/house';
 import { useMemoryRoomScene } from '../../rooms/houseConsole';
 import { registerPaletteActions, type JumpPaletteAction } from '../hud/paletteActions';
@@ -17,6 +18,7 @@ import { FACE_KEY } from './consoleControls';
 export function ConsolePaletteActions({
   onOpenHousePanel,
 }: Readonly<{ onOpenHousePanel: (panel: HouseDrawerPanel) => void }>) {
+  const runtime = useAppRuntime();
   const { mode } = useMemoryRoomScene();
   const { setHelpOpen } = useMemoryRoomStudy();
   const { setFace, openPairs, trainSign } = useRoomConsole();
@@ -93,7 +95,7 @@ export function ConsolePaletteActions({
     ];
   }, [canTrain, recalling]);
 
-  useEffect(() => registerPaletteActions('console', actions), [actions]);
+  useEffect(() => registerPaletteActions(runtime, 'console', actions), [actions, runtime]);
 
   return null;
 }

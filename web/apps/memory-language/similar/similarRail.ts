@@ -1,17 +1,15 @@
-import type { Catalog } from '@/content/catalog';
-import type { SimilarProblem } from '@/content/similarProblems';
 import {
-  TWO_POINTER_MEMORY_BY_ID,
-  TWO_POINTER_MEMORY_FAMILY,
-  twoPointerMotion,
-  type TwoPointerMemoryEntry,
-} from '@/content/twoPointerMemoryFamily';
-import {
+  type Catalog,
+  type SimilarProblem,
   TWO_POINTER_FAMILY_CODE_SHARE,
   TWO_POINTER_FAMILY_CODE_SHARE_IDS,
-} from '@/content/_generated/twoPointerFamilyCodeShare';
+  TWO_POINTER_MEMORY_BY_ID,
+  TWO_POINTER_MEMORY_FAMILY,
+  type TwoPointerMemoryEntry,
+  twoPointerMotion,
+} from '@/shell/memoryLanguageContentSeam';
 import { SHARED_MOVES_SCORE } from '@/lib/echoes/pairSimilarity';
-import { SIMILAR_DIALOG_RELATIONS } from '@/surfaces/learning/learn/similar/useSimilarDialogNeighbours';
+import { SIMILAR_DIALOG_RELATIONS } from '@/shell/memoryLanguageAccessSeam';
 
 const SHARE_INDEX = new Map(TWO_POINTER_FAMILY_CODE_SHARE_IDS.map((id, index) => [id, index]));
 const CLOSEST_CODE_ROWS = 3;
@@ -70,9 +68,7 @@ function levelLabel(level: number): string {
   return `Level ${level} · transfer`;
 }
 
-export function filterAndGroupRail<
-  Row extends Readonly<{ neighbour: SimilarProblem }>,
->(
+export function filterAndGroupRail<Row extends Readonly<{ neighbour: SimilarProblem }>>(
   rows: readonly Row[],
   activeFilter: string | null,
   searchQuery: string,

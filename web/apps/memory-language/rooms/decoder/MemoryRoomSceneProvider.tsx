@@ -8,7 +8,7 @@ import {
   useMemo,
   useState,
 } from 'react';
-import type { MemoryRoomSceneSpec } from '@/surfaces/learning/learn/memory-room/decoder/types';
+import type { MemoryRoomSceneSpec } from '@/shell/memoryLanguageRoomSeam';
 
 export type MemoryRoomSceneMode = 'study' | 'recall';
 

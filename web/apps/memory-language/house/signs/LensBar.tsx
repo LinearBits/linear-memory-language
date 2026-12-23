@@ -1,5 +1,5 @@
 import { useContext, useEffect, useId, useRef, useState } from 'react';
-import { ChevronDown } from 'lucide-react';
+import { ChevronDownIcon } from 'lucide-react';
 import { useMemoryRoomStudy } from '../../rooms/house';
 import {
   cueCodeBlock,
@@ -152,6 +152,7 @@ export function LensBar() {
         ) : null}
       </span>
       <button
+        tabIndex={0}
         type="button"
         className="mroom-lensbar__more"
         aria-expanded={expanded}
@@ -159,9 +160,10 @@ export function LensBar() {
         aria-label={expanded ? 'Hide the decode' : 'Show the decode'}
         onClick={() => setExpanded((open) => !open)}
       >
-        <ChevronDown aria-hidden="true" />
+        <ChevronDownIcon aria-hidden="true" />
       </button>
       <button
+        tabIndex={0}
         type="button"
         className="mroom-lensbar__decode"
         onClick={() => setFace('spatial', { reveal: true })}
@@ -170,6 +172,7 @@ export function LensBar() {
       </button>
       {first !== undefined ? (
         <button
+          tabIndex={0}
           type="button"
           className="mroom-lensbar__show"
           onClick={() => {

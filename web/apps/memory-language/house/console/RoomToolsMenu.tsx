@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { Keyboard, MoreHorizontal } from 'lucide-react';
+import { KeyboardIcon, MoreHorizontalIcon } from 'lucide-react';
 
 export interface RoomToolsMenuProps {
   readonly onOpenShortcuts: () => void;
@@ -49,6 +49,7 @@ export function RoomToolsMenu({
   return (
     <div ref={rootRef} className="mroom-console__more">
       <button
+        tabIndex={0}
         type="button"
         className="mroom-console__more-trigger"
         aria-expanded={open}
@@ -56,7 +57,7 @@ export function RoomToolsMenu({
         aria-label="More room tools"
         onClick={() => setOpen((was) => !was)}
       >
-        <MoreHorizontal aria-hidden="true" className="size-4" />
+        <MoreHorizontalIcon aria-hidden="true" className="size-4" />
         <span>More</span>
       </button>
 
@@ -72,6 +73,7 @@ export function RoomToolsMenu({
             </div>
           ) : null}
           <button
+            tabIndex={0}
             type="button"
             className="mroom-console__more-item"
             role="menuitem"
@@ -80,7 +82,7 @@ export function RoomToolsMenu({
               onOpenShortcuts();
             }}
           >
-            <Keyboard aria-hidden="true" className="size-4" />
+            <KeyboardIcon aria-hidden="true" className="size-4" />
             <span>Keyboard shortcuts</span>
             <kbd aria-hidden="true">?</kbd>
           </button>

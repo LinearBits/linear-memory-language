@@ -11,7 +11,7 @@
  * page's own chunk, and pulling the per-plate coordinates in behind it would
  * put every plate's dots in the closure of a badge.
  */
-import type { MemoryRoomSceneSpec } from '@/surfaces/learning/learn/memory-room/decoder/types';
+import type { MemoryRoomSceneSpec } from '@/shell/memoryLanguageRoomSeam';
 
 export type MemoryRoomPlateClaim = Readonly<{
   /** True only when the room is authored AND this exact plate was signed off. */

@@ -1,15 +1,17 @@
 import { useEffect, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { useNavigate, useParams } from 'react-router-dom';
+import { useAppRuntime } from '@/lib/runtime/RuntimeContext';
 import {
-  ArrowLeft,
-  Bookmark,
-  ChevronLeft,
-  ChevronRight,
-  Code2,
-  DoorOpen,
-  ExternalLink,
-  Images,
-  Lock,
+  ArrowLeftIcon,
+  BookmarkIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  Code2Icon,
+  DoorOpenIcon,
+  ExternalLinkIcon,
+  ImagesIcon,
+  LockIcon,
 } from 'lucide-react';
 import {
   Btn,
@@ -89,18 +91,18 @@ function RoomSpecDetails({ room, spec }: { readonly room: GalleryRoom; readonly 
         )}
       >
         <AppLink href={studioProblemHref} className={linkClass}>
-          <Code2 aria-hidden="true" className="size-3.5" />
+          <Code2Icon aria-hidden="true" className="size-3.5" />
           Practice in Coding Studio
         </AppLink>
         <AppLink
           href={`${pagePath('learn-memory')}/rooms/${encodeURIComponent(room.id)}`}
           className={linkClass}
         >
-          <DoorOpen aria-hidden="true" className="size-3.5" />
+          <DoorOpenIcon aria-hidden="true" className="size-3.5" />
           Open in Memory House
         </AppLink>
         <OutLink href={SOURCE_URL} className={linkClass}>
-          <ExternalLink aria-hidden="true" className="size-3.5" />
+          <ExternalLinkIcon aria-hidden="true" className="size-3.5" />
           Big O City source
         </OutLink>
       </p>
@@ -110,15 +112,11 @@ function RoomSpecDetails({ room, spec }: { readonly room: GalleryRoom; readonly 
 
 /** `/learn/memory/city/rooms/:slug`: one memory room's scene, meaning, and paintings; ← and → step rooms. */
 export default function RoomDetailPage() {
+  const runtime = useAppRuntime();
   const { slug = '' } = useParams();
   const navigate = useNavigate();
-  const [result, setResult] = useState<{ readonly slug: string; readonly load: Load }>({
-    slug,
-    load: { status: 'loading' },
-  });
   const [attempt, setAttempt] = useState(0);
   const [bookmarked, setBookmarked] = useState<boolean>(() => readBookmarkedRooms().has(slug));
-  const load: Load = result.slug === slug ? result.load : { status: 'loading' };
 
   useEffect(() => {
     setBookmarked(readBookmarkedRooms().has(slug));
@@ -130,11 +128,42 @@ export default function RoomDetailPage() {
   useEffect(
     () =>
       subscribeBigOCitySessionRefresh(() => {
-        setResult({ slug, load: { status: 'loading' } });
         setAttempt((value) => value + 1);
       }),
     [slug],
   );
+
+  const detailQuery = useQuery<Load>(
+    {
+      queryKey: ['memory-language', 'room-detail', slug, attempt],
+      queryFn: async ({ signal }) => {
+        try {
+          const rooms = await loadRoomCatalog(signal);
+          const index = rooms.findIndex((room) => room.id === slug);
+          const room = rooms[index];
+          if (!room) throw new MissingFile(slug);
+          const spec = await loadRoomSpec(slug, signal);
+          return {
+            status: 'ready',
+            room,
+            spec,
+            previous: rooms[index - 1],
+            next: rooms[index + 1],
+          };
+        } catch (error: unknown) {
+          if (signal.aborted) throw error;
+          if (error instanceof MissingFile) return { status: 'missing' };
+          if (error instanceof LockedRoom) return { status: 'locked' };
+          console.error('[big-o-city] room unavailable', error);
+          return { status: 'error' };
+        }
+      },
+      staleTime: Infinity,
+      retry: false,
+    },
+    runtime.queryClient,
+  );
+  const load: Load = detailQuery.data ?? { status: 'loading' };
 
   const loadedRoomId = load.status === 'ready' ? load.room.id : null;
   const previousId = load.status === 'ready' ? load.previous?.id : undefined;
@@ -151,40 +180,15 @@ export default function RoomDetailPage() {
     }
   }, [loadedRoomId]);
 
-  useEffect(() => {
-    const controller = new AbortController();
-    loadRoomCatalog()
-      .then(async (rooms) => {
-        const index = rooms.findIndex((room) => room.id === slug);
-        const room = rooms[index];
-        if (!room) throw new MissingFile(slug);
-        const spec = await loadRoomSpec(slug, controller.signal);
-        return { room, spec, previous: rooms[index - 1], next: rooms[index + 1] };
-      })
-      .then(
-        (found) => setResult({ slug, load: { status: 'ready', ...found } }),
-        (error: unknown) => {
-          if (controller.signal.aborted) return;
-          if (error instanceof MissingFile) setResult({ slug, load: { status: 'missing' } });
-          else if (error instanceof LockedRoom) setResult({ slug, load: { status: 'locked' } });
-          else {
-            console.error('[big-o-city] room unavailable', error);
-            setResult({ slug, load: { status: 'error' } });
-          }
-        },
-      );
-    return () => controller.abort();
-  }, [slug, attempt]);
-
   if (load.status !== 'ready') {
     return (
       <Page
-        icon={DoorOpen}
+        icon={DoorOpenIcon}
         title="Memory room"
         actions={
           <ButtonLink
             to={LIBRARY_PATH}
-            icon={<ArrowLeft aria-hidden="true" className="rtl:-scale-x-100" />}
+            icon={<ArrowLeftIcon aria-hidden="true" className="rtl:-scale-x-100" />}
           >
             Room library
           </ButtonLink>
@@ -198,7 +202,7 @@ export default function RoomDetailPage() {
           </Stack>
         ) : load.status === 'locked' ? (
           <EmptyState
-            icon={<Lock />}
+            icon={<LockIcon />}
             title="This room opens with LinearBits Pro"
             hint="Memory room scenes beyond the free set are part of Pro. The library still lists every room."
             action={
@@ -214,7 +218,7 @@ export default function RoomDetailPage() {
           />
         ) : load.status === 'missing' ? (
           <EmptyState
-            icon={<DoorOpen />}
+            icon={<DoorOpenIcon />}
             title="This room is not in the library"
             hint="It may have been renamed. Search the library instead."
             action={<ButtonLink to={LIBRARY_PATH}>Open the room library</ButtonLink>}
@@ -223,10 +227,7 @@ export default function RoomDetailPage() {
           <LoadFailed
             title="This room could not be loaded"
             error="Check your connection and try again."
-            onRetry={() => {
-              setResult({ slug, load: { status: 'loading' } });
-              setAttempt((n) => n + 1);
-            }}
+            onRetry={() => setAttempt((n) => n + 1)}
           />
         )}
       </Page>
@@ -237,7 +238,7 @@ export default function RoomDetailPage() {
   const paintingCount = room.imageKeys.length;
   return (
     <Page
-      icon={DoorOpen}
+      icon={DoorOpenIcon}
       title={titleCase(room.title)}
       description={`${room.pattern} · ${room.complexity} · ${humanize(room.courseId)}`}
       actions={
@@ -245,7 +246,7 @@ export default function RoomDetailPage() {
           <Btn
             aria-pressed={bookmarked}
             icon={
-              <Bookmark
+              <BookmarkIcon
                 aria-hidden="true"
                 className={cn('size-3.5', bookmarked && 'fill-current')}
               />
@@ -256,14 +257,14 @@ export default function RoomDetailPage() {
           </Btn>
           <ButtonLink
             to={LIBRARY_PATH}
-            icon={<ArrowLeft aria-hidden="true" className="rtl:-scale-x-100" />}
+            icon={<ArrowLeftIcon aria-hidden="true" className="rtl:-scale-x-100" />}
           >
             Room library
           </ButtonLink>
           {previous && (
             <ButtonLink
               to={roomPath(previous.id)}
-              icon={<ChevronLeft aria-hidden="true" className="rtl:-scale-x-100" />}
+              icon={<ChevronLeftIcon aria-hidden="true" className="rtl:-scale-x-100" />}
               title={`${titleCase(previous.title)} (←)`}
               aria-keyshortcuts="ArrowLeft"
             >
@@ -274,7 +275,7 @@ export default function RoomDetailPage() {
           {next && (
             <ButtonLink
               to={roomPath(next.id)}
-              icon={<ChevronRight aria-hidden="true" className="rtl:-scale-x-100" />}
+              icon={<ChevronRightIcon aria-hidden="true" className="rtl:-scale-x-100" />}
               title={`${titleCase(next.title)} (→)`}
               aria-keyshortcuts="ArrowRight"
             >
@@ -308,7 +309,7 @@ export default function RoomDetailPage() {
           {paintingCount > 0 && (
             <Section
               title={plural(paintingCount, 'Room painting')}
-              icon={Images}
+              icon={ImagesIcon}
               count={paintingCount > 1 ? paintingCount : undefined}
               landmark
               padded

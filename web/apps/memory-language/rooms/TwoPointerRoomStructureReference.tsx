@@ -3,7 +3,7 @@ import './two-pointer-room-structure-reference.css';
 import {
   TWO_POINTER_SECOND_SOLUTION_STRUCTURES,
   type TwoPointerMemoryEntry,
-} from '@/content/twoPointerMemoryFamily';
+} from '@/shell/memoryLanguageContentSeam';
 import { palaceMemorySceneAssetPath } from '@/lib/memory/palaceMemorySceneAssets';
 import type { ProblemMemoryRoom } from '@/lib/memory/problemMemoryRoom';
 

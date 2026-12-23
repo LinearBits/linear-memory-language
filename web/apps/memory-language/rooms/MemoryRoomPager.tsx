@@ -1,4 +1,4 @@
-import { Check, EyeOff } from 'lucide-react';
+import { CheckIcon, EyeOffIcon } from 'lucide-react';
 import { memoryRoomPlateSrcAttrs } from '@/lib/memory/memoryRoomPlate';
 import { memoryRoomChoiceLabel } from './memoryRoomSolutionLabels';
 import { useMemoryRoomSceneMeta } from './decoder/MemoryRoomSceneProvider';
@@ -29,6 +29,7 @@ export function MemoryRoomPager({ className = '' }: Readonly<{ className?: strin
           return (
             <li key={option.id}>
               <button
+                tabIndex={0}
                 type="button"
                 className="mroom-paintings__item"
                 aria-current={current ? 'true' : undefined}
@@ -44,7 +45,7 @@ export function MemoryRoomPager({ className = '' }: Readonly<{ className?: strin
                   aria-hidden="true"
                 >
                   {concealed ? (
-                    <EyeOff className="mroom-paintings__cover" />
+                    <EyeOffIcon className="mroom-paintings__cover" />
                   ) : (
                     <img
                       src={option.imageUrl}
@@ -59,7 +60,9 @@ export function MemoryRoomPager({ className = '' }: Readonly<{ className?: strin
                 <span className="mroom-paintings__name" aria-hidden="true">
                   {label}
                 </span>
-                {current ? <Check className="mroom-paintings__check" aria-hidden="true" /> : null}
+                {current ? (
+                  <CheckIcon className="mroom-paintings__check" aria-hidden="true" />
+                ) : null}
               </button>
             </li>
           );

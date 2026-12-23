@@ -1,7 +1,7 @@
 import { useLayoutEffect, useState, type RefObject } from 'react';
 import { createPortal } from 'react-dom';
 import { createAnimationFrameScheduler } from '@/lib/performance/animationFrameScheduler';
-import type { MemoryRoomCharacterRole } from '@/surfaces/learning/learn/memory-room/decoder/types';
+import type { MemoryRoomCharacterRole } from '@/shell/memoryLanguageRoomSeam';
 
 export type MemoryRoomPlateFooterPerson = Readonly<{
   id: string;

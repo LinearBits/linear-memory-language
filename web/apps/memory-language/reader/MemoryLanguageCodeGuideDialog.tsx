@@ -2,10 +2,10 @@ import { useReaderWindow } from './useReaderWindow';
 import { ReaderWindowControls } from './ReaderWindowControls';
 import { useCallback, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { MEMORY_LANGUAGE_CIPHER_ART } from '@/content/_generated/memoryLanguageCipherArt';
+import { MEMORY_LANGUAGE_CIPHER_ART } from '@/shell/memoryLanguageContentSeam';
 import { PROGRAMMING_LANGUAGES, PROGRAMMING_LANGUAGE_LABELS } from '@/lib/programmingLanguage';
 import { keepFocusWhenDisabled } from '@/lib/utils/keepFocusWhenDisabled';
-import { ContentMark } from '@/components/shared/ContentMark';
+import { ContentMark } from '@/shell/memoryLanguageUiSeam';
 import {
   MEMORY_LANGUAGE_CODE_GUIDE_CHAPTERS,
   MEMORY_LANGUAGE_CODE_GUIDE_SPREADS,
@@ -94,6 +94,7 @@ function CodeGuideCard({ entry }: { entry: CodeGuideEntry }) {
                 <div className="mlcg-gallery" role="group" aria-label={'Images for ' + entry.title}>
                   {visuals.map((item, index) => (
                     <button
+                      tabIndex={0}
                       key={entry.id + '-' + index}
                       type="button"
                       aria-label={'Show image ' + (index + 1) + ': ' + item.label}
@@ -173,6 +174,7 @@ export function MemoryLanguageCodeGuideDialog({ onClose }: Readonly<{ onClose: (
           }}
         >
           <button
+            tabIndex={0}
             ref={dockRef}
             type="button"
             className="mlqd-dock-open"
@@ -186,6 +188,7 @@ export function MemoryLanguageCodeGuideDialog({ onClose }: Readonly<{ onClose: (
             </span>
           </button>
           <button
+            tabIndex={0}
             type="button"
             className="mlqd-close"
             aria-label="Close the code guide"
@@ -234,6 +237,7 @@ export function MemoryLanguageCodeGuideDialog({ onClose }: Readonly<{ onClose: (
           <nav className="mlqd-chapter-rail mlcg-chapters" aria-label="Code guide chapters">
             {MEMORY_LANGUAGE_CODE_GUIDE_CHAPTERS.map((chapter, chapterIndex) => (
               <button
+                tabIndex={0}
                 key={chapter.id}
                 type="button"
                 className="mlqd-chapter"
@@ -264,6 +268,7 @@ export function MemoryLanguageCodeGuideDialog({ onClose }: Readonly<{ onClose: (
             <button
               type="button"
               className="mlqd-page-button"
+              tabIndex={0}
               {...keepFocusWhenDisabled(index === 0, () => step(-1))}
             >
               <span aria-hidden>←</span> Previous
@@ -277,6 +282,7 @@ export function MemoryLanguageCodeGuideDialog({ onClose }: Readonly<{ onClose: (
             <button
               type="button"
               className="mlqd-page-button mlqd-page-next"
+              tabIndex={0}
               {...keepFocusWhenDisabled(index === spreadCount - 1, () => step(1))}
             >
               Next <span aria-hidden>→</span>

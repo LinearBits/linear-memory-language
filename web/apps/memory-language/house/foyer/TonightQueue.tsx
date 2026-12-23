@@ -1,13 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { MemoryRoomDoorGlyph } from '../../rooms/MemoryRoomArt';
 import { memoryRoomPlateSrcAttrs, memoryRoomPlateThumb } from '@/lib/memory/memoryRoomPlate';
-import type { TonightSource } from '@/surfaces/learning/learn/memory-rooms/buildTonightsWalk';
-import type { TonightQueueRow } from '@/surfaces/learning/learn/memory-rooms/doorPlate';
+import type { TonightQueueRow, TonightSource } from '@/shell/memoryLanguageRoomSeam';
 
-export {
-  memoryRoomDoorPlate,
-  type TonightQueueRow,
-} from '@/surfaces/learning/learn/memory-rooms/doorPlate';
+export { memoryRoomDoorPlate, type TonightQueueRow } from '@/shell/memoryLanguageRoomSeam';
 
 const WHY: Readonly<Record<TonightSource, string>> = {
   due: 'Due',
@@ -100,6 +96,7 @@ export function TonightQueue({
         return (
           <li key={row.itemId}>
             <button
+              tabIndex={!row.door ? -1 : 0}
               type="button"
               className="mroom-tonight__row"
               data-state={row.state}

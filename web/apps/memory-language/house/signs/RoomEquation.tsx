@@ -1,4 +1,4 @@
-import { Play } from 'lucide-react';
+import { PlayIcon } from 'lucide-react';
 import { Fragment } from 'react';
 import {
   focusFor,
@@ -27,6 +27,7 @@ function TermRow({
         {signs.map((sign) =>
           onPick ? (
             <button
+              tabIndex={0}
               key={sign.factId}
               type="button"
               className="mroom-equation__chip"
@@ -142,6 +143,7 @@ export function RoomEquation({
       ) : (
         <div className="mroom-equation__start">
           <button
+            tabIndex={dotsDrill ? -1 : 0}
             type="button"
             className="mroom-equation__walk"
             // The drill owns the plate: a walk would pin its answers and take
@@ -153,7 +155,7 @@ export function RoomEquation({
               startWalk(0);
             }}
           >
-            <Play aria-hidden="true" /> Decode the room
+            <PlayIcon aria-hidden="true" /> Decode the room
           </button>
           <span className="mroom-equation__hint">or pick a sign under the painting</span>
         </div>

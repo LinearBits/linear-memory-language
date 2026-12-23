@@ -15,19 +15,21 @@
  * onto this page's graph for two functions.
  */
 import { createHouseStore } from './houseStore';
-import { usePersonalizationAccess } from '@/hooks/usePersonalizationAccess';
+import { memoizeByObject } from '@/lib/utils/pureMemo';
+import {
+  readStorageText,
+  removeStorageValue,
+  STORAGE_KEYS,
+  usePersonalizationAccess,
+  writeStorageText,
+} from '@/shell/memoryLanguageHostSeam';
 import type { WalkScope } from '@/lib/navigation/memoryRoomsRoute';
 import { compactSearchText, parseSearchTerms, scoreDocument } from '@/lib/search/score';
 import type { SearchDocument } from '@/lib/search/types';
-import { STORAGE_KEYS } from '@/store/storageKeys';
 import { canonicalItemId } from '@/lib/content/itemAliases';
 import type { JumpPaletteAction } from './hud/paletteActions';
-import type {
-  MemoryRoomDoor,
-  MemoryRoomWalk,
-} from '@/surfaces/learning/learn/memory-rooms/useMemoryRoomWalk';
+import type { MemoryRoomDoor, MemoryRoomWalk } from '@/shell/memoryLanguageRoomSeam';
 import { doorInScope, walkScopeLabel } from './walkScope';
-import * as storage from '@/store/persistence/storage';
 
 /**
  * The house's own words for its places: a course is a wing, a topic is a floor.
@@ -131,12 +133,8 @@ export function doorMatchesJumpFacets(door: MemoryRoomDoor, facets: JumpFacets):
  * blobs: this runs over the whole house on every keystroke, and a door object
  * is stable for as long as the catalog snapshot that built it.
  */
-const documents = new WeakMap<MemoryRoomDoor, SearchDocument>();
-
-function jumpDocument(door: MemoryRoomDoor): SearchDocument {
-  const cached = documents.get(door);
-  if (cached) return cached;
-  const doc: SearchDocument = {
+const jumpDocument = memoizeByObject(
+  (door: MemoryRoomDoor): SearchDocument => ({
     kind: 'problem',
     id: door.itemId,
     title: door.title,
@@ -144,10 +142,8 @@ function jumpDocument(door: MemoryRoomDoor): SearchDocument {
     keywords: [door.difficulty ?? '', door.courseTitle, door.topicTitle, door.itemId].filter(
       Boolean,
     ),
-  };
-  documents.set(door, doc);
-  return doc;
-}
+  }),
+);
 
 /**
  * Doors for a query, best first.
@@ -334,12 +330,11 @@ function parseRecents(parsed: unknown): readonly string[] {
   return clean.length ? clean.slice(0, MAX_RECENTS) : EMPTY_RECENTS;
 }
 
-const recents = createHouseStore(
-  MEMORY_ROOMS_JUMP_RECENTS_KEY,
-  EMPTY_RECENTS,
-  parseRecents,
-  storage,
-);
+const recents = createHouseStore(MEMORY_ROOMS_JUMP_RECENTS_KEY, EMPTY_RECENTS, parseRecents, {
+  readStorageText,
+  writeStorageText,
+  removeStorageValue,
+});
 export const jumpRecents = recents.read;
 
 /** Most recent first, no duplicates — jumping back to a door promotes it. */

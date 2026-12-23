@@ -1,22 +1,8 @@
-import {
-  lazy,
-  Suspense,
-  useCallback,
-  useEffect,
-  useLayoutEffect,
-  useMemo,
-  useRef,
-  useState,
-} from 'react';
-import { Code2, Columns2, Sparkles } from 'lucide-react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { recordEngagement } from '@/lib/analytics/engagement';
 import { useFeatureFlag } from '@/platform/config/useSiteConfigFeatures';
 import { MemoryRoomHost, type MemoryRoomStudySubject } from '../rooms/house';
-import {
-  MemoryRoomStudySlotsContext,
-  type MemoryRoomSceneFact,
-  type MemoryRoomStudySlots,
-} from '../rooms/houseConsole';
+import { MemoryRoomStudySlotsContext } from '../rooms/houseConsole';
 import type { MemoryRoomsHashTarget } from '@/lib/navigation/memoryRoomsRoute';
 import {
   closeOverlay,
@@ -30,36 +16,31 @@ import { type ConsoleFace, type RoomConsoleValue } from './console/consoleContex
 import {
   COMPARE_CONTROLS,
   DOSSIER_OMIT_TAB_IDS,
-  FACE_KEY,
   NO_LEADING_TABS,
-  PAGE_KEY_ROWS,
   PAGE_STUDY_CONTROLS,
 } from './console/consoleControls';
-import { HoloDecode } from './console/HoloDecode';
-import { LetterKeysToggle } from './console/LetterKeysToggle';
 import { CompareRail } from './console/CompareRail';
-import { HouseMinimap } from './HouseMinimap';
-import { HouseRecord } from './HouseRecord';
 import { HouseStrip } from './hud/HouseStrip';
-import { clearGalleryPagerSession } from '@/store/study/galleryPagerSession';
-import {
-  HOUSE_DRAWER_PANELS,
-  MemoryRoomsHouseDrawer,
-  type HouseDrawerPanel,
-} from './MemoryRoomsHouseDrawer';
-import { SessionPlanner } from './SessionPlanner';
+import { clearGalleryPagerSession } from '@/shell/memoryLanguageHostSeam';
+import { MemoryRoomsHouseDrawer, type HouseDrawerPanel } from './MemoryRoomsHouseDrawer';
 import type { SessionPlan } from './sessionPlan';
 import { CityDecoderLauncher } from './signs/CityDecoderLauncher';
-import { SignGlyph } from './signs/CipherSign';
 import type { SignLane } from './signs/lanes';
 import { useMemoryRoomView } from './useMemoryRoomView';
 import { NO_WALK_SCOPE, walkScopeLabel, type WalkScope } from './walkScope';
+import {
+  COMPARE_SLOTS,
+  CONCEALED_ROOM_SLOTS,
+  ROOM_SLOTS,
+  WorkspaceHousePanelContent,
+  WorkspaceViewSwitch,
+  isHouseDrawerPanel,
+  signQuizRequestFrom,
+  useFocusOnCompareEnter,
+} from './workspaceSlots';
 import type { DueMemoryRoomWalk } from './useDueMemoryRoomWalk';
 import type { EntitledMemoryRoomWalk } from './useEntitledMemoryRoomWalk';
-import type {
-  MemoryRoomDoor,
-  MemoryRoomWalk,
-} from '@/surfaces/learning/learn/memory-rooms/useMemoryRoomWalk';
+import type { MemoryRoomDoor, MemoryRoomWalk } from '@/shell/memoryLanguageRoomSeam';
 
 const CodeCompare = lazy(() =>
   import('./CodeCompare').then((module) => ({ default: module.CodeCompare })),
@@ -69,44 +50,6 @@ const RoomCompare = lazy(() =>
 );
 
 export type SidePanel = 'decode' | 'similar';
-
-const stripLead = (fact: MemoryRoomSceneFact) => <SignGlyph fact={fact} />;
-
-/** The single room's extras on the shared study layers: the console's full plate and cheat sheet. */
-const ROOM_SLOTS: MemoryRoomStudySlots = {
-  immersiveVariant: 'console',
-  immersiveSlot: <HoloDecode />,
-  helpExtras: PAGE_KEY_ROWS,
-  helpFooter: <LetterKeysToggle />,
-  stripLead,
-};
-
-const CONCEALED_ROOM_SLOTS: MemoryRoomStudySlots = {
-  ...ROOM_SLOTS,
-  immersiveSlot: undefined,
-  concealIdentity: true,
-};
-
-/**
- * A comparison has no console, so its face letters are dead and the sheet
- * must not offer them; the search key still works.
- */
-const COMPARE_SLOTS: MemoryRoomStudySlots = {
-  helpExtras: PAGE_KEY_ROWS.filter((row) => !Object.values(FACE_KEY).includes(row.keys)),
-};
-
-function isHouseDrawerPanel(value: string | null): value is HouseDrawerPanel {
-  return (HOUSE_DRAWER_PANELS as readonly (string | null)[]).includes(value);
-}
-
-/** `?quiz=signs` trains the room's next unstamped sign; `signs:{artKey}` that one sign. */
-function signQuizRequestFrom(param: string | null): Readonly<{ artKey: string | null }> | null {
-  if (param === 'signs') return { artKey: null };
-  if (param?.startsWith('signs:') && param.length > 'signs:'.length) {
-    return { artKey: param.slice('signs:'.length) };
-  }
-  return null;
-}
 
 /**
  * Split from the outer component so the room hooks mount against a door that is
@@ -318,23 +261,8 @@ export function MemoryRoomsWorkspace({
     Boolean(door.previewInferenceLabel) &&
     concealedInferenceItemId === door.itemId;
 
-  // Starting a comparison unmounts the console and the button that asked for
-  // it; the view switch is what stays, so a keyboard lands on what is shown.
-  // Only on the way in: a pasted comparison link keeps the page's own focus.
   const viewsRef = useRef<HTMLDivElement>(null);
-  const wasComparing = useRef(comparing);
-  useLayoutEffect(() => {
-    const entered = comparing && !wasComparing.current;
-    wasComparing.current = comparing;
-    if (!entered) return;
-    const active = document.activeElement;
-    if (active && active !== document.body) return;
-    const views = viewsRef.current;
-    (
-      views?.querySelector<HTMLElement>('button[aria-pressed="true"]:not(:disabled)') ??
-      views?.querySelector<HTMLElement>('button:not(:disabled)')
-    )?.focus();
-  }, [comparing]);
+  useFocusOnCompareEnter(comparing, viewsRef);
 
   const turn =
     primary.scene.turn ??
@@ -413,33 +341,22 @@ export function MemoryRoomsWorkspace({
     closeOverlay('house');
   }, []);
 
-  const houseContent = useMemo(() => {
-    switch (housePanel) {
-      case 'map':
-        return (
-          <HouseMinimap
-            door={door}
-            walk={walk}
-            house={house}
-            scope={scope}
-            onGo={openDoor}
-            onScope={onScope}
-          />
-        );
-      case 'plan':
-        return (
-          <SessionPlanner
-            door={door}
-            walk={walk}
-            dueIds={dueQueue.dueIds}
-            onGo={openDoor}
-            onPlanChange={onPlanChange}
-          />
-        );
-      case 'record':
-        return <HouseRecord walk={walk} />;
-    }
-  }, [door, dueQueue.dueIds, house, housePanel, onPlanChange, onScope, openDoor, scope, walk]);
+  const houseContent = useMemo(
+    () => (
+      <WorkspaceHousePanelContent
+        panel={housePanel}
+        door={door}
+        walk={walk}
+        house={house}
+        scope={scope}
+        dueIds={dueQueue.dueIds}
+        onOpenDoor={openDoor}
+        onScope={onScope}
+        onPlanChange={onPlanChange}
+      />
+    ),
+    [door, dueQueue.dueIds, house, housePanel, onPlanChange, onScope, openDoor, scope, walk],
+  );
 
   const blitzDisabled = pagerWalk.doors.length < 2;
 
@@ -531,48 +448,19 @@ export function MemoryRoomsWorkspace({
                 }
                 views={
                   comparing ? (
-                    <div
-                      ref={viewsRef}
-                      className="mroom-page__views"
-                      role="group"
-                      aria-label="What to show"
-                    >
-                      <button
-                        type="button"
-                        aria-pressed={view === 'room' && !compareDoor}
-                        aria-label="Room"
-                        title="Back to this room alone"
-                        onClick={() => {
-                          onSidePanel('decode');
-                          onGo({ view: 'room', compareId: undefined });
-                        }}
-                      >
-                        <Sparkles aria-hidden="true" />
-                        <span>Room</span>
-                      </button>
-                      <button
-                        type="button"
-                        aria-pressed={comparingRooms}
-                        aria-label="Compare rooms"
-                        disabled={!compareDoor}
-                        title={compareDoor ? 'Compare rooms' : 'Pick a second room from Similar'}
-                        onClick={() => onGo({ view: 'room' })}
-                      >
-                        <Columns2 aria-hidden="true" />
-                        <span>Rooms</span>
-                      </button>
-                      <button
-                        type="button"
-                        aria-pressed={comparingCode}
-                        aria-label="Compare code"
-                        disabled={!compareDoor}
-                        title={compareDoor ? 'Compare code' : 'Pick a second room from Similar'}
-                        onClick={() => onGo({ view: 'code' })}
-                      >
-                        <Code2 aria-hidden="true" />
-                        <span>Code</span>
-                      </button>
-                    </div>
+                    <WorkspaceViewSwitch
+                      viewsRef={viewsRef}
+                      view={view}
+                      hasCompareDoor={Boolean(compareDoor)}
+                      comparingRooms={comparingRooms}
+                      comparingCode={comparingCode}
+                      onRoom={() => {
+                        onSidePanel('decode');
+                        onGo({ view: 'room', compareId: undefined });
+                      }}
+                      onCompareRooms={() => onGo({ view: 'room' })}
+                      onCompareCode={() => onGo({ view: 'code' })}
+                    />
                   ) : null
                 }
               />

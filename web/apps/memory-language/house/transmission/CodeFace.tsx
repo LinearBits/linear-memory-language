@@ -116,7 +116,12 @@ export function CodeFace({
             ))}
           </ul>
         ) : null}
-        <button type="button" className="mroom-codeface__similar" onClick={compareSimilar}>
+        <button
+          tabIndex={0}
+          type="button"
+          className="mroom-codeface__similar"
+          onClick={compareSimilar}
+        >
           Compare with a similar solution →
         </button>
       </div>

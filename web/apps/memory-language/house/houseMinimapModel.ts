@@ -14,7 +14,7 @@
  * outside that walk has none.
  */
 import { canonicalItemId } from '@/lib/content/itemAliases';
-import type { MemoryRoomDoor } from '@/surfaces/learning/learn/memory-rooms/useMemoryRoomWalk';
+import type { MemoryRoomDoor } from '@/shell/memoryLanguageRoomSeam';
 
 export type MinimapDoorState = 'current' | 'walked' | 'fresh' | 'locked';
 

@@ -39,6 +39,7 @@ export function ViewToggle<T extends string>({
         const active = optionValue === value;
         return (
           <button
+            tabIndex={0}
             key={optionValue}
             type="button"
             aria-pressed={active}
@@ -105,6 +106,7 @@ export function Switch({
         )}
       </span>
       <button
+        tabIndex={disabled ? -1 : 0}
         ref={ref}
         id={switchId}
         type="button"
@@ -213,6 +215,7 @@ export function Menu({
       }}
     >
       <button
+        tabIndex={0}
         ref={buttonRef}
         type="button"
         title={label}

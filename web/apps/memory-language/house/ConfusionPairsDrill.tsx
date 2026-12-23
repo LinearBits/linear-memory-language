@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
-import { DoorOpen, ImageOff, RotateCcw } from 'lucide-react';
-import { useSimilarProblems } from '@/content/similarProblems';
+import { DoorOpenIcon, ImageOffIcon, RotateCcwIcon } from 'lucide-react';
+import { useSimilarProblems } from '@/shell/memoryLanguageContentSeam';
 import { MemoryRoomPhotoStage, MemoryRoomSceneProvider, recordDrillScore } from '../rooms/house';
 import { memoryRoomPlateSrcAttrs } from '@/lib/memory/memoryRoomPlate';
 import {
@@ -12,8 +12,8 @@ import {
 } from './confusionPairs';
 import type { EntitledMemoryRoomWalk } from './useEntitledMemoryRoomWalk';
 import { useMemoryRoomView, type MemoryRoomView } from './useMemoryRoomView';
-import type { MemoryRoomDoor } from '@/surfaces/learning/learn/memory-rooms/useMemoryRoomWalk';
-import { usePersonalizationAccess } from '@/hooks/usePersonalizationAccess';
+import type { MemoryRoomDoor } from '@/shell/memoryLanguageRoomSeam';
+import { usePersonalizationAccess } from '@/shell/memoryLanguageHostSeam';
 import { SaveToAccountHint } from '@/shell/SaveToAccountHint';
 
 /**
@@ -99,7 +99,7 @@ function ConfusionPane({
             </p>
           ) : (
             <p role="img" aria-label={`${label} has no painting to show`}>
-              <ImageOff aria-hidden="true" />
+              <ImageOffIcon aria-hidden="true" />
               <span>
                 {room
                   ? 'This plate could not be loaded.'
@@ -341,12 +341,12 @@ export function ConfusionPairsDrill({
 
       {answered ? (
         <div className="mroom-pairs__actions">
-          <button type="button" onClick={() => onOpen(round.prompt.itemId)}>
-            <DoorOpen aria-hidden="true" />
+          <button tabIndex={0} type="button" onClick={() => onOpen(round.prompt.itemId)}>
+            <DoorOpenIcon aria-hidden="true" />
             Open {round.prompt.title}
           </button>
-          <button type="button" onClick={again}>
-            <RotateCcw aria-hidden="true" />
+          <button tabIndex={0} type="button" onClick={again}>
+            <RotateCcwIcon aria-hidden="true" />
             Again
           </button>
         </div>

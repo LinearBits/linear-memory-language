@@ -151,6 +151,7 @@ export function PalaceHudOverlays({
     <>
       <header className="palace-game__topbar">
         <button
+          tabIndex={0}
           className="palace-game__exit"
           type="button"
           onClick={onExit}
@@ -262,7 +263,12 @@ export function PalaceHudOverlays({
           {hallwayArt ? (
             <>
               {hallwayArt.doors.map((door) => (
-                <button key={door.id} type="button" onClick={() => onBeginHallwayTransition(door)}>
+                <button
+                  tabIndex={0}
+                  key={door.id}
+                  type="button"
+                  onClick={() => onBeginHallwayTransition(door)}
+                >
                   <span>{door.side === 'left' ? '←' : '→'}</span>
                   <span>
                     Room {door.address.roomIndex + 1}
@@ -272,6 +278,7 @@ export function PalaceHudOverlays({
               ))}
               {hallwayArt.portals.map((portal) => (
                 <button
+                  tabIndex={0}
                   key={portal.id}
                   type="button"
                   onClick={() => onBeginHallwayTransition(portal)}
@@ -285,7 +292,12 @@ export function PalaceHudOverlays({
             </>
           ) : (
             roomArt?.scenes.map((scene) => (
-              <button key={scene.scene.id} type="button" onClick={() => onOpenScene(scene)}>
+              <button
+                tabIndex={0}
+                key={scene.scene.id}
+                type="button"
+                onClick={() => onOpenScene(scene)}
+              >
                 <span>{completedScenes.has(scene.scene.id) ? '✓' : '○'}</span>
                 <span>
                   {scene.kind}
@@ -325,6 +337,7 @@ export function PalaceHudOverlays({
           <span className="palace-game__joystick-knob" style={joystickStyle} aria-hidden="true" />
         </div>
         <button
+          tabIndex={!nearbyActionReady ? -1 : 0}
           className={`palace-game__action${nearbyActionReady ? ' is-ready' : ''}`}
           type="button"
           onClick={onActivateNearby}
@@ -340,9 +353,7 @@ export function PalaceHudOverlays({
         <div className="palace-game__loading" role="status">
           <span className="palace-game__loading-orbit" aria-hidden="true" />
           <strong>Illustrating {worldTitle}</strong>
-          <small>
-            Preparing Ada, Bit, and the {hallwayArt ? 'palace doors' : 'room objects'}…
-          </small>
+          <small>Preparing Ada, Bit, and the {hallwayArt ? 'palace doors' : 'room objects'}…</small>
         </div>
       ) : assetFailures > 0 ? (
         <span className="palace-game__asset-note" aria-live="polite">

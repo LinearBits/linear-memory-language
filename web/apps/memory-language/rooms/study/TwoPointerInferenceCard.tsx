@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { RotateCcw } from 'lucide-react';
-import type { TwoPointerMemoryEntry } from '@/content/twoPointerMemoryFamily';
+import { RotateCcwIcon } from 'lucide-react';
+import type { TwoPointerMemoryEntry } from '@/shell/memoryLanguageContentSeam';
 
 /** Two arrows closing on a pair — the family's one idea, drawn. */
 function ConvergingPointersGlyph() {
@@ -81,6 +81,7 @@ export function TwoPointerInferenceCard({ family }: Readonly<{ family: TwoPointe
           ) : null}
           <div className="mroom-plate__switch-actions">
             <button
+              tabIndex={0}
               ref={nextRef}
               type="button"
               onClick={() => setStep((current) => current + 1)}
@@ -90,6 +91,7 @@ export function TwoPointerInferenceCard({ family }: Readonly<{ family: TwoPointe
             </button>
             {step > 0 ? (
               <button
+                tabIndex={0}
                 type="button"
                 className="mroom-plate__family-again"
                 onClick={() => {
@@ -97,7 +99,7 @@ export function TwoPointerInferenceCard({ family }: Readonly<{ family: TwoPointe
                   setStep(0);
                 }}
               >
-                <RotateCcw aria-hidden="true" />
+                <RotateCcwIcon aria-hidden="true" />
                 Start the trace again
               </button>
             ) : null}
@@ -108,6 +110,7 @@ export function TwoPointerInferenceCard({ family }: Readonly<{ family: TwoPointe
       <div className="mroom-plate__family-choices" role="group" aria-label="Choose the next move">
         {choices.map((option, index) => (
           <button
+            tabIndex={0}
             key={option.kind}
             ref={index === 0 ? firstChoiceRef : undefined}
             type="button"
@@ -133,6 +136,7 @@ export function TwoPointerInferenceCard({ family }: Readonly<{ family: TwoPointe
       ) : null}
       {choice ? (
         <button
+          tabIndex={0}
           type="button"
           className="mroom-plate__family-again"
           onClick={() => {
@@ -140,7 +144,7 @@ export function TwoPointerInferenceCard({ family }: Readonly<{ family: TwoPointe
             firstChoiceRef.current?.focus();
           }}
         >
-          <RotateCcw aria-hidden="true" />
+          <RotateCcwIcon aria-hidden="true" />
           Ask me again
         </button>
       ) : null}

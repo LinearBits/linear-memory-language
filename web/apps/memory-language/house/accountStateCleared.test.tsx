@@ -1,6 +1,9 @@
 // @vitest-environment happy-dom
+import type { ReactNode } from 'react';
 import { act, renderHook } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
+import { createTestRuntime } from '@/lib/runtime/createAppRuntime';
+import { RuntimeProvider } from '@/lib/runtime/RuntimeContext';
 import { announceAccountStateCleared } from '@/lib/session/accountStateCleared';
 import {
   recordDrillScore,
@@ -21,27 +24,34 @@ vi.mock('@/hooks/usePersonalizationAccess', () => ({
 
 describe('guest memory-room study state', () => {
   it('is gone for the next account once sign-out cleanup runs', () => {
-    const view = renderHook(() => ({
-      recall: useRecallLog(),
-      drills: useDrillLog(),
-      plan: useSessionPlan(),
-      recents: useJumpRecents(),
-      signs: useSignsMetLog(),
-    }));
+    const runtime = createTestRuntime();
+    const wrapper = ({ children }: { children: ReactNode }) => (
+      <RuntimeProvider runtime={runtime}>{children}</RuntimeProvider>
+    );
+    const view = renderHook(
+      () => ({
+        recall: useRecallLog(),
+        drills: useDrillLog(),
+        plan: useSessionPlan(),
+        recents: useJumpRecents(),
+        signs: useSignsMetLog(),
+      }),
+      { wrapper },
+    );
     act(() => {
       recordRecallAttempt('two-sum', { at: 1, grades: ['got', 'got', 'got', 'got'] }, false);
       recordDrillScore('two-sum', { kind: 'dots', at: 1, score: 0.75, rounds: 4 }, false);
       startSessionPlan(['two-sum', 'three-sum'], false);
       rememberJump('two-sum', false);
-      recordSignsMet('two-sum', ['beacon'], false);
-      writeLastDoor('two-sum', false);
+      recordSignsMet(runtime, 'two-sum', ['beacon'], false);
+      writeLastDoor(runtime, 'two-sum', false);
     });
     expect(Object.keys(view.result.current.recall)).toEqual(['two-sum']);
     expect(Object.keys(view.result.current.drills)).toEqual(['two-sum']);
     expect(view.result.current.plan).not.toBeNull();
     expect(view.result.current.recents).toEqual(['two-sum']);
     expect(Object.keys(view.result.current.signs)).toEqual(['beacon']);
-    expect(readLastDoor(false)).toBe('two-sum');
+    expect(readLastDoor(runtime, false)).toBe('two-sum');
 
     act(() => announceAccountStateCleared());
 
@@ -50,6 +60,7 @@ describe('guest memory-room study state', () => {
     expect(view.result.current.plan).toBeNull();
     expect(view.result.current.recents).toEqual([]);
     expect(view.result.current.signs).toEqual({});
-    expect(readLastDoor(false)).toBeNull();
+    expect(readLastDoor(runtime, false)).toBeNull();
+    runtime.dispose();
   });
 });

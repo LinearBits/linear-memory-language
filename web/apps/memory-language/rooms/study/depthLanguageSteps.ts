@@ -8,14 +8,15 @@
  * by step, which language the Build rung shows. Anything short of a complete,
  * checked translation keeps the authored Go steps — labelled as Go.
  */
-import { useEffect, useState } from 'react';
-import { DEPTH_ROOM_LANGUAGE_STEP_SHARDS } from '@/content/_generated/depthRoomLanguageSteps';
+import { useQuery } from '@tanstack/react-query';
+import { DEPTH_ROOM_LANGUAGE_STEP_SHARDS } from '@/shell/memoryLanguageContentSeam';
 import { hasOwn } from '@/lib/runtime/hasOwn';
+import { useAppRuntime } from '@/lib/runtime/RuntimeContext';
 import {
   checkLanguageSteps,
   depthRoomStepShard,
   type StepLanguage,
-} from '@/surfaces/learning/learn/memory-room/study/languageStepCheck';
+} from '@/shell/memoryLanguageStudySeam';
 
 /** One room's translated steps for one problem: language → fact id → snippet. */
 export type DepthRoomLanguageSteps = Readonly<
@@ -42,25 +43,19 @@ export function useDepthRoomLanguageSteps(
   roomId: string | null | undefined,
   contentId: string,
 ): DepthRoomLanguageSteps | null {
-  const key = roomId ? `${roomId}\0${contentId}` : null;
-  const [loaded, setLoaded] = useState<{ key: string; steps: DepthRoomLanguageSteps | null }>();
-  useEffect(() => {
-    if (!key || !roomId) return;
-    let cancelled = false;
-    loadDepthRoomLanguageSteps(roomId, contentId).then(
-      (steps) => {
-        if (!cancelled) setLoaded({ key, steps });
-      },
-      () => {
-        // A shard that fails to load is the same as no translation: Go stays.
-        if (!cancelled) setLoaded({ key, steps: null });
-      },
-    );
-    return () => {
-      cancelled = true;
-    };
-  }, [contentId, key, roomId]);
-  return loaded && loaded.key === key ? loaded.steps : null;
+  const runtime = useAppRuntime();
+  const query = useQuery(
+    {
+      queryKey: ['memory-language', 'depth-language-steps', roomId ?? '', contentId],
+      // A shard that fails to load is the same as no translation: Go stays.
+      queryFn: () => loadDepthRoomLanguageSteps(roomId!, contentId).catch(() => null),
+      enabled: Boolean(roomId),
+      staleTime: Infinity,
+      retry: false,
+    },
+    runtime.queryClient,
+  );
+  return roomId ? (query.data ?? null) : null;
 }
 
 type ChoiceStep = Readonly<{ fact: Readonly<{ id: string }>; snippet: string | null }>;

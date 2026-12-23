@@ -1,6 +1,6 @@
 import { createContext, useContext, type Context } from 'react';
 import type { MemoryRoomPayload } from '@/lib/memory/roomSpec';
-import type { MemoryRoomDoor } from '@/surfaces/learning/learn/memory-rooms/useMemoryRoomWalk';
+import type { MemoryRoomDoor } from '@/shell/memoryLanguageRoomSeam';
 import type { SignLane } from '../signs/lanes';
 
 /** The console's five faces, in tab order. */

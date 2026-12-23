@@ -2,7 +2,7 @@ import { Suspense, lazy, useEffect, useMemo, useState } from 'react';
 import { Skeleton } from '@linearbits/sdk/ui';
 import { MemoryRouteBoundary } from '@memory/chrome/MemoryRouteBoundary';
 import { publicAppUrl } from '@linearbits/shared/api/config';
-import { usePageSeo } from '@/hooks/useDocumentTitle';
+import { usePageSeo } from '@/shell/memoryLanguageHostSeam';
 import { canOpenAdminConsole } from '@/lib/adminAccess';
 import { decodeRoutePart, pathnameRest, subscribeAppUrl } from '@/lib/navigation/appRoute';
 import { seoRoute } from '@/lib/seo';

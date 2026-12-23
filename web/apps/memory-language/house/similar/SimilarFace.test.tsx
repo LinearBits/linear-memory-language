@@ -42,6 +42,9 @@ vi.mock('../useMemoryRoomView', () => ({
 
 import { setLiveCatalog } from '@/content/catalogStore';
 import { staticCatalog } from '@/content/staticCatalog';
+import type { AppRuntime } from '@/lib/runtime/appRuntimeTypes';
+import { createTestRuntime } from '@/lib/runtime/createAppRuntime';
+import { RuntimeProvider } from '@/lib/runtime/RuntimeContext';
 import type {
   MemoryRoomPayload,
   MemoryRoomReferencedLexicon,
@@ -182,15 +185,25 @@ function Harness({ active, callbacks }: Readonly<{ active: boolean; callbacks: C
   );
 }
 
+let runtime: AppRuntime;
+
 function renderFace(active = true) {
   const callbacks: Callbacks = {
     onOpen: vi.fn<(itemId: string) => void>(),
     onCompareRoom: vi.fn<(itemId: string) => void>(),
     onCompareCode: vi.fn<(itemId: string) => void>(),
   };
-  const view = render(<Harness active={active} callbacks={callbacks} />);
+  const view = render(
+    <RuntimeProvider runtime={runtime}>
+      <Harness active={active} callbacks={callbacks} />
+    </RuntimeProvider>,
+  );
   const setActive = (next: boolean) =>
-    view.rerender(<Harness active={next} callbacks={callbacks} />);
+    view.rerender(
+      <RuntimeProvider runtime={runtime}>
+        <Harness active={next} callbacks={callbacks} />
+      </RuntimeProvider>,
+    );
   return { ...callbacks, setActive };
 }
 
@@ -204,13 +217,14 @@ function row(itemId: string): HTMLElement {
 }
 
 beforeEach(() => {
+  runtime = createTestRuntime();
   similar.list = [
     { itemId: KIN_A.itemId, relation: 'pattern', relationLabel: 'Same pattern' },
     { itemId: KIN_B.itemId, relation: 'technique', relationLabel: 'Same technique' },
     { itemId: WITHHELD, relation: 'family', relationLabel: 'Same family' },
   ];
   useSimilarProblems.mockReset().mockImplementation(() => similar.list);
-  setLiveCatalog(staticCatalog, 'static');
+  setLiveCatalog(staticCatalog, 'static', runtime);
   // Every row is in view; the observer gate has its own suite.
   vi.stubGlobal('IntersectionObserver', undefined);
   pullMemoryRoom

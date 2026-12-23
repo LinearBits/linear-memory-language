@@ -12,6 +12,7 @@ export function ReaderWindowControls({
   return (
     <div className="mlqd-window-controls">
       <button
+        tabIndex={0}
         type="button"
         className="mlqd-close"
         aria-expanded
@@ -22,6 +23,7 @@ export function ReaderWindowControls({
         <span className="mlqd-minimize-mark" aria-hidden />
       </button>
       <button
+        tabIndex={0}
         type="button"
         className="mlqd-close"
         data-mlqd-close={panel === 'quiz' || undefined}

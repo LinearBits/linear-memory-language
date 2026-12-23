@@ -7,14 +7,11 @@ import {
   useRef,
   useState,
 } from 'react';
-import { Crosshair, MapPin } from 'lucide-react';
+import { CrosshairIcon, MapPinIcon } from 'lucide-react';
 import { useMemoryRoomScene } from '../decoder/MemoryRoomSceneProvider';
-import type {
-  MemoryRoomHotspot,
-  MemoryRoomSceneSpec,
-} from '@/surfaces/learning/learn/memory-room/decoder/types';
-import { recordDrillScore } from '@/surfaces/learning/learn/memory-room/study/drillScores';
-import { usePersonalizationAccess } from '@/hooks/usePersonalizationAccess';
+import type { MemoryRoomHotspot, MemoryRoomSceneSpec } from '@/shell/memoryLanguageRoomSeam';
+import { recordDrillScore } from '@/shell/memoryLanguageStudySeam';
+import { usePersonalizationAccess } from '@/shell/memoryLanguageHostSeam';
 import { SaveToAccountHint } from '@/shell/SaveToAccountHint';
 import {
   meanPlacementScore,
@@ -325,7 +322,7 @@ export function MemoryRoomDotsDrill({
       >
         {!done && !live.placed ? (
           <span className="mroom-dots__crosshair" style={pointStyle(crosshair)}>
-            <Crosshair aria-hidden="true" />
+            <CrosshairIcon aria-hidden="true" />
             <small aria-hidden="true">
               {Math.round(crosshair.x)}% · {Math.round(crosshair.y)}%
             </small>
@@ -340,14 +337,14 @@ export function MemoryRoomDotsDrill({
               data-band={live.placed.verdict.band}
               aria-hidden="true"
             >
-              <Crosshair />
+              <CrosshairIcon />
             </span>
             <span
               className="mroom-dots__truth"
               style={pointStyle(live.placed.truth)}
               aria-hidden="true"
             >
-              <MapPin />
+              <MapPinIcon />
             </span>
           </>
         ) : null}
@@ -377,6 +374,7 @@ export function MemoryRoomDotsDrill({
           learner needs a control, or the first placed cue is the last. */}
       {!done && live.placed ? (
         <button
+          tabIndex={0}
           type="button"
           className="mroom-dots__next"
           onClick={() => {
@@ -403,7 +401,7 @@ export function MemoryRoomDotsDrill({
         </div>
       ) : null}
 
-      <button type="button" className="mroom-dots__exit" onClick={onExit}>
+      <button tabIndex={0} type="button" className="mroom-dots__exit" onClick={onExit}>
         {done ? 'Done' : 'Leave drill'}
       </button>
     </div>

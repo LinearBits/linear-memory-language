@@ -1,6 +1,5 @@
 import type { ProblemMemoryRoom } from '@/lib/memory/problemMemoryRoom';
-import type { MemoryRoomSceneSpec } from '@/surfaces/learning/learn/memory-room/decoder/types';
-import { depthRoomAsset } from '@/surfaces/learning/learn/memory-room/depthRoomAsset';
+import { depthRoomAsset, type MemoryRoomSceneSpec } from '@/shell/memoryLanguageRoomSeam';
 
 type LegacySortingLineup = Readonly<{
   roomId: string;

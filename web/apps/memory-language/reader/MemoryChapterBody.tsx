@@ -70,7 +70,7 @@ export function MemoryChapterBody({
             <span>Free for everyone</span>
           </div>
           <p>{chapter.summary}</p>
-          <button type="button" onClick={() => setQuizOpen(true)}>
+          <button tabIndex={0} type="button" onClick={() => setQuizOpen(true)}>
             Start this chapter <span aria-hidden>→</span>
           </button>
         </header>

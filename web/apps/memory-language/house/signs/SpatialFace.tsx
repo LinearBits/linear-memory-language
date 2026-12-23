@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef } from 'react';
-import { ArrowLeft, ExternalLink, GraduationCap } from 'lucide-react';
+import { ArrowLeftIcon, ExternalLinkIcon, GraduationCapIcon } from 'lucide-react';
 import { buildAppUrl } from '@/lib/navigation/appRoute';
 import { CastTab, memoryRoomPlateClaim, useMemoryRoomScene } from '../../rooms/houseConsole';
 import { useRoomConsole } from '../console/consoleContext';
@@ -172,8 +172,13 @@ export function SpatialFace({
           <>
             {/* A pinned sign stays until let go; a hovered one leaves by itself. */}
             {pinnedFocus ? (
-              <button type="button" className="mroom-spatial__back" onClick={clearFocus}>
-                <ArrowLeft aria-hidden="true" /> The whole room
+              <button
+                tabIndex={0}
+                type="button"
+                className="mroom-spatial__back"
+                onClick={clearFocus}
+              >
+                <ArrowLeftIcon aria-hidden="true" /> The whole room
               </button>
             ) : null}
             <DecodeLens variant="full" codeLink={variant === 'console'} />
@@ -206,8 +211,13 @@ export function SpatialFace({
           null says is switched off. */}
       {trainSign ? (
         <footer className="mroom-spatial__foot">
-          <button type="button" className="mroom-spatial__train" onClick={() => trainSign(null)}>
-            <GraduationCap aria-hidden="true" /> Train these signs
+          <button
+            tabIndex={0}
+            type="button"
+            className="mroom-spatial__train"
+            onClick={() => trainSign(null)}
+          >
+            <GraduationCapIcon aria-hidden="true" /> Train these signs
           </button>
           <a
             className="mroom-spatial__cipher"
@@ -215,7 +225,7 @@ export function SpatialFace({
             target="_blank"
             rel="noreferrer"
           >
-            Open the full cipher <ExternalLink aria-hidden="true" />
+            Open the full cipher <ExternalLinkIcon aria-hidden="true" />
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
         </footer>

@@ -1,11 +1,11 @@
 import { useRef, type ReactNode } from 'react';
 import {
-  CalendarDays,
-  House,
-  Map as MapIcon,
-  ScrollText,
-  Timer,
-  X,
+  CalendarDaysIcon,
+  HouseIcon,
+  MapIcon as MapIcon,
+  ScrollTextIcon,
+  TimerIcon,
+  XIcon,
   type LucideIcon,
 } from 'lucide-react';
 import { rovingKeyDown } from '@/lib/utils/rovingFocus';
@@ -16,8 +16,8 @@ export type HouseDrawerPanel = (typeof HOUSE_DRAWER_PANELS)[number];
 
 const PANEL_META: Readonly<Record<HouseDrawerPanel, { label: string; Icon: LucideIcon }>> = {
   map: { label: 'Map', Icon: MapIcon },
-  plan: { label: 'Plan', Icon: CalendarDays },
-  record: { label: 'Record', Icon: ScrollText },
+  plan: { label: 'Plan', Icon: CalendarDaysIcon },
+  record: { label: 'Record', Icon: ScrollTextIcon },
 };
 
 /**
@@ -70,10 +70,10 @@ export function MemoryRoomsHouseDrawer({
       >
         <header className="mroom-house__chrome">
           <p className="mroom-house__eyebrow" id="mroom-house-title">
-            <House aria-hidden="true" /> House
+            <HouseIcon aria-hidden="true" /> House
           </p>
-          <button type="button" className="mroom-house__close" onClick={onClose}>
-            <X aria-hidden="true" />
+          <button tabIndex={0} type="button" className="mroom-house__close" onClick={onClose}>
+            <XIcon aria-hidden="true" />
             Close
           </button>
         </header>
@@ -117,6 +117,7 @@ export function MemoryRoomsHouseDrawer({
 
         <footer className="mroom-house__foot">
           <button
+            tabIndex={blitzDisabled ? -1 : 0}
             type="button"
             className="mroom-page__sweep"
             aria-label="Blitz sweep"
@@ -127,7 +128,7 @@ export function MemoryRoomsHouseDrawer({
               onBlitz();
             }}
           >
-            <Timer aria-hidden="true" />
+            <TimerIcon aria-hidden="true" />
             <span>Blitz sweep</span>
           </button>
         </footer>

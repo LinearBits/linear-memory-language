@@ -1,4 +1,6 @@
 import { useMemo } from 'react';
+import { createRuntimeToken, type AppRuntime } from '@/lib/runtime/appRuntimeTypes';
+import { useAppRuntime } from '@/lib/runtime/RuntimeContext';
 import { resolveLanguageMeta } from '@/lib/editor/languageCatalog';
 import { cipherArtKey, settingArtId } from '@/lib/memory/cipherArtKeys';
 import {
@@ -413,20 +415,26 @@ const EMPTY_SIGNS: readonly RoomSign[] = [];
  * chip) asks for the same list, several of them per room. One build per
  * (spec, payload, cue lines) is shared rather than recomputed per caller.
  */
-const built = new WeakMap<
-  MemoryRoomSceneSpec,
-  Readonly<{
-    payload: MemoryRoomPayload | null;
-    cueLines: ReadonlyMap<string, CueLineMatch>;
-    signs: readonly RoomSign[];
-  }>
->();
+type CachedRoomSigns = Readonly<{
+  payload: MemoryRoomPayload | null;
+  cueLines: ReadonlyMap<string, CueLineMatch>;
+  signs: readonly RoomSign[];
+}>;
+
+const ROOM_SIGNS_TOKEN = createRuntimeToken<WeakMap<MemoryRoomSceneSpec, CachedRoomSigns>>(
+  'memory-language/roomSigns',
+);
 
 function roomSignsFor(
+  runtime: AppRuntime,
   spec: MemoryRoomSceneSpec,
   payload: MemoryRoomPayload | null,
   cueLines: ReadonlyMap<string, CueLineMatch>,
 ): readonly RoomSign[] {
+  const built = runtime.get(
+    ROOM_SIGNS_TOKEN,
+    () => new WeakMap<MemoryRoomSceneSpec, CachedRoomSigns>(),
+  );
   const hit = built.get(spec);
   if (hit && hit.payload === payload && hit.cueLines === cueLines) return hit.signs;
   const signs = buildRoomSigns({ spec, payload, cueLines });
@@ -440,12 +448,13 @@ function roomSignsFor(
  * whose vocabulary has not arrived still has signs, only plainer ones.
  */
 export function useRoomSigns(): readonly RoomSign[] {
+  const runtime = useAppRuntime();
   const { spec } = useMemoryRoomScene();
   const { cueLines } = useMemoryRoomStudy();
   const payload = useOptionalRoomConsole()?.payload ?? null;
   return useMemo(
-    () => (spec ? roomSignsFor(spec, payload, cueLines) : EMPTY_SIGNS),
-    [cueLines, payload, spec],
+    () => (spec ? roomSignsFor(runtime, spec, payload, cueLines) : EMPTY_SIGNS),
+    [cueLines, payload, runtime, spec],
   );
 }
 

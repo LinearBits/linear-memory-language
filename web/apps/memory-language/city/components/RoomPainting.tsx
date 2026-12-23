@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ImageOff } from 'lucide-react';
+import { ImageOffIcon } from 'lucide-react';
 import { cn } from '@linearbits/sdk/ui';
 import { paintingUrl } from '../paths';
 
@@ -24,7 +24,7 @@ function PaintingSequence({ keys, alt, className }: RoomPaintingProps) {
         data-painting="missing"
         className={cn('grid place-items-center bg-panel2 text-ink3', className)}
       >
-        <ImageOff aria-hidden="true" className="size-6" />
+        <ImageOffIcon aria-hidden="true" className="size-6" />
       </span>
     );
   }

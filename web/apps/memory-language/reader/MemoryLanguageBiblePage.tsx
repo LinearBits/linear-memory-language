@@ -21,12 +21,9 @@ import {
   MEMORY_LANGUAGE_QUESTION_COUNT,
   type MemoryLanguageChapterSummary,
 } from './memoryLanguageChapterIndex';
-import { useMemoryLanguageQuizProgress } from '@/store/persistence/memoryLanguageQuizProgress';
+import { useMemoryLanguageQuizProgress } from '@/shell/memoryLanguageHostSeam';
 import { MEMORY_LANGUAGE_HUB_EYEBROW } from '@/lib/memory/memoryLanguageSeo';
-import {
-  CharacterCastGallery,
-  CodePillarsBlueprint,
-} from './MemoryGrammarCastAndPillars';
+import { CharacterCastGallery, CodePillarsBlueprint } from './MemoryGrammarCastAndPillars';
 import { PalaceWingsAtlas } from './PalaceWingsAtlas';
 import { ApplianceShelf } from './ApplianceShelf';
 import { CraftedRoomsGallery } from './CraftedRoomsGallery';
@@ -35,7 +32,7 @@ import './memoryLanguagePage.css';
 import './memoryLanguageQuiz.css';
 import '@memory/chrome/drawer.css';
 import { completionPercent } from '@/lib/utils/completionPercent';
-import { TOUR_ANCHORS, tourAnchor } from '@/surfaces/learning/learn/tour';
+import { TOUR_ANCHORS, tourAnchor } from '@/shell/memoryLanguageAccessSeam';
 
 /** The quiz, code guide, and chapter drawer load only when opened. */
 const MemoryLanguageQuizDialog = lazy(() =>
@@ -161,7 +158,12 @@ export function MemoryLanguageBiblePage({
             </p>
             <p className="mlbible-access">{MEMORY_LANGUAGE_PROMISE}</p>
             <div className="mlbible-hero-actions" {...tourAnchor(TOUR_ANCHORS.bigOCityActions)}>
-              <button type="button" className="mlbible-primary" onClick={() => openQuizDialog()}>
+              <button
+                tabIndex={0}
+                type="button"
+                className="mlbible-primary"
+                onClick={() => openQuizDialog()}
+              >
                 {allComplete
                   ? 'Review the quiz path'
                   : completedCount
@@ -169,11 +171,21 @@ export function MemoryLanguageBiblePage({
                     : 'Start the first quiz'}
                 <span aria-hidden>→</span>
               </button>
-              <button type="button" className="mlbible-secondary" onClick={openCodeGuideDialog}>
+              <button
+                tabIndex={0}
+                type="button"
+                className="mlbible-secondary"
+                onClick={openCodeGuideDialog}
+              >
                 Code ↔ picture guide
               </button>
               {onOpenGrammarSpec ? (
-                <button type="button" className="mlbible-secondary" onClick={onOpenGrammarSpec}>
+                <button
+                  tabIndex={0}
+                  type="button"
+                  className="mlbible-secondary"
+                  onClick={onOpenGrammarSpec}
+                >
                   Room grammar spec
                 </button>
               ) : (
@@ -243,10 +255,7 @@ export function MemoryLanguageBiblePage({
           <b>{completion}%</b>
         </section>
 
-        <PalaceWingsAtlas
-          onOpenChapter={openChapterDrawer}
-          onExploreRooms={goExploreRooms}
-        />
+        <PalaceWingsAtlas onOpenChapter={openChapterDrawer} onExploreRooms={goExploreRooms} />
 
         <ApplianceShelf />
 
@@ -383,6 +392,7 @@ function QuizLauncher({
         <span role="status">{countLabel(visible.length, 'chapter')}</span>
         {search || filter !== 'all' ? (
           <button
+            tabIndex={0}
             type="button"
             onClick={() => {
               setSearch('');
@@ -396,7 +406,13 @@ function QuizLauncher({
       </div>
       <div className="mlquiz-filters" role="group" aria-label="Chapter progress">
         {filters.map(({ id, label, rows }) => (
-          <button key={id} type="button" aria-pressed={filter === id} onClick={() => setFilter(id)}>
+          <button
+            tabIndex={0}
+            key={id}
+            type="button"
+            aria-pressed={filter === id}
+            onClick={() => setFilter(id)}
+          >
             {label} <span>{rows.length}</span>
           </button>
         ))}
@@ -471,6 +487,7 @@ function QuizChapterCard({
         </div>
       ) : null}
       <button
+        tabIndex={0}
         type="button"
         className="mlquiz-launch-card__main"
         aria-haspopup="dialog"

@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import { CalendarClock, X } from 'lucide-react';
+import { CalendarClockIcon, XIcon } from 'lucide-react';
 import { countLabel } from '@/lib/utils/plural';
 import type { SessionPlan } from '../sessionPlan';
 import type { WalkScope } from '../walkScope';
@@ -69,12 +69,13 @@ function PlanChip({
         {`${done}/${total}`}
       </span>
       <button
+        tabIndex={0}
         type="button"
         aria-label="End tonight's walk"
         title="End tonight's walk"
         onClick={onEndPlan}
       >
-        <X aria-hidden="true" />
+        <XIcon aria-hidden="true" />
       </button>
     </span>
   );
@@ -113,12 +114,13 @@ export function WalkModePill({
           <span>{practiceName}</span>
           {onLeavePractice ? (
             <button
+              tabIndex={0}
               type="button"
               aria-label={`Walk the whole house again, not just ${practiceName}`}
               title="Leave the practice set"
               onClick={onLeavePractice}
             >
-              <X aria-hidden="true" />
+              <XIcon aria-hidden="true" />
             </button>
           ) : null}
         </p>
@@ -131,18 +133,20 @@ export function WalkModePill({
           <span>{scopeName}</span>
           {scopeEmpty ? <em>no rooms open here</em> : scopeSuspended ? <em>paused</em> : null}
           <button
+            tabIndex={0}
             type="button"
             aria-label={`Walk the whole house again, not just ${scopeName}`}
             title="Walk the whole house again"
             onClick={onClearScope}
           >
-            <X aria-hidden="true" />
+            <XIcon aria-hidden="true" />
           </button>
         </p>
       ) : null}
 
       {dueScheduled > 0 ? (
         <button
+          tabIndex={0}
           type="button"
           className="mroom-page__due"
           aria-pressed={dueMode}
@@ -160,7 +164,7 @@ export function WalkModePill({
           }
           onClick={onToggleDue}
         >
-          <CalendarClock aria-hidden="true" />
+          <CalendarClockIcon aria-hidden="true" />
           Due today: {dueCount}
         </button>
       ) : null}

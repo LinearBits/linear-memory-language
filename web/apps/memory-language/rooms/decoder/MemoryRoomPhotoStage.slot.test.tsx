@@ -81,7 +81,7 @@ describe('MemoryRoomPhotoStage slot marks', () => {
     function RecallToggle() {
       const { setMode } = useMemoryRoomScene();
       return (
-        <button type="button" onClick={() => setMode('recall')}>
+        <button tabIndex={0} type="button" onClick={() => setMode('recall')}>
           Recall
         </button>
       );
@@ -154,6 +154,7 @@ describe('MemoryRoomPhotoStage slot marks', () => {
       const { previewFocus } = useMemoryRoomScene();
       return (
         <button
+          tabIndex={0}
           type="button"
           onClick={() =>
             previewFocus({ hotspotId: 'ness-anchor', characterId: 'ness', factId: 'anchor' })

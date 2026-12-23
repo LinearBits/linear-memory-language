@@ -156,7 +156,7 @@ const subject = { itemId: 'n-queens', title: 'N-Queens', difficulty: 'hard' };
 function CoverButton() {
   const { setMode } = useMemoryRoomScene();
   return (
-    <button type="button" onClick={() => setMode('recall')}>
+    <button tabIndex={0} type="button" onClick={() => setMode('recall')}>
       Cover from outside
     </button>
   );

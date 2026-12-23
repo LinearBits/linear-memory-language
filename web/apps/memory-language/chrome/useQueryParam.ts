@@ -1,9 +1,16 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate, useNavigationType } from 'react-router-dom';
+import { createRuntimeToken } from '@/lib/runtime/appRuntimeTypes';
+import { useAppRuntime } from '@/lib/runtime/RuntimeContext';
 
 /** The query the setters wrote in the running event, before the router renders it. */
-let written: { readonly key: string; readonly search: string; readonly pushed: boolean } | null =
-  null;
+interface QueryParamBatch {
+  written: { readonly key: string; readonly search: string; readonly pushed: boolean } | null;
+}
+
+const QUERY_PARAM_BATCH_TOKEN = createRuntimeToken<QueryParamBatch>(
+  'memory-language/queryParamBatch',
+);
 
 /** A `''` fallback reads as any string, so `useQueryParam('q', '')` needs no type argument. */
 type QueryValue<T extends string> = [T] extends [''] ? string : T;
@@ -28,6 +35,7 @@ export function useQueryParam<T extends string>(
   fallback: T,
   opts: { readonly allowed?: readonly T[] | undefined } = {},
 ): readonly [QueryValue<T>, QuerySetter<QueryValue<T>>] {
+  const runtime = useAppRuntime();
   const location = useLocation();
   const navigate = useNavigate();
   const live = useRef({ key: location.key, search: location.search });
@@ -40,25 +48,26 @@ export function useQueryParam<T extends string>(
       : fallback;
   const setValue = useCallback(
     (next: string | null, how: QueryWrite = {}) => {
+      const batch = runtime.get(QUERY_PARAM_BATCH_TOKEN, () => ({ written: null }));
       const { key, search } = live.current;
-      const prior = written?.key === key ? written : null;
+      const prior = batch.written?.key === key ? batch.written : null;
       const out = new URLSearchParams(prior ? prior.search : search);
       if (next === null || next === fallback || next === '') out.delete(name);
       else out.set(name, next);
       for (const other of how.resets ?? []) if (other !== name) out.delete(other);
       const query = out.toString();
       const nextSearch = query ? `?${query}` : '';
-      if (written === null) {
+      if (batch.written === null) {
         queueMicrotask(() => {
-          written = null;
+          batch.written = null;
         });
       }
       const pushed = prior?.pushed === true;
       const push = how.push === true && !pushed;
-      written = { key, search: nextSearch, pushed: pushed || push };
+      batch.written = { key, search: nextSearch, pushed: pushed || push };
       void navigate({ search: nextSearch }, { replace: !push });
     },
-    [navigate, name, fallback],
+    [runtime, navigate, name, fallback],
   );
   return [value as QueryValue<T>, setValue] as const;
 }

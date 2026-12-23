@@ -1,6 +1,8 @@
 /** @vitest-environment happy-dom */
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { createTestRuntime } from '@/lib/runtime/createAppRuntime';
+import { RuntimeProvider } from '@/lib/runtime/RuntimeContext';
 import { MEMORY_ROOM_LEXICON } from '@/content/_generated/memoryRoomLexicon';
 import { loadMemoryRoomSpec, memoryRoomSpecSummary } from '@/content/memoryRoomSpecs';
 import {
@@ -100,7 +102,10 @@ beforeAll(async () => {
   );
 });
 
+let runtime = createTestRuntime();
+
 beforeEach(() => {
+  runtime = createTestRuntime();
   handed.length = 0;
   onClose.mockClear();
 });
@@ -108,7 +113,8 @@ beforeEach(() => {
 afterEach(() => {
   cleanup();
   localStorage.clear();
-  refreshSignMastery();
+  refreshSignMastery(runtime);
+  runtime.dispose();
 });
 
 function passport(completed: readonly string[]) {
@@ -138,20 +144,22 @@ function renderLauncher(request: Readonly<{ artKey: string | null }> | null) {
     closePairs: () => {},
   };
   return render(
-    <RoomConsoleContext.Provider value={value}>
-      <MemoryRoomStudyProvider
-        subject={{ itemId: ROOM_ID, title: 'Two sum II (sorted)' }}
-        rooms={[ROOM]}
-        room={ROOM}
-        roomIndex={0}
-        scene={scene}
-        withSolution="never"
-        controls={['annotations', 'walk', 'recall']}
-      >
-        <CityDecoderLauncher request={request} onClose={onClose} />
-        <MasteryProbe />
-      </MemoryRoomStudyProvider>
-    </RoomConsoleContext.Provider>,
+    <RuntimeProvider runtime={runtime}>
+      <RoomConsoleContext.Provider value={value}>
+        <MemoryRoomStudyProvider
+          subject={{ itemId: ROOM_ID, title: 'Two sum II (sorted)' }}
+          rooms={[ROOM]}
+          room={ROOM}
+          roomIndex={0}
+          scene={scene}
+          withSolution="never"
+          controls={['annotations', 'walk', 'recall']}
+        >
+          <CityDecoderLauncher request={request} onClose={onClose} />
+          <MasteryProbe />
+        </MemoryRoomStudyProvider>
+      </RoomConsoleContext.Provider>
+    </RuntimeProvider>,
   );
 }
 
@@ -172,7 +180,7 @@ describe('CityDecoderLauncher', () => {
 
   it("opens on the room's first sign the passport has not stamped", async () => {
     passport(['setting-pantry-run']);
-    refreshSignMastery();
+    refreshSignMastery(runtime);
     renderLauncher({ artKey: null });
     await screen.findByTestId('memory-language-quiz-dialog');
     expect(latest().initialQuestionId).toBe('beacon-long-arms');
@@ -184,7 +192,7 @@ describe('CityDecoderLauncher', () => {
     );
     expect(questions).toEqual(expect.arrayContaining(['setting-pantry-run', 'beacon-long-arms']));
     passport(questions);
-    refreshSignMastery();
+    refreshSignMastery(runtime);
     renderLauncher({ artKey: null });
     await screen.findByTestId('memory-language-quiz-dialog');
     expect(latest().initialQuestionId).toBeUndefined();

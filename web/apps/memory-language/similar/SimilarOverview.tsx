@@ -1,27 +1,34 @@
 import { useMemo } from 'react';
-import { BookOpenText, Brain, Code2, Columns2, Equal, Lock } from 'lucide-react';
+import {
+  BookOpenTextIcon,
+  BrainIcon,
+  Code2Icon,
+  Columns2Icon,
+  EqualIcon,
+  LockIcon,
+} from 'lucide-react';
 import { DifficultyChip } from '@linearbits/design/components';
-import type { SimilarProblem } from '@/content/similarProblems';
-import type { TwoPointerMemoryEntry } from '@/content/twoPointerMemoryFamily';
-import type { Item } from '@/content/types';
-import { ProblemGlyph } from '@/surfaces/learning/learn/marks/ProblemGlyph';
-import type { MemoryRoomDoor } from '@/surfaces/learning/learn/memory-rooms/useMemoryRoomWalk';
+import type {
+  Item,
+  SimilarProblem,
+  TwoPointerMemoryEntry,
+} from '@/shell/memoryLanguageContentSeam';
 import {
   difficultyStep,
   kinTags,
-  RELATION_REASON,
-  sameComplexity,
-  splitTags,
-  type RoomAvailability,
-  type SimilarMode,
-} from '@/surfaces/learning/learn/similar/similarKinship';
-import { pluginMetaFor } from './similarMeta';
-import {
+  ProblemGlyph,
   PROGRESS_LABEL,
   ProgressGlyph,
   RELATION_ICON,
+  RELATION_REASON,
+  type RoomAvailability,
+  sameComplexity,
+  type SimilarMode,
   type SimilarProgress,
-} from '@/surfaces/learning/learn/similar/similarParts';
+  splitTags,
+} from '@/shell/memoryLanguageAccessSeam';
+import type { MemoryRoomDoor } from '@/shell/memoryLanguageRoomSeam';
+import { pluginMetaFor } from './similarMeta';
 
 const ROOM_STATUS: Readonly<Record<RoomAvailability, string>> = {
   open: 'Memory room',
@@ -52,9 +59,9 @@ function ProblemPlate({
   const { door } = side;
   const patternDuplicatesTag = Boolean(
     meta?.pattern &&
-      [...sharedTags, ...ownTags].some(
-        (tag) => tag.trim().toLowerCase() === meta.pattern!.trim().toLowerCase(),
-      ),
+    [...sharedTags, ...ownTags].some(
+      (tag) => tag.trim().toLowerCase() === meta.pattern!.trim().toLowerCase(),
+    ),
   );
   return (
     <article className="psim-plate" aria-label={`${side.label}: ${side.title}`}>
@@ -91,7 +98,11 @@ function ProblemPlate({
         ) : null}
         {side.room ? (
           <span className="psim-fact" data-room={side.room}>
-            {side.room === 'locked' ? <Lock aria-hidden="true" /> : <Brain aria-hidden="true" />}
+            {side.room === 'locked' ? (
+              <LockIcon aria-hidden="true" />
+            ) : (
+              <BrainIcon aria-hidden="true" />
+            )}
             {ROOM_STATUS[side.room]}
           </span>
         ) : null}
@@ -206,7 +217,7 @@ export function SimilarOverview({
               <div data-same="true">
                 <dt>Pattern</dt>
                 <dd>
-                  <Equal aria-hidden="true" />
+                  <EqualIcon aria-hidden="true" />
                   {leftMeta?.pattern}
                 </dd>
               </div>
@@ -227,7 +238,7 @@ export function SimilarOverview({
               <div data-same={timeSame ? 'true' : undefined}>
                 <dt>Time</dt>
                 <dd>
-                  {timeSame ? <Equal aria-hidden="true" /> : null}
+                  {timeSame ? <EqualIcon aria-hidden="true" /> : null}
                   {time}
                 </dd>
               </div>
@@ -236,7 +247,7 @@ export function SimilarOverview({
               <div data-same={spaceSame ? 'true' : undefined}>
                 <dt>Space</dt>
                 <dd>
-                  {spaceSame ? <Equal aria-hidden="true" /> : null}
+                  {spaceSame ? <EqualIcon aria-hidden="true" /> : null}
                   {space}
                 </dd>
               </div>
@@ -244,15 +255,20 @@ export function SimilarOverview({
           </dl>
         ) : null}
         <div className="psim-spine__next">
-          <button type="button" className="psim-spine__cta" onClick={() => onMode('code')}>
-            <Code2 aria-hidden="true" /> Compare the code
+          <button
+            tabIndex={0}
+            type="button"
+            className="psim-spine__cta"
+            onClick={() => onMode('code')}
+          >
+            <Code2Icon aria-hidden="true" /> Compare the code
           </button>
-          <button type="button" onClick={() => onMode('approach')}>
-            <BookOpenText aria-hidden="true" /> Compare the approach
+          <button tabIndex={0} type="button" onClick={() => onMode('approach')}>
+            <BookOpenTextIcon aria-hidden="true" /> Compare the approach
           </button>
           {roomsEnabled ? (
-            <button type="button" onClick={() => onMode('rooms')}>
-              <Columns2 aria-hidden="true" /> Compare the rooms
+            <button tabIndex={0} type="button" onClick={() => onMode('rooms')}>
+              <Columns2Icon aria-hidden="true" /> Compare the rooms
             </button>
           ) : null}
         </div>

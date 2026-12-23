@@ -1,5 +1,5 @@
 import { Fragment, type ComponentType, type RefObject } from 'react';
-import { Brain, Lock, Search, X } from 'lucide-react';
+import { BrainIcon, LockIcon, SearchIcon, XIcon } from 'lucide-react';
 import { cn } from '@/lib/utils/cn';
 
 type IconComponent = ComponentType<{ 'aria-hidden'?: boolean | 'true' | 'false' }>;
@@ -73,7 +73,7 @@ export function SimilarProblemRail({
     <nav className="psim-rail" aria-label="Similar problems">
       {showSearch ? (
         <div className="psim-search">
-          <Search className="psim-search__icon" aria-hidden="true" />
+          <SearchIcon className="psim-search__icon" aria-hidden="true" />
           <input
             ref={searchInputRef}
             type="search"
@@ -85,6 +85,7 @@ export function SimilarProblemRail({
           />
           {search ? (
             <button
+              tabIndex={0}
               type="button"
               className="psim-search__clear"
               aria-label="Clear filter"
@@ -93,7 +94,7 @@ export function SimilarProblemRail({
                 searchInputRef.current?.focus();
               }}
             >
-              <X aria-hidden="true" />
+              <XIcon aria-hidden="true" />
             </button>
           ) : (
             <kbd className="psim-search__kbd" aria-hidden="true">
@@ -106,6 +107,7 @@ export function SimilarProblemRail({
       {filters.length > 1 ? (
         <div className="psim-filter" role="group" aria-label="Show">
           <button
+            tabIndex={0}
             type="button"
             aria-pressed={activeFilter === null}
             onClick={() => onFilterChange(null)}
@@ -116,6 +118,7 @@ export function SimilarProblemRail({
             <Fragment key={relation}>
               {index > 0 ? <span className="psim-filter__split" aria-hidden="true" /> : null}
               <button
+                tabIndex={0}
                 type="button"
                 aria-pressed={activeFilter === relation}
                 title={label}
@@ -190,9 +193,14 @@ export function SimilarProblemRail({
                             ) : null}
                           </span>
                           {sharePct !== null ? (
-                            <span className="psim-row__share" aria-label={`${sharePct}% code match`}>
+                            <span
+                              className="psim-row__share"
+                              aria-label={`${sharePct}% code match`}
+                            >
                               <span className="psim-row__share-track" aria-hidden="true">
-                                <span style={{ transform: `scaleX(${Math.min(1, sharePct / 100)})` }} />
+                                <span
+                                  style={{ transform: `scaleX(${Math.min(1, sharePct / 100)})` }}
+                                />
                               </span>
                               <span className="psim-row__share-val">{sharePct}%</span>
                             </span>
@@ -201,11 +209,11 @@ export function SimilarProblemRail({
                         <span className="psim-row__marks">
                           {row.locked ? (
                             <span title="Locked">
-                              <Lock aria-hidden="true" />
+                              <LockIcon aria-hidden="true" />
                             </span>
                           ) : roomsEnabled && row.roomOpen ? (
                             <span title="Has a memory room">
-                              <Brain aria-hidden="true" />
+                              <BrainIcon aria-hidden="true" />
                               <span className="sr-only">, has a memory room</span>
                             </span>
                           ) : null}

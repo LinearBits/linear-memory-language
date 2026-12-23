@@ -19,46 +19,33 @@ import {
   useRef,
   useState,
 } from 'react';
-import { isEditableTarget } from '@/lib/utils/keyboard';
-import {
-  hideMemoryLanguageQuizToday,
-  isMemoryLanguageQuizHiddenToday,
-} from '@/lib/memory/memoryLanguageQuizPrompt';
 import { loadMemoryLanguageQuizDialog } from '@/lib/memory/memoryLanguageQuizHost';
+import { useAppRuntime } from '@/lib/runtime/RuntimeContext';
 import type { ProblemMemoryRoom } from '@/lib/memory/problemMemoryRoom';
 import {
-  closeOverlay,
-  openOverlay,
-  readOverlayParam,
-  useOverlayClaim,
-} from '@/lib/navigation/overlayRoute';
-import { useProgrammingLanguage } from '@/store/user-prefs/programmingLanguage';
-import { usePersonalizationAccess } from '@/hooks/usePersonalizationAccess';
+  useNarrationEnabled,
+  usePersonalizationAccess,
+  useProgrammingLanguage,
+} from '@/shell/memoryLanguageHostSeam';
 import { useFeatureFlag } from '@/platform/config/useSiteConfigFeatures';
-import {
-  MemoryRoomSceneProvider,
-  useMemoryRoomScene,
-  type MemoryRoomSceneFocus,
-} from '../decoder/MemoryRoomSceneProvider';
-import type { MemoryRoomSceneSpec } from '@/surfaces/learning/learn/memory-room/decoder/types';
-import {
-  cueTokens,
-  matchCueLines,
-  type CueLineMatch,
-} from '@/surfaces/learning/learn/memory-room/study/inferredCode';
-import { MemoryRoomImmersive } from './MemoryRoomImmersive';
-import { MemoryRoomStudyHelp } from './MemoryRoomStudyHelp';
-import {
-  recordRecallAttempt,
-  removeRecallAttempt,
-  type MemoryRoomRecallGrade,
-} from '@/surfaces/learning/learn/memory-room/study/recallGrades';
+import { MemoryRoomSceneProvider, useMemoryRoomScene } from '../decoder/MemoryRoomSceneProvider';
+import type { MemoryRoomSceneSpec } from '@/shell/memoryLanguageRoomSeam';
 import {
   comparableSolutionVariants,
+  type CueLineMatch,
+  cueTokens,
+  matchCueLines,
+  type MemoryRoomRecallGrade,
   pickComparableVariant,
+  recordRecallAttempt,
+  removeRecallAttempt,
+  roomCodeCuesFor,
+  useMemoryRoomRecallReview,
   useMemoryRoomSolution,
-} from '@/surfaces/learning/learn/memory-room/study/memoryRoomSolutions';
-import { ensureThemeShellCssLoaded } from '@/styles/ensureThemeCss';
+} from '@/shell/memoryLanguageStudySeam';
+import { MemoryRoomImmersive } from './MemoryRoomImmersive';
+import { MemoryRoomStudyHelp } from './MemoryRoomStudyHelp';
+import { ensureThemeShellCssLoaded } from '@/shell/memoryLanguageUiSeam';
 import {
   MemoryRoomStudyActivityContext,
   MemoryRoomStudyContext,
@@ -68,66 +55,26 @@ import {
   type MemoryRoomStudyContextValue,
   type MemoryRoomStudyControl,
   type MemoryRoomStudySubject,
-  type MemoryRoomStudyWalk,
 } from './MemoryRoomStudyContext';
-import { focusFor, focusMatches, humanizeSlot, orderedFacts, relatedHotspot } from './studyFocus';
-import { memoryRoomDotsDrillReady } from './DotsDrill';
-import { useNarratedWalk } from './useNarratedWalk';
-import { useNarrationEnabled } from '@/hooks/useNarration';
+import { useMemoryRoomStudyKeys } from './useMemoryRoomStudyKeys';
 import { useAnnotationsPref, useCodeLanguagePref } from './studyPrefs';
-import { roomCodeCuesFor } from '@/surfaces/learning/learn/memory-room/study/roomCodeCues';
-import { useMemoryRoomRecallReview } from '@/surfaces/learning/learn/memory-room/study/recallReview';
-
-const MemoryLanguageQuizDialog = lazy(() => loadMemoryLanguageQuizDialog());
-
-/** `?quiz=` value for the City Decoder opened over a room by its Spatial control. */
-const SPATIAL_QUIZ = 'spatial';
+import {
+  DEFAULT_STUDY_CONTROLS,
+  DEFAULT_UNGRADED_RECALL,
+  buildLanguageList,
+  resolveStudyInsight,
+  useCodeCuePreview,
+  useCodePaneRegistry,
+  useHiddenFirstAnnotations,
+  useStudyLanguageQuiz,
+  useStudyWalk,
+} from './useStudyWalk';
 
 export {
   type MemoryRoomSolutionPolicy,
   type MemoryRoomStudyControl,
   type MemoryRoomStudySubject,
 } from './MemoryRoomStudyContext';
-
-const DEFAULT_CONTROLS: readonly MemoryRoomStudyControl[] = [
-  'annotations',
-  'walk',
-  'narrate',
-  'dots-drill',
-  'recall',
-  'immersive',
-  'code',
-  'page',
-];
-
-const DEFAULT_UNGRADED_RECALL: readonly (MemoryRoomRecallGrade | null)[] = [null, null, null, null];
-
-function insightFor(
-  scene: MemoryRoomSceneSpec,
-  focus: MemoryRoomSceneFocus | null,
-  source: string | undefined,
-  cueLines: ReadonlyMap<string, CueLineMatch>,
-): MemoryRoomCueInsight {
-  if (!focus) return { fact: null, hotspot: null, code: null, match: { lines: [], matched: [] } };
-  // Exact dot first, then the fact it carries, then the character — a
-  // character can perform several cues, and a focus naming all three must
-  // land on the dot it came from, not the first dot that person appears on.
-  const hotspot =
-    (focus.hotspotId && scene.hotspots.find((candidate) => candidate.id === focus.hotspotId)) ||
-    (focus.factId && scene.hotspots.find((candidate) => candidate.factId === focus.factId)) ||
-    (focus.characterId &&
-      scene.hotspots.find((candidate) => candidate.characterId === focus.characterId)) ||
-    null;
-  const factId = focus.factId ?? hotspot?.factId;
-  const fact = factId ? (scene.facts.find((candidate) => candidate.id === factId) ?? null) : null;
-  // A character card points at its fact; a character-only focus takes the hotspot's fact id.
-  const code = fact?.code ?? hotspot?.code ?? null;
-  // The map answers for every code-carrying fact; a dot with its own code matches on the spot.
-  const match =
-    (fact && cueLines.get(fact.id)) ??
-    matchCueLines(source, cueTokens(code, scene.cueCodeLanguage));
-  return { fact, hotspot, code, match };
-}
 
 function StudyContext({
   subject,
@@ -169,6 +116,11 @@ function StudyContext({
   onFocusSolution: (() => void) | null;
   children: ReactNode;
 }>) {
+  const runtime = useAppRuntime();
+  const MemoryLanguageQuizDialog = useMemo(
+    () => lazy(() => loadMemoryLanguageQuizDialog(runtime)),
+    [runtime],
+  );
   const { canSave: savePersonalization } = usePersonalizationAccess();
   const {
     activeFocus,
@@ -185,30 +137,11 @@ function StudyContext({
   const [codeOpen, setCodeOpen] = useState(defaultCodeOpen);
   const [helpOpen, setHelpOpen] = useState(false);
   const offersLanguage = useFeatureFlag('memory_language') && controls.includes('language');
-  // Opening a room shows the room. Spatial opens the City Decoder on demand as
-  // `?quiz=spatial`, so a refresh reopens it and Back closes it. A host that
-  // still wants the prompt passes `autoOpenLanguageQuiz` (kept out of the URL),
-  // and "don't show today" snoozes that prompt for the local calendar day.
-  const spatialQuizClaimed = useOverlayClaim(
-    'quiz',
-    active && offersLanguage ? SPATIAL_QUIZ : null,
+  const { languageQuizOpen, setLanguageQuizOpen, hideLanguageQuizToday } = useStudyLanguageQuiz(
+    active,
+    offersLanguage,
+    autoOpenLanguageQuiz,
   );
-  const [languageQuizPrompted, setLanguageQuizPrompted] = useState(
-    () => active && autoOpenLanguageQuiz && offersLanguage && !isMemoryLanguageQuizHiddenToday(),
-  );
-  const languageQuizOpen = offersLanguage && (spatialQuizClaimed || languageQuizPrompted);
-  const setLanguageQuizOpen = useCallback((open: boolean) => {
-    if (open) {
-      openOverlay('quiz', SPATIAL_QUIZ);
-      return;
-    }
-    setLanguageQuizPrompted(false);
-    if (readOverlayParam('quiz') === SPATIAL_QUIZ) closeOverlay('quiz');
-  }, []);
-  const hideLanguageQuizToday = useCallback(() => {
-    hideMemoryLanguageQuizToday();
-    setLanguageQuizOpen(false);
-  }, [setLanguageQuizOpen]);
   const focusSolution = useCallback(() => {
     onFocusSolution?.();
   }, [onFocusSolution]);
@@ -227,20 +160,6 @@ function StudyContext({
     },
     [mode, setMode],
   );
-  // The walk remembers WHICH plate it was walking: a scene swap under a live
-  // walk must read as "no walk" in the same render, not one effect later —
-  // otherwise the pin effect fires the old index against the new room.
-  // `done` is the beat after the last cue: the sentence has been read, and
-  // the strip offers the recall handoff instead of ending in silence.
-  const [walkState, setWalkState] = useState<
-    { key: string; index: number } | { key: string; done: true } | null
-  >(null);
-  const walkIndex =
-    walkState && 'index' in walkState && walkState.key === scene.key ? walkState.index : null;
-  const walkDone = Boolean(walkState && 'done' in walkState && walkState.key === scene.key);
-  // Session state, deliberately not persisted: a surface that starts talking
-  // the moment it loads is one nobody opens twice. (The drill flag is the same
-  // kind of state but is owned a level up — see MemoryRoomStudyProvider.)
   const [narrating, setNarrating] = useState(false);
   const [solutionWanted, setSolutionWanted] = useState(withSolution === 'eager');
   const requestSolution = useCallback(() => setSolutionWanted(true), []);
@@ -255,15 +174,13 @@ function StudyContext({
   );
   const [storedLang, setStoredLang] = useCodeLanguagePref();
   const [studioLang] = useProgrammingLanguage();
-  const languages = useMemo(() => {
-    if (!solution) return [];
-    const set = new Set<string>();
-    for (const candidate of comparableSolutionVariants(solution.variants, room?.approachId)) {
-      const l = (candidate.lang ?? '').toLowerCase();
-      if (l) set.add(l);
-    }
-    return Array.from(set);
-  }, [room?.approachId, solution]);
+  const languages = useMemo(
+    () =>
+      solution
+        ? buildLanguageList(comparableSolutionVariants(solution.variants, room?.approachId))
+        : [],
+    [room?.approachId, solution],
+  );
   // The room's own choice wins, then the studio's language, then whatever the
   // solution is published in first. Never an empty pane because the preferred
   // language has no port: `pickComparableVariant` degrades to the first.
@@ -276,43 +193,15 @@ function StudyContext({
     () => roomCodeCuesFor(subject.itemId, room?.id, variant?.text),
     [subject.itemId, room?.id, variant?.text],
   );
-  const [codeCuePointer, setCodeCuePointer] = useState<{
-    itemId: string;
-    roomId: string;
-    source: string;
-    line: number;
-  } | null>(null);
-  const previewCodeCue = useCallback(
-    (line: number | null) => {
-      const roomId = room?.id;
-      const source = variant?.text;
-      setCodeCuePointer((current) => {
-        if (line === null || !roomId || !source) return null;
-        if (
-          current?.itemId === subject.itemId &&
-          current.roomId === roomId &&
-          current.source === source &&
-          current.line === line
-        )
-          return current;
-        return { itemId: subject.itemId, roomId, source, line };
-      });
-    },
-    [room?.id, subject.itemId, variant?.text],
-  );
-  const codeCuePreview =
-    active &&
-    mode === 'study' &&
-    !immersive &&
-    codeCuePointer?.itemId === subject.itemId &&
-    codeCuePointer.roomId === room?.id &&
-    codeCuePointer.source === variant?.text
-      ? (codeCues.get(codeCuePointer.line) ?? null)
-      : null;
-  useEffect(
-    () => setCodeCuePointer(null),
-    [active, immersive, mode, room?.id, subject.itemId, variant?.text],
-  );
+  const { codeCuePreview, previewCodeCue } = useCodeCuePreview({
+    active,
+    mode,
+    immersive,
+    itemId: subject.itemId,
+    roomId: room?.id,
+    source: variant?.text,
+    codeCues,
+  });
 
   // Every cue's lines in the solution, once per solution text: pointing at a
   // cue is then a lookup, and the code pane's reverse map (line → cue) and the
@@ -326,38 +215,15 @@ function StudyContext({
     return map;
   }, [scene, variant?.text]);
 
-  const insight = useMemo(
-    () => insightFor(scene, activeFocus, variant?.text, cueLines),
+  const insight = useMemo<MemoryRoomCueInsight>(
+    () =>
+      resolveStudyInsight(scene, activeFocus, variant?.text, cueLines, (source, code, lang) =>
+        matchCueLines(source, cueTokens(code, lang)),
+      ),
     [activeFocus, cueLines, scene, variant?.text],
   );
 
-  /**
-   * Code panes register by identity: the page pane, the expanded-dialog pane
-   * and the full-plate drawer can coexist, and one unmounting must not strand
-   * the others. A reveal asked for before any pane exists (the jump that
-   * OPENS the drawer) is kept until the next pane registers.
-   */
-  const panesRef = useRef(new Map<symbol, (line: number) => void>());
-  const pendingLineRef = useRef<number | null>(null);
-  const registerCodePane = useCallback((id: symbol, reveal: ((line: number) => void) | null) => {
-    if (reveal) {
-      panesRef.current.set(id, reveal);
-      const pending = pendingLineRef.current;
-      if (pending !== null) {
-        pendingLineRef.current = null;
-        reveal(pending);
-      }
-    } else {
-      panesRef.current.delete(id);
-    }
-  }, []);
-  const revealLine = useCallback((line: number) => {
-    if (!panesRef.current.size) {
-      pendingLineRef.current = line;
-      return;
-    }
-    for (const reveal of panesRef.current.values()) reveal(line);
-  }, []);
+  const { registerCodePane, revealLine, clearPendingLine } = useCodePaneRegistry();
 
   const hasDots = Boolean(isVerified && scene.hotspots.length);
 
@@ -395,438 +261,69 @@ function StudyContext({
     [recallGrades, recallReview.review, savePersonalization, subject.itemId],
   );
 
-  /**
-   * The guided walk: the room sentence read one cue at a time, in grammar
-   * order. A step pins its cue's dot — popover, rail chip and code lines all
-   * follow from the pin, so the walk adds no rendering of its own beyond the
-   * strip under the plate.
-   */
-  const walkFacts = useMemo(() => orderedFacts(scene), [scene]);
-
-  // Pure transitions only — two arrows can land in one React batch, and a
-  // step that read state through a closure would swallow the second one. The
-  // pinning rides an effect on the index instead.
-  const sceneKey = scene.key;
-  const startWalk = useCallback(
-    (index = 0) => {
-      // The drill hides the dots a walk would pin; every entry point refuses.
-      if (dotsDrill) return;
-      // Walking is a study-mode reading of an uncovered plate. The See Walk
-      // control may still be pressed from recall — uncover in the same tick
-      // so the "clear walk when not studying" effect keeps this start.
-      if (mode === 'recall') setMode('study');
-      else if (mode !== 'study') return;
-      if (!walkFacts.length || index < 0 || index >= walkFacts.length) return;
-      setWalkState({ key: sceneKey, index });
-    },
-    [dotsDrill, mode, sceneKey, setMode, walkFacts.length],
-  );
-
-  const stopWalk = useCallback(() => {
-    setWalkState(null);
-  }, []);
-
-  const stepWalk = useCallback(
-    (delta: number) => {
-      setWalkState((current) => {
-        if (!current || !('index' in current) || current.key !== sceneKey) return current;
-        const next = current.index + delta;
-        if (next < 0) return current;
-        // Walked off the end: the sentence is read. Not silence — the done
-        // beat is where the strip offers the recall handoff.
-        return next >= walkFacts.length
-          ? { key: sceneKey, done: true }
-          : { key: sceneKey, index: next };
-      });
-    },
-    [sceneKey, walkFacts.length],
-  );
-
-  // Every step pins its cue — the popover, the rail chip and the code lines
-  // all follow from the pin — and, while a solution pane is open, reveals the
-  // first line the cue's identifiers appear on. A closed pane must not stash
-  // the line: the replay-on-mount path is the popover jump's, and a stale
-  // walk line surfacing minutes later would scroll to a meaningless place.
-  const wasWalkingRef = useRef(false);
-  // What the walk itself last pinned — not merely "was walking". Ending the
-  // walk by pinning something ELSE (a digit key, a Rail click, mid-walk) sets
-  // the new pin in the SAME batch as the stop, so by the time this effect
-  // sees `walkIndex === null` the current pin is already that new one, not
-  // the walk's own cue. Clearing unconditionally on every stop would wipe out
-  // that fresh pin the instant it landed.
-  const lastWalkFocusRef = useRef<MemoryRoomSceneFocus | null>(null);
-  useEffect(() => {
-    if (walkIndex === null) {
-      if (
-        wasWalkingRef.current &&
-        lastWalkFocusRef.current &&
-        focusMatches(pinnedFocus, lastWalkFocusRef.current)
-      ) {
-        clearFocus();
-      }
-      wasWalkingRef.current = false;
-      lastWalkFocusRef.current = null;
-      return;
-    }
-    wasWalkingRef.current = true;
-    const fact = walkFacts[walkIndex];
-    if (!fact) return;
-    const focus = focusFor(relatedHotspot(scene, { factId: fact.id }), { factId: fact.id });
-    lastWalkFocusRef.current = focus;
-    // pinFocus toggles on a repeated focus; a walk step must never unpin the
-    // cue it is standing on.
-    if (!focusMatches(pinnedFocus, focus)) pinFocus(focus);
-    if (!codeOpen) return;
-    // The insight in context still points at the PREVIOUS focus this render;
-    // read the new cue's lines directly.
-    const first = cueLines.get(fact.id)?.lines[0];
-    if (first !== undefined) revealLine(first);
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- pin on step, not on every focus echo.
-  }, [walkIndex, walkFacts, scene, cueLines, codeOpen]);
-
-  // A comparison taking the body or recall covering the plate ends the walk
-  // (and retires a done beat — taking the handoff clears the offer) —
-  // walking a covered or absent painting means nothing.
-  const walkOffered = controls.includes('walk');
-  useEffect(() => {
-    if (mode === 'study' && walkOffered && isVerified) return;
-    setWalkState(null);
-    // The voice and the drill go with it. A narrator still talking over a
-    // recall prompt, or a drill asking about a plate that is now covered, is
-    // the same bug as a walk stepping a painting nobody can see.
-    setNarrating(false);
-    setDotsDrill(false);
-  }, [isVerified, mode, setDotsDrill, walkOffered]);
-
-  // A new plate starts from rest: no walk mid-sentence, no stale cheat sheet,
-  // no parked reveal waiting to scroll a pane to another room's line.
-  useEffect(() => {
-    setWalkState(null);
-    setHelpOpen(false);
-    setNarrating(false);
-    setDotsDrill(false);
-    pendingLineRef.current = null;
-  }, [sceneKey, setDotsDrill]);
-
-  const walk = useMemo<MemoryRoomStudyWalk | null>(
-    () => (walkIndex === null ? null : { index: walkIndex, length: walkFacts.length }),
-    [walkFacts.length, walkIndex],
-  );
-
-  // The key handler stays bound once per activation; the walk callbacks
-  // change identity with the index, so they ride a ref like the rest.
-  const walkApi = useRef({ startWalk, stepWalk, stopWalk });
-  walkApi.current = { startWalk, stepWalk, stopWalk };
-
-  useEffect(() => {
-    if (!dotsDrill) return;
-    // `visibleHotspots` answers 'ghost' for ANY active focus in study mode,
-    // even with clues off — so a cue left pinned from before the drill paints
-    // the very dot being asked for.
-    clearFocus();
-  }, [clearFocus, dotsDrill]);
-
-  // The spoken line IDENTIFIES its step, not just its value: the narrator
-  // keys each utterance on the string, so two consecutive steps that happened
-  // to carry the same words would read as one and the walk would stall.
-  // Slot + value is what the strip chips already say, and is unique per step.
-  const walkFact = walkIndex === null ? undefined : walkFacts[walkIndex];
-  const walkLine = walkFact ? `${humanizeSlot(walkFact.slot)}: ${walkFact.value}` : undefined;
-  const stepForward = useCallback(() => walkApi.current.stepWalk(1), []);
-  const { speaking: narrationSpeaking } = useNarratedWalk({
-    enabled: narrating,
-    line: walkLine,
-    advance: stepForward,
-    walking: walkIndex !== null,
-  });
-
-  // Study keys. One letter each, no modifier, and never while typing: the
-  // page is a reading surface and these are its page-turns.
-  //
-  // Registered once per host activation, in the CAPTURE phase, reading the
-  // latest state through a ref: the workspace binds plain `f` / `c` too and
-  // yields to `defaultPrevented`, which only works if this runs first — and a
-  // listener re-bound on every hover is churn with no purpose.
-  const latest = useRef({
-    activeFocus,
-    pinnedFocus,
-    annotations,
-    codeOpen,
-    immersive,
-    markersVisible,
-    mode,
-    hasDots,
-    isVerified,
-    controls,
-    hotspots: scene.hotspots,
+  const {
+    walk,
     walkIndex,
     walkDone,
-    walkLength: walkFacts.length,
-    narrating,
-    dotsDrill,
+    walkLength,
+    walkApi,
+    startWalk,
+    stopWalk,
+    stepWalk,
+    narrationSpeaking,
+  } = useStudyWalk({
     scene,
-  });
-  latest.current = {
-    activeFocus,
-    pinnedFocus,
-    annotations,
-    codeOpen,
-    immersive,
-    markersVisible,
     mode,
-    hasDots,
-    isVerified,
-    controls,
-    hotspots: scene.hotspots,
-    walkIndex,
-    walkDone,
-    walkLength: walkFacts.length,
-    narrating,
+    setMode,
     dotsDrill,
-    scene,
-  };
+    setDotsDrill,
+    isVerified,
+    walkOffered: controls.includes('walk'),
+    codeOpen,
+    pinnedFocus,
+    pinFocus,
+    clearFocus,
+    cueLines,
+    revealLine,
+    narrating,
+    setNarrating,
+    clearPendingLine,
+  });
 
-  useEffect(() => {
-    if (!active) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.altKey || event.ctrlKey || event.metaKey) return;
-      // Auto-repeat rapid-toggles a mode; only the walk's page-turns repeat.
-      if (event.repeat && event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
-      if (isEditableTarget(event.target) || event.isComposing) return;
-      // Another dialog above this surface owns the keyboard — judged from the
-      // DOM, not from focus, because focus rests on <body> after a click on
-      // the painting and would otherwise let keys reach two surfaces at once.
-      const foreignModal = [...document.querySelectorAll('[aria-modal="true"]')].some(
-        (modal) =>
-          !modal.matches('[data-memory-room-study]') &&
-          !modal.querySelector('[data-memory-room-study]') &&
-          !modal.closest('[data-memory-room-study]'),
-      );
-      if (foreignModal) return;
-      // A sheet inside this surface (Similar) is not foreign, but it still
-      // owns the keyboard while it holds focus — `r` must not cover the plate
-      // under a picker the learner is still using.
-      const focusedModal =
-        document.activeElement instanceof Element
-          ? document.activeElement.closest<HTMLElement>('[aria-modal="true"]')
-          : null;
-      if (
-        focusedModal &&
-        !focusedModal.matches('[data-memory-room-study]') &&
-        !focusedModal.querySelector('[data-memory-room-study]')
-      ) {
-        return;
-      }
-      const now = latest.current;
-      const offers = (control: MemoryRoomStudyControl) => now.controls.includes(control);
-      // '?' is the one shifted key: the cheat sheet must open on the key
-      // printed on it. Everything else stays unshifted.
-      if (event.key === '?') {
-        event.preventDefault();
-        setHelpOpen((open) => !open);
-        return;
-      }
-      if (event.shiftKey) return;
-      // CapsLock produces 'A' with no shiftKey; the letters fold, the named
-      // keys (Escape, arrows) pass through untouched.
-      const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
-      switch (key) {
-        case 'a':
-          // Mirrors the button: no dots, nothing to toggle — and no silent
-          // write to a preference the next room would then honour.
-          if (!now.hasDots || !offers('annotations')) return;
-          // The drill's whole question is where the dots go. Toggling them
-          // back on mid-round would answer it.
-          if (now.dotsDrill) return;
-          event.preventDefault();
-          setAnnotations(!now.annotations);
-          return;
-        case 'r':
-          // The full plate has no rail — recall there would cover the plate
-          // with prompts nowhere on screen. The immersive toolbar omits the
-          // button; the key mirrors it.
-          if (now.immersive) return;
-          if (!now.isVerified || !offers('recall')) return;
-          event.preventDefault();
-          setMode(now.mode === 'recall' ? 'study' : 'recall');
-          return;
-        case 'f':
-          if (!now.immersive && !offers('immersive')) return;
-          event.preventDefault();
-          toggleImmersive(!now.immersive);
-          return;
-        case 'c':
-          if (!now.immersive && !offers('code')) return;
-          event.preventDefault();
-          if (onFocusSolution) {
-            focusSolution();
-            setCodeOpen(true);
-          } else {
-            setCodeOpen(!now.codeOpen);
-          }
-          return;
-        case 'w':
-          // Starting needs study mode and an authored room; stopping is
-          // always allowed.
-          //
-          // The drill owns the plate while it runs: a walk pins each step's
-          // dot, which IS the answer it is asking for, and it claims the
-          // arrows the crosshair needs. Entering the drill stops a walk
-          // (`case 'd'`); this is the other half of that exclusion.
-          if (now.walkIndex === null && now.dotsDrill) return;
-          if (
-            now.walkIndex === null &&
-            (now.mode !== 'study' || !now.isVerified || !offers('walk'))
-          )
-            return;
-          event.preventDefault();
-          if (now.walkIndex === null) walkApi.current.startWalk();
-          else walkApi.current.stopWalk();
-          return;
-        case 'n':
-          // Nothing to read outside study mode, on an unverified plate, or
-          // where the host does not offer the walk this rides on.
-          if (now.mode !== 'study' || !now.isVerified || !offers('narrate')) return;
-          // Narration rides the walk, so it inherits the walk's exclusion.
-          if (!now.narrating && now.dotsDrill) return;
-          event.preventDefault();
-          setNarrating(!now.narrating);
-          // Turning the voice on with nothing to read is a dead key: start
-          // the walk it narrates, including after the done beat. Turning it
-          // off leaves the walk alone.
-          if (!now.narrating && now.walkIndex === null) {
-            walkApi.current.startWalk();
-          }
-          return;
-        case 'd':
-          // The drill covers the plate; leaving it needs no preconditions.
-          // Starting needs a plate whose dots were actually MEASURED — the
-          // same test the drill itself applies, so the key cannot blank a
-          // plate and then show nothing.
-          if (
-            !now.dotsDrill &&
-            (now.mode !== 'study' ||
-              !now.isVerified ||
-              !offers('dots-drill') ||
-              !memoryRoomDotsDrillReady(now.scene))
-          )
-            return;
-          event.preventDefault();
-          // A running walk pins each step's dot and claims the arrows in
-          // capture phase — both of which would hand the drill its answers.
-          if (!now.dotsDrill && now.walkIndex !== null) walkApi.current.stopWalk();
-          setDotsDrill(!now.dotsDrill);
-          return;
-        case 'ArrowLeft':
-        case 'ArrowRight': {
-          // A scroller owns the arrows only while it holds focus itself. A
-          // control inside one — the dialog rail's Walk button — does not
-          // scroll it sideways, and yielding there let the dialog's own
-          // pager turn → into "next problem" mid-walk.
-          const inComposite =
-            event.target instanceof Element &&
-            (Boolean(
-              event.target.closest(
-                '[role="tablist"], [role="slider"], [role="radiogroup"], [role="listbox"], [role="menu"], [role="spinbutton"]',
-              ),
-            ) ||
-              event.target.matches('[data-mroom-scroller]'));
-          // The drill's crosshair rides the arrows. Focus can leave its field
-          // (a click on the prompt text), and the house pager must not then
-          // walk away and discard the round. Default only: the field's own
-          // handler still has to see the key to nudge.
-          if (now.dotsDrill) {
-            if (!inComposite) event.preventDefault();
-            return;
-          }
-          // Only while walking — otherwise the arrows keep walking the house
-          // (the page's own listener, which yields to defaultPrevented).
-          // The done beat is still the walk: Escape already consumes it, and
-          // arrows must too or the next → pages to another door. Composite
-          // widgets keep their own arrows in both cases.
-          if (now.walkIndex === null) {
-            if (now.walkDone && !inComposite) {
-              event.preventDefault();
-              event.stopPropagation();
-            }
-            return;
-          }
-          if (inComposite) return;
-          event.preventDefault();
-          event.stopPropagation();
-          // A held key may ride the whole sentence, but never OFF it: past
-          // the end the walk closes and the still-repeating key would fall
-          // through to the house pager, relocating the learner doors away.
-          // Finishing takes one deliberate press.
-          if (event.repeat && key === 'ArrowRight' && now.walkIndex === now.walkLength - 1) return;
-          walkApi.current.stepWalk(key === 'ArrowRight' ? 1 : -1);
-          return;
-        }
-        case 'Escape':
-          if (now.immersive) return;
-          if (now.dotsDrill) {
-            // One keystroke, one layer — the drill is the topmost thing the
-            // learner is standing in.
-            event.preventDefault();
-            event.stopPropagation();
-            setDotsDrill(false);
-            return;
-          }
-          if (now.walkIndex !== null || now.walkDone) {
-            // Consumed here so the host dialog's trap sees the NEXT Escape:
-            // one keystroke, one layer. A done beat dismisses the same way.
-            event.preventDefault();
-            event.stopPropagation();
-            walkApi.current.stopWalk();
-            return;
-          }
-          if (now.pinnedFocus) {
-            event.preventDefault();
-            event.stopPropagation();
-            clearFocus();
-            return;
-          }
-          // A hover-preview is transient — clear it, but let the Escape
-          // travel on: a keyboard user closing the dialog never chose the
-          // preview under their pointer and must not pay a keystroke for it.
-          if (now.activeFocus) clearFocus();
-          return;
-        default: {
-          // 1–9 pin the dot with that number — the read order on the plate.
-          // On a clean plate (annotations off) the pin still lands: the scene
-          // draws that one dot as a ghost, the way pointing at a clue does.
-          const canPin =
-            now.markersVisible || (now.hasDots && now.mode === 'study' && !now.dotsDrill);
-          if (!/^[1-9]$/.test(key) || !canPin) return;
-          const hotspot = now.hotspots[Number(key) - 1];
-          if (!hotspot) return;
-          event.preventDefault();
-          // Pinning an arbitrary dot steps outside the guided sequence —
-          // leaving the walk's index frozen would desync the strip's
-          // position indicator from whatever this just pinned.
-          if (now.walkIndex !== null) walkApi.current.stopWalk();
-          pinFocus({
-            hotspotId: hotspot.id,
-            ...(hotspot.characterId ? { characterId: hotspot.characterId } : {}),
-            ...(hotspot.factId ? { factId: hotspot.factId } : {}),
-          });
-          return;
-        }
-      }
-    };
-    document.addEventListener('keydown', onKey, true);
-    return () => document.removeEventListener('keydown', onKey, true);
-  }, [
+  useMemoryRoomStudyKeys({
     active,
+    snapshot: {
+      activeFocus,
+      pinnedFocus,
+      annotations,
+      codeOpen,
+      immersive,
+      markersVisible,
+      mode,
+      hasDots,
+      isVerified,
+      controls,
+      hotspots: scene.hotspots,
+      walkIndex,
+      walkDone,
+      walkLength,
+      narrating,
+      dotsDrill,
+      scene,
+    },
+    walkApi,
     clearFocus,
     focusSolution,
-    onFocusSolution,
+    hasFocusSolution: Boolean(onFocusSolution),
     pinFocus,
     setAnnotations,
+    setCodeOpen,
     setDotsDrill,
+    setHelpOpen,
     setMode,
+    setNarrating,
     toggleImmersive,
-  ]);
+  });
 
   // A dot under the pointer can unmount without a pointerleave — the dialog
   // closing, the full plate opening — and would stay lit.
@@ -839,14 +336,11 @@ function StudyContext({
   useEffect(() => {
     if (active) return;
     setImmersive(false);
-    setWalkState(null);
+    stopWalk();
     setHelpOpen(false);
     setNarrating(false);
     setDotsDrill(false);
-    // The URL quiz goes with the room (`memroom` clears `quiz`); an inactive
-    // host must not touch a quiz another host is showing.
-    setLanguageQuizPrompted(false);
-  }, [active, setDotsDrill]);
+  }, [active, setDotsDrill, stopWalk]);
 
   const value = useMemo<MemoryRoomStudyContextValue>(
     () => ({
@@ -989,7 +483,7 @@ export function MemoryRoomStudyProvider({
   withSolution = 'eager',
   pageHref = null,
   active = true,
-  controls = DEFAULT_CONTROLS,
+  controls = DEFAULT_STUDY_CONTROLS,
   autoOpenLanguageQuiz = false,
   defaultCodeOpen = false,
   onFocusSolution = null,
@@ -1040,17 +534,11 @@ export function MemoryRoomStudyProvider({
   children: ReactNode;
 }>) {
   const [rememberedAnnotations, setRememberedAnnotations] = useAnnotationsPref();
-  const [sessionAnnotations, setSessionAnnotations] = useState(false);
-  const annotations = annotationsOnOpen === 'hidden' ? sessionAnnotations : rememberedAnnotations;
-  const setHiddenFirstAnnotations = useCallback(
-    (on: boolean) => {
-      setSessionAnnotations(on);
-      setRememberedAnnotations(on);
-    },
-    [setRememberedAnnotations],
+  const { annotations, setAnnotations } = useHiddenFirstAnnotations(
+    annotationsOnOpen,
+    rememberedAnnotations,
+    setRememberedAnnotations,
   );
-  const setAnnotations =
-    annotationsOnOpen === 'hidden' ? setHiddenFirstAnnotations : setRememberedAnnotations;
   // Narration off takes `n` and its help row with it, not just the button.
   const narrationEnabled = useNarrationEnabled();
   const offered = useMemo(

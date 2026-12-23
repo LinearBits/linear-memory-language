@@ -1,16 +1,14 @@
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
-import { LayoutGrid, List } from 'lucide-react';
+import { useMemo, useState, type ReactNode } from 'react';
+import { useQuery } from '@tanstack/react-query';
+import { useAppRuntime } from '@/lib/runtime/RuntimeContext';
+import { LayoutGridIcon, ListIcon } from 'lucide-react';
 import { cn, focusRing } from '@linearbits/sdk/ui';
 import { canonicalItemId } from '@/lib/content/itemAliases';
 import { memoryRoomPlateSrcAttrs, memoryRoomPlateThumb } from '@/lib/memory/memoryRoomPlate';
 import { countLabel } from '@/lib/utils/plural';
 import { ViewToggle } from '@memory/chrome/controls';
 import { SearchField } from '@memory/chrome/feedback';
-import {
-  loadRoomCatalog,
-  searchable,
-  type GalleryRoom,
-} from '@memory/chrome/roomCatalog';
+import { loadRoomCatalog, searchable, type GalleryRoom } from '@memory/chrome/roomCatalog';
 import { usePref } from '@memory/chrome/usePref';
 
 export interface FoyerWingEntry {
@@ -42,8 +40,8 @@ const STATE_LABEL: Readonly<Record<NonNullable<FoyerCatalogDoor['state']>, strin
 };
 
 const VIEW_OPTIONS = [
-  { value: 'grid' as const, label: 'Cards view', icon: LayoutGrid },
-  { value: 'list' as const, label: 'Compact list', icon: List },
+  { value: 'grid' as const, label: 'Cards view', icon: LayoutGridIcon },
+  { value: 'list' as const, label: 'Compact list', icon: ListIcon },
 ];
 
 export interface FoyerSplitCatalogProps {
@@ -72,30 +70,30 @@ export function FoyerSplitCatalog({
   onOpenPalette,
   queueContent,
 }: FoyerSplitCatalogProps) {
+  const runtime = useAppRuntime();
   const [selectedWing, setSelectedWing] = useState<string>('all');
   const [query, setQuery] = useState('');
   const [view, setView] = usePref<'grid' | 'list'>('mroom.foyer.view', 'grid');
-  const [catalogMap, setCatalogMap] = useState<ReadonlyMap<string, GalleryRoom>>(new Map());
 
-  useEffect(() => {
-    let active = true;
-    loadRoomCatalog()
-      .then((rooms) => {
-        if (!active) return;
-        const map = new Map<string, GalleryRoom>();
-        for (const room of rooms) {
-          map.set(room.id, room);
-          map.set(canonicalItemId(room.id), room);
-        }
-        setCatalogMap(map);
-      })
-      .catch(() => {
-        // Static room catalog is optional (offline unit tests or restricted previews).
-      });
-    return () => {
-      active = false;
-    };
-  }, []);
+  const catalogQuery = useQuery(
+    {
+      queryKey: ['memory-language', 'room-catalog'],
+      // Static room catalog is optional (offline unit tests or restricted previews).
+      queryFn: ({ signal }) => loadRoomCatalog(signal),
+      staleTime: Infinity,
+      retry: false,
+    },
+    runtime.queryClient,
+  );
+
+  const catalogMap = useMemo<ReadonlyMap<string, GalleryRoom>>(() => {
+    const map = new Map<string, GalleryRoom>();
+    for (const room of catalogQuery.data ?? []) {
+      map.set(room.id, room);
+      map.set(canonicalItemId(room.id), room);
+    }
+    return map;
+  }, [catalogQuery.data]);
 
   const doorSearchIndex = useMemo(() => {
     const index = new Map<
@@ -140,7 +138,7 @@ export function FoyerSplitCatalog({
       ? 'All wings & scenes'
       : selectedWing === 'due'
         ? 'Due for recall'
-        : wings.find((wing) => wing.courseId === selectedWing)?.courseTitle ?? 'Selected wing';
+        : (wings.find((wing) => wing.courseId === selectedWing)?.courseTitle ?? 'Selected wing');
 
   return (
     <div className="mroom-foyer__split" data-testid="foyer-split-catalog">
@@ -150,6 +148,7 @@ export function FoyerSplitCatalog({
           <ul className="mroom-foyer__filter-list">
             <li>
               <button
+                tabIndex={0}
                 type="button"
                 aria-pressed={selectedWing === 'all'}
                 onClick={() => setSelectedWing('all')}
@@ -161,6 +160,7 @@ export function FoyerSplitCatalog({
             {dueCount > 0 ? (
               <li>
                 <button
+                  tabIndex={0}
                   type="button"
                   aria-pressed={selectedWing === 'due'}
                   onClick={() => setSelectedWing('due')}
@@ -173,6 +173,7 @@ export function FoyerSplitCatalog({
             {wings.map((wing) => (
               <li key={wing.courseId}>
                 <button
+                  tabIndex={0}
                   type="button"
                   aria-pressed={selectedWing === wing.courseId}
                   onClick={() => setSelectedWing(wing.courseId)}
@@ -206,6 +207,7 @@ export function FoyerSplitCatalog({
               placeholder="Search title, topic, pattern…"
             />
             <button
+              tabIndex={0}
               type="button"
               className="mroom-foyer__btn"
               aria-label="Search the house"
@@ -227,6 +229,7 @@ export function FoyerSplitCatalog({
             <p>No rooms match this filter.</p>
             {query || selectedWing !== 'all' ? (
               <button
+                tabIndex={0}
                 type="button"
                 className="mroom-foyer__btn"
                 onClick={() => {
@@ -246,6 +249,7 @@ export function FoyerSplitCatalog({
                 return (
                   <li key={door.itemId}>
                     <button
+                      tabIndex={0}
                       type="button"
                       className={cn(focusRing, 'mroom-foyer__list-row')}
                       onClick={() => onOpenDoor(door.itemId)}
@@ -259,10 +263,7 @@ export function FoyerSplitCatalog({
                         <span className="mroom-foyer__list-badge">{catalog.complexity}</span>
                       ) : null}
                       {door.state ? (
-                        <span
-                          className="mroom-foyer__list-state"
-                          data-state={door.state}
-                        >
+                        <span className="mroom-foyer__list-state" data-state={door.state}>
                           {STATE_LABEL[door.state]}
                         </span>
                       ) : null}
@@ -277,13 +278,13 @@ export function FoyerSplitCatalog({
             {filtered.map((door) => {
               const catalog = doorSearchIndex.get(door)?.catalog;
               const image = door.plate
-                ? memoryRoomPlateThumb(door.plate) ?? door.plate
+                ? (memoryRoomPlateThumb(door.plate) ?? door.plate)
                 : door.previewImageUrl;
-              const cue =
-                door.previewCue ?? catalog?.scene ?? formatSettingLabel(catalog?.setting);
+              const cue = door.previewCue ?? catalog?.scene ?? formatSettingLabel(catalog?.setting);
               return (
                 <li key={door.itemId}>
                   <button
+                    tabIndex={0}
                     type="button"
                     className={cn(focusRing, 'mroom-foyer__room-card')}
                     onClick={() => onOpenDoor(door.itemId)}
@@ -295,16 +296,15 @@ export function FoyerSplitCatalog({
                           alt=""
                           loading="lazy"
                           decoding="async"
-                          {...(door.plate ? memoryRoomPlateSrcAttrs(door.plate, '320px') ?? {} : {})}
+                          {...(door.plate
+                            ? (memoryRoomPlateSrcAttrs(door.plate, '320px') ?? {})
+                            : {})}
                         />
                       ) : (
                         <span className="mroom-foyer__room-card-placeholder" aria-hidden="true" />
                       )}
                       {door.state ? (
-                        <span
-                          className="mroom-foyer__room-card-state"
-                          data-state={door.state}
-                        >
+                        <span className="mroom-foyer__room-card-state" data-state={door.state}>
                           {STATE_LABEL[door.state]}
                         </span>
                       ) : null}

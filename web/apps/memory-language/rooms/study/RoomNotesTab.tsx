@@ -1,14 +1,14 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
-import { Quote } from 'lucide-react';
+import { QuoteIcon } from 'lucide-react';
 import { useMemoryRoomStudy } from './MemoryRoomStudyContext';
 import {
   MAX_ROOM_NOTE,
+  type RoomNoteWriteResult,
   setRoomNote,
   useRoomNote,
-  type RoomNoteWriteResult,
-} from '@/surfaces/learning/learn/memory-room/study/roomNotes';
-import { useStudySavedToAccount } from '@/surfaces/learning/learn/memory-room/study/studySync';
-import { usePersonalizationAccess } from '@/hooks/usePersonalizationAccess';
+  useStudySavedToAccount,
+} from '@/shell/memoryLanguageStudySeam';
+import { usePersonalizationAccess } from '@/shell/memoryLanguageHostSeam';
 import { SaveToAccountHint } from '@/shell/SaveToAccountHint';
 import { isImeComposing } from '@/lib/utils/keyboard';
 
@@ -128,7 +128,7 @@ function RoomNotesPanel({ itemId, authored }: Readonly<{ itemId: string; authore
       {authored ? (
         <p className="mroom-notes__authored">
           <small>
-            <Quote aria-hidden="true" /> Room sentence
+            <QuoteIcon aria-hidden="true" /> Room sentence
           </small>
           <span>{authored}</span>
         </p>
@@ -178,6 +178,7 @@ function RoomNotesPanel({ itemId, authored }: Readonly<{ itemId: string; authore
           {result === 'saved' && savedToAccount ? 'Saved' : result ? RESULT_COPY[result] : ''}
         </span>
         <button
+          tabIndex={!draft && !stored ? -1 : 0}
           type="button"
           onClick={onClear}
           disabled={!draft && !stored}

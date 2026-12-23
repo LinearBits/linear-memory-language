@@ -1,5 +1,11 @@
 import { useEffect, useState } from 'react';
-import { ChevronLeft, ChevronRight, ImageOff, MapPin, ScanLine } from 'lucide-react';
+import {
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  ImageOffIcon,
+  MapPinIcon,
+  ScanLineIcon,
+} from 'lucide-react';
 import {
   MemoryRoomPhotoStage,
   MemoryRoomPlateFooter,
@@ -7,8 +13,8 @@ import {
   memoryRoomPlateSrcAttrs,
 } from '../rooms/house';
 import { memoryRoomChoiceLabel, memoryRoomSolutionLabel } from '../rooms/memoryRoomSolutionLabels';
-import { PhotoSceneOverlay } from '@/components/shared/PhotoSceneOverlay';
-import { TWO_POINTER_MEMORY_BY_ID } from '@/content/twoPointerMemoryFamily';
+import { PhotoSceneOverlay } from '@/shell/memoryLanguageUiSeam';
+import { TWO_POINTER_MEMORY_BY_ID } from '@/shell/memoryLanguageContentSeam';
 import { TwoPointerRoomStructureReference } from '../rooms/TwoPointerRoomStructureReference';
 import type { MemoryRoomView } from './useMemoryRoomView';
 
@@ -71,7 +77,7 @@ export function RoomStage({
           />
         ) : (
           <p className="mroom-stage__fallback" role="img" aria-label={mediaLabel}>
-            <ImageOff aria-hidden="true" />
+            <ImageOffIcon aria-hidden="true" />
             <strong>{room ? room.name : 'No painting yet'}</strong>
             <span>
               {room
@@ -95,20 +101,22 @@ export function RoomStage({
         {rooms.length > 1 && onStepRoom ? (
           <>
             <button
+              tabIndex={0}
               type="button"
               className="mroom-stage__nav mroom-stage__nav--prev"
               aria-label={`Previous painting of ${door.title}`}
               onClick={() => onStepRoom(-1)}
             >
-              <ChevronLeft aria-hidden="true" />
+              <ChevronLeftIcon aria-hidden="true" />
             </button>
             <button
+              tabIndex={0}
               type="button"
               className="mroom-stage__nav mroom-stage__nav--next"
               aria-label={`Next painting of ${door.title}`}
               onClick={() => onStepRoom(1)}
             >
-              <ChevronRight aria-hidden="true" />
+              <ChevronRightIcon aria-hidden="true" />
             </button>
             <span className="mroom-stage__count" aria-hidden="true">
               {roomIndex + 1} / {rooms.length}
@@ -140,6 +148,7 @@ export function RoomStage({
           rather than in a tooltip.
         */}
         <button
+          tabIndex={0}
           type="button"
           className="mroom-stage__alignment"
           data-alignment={alignment.key}
@@ -148,7 +157,11 @@ export function RoomStage({
           aria-expanded={detailOpen}
           onClick={() => setDetailOpen((open) => !open)}
         >
-          {alignment.derived ? <ScanLine aria-hidden="true" /> : <MapPin aria-hidden="true" />}
+          {alignment.derived ? (
+            <ScanLineIcon aria-hidden="true" />
+          ) : (
+            <MapPinIcon aria-hidden="true" />
+          )}
           {alignment.label}
         </button>
         {room && rooms.length > 1 && onStepRoom && roomIndex >= 0 && !compact ? (

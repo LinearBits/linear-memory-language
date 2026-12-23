@@ -102,10 +102,10 @@ function SceneProbe() {
   const { dotsDrill, setDotsDrill } = useMemoryRoomStudyActivity();
   return (
     <p data-testid="probe" data-focus={activeFocus?.factId ?? 'none'}>
-      <button type="button" onClick={() => setMode('recall')}>
+      <button tabIndex={0} type="button" onClick={() => setMode('recall')}>
         Recall
       </button>
-      <button type="button" onClick={() => setDotsDrill(!dotsDrill)}>
+      <button tabIndex={0} type="button" onClick={() => setDotsDrill(!dotsDrill)}>
         Drill
       </button>
     </p>

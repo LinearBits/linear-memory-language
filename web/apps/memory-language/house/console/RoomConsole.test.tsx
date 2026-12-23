@@ -50,11 +50,14 @@ vi.mock('@/surfaces/learning/learn/orbit/OrbitReactionBar', () => ({
 }));
 
 vi.mock('../MemoryRoomProblemLaunches', () => ({
-  MemoryRoomProblemLaunches: () => <button type="button" aria-label="Show animation" />,
+  MemoryRoomProblemLaunches: () => (
+    <button tabIndex={0} type="button" aria-label="Show animation" />
+  ),
 }));
 
 import { setLiveCatalog } from '@/content/catalogStore';
 import { staticCatalog } from '@/content/staticCatalog';
+import type { AppRuntime } from '@/lib/runtime/appRuntimeTypes';
 import { MemoryRoomHost } from '../../rooms/house';
 import {
   MemoryRoomStudySlotsContext,
@@ -81,6 +84,8 @@ import {
 import { HoloDecode } from './HoloDecode';
 import { LetterKeysToggle } from './LetterKeysToggle';
 import { RoomConsole } from './RoomConsole';
+import { createTestRuntime } from '@/lib/runtime/createAppRuntime';
+import { RuntimeProvider } from '@/lib/runtime/RuntimeContext';
 import { writeLetterKeysPref } from './useConsoleKeys';
 
 function doorAt(itemId: string, title: string, ordinal: number): MemoryRoomDoor {
@@ -258,42 +263,50 @@ function Harness({
   const focusCodeFace = useCallback(() => setFace('code'), [setFace]);
   const clearFocusItem = useCallback(() => setFocusSimilarItem(null), []);
 
+  const [runtime] = useState(() => {
+    const rt = createTestRuntime();
+    setLiveCatalog(staticCatalog, 'static', rt);
+    return rt;
+  });
+
   return (
-    <RoomConsoleContext.Provider value={value}>
-      <MemoryRoomStudySlotsContext.Provider value={slots}>
-        <MemoryRoomHost
-          subject={{ itemId: door.itemId, title: door.title, turn: 'The sum meets in the middle.' }}
-          rooms={[ROOM]}
-          room={ROOM}
-          roomIndex={0}
-          scene={scene}
-          controls={PAGE_STUDY_CONTROLS}
-          defaultCodeOpen
-          onFocusSolution={focusCodeFace}
-          leadingTabs={NO_LEADING_TABS}
-          omitTabIds={DOSSIER_OMIT_TAB_IDS}
-        >
-          <section className="mroom-page__study" aria-labelledby="mroom-stage-heading">
-            <h2 className="sr-only" id="mroom-stage-heading">
-              This room
-            </h2>
-            <RoomConsole
-              door={door}
-              walk={WALK}
-              turn="The sum meets in the middle."
-              onGo={onGo}
-              onOpenSweep={onOpenSweep}
-              blitzDisabled={false}
-              onOpenHousePanel={onOpenHousePanel}
-              revealTick={revealTick}
-              focusSimilarItem={focusSimilarItem}
-              onFocusedSimilarItem={clearFocusItem}
-            />
-          </section>
-          {children}
-        </MemoryRoomHost>
-      </MemoryRoomStudySlotsContext.Provider>
-    </RoomConsoleContext.Provider>
+    <RuntimeProvider runtime={runtime}>
+      <RoomConsoleContext.Provider value={value}>
+        <MemoryRoomStudySlotsContext.Provider value={slots}>
+          <MemoryRoomHost
+            subject={{ itemId: door.itemId, title: door.title, turn: 'The sum meets in the middle.' }}
+            rooms={[ROOM]}
+            room={ROOM}
+            roomIndex={0}
+            scene={scene}
+            controls={PAGE_STUDY_CONTROLS}
+            defaultCodeOpen
+            onFocusSolution={focusCodeFace}
+            leadingTabs={NO_LEADING_TABS}
+            omitTabIds={DOSSIER_OMIT_TAB_IDS}
+          >
+            <section className="mroom-page__study" aria-labelledby="mroom-stage-heading">
+              <h2 className="sr-only" id="mroom-stage-heading">
+                This room
+              </h2>
+              <RoomConsole
+                door={door}
+                walk={WALK}
+                turn="The sum meets in the middle."
+                onGo={onGo}
+                onOpenSweep={onOpenSweep}
+                blitzDisabled={false}
+                onOpenHousePanel={onOpenHousePanel}
+                revealTick={revealTick}
+                focusSimilarItem={focusSimilarItem}
+                onFocusedSimilarItem={clearFocusItem}
+              />
+            </section>
+            {children}
+          </MemoryRoomHost>
+        </MemoryRoomStudySlotsContext.Provider>
+      </RoomConsoleContext.Provider>
+    </RuntimeProvider>
   );
 }
 
@@ -313,11 +326,13 @@ const firstRecallQuestion = () =>
     '#mroom-console-panel-dossier .mroom-rail__questions button:not(:disabled)',
   );
 
+let runtime: AppRuntime;
 beforeEach(() => {
+  runtime = createTestRuntime();
   similar.list = [{ itemId: KIN.itemId, relation: 'pattern', relationLabel: 'Same pattern' }];
-  setLiveCatalog(staticCatalog, 'static');
+  setLiveCatalog(staticCatalog, 'static', runtime);
   vi.stubGlobal('IntersectionObserver', undefined);
-  writeLetterKeysPref(true);
+  writeLetterKeysPref(createTestRuntime(), true);
   onGo.mockClear();
   onOpenSweep.mockClear();
   onOpenHousePanel.mockClear();

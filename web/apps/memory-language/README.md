@@ -6,15 +6,15 @@ If you want the public site at [city.linearbits.com](https://city.linearbits.com
 
 ## Where each folder appears
 
-| Folder | What it holds | In Learn |
-| --- | --- | --- |
-| `reader/` | The grammar reference, chapter pages and picture quizzes | `/learn/memory` and `/learn/memory/grammar/<chapter>` |
-| `rooms/` | One memory room: the dialog, `decoder/` for the picture and its labeled parts, and `study/` for code, recall and notes | Opened from a problem or from the house |
-| `house/` | The Memory House: the foyer, walks between rooms, side-by-side comparison and timed drills | `/learn/memory/rooms` |
-| `similar/` | The dialog that compares a problem with related ones | Opened from a problem |
-| `city/` | Big O City: the 3D stage, the room library and the grammar pages | `/learn/memory/worlds` |
-| `palaces/` | Memory Palaces: a 2D game with three worlds. Progress is stored under the `lb.erp.palaces.` prefix | `/learn/memory/worlds` |
-| `chrome/` | The page frame, sections, error boundaries and hooks the other folders share | — |
+| Folder     | What it holds                                                                                                          | In Learn                                              |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| `reader/`  | The grammar reference, chapter pages and picture quizzes                                                               | `/learn/memory` and `/learn/memory/grammar/<chapter>` |
+| `rooms/`   | One memory room: the dialog, `decoder/` for the picture and its labeled parts, and `study/` for code, recall and notes | Opened from a problem or from the house               |
+| `house/`   | The Memory House: the foyer, walks between rooms, side-by-side comparison and timed drills                             | `/learn/memory/rooms`                                 |
+| `similar/` | The dialog that compares a problem with related ones                                                                   | Opened from a problem                                 |
+| `city/`    | Big O City: the 3D stage, the room library and the grammar pages                                                       | `/learn/memory/worlds`                                |
+| `palaces/` | Memory Palaces: a 2D game with three worlds. Progress is stored under the `lb.erp.palaces.` prefix                     | `/learn/memory/worlds`                                |
+| `chrome/`  | The page frame, sections, error boundaries and hooks the other folders share                                           | —                                                     |
 
 Two neighbors complete the suite. `web/memoryPlatform/` holds a review screen for the admin console. `web/modules/learning/` holds the three module manifests, all behind the `memory_language` feature flag.
 

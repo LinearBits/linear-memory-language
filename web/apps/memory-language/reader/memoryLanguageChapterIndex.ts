@@ -151,16 +151,14 @@ const CHAPTERS = [
   },
 ] as const;
 
-let nextQuestion = 0;
-export const MEMORY_LANGUAGE_CHAPTER_INDEX: readonly MemoryLanguageChapterSummary[] = CHAPTERS.map(
-  ({ questionCount, ...chapter }) => {
-    const questionIds = MEMORY_LANGUAGE_QUIZ_QUESTION_IDS.slice(
-      nextQuestion,
-      nextQuestion + questionCount,
-    );
-    nextQuestion += questionCount;
-    return { ...chapter, questionIds };
-  },
-);
+export const MEMORY_LANGUAGE_CHAPTER_INDEX: readonly MemoryLanguageChapterSummary[] =
+  CHAPTERS.reduce<{ offset: number; chapters: MemoryLanguageChapterSummary[] }>(
+    ({ offset, chapters }, { questionCount, ...chapter }) => {
+      const questionIds = MEMORY_LANGUAGE_QUIZ_QUESTION_IDS.slice(offset, offset + questionCount);
+      chapters.push({ ...chapter, questionIds });
+      return { offset: offset + questionCount, chapters };
+    },
+    { offset: 0, chapters: [] },
+  ).chapters;
 
 export const MEMORY_LANGUAGE_QUESTION_COUNT = MEMORY_LANGUAGE_QUIZ_QUESTION_IDS.length;

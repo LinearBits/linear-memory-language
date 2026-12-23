@@ -97,10 +97,10 @@ function Controls() {
   const { setDotsDrill } = useMemoryRoomStudyActivity();
   return (
     <div>
-      <button type="button" onClick={() => setMode('recall')}>
+      <button tabIndex={0} type="button" onClick={() => setMode('recall')}>
         Recall
       </button>
-      <button type="button" onClick={() => setDotsDrill(true)}>
+      <button tabIndex={0} type="button" onClick={() => setDotsDrill(true)}>
         Drill
       </button>
     </div>

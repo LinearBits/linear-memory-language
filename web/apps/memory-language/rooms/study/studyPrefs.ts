@@ -8,38 +8,64 @@
  */
 import { useCallback, useSyncExternalStore } from 'react';
 import { normalizeProgrammingLanguage, type ProgrammingLanguage } from '@/lib/programmingLanguage';
-import { readStorageText, removeStorageValue, writeStorageText } from '@/store/persistence/storage';
-import { usePersonalizationAccess } from '@/hooks/usePersonalizationAccess';
+import { createRuntimeToken, type AppRuntime } from '@/lib/runtime/appRuntimeTypes';
+import { useAppRuntime } from '@/lib/runtime/RuntimeContext';
+import {
+  readStorageText,
+  removeStorageValue,
+  usePersonalizationAccess,
+  writeStorageText,
+} from '@/shell/memoryLanguageHostSeam';
 
 export const MEMORY_ROOM_ANNOTATIONS_KEY = 'linear-pad:memory-room:annotations';
 export const MEMORY_ROOM_CODE_LANGUAGE_KEY = 'linear-pad:memory-room:code-language';
 
 type Listener = () => void;
-const listeners = new Set<Listener>();
-let temporaryAnnotations = true;
-let temporaryCodeLanguage: ProgrammingLanguage | null = null;
 
-function emit() {
-  for (const listener of listeners) listener();
+interface StudyPrefsStore {
+  readonly listeners: Set<Listener>;
+  temporaryAnnotations: boolean;
+  temporaryCodeLanguage: ProgrammingLanguage | null;
+  readonly emit: () => void;
+  readonly subscribe: (listener: Listener) => () => void;
 }
 
-function onStorageEvent(event: StorageEvent) {
-  if (
-    event.key === MEMORY_ROOM_ANNOTATIONS_KEY ||
-    event.key === MEMORY_ROOM_CODE_LANGUAGE_KEY ||
-    event.key === null
-  ) {
-    emit();
-  }
-}
+const STUDY_PREFS_TOKEN = createRuntimeToken<StudyPrefsStore>('memory-language/studyPrefs');
 
-function subscribe(listener: Listener) {
-  if (listeners.size === 0) window.addEventListener('storage', onStorageEvent);
-  listeners.add(listener);
-  return () => {
-    listeners.delete(listener);
-    if (listeners.size === 0) window.removeEventListener('storage', onStorageEvent);
-  };
+function studyPrefsStore(runtime: AppRuntime): StudyPrefsStore {
+  return runtime.get(STUDY_PREFS_TOKEN, (rt) => {
+    const onStorageEvent = (event: StorageEvent) => {
+      if (
+        event.key === MEMORY_ROOM_ANNOTATIONS_KEY ||
+        event.key === MEMORY_ROOM_CODE_LANGUAGE_KEY ||
+        event.key === null
+      ) {
+        store.emit();
+      }
+    };
+    const store: StudyPrefsStore = {
+      listeners: new Set<Listener>(),
+      temporaryAnnotations: true,
+      temporaryCodeLanguage: null,
+      emit() {
+        for (const listener of store.listeners) listener();
+      },
+      subscribe(listener: Listener) {
+        if (store.listeners.size === 0) window.addEventListener('storage', onStorageEvent);
+        store.listeners.add(listener);
+        return () => {
+          store.listeners.delete(listener);
+          if (store.listeners.size === 0) window.removeEventListener('storage', onStorageEvent);
+        };
+      },
+    };
+    rt.onAccountReset(() => {
+      store.temporaryAnnotations = true;
+      store.temporaryCodeLanguage = null;
+      store.emit();
+    });
+    return store;
+  });
 }
 
 // Through the storage layer, not bare `localStorage`: a blocked or full write
@@ -51,10 +77,10 @@ function read(key: string): string | null {
   return readStorageText(key);
 }
 
-function write(key: string, value: string | null) {
+function write(key: string, value: string | null, runtime?: AppRuntime) {
   if (value === null) removeStorageValue(key);
   else writeStorageText(key, value);
-  emit();
+  if (runtime) studyPrefsStore(runtime).emit();
 }
 
 export function readAnnotationsPref(): boolean {
@@ -62,63 +88,70 @@ export function readAnnotationsPref(): boolean {
   return read(MEMORY_ROOM_ANNOTATIONS_KEY) !== 'off';
 }
 
-export function writeAnnotationsPref(on: boolean): void {
-  write(MEMORY_ROOM_ANNOTATIONS_KEY, on ? null : 'off');
+export function writeAnnotationsPref(on: boolean, runtime?: AppRuntime): void {
+  write(MEMORY_ROOM_ANNOTATIONS_KEY, on ? null : 'off', runtime);
 }
 
 export function readCodeLanguagePref(): ProgrammingLanguage | null {
   return normalizeProgrammingLanguage(read(MEMORY_ROOM_CODE_LANGUAGE_KEY));
 }
 
-export function writeCodeLanguagePref(lang: string | null): void {
-  write(MEMORY_ROOM_CODE_LANGUAGE_KEY, normalizeProgrammingLanguage(lang));
+export function writeCodeLanguagePref(lang: string | null, runtime?: AppRuntime): void {
+  write(MEMORY_ROOM_CODE_LANGUAGE_KEY, normalizeProgrammingLanguage(lang), runtime);
 }
 
 export function useAnnotationsPref(): [boolean, (on: boolean) => void] {
+  const runtime = useAppRuntime();
+  const store = studyPrefsStore(runtime);
   const { canSave } = usePersonalizationAccess();
   const readValue = useCallback(
-    () => (canSave ? readAnnotationsPref() : temporaryAnnotations),
-    [canSave],
+    () => (canSave ? readAnnotationsPref() : store.temporaryAnnotations),
+    [canSave, store],
   );
-  const on = useSyncExternalStore(subscribe, readValue, () => true);
+  const on = useSyncExternalStore(store.subscribe, readValue, () => true);
   const set = useCallback(
     (next: boolean) => {
-      if (canSave) writeAnnotationsPref(next);
+      if (canSave) writeAnnotationsPref(next, runtime);
       else {
-        temporaryAnnotations = next;
-        emit();
+        store.temporaryAnnotations = next;
+        store.emit();
       }
     },
-    [canSave],
+    [canSave, runtime, store],
   );
   return [on, set];
 }
 
 export function useCodeLanguagePref(): [ProgrammingLanguage | null, (lang: string | null) => void] {
+  const runtime = useAppRuntime();
+  const store = studyPrefsStore(runtime);
   const { canSave } = usePersonalizationAccess();
   const readValue = useCallback(
-    () => (canSave ? readCodeLanguagePref() : temporaryCodeLanguage),
-    [canSave],
+    () => (canSave ? readCodeLanguagePref() : store.temporaryCodeLanguage),
+    [canSave, store],
   );
-  const lang = useSyncExternalStore(subscribe, readValue, () => null);
+  const lang = useSyncExternalStore(store.subscribe, readValue, () => null);
   const set = useCallback(
     (next: string | null) => {
-      if (canSave) writeCodeLanguagePref(next);
+      if (canSave) writeCodeLanguagePref(next, runtime);
       else {
-        temporaryCodeLanguage = normalizeProgrammingLanguage(next);
-        emit();
+        store.temporaryCodeLanguage = normalizeProgrammingLanguage(next);
+        store.emit();
       }
     },
-    [canSave],
+    [canSave, runtime, store],
   );
   return [lang, set];
 }
 
 /** Test hygiene: clear both choices. */
-export function resetMemoryRoomStudyPrefsForTests(): void {
+export function resetMemoryRoomStudyPrefsForTests(runtime?: AppRuntime): void {
   write(MEMORY_ROOM_ANNOTATIONS_KEY, null);
   write(MEMORY_ROOM_CODE_LANGUAGE_KEY, null);
-  temporaryAnnotations = true;
-  temporaryCodeLanguage = null;
-  emit();
+  if (runtime) {
+    const store = studyPrefsStore(runtime);
+    store.temporaryAnnotations = true;
+    store.temporaryCodeLanguage = null;
+    store.emit();
+  }
 }

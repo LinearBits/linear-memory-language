@@ -12,22 +12,15 @@ export {
   type MemoryRoomSceneMode,
 } from './MemoryRoomSceneProvider';
 export {
+  applyAuthoredHotspots,
+  AUTHORED_MEMORY_ROOM_ASSET_PATHS,
+  buildMemoryRoomSceneSpec,
+  MEMORY_ROOM_CHARACTER_IDS,
   MEMORY_ROOM_CHARACTERS,
   memoryRoomCharacter,
   memoryRoomCharacterId,
-  type MemoryRoomCharacterProfile,
-} from '@/surfaces/learning/learn/memory-room/decoder/characterRegistry';
-export { applyAuthoredHotspots } from '@/surfaces/learning/learn/memory-room/decoder/hotspotPlacement';
-export { memoryRoomPlateAlignment } from './plateClaim';
-export {
-  AUTHORED_MEMORY_ROOM_ASSET_PATHS,
-  buildMemoryRoomSceneSpec,
-  resolveMemoryRoomScene,
-  validateMemoryRoomSceneSpec,
-} from '@/surfaces/learning/learn/memory-room/decoder/roomDecodeRegistry';
-export {
-  MEMORY_ROOM_CHARACTER_IDS,
   type MemoryRoomCharacterId,
+  type MemoryRoomCharacterProfile,
   type MemoryRoomCharacterRole,
   type MemoryRoomGrammarSlot,
   type MemoryRoomHotspot,
@@ -37,4 +30,7 @@ export {
   type MemoryRoomSceneCharacter,
   type MemoryRoomSceneFact,
   type MemoryRoomSceneSpec,
-} from '@/surfaces/learning/learn/memory-room/decoder/types';
+  resolveMemoryRoomScene,
+  validateMemoryRoomSceneSpec,
+} from '@/shell/memoryLanguageRoomSeam';
+export { memoryRoomPlateAlignment } from './plateClaim';

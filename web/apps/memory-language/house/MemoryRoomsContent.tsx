@@ -4,7 +4,7 @@ import { MemoryRoomDoorGlyph, UnpaintedFrameGlyph } from '../rooms/MemoryRoomArt
 import { canonicalItemId } from '@/lib/content/itemAliases';
 import { useAppHeader } from '@/shell/AppHeaderContext';
 import { useDrillLog, useRecallLog } from '../rooms/house';
-import { usePersonalizationAccess } from '@/hooks/usePersonalizationAccess';
+import { usePersonalizationAccess } from '@/shell/memoryLanguageHostSeam';
 import { MemoryRoomsFoyer } from './foyer/MemoryRoomsFoyer';
 import { usePaletteActions, type JumpPaletteAction } from './hud/paletteActions';
 import { MemoryRoomsGuestPreview } from './MemoryRoomsGuestPreview';

@@ -2,7 +2,11 @@ import { useReaderWindow } from './useReaderWindow';
 import { ReaderWindowControls } from './ReaderWindowControls';
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { usePersonalizationAccess } from '@/hooks/usePersonalizationAccess';
+import {
+  markMemoryLanguageQuizMastered,
+  useMemoryLanguageQuizProgress,
+  usePersonalizationAccess,
+} from '@/shell/memoryLanguageHostSeam';
 import {
   EMPTY_QUIZ_ANSWER,
   MemoryLanguageQuizCard,
@@ -15,7 +19,6 @@ import {
   type MemoryLanguageQuizChapter,
   type MemoryLanguageQuizQuestion,
 } from './memoryLanguageQuizData';
-import * as quiz from '@/store/persistence/memoryLanguageQuizProgress';
 import './memoryLanguageQuiz.css';
 import './memoryLanguageQuizDialog.css';
 import { completionPercent } from '@/lib/utils/completionPercent';
@@ -26,7 +29,7 @@ import { completionPercent } from '@/lib/utils/completionPercent';
  *
  * The dialog is the one place the quiz is played; the Language Bible page,
  * the landing page and the memory rooms all open this same component, and the
- * passport they show is fed by the shared {@link quiz.useMemoryLanguageQuizProgress}
+ * passport they show is fed by the shared {@link useMemoryLanguageQuizProgress}
  * store, so a spread answered anywhere counts everywhere.
  *
  * Answering is free for everyone. Keeping mastery across sessions is Pro: for
@@ -116,7 +119,7 @@ function MemoryLanguageQuizSession({
   const panelId = useId();
   const panelRef = useRef<HTMLDivElement>(null);
   const focusAfterTurn = useRef(false);
-  const progress = quiz.useMemoryLanguageQuizProgress();
+  const progress = useMemoryLanguageQuizProgress();
   const canPersist = access.canMark && !access.pending && !access.accountBlocked;
   /** Mastered in this dialog but not saved: the learner has no Pro (yet). */
   const [sessionMastered, setSessionMastered] = useState<readonly string[]>([]);
@@ -241,7 +244,7 @@ function MemoryLanguageQuizSession({
       });
       if (!isCorrect || !firstTry) return;
       if (canPersist) {
-        quiz.markMemoryLanguageQuizMastered(question.id);
+        markMemoryLanguageQuizMastered(question.id);
         return;
       }
       setSessionMastered((current) =>
@@ -255,7 +258,7 @@ function MemoryLanguageQuizSession({
   // dialog, are saved as soon as the member can keep them.
   useEffect(() => {
     if (!canPersist || sessionMastered.length === 0) return;
-    for (const questionId of sessionMastered) quiz.markMemoryLanguageQuizMastered(questionId);
+    for (const questionId of sessionMastered) markMemoryLanguageQuizMastered(questionId);
     setSessionMastered([]);
   }, [canPersist, sessionMastered]);
   const showSaveProgress = !access.canMark && !access.planUnresolved && sessionMastered.length > 0;
@@ -350,6 +353,7 @@ function MemoryLanguageQuizSession({
           }}
         >
           <button
+            tabIndex={0}
             ref={dockOpenRef}
             type="button"
             className="mlqd-dock-open"
@@ -369,6 +373,7 @@ function MemoryLanguageQuizSession({
             <span style={{ width: `${completion}%` }} />
           </span>
           <button
+            tabIndex={0}
             type="button"
             className="mlqd-close"
             aria-label="Close the quiz"
@@ -435,6 +440,7 @@ function MemoryLanguageQuizSession({
               const active = spread?.chapter.id === chapter.id;
               return (
                 <button
+                  tabIndex={0}
                   key={chapter.id}
                   type="button"
                   className={`mlqd-chapter${done === chapter.questions.length ? ' is-mastered' : ''}`}
@@ -492,6 +498,7 @@ function MemoryLanguageQuizSession({
               <div className="mlqd-finale-actions">
                 {!allComplete ? (
                   <button
+                    tabIndex={0}
                     type="button"
                     className="mlbible-primary"
                     onClick={() => changeSpread(firstUnmasteredSpread(completeSet))}
@@ -500,11 +507,16 @@ function MemoryLanguageQuizSession({
                   </button>
                 ) : null}
                 {finale ? (
-                  <button type="button" className="mlbible-secondary" onClick={finale.onAction}>
+                  <button
+                    tabIndex={0}
+                    type="button"
+                    className="mlbible-secondary"
+                    onClick={finale.onAction}
+                  >
                     {finale.label}
                   </button>
                 ) : null}
-                <button type="button" className="mlbible-secondary" onClick={onClose}>
+                <button tabIndex={0} type="button" className="mlbible-secondary" onClick={onClose}>
                   Close
                 </button>
               </div>
@@ -513,12 +525,13 @@ function MemoryLanguageQuizSession({
 
           <footer className="mlqd-foot">
             {onHideToday ? (
-              <button type="button" className="mlqd-hide-today" onClick={onHideToday}>
+              <button tabIndex={0} type="button" className="mlqd-hide-today" onClick={onHideToday}>
                 Don't show the dialog today
               </button>
             ) : null}
             {showSaveProgress ? (
               <button
+                tabIndex={0}
                 type="button"
                 className="mlqd-hide-today mlqd-save-progress"
                 onClick={() => access.requireAccount()}
@@ -527,6 +540,7 @@ function MemoryLanguageQuizSession({
               </button>
             ) : null}
             <button
+              tabIndex={0}
               type="button"
               className="mlqd-page-button"
               disabled={index === 0}
@@ -548,6 +562,7 @@ function MemoryLanguageQuizSession({
               )}
             </div>
             <button
+              tabIndex={atFinale ? -1 : 0}
               type="button"
               className={`mlqd-page-button mlqd-page-next${spreadSolved ? ' is-ready' : ''}`}
               disabled={atFinale}

@@ -5,10 +5,7 @@ import {
   type HallwayDoorArt,
   type HallwayWingPortalArt,
 } from '../hallwayArt';
-import { createBoundedCanvasCache } from './canvasCache';
 import { fitLabel, polygon, rgba, roundRect, type HallwayRenderState } from './hallwayPrimitives';
-
-const staticHallwayCache = createBoundedCanvasCache(8);
 
 const drawThemeWallDetails = (context: CanvasRenderingContext2D, state: HallwayRenderState) => {
   const { architecture, trim } = state.hallwayArt.theme;
@@ -124,7 +121,7 @@ export const drawStaticHallway = (state: HallwayRenderState) => {
     state.hallwayArt.theme.architecture,
     state.hallwayArt.doors.map((door) => door.room.id).join(','),
   ].join(':');
-  const cached = staticHallwayCache.get(cacheKey);
+  const cached = state.staticCache?.get(cacheKey);
   if (cached) return cached;
   const canvas = document.createElement('canvas');
   canvas.width = HALLWAY_WIDTH;
@@ -210,7 +207,7 @@ export const drawStaticHallway = (state: HallwayRenderState) => {
   context.fillStyle = vignette;
   context.fillRect(0, 0, HALLWAY_WIDTH, HALLWAY_HEIGHT);
 
-  staticHallwayCache.set(cacheKey, canvas);
+  state.staticCache?.set(cacheKey, canvas);
   return canvas;
 };
 

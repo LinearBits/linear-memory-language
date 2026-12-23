@@ -1,5 +1,7 @@
-import { MEMORY_LANGUAGE_CIPHER_ART } from '@/content/_generated/memoryLanguageCipherArt';
-import { MEMORY_LANGUAGE_PUBLIC_INFERENCES } from '@/content/_generated/memoryLanguagePublicInferences2026_10_24';
+import {
+  MEMORY_LANGUAGE_CIPHER_ART,
+  MEMORY_LANGUAGE_PUBLIC_INFERENCES,
+} from '@/shell/memoryLanguageContentSeam';
 import { cipherArtKey } from './cipherArtKeys';
 import type {
   MemoryLanguageQuizChapter,

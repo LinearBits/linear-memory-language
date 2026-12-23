@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { BookOpenText } from 'lucide-react';
+import { BookOpenTextIcon } from 'lucide-react';
 import { Page } from '@memory/chrome/Page';
 import { usePref } from '@memory/chrome/usePref';
 import { useQueryParam } from '@memory/chrome/useQueryParam';
@@ -14,7 +14,7 @@ export default function GrammarPage() {
 
   return (
     <Page
-      icon={BookOpenText}
+      icon={BookOpenTextIcon}
       title="Memory Language grammar"
       description="The open standard every memory room follows."
       fill

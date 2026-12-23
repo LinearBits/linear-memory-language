@@ -1,4 +1,4 @@
-import { Waypoints } from 'lucide-react';
+import { WaypointsIcon } from 'lucide-react';
 import './memory-room-decoder.css';
 
 /** A room spec's `causal_inference` block, as the decoder types carry it. */
@@ -83,7 +83,7 @@ export function MemoryRoomCausalChain({
   return (
     <section className="memory-room-causal-chain" aria-labelledby={headingId}>
       <p className="memory-room-causal-chain__heading" id={headingId}>
-        <Waypoints aria-hidden="true" /> Why the room works
+        <WaypointsIcon aria-hidden="true" /> Why the room works
       </p>
       <ol className="memory-room-causal-chain__links">
         {LINKS.map(([field, label]) => (

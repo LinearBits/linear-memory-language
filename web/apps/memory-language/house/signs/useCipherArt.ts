@@ -1,5 +1,10 @@
-import { useEffect, useState } from 'react';
-import { cipherArtSnapshot, loadCipherArt, type CipherArtManifest } from '@/content/cipherArt';
+import { useQuery } from '@tanstack/react-query';
+import { useAppRuntime } from '@/lib/runtime/RuntimeContext';
+import {
+  type CipherArtManifest,
+  cipherArtSnapshot,
+  loadCipherArt,
+} from '@/shell/memoryLanguageContentSeam';
 
 /**
  * The cipher-art manifest, or null until its chunk lands.
@@ -9,21 +14,16 @@ import { cipherArtSnapshot, loadCipherArt, type CipherArtManifest } from '@/cont
  * waits for the import. A failed load leaves the glyph fallbacks up.
  */
 export function useCipherArt(): CipherArtManifest | null {
-  const [manifest, setManifest] = useState(cipherArtSnapshot);
-
-  useEffect(() => {
-    if (manifest) return;
-    let live = true;
-    loadCipherArt().then(
-      (loaded) => {
-        if (live) setManifest(loaded);
-      },
-      () => {},
-    );
-    return () => {
-      live = false;
-    };
-  }, [manifest]);
-
-  return manifest;
+  const runtime = useAppRuntime();
+  const query = useQuery(
+    {
+      queryKey: ['memory-language', 'cipher-art'],
+      queryFn: () => loadCipherArt(),
+      initialData: () => cipherArtSnapshot() ?? undefined,
+      staleTime: Infinity,
+      retry: false,
+    },
+    runtime.queryClient,
+  );
+  return query.data ?? null;
 }

@@ -1,11 +1,11 @@
-import { Check, Pin, RotateCcw } from 'lucide-react';
+import { CheckIcon, PinIcon, RotateCcwIcon } from 'lucide-react';
 import type { ProblemMemoryRoom } from '@/lib/memory/problemMemoryRoom';
 import {
   chooseMemoryRoom,
   resetMemoryRoomChoice,
   useMemoryRoomChoice,
-} from '@/store/persistence/memoryRoomChoices';
-import { usePersonalizationAccess } from '@/hooks/usePersonalizationAccess';
+  usePersonalizationAccess,
+} from '@/shell/memoryLanguageHostSeam';
 import { PRO_LOCK_SR_SUFFIX, ProLockGlyph } from '@linearbits/design/components/ProLockBadge';
 import { MemoryRoomPlatformDefaultControl } from './MemoryRoomPlatformDefaultControl';
 
@@ -41,6 +41,7 @@ export function MemoryRoomPick({
     return (
       <div className="mroom-plate__pick">
         <button
+          tabIndex={0}
           type="button"
           className="mroom-plate__pick-action"
           aria-label={`Set ${room.name} as my memory room for ${title}${locked ? PRO_LOCK_SR_SUFFIX : ''}`}
@@ -49,7 +50,7 @@ export function MemoryRoomPick({
           }}
         >
           <ProLockGlyph locked={locked}>
-            <Pin aria-hidden="true" />
+            <PinIcon aria-hidden="true" />
           </ProLockGlyph>
           {!locked
             ? 'Set as my room'
@@ -65,18 +66,19 @@ export function MemoryRoomPick({
   return (
     <div className="mroom-plate__pick">
       <span className="mroom-plate__pick-badge" data-pick={picked ? 'mine' : 'default'}>
-        {picked ? <Check aria-hidden="true" /> : null}
+        {picked ? <CheckIcon aria-hidden="true" /> : null}
         {picked ? 'Your room' : 'Site default'}
       </span>
       {picked ? (
         <button
+          tabIndex={0}
           type="button"
           className="mroom-plate__pick-action"
           aria-label={`Use the site default memory room for ${title}`}
           title="Use the site default"
           onClick={() => resetMemoryRoomChoice(itemId)}
         >
-          <RotateCcw aria-hidden="true" />
+          <RotateCcwIcon aria-hidden="true" />
           <span className="mroom-plate__pick-reset">Use site default</span>
         </button>
       ) : null}

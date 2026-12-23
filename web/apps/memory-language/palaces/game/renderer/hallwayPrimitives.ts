@@ -1,6 +1,7 @@
 import type { PalaceDefinition } from '../../palaces';
 import { HALLWAY_HEIGHT, HALLWAY_HORIZON, type HallwayArtDirection } from '../hallwayArt';
 import type { Point } from '../roomEngine';
+import type { BoundedCanvasCache } from './canvasCache';
 import { polygon, rgba, roundRect, type CharacterRenderState } from './canvasPrimitives';
 
 export { polygon, rgba, roundRect };
@@ -12,6 +13,7 @@ export type HallwayRenderState = CharacterRenderState & {
   nearestTargetId: string | null;
   guidedRoomIndex: number | null;
   routeDestination: Point | null;
+  staticCache?: BoundedCanvasCache;
 };
 
 export const clamp = (value: number, minimum: number, maximum: number) =>

@@ -1,15 +1,12 @@
 import { lazy, Suspense, useEffect } from 'react';
-import { useSeoRoute } from '@/hooks/useSeoRoute';
+import { useSeoRoute } from '@/shell/memoryLanguageHostSeam';
 import { breadcrumbNode, learningResourceNode, webPageNode } from '@/lib/seo';
 import { useAppHeader } from '@/shell/AppHeaderContext';
-import {
-  PROBLEM_SCENES,
-  usePremiumFeature,
-} from '@/surfaces/learning/learn/premium/premiumFeatures';
+import { PROBLEM_SCENES, usePremiumFeature } from '@/shell/memoryLanguageAccessSeam';
 import { useBackendStatus } from '@/lib/network/useBackendStatus';
 import { ensureMemoryRoomMirrorsLoaded } from '@/shell/config/loadMemoryRoomOverrides';
 import { useAuthOptional } from '@/platform/session/authContext';
-import { ensureThemeShellCssLoaded } from '@/styles/ensureThemeCss';
+import { ensureThemeShellCssLoaded } from '@/shell/memoryLanguageUiSeam';
 import './memory-rooms-page.css';
 
 // `theme.css` carries two things this page needs and main.tsx does not ship:

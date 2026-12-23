@@ -1,5 +1,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { BookOpenText, ExternalLink, FileText, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
+import { useQuery } from '@tanstack/react-query';
+import { useAppRuntime } from '@/lib/runtime/RuntimeContext';
+import {
+  BookOpenTextIcon,
+  ExternalLinkIcon,
+  FileTextIcon,
+  PanelLeftCloseIcon,
+  PanelLeftOpenIcon,
+} from 'lucide-react';
 import { Btn, chromeText, cn, focusRing, Skeleton, SkeletonText } from '@linearbits/sdk/ui';
 import { LoadFailed } from '@memory/chrome/feedback';
 import { Stack } from '@memory/chrome/layout';
@@ -12,11 +20,6 @@ import { outlineEntries } from '../lib/outline';
 import { GrammarContents } from './GrammarContents';
 import { MarkdownDocument, scrollToHeading } from './MarkdownDocument';
 import { OutLink } from './parts';
-
-type Load =
-  | { readonly status: 'loading' }
-  | { readonly status: 'error' }
-  | { readonly status: 'ready'; readonly blocks: readonly Block[] };
 
 const headerLinkClass = cn(
   chromeText.xs,
@@ -47,8 +50,7 @@ export function GrammarDocumentView({
   onSubsectionsChange,
   showToolbar = true,
 }: GrammarDocumentViewProps) {
-  const [load, setLoad] = useState<Load>({ status: 'loading' });
-  const [attempt, setAttempt] = useState(0);
+  const runtime = useAppRuntime();
   const [filter, setFilter] = useState('');
   const focusFilterOnMount = useRef(false);
   const scrolledTo = useRef<string | null>(null);
@@ -60,6 +62,31 @@ export function GrammarDocumentView({
     }
   }, []);
 
+  const grammarQuery = useQuery(
+    {
+      queryKey: ['memory-language', 'grammar-doc', GRAMMAR_URL],
+      queryFn: async ({ signal }) => {
+        try {
+          const response = await fetchStatic(GRAMMAR_URL, signal);
+          return parseMarkdown(await response.text());
+        } catch (error: unknown) {
+          if (!signal.aborted) {
+            console.error('[big-o-city] grammar unavailable', error);
+          }
+          throw error;
+        }
+      },
+      staleTime: Infinity,
+      retry: false,
+    },
+    runtime.queryClient,
+  );
+  const load = grammarQuery.isError
+    ? ({ status: 'error' } as const)
+    : grammarQuery.data
+      ? ({ status: 'ready', blocks: grammarQuery.data } as const)
+      : ({ status: 'loading' } as const);
+
   useKeys(
     {
       '/': () => {
@@ -69,21 +96,6 @@ export function GrammarDocumentView({
     },
     !contentsOpen && load.status === 'ready',
   );
-
-  useEffect(() => {
-    const controller = new AbortController();
-    fetchStatic(GRAMMAR_URL, controller.signal)
-      .then((response) => response.text())
-      .then(
-        (text) => setLoad({ status: 'ready', blocks: parseMarkdown(text) }),
-        (error: unknown) => {
-          if (controller.signal.aborted) return;
-          console.error('[big-o-city] grammar unavailable', error);
-          setLoad({ status: 'error' });
-        },
-      );
-    return () => controller.abort();
-  }, [attempt]);
 
   const headings = useMemo(
     () => (load.status === 'ready' ? load.blocks.filter(isHeading) : []),
@@ -111,7 +123,7 @@ export function GrammarDocumentView({
       {showToolbar ? (
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border-default bg-surface-75 px-3 py-1.5">
           <div className="flex items-center gap-2 text-xs text-foreground-light">
-            <BookOpenText aria-hidden="true" className="size-3.5 text-[var(--eh-ink)]" />
+            <BookOpenTextIcon aria-hidden="true" className="size-3.5 text-[var(--eh-ink)]" />
             <span>The open standard every memory room follows.</span>
           </div>
           <div className="flex items-center gap-1.5">
@@ -119,9 +131,9 @@ export function GrammarDocumentView({
               <Btn
                 icon={
                   contentsOpen ? (
-                    <PanelLeftClose aria-hidden="true" className="rtl:-scale-x-100" />
+                    <PanelLeftCloseIcon aria-hidden="true" className="rtl:-scale-x-100" />
                   ) : (
-                    <PanelLeftOpen aria-hidden="true" className="rtl:-scale-x-100" />
+                    <PanelLeftOpenIcon aria-hidden="true" className="rtl:-scale-x-100" />
                   )
                 }
                 onClick={onToggleContents}
@@ -132,11 +144,11 @@ export function GrammarDocumentView({
               </Btn>
             )}
             <OutLink href={GRAMMAR_URL} className={headerLinkClass}>
-              <FileText aria-hidden="true" className="size-3.5" />
+              <FileTextIcon aria-hidden="true" className="size-3.5" />
               Markdown
             </OutLink>
             <OutLink href={SOURCE_URL} className={headerLinkClass}>
-              <ExternalLink aria-hidden="true" className="size-3.5" />
+              <ExternalLinkIcon aria-hidden="true" className="size-3.5" />
               Source and licenses
             </OutLink>
           </div>
@@ -164,10 +176,7 @@ export function GrammarDocumentView({
           <LoadFailed
             title="The grammar could not be loaded"
             error="Check your connection and try again."
-            onRetry={() => {
-              setLoad({ status: 'loading' });
-              setAttempt((n) => n + 1);
-            }}
+            onRetry={() => void grammarQuery.refetch()}
             className="w-full max-w-lg"
           />
         </div>

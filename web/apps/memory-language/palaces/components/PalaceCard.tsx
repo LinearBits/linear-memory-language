@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRightIcon } from 'lucide-react';
 import { cn, focusRing } from '@linearbits/sdk/ui';
 import { countOf, formatCount } from '@memory/chrome/format';
 import { paletteStyle } from '../library';
@@ -55,7 +55,7 @@ export function PalaceCard({
         data-print="hide"
       >
         {started ? 'Continue walking' : 'Walk this palace'}
-        <ArrowRight aria-hidden="true" className="size-4 rtl:-scale-x-100" />
+        <ArrowRightIcon aria-hidden="true" className="size-4 rtl:-scale-x-100" />
       </Link>
     </article>
   );

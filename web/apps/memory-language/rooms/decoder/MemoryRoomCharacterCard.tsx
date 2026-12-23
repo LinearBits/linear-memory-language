@@ -1,8 +1,7 @@
-import { memoryRoomCharacter } from '@/surfaces/learning/learn/memory-room/decoder/characterRegistry';
+import { memoryRoomCharacter, type MemoryRoomSceneCharacter } from '@/shell/memoryLanguageRoomSeam';
 import { useMemoryRoomFocusTarget } from './MemoryRoomFocusTargets';
 import { useMemoryRoomScene } from './MemoryRoomSceneProvider';
 import { focusFor, focusMatches, relatedHotspot } from '../study/studyFocus';
-import type { MemoryRoomSceneCharacter } from '@/surfaces/learning/learn/memory-room/decoder/types';
 
 export type MemoryRoomCharacterCardClasses = Readonly<{
   root: string;
@@ -49,6 +48,7 @@ export function MemoryRoomCharacterCard({
 
   return (
     <button
+      tabIndex={0}
       type="button"
       className={classes.root}
       id={targetId}

@@ -8,7 +8,14 @@ import {
   type FocusEvent,
   type ReactNode,
 } from 'react';
-import { Code2, Layers, Layers3, NotebookText, Sparkles, type LucideIcon } from 'lucide-react';
+import {
+  Code2Icon,
+  LayersIcon,
+  Layers3Icon,
+  NotebookTextIcon,
+  SparklesIcon,
+  type LucideIcon,
+} from 'lucide-react';
 import type { MemoryRoomsHashTarget } from '@/lib/navigation/memoryRoomsRoute';
 import { rovingKeyDown } from '@/lib/utils/rovingFocus';
 import {
@@ -17,11 +24,13 @@ import {
   MemoryRoomStudyPlate,
   MemoryRoomStudyRail,
 } from '../../rooms/houseConsole';
-import { OrbitButton } from '@/surfaces/learning/learn/orbit/OrbitButton';
-import { OrbitReactionBar } from '@/surfaces/learning/learn/orbit/OrbitReactionBar';
+import {
+  MemoryRoomOperatorInfo,
+  OrbitButton,
+  OrbitReactionBar,
+} from '@/shell/memoryLanguageStudySeam';
 import { useMemoryRoomStudy } from '../../rooms/study';
-import { MemoryRoomOperatorInfo } from '@/surfaces/learning/learn/operator/MemoryRoomOperatorInfo';
-import { TOUR_ANCHORS, tourAnchor } from '@/surfaces/learning/learn/tour';
+import { TOUR_ANCHORS, tourAnchor } from '@/shell/memoryLanguageAccessSeam';
 import { MemoryRoomsCaption } from '../MemoryRoomsCaption';
 import type { HouseDrawerPanel } from '../MemoryRoomsHouseDrawer';
 import { LensBar } from '../signs/LensBar';
@@ -33,7 +42,7 @@ import { SimilarFace } from '../similar/SimilarFace';
 import { CodeFace } from '../transmission/CodeFace';
 import { DecodeBeam } from '../transmission/DecodeBeam';
 import type { EntitledMemoryRoomWalk } from '../useEntitledMemoryRoomWalk';
-import type { MemoryRoomDoor } from '@/surfaces/learning/learn/memory-rooms/useMemoryRoomWalk';
+import type { MemoryRoomDoor } from '@/shell/memoryLanguageRoomSeam';
 import {
   CONSOLE_FACES,
   consolePanelId,
@@ -62,11 +71,11 @@ const ProblemScratchButton = lazy(() =>
 );
 
 const FACE_ICON: Readonly<Record<ConsoleFace, LucideIcon>> = {
-  code: Code2,
-  depth: Layers3,
-  spatial: Sparkles,
-  similar: Layers,
-  dossier: NotebookText,
+  code: Code2Icon,
+  depth: Layers3Icon,
+  spatial: SparklesIcon,
+  similar: LayersIcon,
+  dossier: NotebookTextIcon,
 };
 
 /** An attribute-selector value, quoted: item ids are slugs, but a quote must not end it. */

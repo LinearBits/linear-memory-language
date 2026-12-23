@@ -1,8 +1,6 @@
 import { useMemo } from 'react';
-import { useLiveCatalog } from '@/content/catalogStore';
-import type { Difficulty } from '@/content/types';
-import { ProblemAnimationOpenButton } from '@/surfaces/learning/panels/problem/ProblemAnimationOpenButton';
-import { ProblemDojoLaunchers } from '@/surfaces/learning/learn/problems/ProblemRecallDojo';
+import { type Difficulty, useLiveCatalog } from '@/shell/memoryLanguageContentSeam';
+import { ProblemAnimationOpenButton, ProblemDojoLaunchers } from '@/shell/memoryLanguageStudySeam';
 
 const DIFFICULTIES = ['Easy', 'Medium', 'Hard'] as const satisfies readonly Difficulty[];
 

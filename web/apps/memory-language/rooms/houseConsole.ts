@@ -19,10 +19,7 @@ export {
   relatedHotspot,
   humanizeSlot,
 } from './study/studyFocus';
-export {
-  cueCodeBlock,
-  type CueLineMatch,
-} from '@/surfaces/learning/learn/memory-room/study/inferredCode';
+export { cueCodeBlock, type CueLineMatch } from '@/shell/memoryLanguageStudySeam';
 export { memoryRoomPlateClaim } from './decoder/plateClaim';
 export {
   MemoryRoomStudySlotsContext,
@@ -30,7 +27,7 @@ export {
   type MemoryRoomHelpExtraRow,
 } from './study/MemoryRoomStudySlots';
 export type {
-  MemoryRoomSceneSpec,
-  MemoryRoomSceneFact,
   MemoryRoomGrammarSlot,
-} from '@/surfaces/learning/learn/memory-room/decoder/types';
+  MemoryRoomSceneFact,
+  MemoryRoomSceneSpec,
+} from '@/shell/memoryLanguageRoomSeam';

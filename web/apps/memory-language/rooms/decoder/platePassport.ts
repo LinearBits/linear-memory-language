@@ -3,11 +3,11 @@
  * "About this painting" both print. One source, so the two panels cannot drift
  * into two accounts of the same plate.
  */
-import { memoryRoomCharacter } from '@/surfaces/learning/learn/memory-room/decoder/characterRegistry';
-import type {
-  MemoryRoomGrammarSlot,
-  MemoryRoomSceneSpec,
-} from '@/surfaces/learning/learn/memory-room/decoder/types';
+import {
+  memoryRoomCharacter,
+  type MemoryRoomGrammarSlot,
+  type MemoryRoomSceneSpec,
+} from '@/shell/memoryLanguageRoomSeam';
 
 type PlatePassportRow = readonly [label: string, value: string];
 

@@ -1,12 +1,20 @@
 /** @vitest-environment happy-dom */
+import type { ReactNode } from 'react';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { createTestRuntime } from '@/lib/runtime/createAppRuntime';
+import { RuntimeProvider } from '@/lib/runtime/RuntimeContext';
 import { STORAGE_KEYS } from '@/store/storageKeys';
 import type { ConsoleFace } from './consoleContext';
 import { LetterKeysToggle } from './LetterKeysToggle';
 import { useConsoleKeys, writeLetterKeysPref } from './useConsoleKeys';
 
 type SetFace = (face: ConsoleFace, options?: Readonly<{ reveal?: boolean }>) => void;
+
+let runtime = createTestRuntime();
+function renderWithRuntime(ui: ReactNode) {
+  return render(<RuntimeProvider runtime={runtime}>{ui}</RuntimeProvider>);
+}
 
 function Keys({ setFace }: Readonly<{ setFace: SetFace }>) {
   useConsoleKeys(setFace);
@@ -17,11 +25,13 @@ const press = (key: string, init: KeyboardEventInit = {}, target: Element = docu
   fireEvent.keyDown(target, { key, bubbles: true, cancelable: true, ...init });
 
 beforeEach(() => {
-  writeLetterKeysPref(true);
+  runtime = createTestRuntime();
+  writeLetterKeysPref(runtime, true);
 });
 
 afterEach(() => {
   cleanup();
+  runtime.dispose();
   vi.restoreAllMocks();
   localStorage.clear();
   document.querySelectorAll('[aria-modal]').forEach((node) => node.remove());
@@ -30,7 +40,7 @@ afterEach(() => {
 describe('useConsoleKeys', () => {
   it('turns L to Spatial and S to Similar, revealing the panel', () => {
     const setFace = vi.fn<SetFace>();
-    render(<Keys setFace={setFace} />);
+    renderWithRuntime(<Keys setFace={setFace} />);
     press('l');
     press('S');
     expect(setFace.mock.calls).toEqual([
@@ -41,7 +51,7 @@ describe('useConsoleKeys', () => {
 
   it('stays out of typing, chords, auto-repeat and handled keys', () => {
     const setFace = vi.fn<SetFace>();
-    render(<Keys setFace={setFace} />);
+    renderWithRuntime(<Keys setFace={setFace} />);
     press('l', {}, screen.getByRole('textbox', { name: 'Notes' }));
     press('l', { metaKey: true });
     press('s', { ctrlKey: true });
@@ -57,7 +67,7 @@ describe('useConsoleKeys', () => {
 
   it('yields to any modal over the page', () => {
     const setFace = vi.fn<SetFace>();
-    render(<Keys setFace={setFace} />);
+    renderWithRuntime(<Keys setFace={setFace} />);
     const modal = document.createElement('div');
     modal.setAttribute('aria-modal', 'true');
     document.body.append(modal);
@@ -70,8 +80,8 @@ describe('useConsoleKeys', () => {
 
   it('does nothing once the letter keys are switched off', () => {
     const setFace = vi.fn<SetFace>();
-    render(<Keys setFace={setFace} />);
-    writeLetterKeysPref(false);
+    renderWithRuntime(<Keys setFace={setFace} />);
+    writeLetterKeysPref(runtime, false);
     expect(localStorage.getItem(STORAGE_KEYS.MEMORY_ROOMS_LETTER_KEYS)).toBe('off');
     press('l');
     press('s');
@@ -82,9 +92,17 @@ describe('useConsoleKeys', () => {
     const add = vi.spyOn(document, 'addEventListener');
     const first = vi.fn<SetFace>();
     const latest = vi.fn<SetFace>();
-    const { rerender } = render(<Keys setFace={first} />);
-    rerender(<Keys setFace={vi.fn<SetFace>()} />);
-    rerender(<Keys setFace={latest} />);
+    const { rerender } = renderWithRuntime(<Keys setFace={first} />);
+    rerender(
+      <RuntimeProvider runtime={runtime}>
+        <Keys setFace={vi.fn<SetFace>()} />
+      </RuntimeProvider>,
+    );
+    rerender(
+      <RuntimeProvider runtime={runtime}>
+        <Keys setFace={latest} />
+      </RuntimeProvider>,
+    );
     expect(add.mock.calls.filter(([type]) => type === 'keydown')).toHaveLength(1);
     press('l');
     expect(first).not.toHaveBeenCalled();
@@ -95,7 +113,7 @@ describe('useConsoleKeys', () => {
 describe('LetterKeysToggle', () => {
   it('switches the page letters off and on from the cheat sheet', () => {
     const setFace = vi.fn<SetFace>();
-    render(
+    renderWithRuntime(
       <>
         <Keys setFace={setFace} />
         <LetterKeysToggle />
@@ -122,7 +140,7 @@ describe('LetterKeysToggle', () => {
     vi.spyOn(window.localStorage, 'setItem').mockImplementationOnce(() => {
       throw new DOMException('Browser storage is full', 'QuotaExceededError');
     });
-    render(
+    renderWithRuntime(
       <>
         <Keys setFace={setFace} />
         <LetterKeysToggle />

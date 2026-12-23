@@ -1,30 +1,21 @@
-import "./problem-memory-room.css";
+import './problem-memory-room.css';
 
-import {
-  useCallback,
-  useEffect,
-  useId,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
-import { ExternalLink } from "lucide-react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
+import { ExternalLinkIcon } from 'lucide-react';
 import { memoryHubPath } from '@/lib/navigation/memoryHubRoute';
 import { memoryRoomsHashBody } from '@/lib/navigation/memoryRoomsRoute';
 import {
-  MemoryRoomDialogShell,
-  type MemoryRoomDialogContext,
-} from "@/surfaces/learning/learn/memory-room/MemoryRoomDialogShell";
-import { MemoryRoomPager } from "./MemoryRoomPager";
-import { memoryRoomSolutionLabel } from "./memoryRoomSolutionLabels";
-import { useMemoryRoomSceneSpec } from "./useMemoryRoomSceneSpec";
-import { WOODEN_ROD_ROOM_ID, WOODEN_ROD_TURN } from "./localWoodenRodRoom";
-import { withSceneBookMemoryRoom } from "@/surfaces/learning/learn/memory-room/localSceneBookMemoryRooms";
-import {
   depthSceneOf,
+  type MemoryRoomDialogContext,
+  MemoryRoomDialogShell,
   withDepthScene,
-} from "@/surfaces/learning/learn/memory-room/depthRoomScene";
-import { useMemoryRoomScene } from "./decoder";
+  withSceneBookMemoryRoom,
+} from '@/shell/memoryLanguageRoomSeam';
+import { MemoryRoomPager } from './MemoryRoomPager';
+import { memoryRoomSolutionLabel } from './memoryRoomSolutionLabels';
+import { useMemoryRoomSceneSpec } from './useMemoryRoomSceneSpec';
+import { WOODEN_ROD_ROOM_ID, WOODEN_ROD_TURN } from './localWoodenRodRoom';
+import { useMemoryRoomScene } from './decoder';
 import {
   MemoryRoomPlateAsides,
   MemoryRoomStudyCode,
@@ -35,27 +26,27 @@ import {
   useMemoryRoomStudy,
   type MemoryRoomStudyControl,
   type MemoryRoomStudySubject,
-} from "./study";
-import type { MemoryRoomPayload } from "@/lib/memory/roomSpec";
-import type { ProblemMemoryRoom } from "@/lib/memory/problemMemoryRoom";
-import { MemoryRoomDepth } from "./study/MemoryRoomDepth";
-import { isEditableTarget } from "@/lib/utils/keyboard";
+} from './study';
+import type { MemoryRoomPayload } from '@/lib/memory/roomSpec';
+import type { ProblemMemoryRoom } from '@/lib/memory/problemMemoryRoom';
+import { MemoryRoomDepth } from './study/MemoryRoomDepth';
+import { isEditableTarget } from '@/lib/utils/keyboard';
 import {
   DepthLadderGlyph,
   MemoryRoomDoorGlyph,
   PaintingsGlyph,
   StudyToolsGlyph,
   TurnQuoteGlyph,
-} from "./MemoryRoomArt";
+} from './MemoryRoomArt';
 
 function roomTitle(room: ProblemMemoryRoom): string {
   return room.variant ? `${room.name} (${room.variant})` : room.name;
 }
 
 function roomKindLabel(room: ProblemMemoryRoom): string {
-  if (room.kind === "problem") return "Problem room";
-  if (room.kind === "structure") return "Structure room";
-  return "Technique room";
+  if (room.kind === 'problem') return 'Problem room';
+  if (room.kind === 'structure') return 'Structure room';
+  return 'Technique room';
 }
 
 /**
@@ -88,20 +79,20 @@ function roomKindLabel(room: ProblemMemoryRoom): string {
  * Spatial is here so it can be opened on demand — opening the room shows
  * the painting, and the City Decoder stays closed until Spatial is chosen. */
 const COMPACT_CONTROLS: readonly MemoryRoomStudyControl[] = [
-  "annotations",
-  "walk",
-  "code",
-  "language",
-  "immersive",
-  "page",
+  'annotations',
+  'walk',
+  'code',
+  'language',
+  'immersive',
+  'page',
 ];
 const EXPANDED_CONTROLS: readonly MemoryRoomStudyControl[] = [
-  "annotations",
-  "walk",
-  "recall",
-  "language",
-  "immersive",
-  "page",
+  'annotations',
+  'walk',
+  'recall',
+  'language',
+  'immersive',
+  'page',
 ];
 export function ProblemMemoryRoomViewer({
   open,
@@ -188,12 +179,11 @@ function OpenViewer({
     ? WOODEN_ROD_TURN
     : depthPreview
       ? room.blurb
-      : (payload?.summary.turn ?? room.blurb ?? "");
+      : (payload?.summary.turn ?? room.blurb ?? '');
   const sceneDifficulty = difficulty ?? payload?.summary.rug.difficulty;
   const [expanded, setExpanded] = useState(false);
   const onPresentationChange = useCallback(
-    (context: MemoryRoomDialogContext) =>
-      setExpanded(context.showExpandedContent),
+    (context: MemoryRoomDialogContext) => setExpanded(context.showExpandedContent),
     [],
   );
   const sceneBase = useMemo(
@@ -223,15 +213,13 @@ function OpenViewer({
     payload: woodenRodPreview || depthPreview ? null : payload,
   });
   const scene = useMemo(() => {
-    if (room.id.startsWith("scene-book-memory-")) {
+    if (room.id.startsWith('scene-book-memory-')) {
       const authored = withSceneBookMemoryRoom(baseScene, itemId, room.id);
       return authored === baseScene && pluginId
         ? withSceneBookMemoryRoom(baseScene, pluginId, room.id)
         : authored;
     }
-    return depthScene
-      ? withDepthScene(baseScene, depthScene, room.name)
-      : baseScene;
+    return depthScene ? withDepthScene(baseScene, depthScene, room.name) : baseScene;
   }, [baseScene, depthScene, itemId, pluginId, room.id, room.name]);
 
   const subject = useMemo<MemoryRoomStudySubject>(
@@ -329,7 +317,7 @@ function DialogShell({
       // (Alt+→ is the browser's Forward), a composite widget's own arrows, and
       // a dialog stacked above the room must never repaint the plate.
       if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
-      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
       if (isEditableTarget(e.target) || e.isComposing) return;
       if (
         e.target instanceof Element &&
@@ -339,13 +327,11 @@ function DialogShell({
       ) {
         return;
       }
-      const foreignModal = [
-        ...document.querySelectorAll('[aria-modal="true"]'),
-      ].some(
+      const foreignModal = [...document.querySelectorAll('[aria-modal="true"]')].some(
         (modal) =>
-          !modal.matches("[data-memory-room-dialog-shell]") &&
-          !modal.querySelector("[data-memory-room-dialog-shell]") &&
-          !modal.closest("[data-memory-room-dialog-shell]"),
+          !modal.matches('[data-memory-room-dialog-shell]') &&
+          !modal.querySelector('[data-memory-room-dialog-shell]') &&
+          !modal.closest('[data-memory-room-dialog-shell]'),
       );
       if (foreignModal) return;
       // Wraps, like the arrows on the painting: the paintings are a ring,
@@ -353,10 +339,10 @@ function DialogShell({
       const total = roomCount ?? rooms?.length ?? 1;
       if (total < 2 || !onStepRoom) return;
       e.preventDefault();
-      onStepRoom(e.key === "ArrowLeft" ? -1 : 1);
+      onStepRoom(e.key === 'ArrowLeft' ? -1 : 1);
     };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
   }, [onStepRoom, roomCount, rooms]);
 
   return (
@@ -367,12 +353,12 @@ function DialogShell({
       beforeEscape={beforeEscape}
       nativeFullscreen={false}
       panelProps={{
-        "data-item-id": itemId,
-        "data-room-id": room.id,
-        "data-scene-id": room.sceneId,
-        "data-room-count": roomCount,
-        "data-has-video": room.videoUrl ? "true" : "false",
-        "data-memory-room-study": "",
+        'data-item-id': itemId,
+        'data-room-id': room.id,
+        'data-scene-id': room.sceneId,
+        'data-room-count': roomCount,
+        'data-has-video': room.videoUrl ? 'true' : 'false',
+        'data-memory-room-study': '',
       }}
       className="problem-memory-room"
       scrimClassName="problem-memory-room__scrim"
@@ -390,10 +376,8 @@ function DialogShell({
           <p className="problem-memory-room__eyebrow">Memory room</p>
           <h2 id={titleId}>{room.name}</h2>
           {/* The method's name answers half of recall; it waits with the plate. */}
-          {solutionLabel && mode !== "recall" ? (
-            <span className="problem-memory-room__variant">
-              {solutionLabel}
-            </span>
+          {solutionLabel && mode !== 'recall' ? (
+            <span className="problem-memory-room__variant">{solutionLabel}</span>
           ) : null}
         </div>
       }
@@ -404,7 +388,7 @@ function DialogShell({
           aria-label="Open full memory room"
           title="Open this room on the Memory Rooms page"
         >
-          <ExternalLink aria-hidden="true" />
+          <ExternalLinkIcon aria-hidden="true" />
         </a>
       }
     >
@@ -413,12 +397,7 @@ function DialogShell({
           <p className="sr-only" id={descriptionId}>
             {`Memory room for ${label}: ${title}. ${turn}`}
           </p>
-          <Triptych
-            expanded={showExpandedContent}
-            turn={turn}
-            room={room}
-            roomCount={roomCount}
-          />
+          <Triptych expanded={showExpandedContent} turn={turn} room={room} roomCount={roomCount} />
         </>
       )}
     </MemoryRoomDialogShell>
@@ -454,27 +433,20 @@ function Triptych({
   // collapse from recall must uncover the room, the way entering the full
   // plate does — otherwise the turn stays covered with no way back.
   useEffect(() => {
-    if (!expanded && mode === "recall") setMode("study");
+    if (!expanded && mode === 'recall') setMode('study');
   }, [expanded, mode, setMode]);
   // Recall covers the plate; the turn is the room's own sentence, so it is
   // covered with it rather than left printed beside the answer prompts.
-  const covered = mode === "recall";
+  const covered = mode === 'recall';
   const showCompactCode = !expanded && codeOpen;
   return (
     <div
       className="problem-memory-room__triptych"
-      data-expanded={expanded ? "true" : "false"}
-      data-code-open={showCompactCode ? "true" : "false"}
+      data-expanded={expanded ? 'true' : 'false'}
+      data-code-open={showCompactCode ? 'true' : 'false'}
     >
-      <aside
-        className="problem-memory-room__rail"
-        data-rail="story"
-        aria-label="Room story"
-      >
-        <div
-          className="problem-memory-room__rail-scroll"
-          data-mroom-scroller=""
-        >
+      <aside className="problem-memory-room__rail" data-rail="story" aria-label="Room story">
+        <div className="problem-memory-room__rail-scroll" data-mroom-scroller="">
           <section className="problem-memory-room__turn">
             <p className="problem-memory-room__rail-eyebrow">
               <TurnQuoteGlyph className="problem-memory-room__quote" />
@@ -487,10 +459,7 @@ function Triptych({
             ) : (
               <p className="problem-memory-room__turn-text">{turn}</p>
             )}
-            <ul
-              className="problem-memory-room__facts"
-              aria-label="About this room"
-            >
+            <ul className="problem-memory-room__facts" aria-label="About this room">
               <li>{roomKindLabel(room)}</li>
               {roomCount > 1 && roomIndex >= 0 ? (
                 <li>
@@ -504,38 +473,23 @@ function Triptych({
               <DepthLadderGlyph />
               Read it in depth
             </p>
-            <MemoryRoomDepth
-              layout="rail"
-              className="problem-memory-room__depth"
-            />
+            <MemoryRoomDepth layout="rail" className="problem-memory-room__depth" />
           </section>
           <MemoryRoomPlateAsides compact />
         </div>
       </aside>
 
-      <div
-        className="problem-memory-room__stage"
-        data-expanded={expanded ? "true" : "false"}
-      >
+      <div className="problem-memory-room__stage" data-expanded={expanded ? 'true' : 'false'}>
         <MemoryRoomStudyPlate
-          caption={expanded ? "badge" : "none"}
+          caption={expanded ? 'badge' : 'none'}
           asides="none"
           className="problem-memory-room__media"
         />
-        {expanded ? (
-          <MemoryRoomStudyCode className="problem-memory-room__code" />
-        ) : null}
+        {expanded ? <MemoryRoomStudyCode className="problem-memory-room__code" /> : null}
       </div>
 
-      <aside
-        className="problem-memory-room__rail"
-        data-rail="tools"
-        aria-label="Study tools"
-      >
-        <div
-          className="problem-memory-room__rail-scroll"
-          data-mroom-scroller=""
-        >
+      <aside className="problem-memory-room__rail" data-rail="tools" aria-label="Study tools">
+        <div className="problem-memory-room__rail-scroll" data-mroom-scroller="">
           <section className="problem-memory-room__rail-section">
             <p className="problem-memory-room__rail-eyebrow">
               <StudyToolsGlyph />
@@ -546,7 +500,7 @@ function Triptych({
             <MemoryRoomStudyToolbar
               controls={expanded ? EXPANDED_CONTROLS : COMPACT_CONTROLS}
               className="problem-memory-room__tools"
-              layout={showCompactCode ? "bar" : "list"}
+              layout={showCompactCode ? 'bar' : 'list'}
               dense={showCompactCode}
             />
           </section>
@@ -556,16 +510,12 @@ function Triptych({
               <p className="problem-memory-room__rail-eyebrow">
                 <PaintingsGlyph />
                 Paintings
-                <span className="problem-memory-room__rail-count">
-                  {roomCount}
-                </span>
+                <span className="problem-memory-room__rail-count">{roomCount}</span>
               </p>
               <MemoryRoomPager />
             </section>
           ) : null}
-          {expanded ? (
-            <MemoryRoomStudyRail className="problem-memory-room__study-rail" />
-          ) : null}
+          {expanded ? <MemoryRoomStudyRail className="problem-memory-room__study-rail" /> : null}
         </div>
       </aside>
     </div>
@@ -577,19 +527,13 @@ function CompactCode() {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const node = ref.current;
-    if (node && typeof node.scrollIntoView === "function") {
-      node.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    if (node && typeof node.scrollIntoView === 'function') {
+      node.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     }
   }, []);
   return (
-    <div
-      ref={ref}
-      className="problem-memory-room__rail-section problem-memory-room__code-section"
-    >
-      <MemoryRoomStudyCode
-        compact
-        className="problem-memory-room__compact-code"
-      />
+    <div ref={ref} className="problem-memory-room__rail-section problem-memory-room__code-section">
+      <MemoryRoomStudyCode compact className="problem-memory-room__compact-code" />
     </div>
   );
 }

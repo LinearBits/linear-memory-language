@@ -30,22 +30,21 @@
  * locked, and `ProblemMemoryRoomButton` keeps its chip on a locked problem.
  */
 import { useMemo } from 'react';
-import { useCatalog } from '@/content/catalogLive';
-import type { CatalogAccessVerdict } from '@/content/catalogLock';
+import { type CatalogAccessVerdict, useCatalog } from '@/shell/memoryLanguageContentSeam';
 import { useAuthOptional } from '@/platform/session/authContext';
-import { useCatalogItemVerdict } from '@/surfaces/learning/learn/premium/CatalogItemGate';
 import {
   PREMIUM_CONTENT,
   PROBLEM_SCENES,
+  useCatalogItemVerdict,
   usePremiumFeature,
-} from '@/surfaces/learning/learn/premium/premiumFeatures';
+} from '@/shell/memoryLanguageAccessSeam';
 import {
   buildMemoryRoomWalk,
-  useMemoryRoomWalk,
   type HouseMemoryRoomWalk,
   type MemoryRoomDoor,
   type MemoryRoomWalk,
-} from '@/surfaces/learning/learn/memory-rooms/useMemoryRoomWalk';
+  useMemoryRoomWalk,
+} from '@/shell/memoryLanguageRoomSeam';
 
 /**
  * Why the walk is short: nothing withheld, an account would widen it, or the

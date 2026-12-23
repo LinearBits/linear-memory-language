@@ -12,7 +12,7 @@
  * things that matter: that the answer really is on the side it claims, and
  * that the named room really is one of the two on screen.
  */
-import type { MemoryRoomDoor } from '@/surfaces/learning/learn/memory-rooms/useMemoryRoomWalk';
+import type { MemoryRoomDoor } from '@/shell/memoryLanguageRoomSeam';
 
 export type ConfusionSide = 'left' | 'right';
 

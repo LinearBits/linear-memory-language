@@ -21,37 +21,44 @@
  * the hash would raise that dialog on every arrow press.
  */
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { ChevronLeft, ChevronRight, Coins, Crown, ImageOff, LogIn } from 'lucide-react';
+import {
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  CoinsIcon,
+  CrownIcon,
+  ImageOffIcon,
+  LogInIcon,
+} from 'lucide-react';
 import { useMemoryRoomOverlayVersion } from '@/lib/memory/memoryRoomOverlayStore';
-import { ContentMark } from '@/components/shared/ContentMark';
+import { ContentMark } from '@/shell/memoryLanguageUiSeam';
 import { memoryRoomPlateSrcAttrs } from '@/lib/memory/memoryRoomPlate';
 import { isEditableTarget } from '@/lib/utils/keyboard';
 import { openAuthDialog } from '@/platform/session/authDialogStore';
 import { useOptionalEntitlements } from '@linearbits/shared/billing/EntitlementsProvider';
 import { planPayloadUnread } from '@linearbits/shared/billing/helpers';
-import { useOptionalPremiumUpgrade } from '@/store/billing/premiumUpgradeContext';
-import { useStaffAccess } from '@/store/billing/staffAccess';
-import { useTokenPriceSheet } from '@/hooks/tokenPriceSheet';
+import {
+  useOptionalPremiumUpgrade,
+  useOptionalWorkspaceNavigation,
+  useStaffAccess,
+  useTokenPriceSheet,
+} from '@/shell/memoryLanguageHostSeam';
 import {
   liveMeterLine,
   nextAllowanceOn,
-  tokenCount,
-  useUnlockOffer,
-} from '@/surfaces/learning/learn/premium/unlockOutcome';
-import { useLockedAccessPrompt } from '@/surfaces/learning/learn/premium/useLockedAccessPrompt';
-import {
   TOKEN_ACTION_PROBLEM_UNLOCK,
   TOKEN_TARGET_PROBLEM,
-} from '@/surfaces/learning/learn/tokens/tokenActions';
-import { useProblemTokenAccess } from '@/surfaces/learning/learn/tokens/useProblemTokenAccess';
-import { useOptionalWorkspaceNavigation } from '@/store/workspace';
+  tokenCount,
+  useLockedAccessPrompt,
+  useProblemTokenAccess,
+  useUnlockOffer,
+} from '@/shell/memoryLanguageAccessSeam';
 import { MemoryRoomsCaption } from './MemoryRoomsCaption';
-import { problemMemoryRoomsFromPublicArt } from '@/surfaces/learning/learn/memory-room/entitledProblemMemoryRooms';
-import type { MemoryRoomWalkLimit } from './useEntitledMemoryRoomWalk';
 import {
   isMemoryRoomDoorVisible,
   type MemoryRoomDoor,
-} from '@/surfaces/learning/learn/memory-rooms/useMemoryRoomWalk';
+  problemMemoryRoomsFromPublicArt,
+} from '@/shell/memoryLanguageRoomSeam';
+import type { MemoryRoomWalkLimit } from './useEntitledMemoryRoomWalk';
 
 export function MemoryRoomsGuestPreview({
   doors: sourceDoors,
@@ -265,7 +272,7 @@ export function MemoryRoomsGuestPreview({
     const EmptyHeading = captionHeadingLevel === 3 ? 'h3' : 'h1';
     return (
       <div className="mroom-page__empty" role="status">
-        <ImageOff aria-hidden="true" />
+        <ImageOffIcon aria-hidden="true" />
         <EmptyHeading>No rooms open to you yet</EmptyHeading>
         <p>
           {signIn && accountOpensRooms
@@ -295,14 +302,14 @@ export function MemoryRoomsGuestPreview({
     <section className="mroom-preview" aria-label="Memory room previews">
       <header className="mroom-page__house-strip">
         <nav className="mroom-page__pager" aria-label="Walk the preview">
-          <button type="button" onClick={() => step(-1)} aria-label="Previous room">
-            <ChevronLeft aria-hidden="true" />
+          <button tabIndex={0} type="button" onClick={() => step(-1)} aria-label="Previous room">
+            <ChevronLeftIcon aria-hidden="true" />
           </button>
           <span className="mroom-preview__count">
             {atClamped + 1} / {doors.length}
           </span>
-          <button type="button" onClick={() => step(1)} aria-label="Next room">
-            <ChevronRight aria-hidden="true" />
+          <button tabIndex={0} type="button" onClick={() => step(1)} aria-label="Next room">
+            <ChevronRightIcon aria-hidden="true" />
           </button>
         </nav>
         <p className="mroom-preview__eyebrow">Public preview</p>
@@ -312,7 +319,7 @@ export function MemoryRoomsGuestPreview({
         <div className="mroom-preview__plate lb-mark-host">
           {imageFailed ? (
             <p className="mroom-preview__missing">
-              <ImageOff aria-hidden="true" /> This painting could not be loaded.
+              <ImageOffIcon aria-hidden="true" /> This painting could not be loaded.
             </p>
           ) : (
             <>
@@ -369,6 +376,7 @@ export function MemoryRoomsGuestPreview({
 
       {staff && !signIn && !(spendable && offer.cost !== null) ? null : (
         <button
+          tabIndex={0}
           type="button"
           className="mroom-page__limit-cta mroom-preview__cta"
           data-ask={ask}
@@ -376,7 +384,7 @@ export function MemoryRoomsGuestPreview({
         >
           {signIn ? (
             <>
-              <LogIn aria-hidden="true" /> Sign in free
+              <LogInIcon aria-hidden="true" /> Sign in free
             </>
           ) : planStillUnread ? (
             <>Checking your plan…</>
@@ -384,7 +392,8 @@ export function MemoryRoomsGuestPreview({
             <>Check again</>
           ) : spendable && offer.cost !== null ? (
             <>
-              <Coins aria-hidden="true" /> Open for {tokenCount(offer.cost)} · {offer.balance} left
+              <CoinsIcon aria-hidden="true" /> Open for {tokenCount(offer.cost)} · {offer.balance}{' '}
+              left
             </>
           ) : offer.walletPending ? (
             <>Checking your tokens…</>
@@ -392,7 +401,7 @@ export function MemoryRoomsGuestPreview({
             <>Your token balance could not be read</>
           ) : (
             <>
-              <Crown aria-hidden="true" /> Go unlimited with {planLabel}
+              <CrownIcon aria-hidden="true" /> Go unlimited with {planLabel}
             </>
           )}
         </button>

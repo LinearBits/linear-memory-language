@@ -12,10 +12,7 @@ import {
   type MinimapDoorState,
 } from './houseMinimapModel';
 import type { EntitledMemoryRoomWalk } from './useEntitledMemoryRoomWalk';
-import type {
-  MemoryRoomDoor,
-  MemoryRoomWalk,
-} from '@/surfaces/learning/learn/memory-rooms/useMemoryRoomWalk';
+import type { MemoryRoomDoor, MemoryRoomWalk } from '@/shell/memoryLanguageRoomSeam';
 import { NO_WALK_SCOPE, walkScopesEqual, type WalkScope } from './walkScope';
 
 /** Full door marks stay on the current wing; other wings collapse to headings. */
@@ -114,6 +111,7 @@ export const HouseMinimap = memo(function HouseMinimap({
             aria-label={`${wing.courseTitle} wing, ${doorCountLabel(wing.open, wing.doors)}`}
           >
             <button
+              tabIndex={0}
               type="button"
               className="mroom-map__wing-head"
               aria-pressed={wingActive}
@@ -140,6 +138,7 @@ export const HouseMinimap = memo(function HouseMinimap({
                   aria-label={`${floor.topicTitle} floor, ${doorCountLabel(floor.open, floor.doors.length)}`}
                 >
                   <button
+                    tabIndex={0}
                     type="button"
                     className="mroom-map__floor-head"
                     title={floor.topicTitle}

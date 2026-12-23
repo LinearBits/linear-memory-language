@@ -183,7 +183,7 @@ function renderLens(
 function PinPeg() {
   const { pinFocus } = useMemoryRoomScene();
   return (
-    <button type="button" onClick={() => pinFocus({ factId: peg().id })}>
+    <button tabIndex={0} type="button" onClick={() => pinFocus({ factId: peg().id })}>
       Pin the peg
     </button>
   );
@@ -198,7 +198,7 @@ function SealableLens({ scene }: Readonly<{ scene: MemoryRoomSceneSpec }>) {
   return (
     <MemoryRoomSceneProvider spec={scene} dotsSealed={sealed}>
       <PinPeg />
-      <button type="button" onClick={() => setSealed(true)}>
+      <button tabIndex={0} type="button" onClick={() => setSealed(true)}>
         Seal the dots
       </button>
       <DecodeLens variant="full" />

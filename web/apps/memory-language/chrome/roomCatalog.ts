@@ -1,4 +1,5 @@
 import { platformFetchStatus } from '@linearbits/shared/api/client';
+import { memoizeByObject } from '@/lib/utils/pureMemo';
 
 /** Static catalog URL published from BigO City data. */
 export const ROOM_CATALOG_URL = '/erp-apps/big-o-city/data/rooms.json';
@@ -44,18 +45,11 @@ export function searchable(value: string): string {
     .trim();
 }
 
-const roomHaystackCache = new WeakMap<object, string>();
-
-function roomHaystack(room: GalleryRoom): string {
-  let haystack = roomHaystackCache.get(room);
-  if (haystack === undefined) {
-    haystack = searchable(
-      [room.id, room.title, room.courseId, room.pattern, room.setting, room.scene ?? ''].join(' '),
-    );
-    roomHaystackCache.set(room, haystack);
-  }
-  return haystack;
-}
+const roomHaystack = memoizeByObject((room: GalleryRoom): string =>
+  searchable(
+    [room.id, room.title, room.courseId, room.pattern, room.setting, room.scene ?? ''].join(' '),
+  ),
+);
 
 export function filterRooms(
   rooms: readonly GalleryRoom[],
@@ -65,8 +59,7 @@ export function filterRooms(
   const needle = searchable(query);
   return rooms.filter(
     (room) =>
-      (!courseId || room.courseId === courseId) &&
-      (!needle || roomHaystack(room).includes(needle)),
+      (!courseId || room.courseId === courseId) && (!needle || roomHaystack(room).includes(needle)),
   );
 }
 
@@ -98,15 +91,9 @@ async function readJson<T>(url: string, signal?: AbortSignal): Promise<T> {
   return (await (await fetchStatic(url, signal)).json()) as T;
 }
 
-let catalog: Promise<readonly GalleryRoom[]> | null = null;
-
-/** The library index, read once per session. */
-export function loadRoomCatalog(): Promise<readonly GalleryRoom[]> {
-  catalog ??= readJson<GalleryRoom[]>(ROOM_CATALOG_URL).catch((error: unknown) => {
-    catalog = null;
-    throw error;
-  });
-  return catalog;
+/** The library index; callers cache it through TanStack Query. */
+export function loadRoomCatalog(signal?: AbortSignal): Promise<readonly GalleryRoom[]> {
+  return readJson<GalleryRoom[]>(ROOM_CATALOG_URL, signal);
 }
 
 /**

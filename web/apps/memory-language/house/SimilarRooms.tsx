@@ -1,29 +1,32 @@
 import { useMemo, type ReactNode } from 'react';
 import {
-  Braces,
-  Code2,
-  Columns2,
-  DoorOpen,
-  GitFork,
-  Route,
-  Shapes,
-  Wrench,
+  BracesIcon,
+  Code2Icon,
+  Columns2Icon,
+  DoorOpenIcon,
+  GitForkIcon,
+  RouteIcon,
+  ShapesIcon,
+  WrenchIcon,
   type LucideIcon,
 } from 'lucide-react';
-import { useCatalog } from '@/content/catalogLive';
-import { useSimilarProblems, type SimilarRelation } from '@/content/similarProblems';
+import {
+  type SimilarRelation,
+  useCatalog,
+  useSimilarProblems,
+} from '@/shell/memoryLanguageContentSeam';
 import {
   catalogLockPresentation,
   ContentLockChip,
+  useCatalogItemVerdict,
   useLockHold,
-} from '@/surfaces/commerce/billing/cards/ContentLockChip';
-import { useCatalogItemVerdict } from '@/surfaces/learning/learn/premium/CatalogItemGate';
+} from '@/shell/memoryLanguageAccessSeam';
 import type { EntitledMemoryRoomWalk } from './useEntitledMemoryRoomWalk';
 import {
-  useMemoryRoomWalk,
   type MemoryRoomDoor,
   type MemoryRoomWalk,
-} from '@/surfaces/learning/learn/memory-rooms/useMemoryRoomWalk';
+  useMemoryRoomWalk,
+} from '@/shell/memoryLanguageRoomSeam';
 
 /**
  * The two kinds of "similar" a memory system cares about, kept apart on purpose.
@@ -54,11 +57,11 @@ export type SimilarRoomEntry = Readonly<{
  * for the same hues would make both unreadable.
  */
 const RELATION_ICON: Readonly<Record<SimilarRelation, LucideIcon>> = {
-  pattern: Shapes,
-  technique: Wrench,
-  family: GitFork,
-  echo: Braces,
-  curriculum: Route,
+  pattern: ShapesIcon,
+  technique: WrenchIcon,
+  family: GitForkIcon,
+  echo: BracesIcon,
+  curriculum: RouteIcon,
 };
 
 const UNLOCKED: SimilarRoomEntry['lock'] = { locked: false, unlock: undefined, ariaSuffix: '' };
@@ -149,6 +152,7 @@ function RoomRow({
       data-locked={entry.lock.locked ? 'true' : undefined}
     >
       <button
+        tabIndex={0}
         type="button"
         className="mroom-similar__open"
         onClick={() => onOpen(entry.door.itemId)}
@@ -170,20 +174,22 @@ function RoomRow({
       </button>
       <span className="mroom-similar__actions">
         <button
+          tabIndex={0}
           type="button"
           aria-label={`Compare this room with ${entry.door.title}`}
           title="Compare the two rooms"
           onClick={() => onCompareRoom(entry.door.itemId)}
         >
-          <Columns2 aria-hidden="true" />
+          <Columns2Icon aria-hidden="true" />
         </button>
         <button
+          tabIndex={0}
           type="button"
           aria-label={`Compare this solution with ${entry.door.title}`}
           title="Compare the two solutions"
           onClick={() => onCompareCode(entry.door.itemId)}
         >
-          <Code2 aria-hidden="true" />
+          <Code2Icon aria-hidden="true" />
         </button>
       </span>
       {extras}
@@ -252,7 +258,7 @@ export function SimilarRooms({
         <header className="mroom-similar__sheet-head">
           <div>
             <h3 id="mroom-similar-remembered">
-              <DoorOpen aria-hidden="true" /> Remembered alike
+              <DoorOpenIcon aria-hidden="true" /> Remembered alike
             </h3>
             <p>Rooms that share this one’s picture — the ones you could walk into by mistake.</p>
           </div>

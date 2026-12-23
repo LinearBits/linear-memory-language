@@ -1,6 +1,8 @@
 import './memory-room-plate-footer.css';
 
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
+import { useAppRuntime } from '@/lib/runtime/RuntimeContext';
 import {
   memoryRoomCharacter,
   memoryRoomCharacterId,
@@ -11,12 +13,10 @@ import {
   BIGO_CITY_CAST_SUMMARY_BY_ID,
   isBigOCityGuideId,
   type BigOCityGuideId,
-} from '@/surfaces/marketing/home/city/bigOCityCastSummary';
+} from '@/shell/memoryLanguageAccessSeam';
+import { loadMemoryRoomPublicCast } from '@/shell/memoryLanguageContentSeam';
 import { MemoryRoomCastCard, type MemoryRoomPlateFooterPerson } from './MemoryRoomCastCard';
-import type {
-  MemoryRoomCharacterRole,
-  MemoryRoomSceneSpec,
-} from '@/surfaces/learning/learn/memory-room/decoder/types';
+import type { MemoryRoomCharacterRole, MemoryRoomSceneSpec } from '@/shell/memoryLanguageRoomSeam';
 
 /** Professor Quest is the city guide `quest`. */
 const CITY_GUIDE_ID: Readonly<Record<string, BigOCityGuideId>> = {
@@ -147,37 +147,40 @@ export function memoryRoomSummaryCharacters(
  * Falls back to public character credits while the authored scene has no cast.
  * Loaded on demand so the dialog chunk does not carry all 381 casts.
  */
+const EMPTY_CHARACTERS: MemoryRoomSceneSpec['characters'] = [];
+
 function useSummaryCharacters(
   problemId: string | null | undefined,
   pluginId: string | null | undefined,
   wanted: boolean,
 ): MemoryRoomSceneSpec['characters'] {
-  const [characters, setCharacters] = useState<MemoryRoomSceneSpec['characters']>([]);
-  useEffect(() => {
-    setCharacters([]);
-    if (!wanted || !problemId) return;
-    let live = true;
-    void import('@/content/_generated/memoryRoomPublicCast')
-      .then(({ MEMORY_ROOM_PUBLIC_CAST, MEMORY_ROOM_PUBLIC_CAST_ALIASES }) => {
-        const resolve = (id: string | null | undefined) => {
-          const key = id?.trim();
-          if (!key) return undefined;
-          const canonical = Object.prototype.hasOwnProperty.call(MEMORY_ROOM_PUBLIC_CAST, key)
-            ? key
-            : Object.prototype.hasOwnProperty.call(MEMORY_ROOM_PUBLIC_CAST_ALIASES, key)
-              ? MEMORY_ROOM_PUBLIC_CAST_ALIASES[key]
-              : undefined;
-          return canonical ? MEMORY_ROOM_PUBLIC_CAST[canonical] : undefined;
-        };
-        const cast = resolve(problemId) ?? resolve(pluginId);
-        if (live && cast) setCharacters(memoryRoomSummaryCharacters(cast));
-      })
-      .catch(() => undefined);
-    return () => {
-      live = false;
+  const runtime = useAppRuntime();
+  const castQuery = useQuery(
+    {
+      queryKey: ['memory-language', 'public-cast'],
+      queryFn: () => loadMemoryRoomPublicCast(),
+      enabled: wanted && Boolean(problemId),
+      staleTime: Infinity,
+      retry: false,
+    },
+    runtime.queryClient,
+  );
+  return useMemo(() => {
+    if (!wanted || !problemId || !castQuery.data) return EMPTY_CHARACTERS;
+    const { MEMORY_ROOM_PUBLIC_CAST, MEMORY_ROOM_PUBLIC_CAST_ALIASES } = castQuery.data;
+    const resolve = (id: string | null | undefined) => {
+      const key = id?.trim();
+      if (!key) return undefined;
+      const canonical = Object.prototype.hasOwnProperty.call(MEMORY_ROOM_PUBLIC_CAST, key)
+        ? key
+        : Object.prototype.hasOwnProperty.call(MEMORY_ROOM_PUBLIC_CAST_ALIASES, key)
+          ? MEMORY_ROOM_PUBLIC_CAST_ALIASES[key]
+          : undefined;
+      return canonical ? MEMORY_ROOM_PUBLIC_CAST[canonical] : undefined;
     };
-  }, [problemId, pluginId, wanted]);
-  return characters;
+    const cast = resolve(problemId) ?? resolve(pluginId);
+    return cast ? memoryRoomSummaryCharacters(cast) : EMPTY_CHARACTERS;
+  }, [castQuery.data, pluginId, problemId, wanted]);
 }
 
 /**
@@ -324,6 +327,7 @@ export function MemoryRoomPlateFooter({
           return (
             <li key={person.id} data-character={person.id}>
               <button
+                tabIndex={0}
                 type="button"
                 className="mroom-plate-footer__person"
                 data-role={person.roleId}

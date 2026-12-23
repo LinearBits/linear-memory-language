@@ -1,12 +1,11 @@
-import { lazy, Suspense, useCallback } from 'react';
+import { lazy, Suspense, useCallback, useMemo } from 'react';
+import { useAppRuntime } from '@/lib/runtime/RuntimeContext';
 import { loadMemoryLanguageQuizDialog } from '@/lib/memory/memoryLanguageQuizHost';
 import { hideMemoryLanguageQuizToday } from '@/lib/memory/memoryLanguageQuizPrompt';
 import { quizQuestionIdFor } from '@/lib/memory/memoryLanguageSigns';
 import { useMemoryRoomStudy } from '../../rooms/house';
 import { useRoomSigns } from './roomSigns';
 import { refreshSignMastery, useSignMastery } from './signMastery';
-
-const MemoryLanguageQuizDialog = lazy(() => loadMemoryLanguageQuizDialog());
 
 /**
  * The City Decoder, opened on this room. A sign's "Train" lands on the spread
@@ -18,14 +17,19 @@ export function CityDecoderLauncher({
   request,
   onClose,
 }: Readonly<{ request: Readonly<{ artKey: string | null }> | null; onClose: () => void }>) {
+  const runtime = useAppRuntime();
+  const MemoryLanguageQuizDialog = useMemo(
+    () => lazy(() => loadMemoryLanguageQuizDialog(runtime)),
+    [runtime],
+  );
   const signs = useRoomSigns();
   const { mastered } = useSignMastery();
   const { subject } = useMemoryRoomStudy();
 
   const close = useCallback(() => {
-    refreshSignMastery();
+    refreshSignMastery(runtime);
     onClose();
-  }, [onClose]);
+  }, [onClose, runtime]);
   const hideToday = useCallback(() => {
     hideMemoryLanguageQuizToday();
     close();

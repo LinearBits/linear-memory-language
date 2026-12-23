@@ -1,6 +1,6 @@
 import { useMemo, type CSSProperties, type ReactNode } from 'react';
-import { BrainCircuit, MapPin } from 'lucide-react';
-import { ContentMark } from '@/components/shared/ContentMark';
+import { BrainCircuitIcon, MapPinIcon } from 'lucide-react';
+import { ContentMark } from '@/shell/memoryLanguageUiSeam';
 import { hasBinarySearchTray, MemoryRoomBinarySearchTray } from './MemoryRoomBinarySearchTray';
 import { useMemoryRoomFocusTargetMounted } from './MemoryRoomFocusTargets';
 import { useMemoryRoomScene } from './MemoryRoomSceneProvider';
@@ -105,7 +105,7 @@ export function MemoryRoomPhotoStage({
       <div className="memory-room-photo-stage__canvas">
         {sceneConcealed ? (
           <div className="memory-room-photo-stage__recall-cover" role="status">
-            <BrainCircuit aria-hidden="true" />
+            <BrainCircuitIcon aria-hidden="true" />
             <strong>Rebuild the room from memory</strong>
             <span>Answer the four prompts, then reveal the scene key when you are ready.</span>
           </div>
@@ -155,6 +155,7 @@ export function MemoryRoomPhotoStage({
 
               return (
                 <button
+                  tabIndex={0}
                   type="button"
                   id={domId('hotspot', hotspot.id)}
                   key={hotspot.id}
@@ -188,7 +189,7 @@ export function MemoryRoomPhotoStage({
                   onClick={() => pinFocus(focus)}
                 >
                   <span className="memory-room-photo-stage__dot" aria-hidden="true">
-                    <MapPin />
+                    <MapPinIcon />
                     <small>{index + 1}</small>
                   </span>
                   {tooltip === 'inline' ? (

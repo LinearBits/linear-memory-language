@@ -1,16 +1,16 @@
-import { Layers, Sparkles, type LucideIcon } from 'lucide-react';
+import { LayersIcon, SparklesIcon, type LucideIcon } from 'lucide-react';
 import { rovingKeyDown } from '@/lib/utils/rovingFocus';
 import { SpatialFace } from '../signs/SpatialFace';
 import { SimilarFace } from '../similar/SimilarFace';
 import type { EntitledMemoryRoomWalk } from '../useEntitledMemoryRoomWalk';
-import type { MemoryRoomDoor } from '@/surfaces/learning/learn/memory-rooms/useMemoryRoomWalk';
+import type { MemoryRoomDoor } from '@/shell/memoryLanguageRoomSeam';
 import './memory-rooms-console.css';
 
 export type CompareRailFace = 'decode' | 'similar';
 
 const FACES: readonly { face: CompareRailFace; label: string; Icon: LucideIcon }[] = [
-  { face: 'decode', label: 'Decode', Icon: Sparkles },
-  { face: 'similar', label: 'Similar', Icon: Layers },
+  { face: 'decode', label: 'Decode', Icon: SparklesIcon },
+  { face: 'similar', label: 'Similar', Icon: LayersIcon },
 ];
 
 const tabId = (face: CompareRailFace) => `mroom-rail-tab-${face}`;
@@ -121,7 +121,12 @@ export function CompareRail({
             <strong>{door.title}</strong>.
           </p>
           {onNextPainting ? (
-            <button type="button" className="mroom-compare-rail__step" onClick={onNextPainting}>
+            <button
+              tabIndex={0}
+              type="button"
+              className="mroom-compare-rail__step"
+              onClick={onNextPainting}
+            >
               Next painting of {compareDoor?.title}
             </button>
           ) : null}

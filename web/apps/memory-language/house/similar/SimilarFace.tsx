@@ -1,13 +1,13 @@
 import './kin.css';
-import { lazy, Suspense, useCallback, useState, type ReactNode } from 'react';
-import { Blend, Columns2 } from 'lucide-react';
+import { lazy, Suspense, useCallback, useMemo, useState, type ReactNode } from 'react';
+import { BlendIcon, Columns2Icon } from 'lucide-react';
 import type { MemoryRoomPayload } from '@/lib/memory/roomSpec';
 import { MemoryRoomStudyRailSheet } from '../../rooms/house';
 import { useMemoryRoomScene } from '../../rooms/houseConsole';
 import { useRoomConsole } from '../console/consoleContext';
 import { SimilarRooms, useSimilarRoomEntries, type SimilarRoomEntry } from '../SimilarRooms';
 import type { EntitledMemoryRoomWalk } from '../useEntitledMemoryRoomWalk';
-import type { MemoryRoomDoor } from '@/surfaces/learning/learn/memory-rooms/useMemoryRoomWalk';
+import type { MemoryRoomDoor } from '@/shell/memoryLanguageRoomSeam';
 import { KinSigns } from './KinSigns';
 import type { KinshipVerdict } from './roomKinship';
 
@@ -30,8 +30,6 @@ type VerdictLog = Readonly<{
   owner: MemoryRoomPayload | null;
   byId: ReadonlyMap<string, KinshipVerdict | null>;
 }>;
-
-const NO_VERDICTS: ReadonlyMap<string, KinshipVerdict | null> = new Map();
 
 /** Why a pair collides — hidden in recall, where it would name this room's anchor. */
 function CollisionWhy({ verdict }: Readonly<{ verdict: KinshipVerdict }>) {
@@ -123,13 +121,17 @@ function RememberedAlike({
                 <span className="mroom-kin__collision-title">{entry.door.title}</span>
                 <CollisionWhy verdict={verdict} />
                 <span className="mroom-kin__collision-actions">
-                  <button type="button" onClick={() => onCompareRoom(entry.door.itemId)}>
-                    <Columns2 aria-hidden="true" />
+                  <button
+                    tabIndex={0}
+                    type="button"
+                    onClick={() => onCompareRoom(entry.door.itemId)}
+                  >
+                    <Columns2Icon aria-hidden="true" />
                     Compare rooms
                     <span className="sr-only"> with {entry.door.title}</span>
                   </button>
-                  <button type="button" onClick={() => onDrill(entry.door.itemId)}>
-                    <Blend aria-hidden="true" />
+                  <button tabIndex={0} type="button" onClick={() => onDrill(entry.door.itemId)}>
+                    <BlendIcon aria-hidden="true" />
                     Drill as a pair
                     <span className="sr-only"> with {entry.door.title}</span>
                   </button>
@@ -178,19 +180,20 @@ function SimilarFaceBody({
   const { mode } = useMemoryRoomScene();
   const entries = useSimilarRoomEntries(door, walk);
 
-  const [log, setLog] = useState<VerdictLog>({ owner: null, byId: NO_VERDICTS });
+  const noVerdicts = useMemo<ReadonlyMap<string, KinshipVerdict | null>>(() => new Map(), []);
+  const [log, setLog] = useState<VerdictLog>({ owner: null, byId: noVerdicts });
   // Keyed to the payload it judged against: a verdict for the previous room
   // (or a late one from a row that just unmounted) must never count here.
   const record = useCallback(
     (itemId: string, verdict: KinshipVerdict | null) =>
       setLog((previous) => {
-        const byId = new Map(previous.owner === payload ? previous.byId : NO_VERDICTS);
+        const byId = new Map(previous.owner === payload ? previous.byId : noVerdicts);
         byId.set(itemId, verdict);
         return { owner: payload, byId };
       }),
-    [payload],
+    [noVerdicts, payload],
   );
-  const verdicts = log.owner === payload && payload ? log.byId : NO_VERDICTS;
+  const verdicts = log.owner === payload && payload ? log.byId : noVerdicts;
 
   const renderRowExtras = useCallback(
     (entry: SimilarRoomEntry) =>
@@ -233,6 +236,7 @@ function SimilarFaceBody({
           data-kicker="Similar · Solved alike · Remembered alike"
         />
         <button
+          tabIndex={0}
           type="button"
           className="mroom-kin__drill"
           // Both panes show their paintings, one of them this room's — the
@@ -243,7 +247,7 @@ function SimilarFaceBody({
           }
           onClick={() => openPairs()}
         >
-          <Blend aria-hidden="true" />
+          <BlendIcon aria-hidden="true" />
           Drill pairs
         </button>
       </header>
