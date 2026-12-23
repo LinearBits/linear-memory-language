@@ -14,9 +14,9 @@
 import { useMemo, useRef } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { memoryRoomPlacements } from '@/lib/memory/memoryRoomAnnotations';
+import { useAppRuntime } from '@/lib/runtime/RuntimeContext';
 import type { MemoryRoomPayload } from '@/lib/memory/roomSpec';
 import { useMemoryRoomOverlayVersion } from '@/lib/memory/memoryRoomOverlayStore';
-import { useAppRuntime } from '@/lib/runtime/RuntimeContext';
 // Leaf modules, not the decoder barrel: this hook is re-exported by the
 // memory-room barrel, and the decoder barrel's components and stylesheet would
 // follow it into every dialog host that only wants the shell.
@@ -103,8 +103,9 @@ export function useMemoryRoomSceneSpec({
   payload,
   enabled = true,
 }: MemoryRoomSceneInput): MemoryRoomSceneSpec {
+  const runtime = useAppRuntime();
   const authored = useAuthoredScene(base, payload, enabled);
-  // Placements are read live from a module map seeded by a fire-and-forget boot
+  // Placements are read live from an AppRuntime map seeded by a fire-and-forget boot
   // fetch. Without this dependency the memo below is computed once, before the
   // mirror lands, and an operator's dots never appear on an already-open page.
   const overlays = useMemoryRoomOverlayVersion();
@@ -112,6 +113,9 @@ export function useMemoryRoomSceneSpec({
   return useMemo(() => {
     void overlays;
     const scene = buildMemoryRoomSceneSpec(base, authored);
-    return applyAuthoredHotspots(scene, memoryRoomPlacements(itemId, roomId, base.assetKey));
-  }, [authored, base, itemId, roomId, overlays]);
+    return applyAuthoredHotspots(
+      scene,
+      memoryRoomPlacements(itemId, roomId, base.assetKey, runtime),
+    );
+  }, [authored, base, itemId, roomId, overlays, runtime]);
 }

@@ -11,6 +11,7 @@ import type { ProblemMemoryRoom } from '@/lib/memory/problemMemoryRoom';
 import { validateMemoryRoomReason } from '@/lib/memory/memoryRoomPublishStatus';
 import { useAuthOptional } from '@/platform/session/authContext';
 import { setPlatformDefaultMemoryRoom } from '@/platform/api/memoryRoomDefaultApi';
+import { useAppRuntime } from '@/lib/runtime/RuntimeContext';
 
 export function MemoryRoomPlatformDefaultControl({
   itemId,
@@ -23,6 +24,7 @@ export function MemoryRoomPlatformDefaultControl({
   room: ProblemMemoryRoom;
   showBadge?: boolean;
 }>) {
+  const runtime = useAppRuntime();
   const auth = useAuthOptional();
   const allowed =
     !auth?.loading &&
@@ -123,7 +125,7 @@ export function MemoryRoomPlatformDefaultControl({
                   setSaving(true);
                   setError('');
                   const savedFor = plateKey;
-                  void setPlatformDefaultMemoryRoom(itemId, room.id, reason.trim()).then(
+                  void setPlatformDefaultMemoryRoom(itemId, room.id, reason.trim(), runtime).then(
                     () => {
                       if (plateKeyRef.current !== savedFor) return;
                       setSaving(false);

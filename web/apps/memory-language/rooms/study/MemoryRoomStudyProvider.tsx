@@ -20,6 +20,7 @@ import {
   useState,
 } from 'react';
 import { loadMemoryLanguageQuizDialog } from '@/lib/memory/memoryLanguageQuizHost';
+import { useAppRuntime } from '@/lib/runtime/RuntimeContext';
 import type { ProblemMemoryRoom } from '@/lib/memory/problemMemoryRoom';
 import {
   useNarrationEnabled,
@@ -69,8 +70,6 @@ import {
   useStudyWalk,
 } from './useStudyWalk';
 
-const MemoryLanguageQuizDialog = lazy(() => loadMemoryLanguageQuizDialog());
-
 export {
   type MemoryRoomSolutionPolicy,
   type MemoryRoomStudyControl,
@@ -117,6 +116,11 @@ function StudyContext({
   onFocusSolution: (() => void) | null;
   children: ReactNode;
 }>) {
+  const runtime = useAppRuntime();
+  const MemoryLanguageQuizDialog = useMemo(
+    () => lazy(() => loadMemoryLanguageQuizDialog(runtime)),
+    [runtime],
+  );
   const { canSave: savePersonalization } = usePersonalizationAccess();
   const {
     activeFocus,
