@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react';
 import { Code2Icon } from 'lucide-react';
 import { useMemoryRoomScene } from '../decoder/MemoryRoomSceneProvider';
-import { cueCodeDisplay } from '@/surfaces/learning/learn/memory-room/study/inferredCode';
+import { cueCodeDisplay } from '@/shell/memoryLanguageStudySeam';
 import { useMemoryRoomStudy } from './MemoryRoomStudyContext';
 import { bigONotationFromClimbCode } from '@/lib/memory/bigONotationArt';
 import { BigONotationArtwork } from './BigONotationArtwork';

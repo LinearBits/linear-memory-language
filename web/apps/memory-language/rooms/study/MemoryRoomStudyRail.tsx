@@ -9,7 +9,7 @@ import {
   XIcon,
 } from 'lucide-react';
 import './memory-room-study.css';
-import { usePersonalizationAccess } from '@/hooks/usePersonalizationAccess';
+import { usePersonalizationAccess } from '@/shell/memoryLanguageHostSeam';
 import { RoomNotesTab } from './RoomNotesTab';
 import { RecallRefusalNotice } from './RecallRefusalNotice';
 import { causalChainProps, MemoryRoomCausalChain } from '../decoder/MemoryRoomCausalChain';
@@ -20,11 +20,14 @@ import type {
   MemoryRoomSceneCharacter,
   MemoryRoomSceneFact,
   MemoryRoomSceneSpec,
-} from '@/surfaces/learning/learn/memory-room/decoder/types';
+} from '@/shell/memoryLanguageRoomSeam';
 import {
   cueCodeDisplay,
   type CueLineMatch,
-} from '@/surfaces/learning/learn/memory-room/study/inferredCode';
+  recallAgo,
+  recallStreak,
+  useRecallAttempts,
+} from '@/shell/memoryLanguageStudySeam';
 import { useMemoryRoomStudy, useMemoryRoomStudyActivity } from './MemoryRoomStudyContext';
 import {
   MemoryRoomStudyRailStateContext,
@@ -39,11 +42,6 @@ import {
   useMemoryRoomStudyRailModel,
   type MemoryRoomStudyRailConfig,
 } from './MemoryRoomStudyRailParts';
-import { recallAgo } from '@/surfaces/learning/learn/memory-room/study/leitnerQueue';
-import {
-  recallStreak,
-  useRecallAttempts,
-} from '@/surfaces/learning/learn/memory-room/study/recallGrades';
 import { focusFor, focusMatches, humanizeSlot, orderedFacts, relatedHotspot } from './studyFocus';
 import { bigONotationFromClimbCode } from '@/lib/memory/bigONotationArt';
 import { BigONotationArtwork } from './BigONotationArtwork';

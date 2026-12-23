@@ -19,7 +19,7 @@
  */
 import { useMemo } from 'react';
 import type { EntitledMemoryRoomWalk } from './useEntitledMemoryRoomWalk';
-import { buildMemoryRoomWalk } from '@/surfaces/learning/learn/memory-rooms/useMemoryRoomWalk';
+import { buildMemoryRoomWalk } from '@/shell/memoryLanguageRoomSeam';
 import type { WalkScope } from '@/lib/navigation/memoryRoomsRoute';
 import { doorInScope } from './walkScope';
 

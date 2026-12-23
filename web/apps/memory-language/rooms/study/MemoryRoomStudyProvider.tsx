@@ -21,29 +21,30 @@ import {
 } from 'react';
 import { loadMemoryLanguageQuizDialog } from '@/lib/memory/memoryLanguageQuizHost';
 import type { ProblemMemoryRoom } from '@/lib/memory/problemMemoryRoom';
-import { useProgrammingLanguage } from '@/store/user-prefs/programmingLanguage';
-import { usePersonalizationAccess } from '@/hooks/usePersonalizationAccess';
+import {
+  useNarrationEnabled,
+  usePersonalizationAccess,
+  useProgrammingLanguage,
+} from '@/shell/memoryLanguageHostSeam';
 import { useFeatureFlag } from '@/platform/config/useSiteConfigFeatures';
 import { MemoryRoomSceneProvider, useMemoryRoomScene } from '../decoder/MemoryRoomSceneProvider';
-import type { MemoryRoomSceneSpec } from '@/surfaces/learning/learn/memory-room/decoder/types';
-import {
-  cueTokens,
-  matchCueLines,
-  type CueLineMatch,
-} from '@/surfaces/learning/learn/memory-room/study/inferredCode';
-import { MemoryRoomImmersive } from './MemoryRoomImmersive';
-import { MemoryRoomStudyHelp } from './MemoryRoomStudyHelp';
-import {
-  recordRecallAttempt,
-  removeRecallAttempt,
-  type MemoryRoomRecallGrade,
-} from '@/surfaces/learning/learn/memory-room/study/recallGrades';
+import type { MemoryRoomSceneSpec } from '@/shell/memoryLanguageRoomSeam';
 import {
   comparableSolutionVariants,
+  type CueLineMatch,
+  cueTokens,
+  matchCueLines,
+  type MemoryRoomRecallGrade,
   pickComparableVariant,
+  recordRecallAttempt,
+  removeRecallAttempt,
+  roomCodeCuesFor,
+  useMemoryRoomRecallReview,
   useMemoryRoomSolution,
-} from '@/surfaces/learning/learn/memory-room/study/memoryRoomSolutions';
-import { ensureThemeShellCssLoaded } from '@/styles/ensureThemeCss';
+} from '@/shell/memoryLanguageStudySeam';
+import { MemoryRoomImmersive } from './MemoryRoomImmersive';
+import { MemoryRoomStudyHelp } from './MemoryRoomStudyHelp';
+import { ensureThemeShellCssLoaded } from '@/shell/memoryLanguageUiSeam';
 import {
   MemoryRoomStudyActivityContext,
   MemoryRoomStudyContext,
@@ -55,7 +56,6 @@ import {
   type MemoryRoomStudySubject,
 } from './MemoryRoomStudyContext';
 import { useMemoryRoomStudyKeys } from './useMemoryRoomStudyKeys';
-import { useNarrationEnabled } from '@/hooks/useNarration';
 import { useAnnotationsPref, useCodeLanguagePref } from './studyPrefs';
 import {
   DEFAULT_STUDY_CONTROLS,
@@ -68,8 +68,6 @@ import {
   useStudyLanguageQuiz,
   useStudyWalk,
 } from './useStudyWalk';
-import { roomCodeCuesFor } from '@/surfaces/learning/learn/memory-room/study/roomCodeCues';
-import { useMemoryRoomRecallReview } from '@/surfaces/learning/learn/memory-room/study/recallReview';
 
 const MemoryLanguageQuizDialog = lazy(() => loadMemoryLanguageQuizDialog());
 

@@ -21,7 +21,7 @@ import {
   MEMORY_LANGUAGE_QUESTION_COUNT,
   type MemoryLanguageChapterSummary,
 } from './memoryLanguageChapterIndex';
-import { useMemoryLanguageQuizProgress } from '@/store/persistence/memoryLanguageQuizProgress';
+import { useMemoryLanguageQuizProgress } from '@/shell/memoryLanguageHostSeam';
 import { MEMORY_LANGUAGE_HUB_EYEBROW } from '@/lib/memory/memoryLanguageSeo';
 import { CharacterCastGallery, CodePillarsBlueprint } from './MemoryGrammarCastAndPillars';
 import { PalaceWingsAtlas } from './PalaceWingsAtlas';
@@ -32,7 +32,7 @@ import './memoryLanguagePage.css';
 import './memoryLanguageQuiz.css';
 import '@memory/chrome/drawer.css';
 import { completionPercent } from '@/lib/utils/completionPercent';
-import { TOUR_ANCHORS, tourAnchor } from '@/surfaces/learning/learn/tour';
+import { TOUR_ANCHORS, tourAnchor } from '@/shell/memoryLanguageAccessSeam';
 
 /** The quiz, code guide, and chapter drawer load only when opened. */
 const MemoryLanguageQuizDialog = lazy(() =>

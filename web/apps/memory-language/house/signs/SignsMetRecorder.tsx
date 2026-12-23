@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useMemoryRoomScene } from '../../rooms/houseConsole';
-import { usePersonalizationAccess } from '@/hooks/usePersonalizationAccess';
+import { usePersonalizationAccess } from '@/shell/memoryLanguageHostSeam';
 import { useRoomConsole } from '../console/consoleContext';
 import { signKeysOf, useRoomSigns } from './roomSigns';
 import { recordSignsMet } from './signsMet';

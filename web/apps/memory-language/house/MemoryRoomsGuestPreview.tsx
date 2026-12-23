@@ -30,35 +30,35 @@ import {
   LogInIcon,
 } from 'lucide-react';
 import { useMemoryRoomOverlayVersion } from '@/lib/memory/memoryRoomOverlayStore';
-import { ContentMark } from '@/components/shared/ContentMark';
+import { ContentMark } from '@/shell/memoryLanguageUiSeam';
 import { memoryRoomPlateSrcAttrs } from '@/lib/memory/memoryRoomPlate';
 import { isEditableTarget } from '@/lib/utils/keyboard';
 import { openAuthDialog } from '@/platform/session/authDialogStore';
 import { useOptionalEntitlements } from '@linearbits/shared/billing/EntitlementsProvider';
 import { planPayloadUnread } from '@linearbits/shared/billing/helpers';
-import { useOptionalPremiumUpgrade } from '@/store/billing/premiumUpgradeContext';
-import { useStaffAccess } from '@/store/billing/staffAccess';
-import { useTokenPriceSheet } from '@/hooks/tokenPriceSheet';
+import {
+  useOptionalPremiumUpgrade,
+  useOptionalWorkspaceNavigation,
+  useStaffAccess,
+  useTokenPriceSheet,
+} from '@/shell/memoryLanguageHostSeam';
 import {
   liveMeterLine,
   nextAllowanceOn,
-  tokenCount,
-  useUnlockOffer,
-} from '@/surfaces/learning/learn/premium/unlockOutcome';
-import { useLockedAccessPrompt } from '@/surfaces/learning/learn/premium/useLockedAccessPrompt';
-import {
   TOKEN_ACTION_PROBLEM_UNLOCK,
   TOKEN_TARGET_PROBLEM,
-} from '@/surfaces/learning/learn/tokens/tokenActions';
-import { useProblemTokenAccess } from '@/surfaces/learning/learn/tokens/useProblemTokenAccess';
-import { useOptionalWorkspaceNavigation } from '@/store/workspace';
+  tokenCount,
+  useLockedAccessPrompt,
+  useProblemTokenAccess,
+  useUnlockOffer,
+} from '@/shell/memoryLanguageAccessSeam';
 import { MemoryRoomsCaption } from './MemoryRoomsCaption';
-import { problemMemoryRoomsFromPublicArt } from '@/surfaces/learning/learn/memory-room/entitledProblemMemoryRooms';
-import type { MemoryRoomWalkLimit } from './useEntitledMemoryRoomWalk';
 import {
   isMemoryRoomDoorVisible,
   type MemoryRoomDoor,
-} from '@/surfaces/learning/learn/memory-rooms/useMemoryRoomWalk';
+  problemMemoryRoomsFromPublicArt,
+} from '@/shell/memoryLanguageRoomSeam';
+import type { MemoryRoomWalkLimit } from './useEntitledMemoryRoomWalk';
 
 export function MemoryRoomsGuestPreview({
   doors: sourceDoors,

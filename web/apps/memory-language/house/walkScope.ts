@@ -12,7 +12,7 @@
  * that layering is load-bearing.
  */
 import type { WalkScope } from '@/lib/navigation/memoryRoomsRoute';
-import type { MemoryRoomDoor } from '@/surfaces/learning/learn/memory-rooms/useMemoryRoomWalk';
+import type { MemoryRoomDoor } from '@/shell/memoryLanguageRoomSeam';
 
 export type { WalkScope };
 

@@ -1,8 +1,8 @@
 import { useMemo } from 'react';
 import { publicAppUrl } from '@linearbits/shared/api/config';
-import { usePageSeo } from '@/hooks/useDocumentTitle';
+import { usePageSeo } from '@/shell/memoryLanguageHostSeam';
 import { seoRoute } from '@/lib/seo';
-import { ContentMark } from '@/components/shared/ContentMark';
+import { ContentMark } from '@/shell/memoryLanguageUiSeam';
 import { NotFoundPanel } from '@/shell/NotFoundPanel';
 import type { MemoryLanguageQuizChapter } from './memoryLanguageQuizData';
 import { MEMORY_LANGUAGE_CHAPTER_INDEX } from './memoryLanguageChapterIndex';

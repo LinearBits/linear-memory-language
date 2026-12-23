@@ -3,12 +3,12 @@ import { QuoteIcon } from 'lucide-react';
 import { useMemoryRoomStudy } from './MemoryRoomStudyContext';
 import {
   MAX_ROOM_NOTE,
+  type RoomNoteWriteResult,
   setRoomNote,
   useRoomNote,
-  type RoomNoteWriteResult,
-} from '@/surfaces/learning/learn/memory-room/study/roomNotes';
-import { useStudySavedToAccount } from '@/surfaces/learning/learn/memory-room/study/studySync';
-import { usePersonalizationAccess } from '@/hooks/usePersonalizationAccess';
+  useStudySavedToAccount,
+} from '@/shell/memoryLanguageStudySeam';
+import { usePersonalizationAccess } from '@/shell/memoryLanguageHostSeam';
 import { SaveToAccountHint } from '@/shell/SaveToAccountHint';
 import { isImeComposing } from '@/lib/utils/keyboard';
 

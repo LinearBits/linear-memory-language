@@ -1,4 +1,4 @@
-import { ContentMark } from '@/components/shared/ContentMark';
+import { ContentMark } from '@/shell/memoryLanguageUiSeam';
 import type { MemoryLanguageQuizQuestion } from './memoryLanguageQuizData';
 import { QUIZ_IMAGE_SIZES, quizImageSrcSet } from '@/lib/memory/memoryLanguageSeo';
 

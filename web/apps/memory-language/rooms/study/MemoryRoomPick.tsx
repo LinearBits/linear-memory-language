@@ -4,8 +4,8 @@ import {
   chooseMemoryRoom,
   resetMemoryRoomChoice,
   useMemoryRoomChoice,
-} from '@/store/persistence/memoryRoomChoices';
-import { usePersonalizationAccess } from '@/hooks/usePersonalizationAccess';
+  usePersonalizationAccess,
+} from '@/shell/memoryLanguageHostSeam';
 import { PRO_LOCK_SR_SUFFIX, ProLockGlyph } from '@linearbits/design/components/ProLockBadge';
 import { MemoryRoomPlatformDefaultControl } from './MemoryRoomPlatformDefaultControl';
 

@@ -14,10 +14,7 @@
  * tick produced; a `setState(now - start)` written against a captured render
  * would drop one of them and the budget would run slow.
  */
-import type {
-  MemoryRoomDoor,
-  MemoryRoomWalk,
-} from '@/surfaces/learning/learn/memory-rooms/useMemoryRoomWalk';
+import type { MemoryRoomDoor, MemoryRoomWalk } from '@/shell/memoryLanguageRoomSeam';
 
 /**
  * `hidden` — the plate is up and the turn is not.

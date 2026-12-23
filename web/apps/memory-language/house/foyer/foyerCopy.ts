@@ -1,4 +1,4 @@
-import type { LockHold } from '@/surfaces/commerce/billing/cards/ContentLockChip';
+import type { LockHold } from '@/shell/memoryLanguageAccessSeam';
 import { MEMORY_HOUSE_PROMISE } from '@/lib/seo/site';
 
 export type FoyerStatement = Readonly<{

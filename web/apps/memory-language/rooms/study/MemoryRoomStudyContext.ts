@@ -1,15 +1,17 @@
 import { createContext, useContext } from 'react';
-import type { CodeVariant } from '@/domain/learn/codeVariants';
+import type { CodeVariant } from '@/shell/memoryLanguageHostSeam';
 import type { ProblemMemoryRoom } from '@/lib/memory/problemMemoryRoom';
 import type {
   MemoryRoomHotspot,
   MemoryRoomSceneFact,
   MemoryRoomSceneSpec,
-} from '@/surfaces/learning/learn/memory-room/decoder/types';
-import type { CueLineMatch } from '@/surfaces/learning/learn/memory-room/study/inferredCode';
-import type { MemoryRoomSolution } from '@/surfaces/learning/learn/memory-room/study/memoryRoomSolutions';
-import type { MemoryRoomRecallGrade } from '@/surfaces/learning/learn/memory-room/study/recallGrades';
-import type { RoomCodeCue } from '@/surfaces/learning/learn/memory-room/study/roomCodeCues';
+} from '@/shell/memoryLanguageRoomSeam';
+import type {
+  CueLineMatch,
+  MemoryRoomRecallGrade,
+  MemoryRoomSolution,
+  RoomCodeCue,
+} from '@/shell/memoryLanguageStudySeam';
 
 export type MemoryRoomStudyControl =
   | 'annotations'

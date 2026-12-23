@@ -26,10 +26,7 @@ import { useMemoryRoomFocusTarget } from './MemoryRoomFocusTargets';
 import { useMemoryRoomScene } from './MemoryRoomSceneProvider';
 import { memoryRoomDotsMeasured, memoryRoomPlateClaim } from './plateClaim';
 import { platePassportRows, plateFileName } from './platePassport';
-import type {
-  MemoryRoomSceneFact,
-  MemoryRoomSceneSpec,
-} from '@/surfaces/learning/learn/memory-room/decoder/types';
+import type { MemoryRoomSceneFact, MemoryRoomSceneSpec } from '@/shell/memoryLanguageRoomSeam';
 import './memory-room-decoder.css';
 
 function FactCard({ fact }: Readonly<{ fact: MemoryRoomSceneFact }>) {

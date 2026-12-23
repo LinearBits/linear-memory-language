@@ -9,7 +9,7 @@
  * user ends up hearing each cue twice.
  */
 import { useCallback, useRef } from 'react';
-import { useSpokenLine } from '@/hooks/useNarration';
+import { useSpokenLine } from '@/shell/memoryLanguageHostSeam';
 import { useReducedMotion } from '@/lib/utils/useReducedMotion';
 
 export function useNarratedWalk({

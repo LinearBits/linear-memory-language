@@ -9,13 +9,13 @@
  * checked translation keeps the authored Go steps — labelled as Go.
  */
 import { useEffect, useState } from 'react';
-import { DEPTH_ROOM_LANGUAGE_STEP_SHARDS } from '@/content/_generated/depthRoomLanguageSteps';
+import { DEPTH_ROOM_LANGUAGE_STEP_SHARDS } from '@/shell/memoryLanguageContentSeam';
 import { hasOwn } from '@/lib/runtime/hasOwn';
 import {
   checkLanguageSteps,
   depthRoomStepShard,
   type StepLanguage,
-} from '@/surfaces/learning/learn/memory-room/study/languageStepCheck';
+} from '@/shell/memoryLanguageStudySeam';
 
 /** One room's translated steps for one problem: language → fact id → snippet. */
 export type DepthRoomLanguageSteps = Readonly<

@@ -1,28 +1,31 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { canonicalItemId } from '@/lib/content/itemAliases';
-import { ContentMark } from '@/components/shared/ContentMark';
+import { ContentMark } from '@/shell/memoryLanguageUiSeam';
 import { ArrowRightIcon, LogInIcon } from 'lucide-react';
 import { useMemoryRoomOverlayVersion } from '@/lib/memory/memoryRoomOverlayStore';
 import { countLabel } from '@/lib/utils/plural';
 import { openAuthDialog } from '@/platform/session/authDialogStore';
 import { useAuthOptional } from '@/platform/session/authContext';
-import { usePersonalizationAccess } from '@/hooks/usePersonalizationAccess';
-import { useLockHold } from '@/surfaces/commerce/billing/cards/ContentLockChip';
-import { useTokenPriceSheet } from '@/hooks/tokenPriceSheet';
-import { liveMeterLine, tokenCount } from '@/surfaces/learning/learn/premium/unlockOutcome';
+import { usePersonalizationAccess, useTokenPriceSheet } from '@/shell/memoryLanguageHostSeam';
+import {
+  liveMeterLine,
+  tokenCount,
+  TOUR_ANCHORS,
+  tourAnchor,
+  useLockHold,
+} from '@/shell/memoryLanguageAccessSeam';
 import { leitnerStateFor, localDaysBetween, useRecallLog } from '../../rooms/house';
-import { TOUR_ANCHORS, tourAnchor } from '@/surfaces/learning/learn/tour';
-import { buildTonightsWalk } from '@/surfaces/learning/learn/memory-rooms/buildTonightsWalk';
-import { groupDoorsByWing } from '@/surfaces/learning/learn/memory-rooms/houseIndex';
+import {
+  buildMemoryRoomWalk,
+  buildTonightsWalk,
+  groupDoorsByWing,
+  type MemoryRoomDoor,
+} from '@/shell/memoryLanguageRoomSeam';
 import { MemoryRoomsGuestPreview } from '../MemoryRoomsGuestPreview';
 import { startSessionPlan, useSessionPlan } from '../sessionPlan';
 import { useTonightWalkInput } from '../tonightWalkInput';
 import type { DueMemoryRoomWalk } from '../useDueMemoryRoomWalk';
 import type { EntitledMemoryRoomWalk } from '../useEntitledMemoryRoomWalk';
-import {
-  buildMemoryRoomWalk,
-  type MemoryRoomDoor,
-} from '@/surfaces/learning/learn/memory-rooms/useMemoryRoomWalk';
 import { ROOMS_FREE_LINE, foyerStatement, foyerTitleParts } from './foyerCopy';
 import { FoyerHouseMark, FoyerIdeaLoop, FoyerRoomScene } from './FoyerMarks';
 import { FoyerSplitCatalog, type FoyerCatalogDoor } from './FoyerSplitCatalog';

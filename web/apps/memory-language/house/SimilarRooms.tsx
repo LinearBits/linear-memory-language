@@ -10,20 +10,23 @@ import {
   WrenchIcon,
   type LucideIcon,
 } from 'lucide-react';
-import { useCatalog } from '@/content/catalogLive';
-import { useSimilarProblems, type SimilarRelation } from '@/content/similarProblems';
+import {
+  type SimilarRelation,
+  useCatalog,
+  useSimilarProblems,
+} from '@/shell/memoryLanguageContentSeam';
 import {
   catalogLockPresentation,
   ContentLockChip,
+  useCatalogItemVerdict,
   useLockHold,
-} from '@/surfaces/commerce/billing/cards/ContentLockChip';
-import { useCatalogItemVerdict } from '@/surfaces/learning/learn/premium/CatalogItemGate';
+} from '@/shell/memoryLanguageAccessSeam';
 import type { EntitledMemoryRoomWalk } from './useEntitledMemoryRoomWalk';
 import {
-  useMemoryRoomWalk,
   type MemoryRoomDoor,
   type MemoryRoomWalk,
-} from '@/surfaces/learning/learn/memory-rooms/useMemoryRoomWalk';
+  useMemoryRoomWalk,
+} from '@/shell/memoryLanguageRoomSeam';
 
 /**
  * The two kinds of "similar" a memory system cares about, kept apart on purpose.

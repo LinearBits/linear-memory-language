@@ -1,5 +1,4 @@
-import { STORAGE_KEYS } from '@/store/storageKeys';
-import { readStorageText, writeStorageText } from '@/store/persistence/storage';
+import { readStorageText, STORAGE_KEYS, writeStorageText } from '@/shell/memoryLanguageHostSeam';
 import { onAccountStateCleared } from '@/lib/session/accountStateCleared';
 
 export const LAST_DOOR_KEY = STORAGE_KEYS.MEMORY_ROOMS_LAST_DOOR;

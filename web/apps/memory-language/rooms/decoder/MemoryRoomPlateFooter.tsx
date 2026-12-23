@@ -11,12 +11,10 @@ import {
   BIGO_CITY_CAST_SUMMARY_BY_ID,
   isBigOCityGuideId,
   type BigOCityGuideId,
-} from '@/surfaces/marketing/home/city/bigOCityCastSummary';
+} from '@/shell/memoryLanguageAccessSeam';
+import { loadMemoryRoomPublicCast } from '@/shell/memoryLanguageContentSeam';
 import { MemoryRoomCastCard, type MemoryRoomPlateFooterPerson } from './MemoryRoomCastCard';
-import type {
-  MemoryRoomCharacterRole,
-  MemoryRoomSceneSpec,
-} from '@/surfaces/learning/learn/memory-room/decoder/types';
+import type { MemoryRoomCharacterRole, MemoryRoomSceneSpec } from '@/shell/memoryLanguageRoomSeam';
 
 /** Professor Quest is the city guide `quest`. */
 const CITY_GUIDE_ID: Readonly<Record<string, BigOCityGuideId>> = {
@@ -157,7 +155,7 @@ function useSummaryCharacters(
     setCharacters([]);
     if (!wanted || !problemId) return;
     let live = true;
-    void import('@/content/_generated/memoryRoomPublicCast')
+    void loadMemoryRoomPublicCast()
       .then(({ MEMORY_ROOM_PUBLIC_CAST, MEMORY_ROOM_PUBLIC_CAST_ALIASES }) => {
         const resolve = (id: string | null | undefined) => {
           const key = id?.trim();

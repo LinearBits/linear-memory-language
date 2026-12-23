@@ -13,8 +13,8 @@ import {
   memoryRoomPlateSrcAttrs,
 } from '../rooms/house';
 import { memoryRoomChoiceLabel, memoryRoomSolutionLabel } from '../rooms/memoryRoomSolutionLabels';
-import { PhotoSceneOverlay } from '@/components/shared/PhotoSceneOverlay';
-import { TWO_POINTER_MEMORY_BY_ID } from '@/content/twoPointerMemoryFamily';
+import { PhotoSceneOverlay } from '@/shell/memoryLanguageUiSeam';
+import { TWO_POINTER_MEMORY_BY_ID } from '@/shell/memoryLanguageContentSeam';
 import { TwoPointerRoomStructureReference } from '../rooms/TwoPointerRoomStructureReference';
 import type { MemoryRoomView } from './useMemoryRoomView';
 

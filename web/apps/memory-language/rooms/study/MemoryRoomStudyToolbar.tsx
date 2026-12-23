@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import { useMemoryRoomScene } from '../decoder/MemoryRoomSceneProvider';
 import { memoryRoomDotsDrillReady } from './DotsDrill';
-import { useNarrationEnabled } from '@/hooks/useNarration';
+import { useNarrationEnabled } from '@/shell/memoryLanguageHostSeam';
 import { useFeatureFlag } from '@/platform/config/useSiteConfigFeatures';
 import {
   useMemoryRoomStudy,

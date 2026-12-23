@@ -1,5 +1,5 @@
-import type { Item } from '@/content/types';
-import { PLUGIN_META, type PluginMetaEntry } from '@/plugins/_generated/pluginMeta';
+import type { Item } from '@/shell/memoryLanguageContentSeam';
+import { PLUGIN_META, type PluginMetaEntry } from '@/shell/memoryLanguageAccessSeam';
 
 /**
  * Full plugin metadata (pattern, complexity) for a catalog item. The full

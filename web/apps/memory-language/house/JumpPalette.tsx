@@ -20,7 +20,7 @@ import { LockIcon, XIcon } from 'lucide-react';
 import type { WalkScope } from '@/lib/navigation/memoryRoomsRoute';
 import { countLabel } from '@/lib/utils/plural';
 import { useFocusTrap } from '@/lib/utils/useFocusTrap';
-import { usePersonalizationAccess } from '@/hooks/usePersonalizationAccess';
+import { usePersonalizationAccess } from '@/shell/memoryLanguageHostSeam';
 import type { JumpPaletteAction } from './hud/paletteActions';
 import {
   jumpScopeSuggestion,
@@ -34,10 +34,7 @@ import {
   type JumpScopeSuggestion,
 } from './jumpPaletteModel';
 import type { EntitledMemoryRoomWalk } from './useEntitledMemoryRoomWalk';
-import type {
-  MemoryRoomDoor,
-  MemoryRoomWalk,
-} from '@/surfaces/learning/learn/memory-rooms/useMemoryRoomWalk';
+import type { MemoryRoomDoor, MemoryRoomWalk } from '@/shell/memoryLanguageRoomSeam';
 import { isImeComposing } from '@/lib/utils/keyboard';
 
 const LIST_ID = 'mroom-jump-list';

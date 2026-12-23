@@ -1,12 +1,10 @@
 import { useMemo, type ReactNode } from 'react';
 import { ArrowLeftRightIcon, EqualIcon, LockIcon } from 'lucide-react';
 import { SkeletonText } from '@linearbits/design/components';
-import { useProblemBrief } from '@/surfaces/learning/sync/useProblemBrief';
-import type { ProblemBrief } from '@/content/runtimeProblemBriefs';
-import type { Item } from '@/content/types';
+import { ProblemBoundChip, useProblemBrief } from '@/shell/memoryLanguageStudySeam';
+import type { Item, ProblemBrief } from '@/shell/memoryLanguageContentSeam';
 import { stripInlineMarkdown } from '@/lib/utils/stripInlineMarkdown';
-import { ProblemBoundChip } from '@/surfaces/learning/panels/problem/ProblemBoundPopover';
-import { recipeSteps, sameComplexity } from '@/surfaces/learning/learn/similar/similarKinship';
+import { recipeSteps, sameComplexity } from '@/shell/memoryLanguageAccessSeam';
 import { pluginMetaFor } from './similarMeta';
 
 /**

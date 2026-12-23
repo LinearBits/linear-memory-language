@@ -13,16 +13,16 @@ import {
 } from 'lucide-react';
 import { problemContentIdForItem } from '@/lib/content/itemAliases';
 import { useMemoryRoomScene } from '../decoder/MemoryRoomSceneProvider';
-import type { MemoryRoomSceneSpec } from '@/surfaces/learning/learn/memory-room/decoder/types';
+import type { MemoryRoomSceneSpec } from '@/shell/memoryLanguageRoomSeam';
 import {
   buildStepCode,
   buildStepLanguage,
   codeLanguageName,
-  memoryRoomDepthLadder,
   type MemoryRoomBuildStep,
+  memoryRoomDepthLadder,
   type MemoryRoomDepthLadder,
   type MemoryRoomDepthRungId,
-} from '@/surfaces/learning/learn/memory-room/study/depthLadder';
+} from '@/shell/memoryLanguageStudySeam';
 import {
   chooseBuildStepLanguage,
   useDepthRoomLanguageSteps,

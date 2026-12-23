@@ -27,30 +27,24 @@ export {
 export { type MemoryRoomStudyRailTab } from './study/MemoryRoomStudyRailContext';
 export {
   comparableSolutionVariants,
-  pickComparableVariant,
-  sharedLanguages,
-  useMemoryRoomSolution,
-  type MemoryRoomSolution,
-} from '@/surfaces/learning/learn/memory-room/study/memoryRoomSolutions';
-export {
-  MEMORY_ROOM_HOUSE_SCORE_ID,
   drillScoresFor,
   drillWeakness,
-  recordDrillScore,
-  resetMemoryRoomDrillScoresForTests,
-  useDrillLog,
-  type MemoryRoomDrillScore,
-} from '@/surfaces/learning/learn/memory-room/study/drillScores';
-export {
-  recordRecallAttempt,
-  resetMemoryRoomRecallLogForTests,
-  useRecallLog,
-  type MemoryRoomRecallAttempt,
-} from '@/surfaces/learning/learn/memory-room/study/recallGrades';
-export { useMemoryRoomReviewCards } from '@/surfaces/learning/learn/memory-room/study/recallReview';
-export {
-  MEMORY_ROOM_LEITNER_INTERVALS_DAYS,
   leitnerDaysUntilDue,
-  localDaysBetween,
   leitnerStateFor,
-} from '@/surfaces/learning/learn/memory-room/study/leitnerQueue';
+  localDaysBetween,
+  MEMORY_ROOM_HOUSE_SCORE_ID,
+  MEMORY_ROOM_LEITNER_INTERVALS_DAYS,
+  type MemoryRoomDrillScore,
+  type MemoryRoomRecallAttempt,
+  type MemoryRoomSolution,
+  pickComparableVariant,
+  recordDrillScore,
+  recordRecallAttempt,
+  resetMemoryRoomDrillScoresForTests,
+  resetMemoryRoomRecallLogForTests,
+  sharedLanguages,
+  useDrillLog,
+  useMemoryRoomReviewCards,
+  useMemoryRoomSolution,
+  useRecallLog,
+} from '@/shell/memoryLanguageStudySeam';

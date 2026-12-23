@@ -13,10 +13,13 @@ import {
   type ReactNode,
 } from 'react';
 import { ArrowRightIcon, BrainIcon, Code2Icon, LockIcon, RouteIcon } from 'lucide-react';
-import { useCatalog } from '@/content/catalogLive';
-import type { Item } from '@/content/types';
-import type { SimilarProblem, SimilarRelation } from '@/content/similarProblems';
-import { TWO_POINTER_MEMORY_BY_ID } from '@/content/twoPointerMemoryFamily';
+import {
+  type Item,
+  type SimilarProblem,
+  type SimilarRelation,
+  TWO_POINTER_MEMORY_BY_ID,
+  useCatalog,
+} from '@/shell/memoryLanguageContentSeam';
 import { recordEngagement } from '@/lib/analytics/engagement';
 import { closeOverlay } from '@/lib/navigation/overlayRoute';
 import {
@@ -24,37 +27,35 @@ import {
   problemSourceLookupId,
 } from '@/lib/run/problemSourceAvailability';
 import { cn } from '@/lib/utils/cn';
-import { useOptionalWorkspaceNavigation } from '@/store/workspace';
-import { useLearningStateResolver } from '@/store/study';
+import {
+  useLearningStateResolver,
+  useOptionalWorkspaceNavigation,
+} from '@/shell/memoryLanguageHostSeam';
 import { useFeatureFlag } from '@/platform/config/useSiteConfigFeatures';
 import {
   catalogLockPresentation,
   ContentLockChip,
-  useLockHold,
-} from '@/surfaces/commerce/billing/cards/ContentLockChip';
-import { useCatalogItemVerdict } from '@/surfaces/learning/learn/premium/CatalogItemGate';
-import { MemoryRoomDialogShell } from '@/surfaces/learning/learn/memory-room/MemoryRoomDialogShell';
-import { MemoryRoomSceneProvider } from '../rooms/house';
-import { useEntitledMemoryRoomWalkFrom } from '../house/useEntitledMemoryRoomWalk';
-import { useMemoryRoomView } from '../house/useMemoryRoomView';
-import {
-  useMemoryRoomWalk,
-  type MemoryRoomDoor,
-} from '@/surfaces/learning/learn/memory-rooms/useMemoryRoomWalk';
-import {
   doorForItem,
+  PROGRESS_LABEL,
+  progressOf,
+  RELATION_ICON,
   roomAvailability,
   SIMILAR_MODE_LABEL,
   SIMILAR_MODES,
   type SimilarMode,
-} from '@/surfaces/learning/learn/similar/similarKinship';
-import { useSimilarDialogNeighbours } from '@/surfaces/learning/learn/similar/useSimilarDialogNeighbours';
-import {
-  PROGRESS_LABEL,
-  progressOf,
-  RELATION_ICON,
   SimilarNotice as Notice,
-} from '@/surfaces/learning/learn/similar/similarParts';
+  useCatalogItemVerdict,
+  useLockHold,
+  useSimilarDialogNeighbours,
+} from '@/shell/memoryLanguageAccessSeam';
+import {
+  MemoryRoomDialogShell,
+  type MemoryRoomDoor,
+  useMemoryRoomWalk,
+} from '@/shell/memoryLanguageRoomSeam';
+import { MemoryRoomSceneProvider } from '../rooms/house';
+import { useEntitledMemoryRoomWalkFrom } from '../house/useEntitledMemoryRoomWalk';
+import { useMemoryRoomView } from '../house/useMemoryRoomView';
 import {
   createSimilarDialogKeyHandler,
   MODE_ICON,

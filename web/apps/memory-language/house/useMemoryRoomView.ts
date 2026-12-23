@@ -8,19 +8,23 @@
  */
 import { useMemo } from 'react';
 import { useMemoryRoomOverlayVersion } from '@/lib/memory/memoryRoomOverlayStore';
-import { hasPublishedSceneBookMemoryRooms } from '@/content/memoryRooms/sceneBookMemoryRoomVariants';
+import { hasPublishedSceneBookMemoryRooms } from '@/shell/memoryLanguageContentSeam';
 import { roomHookLine } from '@/lib/memory/roomHookCopy';
-import { useMemoryRoomChoice } from '@/store/persistence/memoryRoomChoices';
-import { usePersonalizationAccess } from '@/hooks/usePersonalizationAccess';
+import { useMemoryRoomChoice, usePersonalizationAccess } from '@/shell/memoryLanguageHostSeam';
 import { useAuthOptional } from '@/platform/session/authContext';
-import type { ProblemMemoryRoom } from '@/surfaces/learning/learn/memory-room/problemMemoryRooms';
 import {
+  depthSceneOf,
+  loadsLocalDepthPreviews,
+  type MemoryRoomDoor,
+  type ProblemMemoryRoom,
   problemMemoryRoomsForPayload,
   problemMemoryRoomsFromPublicArt,
   resolveEntitledProblemMemoryRoom,
-} from '@/surfaces/learning/learn/memory-room/entitledProblemMemoryRooms';
+  useDepthRooms,
+  withDepthScene,
+  withSceneBookMemoryRoom,
+} from '@/shell/memoryLanguageRoomSeam';
 import { useMemoryRoomSceneSpec } from '../rooms/useMemoryRoomSceneSpec';
-import { withSceneBookMemoryRoom } from '@/surfaces/learning/learn/memory-room/localSceneBookMemoryRooms';
 import {
   localLegacySortingLineupRoom,
   resolveLocalSortingLineupRooms,
@@ -28,20 +32,14 @@ import {
 } from '../rooms/localLegacySortingLineupRooms';
 import type { MemoryRoomSceneBase, MemoryRoomSceneSpec } from '../rooms';
 import { useMemoryRoomPayload } from '../rooms/house';
-import { useCatalogItemVerdict } from '@/surfaces/learning/learn/premium/CatalogItemGate';
 import {
   DEPTH_ROOMS,
   PREMIUM_CONTENT,
   PROBLEM_SCENES,
+  useCatalogItemVerdict,
   usePremiumFeature,
-} from '@/surfaces/learning/learn/premium/premiumFeatures';
+} from '@/shell/memoryLanguageAccessSeam';
 import type { MemoryRoomPayload } from '@/lib/memory/roomSpec';
-import {
-  loadsLocalDepthPreviews,
-  type MemoryRoomDoor,
-} from '@/surfaces/learning/learn/memory-rooms/useMemoryRoomWalk';
-import { depthSceneOf, withDepthScene } from '@/surfaces/learning/learn/memory-room/depthRoomScene';
-import { useDepthRooms } from '@/surfaces/learning/learn/memory-room/useDepthRooms';
 
 export type MemoryRoomView = Readonly<{
   door: MemoryRoomDoor;

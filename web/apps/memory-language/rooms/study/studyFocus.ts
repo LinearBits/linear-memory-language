@@ -11,7 +11,7 @@ import type {
   MemoryRoomHotspot,
   MemoryRoomSceneFact,
   MemoryRoomSceneSpec,
-} from '@/surfaces/learning/learn/memory-room/decoder/types';
+} from '@/shell/memoryLanguageRoomSeam';
 
 /**
  * A slot name as the learner reads it. Shared with the sentence strip so the

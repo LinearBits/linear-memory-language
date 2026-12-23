@@ -24,11 +24,13 @@ import {
   MemoryRoomStudyPlate,
   MemoryRoomStudyRail,
 } from '../../rooms/houseConsole';
-import { OrbitButton } from '@/surfaces/learning/learn/orbit/OrbitButton';
-import { OrbitReactionBar } from '@/surfaces/learning/learn/orbit/OrbitReactionBar';
+import {
+  MemoryRoomOperatorInfo,
+  OrbitButton,
+  OrbitReactionBar,
+} from '@/shell/memoryLanguageStudySeam';
 import { useMemoryRoomStudy } from '../../rooms/study';
-import { MemoryRoomOperatorInfo } from '@/surfaces/learning/learn/operator/MemoryRoomOperatorInfo';
-import { TOUR_ANCHORS, tourAnchor } from '@/surfaces/learning/learn/tour';
+import { TOUR_ANCHORS, tourAnchor } from '@/shell/memoryLanguageAccessSeam';
 import { MemoryRoomsCaption } from '../MemoryRoomsCaption';
 import type { HouseDrawerPanel } from '../MemoryRoomsHouseDrawer';
 import { LensBar } from '../signs/LensBar';
@@ -40,7 +42,7 @@ import { SimilarFace } from '../similar/SimilarFace';
 import { CodeFace } from '../transmission/CodeFace';
 import { DecodeBeam } from '../transmission/DecodeBeam';
 import type { EntitledMemoryRoomWalk } from '../useEntitledMemoryRoomWalk';
-import type { MemoryRoomDoor } from '@/surfaces/learning/learn/memory-rooms/useMemoryRoomWalk';
+import type { MemoryRoomDoor } from '@/shell/memoryLanguageRoomSeam';
 import {
   CONSOLE_FACES,
   consolePanelId,

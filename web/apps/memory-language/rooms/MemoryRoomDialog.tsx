@@ -12,47 +12,50 @@ import {
   useOverlayParam,
 } from '@/lib/navigation/overlayRoute';
 import { canonicalItemId } from '@/lib/content/itemAliases';
-import { useMemoryRoomChoices } from '@/store/persistence/memoryRoomChoices';
-import { usePersonalizationAccess } from '@/hooks/usePersonalizationAccess';
-import { useOptionalWorkspaceNavigation } from '@/store/workspace';
-import { useProblemPagerNavigation, type StudioPagerDirection } from '@/hooks/useProblemPager';
-import { BrainIcon, CoinsIcon, LockIcon } from 'lucide-react';
-import { hasMemoryRoomSpecIdentity } from '@/content/memoryRoomSpecIdentities';
 import {
+  type StudioPagerDirection,
+  useMemoryRoomChoices,
+  useOptionalWorkspaceNavigation,
+  usePersonalizationAccess,
+  useProblemPagerNavigation,
+  useTokens,
+} from '@/shell/memoryLanguageHostSeam';
+import { BrainIcon, CoinsIcon, LockIcon } from 'lucide-react';
+import {
+  hasMemoryRoomSpecIdentity,
+  hasPublishedSceneBookMemoryRooms,
+} from '@/shell/memoryLanguageContentSeam';
+import {
+  depthSceneOf,
+  MemoryRoomDialogShell,
   MemoryRoomPreview,
+  problemMemoryRoomsForPayload,
+  problemMemoryRoomsFromPublicArt,
+  resolveEntitledProblemMemoryRoom,
+  useDepthRooms,
   useMemoryRoomPreview,
-} from '@/surfaces/learning/learn/memory-room/MemoryRoomPreview';
+} from '@/shell/memoryLanguageRoomSeam';
 import { useMemoryRoomOverlayVersion } from '@/lib/memory/memoryRoomOverlayStore';
-import { hasPublishedSceneBookMemoryRooms } from '@/content/memoryRooms/sceneBookMemoryRoomVariants';
 import { useMemoryRoomPayload } from './useMemoryRoomPayload';
 import { useFeatureFlag } from '@/platform/config/useSiteConfigFeatures';
 import { ensureMemoryRoomMirrorsLoaded } from '@/shell/config/loadMemoryRoomOverrides';
 import { useOptionalEntitlements } from '@linearbits/shared/billing/EntitlementsProvider';
 import { planPayloadUnread } from '@linearbits/shared/billing/helpers';
-import { useCatalogItemAccess } from '@/surfaces/learning/learn/premium/CatalogItemGate';
 import {
   DEPTH_ROOMS,
   PREMIUM_CONTENT,
   PROBLEM_SCENES,
+  tokenCount,
+  useCatalogItemAccess,
   usePremiumFeature,
-} from '@/surfaces/learning/learn/premium/premiumFeatures';
-import { tokenCount } from '@/surfaces/learning/learn/premium/unlockOutcome';
-import { useUnlockPrompt } from '@/surfaces/learning/learn/premium/unlockPrompt';
-import { useTokens } from '@/hooks/useTokens';
+  useUnlockPrompt,
+} from '@/shell/memoryLanguageAccessSeam';
 import { ProblemMemoryRoomViewer } from './ProblemMemoryRoomViewer';
 import { localWoodenRodRoom } from './localWoodenRodRoom';
 import { DepthRoomLockChip } from './DepthRoomLockChip';
-import { useDepthRooms } from '@/surfaces/learning/learn/memory-room/useDepthRooms';
-import { depthSceneOf } from '@/surfaces/learning/learn/memory-room/depthRoomScene';
-import { MemoryRoomDialogShell } from '@/surfaces/learning/learn/memory-room/MemoryRoomDialogShell';
 import { MemoryRoomDoorGlyph, UnpaintedFrameGlyph } from './MemoryRoomArt';
 import { clearMemoryRoomCache } from '@/platform/api/memoryRoomsApi';
 import './problem-memory-room-button.css';
-import {
-  problemMemoryRoomsForPayload,
-  problemMemoryRoomsFromPublicArt,
-  resolveEntitledProblemMemoryRoom,
-} from '@/surfaces/learning/learn/memory-room/entitledProblemMemoryRooms';
 
 /**
  * The memory-room chip for a problem this viewer cannot open: same brain, same

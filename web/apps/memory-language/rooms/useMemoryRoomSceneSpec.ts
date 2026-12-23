@@ -18,12 +18,13 @@ import { useMemoryRoomOverlayVersion } from '@/lib/memory/memoryRoomOverlayStore
 // Leaf modules, not the decoder barrel: this hook is re-exported by the
 // memory-room barrel, and the decoder barrel's components and stylesheet would
 // follow it into every dialog host that only wants the shell.
-import { applyAuthoredHotspots } from '@/surfaces/learning/learn/memory-room/decoder/hotspotPlacement';
-import { buildMemoryRoomSceneSpec } from '@/surfaces/learning/learn/memory-room/decoder/roomDecodeRegistry';
-import type {
-  MemoryRoomSceneBase,
-  MemoryRoomSceneSpec,
-} from '@/surfaces/learning/learn/memory-room/decoder/types';
+import {
+  applyAuthoredHotspots,
+  buildMemoryRoomSceneSpec,
+  loadMemoryRoomSpecDecode,
+  type MemoryRoomSceneBase,
+  type MemoryRoomSceneSpec,
+} from '@/shell/memoryLanguageRoomSeam';
 
 export type MemoryRoomSceneInput = Readonly<{
   base: MemoryRoomSceneBase;
@@ -57,7 +58,7 @@ function useAuthoredScene(
       return;
     }
     let cancelled = false;
-    void import('@/surfaces/learning/learn/memory-room/decoder/specDecode')
+    void loadMemoryRoomSpecDecode()
       .then((module) =>
         // A room closed before the decoder chunk arrived must not process its
         // old payload. No published plate means there is nothing

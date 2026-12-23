@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { RotateCcwIcon } from 'lucide-react';
-import type { TwoPointerMemoryEntry } from '@/content/twoPointerMemoryFamily';
+import type { TwoPointerMemoryEntry } from '@/shell/memoryLanguageContentSeam';
 
 /** Two arrows closing on a pair — the family's one idea, drawn. */
 function ConvergingPointersGlyph() {

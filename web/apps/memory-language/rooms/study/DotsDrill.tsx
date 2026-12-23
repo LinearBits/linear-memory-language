@@ -9,12 +9,9 @@ import {
 } from 'react';
 import { CrosshairIcon, MapPinIcon } from 'lucide-react';
 import { useMemoryRoomScene } from '../decoder/MemoryRoomSceneProvider';
-import type {
-  MemoryRoomHotspot,
-  MemoryRoomSceneSpec,
-} from '@/surfaces/learning/learn/memory-room/decoder/types';
-import { recordDrillScore } from '@/surfaces/learning/learn/memory-room/study/drillScores';
-import { usePersonalizationAccess } from '@/hooks/usePersonalizationAccess';
+import type { MemoryRoomHotspot, MemoryRoomSceneSpec } from '@/shell/memoryLanguageRoomSeam';
+import { recordDrillScore } from '@/shell/memoryLanguageStudySeam';
+import { usePersonalizationAccess } from '@/shell/memoryLanguageHostSeam';
 import { SaveToAccountHint } from '@/shell/SaveToAccountHint';
 import {
   meanPlacementScore,

@@ -1,12 +1,13 @@
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { canonicalItemId } from '@/lib/content/itemAliases';
 import { useDrillLog, useRecallLog } from '../rooms/house';
-import { usePersonalizationAccess } from '@/hooks/usePersonalizationAccess';
+import { usePersonalizationAccess } from '@/shell/memoryLanguageHostSeam';
 import { SaveToAccountHint } from '@/shell/SaveToAccountHint';
 import {
   buildTonightsWalk,
+  type MemoryRoomDoor,
   type TonightSource,
-} from '@/surfaces/learning/learn/memory-rooms/buildTonightsWalk';
+} from '@/shell/memoryLanguageRoomSeam';
 import { useTonightWalkInput } from './tonightWalkInput';
 import {
   clearSessionPlan,
@@ -15,7 +16,6 @@ import {
   type SessionPlan,
 } from './sessionPlan';
 import type { EntitledMemoryRoomWalk } from './useEntitledMemoryRoomWalk';
-import type { MemoryRoomDoor } from '@/surfaces/learning/learn/memory-rooms/useMemoryRoomWalk';
 
 /**
  * The session planner — tonight's walk, start to wrap-up.

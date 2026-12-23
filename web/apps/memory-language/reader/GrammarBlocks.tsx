@@ -2,7 +2,7 @@ import type {
   GrammarBlock,
   GrammarListItem,
   MemoryRoomGrammar,
-} from '@/content/memoryRoomGrammar/types';
+} from '@/shell/memoryLanguageContentSeam';
 import { InlineMd } from './InlineMd';
 
 /**

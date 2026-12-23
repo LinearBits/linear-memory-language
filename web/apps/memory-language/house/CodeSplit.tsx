@@ -9,7 +9,7 @@ import {
   type MutableRefObject,
   type ReactNode,
 } from 'react';
-import { HighlightedCode } from '@/components/code/HighlightedCode';
+import { HighlightedCode } from '@/shell/memoryLanguageUiSeam';
 import { compareCode, type CodeLink, type CodeSimilarity } from '@/lib/echoes/pairSimilarity';
 import { isEditableTarget } from '@/lib/utils/keyboard';
 import { useReducedMotion } from '@/lib/utils/useReducedMotion';
@@ -20,12 +20,8 @@ import {
   useMemoryRoomSolution,
   type MemoryRoomSolution,
 } from '../rooms/house';
-import {
-  ContentLockChip,
-  lockChipKind,
-  type LockChipKind,
-} from '@/surfaces/commerce/billing/cards/ContentLockChip';
-import type { MemoryRoomDoor } from '@/surfaces/learning/learn/memory-rooms/useMemoryRoomWalk';
+import { ContentLockChip, lockChipKind, type LockChipKind } from '@/shell/memoryLanguageAccessSeam';
+import type { MemoryRoomDoor } from '@/shell/memoryLanguageRoomSeam';
 import { CodeSplitDock } from './CodeSplitDock';
 import { CodeSplitHeader, STRENGTH_ORDER } from './CodeSplitHeader';
 import { CodeSplitPane, toneStyle } from './CodeSplitPane';

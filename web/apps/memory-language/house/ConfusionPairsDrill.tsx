@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { DoorOpenIcon, ImageOffIcon, RotateCcwIcon } from 'lucide-react';
-import { useSimilarProblems } from '@/content/similarProblems';
+import { useSimilarProblems } from '@/shell/memoryLanguageContentSeam';
 import { MemoryRoomPhotoStage, MemoryRoomSceneProvider, recordDrillScore } from '../rooms/house';
 import { memoryRoomPlateSrcAttrs } from '@/lib/memory/memoryRoomPlate';
 import {
@@ -12,8 +12,8 @@ import {
 } from './confusionPairs';
 import type { EntitledMemoryRoomWalk } from './useEntitledMemoryRoomWalk';
 import { useMemoryRoomView, type MemoryRoomView } from './useMemoryRoomView';
-import type { MemoryRoomDoor } from '@/surfaces/learning/learn/memory-rooms/useMemoryRoomWalk';
-import { usePersonalizationAccess } from '@/hooks/usePersonalizationAccess';
+import type { MemoryRoomDoor } from '@/shell/memoryLanguageRoomSeam';
+import { usePersonalizationAccess } from '@/shell/memoryLanguageHostSeam';
 import { SaveToAccountHint } from '@/shell/SaveToAccountHint';
 
 /**

@@ -14,7 +14,7 @@ import { MemoryRoomPhotoStage } from '../decoder/MemoryRoomPhotoStage';
 import { MemoryRoomPlateFooter } from '../decoder/MemoryRoomPlateFooter';
 import { memoryRoomPlateAlignment } from '../decoder/plateClaim';
 import { memoryRoomPlateSrcAttrs } from '@/lib/memory/memoryRoomPlate';
-import { TWO_POINTER_MEMORY_BY_ID } from '@/content/twoPointerMemoryFamily';
+import { TWO_POINTER_MEMORY_BY_ID } from '@/shell/memoryLanguageContentSeam';
 import { TwoPointerRoomStructureReference } from '../TwoPointerRoomStructureReference';
 import { useMemoryRoomScene } from '../decoder/MemoryRoomSceneProvider';
 import { memoryRoomChoiceLabel } from '../memoryRoomSolutionLabels';
@@ -24,7 +24,7 @@ import { MemoryRoomDotsDrill } from './DotsDrill';
 import { MemoryRoomPick } from './MemoryRoomPick';
 import { TwoPointerInferenceCard } from './TwoPointerInferenceCard';
 import { useMemoryRoomStudy, useMemoryRoomStudyActivity } from './MemoryRoomStudyContext';
-import { PhotoSceneOverlay } from '@/components/shared/PhotoSceneOverlay';
+import { PhotoSceneOverlay } from '@/shell/memoryLanguageUiSeam';
 
 /**
  * The painting — the thing the whole surface exists to show.

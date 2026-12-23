@@ -1,12 +1,9 @@
 import { useMemo, type ReactNode } from 'react';
 import { ChevronLeftIcon, ChevronRightIcon, EyeIcon, HouseIcon, SearchIcon } from 'lucide-react';
 import { MemoryRoomDoorGlyph } from '../../rooms/MemoryRoomArt';
-import { TOUR_ANCHORS, tourAnchor } from '@/surfaces/learning/learn/tour';
+import { TOUR_ANCHORS, tourAnchor } from '@/shell/memoryLanguageAccessSeam';
 import { MemoryRoomsCaption } from '../MemoryRoomsCaption';
-import type {
-  MemoryRoomDoor,
-  MemoryRoomWalk,
-} from '@/surfaces/learning/learn/memory-rooms/useMemoryRoomWalk';
+import type { MemoryRoomDoor, MemoryRoomWalk } from '@/shell/memoryLanguageRoomSeam';
 import { WalkModePill, type WalkModePillProps } from './WalkModePill';
 
 export type HouseStripProps = Readonly<{

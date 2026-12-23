@@ -1,4 +1,4 @@
-import { MEMORY_LANGUAGE_CIPHER_ART } from '@/content/_generated/memoryLanguageCipherArt';
+import { MEMORY_LANGUAGE_CIPHER_ART } from '@/shell/memoryLanguageContentSeam';
 import type {
   MemoryLanguageQuizChoice,
   MemoryLanguageQuizQuestion,

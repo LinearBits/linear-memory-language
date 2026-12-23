@@ -1,5 +1,5 @@
 import { createContext, useContext, type ReactNode } from 'react';
-import type { MemoryRoomSceneFact } from '@/surfaces/learning/learn/memory-room/decoder/types';
+import type { MemoryRoomSceneFact } from '@/shell/memoryLanguageRoomSeam';
 
 export type MemoryRoomHelpExtraRow = Readonly<{ keys: string; label: string }>;
 

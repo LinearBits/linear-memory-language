@@ -2,10 +2,10 @@ import { useReaderWindow } from './useReaderWindow';
 import { ReaderWindowControls } from './ReaderWindowControls';
 import { useCallback, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { MEMORY_LANGUAGE_CIPHER_ART } from '@/content/_generated/memoryLanguageCipherArt';
+import { MEMORY_LANGUAGE_CIPHER_ART } from '@/shell/memoryLanguageContentSeam';
 import { PROGRAMMING_LANGUAGES, PROGRAMMING_LANGUAGE_LABELS } from '@/lib/programmingLanguage';
 import { keepFocusWhenDisabled } from '@/lib/utils/keepFocusWhenDisabled';
-import { ContentMark } from '@/components/shared/ContentMark';
+import { ContentMark } from '@/shell/memoryLanguageUiSeam';
 import {
   MEMORY_LANGUAGE_CODE_GUIDE_CHAPTERS,
   MEMORY_LANGUAGE_CODE_GUIDE_SPREADS,

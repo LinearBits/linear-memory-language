@@ -2,10 +2,10 @@ import { useCallback, useEffect, useRef, useSyncExternalStore } from 'react';
 import { isEditableTarget } from '@/lib/utils/keyboard';
 import {
   readStorageText,
+  STORAGE_KEYS,
   tryRemoveStorageValue,
   tryWriteStorageText,
-} from '@/store/persistence/storage';
-import { STORAGE_KEYS } from '@/store/storageKeys';
+} from '@/shell/memoryLanguageHostSeam';
 import type { ConsoleFace } from './consoleContext';
 
 const LETTER_KEYS_KEY = STORAGE_KEYS.MEMORY_ROOMS_LETTER_KEYS;

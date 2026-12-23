@@ -18,7 +18,7 @@ import {
   useMemoryRoomStudyActivity,
   type MemoryRoomSceneFocus,
 } from '../../rooms/houseConsole';
-import { TOUR_ANCHORS, tourAnchor } from '@/surfaces/learning/learn/tour';
+import { TOUR_ANCHORS, tourAnchor } from '@/shell/memoryLanguageAccessSeam';
 import { useRoomConsoleLaneFocus } from '../console/consoleContext';
 import { CipherSign } from './CipherSign';
 import { SIGN_LANE_LABEL, SIGN_LANES } from './lanes';

@@ -1,5 +1,9 @@
 import { useEffect, useState } from 'react';
-import { cipherArtSnapshot, loadCipherArt, type CipherArtManifest } from '@/content/cipherArt';
+import {
+  type CipherArtManifest,
+  cipherArtSnapshot,
+  loadCipherArt,
+} from '@/shell/memoryLanguageContentSeam';
 
 /**
  * The cipher-art manifest, or null until its chunk lands.

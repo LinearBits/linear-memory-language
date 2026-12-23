@@ -2,7 +2,7 @@ import { useSyncExternalStore } from 'react';
 import {
   MEMORY_LANGUAGE_PROGRESS_STORAGE_KEY,
   memoryLanguageGuestProgressSnapshot,
-} from '@/store/persistence/memoryLanguageGuestProgress';
+} from '@/shell/memoryLanguageHostSeam';
 
 /**
  * Which City Decoder questions this learner has already passed, so a room can

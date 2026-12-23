@@ -1,7 +1,7 @@
 import { useMemoryRoomPayload } from '../rooms/house';
-import { hasMemoryRoomSpecIdentity } from '@/content/memoryRoomSpecIdentities';
+import { hasMemoryRoomSpecIdentity } from '@/shell/memoryLanguageContentSeam';
 import { CodeSplit } from './CodeSplit';
-import type { MemoryRoomDoor } from '@/surfaces/learning/learn/memory-rooms/useMemoryRoomWalk';
+import type { MemoryRoomDoor } from '@/shell/memoryLanguageRoomSeam';
 import { MemoryRoomsCaption } from './MemoryRoomsCaption';
 
 /**

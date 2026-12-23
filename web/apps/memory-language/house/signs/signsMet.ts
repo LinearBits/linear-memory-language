@@ -8,9 +8,13 @@
  * and capped so a long walk through the house cannot grow it without bound.
  */
 import { useCallback, useSyncExternalStore } from 'react';
-import { usePersonalizationAccess } from '@/hooks/usePersonalizationAccess';
-import { readStorageText, removeStorageValue, writeStorageText } from '@/store/persistence/storage';
-import { STORAGE_KEYS } from '@/store/storageKeys';
+import {
+  readStorageText,
+  removeStorageValue,
+  STORAGE_KEYS,
+  usePersonalizationAccess,
+  writeStorageText,
+} from '@/shell/memoryLanguageHostSeam';
 import { onAccountStateCleared } from '@/lib/session/accountStateCleared';
 
 const KEY = STORAGE_KEYS.MEMORY_ROOMS_SIGNS_MET;

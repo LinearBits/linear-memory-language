@@ -1,5 +1,7 @@
-import { MEMORY_LANGUAGE_QUIZ_IMAGES } from '@/content/_generated/memoryLanguageQuizImages';
-import { MEMORY_LANGUAGE_CIPHER_ART } from '@/content/_generated/memoryLanguageCipherArt';
+import {
+  MEMORY_LANGUAGE_CIPHER_ART,
+  MEMORY_LANGUAGE_QUIZ_IMAGES,
+} from '@/shell/memoryLanguageContentSeam';
 import { CIPHER_THUMB } from '@/lib/memory/cipherArtGeometry';
 import { cipherQuestion } from './memoryLanguageCipherQuestion';
 import type {

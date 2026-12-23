@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useCatalog } from '@/content/catalogLive';
+import { hasMemoryRoomSpecIdentity, useCatalog } from '@/shell/memoryLanguageContentSeam';
 import { canonicalItemId } from '@/lib/content/itemAliases';
-import { hasMemoryRoomSpecIdentity } from '@/content/memoryRoomSpecIdentities';
 import {
   isMemoryRoomsFoyerTarget,
   memoryRoomsUrlIsHosted,
@@ -10,23 +9,24 @@ import {
 } from '@/lib/navigation/memoryRoomsRoute';
 import { closeAuthDialog, openAuthDialog } from '@/platform/session/authDialogStore';
 import { useAuthOptional } from '@/platform/session/authContext';
-import { usePersonalizationAccess } from '@/hooks/usePersonalizationAccess';
-import { useOptionalPremiumUpgrade } from '@/store/billing/premiumUpgradeContext';
-import { useCatalogItemVerdict } from '@/surfaces/learning/learn/premium/CatalogItemGate';
+import {
+  practiceWalkIds,
+  useGalleryPagerSession,
+  useOptionalPremiumUpgrade,
+  usePagerScopeDeps,
+  usePersonalizationAccess,
+} from '@/shell/memoryLanguageHostSeam';
 import {
   PREMIUM_CONTENT,
   PROBLEM_SCENES,
-  usePremiumFeature,
-} from '@/surfaces/learning/learn/premium/premiumFeatures';
-import { useUnlockOffer } from '@/surfaces/learning/learn/premium/unlockOutcome';
-import { useLockedAccessPrompt } from '@/surfaces/learning/learn/premium/useLockedAccessPrompt';
-import {
   TOKEN_ACTION_PROBLEM_UNLOCK,
   TOKEN_TARGET_PROBLEM,
-} from '@/surfaces/learning/learn/tokens/tokenActions';
-import { useProblemTokenAccess } from '@/surfaces/learning/learn/tokens/useProblemTokenAccess';
-import { useGalleryPagerSession } from '@/store/study/galleryPagerSession';
-import { practiceWalkIds, usePagerScopeDeps } from '@/store/study/pagerItems';
+  useCatalogItemVerdict,
+  useLockedAccessPrompt,
+  usePremiumFeature,
+  useProblemTokenAccess,
+  useUnlockOffer,
+} from '@/shell/memoryLanguageAccessSeam';
 import { readLastDoor, writeLastDoor } from './lastDoor';
 import { useSessionPlan } from './sessionPlan';
 import { useScopedMemoryRoomWalk } from './useScopedMemoryRoomWalk';
@@ -42,9 +42,9 @@ import {
 } from './useMemoryRoomsShortcuts';
 import {
   buildMemoryRoomWalk,
-  useMemoryRoomWalk,
   type MemoryRoomDoor,
-} from '@/surfaces/learning/learn/memory-rooms/useMemoryRoomWalk';
+  useMemoryRoomWalk,
+} from '@/shell/memoryLanguageRoomSeam';
 import type { SidePanel } from './MemoryRoomsWorkspace';
 
 export interface MemoryRoomsPageStateOptions {

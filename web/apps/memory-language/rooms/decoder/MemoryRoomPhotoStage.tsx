@@ -1,6 +1,6 @@
 import { useMemo, type CSSProperties, type ReactNode } from 'react';
 import { BrainCircuitIcon, MapPinIcon } from 'lucide-react';
-import { ContentMark } from '@/components/shared/ContentMark';
+import { ContentMark } from '@/shell/memoryLanguageUiSeam';
 import { hasBinarySearchTray, MemoryRoomBinarySearchTray } from './MemoryRoomBinarySearchTray';
 import { useMemoryRoomFocusTargetMounted } from './MemoryRoomFocusTargets';
 import { useMemoryRoomScene } from './MemoryRoomSceneProvider';

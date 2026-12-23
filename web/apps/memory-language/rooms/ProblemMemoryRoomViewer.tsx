@@ -5,15 +5,16 @@ import { ExternalLinkIcon } from 'lucide-react';
 import { memoryHubPath } from '@/lib/navigation/memoryHubRoute';
 import { memoryRoomsHashBody } from '@/lib/navigation/memoryRoomsRoute';
 import {
-  MemoryRoomDialogShell,
+  depthSceneOf,
   type MemoryRoomDialogContext,
-} from '@/surfaces/learning/learn/memory-room/MemoryRoomDialogShell';
+  MemoryRoomDialogShell,
+  withDepthScene,
+  withSceneBookMemoryRoom,
+} from '@/shell/memoryLanguageRoomSeam';
 import { MemoryRoomPager } from './MemoryRoomPager';
 import { memoryRoomSolutionLabel } from './memoryRoomSolutionLabels';
 import { useMemoryRoomSceneSpec } from './useMemoryRoomSceneSpec';
 import { WOODEN_ROD_ROOM_ID, WOODEN_ROD_TURN } from './localWoodenRodRoom';
-import { withSceneBookMemoryRoom } from '@/surfaces/learning/learn/memory-room/localSceneBookMemoryRooms';
-import { depthSceneOf, withDepthScene } from '@/surfaces/learning/learn/memory-room/depthRoomScene';
 import { useMemoryRoomScene } from './decoder';
 import {
   MemoryRoomPlateAsides,

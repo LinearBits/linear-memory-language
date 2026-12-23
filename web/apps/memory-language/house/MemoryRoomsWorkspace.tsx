@@ -21,7 +21,7 @@ import {
 } from './console/consoleControls';
 import { CompareRail } from './console/CompareRail';
 import { HouseStrip } from './hud/HouseStrip';
-import { clearGalleryPagerSession } from '@/store/study/galleryPagerSession';
+import { clearGalleryPagerSession } from '@/shell/memoryLanguageHostSeam';
 import { MemoryRoomsHouseDrawer, type HouseDrawerPanel } from './MemoryRoomsHouseDrawer';
 import type { SessionPlan } from './sessionPlan';
 import { CityDecoderLauncher } from './signs/CityDecoderLauncher';
@@ -40,10 +40,7 @@ import {
 } from './workspaceSlots';
 import type { DueMemoryRoomWalk } from './useDueMemoryRoomWalk';
 import type { EntitledMemoryRoomWalk } from './useEntitledMemoryRoomWalk';
-import type {
-  MemoryRoomDoor,
-  MemoryRoomWalk,
-} from '@/surfaces/learning/learn/memory-rooms/useMemoryRoomWalk';
+import type { MemoryRoomDoor, MemoryRoomWalk } from '@/shell/memoryLanguageRoomSeam';
 
 const CodeCompare = lazy(() =>
   import('./CodeCompare').then((module) => ({ default: module.CodeCompare })),

@@ -8,27 +8,27 @@ import {
   LockIcon,
 } from 'lucide-react';
 import { DifficultyChip } from '@linearbits/design/components';
-import type { SimilarProblem } from '@/content/similarProblems';
-import type { TwoPointerMemoryEntry } from '@/content/twoPointerMemoryFamily';
-import type { Item } from '@/content/types';
-import { ProblemGlyph } from '@/surfaces/learning/learn/marks/ProblemGlyph';
-import type { MemoryRoomDoor } from '@/surfaces/learning/learn/memory-rooms/useMemoryRoomWalk';
+import type {
+  Item,
+  SimilarProblem,
+  TwoPointerMemoryEntry,
+} from '@/shell/memoryLanguageContentSeam';
 import {
   difficultyStep,
   kinTags,
-  RELATION_REASON,
-  sameComplexity,
-  splitTags,
-  type RoomAvailability,
-  type SimilarMode,
-} from '@/surfaces/learning/learn/similar/similarKinship';
-import { pluginMetaFor } from './similarMeta';
-import {
+  ProblemGlyph,
   PROGRESS_LABEL,
   ProgressGlyph,
   RELATION_ICON,
+  RELATION_REASON,
+  type RoomAvailability,
+  sameComplexity,
+  type SimilarMode,
   type SimilarProgress,
-} from '@/surfaces/learning/learn/similar/similarParts';
+  splitTags,
+} from '@/shell/memoryLanguageAccessSeam';
+import type { MemoryRoomDoor } from '@/shell/memoryLanguageRoomSeam';
+import { pluginMetaFor } from './similarMeta';
 
 const ROOM_STATUS: Readonly<Record<RoomAvailability, string>> = {
   open: 'Memory room',

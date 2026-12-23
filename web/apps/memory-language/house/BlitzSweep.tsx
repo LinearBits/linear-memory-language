@@ -19,10 +19,10 @@ import {
 // Live, not sampled: the countdown must stop the moment the OS setting flips.
 import { useReducedMotion } from '@/lib/utils/useReducedMotion';
 import { writeMemoryRoomsHash } from '@/lib/navigation/memoryRoomsRoute';
-import { ContentMark } from '@/components/shared/ContentMark';
+import { ContentMark } from '@/shell/memoryLanguageUiSeam';
 import { memoryRoomPlateSrcAttrs } from '@/lib/memory/memoryRoomPlate';
 import { MEMORY_ROOM_HOUSE_SCORE_ID, recordDrillScore } from '../rooms/house';
-import { usePersonalizationAccess } from '@/hooks/usePersonalizationAccess';
+import { usePersonalizationAccess } from '@/shell/memoryLanguageHostSeam';
 import { SaveToAccountHint } from '@/shell/SaveToAccountHint';
 import {
   buildSweep,
@@ -35,7 +35,7 @@ import {
 import { BlitzSweepEmpty, BlitzSweepShell } from './BlitzSweepShell';
 import type { EntitledMemoryRoomWalk } from './useEntitledMemoryRoomWalk';
 import { useMemoryRoomView } from './useMemoryRoomView';
-import type { MemoryRoomDoor } from '@/surfaces/learning/learn/memory-rooms/useMemoryRoomWalk';
+import type { MemoryRoomDoor } from '@/shell/memoryLanguageRoomSeam';
 
 /**
  * Blitz sweep — name the turn, against the clock, across many rooms.

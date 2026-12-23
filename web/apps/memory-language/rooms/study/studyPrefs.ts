@@ -8,8 +8,12 @@
  */
 import { useCallback, useSyncExternalStore } from 'react';
 import { normalizeProgrammingLanguage, type ProgrammingLanguage } from '@/lib/programmingLanguage';
-import { readStorageText, removeStorageValue, writeStorageText } from '@/store/persistence/storage';
-import { usePersonalizationAccess } from '@/hooks/usePersonalizationAccess';
+import {
+  readStorageText,
+  removeStorageValue,
+  usePersonalizationAccess,
+  writeStorageText,
+} from '@/shell/memoryLanguageHostSeam';
 
 export const MEMORY_ROOM_ANNOTATIONS_KEY = 'linear-pad:memory-room:annotations';
 export const MEMORY_ROOM_CODE_LANGUAGE_KEY = 'linear-pad:memory-room:code-language';

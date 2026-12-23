@@ -7,7 +7,7 @@ import { useMemoryRoomScene } from '../../rooms/houseConsole';
 import { useRoomConsole } from '../console/consoleContext';
 import { SimilarRooms, useSimilarRoomEntries, type SimilarRoomEntry } from '../SimilarRooms';
 import type { EntitledMemoryRoomWalk } from '../useEntitledMemoryRoomWalk';
-import type { MemoryRoomDoor } from '@/surfaces/learning/learn/memory-rooms/useMemoryRoomWalk';
+import type { MemoryRoomDoor } from '@/shell/memoryLanguageRoomSeam';
 import { KinSigns } from './KinSigns';
 import type { KinshipVerdict } from './roomKinship';
 

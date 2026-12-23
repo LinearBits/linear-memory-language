@@ -1,4 +1,4 @@
-import { ContentMark } from '@/components/shared/ContentMark';
+import { ContentMark } from '@/shell/memoryLanguageUiSeam';
 import { useDecorativeClip } from './useDecorativeClip';
 
 /**

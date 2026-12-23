@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { SearchIcon } from 'lucide-react';
 import { canonicalItemId } from '@/lib/content/itemAliases';
-import type { HouseIndexWing } from '@/surfaces/learning/learn/memory-rooms/houseIndex';
+import type { HouseIndexWing } from '@/shell/memoryLanguageRoomSeam';
 
 const EXPAND_FLOORS_BELOW = 48;
 

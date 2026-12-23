@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { apiUrl } from '@linearbits/shared/api/request';
-import { parseGrammarMarkdown } from '@/content/memoryRoomGrammar/parseGrammarMarkdown';
-import type { GrammarSection } from '@/content/memoryRoomGrammar/types';
+import { type GrammarSection, parseGrammarMarkdown } from '@/shell/memoryLanguageContentSeam';
 import { GrammarBlocks } from '@memory/reader/GrammarBlocks';
 import { MemoryLanguageAssetExplorer, type PhotoCatalog } from './MemoryLanguageAssetExplorer';
 import './memoryLanguageReview2026_10_24.css';

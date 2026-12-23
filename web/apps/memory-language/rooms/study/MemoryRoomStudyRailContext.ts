@@ -1,6 +1,6 @@
 import { createContext, useContext, type ReactNode } from 'react';
 import type { MemoryRoomSceneMode } from '../decoder/MemoryRoomSceneProvider';
-import type { MemoryRoomSceneSpec } from '@/surfaces/learning/learn/memory-room/decoder/types';
+import type { MemoryRoomSceneSpec } from '@/shell/memoryLanguageRoomSeam';
 
 /**
  * Lifted out of MemoryRoomStudyRail so the toolbar can read the hosted tab

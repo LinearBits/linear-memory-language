@@ -3,7 +3,7 @@ import { rovingKeyDown } from '@/lib/utils/rovingFocus';
 import { SpatialFace } from '../signs/SpatialFace';
 import { SimilarFace } from '../similar/SimilarFace';
 import type { EntitledMemoryRoomWalk } from '../useEntitledMemoryRoomWalk';
-import type { MemoryRoomDoor } from '@/surfaces/learning/learn/memory-rooms/useMemoryRoomWalk';
+import type { MemoryRoomDoor } from '@/shell/memoryLanguageRoomSeam';
 import './memory-rooms-console.css';
 
 export type CompareRailFace = 'decode' | 'similar';

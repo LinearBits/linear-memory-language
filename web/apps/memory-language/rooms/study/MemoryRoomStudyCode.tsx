@@ -1,24 +1,26 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef } from 'react';
-import { TypeAlongSurfaceSlot } from '@/components/shared/surfaceSlots';
+import {
+  ensureTypeAlongCssLoaded,
+  HighlightedCode,
+  TypeAlongSurfaceSlot,
+} from '@/shell/memoryLanguageUiSeam';
 import { BrainCircuitIcon, ChevronUpIcon, Code2Icon, Loader2Icon } from 'lucide-react';
 import { readReducedMotion } from '@/lib/utils/useReducedMotion';
 // The leaf, not the `@/components/code` barrel: the barrel re-exports the
 // CodeMirror editors, and this pane is mounted from every problem masthead.
-import { HighlightedCode } from '@/components/code/HighlightedCode';
 import { CodeLanguageDock } from '@/shell/chrome/CodeLanguageDock';
-import { useCatalogItemAccess } from '@/surfaces/learning/learn/premium/CatalogItemGate';
-import { usePersonalizationAccess } from '@/hooks/usePersonalizationAccess';
-import { useFeatureFlag } from '@/platform/config/useSiteConfigFeatures';
+import { useCatalogItemAccess } from '@/shell/memoryLanguageAccessSeam';
 import {
   disposeSession,
   ensureSession,
   type TaSessionInputs,
-} from '@/store/typealong/typeAlongSession';
-import { ensureTypeAlongCssLoaded } from '@/styles/ensureWorkspaceCss';
+  usePersonalizationAccess,
+} from '@/shell/memoryLanguageHostSeam';
+import { useFeatureFlag } from '@/platform/config/useSiteConfigFeatures';
 import { useMemoryRoomScene } from '../decoder/MemoryRoomSceneProvider';
 import { useMemoryRoomStudy } from './MemoryRoomStudyContext';
 import { focusFor, focusMatches, orderedFacts, relatedHotspot } from './studyFocus';
-import { formatStepCode } from '@/surfaces/learning/learn/memory-room/study/formatStepCode';
+import { formatStepCode } from '@/shell/memoryLanguageStudySeam';
 
 void ensureTypeAlongCssLoaded();
 

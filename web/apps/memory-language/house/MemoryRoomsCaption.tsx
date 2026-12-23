@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
-import { buildWorkspaceEntryUrl } from '@/store/navigation/shareState';
-import type { MemoryRoomDoor } from '@/surfaces/learning/learn/memory-rooms/useMemoryRoomWalk';
+import { buildWorkspaceEntryUrl } from '@/shell/memoryLanguageHostSeam';
+import type { MemoryRoomDoor } from '@/shell/memoryLanguageRoomSeam';
 
 export type MemoryRoomsCaptionDensity = 'full' | 'chrome' | 'plaque';
 

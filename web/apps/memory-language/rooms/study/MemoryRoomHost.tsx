@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import type { ProblemMemoryRoom } from '@/lib/memory/problemMemoryRoom';
 import { MemoryRoomFocusTargetsProvider } from '../decoder/MemoryRoomFocusTargets';
-import type { MemoryRoomSceneSpec } from '@/surfaces/learning/learn/memory-room/decoder/types';
+import type { MemoryRoomSceneSpec } from '@/shell/memoryLanguageRoomSeam';
 import {
   MemoryRoomStudyProvider,
   type MemoryRoomSolutionPolicy,

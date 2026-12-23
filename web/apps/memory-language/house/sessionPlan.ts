@@ -17,9 +17,13 @@
  * Browser-local and versioned, so a future synced store can migrate it.
  */
 import { createHouseStore } from './houseStore';
-import { usePersonalizationAccess } from '@/hooks/usePersonalizationAccess';
-import { STORAGE_KEYS } from '@/store/storageKeys';
-import * as storage from '@/store/persistence/storage';
+import {
+  readStorageText,
+  removeStorageValue,
+  STORAGE_KEYS,
+  usePersonalizationAccess,
+  writeStorageText,
+} from '@/shell/memoryLanguageHostSeam';
 
 export const MEMORY_ROOM_SESSION_PLAN_KEY = STORAGE_KEYS.MEMORY_ROOM_SESSION_PLAN;
 
@@ -69,12 +73,11 @@ function normalize(value: unknown): SessionPlan | null {
   return { startedAt: plan.startedAt, itemIds, done };
 }
 
-const plans = createHouseStore<SessionPlan | null>(
-  MEMORY_ROOM_SESSION_PLAN_KEY,
-  null,
-  normalize,
-  storage,
-);
+const plans = createHouseStore<SessionPlan | null>(MEMORY_ROOM_SESSION_PLAN_KEY, null, normalize, {
+  readStorageText,
+  writeStorageText,
+  removeStorageValue,
+});
 export const readSessionPlan = plans.read;
 const writePlan = plans.write;
 
