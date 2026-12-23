@@ -53,6 +53,10 @@ export function CityPage({ embedded, chamber, onSelectChamber }: CityPageProps) 
   const [stageInView, setStageInView] = useState(true);
 
   const room = roomFor(city, chamber);
+  const roomIndex = Math.max(
+    0,
+    city.rooms.findIndex((candidate) => candidate.id === room.id),
+  );
 
   useEffect(() => {
     if (!embedded) return;
@@ -189,7 +193,7 @@ export function CityPage({ embedded, chamber, onSelectChamber }: CityPageProps) 
               className="btn btn-secondary btn-sm"
               style={{ flex: 1 }}
               onClick={() =>
-                handleSelect(city.rooms[(room.order + city.rooms.length - 2) % city.rooms.length]!.id)
+                handleSelect(city.rooms[(roomIndex + city.rooms.length - 1) % city.rooms.length]!.id)
               }
             >
               <IconArrowLeft width={15} height={15} />
@@ -199,7 +203,7 @@ export function CityPage({ embedded, chamber, onSelectChamber }: CityPageProps) 
               type="button"
               className="btn btn-primary btn-sm"
               style={{ flex: 1 }}
-              onClick={() => handleSelect(city.rooms[room.order % city.rooms.length]!.id)}
+              onClick={() => handleSelect(city.rooms[(roomIndex + 1) % city.rooms.length]!.id)}
             >
               Next
               <IconArrowRight width={15} height={15} />

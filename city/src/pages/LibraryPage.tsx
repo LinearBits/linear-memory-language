@@ -138,6 +138,17 @@ export function LibraryPage({
   useEffect(() => {
     if (!problem) return;
     const onKeyDown = (event: KeyboardEvent) => {
+      if (event.metaKey || event.ctrlKey || event.altKey) return;
+      const target = event.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
       if (event.key === 'ArrowRight' && selectedIndex >= 0 && selectedIndex < filtered.length - 1) {
         onSelectProblem(filtered[selectedIndex + 1].id);
       } else if (event.key === 'ArrowLeft' && selectedIndex > 0) {
@@ -337,6 +348,14 @@ export function LibraryPage({
               <dt>Setting</dt>
               <dd>{spec?.settingLine || selectedRoom.setting}</dd>
             </div>
+            {record?.id === problem && record.spec === null && (
+              <div className="detail-kv">
+                <dt>Room spec</dt>
+                <dd style={{ color: 'var(--crimson)' }}>
+                  Could not load full room details. Try reopening this room or refreshing.
+                </dd>
+              </div>
+            )}
             {spec?.data && (
               <div className="detail-kv">
                 <dt>Data staging</dt>

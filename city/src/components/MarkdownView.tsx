@@ -21,7 +21,7 @@ function renderInline(text: string, keyPrefix: string): ReactNode[] {
       const linkMatch = raw.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
       if (linkMatch) {
         const [, label, href] = linkMatch;
-        const safeHref = /^https?:\/\/|^#|^\//.test(href) ? href : '#';
+        const safeHref = /^(?:https?:\/\/|#|\/(?!\/))/.test(href) ? href : '#';
         const external = safeHref.startsWith('http');
         nodes.push(
           <a
@@ -232,7 +232,7 @@ export function MarkdownView({ markdown }: { markdown: string }) {
     while (
       i < lines.length &&
       lines[i].trim() !== '' &&
-      !/^(#{1,4}\s|```|\s*>\s?|\s*[-*]\s+|\s*\d+\.\s+)/.test(lines[i]) &&
+      !/^(#{1,4}\s|```|\s*>\s?|\s*[-*]\s+|\s*\d+\.\s+|\s*([-*_])\2{2,}\s*$)/.test(lines[i]) &&
       !(lines[i].includes('|') && i + 1 < lines.length && /^\s*\|?[\s:|-]+\|[\s:|-]*$/.test(lines[i + 1]))
     ) {
       paraLines.push(lines[i].trim());
