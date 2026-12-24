@@ -23,7 +23,7 @@ import {
   PRO_LOCK_SR_SUFFIX,
   ProLockBadge,
 } from '@linearbits/design/components/ProLockBadge';
-import { rovingKeyDown } from '@/lib/utils/rovingFocus';
+import { Tabs, type TabItem } from '@linearbits/sdk/ui';
 import { useFocusTrap } from '@/lib/utils/useFocusTrap';
 import { useMemoryRoomScene } from '../decoder/MemoryRoomSceneProvider';
 import { memoryRoomPlateClaim } from '../decoder/plateClaim';
@@ -293,73 +293,52 @@ export function MemoryRoomStudyRailTabList({
     domId,
   } = state;
   if (!current) return null;
-  const dockedAway = dockedIds.has(current.id) || railDockIds.has(current.id);
-  const listedSelectedId = dockedAway ? null : current.id;
-  const listedFocusId = listedSelectedId ?? panelTab?.id ?? roomTabs[0]?.id ?? houseTabs[0]?.id;
-  const dockSelectedId = railDockIds.has(current.id) ? current.id : null;
-  const selectedId = cluster === 'dock' ? dockSelectedId : listedSelectedId;
-  const focusTabId = cluster === 'dock' ? (dockSelectedId ?? railDockTabs[0]?.id) : listedFocusId;
-  if (cluster === 'dock' && !railDockTabs.length) return null;
+  const docked = cluster === 'dock';
+  const tabs = docked ? railDockTabs : [...roomTabs, ...houseTabs];
+  if (!tabs.length) return null;
+  const elsewhere = docked
+    ? !railDockIds.has(current.id)
+    : dockedIds.has(current.id) || railDockIds.has(current.id);
 
-  const renderTab = (candidate: MemoryRoomStudyRailTab) => {
-    const icon = railTabIcon(candidate);
-    const mark = extraIds.has(candidate.id) ? 'house' : 'room';
+  const items = tabs.map((candidate): TabItem => {
     const locked = candidate.id === 'notes' && notesLocked;
-    return (
-      <button
-        key={candidate.id}
-        type="button"
-        role="tab"
-        id={domId('panel', `${candidate.id}-tab`)}
-        aria-label={locked ? `${candidate.label}${PRO_LOCK_SR_SUFFIX}` : candidate.label}
-        title={candidate.label}
-        className={locked ? PRO_LOCK_HOST : undefined}
-        data-cluster={mark}
-        aria-selected={candidate.id === selectedId}
-        aria-controls={
-          candidate.presentation === 'sheet'
-            ? candidate.id === current.id
-              ? sheetId
-              : undefined
-            : panelId
-        }
-        tabIndex={candidate.id === focusTabId ? 0 : -1}
-        onClick={() => {
-          if (locked) {
-            onNotesLocked();
-            return;
-          }
-          if (sheetOpen && candidate.id === current.id) closeSheet();
-          else selectTab(candidate.id);
-        }}
-      >
-        {icon}
-        <span>{candidate.label}</span>
-        {locked ? <ProLockBadge /> : null}
-      </button>
-    );
+    const sheet = candidate.presentation === 'sheet';
+    return {
+      id: candidate.id,
+      label: candidate.label,
+      icon: railTabIcon(candidate),
+      badge: locked ? <ProLockBadge /> : null,
+      group: docked || roomTabs.includes(candidate) ? 'room' : 'house',
+      buttonProps: {
+        id: domId('panel', `${candidate.id}-tab`),
+        'aria-label': locked ? `${candidate.label}${PRO_LOCK_SR_SUFFIX}` : candidate.label,
+        'aria-controls': sheet ? (candidate.id === current.id ? sheetId : undefined) : panelId,
+        title: candidate.label,
+        className: locked ? PRO_LOCK_HOST : undefined,
+        'data-cluster': extraIds.has(candidate.id) ? 'house' : 'room',
+      },
+    };
+  });
+  const open = (id: string) => {
+    if (id === 'notes' && notesLocked) onNotesLocked();
+    else if (sheetOpen && id === current.id) closeSheet();
+    else selectTab(id);
   };
 
   return (
-    <div
+    <Tabs
+      unstyled
       className="mroom-rail__tabs"
-      role="tablist"
       aria-label={label}
-      onKeyDown={(event) => rovingKeyDown(event, '[role="tab"]', { orientation: 'horizontal' })}
-    >
-      {cluster === 'dock' ? (
-        <div className="mroom-rail__cluster">{railDockTabs.map(renderTab)}</div>
-      ) : (
-        <>
-          <div className="mroom-rail__cluster">{roomTabs.map(renderTab)}</div>
-          {houseTabs.length ? (
-            <div className="mroom-rail__cluster" data-cluster="house">
-              {houseTabs.map(renderTab)}
-            </div>
-          ) : null}
-        </>
-      )}
-    </div>
+      items={items}
+      value={elsewhere ? (panelTab?.id ?? '') : current.id}
+      noneSelected={elsewhere}
+      onChange={open}
+      groupProps={(group) => ({
+        className: 'mroom-rail__cluster',
+        'data-cluster': group === 'house' ? group : undefined,
+      })}
+    />
   );
 }
 
