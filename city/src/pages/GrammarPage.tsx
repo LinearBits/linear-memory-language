@@ -33,6 +33,8 @@ export function GrammarPage() {
   const [activeId, setActiveId] = useState<string>(readInitialSection);
   const [loaded, setLoaded] = useState<Record<string, GrammarSectionData>>({});
   const [loading, setLoading] = useState(false);
+  const [loadErrorId, setLoadErrorId] = useState<string | null>(null);
+  const [reloadNonce, setReloadNonce] = useState(0);
   const [tocOpen, setTocOpen] = useState(false);
 
   const filtered = useMemo(() => {
@@ -65,6 +67,7 @@ export function GrammarPage() {
     if (!loader) return;
     let alive = true;
     setLoading(true);
+    setLoadErrorId(null);
     loader()
       .then((mod) => {
         if (alive) {
@@ -73,12 +76,15 @@ export function GrammarPage() {
         }
       })
       .catch(() => {
-        if (alive) setLoading(false);
+        if (alive) {
+          setLoadErrorId(activeId);
+          setLoading(false);
+        }
       });
     return () => {
       alive = false;
     };
-  }, [activeId, loaded]);
+  }, [activeId, loaded, reloadNonce]);
 
   function selectSection(id: string) {
     setActiveId(id);
@@ -201,6 +207,18 @@ export function GrammarPage() {
             <p style={{ color: 'var(--ink-muted)' }}>Loading section…</p>
           ) : activeData ? (
             <MarkdownView markdown={activeData.markdown} />
+          ) : loadErrorId === activeMeta?.id ? (
+            <div className="empty-state">
+              <h3>Could not load section</h3>
+              <p>Check your connection and try loading this section again.</p>
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                onClick={() => setReloadNonce((n) => n + 1)}
+              >
+                Retry
+              </button>
+            </div>
           ) : (
             <p style={{ color: 'var(--ink-muted)' }}>Select a section to begin reading.</p>
           )}

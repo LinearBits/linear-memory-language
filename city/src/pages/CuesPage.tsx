@@ -24,10 +24,14 @@ export function CuesPage() {
   }, [hops, search]);
 
   function toggleReveal(id: string, next: 'hint' | 'full') {
-    setRevealed((prev) => ({
-      ...prev,
-      [id]: prev[id] === next ? undefined : next,
-    }) as Record<string, 'hint' | 'full'>);
+    setRevealed((prev) => {
+      if (prev[id] === next) {
+        const copy = { ...prev };
+        delete copy[id];
+        return copy;
+      }
+      return { ...prev, [id]: next };
+    });
   }
 
   return (
