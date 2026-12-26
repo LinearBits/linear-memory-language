@@ -90,7 +90,7 @@
    "impossible": "the index-2 cubby opens two lids, an old shared 4 scuff lies deep on the loop, and both walkers converge at the near 2",
    "means": "treat [1,3,4,2,2] as index links 0->1->3->2->4->2; slow/fast first meet at 4; reset slow to 0 and advance both one link at a time until they meet at cycle entrance 2, the duplicate"
   },
-  "notes": "The reviewed scene-texture painting is the selected room image. Floyd's two walkers anchor the array-as-index-links cycle: Leo slow, Bruno fast, both on one dust-grey loop with Bruno's past prints at twice Leo's spacing and no arrows. With the designated Go initialization, phase-one pairs are (1,3),(3,4),(2,4),(4,4); phase two after reset gives (0,4),(1,2),(3,4),(2,2). The old 4 marker and current 2 marker stage those two moments in depth without duplicating characters. The five input values and five smaller index plaques stay in order. Leo's recognition is not dejection; Bruno is focused rather than angry; Ben carries the surprised reaction; Destiny's sly face stays tiny behind the sole human-height boarded side door. A dim visited-value tray cues the one seen-set wrong turn. Medium amber rug with two cream stripes, unlettered O(n) wall stairs without an arrow, and foreground-to-far-cubby depth. O(n) time, O(1) auxiliary space."
+  "notes": "The reviewed scene-texture painting is the selected room image. Floyd's two walkers anchor the array-as-index-links cycle: Leo slow, Bruno fast, both on one dust-gray loop with Bruno's past prints at twice Leo's spacing and no arrows. With the designated Go initialization, phase-one pairs are (1,3),(3,4),(2,4),(4,4); phase two after reset gives (0,4),(1,2),(3,4),(2,2). The old 4 marker and current 2 marker stage those two moments in depth without duplicating characters. The five input values and five smaller index plaques stay in order. Leo's recognition is not dejection; Bruno is focused rather than angry; Ben carries the surprised reaction; Destiny's sly face stays tiny behind the sole human-height boarded side door. A dim visited-value tray cues the one seen-set wrong turn. Medium amber rug with two cream stripes, unlettered O(n) wall stairs without an arrow, and foreground-to-far-cubby depth. O(n) time, O(1) auxiliary space."
  },
  {
   "id": "prep-arrays-find-intersection-of-two-sorted",
@@ -844,7 +844,7 @@
   "props": [
    {
     "id": "high-water-peg",
-    "where": "one unlabelled walnut peg high in the slot of a plain pale-oak wall post beside the run, storing the running best area; no numeral, tag, or hand on the peg"
+    "where": "one unlabeled walnut peg high in the slot of a plain pale-oak wall post beside the run, storing the running best area; no numeral, tag, or hand on the peg"
    }
   ],
   "turn": "width times shorter; move shorter",
@@ -865,7 +865,7 @@
    "impossible": "one unsupported rectangular water span stands only between his two selected hands, level with the height-8 bottle tops",
    "means": "start l and r at the ends, move the shorter wall inward, and retain max(width times min height); here (6-1) times 8 = 40, and an equal-height tie permits either next move"
   },
-  "notes": "The exact Learn input is [1,8,6,2,5,4,8,3], output 40. Eight identical cubbies carry one height bottle each; small numerals on the bottles preserve all values without a large overlay. Indices 0 and 7 sit outside Bruno's hands as discarded shorter sides; the hands rest flat on the two height-8 bottles at indices 1 and 6, so the only water is a width-5 height-8 rectangle. At equal height the next inward move can use either hand. A small separate 5×8=40 arithmetic tile states the result; the canonical running-best peg remains unlabelled. This is container area, not the next room's sum of trapped pockets. The near-flank ajar boarded door shows tiny Destiny and repeated pair-testing stands in its dim recess. Keep one neutral Medium rug with two amber border stripes and a broad continuous green O(n) floor route through the open arch to the far indoor hall. The reviewed scene-texture painting is the selected room image."
+  "notes": "The exact Learn input is [1,8,6,2,5,4,8,3], output 40. Eight identical cubbies carry one height bottle each; small numerals on the bottles preserve all values without a large overlay. Indices 0 and 7 sit outside Bruno's hands as discarded shorter sides; the hands rest flat on the two height-8 bottles at indices 1 and 6, so the only water is a width-5 height-8 rectangle. At equal height the next inward move can use either hand. A small separate 5×8=40 arithmetic tile states the result; the canonical running-best peg remains unlabeled. This is container area, not the next room's sum of trapped pockets. The near-flank ajar boarded door shows tiny Destiny and repeated pair-testing stands in its dim recess. Keep one neutral Medium rug with two amber border stripes and a broad continuous green O(n) floor route through the open arch to the far indoor hall. The reviewed scene-texture painting is the selected room image."
  },
  {
   "id": "prep-arrays-trap-rain-water",
@@ -909,7 +909,7 @@
   "climb": {
    "complexity": "O(n)"
   },
-  "trap": "one near-flank boarded door stands ajar with tiny Destiny behind its leaf; its dim recess holds several small bar stands, each with two rulers searching left and right for a tallest neighbour: the wrong quadratic rescan",
+  "trap": "one near-flank boarded door stands ajar with tiny Destiny behind its leaf; its dim recess holds several small bar stands, each with two rulers searching left and right for a tallest neighbor: the wrong quadratic rescan",
   "probe": {
    "room": "a walkable stone cistern pantry with six height slots, a dry aisle, and a far indoor arch",
    "who": "Leo's horizontal long arms touch the two end-cubby rims around boundary heights 4 and 5 while Ness watches from dry tile",
@@ -927,7 +927,7 @@
    "owner": null,
    "beacon": "magnifying-glass",
    "performer": "prof-quest",
-   "action": "Quest peers through a clean magnifying lens (linked by a plumb cord to overhead target medallion 9) at stored value tag 2 with grey index pouch 1 beneath; arriving tag 7 with small plate 3 is barred from the empty right hook by a closed brass flip-latch, and the twin cord threads pouch 1 left and plate 3 right into clasp [1,3].",
+   "action": "Quest peers through a clean magnifying lens (linked by a plumb cord to overhead target medallion 9) at stored value tag 2 with gray index pouch 1 beneath; arriving tag 7 with small plate 3 is barred from the empty right hook by a closed brass flip-latch, and the twin cord threads pouch 1 left and plate 3 right into clasp [1,3].",
    "face": "flustered scramble: knees bent, arms juggling lens and brush, mouth open, eyes and goggles turned to the snapping tags"
   },
   "support": [],
@@ -941,7 +941,7 @@
   "props": [
    {
     "id": "map-bare-tag-vs-keyed-tag",
-    "where": "MAP: wooden value tags 11, 2, and 15 sit on the hook shafts (keys), each carrying a smaller grey canvas pouch stamped with its zero-based index 0, 1, and 2 beneath (values). Hook 2 lifts actively; hooks 11 and 15 stay still; arriving 7 (plate 3) is blocked from the empty right hook by a closed hinged brass flip-latch."
+    "where": "MAP: wooden value tags 11, 2, and 15 sit on the hook shafts (keys), each carrying a smaller gray canvas pouch stamped with its zero-based index 0, 1, and 2 beneath (values). Hook 2 lifts actively; hooks 11 and 15 stay still; arriving 7 (plate 3) is blocked from the empty right hook by a closed hinged brass flip-latch."
    }
   ],
   "turn": "complement already on its hook",
@@ -1284,7 +1284,7 @@
    "beacon": "minions",
    "performer": "dex",
    "action": "At the final width-four pass, sorted runs [1,2,5,8] and [3,9] feed the temporary buffer; after 1,2, Dex chooses held 3 over the remaining left front 5 before the buffer writes back to the same array.",
-   "face": "Two-fronts appraisal: brows level, lips pressed, eyes on chosen 3 rather than competing 5, one hand lowering 3 toward the third buffer slot, weight centred"
+   "face": "Two-fronts appraisal: brows level, lips pressed, eyes on chosen 3 rather than competing 5, one hand lowering 3 toward the third buffer slot, weight centered"
   },
   "support": [],
   "cast": [
@@ -1302,7 +1302,7 @@
    }
   ],
   "props": [],
-  "turn": "merge neighbours, widths double each pass",
+  "turn": "merge neighbors, widths double each pass",
   "oddity": "An empty polished return groove curls from the temporary tray around the rug and rejoins the far array rail while Dex is still building the buffer, joining the two time states of one array.",
   "tone": {
    "register": "warm triumph",
@@ -2213,7 +2213,7 @@
    "owner": "buffer",
    "beacon": null,
    "performer": null,
-   "action": "Two Buffers back to back at the centre tile, each one step outward, holding up the tile just reached; both held tiles identical, footprints fanning out from centre.",
+   "action": "Two Buffers back to back at the center tile, each one step outward, holding up the tile just reached; both held tiles identical, footprints fanning out from center.",
    "face": "Unbothered serenity on both: lids half-lowered, tiny closed smile, head level, deliberate hands lifting the tiles, weight even on flat feet."
   },
   "support": [
@@ -2221,7 +2221,7 @@
     "owner": "buffer",
     "beacon": null,
     "performer": null,
-    "doing": "the second Buffer of the co-anchor pair, one step the other way from the centre, holding up his matching tile toward his twin",
+    "doing": "the second Buffer of the co-anchor pair, one step the other way from the center, holding up his matching tile toward his twin",
     "face": "the same serenity: lids half-lowered, tiny smile, tile held up level, weight even"
    }
   ],
@@ -2234,7 +2234,7 @@
    "face": "Caught thinking: brows up, mouth flattened, finger to chin, head and shoulders tipped toward the mirror strip, weight rocked back."
   },
   "null_marker": null,
-  "data": "the rail b a b a d; the two Buffers one step either side of the centre a of b a b; the peg on the post three tiles high",
+  "data": "the rail b a b a d; the two Buffers one step either side of the center a of b a b; the peg on the post three tiles high",
   "modifiers": [],
   "props": [
    {
@@ -2242,12 +2242,12 @@
     "where": "a sliding peg on the bench's end post at three tiles high, the longest span so far, no hand on it"
    }
   ],
-  "turn": "grow outward from every centre",
+  "turn": "grow outward from every center",
   "oddity": "The tiles between the two Buffers have turned into a standing mirror strip; each tortoise's held tile reflects exactly onto the other's hand.",
   "tone": {
    "register": "quiet suspense",
    "intensity": "medium",
-   "light": "one warm pool of lamplight over the centre tiles, the rail ends falling to shadow, still air",
+   "light": "one warm pool of lamplight over the center tiles, the rail ends falling to shadow, still air",
    "deepSource": true
   },
   "climb": {
@@ -2256,11 +2256,11 @@
   "trap": "test every substring start and end, then check each one for palindromicity — the third loop that never needed to exist",
   "probe": {
    "room": "the compositor's bench with one long tile rail and a mirror strip standing on it",
-   "who": "two tortoises back to back at the centre, each holding up a matching tile, a small boy in glasses watching",
+   "who": "two tortoises back to back at the center, each holding up a matching tile, a small boy in glasses watching",
    "impossible": "the tiles between them turned into a mirror that reflects each held tile onto the other's hand",
-   "means": "every index is a centre; expand l and r outward while the ends match; keep the longest span"
+   "means": "every index is a center; expand l and r outward while the ends match; keep the longest span"
   },
-  "notes": "Rules fired: Buffer (strings) and the two-Buffers combo (the two ends of one span compared char by char, so no long-arms). Co-anchor pair recorded as anchor plus a support entry sharing one action (expanding from a centre), counting 2 of 3 characters. Buffers never witness, so Leo is the beacon-free witness and takes the reaction; no direct contact (the oddity is the rail between them). Batch has no example; the canonical b a b a d used. Element count 6."
+  "notes": "Rules fired: Buffer (strings) and the two-Buffers combo (the two ends of one span compared char by char, so no long-arms). Co-anchor pair recorded as anchor plus a support entry sharing one action (expanding from a center), counting 2 of 3 characters. Buffers never witness, so Leo is the beacon-free witness and takes the reaction; no direct contact (the oddity is the rail between them). Batch has no example; the canonical b a b a d used. Element count 6."
  },
  {
   "id": "prep-strings-longest-substring-with-unique",
@@ -2272,7 +2272,7 @@
    "beacon": "sliding-window",
    "performer": "ness",
    "action": "Ness, hands on both uprights of a three-tile frame on the rail; left upright just landed past the first a, the second a arriving under the right.",
-   "face": "Doubting lean: head turned to the leapt upright, one eye slitted, cheek pushed up, mouth pulled to one side, weight back on the far hip."
+   "face": "Doubting lean: head turned to the leaped upright, one eye slitted, cheek pushed up, mouth pulled to one side, weight back on the far hip."
   },
   "support": [
    {
@@ -2292,7 +2292,7 @@
   "modifiers": [
    {
     "name": "duplicate detection",
-    "where": "the arriving a tile identical in colour and chip to the a already inside the frame"
+    "where": "the arriving a tile identical in color and chip to the a already inside the frame"
    }
   ],
   "props": [
@@ -2306,7 +2306,7 @@
    }
   ],
   "turn": "left edge jumps past duplicate",
-  "oddity": "The frame's left upright has torn loose and leapt several tiles in one bound, landing just past the twin a, the rail scorched where it skipped.",
+  "oddity": "The frame's left upright has torn loose and leaped several tiles in one bound, landing just past the twin a, the rail scorched where it skipped.",
   "tone": {
    "register": "steady craft",
    "intensity": "medium",
@@ -2594,7 +2594,7 @@
   "climb": {
    "complexity": "O(n log n)"
   },
-  "trap": "compare every pair of times — sort once, and only neighbours plus the wrap can be closest",
+  "trap": "compare every pair of times — sort once, and only neighbors plus the wrap can be closest",
   "probe": {
    "room": "the blue pantry with only two clock crates, 23:59 and 00:00",
    "who": "Buffer checking the midnight wrap while H watches",
@@ -2638,7 +2638,7 @@
   "modifiers": [
    {
     "name": "duplicate detection",
-    "where": "the two touching a tiles identical in colour and chip, their balloons the same colour"
+    "where": "the two touching a tiles identical in color and chip, their balloons the same color"
    },
    {
     "name": "running total",
@@ -2646,7 +2646,7 @@
    }
   ],
   "props": [],
-  "turn": "in each colour run keep biggest",
+  "turn": "in each color run keep biggest",
   "oddity": "The cheaper A at each end crosses itself out while its more expensive same-color neighbor remains.",
   "tone": {
    "register": "warm triumph",
@@ -2662,7 +2662,7 @@
    "room": "a festival bench with five lettered balloons and cost tiles",
    "who": "Dex choosing the more costly A in each pair, Buffer totaling two ones, and Tya gasping",
    "impossible": "the two cheaper A balloons crossing themselves out",
-   "means": "walk the string; within a run of equal colours sum the times and keep the max; cost adds sum minus max"
+   "means": "walk the string; within a run of equal colors sum the times and keep the max; cost adds sum minus max"
   },
   "notes": "The published AABAA input with costs 1,2,3,4,1 yields minimum removal time 2. The two cost-1 A balloons are removed, preserving the cost-2 and cost-4 As. Dex anchors the greedy choice."
  },
@@ -3865,7 +3865,7 @@
    "impossible": "books hanging in a column from the tallest tag stack",
    "means": "count each cost; the tallest count's cost wins; gather every book at that cost"
   },
-  "notes": "Two-pass count then gather: no owner or technique beacon fires → structure-star magnifying-glass on the counter cabinet (the tallest stack frozen). Frequency-counting modifier; best-so-far peg for bestCnt; output bench for the ids. Ness cast for variety (Leo, Ben neighbours) and her hunting lean. Direct contact (a book nudges the lens): Ness takes the reaction, solo cast. Warm triumph, medium. Element count 6. Worked-example audit: All six Learn input books and costs match the frequency board; cost 10 occurs three times and output [A,C,F] keeps the original IDs."
+  "notes": "Two-pass count then gather: no owner or technique beacon fires → structure-star magnifying-glass on the counter cabinet (the tallest stack frozen). Frequency-counting modifier; best-so-far peg for bestCnt; output bench for the ids. Ness cast for variety (Leo, Ben neighbors) and her hunting lean. Direct contact (a book nudges the lens): Ness takes the reaction, solo cast. Warm triumph, medium. Element count 6. Worked-example audit: All six Learn input books and costs match the frequency board; cost 10 occurs three times and output [A,C,F] keeps the original IDs."
  },
  {
   "id": "prep-hash-maps-find-top-k-frequent-elements",
@@ -4156,7 +4156,7 @@
    "impossible": "a tag splitting into plate and tile and only hanging when whole",
    "means": "the whole tuple is the key; if s in grades: result[s] = grades[s]"
   },
-  "notes": "Hash map lookup keyed by a whole struct: no technique rule fires → structure-star magnifying-glass on the key cabinet, MAP variant. The struct key is one riveted two-part tag (never a lashed pair — those never hang on hooks). Bare hook for the missing student. Link cast for variety (Tya neighbour) and the wince; chains stay at his belt (not a list room). Direct contact (the halves tap the glass): Link takes the reaction, solo cast. Hushed wonder, medium, the lens the single focus (deep-source named). Element count 5. Worked-example audit: The whole (ID,Name) object is the map key. Four students, three grade rows, and exactly two successful lookups match Learn; (1,Ben) remains unmatched despite sharing ID 1."
+  "notes": "Hash map lookup keyed by a whole struct: no technique rule fires → structure-star magnifying-glass on the key cabinet, MAP variant. The struct key is one riveted two-part tag (never a lashed pair — those never hang on hooks). Bare hook for the missing student. Link cast for variety (Tya neighbor) and the wince; chains stay at his belt (not a list room). Direct contact (the halves tap the glass): Link takes the reaction, solo cast. Hushed wonder, medium, the lens the single focus (deep-source named). Element count 5. Worked-example audit: The whole (ID,Name) object is the map key. Four students, three grade rows, and exactly two successful lookups match Learn; (1,Ben) remains unmatched despite sharing ID 1."
  },
  {
   "id": "prep-hash-maps-remove-duplicate-contacts",
@@ -4206,7 +4206,7 @@
    "impossible": "an email tag's cord hauling the two tables together",
    "means": "email seen before → union(contact, owner); else claim it; emit one contact per root"
   },
-  "notes": "Union-find over contacts via the email→owner map: family-table fires and anchors; path compression = chairs dragged up (find); no union by size so no drag-scuffs. The email map is the hall's key cabinet (setting; no union-find room exists), the tables the beacon's furniture, the two merged tables the only components. The seen-root skip rides in notes. Bruno cast for the arms-wide big frame and variety (Link neighbour). Direct contact (the cord hauls under his palms; family-table is not a state beacon): Bruno takes the reaction, solo cast. Warm triumph, medium. Element count 6. Worked-example audit: There are exactly two connected components, not a third untouched table. Four Learn contacts collapse to output ID2:[b@x] and ID4:[c@x,d@x]."
+  "notes": "Union-find over contacts via the email→owner map: family-table fires and anchors; path compression = chairs dragged up (find); no union by size so no drag-scuffs. The email map is the hall's key cabinet (setting; no union-find room exists), the tables the beacon's furniture, the two merged tables the only components. The seen-root skip rides in notes. Bruno cast for the arms-wide big frame and variety (Link neighbor). Direct contact (the cord hauls under his palms; family-table is not a state beacon): Bruno takes the reaction, solo cast. Warm triumph, medium. Element count 6. Worked-example audit: There are exactly two connected components, not a third untouched table. Four Learn contacts collapse to output ID2:[b@x] and ID4:[c@x,d@x]."
  },
  {
   "id": "prep-hash-maps-sort-pairs",
@@ -4260,7 +4260,7 @@
    "impossible": "tags clipping themselves into a chain hanging from hook 1",
    "means": "head = the key that is no value; follow map[cur] until it misses"
   },
-  "notes": "A next-pointer map walked from the key that is never a value: no owner or technique beacon fires → structure-star magnifying-glass on the key cabinet, MAP variant (the 'never a value' head frozen under the lens; the dest set rides as the pouches no one holds — one cabinet kind per room). Bare hook = the tail's missing entry. Quest cast by personality (his second of six magnifying rooms in the batch — within the spread law; Bruno neighbour). Direct contact (the chain swings against the glass): Quest takes the reaction, solo cast. Quiet suspense, medium, one pool (deep-source named). The chain is the room's one impossibility (a map behaving as a list), not a chain-workshop cue. Element count 5. Worked-example audit: Exact Learn letter-pair input (c,d),(a,b),(b,c) replaces the unrelated numbered 1→2→3→4 scene. The reconstructed route is a-b,b-c,c-d."
+  "notes": "A next-pointer map walked from the key that is never a value: no owner or technique beacon fires → structure-star magnifying-glass on the key cabinet, MAP variant (the 'never a value' head frozen under the lens; the dest set rides as the pouches no one holds — one cabinet kind per room). Bare hook = the tail's missing entry. Quest cast by personality (his second of six magnifying rooms in the batch — within the spread law; Bruno neighbor). Direct contact (the chain swings against the glass): Quest takes the reaction, solo cast. Quiet suspense, medium, one pool (deep-source named). The chain is the room's one impossibility (a map behaving as a list), not a chain-workshop cue. Element count 5. Worked-example audit: Exact Learn letter-pair input (c,d),(a,b),(b,c) replaces the unrelated numbered 1→2→3→4 scene. The reconstructed route is a-b,b-c,c-d."
  },
  {
   "id": "linked-list-cycle",
@@ -4470,7 +4470,7 @@
    "beacon": "re-link",
    "performer": "bruno",
    "action": "Bruno holds a removed link while the board marks every second input node 2, 4, and 6 for deletion.",
-   "face": "protective frown: brows down, mouth pressed tight, stance widened, weight dropped, chest turned to the neighbour links snapping shut across the gap."
+   "face": "protective frown: brows down, mouth pressed tight, stance widened, weight dropped, chest turned to the neighbor links snapping shut across the gap."
   },
   "support": [],
   "cast": [
@@ -4481,7 +4481,7 @@
   "data": "INPUT [1,2,3,4,5,6], k=2. Delete original positions 2,4,6; RESULT [1,3,5] with both forward and backward links.",
   "modifiers": [],
   "props": [],
-  "turn": "Unclip both sides; neighbours rejoin",
+  "turn": "Unclip both sides; neighbors rejoin",
   "oddity": "before the freed link has left his hands, the links above and below it stretch toward each other and clip together across the gap unaided.",
   "tone": {
    "register": "comic chaos",
@@ -4831,7 +4831,7 @@
    "beacon": "minions",
    "performer": "h",
    "action": "H and his two smaller copies merge the A, B, and C chains into one sorted chain without losing duplicates.",
-   "face": "receiving combiner: brows lifted, lips parted, chin level, arms out at waist height, palms up, weight centred"
+   "face": "receiving combiner: brows lifted, lips parted, chin level, arms out at waist height, palms up, weight centered"
   },
   "support": [
    {
@@ -5112,7 +5112,7 @@
    "beacon": "minions",
    "performer": "bruno",
    "action": "Bruno and two smaller copies sort the halves of 4→2→1→3 and merge to 1→2→3→4.",
-   "face": "receiving combiner: brows lifted, lips parted, chin level, arms out at waist height, palms up, weight centred on wide-planted feet"
+   "face": "receiving combiner: brows lifted, lips parted, chin level, arms out at waist height, palms up, weight centered on wide-planted feet"
   },
   "support": [
    {
@@ -5755,7 +5755,7 @@
   "climb": {
    "complexity": "O(n)"
   },
-  "trap": "For every bar rescan left and right for its tallest neighbour — quadratic.",
+  "trap": "For every bar rescan left and right for its tallest neighbor — quadratic.",
   "probe": {
    "room": "Rainy pantry basin with six indexed columns and a height-four waterline.",
    "who": "Water fills the interior troughs up to the limiting left wall at height four.",
@@ -6120,7 +6120,7 @@
   "climb": {
    "complexity": "O(n)"
   },
-  "trap": "Collect every node and sort by column then row afterwards — the level walk already delivers each column top-down, left-right.",
+  "trap": "Collect every node and sort by column then row afterward — the level walk already delivers each column top-down, left-right.",
   "probe": {
    "room": "atrium stairwell with tree 3 / 9,20 / 15,7",
    "who": "a teal lizard landing rings down the well, level by level",
@@ -6157,7 +6157,7 @@
   "witness": {
    "human": "ben",
    "doing": "one pace in on the side wall at the near edge, an empty tile tray under one arm",
-   "face": "Delighted disbelief — brows high, wide open grin, chest out, weight rocked back, both hands up toward the backwards ring"
+   "face": "Delighted disbelief — brows high, wide open grin, chest out, weight rocked back, both hands up toward the backward ring"
   },
   "null_marker": null,
   "data": "Tree [3,9,20,null,null,15,7]; zigzag order [[3],[20,9],[15,7]].",
@@ -6169,7 +6169,7 @@
   ],
   "props": [],
   "turn": "Only the writing order flips.",
-  "oddity": "At every second landing the ring Gigabyte just set off runs backwards, and the tiles it carries arrive along the landing in reverse order.",
+  "oddity": "At every second landing the ring Gigabyte just set off runs backward, and the tiles it carries arrive along the landing in reverse order.",
   "tone": {
    "register": "comic chaos",
    "intensity": "theatrical",
@@ -6241,7 +6241,7 @@
   "climb": {
    "complexity": "O(n)"
   },
-  "trap": "Collect the nodes into an array first and stitch afterwards — the in-order walk already hands you the previous node.",
+  "trap": "Collect the nodes into an array first and stitch afterward — the in-order walk already hands you the previous node.",
   "probe": {
    "room": "shipyard stairwell with five-node BST and circular list boards",
    "who": "a miner badger backing out of a left flight while a boy clips each tile onto the live link",
@@ -6295,7 +6295,7 @@
   "climb": {
    "complexity": "O(n)"
   },
-  "trap": "Read the values into an array and build the chain afterwards — the in-order visit already gives prev exactly when you need it.",
+  "trap": "Read the values into an array and build the chain afterward — the in-order visit already gives prev exactly when you need it.",
   "probe": {
    "room": "chain workshop with five-node tree and linear list board",
    "who": "a boy clipping each new link onto the live end while a miner badger tunnels the stair unit",
@@ -6369,7 +6369,7 @@
    "beacon": "minions",
    "performer": "tya",
    "action": "Tya and two smaller copies transform the seven values into a perfectly balanced tree rooted at 4.",
-   "face": "Receiving combiner — brows lifted, lips parted, chin level, arms out at waist height, palms up, weight centred."
+   "face": "Receiving combiner — brows lifted, lips parted, chin level, arms out at waist height, palms up, weight centered."
   },
   "support": [],
   "cast": [
@@ -6482,7 +6482,7 @@
     "beacon": "sad-return",
     "performer": "leo",
     "doing": "trudging back up the flight that held neither target, walking his own out-and-back prints, hands empty",
-    "face": "Empty-handed: brows drawn in and up at the centre, lids heavy, mouth flat, head down, shoulders dropped, palms turned out, walking."
+    "face": "Empty-handed: brows drawn in and up at the center, lids heavy, mouth flat, head down, shoulders dropped, palms turned out, walking."
    }
   ],
   "cast": [
@@ -6820,7 +6820,7 @@
     "beacon": "sad-return",
     "performer": "dex",
     "doing": "trudging back up the deep flight over his own out-and-back prints, both hands empty, the well tilting past him",
-    "face": "Empty-handed: brows drawn in and up at the centre, lids heavy, mouth flat, head down, shoulders dropped, palms turned out, walking."
+    "face": "Empty-handed: brows drawn in and up at the center, lids heavy, mouth flat, head down, shoulders dropped, palms turned out, walking."
    }
   ],
   "cast": [
@@ -6978,7 +6978,7 @@
     "beacon": "sad-return",
     "performer": "link",
     "doing": "trudging back up from the landing where the model stopped matching, over his own out-and-back prints, hands empty",
-    "face": "Empty-handed: brows drawn in and up at the centre, lids heavy, mouth flat, head down, shoulders dropped, palms turned out, walking."
+    "face": "Empty-handed: brows drawn in and up at the center, lids heavy, mouth flat, head down, shoulders dropped, palms turned out, walking."
    }
   ],
   "cast": [
@@ -8769,7 +8769,7 @@
   "data": "Rows are 0 1 1 0 / 0 1 1 0 / 0 0 0 1. The diagonal (0,1),(1,2),(2,3) has length 3.",
   "modifiers": [],
   "props": [],
-  "turn": "Four counts, from four neighbours.",
+  "turn": "Four counts, from four neighbors.",
   "oddity": "The longest diagonal crosses three exact one cells and is longer than the other shown runs.",
   "tone": {
    "register": "steady craft",
@@ -8780,7 +8780,7 @@
   "climb": {
    "complexity": "O(m·n)"
   },
-  "trap": "Re-scan four whole lines out of every 1 on the board, when each cell's four counts follow straight from its neighbours' counts.",
+  "trap": "Re-scan four whole lines out of every 1 on the board, when each cell's four counts follow straight from its neighbors' counts.",
   "probe": {
    "room": "Tiled-floor 3x4 grid with a highlighted diagonal of three ones.",
    "who": "Track horizontal, vertical, and both diagonal one-run lengths by cell.",
@@ -8821,7 +8821,7 @@
   "climb": {
    "complexity": "O(m·n)"
   },
-  "trap": "Count only the four side neighbours — the diagonal corner tiles belong to the same region.",
+  "trap": "Count only the four side neighbors — the diagonal corner tiles belong to the same region.",
   "probe": {
    "room": "Partition maze with a six-cell eight-connected green region.",
    "who": "Flood all eight neighboring directions to size each region.",
@@ -9330,7 +9330,7 @@
   "tone": {
    "register": "quiet suspense",
    "intensity": "medium",
-   "light": "one pool of lamplight over the wall scale, the graded shelf in long shadow, held-breath air, no draught",
+   "light": "one pool of lamplight over the wall scale, the graded shelf in long shadow, held-breath air, no draft",
    "deepSource": true
   },
   "climb": {
@@ -9459,7 +9459,7 @@
   "climb": {
    "complexity": "O(n * 4^n)"
   },
-  "trap": "Building each finished expression as text and evaluating it afterwards — carry the running value and the last operand so the times case can undo it.",
+  "trap": "Building each finished expression as text and evaluating it afterward — carry the running value and the last operand so the times case can undo it.",
   "probe": {
    "room": "the compositor's bench with a digit rail, an operator tray and a wall scale",
    "who": "a miner badger recoiling mid-swing under the bench, a tortoise setting an operator tile, an explorer trudging back empty-handed",
@@ -9763,7 +9763,7 @@
    "impossible": "tiles throwing toggles from a distance, a doubly claimed toggle snapping back and collapsing the fork ahead",
    "means": "turn each word into a bit mask, drop the ones with an internal repeat, and DFS from the current index taking a word only when its mask misses the path's, keeping the largest bit count"
   },
-  "notes": "Rules fired: Badger (DFS over take-or-skip drives the loop), byte-switches (the 26-bit masks, their AND and OR) and Buffer (string owner — the mask is built by reading characters). Ladder: traversal outranks substrate, so Badger anchors and byte-switches supports. The best-so-far is the sliding peg; the internal-duplicate pre-filter is the one lidded bin; the overlap test is a value rule, not positional, so no Mr. Null. Byte-switches is not a state beacon, so under the who-takes-the-reaction rule the support performer at the switches carries the reaction while the eight-toggle row keeps the technique legible; Badger keeps his owner working face and no fourth character is spent. Ness cast for variety — no neighbour in this batch or the next stars her. Element count 6."
+  "notes": "Rules fired: Badger (DFS over take-or-skip drives the loop), byte-switches (the 26-bit masks, their AND and OR) and Buffer (string owner — the mask is built by reading characters). Ladder: traversal outranks substrate, so Badger anchors and byte-switches supports. The best-so-far is the sliding peg; the internal-duplicate pre-filter is the one lidded bin; the overlap test is a value rule, not positional, so no Mr. Null. Byte-switches is not a state beacon, so under the who-takes-the-reaction rule the support performer at the switches carries the reaction while the eight-toggle row keeps the technique legible; Badger keeps his owner working face and no fourth character is spent. Ness cast for variety — no neighbor in this batch or the next stars her. Element count 6."
  },
  {
   "id": "imp-38-nested-list-weight-sum",
@@ -9831,7 +9831,7 @@
    "impossible": "the pebbles swelling one size per landing, the deepest ones outgrowing their niche",
    "means": "recurse into each nested list at depth+1 and add value times depth"
   },
-  "notes": "Reference solution walks children recursively — DFS fires, so Badger MUST appear; exactly one anchor-grade rule fires, so Badger anchors (§4.1) and the walk-beats-choice tiebreak is not needed. Setting is the tree room because the nested list IS a tree and depth is the invariant; §5 Tree row forces one depth-scale body, cast H for the adult frame and height (fastest read, no neighbour stars him). No maze, so no trench: Badger drives his tunnel down the flights. Accumulation modifier staged handless at his hip (never a basket). Reaction goes to a cast witness (rule 2) — Badger keeps his fixed determination. Three characters: Badger, H, Leo."
+  "notes": "Reference solution walks children recursively — DFS fires, so Badger MUST appear; exactly one anchor-grade rule fires, so Badger anchors (§4.1) and the walk-beats-choice tiebreak is not needed. Setting is the tree room because the nested list IS a tree and depth is the invariant; §5 Tree row forces one depth-scale body, cast H for the adult frame and height (fastest read, no neighbor stars him). No maze, so no trench: Badger drives his tunnel down the flights. Accumulation modifier staged handless at his hip (never a basket). Reaction goes to a cast witness (rule 2) — Badger keeps his fixed determination. Three characters: Badger, H, Leo."
  },
  {
   "id": "imp-39-different-ways-to-add-parentheses",
@@ -9842,7 +9842,7 @@
    "owner": null,
    "beacon": "minions",
    "performer": "prof-quest",
-   "action": "At the table's centre, arms out at waist height palms up; one half-size Quest returning with a basket, an earlier basket already at his elbow, unsplit jars beyond.",
+   "action": "At the table's center, arms out at waist height palms up; one half-size Quest returning with a basket, an earlier basket already at his elbow, unsplit jars beyond.",
    "face": "Flustered scramble — knees bent, arms juggling, mouth open, eyes and goggles turned to the multiplying jars, weight forward."
   },
   "support": [
@@ -9910,7 +9910,7 @@
    "beacon": "sad-return",
    "performer": "ness",
    "action": "Walking back from an invalid dot placement among the eleven input digit tiles before the two valid four-segment addresses are shown.",
-   "face": "Empty-handed return — brows drawn in and up at the centre, lids heavy, mouth flat, head down, shoulders dropped, palms out, walking."
+   "face": "Empty-handed return — brows drawn in and up at the center, lids heavy, mouth flat, head down, shoulders dropped, palms out, walking."
   },
   "support": [
    {
@@ -9989,7 +9989,7 @@
   "modifiers": [],
   "props": [],
   "turn": "swap in, recurse, swap back",
-  "oddity": "Every jar Badger's tunnel passes trades cubbies with its neighbour, then slides straight back the moment his tail clears the fork.",
+  "oddity": "Every jar Badger's tunnel passes trades cubbies with its neighbor, then slides straight back the moment his tail clears the fork.",
   "tone": {
    "register": "comic chaos",
    "intensity": "theatrical",
@@ -10185,7 +10185,7 @@
    "room": "the lettered maze floor under low partitions",
    "who": "a miner badger trenching one corridor, an explorer coming back empty-handed out of another",
    "impossible": "a headlamp beam bending round a corner to reach the last tile",
-   "means": "DFS from each cell: mark the tile, recurse on the four neighbours, restore it on the way out"
+   "means": "DFS from each cell: mark the tile, recurse on the four neighbors, restore it on the way out"
   },
   "notes": "The reference solution walks the grid cell to adjacent cell, so the walk beats the choice (§4.2): Badger anchors and the backtracking-family beacon is support — sad-return for the branch that returned false. Grid walked by an owner renders as the partition maze (§5). Letters here are board tiles, not a string rail, and the house Word Search room fires no Buffer, so none is staged. Badger keeps his fixed determination, Quest carries the failure state face and never witnesses, so a beacon-free witness takes the reaction; H cast for the adult frame and appraisal family. Three characters."
  },
@@ -10258,7 +10258,7 @@
    "impossible": "the drawers opening themselves one level deeper at every pickaxe strike",
    "means": "walk the board with the prefix structure; stop the corridor the moment the drawer has no inner drawer"
   },
-  "notes": "Grid walked cell to adjacent cell fires Badger, and the walk beats the choice, so he anchors; the trie is a second structure and nests as the drawer wall furniture (§5 nesting rule), tied to his action by drawer-depth-matches-trench. The dictionary is a genuine collection of words, so Buffer fires and stays support — this is the honest difference from the plain Word Search room, where the letters are board tiles only. Pruning reads from the bare-wood drawer at the chalk X rather than from a barrier: the code returns on a missing child, it does not bar a branch before descending. Deep-source key light named (the grate shaft) and deliberately unlike the neighbouring headlamp pools; same register as its neighbour, differing in intensity and light-shape (§8a rule 2). Badger keeps his fixed face, Buffer may never witness, so Ness carries the reaction. Three characters."
+  "notes": "Grid walked cell to adjacent cell fires Badger, and the walk beats the choice, so he anchors; the trie is a second structure and nests as the drawer wall furniture (§5 nesting rule), tied to his action by drawer-depth-matches-trench. The dictionary is a genuine collection of words, so Buffer fires and stays support — this is the honest difference from the plain Word Search room, where the letters are board tiles only. Pruning reads from the bare-wood drawer at the chalk X rather than from a barrier: the code returns on a missing child, it does not bar a branch before descending. Deep-source key light named (the grate shaft) and deliberately unlike the neighboring headlamp pools; same register as its neighbor, differing in intensity and light-shape (§8a rule 2). Badger keeps his fixed face, Buffer may never witness, so Ness carries the reaction. Three characters."
  },
  {
   "id": "subsets",
@@ -10315,7 +10315,7 @@
    "beacon": "sad-return",
    "performer": "dex",
    "action": "Holding a trial queen withdrawn from a failed diagonal as the four safe queens now stand in rows zero through three; the final columns are [1,3,0,2].",
-   "face": "Empty-handed return — brows drawn in and up at the centre, lids heavy, mouth flat, head down, shoulders dropped, palms out, walking."
+   "face": "Empty-handed return — brows drawn in and up at the center, lids heavy, mouth flat, head down, shoulders dropped, palms out, walking."
   },
   "support": [
    {
@@ -10456,7 +10456,7 @@
   "climb": {
    "complexity": "O(V+E)"
   },
-  "trap": "Recursing into the neighbours before recording the copy — a cycle in the graph clones forever.",
+  "trap": "Recursing into the neighbors before recording the copy — a cycle in the graph clones forever.",
   "probe": {
    "room": "the felt-partition office maze with a key pegboard at the entrance",
    "who": "a miner badger trenching cell to cell, headlamp on the next panel",
@@ -10564,7 +10564,7 @@
   "climb": {
    "complexity": "O(V+E)"
   },
-  "trap": "Walking the neighbours with no visited set at all — one cycle and the traversal never ends.",
+  "trap": "Walking the neighbors with no visited set at all — one cycle and the traversal never ends.",
   "probe": {
    "room": "the gym maze of low vaulting benches over a graph plan",
    "who": "a miner badger trenching one corridor deep while a lizard's ring rolls in from the doorway",
@@ -10641,7 +10641,7 @@
     "beacon": "sad-return",
     "performer": "leo",
     "doing": "trudging back out of an exhausted aisle along his own out-and-back prints, the cell behind him opening again",
-    "face": "Failure — brows drawn in and up at the centre, lids heavy, mouth flat, head down, shoulders dropped, palms turned out and empty, walking"
+    "face": "Failure — brows drawn in and up at the center, lids heavy, mouth flat, head down, shoulders dropped, palms turned out and empty, walking"
    }
   ],
   "cast": [
@@ -10759,7 +10759,7 @@
     "beacon": "family-table",
     "performer": "bruno",
     "doing": "one hand flat on each of two small tables, pushing them into one at the seam, the head chair at its end",
-    "face": "Joining joy — brows soft, eyes open, closed-mouth smile, chin up, arms wide over the joined tables, weight centred"
+    "face": "Joining joy — brows soft, eyes open, closed-mouth smile, chin up, arms wide over the joined tables, weight centered"
    }
   ],
   "cast": [
@@ -11168,7 +11168,7 @@
   "climb": {
    "complexity": "O(n³)"
   },
-  "trap": "Assume the blasts are mutual — a bomb can reach its neighbour without the neighbour reaching back.",
+  "trap": "Assume the blasts are mutual — a bomb can reach its neighbor without the neighbor reaching back.",
   "probe": {
    "room": "a rooftop hedge maze laid over a city plan",
    "who": "a miner badger trenching out from one canister, a wizard boy watching the floor heal",
@@ -11238,7 +11238,7 @@
    "beacon": "family-table",
    "performer": "h",
    "action": "One palm flat on each butted table, joining two clusters of equal-pebble portraits; the head chair at the seam, lower-value portraits already gathered behind him.",
-   "face": "Joining joy — brows soft, lids open, closed-mouth smile, chin up, arms wide, one hand flat on each table, weight centred."
+   "face": "Joining joy — brows soft, lids open, closed-mouth smile, chin up, arms wide, one hand flat on each table, weight centered."
   },
   "support": [],
   "cast": [
@@ -11284,9 +11284,9 @@
    "room": "a brick-vaulted archive cellar with two mismatched tables butted under a corkboard",
    "who": "the tallest man in the cast joining the tables, one palm on each",
    "impossible": "higher-numbered portraits lifting off the cork and refusing the seam until their turn",
-   "means": "sort nodes by value, union each node with neighbours of value at most its own, then count pairs inside each family."
+   "means": "sort nodes by value, union each node with neighbors of value at most its own, then count pairs inside each family."
   },
-  "notes": "Union-find fires family-table; sorting by value and the per-root counting are modifiers. Graph room again but kept architecturally apart from its neighbour (cellar vault versus marble hall) and differing in anchor, human, register and oddity. H cast for the adult frame and appraisal range; Dex cast beacon-free as witness because family-table's joining joy is the working face and the portraits lift out of his hands' reach — no direct contact. Three characters, one reaction face."
+  "notes": "Union-find fires family-table; sorting by value and the per-root counting are modifiers. Graph room again but kept architecturally apart from its neighbor (cellar vault versus marble hall) and differing in anchor, human, register and oddity. H cast for the adult frame and appraisal range; Dex cast beacon-free as witness because family-table's joining joy is the working face and the portraits lift out of his hands' reach — no direct contact. Three characters, one reaction face."
  },
  {
   "id": "imp-19-maximum-score-of-a-node-sequence",
@@ -11319,7 +11319,7 @@
     "where": "the edge itself — two unlike trophies lashed with one short slack cord, standing on the shelf's end"
    }
   ],
-  "turn": "Three neighbours are always enough.",
+  "turn": "Three neighbors are always enough.",
   "oddity": "The trophy he nudges over the edge never falls — it hangs above the bin and dims, the fourth-best that will never be wanted.",
   "tone": {
    "register": "steady craft",
@@ -11335,9 +11335,9 @@
    "room": "a clubhouse trophy room with a three-slot shelf and a bin below",
    "who": "a goggled boy lifting a newcomer into its slot while nudging the smallest out",
    "impossible": "the ejected trophy hanging in mid-air above the bin, dimming",
-   "means": "keep each node's three best neighbours, then for every edge try one from each end, all four distinct."
+   "means": "keep each node's three best neighbors, then for every edge try one from each end, all four distinct."
   },
-  "notes": "Keeping the best three neighbours per node is a bounded top-k re-ranking, so shelf-rank fires and anchors — the only anchor-grade rule; the graph nests as the small pinned board behind the shelf. Link cast for steady hands on the two-handed push-and-pop (Ben excluded, one hand always holds the donut). shelf-rank is a state beacon, so its face is never replaced and Tya carries the reaction as witness. Three characters."
+  "notes": "Keeping the best three neighbors per node is a bounded top-k re-ranking, so shelf-rank fires and anchors — the only anchor-grade rule; the graph nests as the small pinned board behind the shelf. Link cast for steady hands on the two-handed push-and-pop (Ben excluded, one hand always holds the donut). shelf-rank is a state beacon, so its face is never replaced and Tya carries the reaction as witness. Three characters."
  },
  {
   "id": "imp-2-alien-dictionary",
@@ -11436,7 +11436,7 @@
    "room": "a sloped attic case room with one dormer and a corkboard",
    "who": "a teen detective with a magnifying glass on one photo's pin",
    "impossible": "exactly four distinct strings glow out of vertex 2 under the lens",
-   "means": "in this undirected adjacency list, vertex 2's degree is the length of row 2: four neighbours."
+   "means": "in this undirected adjacency list, vertex 2's degree is the length of row 2: four neighbors."
   },
   "notes": "Zero technique rules fire — the answer is the length of one adjacency row — so the structure-star fallback applies: the corkboard is the star under the magnifying glass, the frozen operation being the strings counted at one pin. Ness cast for investigative intent, and because Quest already stars the batch's other structure-star room. Direct contact under the lens and magnifying-glass is not a state beacon, so she takes the reaction; no witness. One character."
  },
@@ -11562,7 +11562,7 @@
    "impossible": "both tail spans 2–3 and 3–4 glow fragile while the triangle stays intact",
    "means": "one DFS carrying discovery and low numbers; an edge is critical when the child's low beats the parent's discovery."
   },
-  "notes": "Only DFS fires an anchor-grade rule, so Badger anchors alone; disc and low ride as the niche pebbles, back-edges as the ropes. Setting departs from the maze because the invariant-carrying structure the solution maintains is the DFS tree with its discovery numbers — the network's non-tree edges nest as the ropes across the well — and because the neighbouring room is already a Badger maze. Tree room, so the depth-scale body is staged: H at full height on a landing, facing up the well, and since Badger keeps his fixed face H also carries the reaction along that same upward vector. Two characters. Hushed wonder takes the deep-source exception, named."
+  "notes": "Only DFS fires an anchor-grade rule, so Badger anchors alone; disc and low ride as the niche pebbles, back-edges as the ropes. Setting departs from the maze because the invariant-carrying structure the solution maintains is the DFS tree with its discovery numbers — the network's non-tree edges nest as the ropes across the well — and because the neighboring room is already a Badger maze. Tree room, so the depth-scale body is staged: H at full height on a landing, facing up the well, and since Badger keeps his fixed face H also carries the reaction along that same upward vector. Two characters. Hushed wonder takes the deep-source exception, named."
  },
  {
   "id": "imp-3-remove-invalid-parentheses",
@@ -11720,7 +11720,7 @@
    "room": "the flooded stone room with a four-stone grid",
    "who": "a teen detective lifting a chip-lashed trophy into the lowest slot and tipping the settled one out",
    "impossible": "rising water unlocking the path through the final elevation",
-   "means": "a min-heap of frontier cells by elevation; pop the lowest, mark it, push its unvisited neighbours, and the answer is the highest elevation ever popped"
+   "means": "a min-heap of frontier cells by elevation; pop the lowest, mark it, push its unvisited neighbors, and the answer is the highest elevation ever popped"
   },
   "notes": "Published Example 1 uses exactly 0,2,1,3. Old trophy room had no checkable grid."
  },
@@ -11734,7 +11734,7 @@
    "beacon": "family-table",
    "performer": "bruno",
    "action": "Both arms wide, one hand flat on each of two just-butted tables, the smaller table's chairs dragged up to the head chair, seam under his palms.",
-   "face": "Joining joy: brows soft, eyes open, closed-mouth smile, chin up, arms wide over the joined tables, weight centred."
+   "face": "Joining joy: brows soft, eyes open, closed-mouth smile, chin up, arms wide over the joined tables, weight centered."
   },
   "support": [],
   "cast": [
@@ -11781,7 +11781,7 @@
    "impossible": "six numbered settings slide together as the final query reports size six",
    "means": "union by size joins the smaller set under the bigger root, path compression drags the chairs up, and the size lives at the root"
   },
-  "notes": "Exactly one anchor-grade rule fires — union-find — so family-table anchors; no BFS or DFS in the reference, so no owner appears. Bruno cast for the biggest frame over two tables and for variety; Leo witnesses on the appraisal family so the neighbour room's reaction family differs. Architecturally distinct from the batch's other case room (dining hall under a high shaft vs. the attic under a dormer). Element count 6."
+  "notes": "Exactly one anchor-grade rule fires — union-find — so family-table anchors; no BFS or DFS in the reference, so no owner appears. Bruno cast for the biggest frame over two tables and for variety; Leo witnesses on the appraisal family so the neighbor room's reaction family differs. Architecturally distinct from the batch's other case room (dining hall under a high shaft vs. the attic under a dormer). Element count 6."
  },
  {
   "id": "imp-9-similar-string-groups",
@@ -11835,7 +11835,7 @@
   "climb": {
    "complexity": "O(n²·L)"
   },
-  "trap": "Generate every one-swap neighbour of every string and search that huge graph, when testing each pair of the given strings is enough.",
+  "trap": "Generate every one-swap neighbor of every string and search that huge graph, when testing each pair of the given strings is enough.",
   "probe": {
    "room": "the compositor's hall, tile rails on trestles over two butted tables",
    "who": "a wizard boy pushing two trays' tables together, two tortoises holding their rails side by side",
@@ -11897,7 +11897,7 @@
   "id": "topological-sort",
   "setting": "bike-stand",
   "kit": "badger",
-  "settingLine": "Far bay of the bike shop: unlabelled bicycle frames beneath a board showing the published five-node DAG.",
+  "settingLine": "Far bay of the bike shop: unlabeled bicycle frames beneath a board showing the published five-node DAG.",
   "anchor": {
    "owner": "badger",
    "beacon": null,
@@ -11950,7 +11950,7 @@
    "impossible": "the finished-node stack flips itself into [4,0,3,1,2]",
    "means": "DFS all nodes including isolated 4; push after outgoing neighbors finish, then reverse [2,1,3,0,4]"
   },
-  "notes": "The board matches published Example 2 exactly: edges 0→1, 0→3, 3→1, 1→2 and isolated node 4. The displayed finish stack [2,1,3,0,4] reverses to [4,0,3,1,2]; every arrow goes left-to-right in that output. The bike hardware is an unlabelled analogy and adds no graph edges. A full outer loop includes node 4."
+  "notes": "The board matches published Example 2 exactly: edges 0→1, 0→3, 3→1, 1→2 and isolated node 4. The displayed finish stack [2,1,3,0,4] reverses to [4,0,3,1,2]; every arrow goes left-to-right in that output. The bike hardware is an unlabeled analogy and adds no graph edges. A full outer loop includes node 4."
  },
  {
   "id": "is-bipartite",
@@ -11982,7 +11982,7 @@
    }
   ],
   "props": [],
-  "turn": "Same-ring neighbours break it",
+  "turn": "Same-ring neighbors break it",
   "oddity": "The 0–2 corridor joins two blue sunken-ring nodes and buckles upward with a red crack, exposing the coloring conflict.",
   "tone": {
    "register": "quiet suspense",
@@ -11993,7 +11993,7 @@
   "climb": {
    "complexity": "O(V+E)"
   },
-  "trap": "Hunt for an odd cycle by enumerating cycles, when one colouring sweep from each unvisited cell answers it.",
+  "trap": "Hunt for an odd cycle by enumerating cycles, when one coloring sweep from each unvisited cell answers it.",
   "probe": {
    "room": "the low hedge maze laid over a graph plan",
    "who": "Gigabyte points at the cracked 0–2 edge while Ben reacts with his donut in hand",
@@ -12485,7 +12485,7 @@
   "props": [
    {
     "id": "cross-empty-slot",
-    "where": "one peg mid-run stands bare, lit and worn like its neighbours, nothing taken from it"
+    "where": "one peg mid-run stands bare, lit and worn like its neighbors, nothing taken from it"
    }
   ],
   "turn": "Where the pattern first breaks.",
@@ -12506,7 +12506,7 @@
    "impossible": "the jars sliding to close the double gap while a new double gap opens further along",
    "means": "compare the middle jar with where the even spacing says it should be; a mismatch puts the gap left of it"
   },
-  "notes": "One binary search on expected-versus-actual position; only too-hot-too-cold fires (rule 1). The missing term is the emptiness law's bare peg (cross-empty-slot), never a marked or drained slot. State beacon keeps its face; Ben witnesses (rule 2, one-handed and never empty-handed, so witnessing suits him). Leo cast for calm recognition and variety after H. Register drops to steady craft against the neighbouring suspense rooms. 2 humans, 1 DATA group."
+  "notes": "One binary search on expected-versus-actual position; only too-hot-too-cold fires (rule 1). The missing term is the emptiness law's bare peg (cross-empty-slot), never a marked or drained slot. State beacon keeps its face; Ben witnesses (rule 2, one-handed and never empty-handed, so witnessing suits him). Leo cast for calm recognition and variety after H. Register drops to steady craft against the neighboring suspense rooms. 2 humans, 1 DATA group."
  },
  {
   "id": "imp-52-missing-number",
@@ -12541,7 +12541,7 @@
   "props": [
    {
     "id": "cross-empty-slot",
-    "where": "the bare fourth seat mid-run, lit like its neighbours, nothing taken from it and no hand near it"
+    "where": "the bare fourth seat mid-run, lit like its neighbors, nothing taken from it and no hand near it"
    }
   ],
   "turn": "Whole total minus the parts.",
@@ -12647,7 +12647,7 @@
   "props": [
    {
     "id": "adjacent-hands",
-    "where": "the middle jar and its right neighbour share one small tilting board, the tilt reading which of the pair stands higher"
+    "where": "the middle jar and its right neighbor share one small tilting board, the tilt reading which of the pair stands higher"
    }
   ],
   "turn": "Always climb toward the higher.",
@@ -12661,12 +12661,12 @@
   "climb": {
    "complexity": "O(log n)"
   },
-  "trap": "Check every jar against both neighbours — the slope at the midpoint alone says which half must contain a peak.",
+  "trap": "Check every jar against both neighbors — the slope at the midpoint alone says which half must contain a peak.",
   "probe": {
    "room": "the pantry run on a rising and falling ledge, walls sliding in",
    "who": "a boy in goggles with a steady hand on the middle jar, closing the right partition",
    "impossible": "the ledge tilting the whole run uphill toward him so a peak grows wherever he stops",
-   "means": "compare the middle jar with its right neighbour; if it is higher keep the left half including it, else keep the right"
+   "means": "compare the middle jar with its right neighbor; if it is higher keep the left half including it, else keep the right"
   },
   "notes": "This input has two valid peaks: value 2 at index 1 and value 6 at index 5. The illustrated halving route returns index 5; neither peak is invalid. Link acts and Tya witnesses. 2 humans, 1 DATA group."
  },
@@ -12757,7 +12757,7 @@
   "modifiers": [
    {
     "name": "reversal",
-    "where": "the output bench fills from its far seat backwards, the filled seats standing turned about behind the still-bare near ones"
+    "where": "the output bench fills from its far seat backward, the filled seats standing turned about behind the still-bare near ones"
    }
   ],
   "props": [
@@ -13078,7 +13078,7 @@
    "impossible": "the single seed pebble staying in his hand while four glowing arrows fill four finished way jars",
    "means": "dp[0] = 1 and, for each coin in turn, dp[i] += dp[i - coin] across the whole run"
   },
-  "notes": "Rules fired: counting-ways DP only → big-head anchors alone. Same setting id as the previous room, so the locus rule is answered architecturally: a steamy blue-glazed bathhouse run against the painted-steel school locker wall, different era, different light, different performer. Cast Leo for quiet recognition and variety (Ness starred the neighbour); Bruno witnesses the causal oddity while Leo keeps the state face. Element count 6. Direction contract: bottom-up construction uses face/head and chest at about 50% canonical scale over an exact 3:1 waist-down lower body; the bottom remains visibly dominant, including rolled state."
+  "notes": "Rules fired: counting-ways DP only → big-head anchors alone. Same setting id as the previous room, so the locus rule is answered architecturally: a steamy blue-glazed bathhouse run against the painted-steel school locker wall, different era, different light, different performer. Cast Leo for quiet recognition and variety (Ness starred the neighbor); Bruno witnesses the causal oddity while Leo keeps the state face. Element count 6. Direction contract: bottom-up construction uses face/head and chest at about 50% canonical scale over an exact 3:1 waist-down lower body; the bottom remains visibly dominant, including rolled state."
  },
  {
   "id": "imp-62-filling-bookcase-shelves",
@@ -13139,7 +13139,7 @@
    "impossible": "three shelf-height arrows lighting 1, 3 and 2 and adding themselves to the result plaque 6",
    "means": "dp[i] = min over shelf starts j of dp[j-1] + the tallest book in j..i, while the width fits"
   },
-  "notes": "Rules fired: bottom-up DP (big-head), with the running width as the prefix-accumulation modifier and the running shelf height as the best-so-far peg — both modifiers/props, never a second focal action. One anchor-grade rule, so no tiebreak. Cast Tya: the smallest frame reads a big head fastest, and Leo starred the neighbour. Causal oddity under her hand, so H carries the one reaction. Element count 7. Direction contract: bottom-up construction uses face/head and chest at about 50% canonical scale over an exact 3:1 waist-down lower body; the bottom remains visibly dominant, including rolled state."
+  "notes": "Rules fired: bottom-up DP (big-head), with the running width as the prefix-accumulation modifier and the running shelf height as the best-so-far peg — both modifiers/props, never a second focal action. One anchor-grade rule, so no tiebreak. Cast Tya: the smallest frame reads a big head fastest, and Leo starred the neighbor. Causal oddity under her hand, so H carries the one reaction. Element count 7. Direction contract: bottom-up construction uses face/head and chest at about 50% canonical scale over an exact 3:1 waist-down lower body; the bottom remains visibly dominant, including rolled state."
  },
  {
   "id": "imp-63-0-1-knapsack",
@@ -13182,7 +13182,7 @@
     "where": "a sliding peg above each bin, parked at the best value that capacity has reached"
    }
   ],
-  "turn": "Go backwards; use each once.",
+  "turn": "Go backward; use each once.",
   "oddity": "Exactly two sacks glow and rise into the basket together while the two unchosen sacks stay outside; the capacity plate shows 7 and the answer plaque lights to 9.",
   "tone": {
    "register": "comic chaos",
@@ -13200,7 +13200,7 @@
    "impossible": "two selected sacks rising into the seven-capacity basket while the other two stay outside",
    "means": "one row dp over capacity, swept right to left, so each item can only be taken once"
   },
-  "notes": "Rules fired: 0/1 DP (big-head) with the backwards capacity sweep as the reversal modifier. One anchor-grade rule. Cast Bruno — the biggest frame carries the heavy sack DATA, and the oversized head on him is the batch's proportion contrast; Tya starred the neighbour. Comic chaos honoured: exactly one startled witness (Leo), Bruno heads-down mid-work, the arousing element is the anchor's hand plus the splitting sack as one unit. Element count 7. Direction contract: bottom-up construction uses face/head and chest at about 50% canonical scale over an exact 3:1 waist-down lower body; the bottom remains visibly dominant, including rolled state."
+  "notes": "Rules fired: 0/1 DP (big-head) with the backward capacity sweep as the reversal modifier. One anchor-grade rule. Cast Bruno — the biggest frame carries the heavy sack DATA, and the oversized head on him is the batch's proportion contrast; Tya starred the neighbor. Comic chaos honored: exactly one startled witness (Leo), Bruno heads-down mid-work, the arousing element is the anchor's hand plus the splitting sack as one unit. Element count 7. Direction contract: bottom-up construction uses face/head and chest at about 50% canonical scale over an exact 3:1 waist-down lower body; the bottom remains visibly dominant, including rolled state."
  },
  {
   "id": "imp-64-perfect-squares",
@@ -13256,7 +13256,7 @@
    "impossible": "a glowing square hole torn out of the wall by the lifted stone, sliding down to an earlier niche",
    "means": "dp[i] = min over squares j*j <= i of dp[i - j*j] + 1 — peel one square, reuse the answer beneath"
   },
-  "notes": "Rules fired: bottom-up DP only → big-head anchors; the math tag does not fire chalk-pair because the reference solution searches a table rather than applying a closed form. Cast Quest here as a performer, not as a magnifying-glass default — no structure-star room is in play; Bruno starred the neighbour. Hushed wonder invokes the deep-source exception (named): the oddity's own glow is the single source, and the arousing element is his lifting hand plus the hole as one unit. Element count 7. Direction contract: bottom-up construction uses face/head and chest at about 50% canonical scale over an exact 3:1 waist-down lower body; the bottom remains visibly dominant, including rolled state."
+  "notes": "Rules fired: bottom-up DP only → big-head anchors; the math tag does not fire chalk-pair because the reference solution searches a table rather than applying a closed form. Cast Quest here as a performer, not as a magnifying-glass default — no structure-star room is in play; Bruno starred the neighbor. Hushed wonder invokes the deep-source exception (named): the oddity's own glow is the single source, and the arousing element is his lifting hand plus the hole as one unit. Element count 7. Direction contract: bottom-up construction uses face/head and chest at about 50% canonical scale over an exact 3:1 waist-down lower body; the bottom remains visibly dominant, including rolled state."
  },
  {
   "id": "imp-65-longest-common-subsequence",
@@ -13322,7 +13322,7 @@
    "impossible": "three golden links tracing the A, C and E matches between the two rails",
    "means": "dp[i][j] = dp[i-1][j-1] + 1 on a match, else max(dp[i-1][j], dp[i][j-1])"
   },
-  "notes": "Rules fired: 2-D DP (big-head) and strings with two strings compared character by character (two Buffers, §3.5 combo). Big Idea test: 'a match extends the diagonal', a paradigm sentence, so big-head anchors and the Buffers support — the tiled-floor guard explicitly assigns a cell built from earlier answered cells to big-head, never tile-march. Setting is the dp grid, with the two string rails nested as edge furniture at working scale. Cast Ness for the lean-frame contrast; Quest starred the neighbour. State-forward exemption named: element count 7 (Ness, two Buffers, the rails' data, the chip grid, the oddity, the climb) — a witness would make 8, and Buffer may never witness. Direction contract: bottom-up construction uses face/head and chest at about 50% canonical scale over an exact 3:1 waist-down lower body; the bottom remains visibly dominant, including rolled state."
+  "notes": "Rules fired: 2-D DP (big-head) and strings with two strings compared character by character (two Buffers, §3.5 combo). Big Idea test: 'a match extends the diagonal', a paradigm sentence, so big-head anchors and the Buffers support — the tiled-floor guard explicitly assigns a cell built from earlier answered cells to big-head, never tile-march. Setting is the dp grid, with the two string rails nested as edge furniture at working scale. Cast Ness for the lean-frame contrast; Quest starred the neighbor. State-forward exemption named: element count 7 (Ness, two Buffers, the rails' data, the chip grid, the oddity, the climb) — a witness would make 8, and Buffer may never witness. Direction contract: bottom-up construction uses face/head and chest at about 50% canonical scale over an exact 3:1 waist-down lower body; the bottom remains visibly dominant, including rolled state."
  },
  {
   "id": "imp-66-longest-increasing-subsequence",
@@ -13382,7 +13382,7 @@
    "impossible": "the old tail 101 frosting behind a narrowing partition while 18 replaces it and the active jar row stays four long",
    "means": "binary search the tails row for the first tail not less than x and overwrite it; length is the answer"
   },
-  "notes": "Rules fired: binary search inside the enumeration loop (too-hot-too-cold) — the tails row is a maintained sorted array, not a table of prior answers reused, so big-head does not fire and exactly one anchor-grade rule resolves the anchor. Bin-run host used as specified: four active tail vessels plus the frost-rejected side, graded from warm to cold. Cast H for the appraising adult frame; Tya and Ness starred earlier, Ness the neighbour. too-hot-too-cold is a state beacon so H keeps the comparison face and Dex takes the one reaction. Deep-source exception named. Element count 6."
+  "notes": "Rules fired: binary search inside the enumeration loop (too-hot-too-cold) — the tails row is a maintained sorted array, not a table of prior answers reused, so big-head does not fire and exactly one anchor-grade rule resolves the anchor. Bin-run host used as specified: four active tail vessels plus the frost-rejected side, graded from warm to cold. Cast H for the appraising adult frame; Tya and Ness starred earlier, Ness the neighbor. too-hot-too-cold is a state beacon so H keeps the comparison face and Dex takes the one reaction. Deep-source exception named. Element count 6."
  },
  {
   "id": "imp-67-longest-palindromic-subsequence",
@@ -13441,14 +13441,14 @@
   "climb": {
    "complexity": "O(n²)"
   },
-  "trap": "Expand around every centre like the substring version — a subsequence may skip letters, so contiguity is the wrong invariant.",
+  "trap": "Expand around every center like the substring version — a subsequence may skip letters, so contiguity is the wrong invariant.",
   "probe": {
    "room": "the bookbinder's bench room with one letter-tile rail and a shelf of interval jars",
    "who": "the bottom-up performer with a 50%-scale face/chest over a visibly dominant 3:1 waist-down body; a big-headed small girl pointing from four linked b tiles to the jar labeled 4, with a tortoise at each end of the rail",
    "impossible": "four b tiles lighting up and linking across the skipped a while the final interval jar glows with 4",
    "means": "dp[i][j] = dp[i+1][j-1] + 2 when the ends match, else max of dropping either end"
   },
-  "notes": "Rules fired: interval DP (big-head) and a string compared from both ends (two Buffers at opposite ends of one rail, §3.5 palindrome combo). Big Idea test: 'matching ends add two to the inside' is the recurrence, so paradigm big-head anchors and the Buffers support. Cast Tya (small frame, big head) — she last starred four rooms back and the neighbour starred H. Hushed wonder invokes the deep-source exception (named); the oddity is an event, entangled with her pointing hands. State-forward exemption named: element count 7 — a witness would make 8, and Buffer may never witness. Direction contract: bottom-up construction uses face/head and chest at about 50% canonical scale over an exact 3:1 waist-down lower body; the bottom remains visibly dominant, including rolled state."
+  "notes": "Rules fired: interval DP (big-head) and a string compared from both ends (two Buffers at opposite ends of one rail, §3.5 palindrome combo). Big Idea test: 'matching ends add two to the inside' is the recurrence, so paradigm big-head anchors and the Buffers support. Cast Tya (small frame, big head) — she last starred four rooms back and the neighbor starred H. Hushed wonder invokes the deep-source exception (named); the oddity is an event, entangled with her pointing hands. State-forward exemption named: element count 7 — a witness would make 8, and Buffer may never witness. Direction contract: bottom-up construction uses face/head and chest at about 50% canonical scale over an exact 3:1 waist-down lower body; the bottom remains visibly dominant, including rolled state."
  },
  {
   "id": "imp-68-longest-string-chain",
@@ -13521,7 +13521,7 @@
    "impossible": "three golden links drawing themselves along B to BA to BDA to BDCA",
    "means": "sort words by length, then dp[w] = 1 + max dp of every word with one letter removed"
   },
-  "notes": "Rules fired: DP over a hash map (big-head), strings (Buffer — one tortoise: predecessors are built by deletion, not compared character by character, so the two-Buffer combo does not fire), and the sorting modifier. Setting is the dp map itself, the key cabinet, with the bare hook carrying the map miss. One anchor-grade rule after the string certificate is placed as support. Cast Link for craft calm and freshness (chains stay clipped at his belt — not a list room); Ben witnesses one-handed with his canon donut, and Tya starred the neighbour. Element count 7. Direction contract: bottom-up construction uses face/head and chest at about 50% canonical scale over an exact 3:1 waist-down lower body; the bottom remains visibly dominant, including rolled state."
+  "notes": "Rules fired: DP over a hash map (big-head), strings (Buffer — one tortoise: predecessors are built by deletion, not compared character by character, so the two-Buffer combo does not fire), and the sorting modifier. Setting is the dp map itself, the key cabinet, with the bare hook carrying the map miss. One anchor-grade rule after the string certificate is placed as support. Cast Link for craft calm and freshness (chains stay clipped at his belt — not a list room); Ben witnesses one-handed with his canon donut, and Tya starred the neighbor. Element count 7. Direction contract: bottom-up construction uses face/head and chest at about 50% canonical scale over an exact 3:1 waist-down lower body; the bottom remains visibly dominant, including rolled state."
  },
  {
   "id": "imp-69-longest-valid-parentheses",
@@ -13662,7 +13662,7 @@
    "face": "Curious recognition — brows lifted and gaze on the selected square"
   },
   "null_marker": null,
-  "data": "The example four-by-five binary grid has a filled two-by-two block at rows 1-2, columns 2-3; the three neighbouring DP chips each read 1, so the current chip reads side 2 and area 4.",
+  "data": "The example four-by-five binary grid has a filled two-by-two block at rows 1-2, columns 2-3; the three neighboring DP chips each read 1, so the current chip reads side 2 and area 4.",
   "modifiers": [],
   "props": [
    {
@@ -13674,7 +13674,7 @@
     "where": "the wooden strip where the padded zero row and column run out at the wall"
    }
   ],
-  "turn": "Square side from three neighbours.",
+  "turn": "Square side from three neighbors.",
   "oddity": "A gold border glows around exactly four 1 chips as the area plaque lights to 4.",
   "tone": {
    "register": "steady craft",
@@ -13685,14 +13685,14 @@
   "climb": {
    "complexity": "O(m*n)"
   },
-  "trap": "Test every candidate square by scanning all its cells — cubic work for a value three neighbours already hold.",
+  "trap": "Test every candidate square by scanning all its cells — cubic work for a value three neighbors already hold.",
   "probe": {
    "room": "the bathhouse checkerboard floor with wooden skirting",
    "who": "the bottom-up performer with compact upper body over long grounded legs pointing at the selected square, with a bearded man watching",
    "impossible": "a gold border lighting exactly four 1 chips as the area plaque reads 4",
    "means": "a one grows its side to min of the chips above, left, and diagonal, plus one"
   },
-  "notes": "One anchor-grade rule fires — big-head (dp[r][c] built from three answered neighbours), which the tiled-floor row explicitly assigns to the big head rather than tile-march. Grid is the invariant-carrying structure, so tiled floor; chips carry the stored cells and the skirting carries the padded row and column. big-head is a state beacon, so Bruno is cast beacon-free for the reaction. Leo cast for quiet recognition and a small frame (a big head reads fastest small); he does not neighbour any other big-head performer. Direction contract: bottom-up construction uses face/head and chest at about 50% canonical scale over an exact 3:1 waist-down lower body; the bottom remains visibly dominant, including rolled state."
+  "notes": "One anchor-grade rule fires — big-head (dp[r][c] built from three answered neighbors), which the tiled-floor row explicitly assigns to the big head rather than tile-march. Grid is the invariant-carrying structure, so tiled floor; chips carry the stored cells and the skirting carries the padded row and column. big-head is a state beacon, so Bruno is cast beacon-free for the reaction. Leo cast for quiet recognition and a small frame (a big head reads fastest small); he does not neighbor any other big-head performer. Direction contract: bottom-up construction uses face/head and chest at about 50% canonical scale over an exact 3:1 waist-down lower body; the bottom remains visibly dominant, including rolled state."
  },
  {
   "id": "imp-72-maximum-and-sum-of-array",
@@ -13802,7 +13802,7 @@
    "impossible": "three selected chips linking down-left while two movement costs fall from their calculation strip",
    "means": "sweep left-to-right then right-to-left, decaying by one per column, and take the better arrival"
   },
-  "notes": "One anchor-grade rule fires: big-head (each row's dp built from the row above). The left and right maxima are the accumulation modifier's two-end staging, so two-end-vessels is a prop, not a second beacon. Grid is the invariant structure; the dp row is staged as the jars standing on the last finished row (the table of earlier answers is data, 6). big-head is a state beacon, so Ben is cast beacon-free for the reaction. Bruno cast for a frame that can straddle a whole row; he neighbours no other big-head performer. Direction contract: bottom-up construction uses face/head and chest at about 50% canonical scale over an exact 3:1 waist-down lower body; the bottom remains visibly dominant, including rolled state."
+  "notes": "One anchor-grade rule fires: big-head (each row's dp built from the row above). The left and right maxima are the accumulation modifier's two-end staging, so two-end-vessels is a prop, not a second beacon. Grid is the invariant structure; the dp row is staged as the jars standing on the last finished row (the table of earlier answers is data, 6). big-head is a state beacon, so Ben is cast beacon-free for the reaction. Bruno cast for a frame that can straddle a whole row; he neighbors no other big-head performer. Direction contract: bottom-up construction uses face/head and chest at about 50% canonical scale over an exact 3:1 waist-down lower body; the bottom remains visibly dominant, including rolled state."
  },
  {
   "id": "imp-74-minimum-path-sum",
@@ -13840,7 +13840,7 @@
     "where": "the wooden strip where the first row and first column run out, already accumulated along the edge"
    }
   ],
-  "turn": "Each cell adds cheaper neighbour.",
+  "turn": "Each cell adds cheaper neighbor.",
   "oddity": "Golden arrows light up between the cheaper accumulated neighbor and each next cell along the minimum-cost route.",
   "tone": {
    "register": "steady craft",
@@ -13856,9 +13856,9 @@
    "room": "the ferry-house hall's narrow checkerboard floor",
    "who": "the bottom-up performer with a 50%-scale face/chest over a visibly dominant 3:1 waist-down body; a big-headed tall man low over one tile, a boy with a mop on the side wall",
    "impossible": "golden arrows lighting the cheapest accumulated route from the first chip to the last",
-   "means": "each cell adds the cheaper of its top and left neighbour, edges accumulated first"
+   "means": "each cell adds the cheaper of its top and left neighbor, edges accumulated first"
   },
-  "notes": "One anchor-grade rule fires: big-head (each cell built from two answered neighbours) — the tiled-floor row assigns a value-from-answered-tiles to the big head, not tile-march, and the in-place mutation stays a chip swap rather than a laid-over tile. Grid is the invariant structure; the seeded first row and column ride on the skirting. big-head is a state beacon, so Link is cast beacon-free for the reaction. H cast for reach along a diagonal run; he last starred three rooms back and neighbours no other big-head performer. Direction contract: bottom-up construction uses face/head and chest at about 50% canonical scale over an exact 3:1 waist-down lower body; the bottom remains visibly dominant, including rolled state."
+  "notes": "One anchor-grade rule fires: big-head (each cell built from two answered neighbors) — the tiled-floor row assigns a value-from-answered-tiles to the big head, not tile-march, and the in-place mutation stays a chip swap rather than a laid-over tile. Grid is the invariant structure; the seeded first row and column ride on the skirting. big-head is a state beacon, so Link is cast beacon-free for the reaction. H cast for reach along a diagonal run; he last starred three rooms back and neighbors no other big-head performer. Direction contract: bottom-up construction uses face/head and chest at about 50% canonical scale over an exact 3:1 waist-down lower body; the bottom remains visibly dominant, including rolled state."
  },
  {
   "id": "imp-75-minimum-deletions-to-make-string-balanced",
@@ -13965,7 +13965,7 @@
    "impossible": "three source b tiles glowing and branching toward two target b slots",
    "means": "carry the count down from the row above, and add the diagonal when the two tiles match"
   },
-  "notes": "Rules fired: big-head (the 2D table built from the row above and the diagonal) and Buffer twice — two strings compared character by character is the two-Buffer combo. The Big Idea sentence names the table, so big-head anchors and the two Buffers support the shared comparison rather than co-anchoring. Three characters, at cap: big-head is a state beacon and Buffer may never witness, so no reaction face — state-forward exemption named, every character in frame carrying an owner or state face the inference needs. Dex cast for variety; he stars no neighbouring room. Direction contract: bottom-up construction uses face/head and chest at about 50% canonical scale over an exact 3:1 waist-down lower body; the bottom remains visibly dominant, including rolled state."
+  "notes": "Rules fired: big-head (the 2D table built from the row above and the diagonal) and Buffer twice — two strings compared character by character is the two-Buffer combo. The Big Idea sentence names the table, so big-head anchors and the two Buffers support the shared comparison rather than co-anchoring. Three characters, at cap: big-head is a state beacon and Buffer may never witness, so no reaction face — state-forward exemption named, every character in frame carrying an owner or state face the inference needs. Dex cast for variety; he stars no neighboring room. Direction contract: bottom-up construction uses face/head and chest at about 50% canonical scale over an exact 3:1 waist-down lower body; the bottom remains visibly dominant, including rolled state."
  },
  {
   "id": "imp-77-unique-paths",
@@ -14015,7 +14015,7 @@
    "room": "the farmhouse larder with a working row beneath a floating prior-row snapshot",
    "who": "the bottom-up performer with a 50%-scale face/chest over a visibly dominant 3:1 waist-down body; a big-headed small girl at one bin, an explorer steadying a crate by the posts",
    "impossible": "the prior row floating above the working row as two gold light arcs merge into the final jar",
-   "means": "one rolling row: each slot adds its left neighbour, and already holds the row above"
+   "means": "one rolling row: each slot adds its left neighbor, and already holds the row above"
   },
   "notes": "One anchor-grade rule fires: big-head (dp[j] += dp[j-1] over rolled rows). Not rolled-sheet — the row of answers is fully in frame as jars, which rolled-sheet forbids; O(1) is not what this keeps. The invariant-carrying structure is the 1-D rolling array, so pantry run rather than a tiled floor, with the grid implied by the row sweep. big-head is a state beacon, so Quest is cast beacon-free for the reaction — his personality default does not apply here (no magnifying glass, no open machine), he is cast for variety and a wide reaction. Tya's second big-head in the batch, seven rooms after her first — inside the spread law. Direction contract: bottom-up construction uses face/head and chest at about 50% canonical scale over an exact 3:1 waist-down lower body; the bottom remains visibly dominant, including rolled state."
  },
@@ -14059,7 +14059,7 @@
   "tone": {
    "register": "quiet suspense",
    "intensity": "medium",
-   "light": "One amber pool on the digit rail; the office beyond in blue-grey shadow; steam drifting past the partition.",
+   "light": "One amber pool on the digit rail; the office beyond in blue-gray shadow; steam drifting past the partition.",
    "deepSource": true
   },
   "climb": {
@@ -14200,7 +14200,7 @@
    "impossible": "the blue acceleration leap skipping over goal 6 to 7, followed by an amber reversal arrow back to 6",
    "means": "BFS the (position, speed) states level by level; the first level that touches the target is the answer"
   },
-  "notes": "BFS over (pos, speed) with a visited set fires Gigabyte as a MUST, and he is the only anchor-grade rule — rule 1, done. An owner walking a graph takes the partition maze, rings flowing along corridors and stopping at walls. Visited rides as the settled inner rings. Gigabyte causes the oddity rather than touching it, so the reaction goes to a cast witness: Ben, big frame, wide-eyed surprise at thumbnail, no human overlap with either neighbour room. No positional-constraint rejection is part of the idea, so no Mr. Null."
+  "notes": "BFS over (pos, speed) with a visited set fires Gigabyte as a MUST, and he is the only anchor-grade rule — rule 1, done. An owner walking a graph takes the partition maze, rings flowing along corridors and stopping at walls. Visited rides as the settled inner rings. Gigabyte causes the oddity rather than touching it, so the reaction goes to a cast witness: Ben, big frame, wide-eyed surprise at thumbnail, no human overlap with either neighbor room. No positional-constraint rejection is part of the idea, so no Mr. Null."
  },
  {
   "id": "imp-81-range-sum-query-2d-immutable",
@@ -14255,7 +14255,7 @@
    "impossible": "a golden 2-by-2 boundary igniting around exactly 6, 3, 2, 0 while a plaque lights to 11",
    "means": "build a cumulative table once, then any rectangle is one plus minus minus plus of four corners"
   },
-  "notes": "Zero technique rules fire — prefix accumulation is a modifier and Badger's prefix mode is retired — so rule 3 applies: the grid furniture is the star under the magnifying glass, the structure's operation frozen under the lens. Not a design-course problem, so no open machine. Quest cast by personality (the sanctioned default) and he is unused by either neighbour. magnifying-glass is not a state beacon and the chips nudge the glass, so direct contact puts the reaction on Quest himself and no witness is needed — solo cast, well under cap."
+  "notes": "Zero technique rules fire — prefix accumulation is a modifier and Badger's prefix mode is retired — so rule 3 applies: the grid furniture is the star under the magnifying glass, the structure's operation frozen under the lens. Not a design-course problem, so no open machine. Quest cast by personality (the sanctioned default) and he is unused by either neighbor. magnifying-glass is not a state beacon and the chips nudge the glass, so direct contact puts the reaction on Quest himself and no witness is needed — solo cast, well under cap."
  },
  {
   "id": "imp-82-regular-expression-matching",
@@ -14375,7 +14375,7 @@
    "impossible": "the word-tile rail curving back toward its own beginning while carrying the frame",
    "means": "join the sentence with trailing spaces, jump the index by cols per row, then back up to a space"
   },
-  "notes": "One anchor-grade rule fires: a window of width cols advanced per row and pulled back while it splits a word is the sliding-window beacon (expand right, shrink left while invalid) — rule 1, done. Strings fires Buffer as support. The circular index is the lazy-susan prop plus the oddity; the joined spaces are the spacer blanks. sliding-window is not a state beacon and the rail moves the frame in his hands, so H takes the reaction under direct contact — no witness, two characters. H cast for the tall frame against the loft and to keep the neighbour rooms' humans apart."
+  "notes": "One anchor-grade rule fires: a window of width cols advanced per row and pulled back while it splits a word is the sliding-window beacon (expand right, shrink left while invalid) — rule 1, done. Strings fires Buffer as support. The circular index is the lazy-susan prop plus the oddity; the joined spaces are the spacer blanks. sliding-window is not a state beacon and the rail moves the frame in his hands, so H takes the reaction under direct contact — no witness, two characters. H cast for the tall frame against the loft and to keep the neighbor rooms' humans apart."
  },
  {
   "id": "imp-84-student-attendance-record-ii",
@@ -14435,7 +14435,7 @@
    "impossible": "eight valid two-day record cards arranging themselves into rows while the old tally page falls away",
    "means": "carry six counts (absences by lates) and roll them forward one day at a time, modulo 1e9+7"
   },
-  "notes": "One anchor-grade rule fires: the state array is replaced wholesale each step (dp = nd) with no table kept, which is rolled-state DP — rolled-sheet, not big-head, and no table of answers appears anywhere in frame. Buffer is kept as support because the records themselves are strings of P, L and A and the DATA is letter tiles; noted as a judgement call since the arithmetic touches no string. rolled-sheet is a state beacon, so the reaction goes to Ben as cast witness. Dex cast for a small frame under the big head and for variety; theatrical binding holds — his tearing hand and the burning pages are one unit. Direction contract: bottom-up construction uses face/head and chest at about 50% canonical scale over an exact 3:1 waist-down lower body; the bottom remains visibly dominant, including rolled state."
+  "notes": "One anchor-grade rule fires: the state array is replaced wholesale each step (dp = nd) with no table kept, which is rolled-state DP — rolled-sheet, not big-head, and no table of answers appears anywhere in frame. Buffer is kept as support because the records themselves are strings of P, L and A and the DATA is letter tiles; noted as a judgment call since the arithmetic touches no string. rolled-sheet is a state beacon, so the reaction goes to Ben as cast witness. Dex cast for a small frame under the big head and for variety; theatrical binding holds — his tearing hand and the burning pages are one unit. Direction contract: bottom-up construction uses face/head and chest at about 50% canonical scale over an exact 3:1 waist-down lower body; the bottom remains visibly dominant, including rolled state."
  },
  {
   "id": "imp-85-valid-palindrome-iii",
@@ -14544,7 +14544,7 @@
    "impossible": "the two earlier jars tipping themselves and pouring pebbles through the air into the empty jar",
    "means": "dp[i] = dp[i-1] + dp[i-2]; each step is reached from one below or two below"
   },
-  "notes": "One anchor-grade rule fires — the table of earlier answers reused, big-head — rule 1, done; the bin run itself is the table, so no notebook. Follows the house encoding for this problem. big-head is a state beacon and Leo only causes the pour, so the reaction goes to Bruno as beacon-free witness, the flour sack claiming no meaning. Leo cast for quiet recognition on a small frame; neither human appears in the adjacent rooms. Same anchor as the neighbouring rooms but a different setting, architecture, performer and register — variant rotation holds. Direction contract: bottom-up construction uses face/head and chest at about 50% canonical scale over an exact 3:1 waist-down lower body; the bottom remains visibly dominant, including rolled state."
+  "notes": "One anchor-grade rule fires — the table of earlier answers reused, big-head — rule 1, done; the bin run itself is the table, so no notebook. Follows the house encoding for this problem. big-head is a state beacon and Leo only causes the pour, so the reaction goes to Bruno as beacon-free witness, the flour sack claiming no meaning. Leo cast for quiet recognition on a small frame; neither human appears in the adjacent rooms. Same anchor as the neighboring rooms but a different setting, architecture, performer and register — variant rotation holds. Direction contract: bottom-up construction uses face/head and chest at about 50% canonical scale over an exact 3:1 waist-down lower body; the bottom remains visibly dominant, including rolled state."
  },
  {
   "id": "edit-distance",
@@ -14724,7 +14724,7 @@
   },
   "trap": "Sort a copy and cut wherever the running prefix of the original matches the prefix of the sorted array — a sort the stack never needs.",
   "probe": {
-   "room": "the boot-room locker wall with a row of grey people along it",
+   "room": "the boot-room locker wall with a row of gray people along it",
    "who": "a tall man with empty palm presenting the final 1 slot, the height-three and height-four figures yielding",
    "impossible": "the four figures still stand in their input slots while their one combined maximum 4 appears on a separate plinth",
    "means": "keep a stack of chunk maxima; while the top exceeds the new value, pop and keep the largest, then push it back"
@@ -14853,7 +14853,7 @@
   "probe": {
    "room": "the clock-tower works with a ledge of glass jars beside the meshing gears",
    "who": "a small girl with an oversized head, one finger on an already-full jar, setting the next one down",
-   "impossible": "each jar fills itself from its neighbour before the gears finish turning",
+   "impossible": "each jar fills itself from its neighbor before the gears finish turning",
    "means": "recurse the Collatz step but look the answer up in the memo first, then sort by power with value as the tie-break"
   },
   "notes": "Two paradigm rules fire — memoization (big-head) and pure recursion (gear-nest). Big Idea test: 'remember each number's chain length so you never walk it twice, then sort by it' — big-head anchors, gear-nest stays as unmanned support (a fired rule is never dropped, §4). Sorting by the (power, value) key is the comparator modifier on the tray. Setting is the recursion room because the memo hangs on the works (memo-jars-on-the-works); big-head reads fastest on Tya's small frame. big-head is a state beacon, so Ness carries the reaction. Deep-source exception named for hushed wonder. Element count 5."
@@ -14902,7 +14902,7 @@
   },
   "trap": "Compare every character against every other to see who is dominated — the double loop the ordering removes.",
   "probe": {
-   "room": "the vaulted cellar bin run with a row of grey shield-bearers and a peg on the wall post",
+   "room": "the vaulted cellar bin run with a row of gray shield-bearers and a peg on the wall post",
    "who": "a white-haired explorer inspecting the best-defense peg at 6 beside the (1,5) shield",
    "impossible": "only (5,2) and (1,5) flash red before the explorer completes the scan",
    "means": "sort attack descending with defense ascending on ties, sweep once, and count everyone whose shield is under the running best"
@@ -14975,7 +14975,7 @@
    "impossible": "the lifted pile hangs stacked in the air, as tall as the cubby's own number",
    "means": "count with a map, drop each item into the cubby of its count, then walk the cubbies downward until k are taken"
   },
-  "notes": "Reference solution is a counter plus bucket sort plus a downward collection loop. Index-by-value is the pigeonhole prop and counting is a modifier; the collection loop takes the fullest bucket first and never revisits, so greedy-grab fires and anchors by §4 rule 1 (no heap in the reference, so shelf-rank may not appear). Rule 3's magnifying glass is also barred here by the neighbour contract — the previous room already stars it. greedy-grab is a state beacon, so Leo takes the reaction; Ben is cast on a one-handed beacon as his rule requires. Element count 6."
+  "notes": "Reference solution is a counter plus bucket sort plus a downward collection loop. Index-by-value is the pigeonhole prop and counting is a modifier; the collection loop takes the fullest bucket first and never revisits, so greedy-grab fires and anchors by §4 rule 1 (no heap in the reference, so shelf-rank may not appear). Rule 3's magnifying glass is also barred here by the neighbor contract — the previous room already stars it. greedy-grab is a state beacon, so Leo takes the reaction; Ben is cast on a one-handed beacon as his rule requires. Element count 6."
  },
  {
   "id": "three-sum-core",
@@ -15039,7 +15039,7 @@
    "impossible": "a pan scale hanging in the air between her hands, swinging level by itself",
    "means": "sort, fix one stone, then walk two hands inward from the ends, skipping twins"
   },
-  "notes": "Reference approach: sort, fix nums[i], converge two pointers over the remaining run. Converging pointers on one sequence select long-arms (§3.2 selector, not two-windows, and no string is involved so no Buffer). Sorting and the duplicate skip ride as modifiers with the skipped-lid prop. long-arms is not a state beacon, but the scale hangs between her hands rather than against them, so the reaction goes to a cast witness (§8a rule 2); Ness is cast for her lean frame and stars no neighbour, Bruno for a defensive reaction family distinct from the previous room's. Catalog gives no complexity, so the climb is the reference's own worst case. Element count 5."
+  "notes": "Reference approach: sort, fix nums[i], converge two pointers over the remaining run. Converging pointers on one sequence select long-arms (§3.2 selector, not two-windows, and no string is involved so no Buffer). Sorting and the duplicate skip ride as modifiers with the skipped-lid prop. long-arms is not a state beacon, but the scale hangs between her hands rather than against them, so the reaction goes to a cast witness (§8a rule 2); Ness is cast for her lean frame and stars no neighbor, Bruno for a defensive reaction family distinct from the previous room's. Catalog gives no complexity, so the climb is the reference's own worst case. Element count 5."
  },
  {
   "id": "merge-intervals-core",
@@ -15073,7 +15073,7 @@
   ],
   "props": [],
   "turn": "Overlapping bookings fuse into one.",
-  "oddity": "The first two coloured slats physically fuse into one [1,6] slat while [8,10] and [15,18] remain untouched.",
+  "oddity": "The first two colored slats physically fuse into one [1,6] slat while [8,10] and [15,18] remain untouched.",
   "tone": {
    "register": "warm triumph",
    "intensity": "medium",
@@ -15087,7 +15087,7 @@
   "probe": {
    "room": "the grand hotel lobby with the ledge board",
    "who": "Link points from the overlapping [1,3] and [2,6] slats to their fused [1,6] slat; Ben watches the two unchanged slats.",
-   "impossible": "The first two coloured slats physically fuse into one [1,6] slat while [8,10] and [15,18] remain untouched.",
+   "impossible": "The first two colored slats physically fuse into one [1,6] slat while [8,10] and [15,18] remain untouched.",
    "means": "sort by start, then extend the running end for overlap; emit [[1,6],[8,10],[15,18]]"
   },
   "notes": "Worked-example audit: Exact published case: [1,3] overlaps [2,6] and merges to [1,6]; [8,10] and [15,18] remain separate. The old generic slats did not identify the input or output intervals."
@@ -15326,7 +15326,7 @@
   "modifiers": [],
   "props": [],
   "turn": "Both axes must overlap positively.",
-  "oddity": "Only the intersection of the two coloured chalk rectangles glows green; both axis ranges overlap with positive width.",
+  "oddity": "Only the intersection of the two colored chalk rectangles glows green; both axis ranges overlap with positive width.",
   "tone": {
    "register": "warm triumph",
    "intensity": "medium",
@@ -15340,7 +15340,7 @@
   "probe": {
    "room": "the fairground pitch office with a schematic rectangle-overlap chalkboard",
    "who": "Ben points at the shared green patch and the true result while Link studies the two rectangles.",
-   "impossible": "Only the intersection of the two coloured chalk rectangles glows green; both axis ranges overlap with positive width.",
+   "impossible": "Only the intersection of the two colored chalk rectangles glows green; both axis ranges overlap with positive width.",
    "means": "compare x and y ranges independently; both have positive overlap, so return true"
   },
   "notes": "Worked-example audit: Exact published rectangles share x=4..6 and y=3..6, so true. A draft coordinate plot placed P’s right edge at x=7 despite its x=6 label; the final schematic removes misleading grid positions."
@@ -15377,7 +15377,7 @@
   ],
   "props": [],
   "turn": "Four equal sides, two diagonals.",
-  "oddity": "The four side edges glow together around the plotted square and the two equal diagonals cross through its centre.",
+  "oddity": "The four side edges glow together around the plotted square and the two equal diagonals cross through its center.",
   "tone": {
    "register": "hushed wonder",
    "intensity": "theatrical",
@@ -15391,7 +15391,7 @@
   "probe": {
    "room": "the surveyor’s entry hall with a plotted square on the coordinate board",
    "who": "Leo inspects the four equal green sides and two purple diagonals through his lens while H checks the true result.",
-   "impossible": "The four side edges glow together around the plotted square and the two equal diagonals cross through its centre.",
+   "impossible": "The four side edges glow together around the plotted square and the two equal diagonals cross through its center.",
    "means": "check all six pairwise squared distances: four equal nonzero values 4 and two equal larger values 8 imply a square"
   },
   "notes": "Worked-example audit: Exact published points form a side-length-2 square. Four pairwise squared sides are 4 each; two pairwise squared diagonals are 8 each. A draft wrongly labeled aggregate 16 as one side squared and was replaced."
@@ -15489,7 +15489,7 @@
   "climb": {
    "complexity": "O(n log n)"
   },
-  "trap": "Compare every pair of meetings for a conflict instead of sorting and checking neighbours.",
+  "trap": "Compare every pair of meetings for a conflict instead of sorting and checking neighbors.",
   "probe": {
    "room": "the village hall caretaker's cupboard office with its short ledge board",
    "who": "Dex points at [5,10] starting before [0,30] ends while Link reacts to the second conflict [15,20].",
@@ -15895,7 +15895,7 @@
   "climb": {
    "complexity": "O(log n)"
   },
-  "trap": "Emit the remainders in the order they fall — the answer comes out backwards.",
+  "trap": "Emit the remainders in the order they fall — the answer comes out backward.",
   "probe": {
    "room": "a brick pantry workshop with one conversion board and digit tiles",
    "who": "a white-haired explorer with a lens over the newest chip",
@@ -15962,7 +15962,7 @@
    "impossible": "the counter dial spinning down by exactly the plaque's value, its digits pouring into the gap",
    "means": "walk a descending value table that already includes 900, 400, 90, 40, 9, 4; while the number is at least the value, emit and subtract"
   },
-  "notes": "Greedy fires alone (paradigm rung, rule 1) and anchors as greedy-grab: one closed hand, a visible gap, no bin — the guard that keeps it off shelf-rank. No Buffer: the code appends whole stamped symbols from a table, never characters onto a rail, so the output reads as plaques, not letters, and an owner off-technique would be a false certificate. greedy-grab is a state beacon, so its face is never replaced and the reaction goes to a beacon-free witness (Dex, cast for wonder and not the star of either neighbour). Ben is cast on a one-handed beacon per casting rule 2. Sorting is the descending values table."
+  "notes": "Greedy fires alone (paradigm rung, rule 1) and anchors as greedy-grab: one closed hand, a visible gap, no bin — the guard that keeps it off shelf-rank. No Buffer: the code appends whole stamped symbols from a table, never characters onto a rail, so the output reads as plaques, not letters, and an owner off-technique would be a false certificate. greedy-grab is a state beacon, so its face is never replaced and the reaction goes to a beacon-free witness (Dex, cast for wonder and not the star of either neighbor). Ben is cast on a one-handed beacon per casting rule 2. Sorting is the descending values table."
  },
  {
   "id": "prep-math-convert-string-to-integer",
@@ -16005,7 +16005,7 @@
   "climb": {
    "complexity": "O(n)"
   },
-  "trap": "Multiply first and check afterwards — by the time the value is wrong the evidence is gone.",
+  "trap": "Multiply first and check afterward — by the time the value is wrong the evidence is gone.",
   "probe": {
    "room": "the telegraph workshop bench with one input rail",
    "who": "a tortoise laying digit tiles at the vessel's brim",
@@ -16142,7 +16142,7 @@
   "tone": {
    "register": "steady craft",
    "intensity": "subtle",
-   "light": "Even grey daylight through a dusty glass roof, almost no shadow anywhere; quiet, settled air.",
+   "light": "Even gray daylight through a dusty glass roof, almost no shadow anywhere; quiet, settled air.",
    "deepSource": false
   },
   "climb": {
@@ -16228,7 +16228,7 @@
   "witness": {
    "human": "ben",
    "doing": "one pace in on the side wall, donut in one hand, the other flat on the bin run's edge",
-   "face": "Wide-eyed surprise: brows shot up, round O-mouth, chin pulled back, weight rocked onto his heels, body and gaze turned to the cancelling jars"
+   "face": "Wide-eyed surprise: brows shot up, round O-mouth, chin pulled back, weight rocked onto his heels, body and gaze turned to the canceling jars"
   },
   "null_marker": null,
   "data": "The board reads nums=[4,1,2,1,2] and single=4; the five tiles repeat 4,1,2,1,2 without misleading grouping bands.",
@@ -16287,7 +16287,7 @@
   "witness": {
    "human": "leo",
    "doing": "two paces in on the side wall, a chalk stub in his fist, body squared to the board",
-   "face": "Shy wonder gone wide: brows up at the centre, lids wide, mouth open, chin drawn back, weight on his heels, eyes on the shoving fifteen"
+   "face": "Shy wonder gone wide: brows up at the center, lids wide, mouth open, chin drawn back, weight on his heels, eyes on the shoving fifteen"
   },
   "null_marker": null,
   "data": "The board reads n=5 and output [1,2,Fizz,4,Buzz].",
@@ -18223,7 +18223,7 @@
   "climb": {
    "complexity": "O(n) per booking"
   },
-  "trap": "Add the booking first and try to unpick the clash afterwards.",
+  "trap": "Add the booking first and try to unpick the clash afterward.",
   "probe": {
    "room": "the deep design workshop with its half-open booking rail with an overlap gate",
    "who": "Tya, with her canonical pink hoodie and T tee, works a fixed overlap-test control inside the open cabinet and looks at the touching endpoint.",
@@ -18742,7 +18742,7 @@
   ],
   "witness": null,
   "null_marker": null,
-  "data": "A lineup of three grey data-figures along the run, heads at three heights — 1, 2, 3 — shortest nearest the light.",
+  "data": "A lineup of three gray data-figures along the run, heads at three heights — 1, 2, 3 — shortest nearest the light.",
   "modifiers": [
    {
     "name": "running total",
@@ -18773,7 +18773,7 @@
    "impossible": "the two taller figures sinking until every head is level under his palm",
    "means": "one pass for the sum and the minimum; answer = sum - n * min, because raising n-1 is lowering one"
   },
-  "notes": "Reference is one pass for sum and min plus the closed form sum - n*min: chalk-pair is the only rule that fires and anchors (rule 1). Values are compared, so the data stages as the height-lineup data cue in the pantry run (one DATA group, three figures, posture state only). Running total is the jug; the running min is the high-water peg. Bruno cast for the big frame and for variety against the neighbouring Dex room; register moves hushed wonder → warm triumph. Direct contact (the lineup sinks onto his palm) so Bruno takes the reaction; solo cast. Element count 5."
+  "notes": "Reference is one pass for sum and min plus the closed form sum - n*min: chalk-pair is the only rule that fires and anchors (rule 1). Values are compared, so the data stages as the height-lineup data cue in the pantry run (one DATA group, three figures, posture state only). Running total is the jug; the running min is the high-water peg. Bruno cast for the big frame and for variety against the neighboring Dex room; register moves hushed wonder → warm triumph. Direct contact (the lineup sinks onto his palm) so Bruno takes the reaction; solo cast. Element count 5."
  },
  {
   "id": "prep-math-multiply-string-numbers",
@@ -19408,7 +19408,7 @@
     "where": "only the first two neighboring sorted rails have a blue shared-prefix highlight"
    }
   ],
-  "turn": "Sorted neighbours share the most.",
+  "turn": "Sorted neighbors share the most.",
   "oddity": "A blue matched pair spans the first two adjacent rails while two yellow ab windows glow at original indices 0..1 and 2..3.",
   "tone": {
    "register": "steady craft",

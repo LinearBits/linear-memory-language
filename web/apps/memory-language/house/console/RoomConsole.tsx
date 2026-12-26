@@ -16,8 +16,8 @@ import {
   SparklesIcon,
   type LucideIcon,
 } from 'lucide-react';
+import { Tabs, type TabItem } from '@linearbits/sdk/ui';
 import type { MemoryRoomsHashTarget } from '@/lib/navigation/memoryRoomsRoute';
-import { rovingKeyDown } from '@/lib/utils/rovingFocus';
 import {
   MemoryRoomDepth,
   MemoryRoomPlateAsides,
@@ -323,39 +323,30 @@ export function RoomConsole({
         </div>
 
         <div ref={panelRef} className="mroom-console__panel">
-          <div
+          <Tabs
+            unstyled
             className="mroom-console__tabs"
-            role="tablist"
             aria-label="Room console"
-            onKeyDown={(event) =>
-              rovingKeyDown(event, '[role="tab"]', { orientation: 'horizontal' })
-            }
-          >
-            {CONSOLE_FACES.map((candidate) => {
+            items={CONSOLE_FACES.map<TabItem<ConsoleFace>>((candidate) => {
               const Icon = FACE_ICON[candidate];
               const key = FACE_KEY[candidate];
-              const selected = face === candidate;
-              return (
-                <button
-                  key={candidate}
-                  type="button"
-                  role="tab"
-                  className="mroom-console__tab"
-                  id={consoleTabId(candidate)}
-                  data-face={candidate}
-                  aria-selected={selected}
-                  aria-controls={consolePanelId(candidate)}
-                  tabIndex={selected ? 0 : -1}
-                  title={key ? `${FACE_LABEL[candidate]} (${key})` : undefined}
-                  onClick={() => setFace(candidate)}
-                >
-                  <Icon aria-hidden="true" />
-                  <span>{FACE_LABEL[candidate]}</span>
-                  {key ? <kbd aria-hidden="true">{key}</kbd> : null}
-                </button>
-              );
+              return {
+                id: candidate,
+                icon: <Icon aria-hidden="true" />,
+                label: FACE_LABEL[candidate],
+                badge: key ? <kbd aria-hidden="true">{key}</kbd> : undefined,
+                buttonProps: {
+                  className: 'mroom-console__tab',
+                  id: consoleTabId(candidate),
+                  'data-face': candidate,
+                  'aria-controls': consolePanelId(candidate),
+                  title: key ? `${FACE_LABEL[candidate]} (${key})` : undefined,
+                },
+              };
             })}
-          </div>
+            value={face}
+            onChange={setFace}
+          />
           <div className="mroom-console__faces" onFocus={noteFocus} onBlur={forgetFocus}>
             <ConsoleFacePanel face="code" current={face} scrolls={false}>
               {identityConcealed ? (
