@@ -8,7 +8,7 @@ import {
   XIcon,
   type LucideIcon,
 } from 'lucide-react';
-import { rovingKeyDown } from '@/lib/utils/rovingFocus';
+import { Tabs, type TabItem } from '@linearbits/sdk/ui';
 import { useFocusTrap } from '@/lib/utils/useFocusTrap';
 
 export const HOUSE_DRAWER_PANELS = ['map', 'plan', 'record'] as const;
@@ -78,32 +78,25 @@ export function MemoryRoomsHouseDrawer({
           </button>
         </header>
 
-        <div
+        <Tabs
+          unstyled
           className="mroom-house__tabs"
-          role="tablist"
           aria-label="House"
-          onKeyDown={(event) => rovingKeyDown(event, '[role="tab"]', { orientation: 'horizontal' })}
-        >
-          {HOUSE_DRAWER_PANELS.map((id) => {
+          items={HOUSE_DRAWER_PANELS.map<TabItem<HouseDrawerPanel>>((id) => {
             const { label, Icon } = PANEL_META[id];
-            const selected = panel === id;
-            return (
-              <button
-                key={id}
-                type="button"
-                role="tab"
-                id={`mroom-house-tab-${id}`}
-                aria-selected={selected}
-                aria-controls="mroom-house-panel"
-                tabIndex={selected ? 0 : -1}
-                onClick={() => onPanel(id)}
-              >
-                <Icon aria-hidden="true" />
-                {label}
-              </button>
-            );
+            return {
+              id,
+              icon: <Icon aria-hidden="true" />,
+              label,
+              buttonProps: {
+                id: `mroom-house-tab-${id}`,
+                'aria-controls': 'mroom-house-panel',
+              },
+            };
           })}
-        </div>
+          value={panel}
+          onChange={onPanel}
+        />
 
         <div
           className="mroom-house__body"

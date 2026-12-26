@@ -285,9 +285,8 @@ export function ProblemSimilarDialog({
     [item.id, navigation, onClose],
   );
 
-  const { onKeyDown, onTabsKeyDown } = createSimilarDialogKeyHandler({
+  const { onKeyDown } = createSimilarDialogKeyHandler({
     modes,
-    activeMode,
     showSearch,
     searchInputRef,
     codeControl,
@@ -516,7 +515,6 @@ export function ProblemSimilarDialog({
               if (candidate === 'rooms') void loadRoomCompare();
             }
           }}
-          onKeyDown={onTabsKeyDown}
         />
       }
     >

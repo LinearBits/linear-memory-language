@@ -55,7 +55,6 @@ export function ModeFallback() {
 
 export function createSimilarDialogKeyHandler<TMode extends string>({
   modes,
-  activeMode,
   showSearch,
   searchInputRef,
   codeControl,
@@ -69,7 +68,6 @@ export function createSimilarDialogKeyHandler<TMode extends string>({
   onOpenSelected,
 }: Readonly<{
   modes: readonly TMode[];
-  activeMode: TMode;
   showSearch: boolean;
   searchInputRef: RefObject<HTMLInputElement | null>;
   codeControl: RefObject<CodeSplitControl | null>;
@@ -135,15 +133,5 @@ export function createSimilarDialogKeyHandler<TMode extends string>({
     }
   };
 
-  const onTabsKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
-    const at = modes.indexOf(activeMode);
-    const next = modes[(at + (event.key === 'ArrowRight' ? 1 : -1) + modes.length) % modes.length]!;
-    onSetMode(next);
-    event.currentTarget.querySelector<HTMLButtonElement>(`[data-mode="${next}"]`)?.focus();
-    event.preventDefault();
-    event.stopPropagation();
-  };
-
-  return { onKeyDown, onTabsKeyDown };
+  return { onKeyDown };
 }

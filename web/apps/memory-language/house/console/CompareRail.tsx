@@ -1,5 +1,5 @@
 import { LayersIcon, SparklesIcon, type LucideIcon } from 'lucide-react';
-import { rovingKeyDown } from '@/lib/utils/rovingFocus';
+import { Tabs, type TabItem } from '@linearbits/sdk/ui';
 import { SpatialFace } from '../signs/SpatialFace';
 import { SimilarFace } from '../similar/SimilarFace';
 import type { EntitledMemoryRoomWalk } from '../useEntitledMemoryRoomWalk';
@@ -55,35 +55,24 @@ export function CompareRail({
         Related rooms
       </h2>
       <div className="mroom-console__panel mroom-compare-rail__panel">
-        {/* Roving tabIndex WITHOUT an arrow-key handler is a trap, not a
-            pattern: Tab stops on the selected tab only. */}
-        <div
+        <Tabs
+          unstyled
           className="mroom-console__tabs"
-          role="tablist"
           aria-label="Side panel"
-          onKeyDown={(event) => rovingKeyDown(event, '[role="tab"]', { orientation: 'horizontal' })}
-        >
-          {FACES.map(({ face: candidate, label, Icon }) => {
-            const selected = face === candidate;
-            return (
-              <button
-                key={candidate}
-                type="button"
-                role="tab"
-                className="mroom-console__tab"
-                id={tabId(candidate)}
-                data-face={candidate}
-                aria-selected={selected}
-                aria-controls={panelId(candidate)}
-                tabIndex={selected ? 0 : -1}
-                onClick={() => onFace(candidate)}
-              >
-                <Icon aria-hidden="true" />
-                <span>{label}</span>
-              </button>
-            );
-          })}
-        </div>
+          items={FACES.map<TabItem<CompareRailFace>>(({ face: candidate, label, Icon }) => ({
+            id: candidate,
+            icon: <Icon aria-hidden="true" />,
+            label,
+            buttonProps: {
+              className: 'mroom-console__tab',
+              id: tabId(candidate),
+              'data-face': candidate,
+              'aria-controls': panelId(candidate),
+            },
+          }))}
+          value={face}
+          onChange={onFace}
+        />
         <div className="mroom-console__faces">
           {FACES.map(({ face: candidate }) => {
             const active = face === candidate;

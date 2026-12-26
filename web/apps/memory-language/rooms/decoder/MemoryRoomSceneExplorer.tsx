@@ -1,5 +1,5 @@
 import { useEffect, useId, useMemo, useRef } from 'react';
-import { rovingKeyDown } from '@/lib/utils/rovingFocus';
+import { Tabs } from '@linearbits/sdk/ui';
 import { readReducedMotion } from '@/lib/utils/useReducedMotion';
 import {
   BadgeCheckIcon,
@@ -144,37 +144,31 @@ function SceneHeader({ spec }: Readonly<{ spec: MemoryRoomSceneSpec }>) {
         )}
         {claim.label}
       </span>
-      {/* Roving tabIndex without arrow keys left the unselected tab unreachable
-          by keyboard — Tab enters the list and stops on the active tab only. */}
-      <div
+      <Tabs
+        unstyled
         className="memory-room-scene-explorer__tabs"
-        role="tablist"
         aria-label="Scene mode"
-        onKeyDown={(event) => rovingKeyDown(event, '[role="tab"]', { orientation: 'horizontal' })}
-      >
-        <button
-          type="button"
-          role="tab"
-          id={domId('panel', 'study-tab')}
-          aria-selected={mode === 'study'}
-          aria-controls={domId('panel', 'study')}
-          tabIndex={mode === 'study' ? 0 : -1}
-          onClick={() => setMode('study')}
-        >
-          Study
-        </button>
-        <button
-          type="button"
-          role="tab"
-          id={domId('panel', 'recall-tab')}
-          aria-selected={mode === 'recall'}
-          aria-controls={domId('panel', 'recall')}
-          tabIndex={mode === 'recall' ? 0 : -1}
-          onClick={() => setMode('recall')}
-        >
-          Recall
-        </button>
-      </div>
+        items={[
+          {
+            id: 'study',
+            label: 'Study',
+            buttonProps: {
+              id: domId('panel', 'study-tab'),
+              'aria-controls': domId('panel', 'study'),
+            },
+          },
+          {
+            id: 'recall',
+            label: 'Recall',
+            buttonProps: {
+              id: domId('panel', 'recall-tab'),
+              'aria-controls': domId('panel', 'recall'),
+            },
+          },
+        ]}
+        value={mode}
+        onChange={setMode}
+      />
     </header>
   );
 }
