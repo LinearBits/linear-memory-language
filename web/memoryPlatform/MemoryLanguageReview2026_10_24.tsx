@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { apiUrl } from '@linearbits/shared/api/request';
+import { countLabel } from '@/lib/utils/plural';
 import { useAppRuntime } from '@/lib/runtime/RuntimeContext';
 import { type GrammarSection, parseGrammarMarkdown } from '@/shell/memoryLanguageContentSeam';
 import { GrammarBlocks } from '@memory/reader/GrammarBlocks';
@@ -25,6 +26,17 @@ type Manifest = {
 const reviewPath = '/api/admin/memory-language/review-2026-10-24';
 const reviewFile = (kind: 'manifest' | 'docs' | 'assets', name: string) =>
   apiUrl(`${reviewPath}/${kind}/${encodeURIComponent(name)}`);
+
+function LoadError({ message, onRetry }: { message: string; onRetry: () => void }) {
+  return (
+    <div role="alert" className="mlreview-error">
+      <p>{message}</p>
+      <button tabIndex={0} type="button" className="mlreview-reset" onClick={onRetry}>
+        Try again
+      </button>
+    </div>
+  );
+}
 
 function VersionGallery({ entry, onSpec }: { entry: Entry; onSpec: (name: string) => void }) {
   const [selected, setSelected] = useState(Math.max(0, entry.versions.length - 1));
@@ -56,7 +68,7 @@ function VersionGallery({ entry, onSpec }: { entry: Entry; onSpec: (name: string
           <h3>{entry.title}</h3>
           <p>{entry.summary}</p>
         </div>
-        <span className="mlreview-count">{entry.versions.length} versions</span>
+        <span className="mlreview-count">{countLabel(entry.versions.length, 'version')}</span>
       </div>
       <figure className="mlreview-figure">
         <a
@@ -79,7 +91,7 @@ function VersionGallery({ entry, onSpec }: { entry: Entry; onSpec: (name: string
           <span>{current.note}</span>
         </figcaption>
       </figure>
-      <div className="mlreview-choices" aria-label={`${entry.title} versions`}>
+      <div className="mlreview-choices" role="group" aria-label={`${entry.title} versions`}>
         {entry.versions.map((version, index) => (
           <button
             tabIndex={0}
@@ -214,15 +226,23 @@ export function MemoryLanguageReview2026_10_24() {
   }, []);
   if (error)
     return (
-      <p role="alert" className="mlreview-error">
-        {error}
-      </p>
+      <div className="mlreview">
+        <LoadError
+          message={error}
+          onRetry={() => {
+            if (manifestQuery.isError) void manifestQuery.refetch();
+            if (photoCatalogQuery.isError) void photoCatalogQuery.refetch();
+          }}
+        />
+      </div>
     );
   if (!manifest || !photoCatalog)
     return (
-      <p className="mlreview-loading" aria-busy="true">
-        Loading private Memory Language review…
-      </p>
+      <div className="mlreview">
+        <p className="mlreview-loading" aria-busy="true">
+          Loading private Memory Language review…
+        </p>
+      </div>
     );
 
   return (
@@ -312,9 +332,9 @@ export function MemoryLanguageReview2026_10_24() {
           </div>
           <div className="mlreview-document">
             {documentError ? (
-              <p role="alert" className="mlreview-error">
-                {documentError}
-              </p>
+              <LoadError message={documentError} onRetry={() => void documentQuery.refetch()} />
+            ) : documentQuery.isSuccess && !source.trim() ? (
+              <p className="mlreview-no-results">This document is empty.</p>
             ) : source ? (
               <>
                 <h3>{grammar.title}</h3>

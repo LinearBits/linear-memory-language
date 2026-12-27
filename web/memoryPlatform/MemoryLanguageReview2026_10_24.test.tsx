@@ -258,3 +258,38 @@ it('shows an access error without rendering authoring source', async () => {
   await waitFor(() => expect(screen.getByRole('alert').textContent).toContain('403'));
   expect(screen.queryByText('Preserve the previous room.')).toBeNull();
 });
+
+it('can load again after the first try fails, and says when a search finds nothing', async () => {
+  let down = true;
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(async (url: string) => {
+      if (down) return new Response('', { status: 503 });
+      return new Response(
+        JSON.stringify(
+          url.endsWith('/manifest/photo-catalog.json')
+            ? {
+                schemaVersion: 1,
+                revision: 'review',
+                scope: '2D',
+                assets: [],
+                methods: [],
+                approaches: [],
+                typeExpressions: [],
+              }
+            : { revision: 'review', documents: [], gallery: [] },
+        ),
+        { status: 200 },
+      );
+    }),
+  );
+  render(<MemoryLanguageReview2026_10_24 />);
+  const retry = await screen.findByRole('button', { name: 'Try again' });
+  expect(screen.getByRole('alert').textContent).toContain('503');
+  down = false;
+  fireEvent.click(retry);
+  expect(await screen.findByRole('heading', { name: 'Memory Language assets' })).toBeTruthy();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Method mapping' }));
+  expect(screen.getByText('No methods match this search.')).toBeTruthy();
+});

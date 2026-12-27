@@ -322,8 +322,11 @@ export function MemoryLanguageAssetExplorer({ catalog }: { catalog: PhotoCatalog
       {view === 'methods' ? (
         <>
           <p className="mlreview-result-count" role="status">
-            {filteredMethods.length} source-linked method mappings for review
+            {countLabel(filteredMethods.length, 'source-linked method mapping')} for review
           </p>
+          {filteredMethods.length === 0 ? (
+            <p className="mlreview-no-results">No methods match this search.</p>
+          ) : null}
           <div className="mlreview-map-list">
             {filteredMethods.slice(0, limit).map((method) => (
               <article
@@ -395,8 +398,11 @@ export function MemoryLanguageAssetExplorer({ catalog }: { catalog: PhotoCatalog
       {view === 'approaches' ? (
         <>
           <p className="mlreview-result-count" role="status">
-            {filteredApproaches.length} distinct authored approach ID and label pairs
+            {countLabel(filteredApproaches.length, 'distinct authored approach ID and label pair')}
           </p>
+          {filteredApproaches.length === 0 ? (
+            <p className="mlreview-no-results">No approaches match this search.</p>
+          ) : null}
           <div className="mlreview-compact-list">
             {filteredApproaches.slice(0, limit).map((approach) => (
               <article key={`${approach.id}:${approach.label}`}>
@@ -425,8 +431,11 @@ export function MemoryLanguageAssetExplorer({ catalog }: { catalog: PhotoCatalog
       {view === 'types' ? (
         <>
           <p className="mlreview-result-count" role="status">
-            {filteredTypes.length} distinct declared type expressions
+            {countLabel(filteredTypes.length, 'distinct declared type expression')}
           </p>
+          {filteredTypes.length === 0 ? (
+            <p className="mlreview-no-results">No types match this search.</p>
+          ) : null}
           <div className="mlreview-compact-list">
             {filteredTypes.slice(0, limit).map((type) => (
               <article key={`${type.language}:${type.expression}`}>
@@ -434,7 +443,7 @@ export function MemoryLanguageAssetExplorer({ catalog }: { catalog: PhotoCatalog
                   <code>{type.expression}</code>
                 </h3>
                 <p>
-                  {type.language} · {type.syntaxFamily} · {type.methodCount} methods
+                  {type.language} · {type.syntaxFamily} · {countLabel(type.methodCount, 'method')}
                 </p>
                 <p>
                   Example: {type.exampleProblemId} · {type.exampleApproachId}

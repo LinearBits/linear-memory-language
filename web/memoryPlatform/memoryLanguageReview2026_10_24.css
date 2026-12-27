@@ -54,7 +54,7 @@
 .mlreview-kicker,
 .mlreview-section-title span {
   color: var(--ml-teal);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -194,7 +194,7 @@
 .mlreview-choices span {
   display: block;
   padding: 6px 7px;
-  font-size: 11px;
+  font-size: 12px;
 }
 .mlreview-spec-link {
   display: inline-block;
@@ -302,7 +302,13 @@
   text-decoration: underline;
 }
 .mlreview-error {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
   color: var(--ml-err);
+}
+.mlreview-error p {
+  margin: 0;
 }
 .mlreview-loading {
   padding: 30px;
@@ -485,7 +491,7 @@
 .mlreview-asset-list-item small {
   margin-top: 3px;
   color: var(--ml-mut);
-  font-size: 10px;
+  font-size: 12px;
 }
 .mlreview-asset-browser > .mlreview-asset-card {
   position: sticky;
@@ -554,7 +560,7 @@
   padding: 4px 6px;
   background: var(--ml-panel3);
   color: var(--ml-ink);
-  font-size: 11px;
+  font-size: 12px;
   overflow-wrap: anywhere;
 }
 .mlreview-asset-card .mlreview-no-photo {
