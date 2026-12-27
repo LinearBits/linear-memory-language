@@ -27,7 +27,7 @@
 
 .mroom-map__summary {
   margin: 0;
-  font-size: 0.72rem;
+  font-size: 12px;
   color: var(--mroom-ink-3);
   font-variant-numeric: tabular-nums;
 }
@@ -78,7 +78,7 @@
 .mroom-map__floor-head > small {
   flex: none;
   color: var(--mroom-ink-3);
-  font-size: 0.65rem;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -86,7 +86,7 @@
    breadcrumb uses for the house address. */
 .mroom-map__wing-head {
   color: var(--mroom-ink);
-  font-size: 0.7rem;
+  font-size: 12px;
   font-weight: 620;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -95,7 +95,7 @@
 /* A floor is a step down: quieter, and indented under its wing. */
 .mroom-map__floor-head {
   margin-left: 0.5rem;
-  font-size: 0.75rem;
+  font-size: 12px;
 }
 
 .mroom-map__wing-head:hover,
@@ -140,7 +140,7 @@
   background: var(--mroom-surface-2);
   color: var(--mroom-ink-3);
   font: inherit;
-  font-size: 0.6rem;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
   line-height: 1;
   cursor: pointer;
@@ -331,7 +331,7 @@
   min-width: 0;
   overflow: hidden;
   color: var(--mroom-ink-3);
-  font-size: 0.72rem;
+  font-size: 12px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -346,7 +346,7 @@
   border: 1px solid var(--mroom-edge);
   border-radius: 999px;
   color: var(--mroom-ink-2);
-  font-size: 0.65rem;
+  font-size: 12px;
   white-space: nowrap;
 }
 
@@ -385,7 +385,7 @@
   border-left: 2px solid transparent;
   border-radius: 0.5rem;
   color: var(--mroom-accent-ink);
-  font-size: 0.8rem;
+  font-size: max(12px, 0.8rem);
   cursor: pointer;
   transition: background-color 140ms ease;
 }
@@ -395,7 +395,7 @@
   margin: 0;
   padding: 0.35rem 1rem;
   color: var(--mroom-ink-3);
-  font-size: 0.7rem;
+  font-size: 12px;
   line-height: 1.55;
 }
 
@@ -419,14 +419,14 @@
   background: var(--mroom-surface-2);
   color: var(--mroom-ink-2);
   font-family: var(--mroom-mono);
-  font-size: 0.66rem;
+  font-size: 12px;
 }
 
 .mroom-jump__empty {
   margin: 0;
   padding: 1.6rem 1rem;
   color: var(--mroom-ink-3);
-  font-size: 0.82rem;
+  font-size: max(12px, 0.82rem);
   text-align: center;
 }
 
@@ -450,7 +450,7 @@
 .mroom-jump__group-label {
   padding: 0.15rem 0.6rem 0.2rem;
   color: var(--mroom-ink-3);
-  font-size: var(--fs-2xs, 0.625rem);
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -527,7 +527,7 @@
 .mroom-pairs__prompt p {
   margin: 0;
   color: var(--mroom-ink-3);
-  font-size: 0.74rem;
+  font-size: 12px;
   line-height: 1.45;
 }
 
@@ -592,7 +592,7 @@
   margin: 0;
   padding: 2rem 1rem;
   color: color-mix(in srgb, var(--mroom-on-plate) 76%, transparent);
-  font-size: 0.75rem;
+  font-size: 12px;
   text-align: center;
 }
 
@@ -607,20 +607,20 @@
   gap: 0.05rem;
   min-width: 0;
   color: var(--mroom-ink-3);
-  font-size: 0.74rem;
+  font-size: 12px;
 }
 
 .mroom-pairs__pane figcaption strong {
   overflow: hidden;
   color: var(--mroom-ink);
-  font-size: 0.8rem;
+  font-size: max(12px, 0.8rem);
   font-weight: 620;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .mroom-pairs__pane figcaption span {
-  font-size: 0.7rem;
+  font-size: 12px;
 }
 
 .mroom-pairs__choice {
@@ -638,7 +638,7 @@
   border-radius: 999px;
   background: var(--mroom-surface-2);
   color: var(--mroom-ink-2);
-  font-size: 0.78rem;
+  font-size: max(12px, 0.78rem);
   cursor: pointer;
   transition:
     background-color 140ms ease,
@@ -710,7 +710,7 @@
 .mroom-pairs__verdict {
   margin: 0;
   min-height: 1.25rem;
-  font-size: 0.8rem;
+  font-size: max(12px, 0.8rem);
   font-weight: 600;
 }
 
@@ -745,7 +745,7 @@
   background: transparent;
   color: var(--mroom-ink-2);
   font: inherit;
-  font-size: 0.75rem;
+  font-size: 12px;
   cursor: pointer;
   transition:
     background-color 140ms ease,
@@ -767,7 +767,7 @@
 .mroom-pairs__tally {
   margin: 0;
   color: var(--mroom-ink-3);
-  font-size: 0.72rem;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -776,13 +776,13 @@
 .mroom-plan__save {
   margin: 0;
   color: var(--mroom-ink-3);
-  font-size: 0.72rem;
+  font-size: 12px;
   line-height: 1.45;
 }
 
 .mroom-pairs__empty {
   margin: 0;
   color: var(--mroom-ink-3);
-  font-size: 0.78rem;
+  font-size: max(12px, 0.78rem);
   line-height: 1.5;
 }

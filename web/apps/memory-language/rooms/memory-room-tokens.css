@@ -21,6 +21,8 @@
  */
 
 .memory-rooms-page,
+.mroom-page,
+.mroom-page__empty,
 .mroom-house,
 .mroom-foyer,
 [data-memory-room-study],
@@ -129,9 +131,9 @@
   --mroom-beam-w: 2px;
   --mroom-dur-fast: 120ms;
   --mroom-dur: 220ms;
-  --mroom-fs-micro: var(--fs-2xs, 0.625rem);
-  --mroom-fs-meta: var(--fs-xs, 0.75rem);
-  --mroom-fs-body: var(--fs-sm, 0.8125rem);
+  --mroom-fs-micro: 12px;
+  --mroom-fs-meta: max(12px, var(--fs-xs, 0.75rem));
+  --mroom-fs-body: max(12px, var(--fs-sm, 0.8125rem));
   --mroom-fs-lead: var(--fs, 0.875rem);
   --mroom-fs-title: var(--fs-lg, 1rem);
 }

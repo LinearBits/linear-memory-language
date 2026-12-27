@@ -89,7 +89,7 @@
 .mlqd-score {
   color: var(--ml-green-ink);
   font-family: var(--ml-mono);
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.06em;
 }
@@ -220,7 +220,7 @@
 
 .mlqd-dock-open .mlqd-score {
   flex: none;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0;
 }
 
@@ -265,7 +265,7 @@
   background: var(--ml-panel2);
   color: var(--ml-mut);
   font-family: var(--ml-mono);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   cursor: pointer;
   transition:
@@ -535,7 +535,7 @@
   overflow: hidden;
   color: var(--ml-dim);
   font-family: var(--ml-mono);
-  font-size: 10.5px;
+  font-size: 12px;
   letter-spacing: 0.08em;
   text-align: center;
   text-overflow: ellipsis;

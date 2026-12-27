@@ -265,7 +265,7 @@
   grid-column: 1 / -1;
   color: var(--ml-scene-kicker);
   font-family: var(--ml-mono);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -309,7 +309,7 @@
   min-width: 0;
   height: 30px;
   padding: 0 8px;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.04em;
 }
 
@@ -349,7 +349,7 @@
 .mlbible-passport > b {
   color: var(--ml-green-ink);
   font-family: var(--ml-mono);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .mlbible-passport-mark {
@@ -362,7 +362,7 @@
   background: color-mix(in srgb, var(--accent) 9%, transparent);
   color: var(--ml-green-ink);
   font-family: var(--ml-serif);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 800;
 }
 
@@ -552,5 +552,5 @@
 .mlquiz-empty {
   color: var(--ml-dim);
   font-family: var(--ml-mono);
-  font-size: 11px;
+  font-size: 12px;
 }

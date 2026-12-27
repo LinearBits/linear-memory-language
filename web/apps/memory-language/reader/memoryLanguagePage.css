@@ -128,7 +128,7 @@ ol.memlang-list {
   content: attr(data-lang);
   display: block;
   margin-bottom: 8px;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ml-dim);
@@ -154,7 +154,7 @@ ol.memlang-list {
 }
 .memlang-table th {
   font-family: var(--ml-mono);
-  font-size: 10.5px;
+  font-size: 12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ml-dim);
@@ -195,7 +195,7 @@ ol.memlang-list {
   border-radius: 999px;
   background: var(--warn-bg);
   color: var(--text);
-  font: 600 11px/1.4 var(--mono, ui-monospace, Menlo, monospace);
+  font: 600 12px/1.4 var(--mono, ui-monospace, Menlo, monospace);
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }

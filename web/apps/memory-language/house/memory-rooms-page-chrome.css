@@ -105,7 +105,7 @@
 .mroom-preview__eyebrow {
   margin: 0;
   color: var(--mroom-accent-ink);
-  font-size: 0.7rem;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -120,7 +120,7 @@
 .mroom-preview__address {
   margin: 0;
   color: var(--mroom-ink-3);
-  font-size: 0.78rem;
+  font-size: max(12px, 0.78rem);
 }
 
 .mroom-preview__plate {
@@ -159,7 +159,7 @@
   min-width: 4rem;
   padding-inline: 0.35rem;
   color: var(--mroom-ink-2);
-  font-size: 0.72rem;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -167,7 +167,7 @@
   max-width: 40rem;
   margin: 0;
   padding: 0 1.25rem;
-  font-size: 0.82rem;
+  font-size: max(12px, 0.82rem);
 }
 
 .mroom-preview__cta {
@@ -430,7 +430,7 @@
   border-radius: 999px;
   background: color-mix(in srgb, var(--mroom-accent) 20%, transparent);
   color: var(--mroom-ink);
-  font-size: 0.82rem;
+  font-size: max(12px, 0.82rem);
   font-weight: 600;
   cursor: pointer;
   transition:
@@ -522,7 +522,7 @@
   margin: 0;
   max-width: 100%;
   overflow: hidden;
-  font-size: var(--fs-2xs, 0.625rem);
+  font-size: 12px;
   letter-spacing: 0.1em;
   line-height: 1.25;
   text-transform: uppercase;
@@ -766,7 +766,7 @@
   border-radius: 999px;
   background: transparent;
   color: var(--mroom-ink-2);
-  font-size: 0.78rem;
+  font-size: max(12px, 0.78rem);
   cursor: pointer;
   transition:
     background-color 140ms ease,
@@ -854,7 +854,7 @@
 
   .mroom-page__pager-sep::after {
     content: '/';
-    font-size: 0.62rem;
+    font-size: 12px;
   }
 
   .mroom-page__pager {

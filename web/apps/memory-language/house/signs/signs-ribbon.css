@@ -222,9 +222,9 @@
   position: relative;
   display: grid;
   grid-template-rows: auto auto;
-  flex: none;
+  flex: 1 0 4.85rem;
   gap: 0.25rem;
-  width: 4.85rem;
+  max-width: 11rem;
   padding: 0.25rem;
   border: 1px solid transparent;
   border-radius: var(--radius-sm, 10px);
@@ -365,7 +365,7 @@
    keeps each lane's initial beside its shape (the button still says it all). */
 @container mroom-console (min-width: 56rem) and (max-width: 68rem) {
   .mroom-sigrib__tile {
-    width: 3.5rem;
+    flex-basis: 4.25rem;
   }
 
   .mroom-sigrib__tile .mroom-sign {

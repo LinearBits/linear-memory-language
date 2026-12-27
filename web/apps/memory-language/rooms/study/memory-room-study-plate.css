@@ -110,7 +110,7 @@
   border-radius: 999px;
   background: rgb(23 18 14 / 0.68);
   color: var(--mroom-cue-step-ink);
-  font-size: 0.7rem;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.07em;
   text-transform: uppercase;
@@ -131,7 +131,7 @@
 }
 
 .mroom-plate__code-cue-copy span {
-  font-size: clamp(0.72rem, 1.35vw, 0.93rem);
+  font-size: clamp(12px, 1.35vw, 0.93rem);
   line-height: 1.35;
 }
 
@@ -155,7 +155,7 @@
 
 .mroom-plate__fallback span {
   max-width: 26rem;
-  font-size: 0.82rem;
+  font-size: max(12px, 0.82rem);
   opacity: 0.8;
 }
 
@@ -220,7 +220,7 @@
   border-radius: 999px;
   background: color-mix(in srgb, var(--mroom-plate-ground) 78%, transparent);
   color: color-mix(in srgb, var(--mroom-on-plate) 88%, transparent);
-  font-size: 0.72rem;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -254,7 +254,7 @@
   border-radius: 999px;
   background: color-mix(in srgb, var(--mroom-plate-ground) 78%, transparent);
   color: color-mix(in srgb, var(--mroom-on-plate) 88%, transparent);
-  font-size: 0.72rem;
+  font-size: 12px;
   line-height: 1.4;
   white-space: nowrap;
 }
@@ -307,7 +307,7 @@
   background: var(--mroom-plate-ground);
   color: var(--mroom-on-plate);
   box-shadow: 0 0.8rem 2rem rgb(0 0 0 / 0.35);
-  font-size: 0.78rem;
+  font-size: max(12px, 0.78rem);
   white-space: normal;
   overflow: auto;
 }
@@ -374,7 +374,8 @@
   max-width: min(22rem, calc(100% - 1.5rem));
 }
 
-.mroom-plate__alignment--pin {
+/* On the photograph: outranks the badge's page colors and padding further down. */
+.mroom-plate__pin .mroom-plate__alignment.mroom-plate__alignment--pin {
   display: grid;
   z-index: 8;
   width: 1.7rem;
@@ -393,7 +394,7 @@
   border-radius: 0.55rem;
   background: color-mix(in srgb, var(--mroom-plate-ground) 86%, transparent);
   color: var(--mroom-on-plate);
-  font-size: 0.72rem;
+  font-size: 12px;
   line-height: 1.4;
 }
 
@@ -402,7 +403,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.3rem 0.6rem;
-  font-size: 0.74rem;
+  font-size: 12px;
   color: var(--mroom-ink-2);
 }
 
@@ -413,7 +414,7 @@
   border: 1px solid var(--mroom-edge);
   border-radius: 0.65rem;
   color: var(--mroom-ink-2);
-  font-size: 0.78rem;
+  font-size: max(12px, 0.78rem);
   line-height: 1.45;
 }
 
@@ -502,7 +503,7 @@
 
 .mroom-plate__family code {
   overflow-wrap: anywhere;
-  font-size: 0.72rem;
+  font-size: 12px;
 }
 
 .mroom-plate__alignment {
@@ -516,7 +517,7 @@
   background: transparent;
   color: inherit;
   font: inherit;
-  font-size: 0.7rem;
+  font-size: 12px;
   cursor: pointer;
 }
 
@@ -545,7 +546,7 @@
 .mroom-plate__alignment-detail {
   flex-basis: 100%;
   margin: 0;
-  font-size: 0.78rem;
+  font-size: max(12px, 0.78rem);
   line-height: 1.45;
   color: var(--mroom-ink-2);
 }
@@ -692,7 +693,7 @@
   align-items: center;
   gap: 0.25rem;
   margin-top: 0.15rem;
-  font-size: 0.62rem;
+  font-size: 12px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: color-mix(in srgb, var(--mroom-on-plate) 62%, transparent);
@@ -717,7 +718,7 @@
     color-mix(in srgb, var(--mroom-accent) 75%, #051a10)
   );
   color: var(--mroom-on-plate);
-  font-size: 0.68rem;
+  font-size: 12px;
   font-weight: 850;
   box-shadow:
     0 0 10px var(--mroom-glow-accent),
@@ -738,7 +739,7 @@
   line-clamp: 4;
   overflow: hidden;
   margin: 0;
-  font-size: 0.78rem;
+  font-size: max(12px, 0.78rem);
   line-height: 1.45;
   color: color-mix(in srgb, var(--mroom-on-plate) 92%, transparent);
 }
@@ -780,7 +781,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.15rem 0.4rem;
-  font-size: 0.68rem;
+  font-size: 12px;
   line-height: 1.35;
 }
 
@@ -790,7 +791,7 @@
 
 .mroom-big-o-art__compare summary {
   cursor: pointer;
-  font-size: 0.7rem;
+  font-size: 12px;
   font-weight: 650;
 }
 
@@ -830,7 +831,7 @@
   align-items: center;
   gap: 0.3rem;
   margin: 0;
-  font-size: 0.62rem;
+  font-size: 12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--mroom-accent-ink);
@@ -856,7 +857,7 @@
   border: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.4);
   font-family: var(--mroom-mono);
-  font-size: 0.72rem;
+  font-size: 12px;
   line-height: 1.5;
   white-space: pre-wrap;
   word-break: break-word;
@@ -864,7 +865,7 @@
 
 .mroom-cue__prose {
   margin: 0;
-  font-size: 0.72rem;
+  font-size: 12px;
   line-height: 1.45;
   color: color-mix(in srgb, var(--mroom-on-plate) 72%, transparent);
 }
@@ -885,7 +886,7 @@
   );
   color: var(--mroom-on-plate);
   font: inherit;
-  font-size: 0.7rem;
+  font-size: 12px;
   font-weight: 650;
   cursor: pointer;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
@@ -902,6 +903,6 @@
 
 .mroom-cue__hint {
   margin: 0;
-  font-size: 0.62rem;
+  font-size: 12px;
   color: color-mix(in srgb, var(--mroom-on-plate) 48%, transparent);
 }

@@ -42,7 +42,7 @@
   gap: 8px;
   margin: 0 0 12px;
   color: var(--pl-gold-bright);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.18em;
   line-height: 1.4;
@@ -144,7 +144,7 @@
 .erp-palaces .palaces-stats dt {
   order: 1;
   color: var(--pl-8d94a5);
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -183,7 +183,7 @@
   gap: 10px;
   margin: 4px 0 14px;
   color: var(--pl-8d94a5);
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -233,7 +233,7 @@
   padding: 12px 16px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   color: var(--pl-7f8797);
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -289,9 +289,9 @@
   display: flex;
   gap: 14px;
   color: var(--pl-8d93a1);
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 800;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
@@ -299,7 +299,7 @@
   margin-inline-end: 14px;
   color: var(--palace-accent);
   content: '◆';
-  font-size: 6px;
+  font-size: 0.5em;
 }
 
 .erp-palaces .palaces-card__progress {
@@ -307,7 +307,7 @@
   gap: 6px;
   margin-top: 12px;
   color: var(--pl-b8bbc4);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }

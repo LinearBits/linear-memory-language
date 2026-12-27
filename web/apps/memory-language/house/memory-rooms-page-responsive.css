@@ -87,7 +87,7 @@
   .mroom-compare__who {
     display: block;
     color: var(--mroom-ink-3);
-    font-size: 0.68rem;
+    font-size: 12px;
     letter-spacing: 0.04em;
     text-transform: uppercase;
   }
@@ -138,7 +138,7 @@
 
   .mroom-page__views button span,
   .mroom-page__views button {
-    font-size: 0.74rem;
+    font-size: 12px;
   }
 
   .mroom-page__pager button {
