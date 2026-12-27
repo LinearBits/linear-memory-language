@@ -149,6 +149,7 @@ export function MemoryRoomsContent({
           total={page.walk.total}
           freeAccountRooms={page.walk.freeAccountRooms}
           limit={page.walk.limit}
+          captionHeadingLevel={embedded ? 2 : 1}
         />
       ) : (
         <NoRoomsYet />

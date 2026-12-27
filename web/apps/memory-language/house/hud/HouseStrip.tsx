@@ -31,14 +31,13 @@ export type HouseStripProps = Readonly<{
   onToggleIdentity?: () => void;
   /** What a comparison shows (room, rooms, code); null outside one. */
   views?: ReactNode;
-  /** Keep strip inline as Bar 1 of the workspace rather than moving into AppHeaderPageBar. */
+  /** The strip sits inside a hub that owns the page h1, so the room title is an h2. */
   inlineStrip?: boolean;
 }>;
 
 /**
  * The HUD over a single room: where you are in the walk, what the walk is
- * limited to, and the two ways out of it (search and the House). Inside the
- * app header it rides in the header's page bar; without one it heads the room.
+ * limited to, and the two ways out of it (search and the House).
  */
 export function HouseStrip({
   door,
@@ -56,6 +55,7 @@ export function HouseStrip({
   identityConcealed = false,
   onToggleIdentity,
   views = null,
+  inlineStrip = false,
 }: HouseStripProps) {
   /**
    * The address, read off the walk the ARROWS follow and NEVER mixed between
@@ -171,7 +171,12 @@ export function HouseStrip({
             <ChevronRightIcon aria-hidden="true" />
           </button>
         </nav>
-        <MemoryRoomsCaption density="chrome" door={door} concealIdentity={identityConcealed} />
+        <MemoryRoomsCaption
+          density="chrome"
+          door={door}
+          concealIdentity={identityConcealed}
+          headingLevel={inlineStrip ? 2 : 1}
+        />
       </div>
 
       <WalkModePill {...pill} />

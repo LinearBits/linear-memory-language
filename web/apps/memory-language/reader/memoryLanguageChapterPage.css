@@ -57,7 +57,7 @@
   text-transform: uppercase;
 }
 
-.memory-language-chapter__hero h1 {
+.memory-language-chapter__hero :is(h1, h2) {
   margin: 0;
   font-weight: 500;
   font-size: clamp(1.5rem, 3.6cqi, 2.25rem);
