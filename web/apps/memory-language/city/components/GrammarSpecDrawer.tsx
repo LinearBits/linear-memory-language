@@ -19,7 +19,7 @@ export function GrammarSpecDrawer({ open, onClose }: GrammarSpecDrawerProps) {
     <ReaderDrawer
       wide
       label="Room Design Grammar"
-      eyebrow="Specification · v3.1"
+      eyebrow="Specification · v2.19"
       title="Memory Language & Room Design Grammar"
       closeLabel="Close grammar spec drawer"
       onClose={onClose}
