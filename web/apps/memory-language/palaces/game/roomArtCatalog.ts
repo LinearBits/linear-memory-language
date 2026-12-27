@@ -337,30 +337,32 @@ export const PRESET_ATLAS_CELLS: Readonly<
   observatory: [15, null, 4],
 };
 
+/** Pixels of the Data Structures Cabin kit as fractions of its 1536 by 1024 sheet. */
+const kitRegion = (left: number, top: number, right: number, bottom: number) => ({
+  x: left / 1536,
+  y: top / 1024,
+  width: (right - left) / 1536,
+  height: (bottom - top) / 1024,
+});
+
 export const CABIN_SCENE_REGIONS: Readonly<
   Record<string, { x: number; y: number; width: number; height: number }>
 > = {
-  array: { x: 0, y: 0.27, width: 0.27, height: 0.23 },
-  'dynamic-array': { x: 0.27, y: 0.28, width: 0.2, height: 0.2 },
-  'linked-list': { x: 0.87, y: 0, width: 0.13, height: 0.36 },
-  stack: { x: 0.47, y: 0.29, width: 0.23, height: 0.23 },
-  queue: { x: 0.72, y: 0.3, width: 0.28, height: 0.22 },
-  'hash-table': { x: 0, y: 0.48, width: 0.27, height: 0.29 },
-  set: { x: 0.25, y: 0.48, width: 0.19, height: 0.27 },
-  'binary-search-tree': { x: 0.42, y: 0.48, width: 0.19, height: 0.31 },
-  heap: { x: 0.59, y: 0.46, width: 0.18, height: 0.38 },
-  graph: { x: 0.75, y: 0.48, width: 0.25, height: 0.25 },
-  matrix: { x: 0, y: 0.75, width: 0.27, height: 0.24 },
-  string: { x: 0.27, y: 0.75, width: 0.36, height: 0.24 },
+  array: kitRegion(22, 320, 396, 487),
+  'dynamic-array': kitRegion(421, 293, 713, 492),
+  'linked-list': kitRegion(1367, 36, 1447, 388),
+  stack: kitRegion(753, 326, 1079, 489),
+  queue: kitRegion(1117, 341, 1432, 536),
+  'hash-table': kitRegion(12, 489, 372, 792),
+  set: kitRegion(388, 494, 628, 756),
+  'binary-search-tree': kitRegion(638, 500, 897, 840),
+  heap: kitRegion(940, 544, 1156, 937),
+  graph: kitRegion(1156, 539, 1503, 820),
+  matrix: kitRegion(30, 794, 395, 990),
+  string: kitRegion(442, 808, 935, 1002),
 };
 
 export const CABIN_FURNITURE_REGIONS = {
-  leftWalls: [
-    { x: 0, y: 0, width: 0.19, height: 0.3 },
-    { x: 0.2, y: 0, width: 0.21, height: 0.3 },
-  ],
-  floorPieces: [
-    { x: 0.34, y: 0, width: 0.32, height: 0.3 },
-    { x: 0.63, y: 0, width: 0.28, height: 0.3 },
-  ],
+  leftWalls: [kitRegion(40, 17, 254, 298), kitRegion(297, 34, 523, 299)],
+  floorPieces: [kitRegion(555, 72, 985, 286), kitRegion(985, 78, 1357, 301)],
 } as const;

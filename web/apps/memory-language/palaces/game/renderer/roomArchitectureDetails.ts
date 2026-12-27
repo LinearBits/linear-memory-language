@@ -436,6 +436,6 @@ export const drawRoomLandmark = (context: CanvasRenderingContext2D, landmark: Ro
   context.textAlign = 'center';
   context.textBaseline = 'middle';
   const label = landmark.name.length > 24 ? `${landmark.name.slice(0, 23)}…` : landmark.name;
-  context.fillText(label.toUpperCase(), 0, height / 2 - 12);
+  context.fillText(label.toUpperCase(), 0, height / 2 - 12, width - 20);
   context.restore();
 };

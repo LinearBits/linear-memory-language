@@ -19,6 +19,8 @@ const residentDrawers: Readonly<
   ...MANOR_HALLWAY_RESIDENTS,
 };
 
+const EPITHET_FONT = '700 9.5px ui-sans-serif, system-ui, sans-serif';
+
 export const drawHallwayResident = (
   context: CanvasRenderingContext2D,
   resident: HallwayResidentArt,
@@ -49,8 +51,12 @@ export const drawHallwayResident = (
 
   const labelY = resident.point.y - 174 * scale;
   context.save();
+  const epithet = resident.epithet.toUpperCase();
+  context.font = EPITHET_FONT;
+  const epithetWidth = context.measureText(epithet).width;
   context.font = '900 12px ui-sans-serif, system-ui, sans-serif';
-  const width = Math.min(210, Math.max(142, context.measureText(resident.name).width + 48));
+  const nameWidth = context.measureText(resident.name.toUpperCase()).width;
+  const width = Math.min(260, Math.max(142, nameWidth + 32, epithetWidth + 24));
   context.shadowColor = 'rgba(0,0,0,0.56)';
   context.shadowBlur = 12;
   context.fillStyle = 'rgba(4,7,12,0.92)';
@@ -65,11 +71,7 @@ export const drawHallwayResident = (
   context.textBaseline = 'middle';
   context.fillText(resident.name.toUpperCase(), resident.point.x, labelY - 5);
   context.fillStyle = 'rgba(255,255,255,0.7)';
-  context.font = '700 8.5px ui-sans-serif, system-ui, sans-serif';
-  context.fillText(
-    fitLabel(context, resident.epithet.toUpperCase(), width - 18),
-    resident.point.x,
-    labelY + 9,
-  );
+  context.font = EPITHET_FONT;
+  context.fillText(fitLabel(context, epithet, width - 18), resident.point.x, labelY + 9);
   context.restore();
 };

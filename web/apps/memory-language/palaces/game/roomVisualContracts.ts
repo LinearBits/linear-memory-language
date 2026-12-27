@@ -1,7 +1,8 @@
 import type { Facing } from './roomArt';
 
 export type AtlasCharacter = 'ada' | 'bit';
-export type AtlasFrame = 0 | 1 | 2 | 3;
+/** The three walking frames; the atlas's first column paints Ada without Bit. */
+export type AtlasFrame = 1 | 2 | 3;
 export type VisualRect = Readonly<{
   x: number;
   y: number;
@@ -58,105 +59,170 @@ export const getRoomDoorLayout = (side: 'left' | 'right', roomWidth: number) => 
   } as const;
 };
 
-type CellCrop = Readonly<{
-  x: number;
-  y: number;
-  width: number;
-  height: number;
+/** Width and height of the Ada and Bit atlas; the frames below are measured in its pixels. */
+export const CHARACTER_ATLAS_SIZE = 1254;
+
+type AtlasPoint = readonly [x: number, y: number];
+type AtlasBox = readonly [left: number, top: number, right: number, bottom: number];
+type FramePair = Readonly<{
+  ada: AtlasBox;
+  bit: AtlasBox;
+  /** Top to bottom between the two: Ada is painted left of this line, Bit right of it. */
+  divider: readonly AtlasPoint[];
 }>;
 
-const crop = (x: number, endX: number, y: number, height: number): CellCrop => ({
-  x,
-  y,
-  width: endX - x,
-  height,
-});
-
-const ATLAS_CROP_GUTTER = 0.008;
-
-const CHARACTER_CELL_CROPS: Readonly<
-  Record<
-    Facing,
-    Readonly<Record<AtlasCharacter, readonly [CellCrop, CellCrop, CellCrop, CellCrop]>>
-  >
+/**
+ * Ada and Bit are painted as one group per frame, close enough that their
+ * boxes overlap, so each frame also carries the line that parts them. The
+ * `right` row paints Bit over Ada's coat; `right` mirrors `left` instead.
+ */
+const CHARACTER_FRAMES: Readonly<
+  Record<Exclude<Facing, 'right'>, Readonly<Record<AtlasFrame, FramePair>>>
 > = {
   down: {
-    ada: [
-      crop(0.32, 0.7, 0.06, 0.94),
-      crop(0.29, 0.68, 0.06, 0.94),
-      crop(0.28, 0.62, 0.06, 0.94),
-      crop(0.18, 0.59, 0.06, 0.94),
-    ],
-    bit: [
-      crop(0.7 + ATLAS_CROP_GUTTER, 0.99, 0.48, 0.51),
-      crop(0.68 + ATLAS_CROP_GUTTER, 0.98, 0.48, 0.51),
-      crop(0.62 + ATLAS_CROP_GUTTER, 0.93, 0.48, 0.51),
-      crop(0.59 + ATLAS_CROP_GUTTER, 0.87, 0.48, 0.51),
-    ],
+    1: {
+      ada: [415, 52, 528, 311],
+      bit: [527, 192, 609, 310],
+      divider: [
+        [550, 52],
+        [511, 311],
+      ],
+    },
+    2: {
+      ada: [703, 53, 820, 316],
+      bit: [827, 192, 906, 309],
+      divider: [
+        [839, 53],
+        [813, 316],
+      ],
+    },
+    3: {
+      ada: [998, 65, 1115, 321],
+      bit: [1118, 197, 1200, 311],
+      divider: [
+        [1131, 65],
+        [1105, 321],
+      ],
+    },
   },
   left: {
-    ada: [
-      crop(0.34, 0.7, 0.08, 0.88),
-      crop(0.28, 0.68, 0.08, 0.88),
-      crop(0.2, 0.63, 0.08, 0.88),
-      crop(0.17, 0.58, 0.08, 0.88),
-    ],
-    bit: [
-      crop(0.7 + ATLAS_CROP_GUTTER, 0.99, 0.52, 0.46),
-      crop(0.68 + ATLAS_CROP_GUTTER, 0.98, 0.52, 0.46),
-      crop(0.63 + ATLAS_CROP_GUTTER, 0.94, 0.52, 0.46),
-      crop(0.58 + ATLAS_CROP_GUTTER, 0.87, 0.52, 0.46),
-    ],
-  },
-  right: {
-    ada: [
-      crop(0.3 + ATLAS_CROP_GUTTER, 0.72, 0.06, 0.9),
-      crop(0.4 + ATLAS_CROP_GUTTER, 0.72, 0.06, 0.9),
-      crop(0.4 + ATLAS_CROP_GUTTER, 0.75, 0.06, 0.9),
-      crop(0.36 + ATLAS_CROP_GUTTER, 0.74, 0.06, 0.9),
-    ],
-    bit: [
-      crop(0.02, 0.3, 0.46, 0.52),
-      crop(0.12, 0.4, 0.46, 0.52),
-      crop(0.12, 0.4, 0.46, 0.52),
-      crop(0.07, 0.36, 0.46, 0.52),
-    ],
+    1: {
+      ada: [400, 357, 518, 594],
+      bit: [513, 492, 618, 610],
+      divider: [
+        [518, 357],
+        [518, 530],
+        [512, 550],
+        [513, 565],
+        [520, 610],
+      ],
+    },
+    2: {
+      ada: [697, 361, 816, 594],
+      bit: [806, 497, 905, 615],
+      divider: [
+        [816, 361],
+        [816, 528],
+        [806, 550],
+        [806, 558],
+        [812, 566],
+        [816, 590],
+        [816, 615],
+      ],
+    },
+    3: {
+      ada: [990, 370, 1110, 597],
+      bit: [1101, 502, 1197, 615],
+      divider: [
+        [1110, 370],
+        [1109, 530],
+        [1106, 540],
+        [1101, 552],
+        [1101, 562],
+        [1107, 570],
+        [1112, 590],
+        [1112, 615],
+      ],
+    },
   },
   up: {
-    ada: [
-      crop(0.32, 0.76, 0.04, 0.91),
-      crop(0.3, 0.58, 0.04, 0.91),
-      crop(0.25, 0.57, 0.04, 0.91),
-      crop(0.22, 0.57, 0.04, 0.91),
-    ],
-    bit: [
-      crop(0.76 + ATLAS_CROP_GUTTER, 0.99, 0.5, 0.48),
-      crop(0.58 + ATLAS_CROP_GUTTER, 0.86, 0.5, 0.48),
-      crop(0.57 + ATLAS_CROP_GUTTER, 0.87, 0.5, 0.48),
-      crop(0.57 + ATLAS_CROP_GUTTER, 0.86, 0.5, 0.48),
-    ],
+    1: {
+      ada: [404, 932, 524, 1191],
+      bit: [499, 1074, 573, 1200],
+      divider: [
+        [567, 932],
+        [487, 1200],
+      ],
+    },
+    2: {
+      ada: [705, 937, 828, 1194],
+      bit: [815, 1079, 893, 1202],
+      divider: [
+        [896, 937],
+        [790, 1202],
+      ],
+    },
+    3: {
+      ada: [1002, 940, 1120, 1192],
+      bit: [1099, 1073, 1174, 1197],
+      divider: [
+        [1172, 940],
+        [1082, 1197],
+      ],
+    },
   },
 };
 
-const FACING_ROW: Readonly<Record<Facing, number>> = {
-  down: 0,
-  left: 1,
-  right: 2,
-  up: 3,
+const dividerXAt = (divider: readonly AtlasPoint[], y: number): number => {
+  const next = divider.findIndex((point) => point[1] >= y);
+  if (next < 0) return divider[divider.length - 1]![0];
+  const [endX, endY] = divider[next]!;
+  if (next === 0 || endY === y) return endX;
+  const [startX, startY] = divider[next - 1]!;
+  return startX + ((endX - startX) * (y - startY)) / (endY - startY);
 };
 
+const framePair = (facing: Facing, frame: AtlasFrame): FramePair =>
+  CHARACTER_FRAMES[facing === 'right' ? 'left' : facing][frame];
+
+/** Whether this facing is drawn from the opposite one, flipped. */
+export const characterIsMirrored = (facing: Facing): boolean => facing === 'right';
+
+/** The character's box in the atlas, as fractions of it. */
 export const characterAtlasRegion = (
   facing: Facing,
   frame: AtlasFrame,
   character: AtlasCharacter,
 ): VisualRect => {
-  const cell = CHARACTER_CELL_CROPS[facing][character][frame];
+  const [left, top, right, bottom] = framePair(facing, frame)[character];
   return {
-    x: (frame + cell.x) / 4,
-    y: (FACING_ROW[facing] + cell.y) / 4,
-    width: cell.width / 4,
-    height: cell.height / 4,
+    x: left / CHARACTER_ATLAS_SIZE,
+    y: top / CHARACTER_ATLAS_SIZE,
+    width: (right - left) / CHARACTER_ATLAS_SIZE,
+    height: (bottom - top) / CHARACTER_ATLAS_SIZE,
   };
+};
+
+/** The part of that box that is this character and not its neighbor, as a closed polygon. */
+export const characterAtlasOutline = (
+  facing: Facing,
+  frame: AtlasFrame,
+  character: AtlasCharacter,
+): readonly Readonly<{ x: number; y: number }>[] => {
+  const pair = framePair(facing, frame);
+  const [left, top, right, bottom] = pair[character];
+  const rows = [
+    top,
+    ...pair.divider.map((point) => point[1]).filter((y) => y > top && y < bottom),
+    bottom,
+  ];
+  const clamp = (x: number) => Math.max(left, Math.min(right, x));
+  const edge = rows.map((y) => [clamp(dividerXAt(pair.divider, y)), y] as const);
+  const far = character === 'ada' ? left : right;
+  return [[far, top] as const, ...edge, [far, bottom] as const].map(([x, y]) => ({
+    x: x / CHARACTER_ATLAS_SIZE,
+    y: y / CHARACTER_ATLAS_SIZE,
+  }));
 };
 
 export const visualRectsOverlap = (left: VisualRect, right: VisualRect) =>
