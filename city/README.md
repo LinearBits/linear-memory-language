@@ -30,7 +30,7 @@ npm ci
 npm run dev
 ```
 
-Open the address Vite prints, normally `http://localhost:5173`. The lockfile pins the [MIT source package for the 3D districts](https://github.com/LinearBits/linear-memory-language/releases/download/release%2F2026-12-15-oss/linearbits-rooms-3d.tgz). When a `linear-bits` checkout sits beside this repository, Vite uses its `packages/rooms-3d/src` instead.
+Open the address Vite prints, normally `http://localhost:5173`. By default, Vite, TypeScript and `check:content` all use the pinned [MIT source package for the 3D districts](https://github.com/LinearBits/linear-memory-language/releases/download/release%2F2026-12-15-oss/linearbits-rooms-3d.tgz) so local builds match CI. Set `LINEARBITS_USE_SIBLING_ROOMS_3D=1` to have Vite and `check:content` read `../linear-bits/packages/rooms-3d/src` instead (`tsc` still checks the pinned package types first via `tsconfig.json`).
 
 The library loads optimized images from `https://linearbits.com/catalog/`, so you do not need Git LFS to run or build the site.
 

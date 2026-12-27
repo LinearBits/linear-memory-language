@@ -17,11 +17,9 @@ def _resolve_private_review() -> Path:
     env_root = os.environ.get("LINEARBITS_PRIVATE_ROOT", "").strip()
     if env_root:
         return Path(env_root) / "linear-bits" / _REVIEW_REL
-    for candidate in (
-        ROOT.parent / "linear-bits" / _REVIEW_REL,
-        ROOT.parent / "linear-bits" / _REVIEW_REL,
-        ROOT.parent / "linear-private/linear-bits" / _REVIEW_REL,
-    ):
+    # Keep the same order as import-memory-language-photo-catalog.py, which writes this review.
+    for host in ("linear-bits", "linear-private/linear-bits"):
+        candidate = ROOT.parent / host / _REVIEW_REL
         if candidate.is_dir():
             return candidate
     return ROOT.parent / "linear-bits" / _REVIEW_REL

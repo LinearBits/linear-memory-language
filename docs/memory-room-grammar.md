@@ -1,5 +1,15 @@
 # The Memory Room Grammar — v2.19
 
+> [!WARNING]
+> **Retained 533 KB copy — do not treat as the canonical generated grammar.**
+> Learn's default generators and Big O City read the pinned public v2.19 grammar at
+> [`city/content/memory-language/grammar.md`](../city/content/memory-language/grammar.md),
+> which differs from this file in places (such as Prime Rule 3 and §3.3). For current
+> room-spec rules and precedence, read
+> [`docs/memory-room-grammar-v3-human-inference.md`](memory-room-grammar-v3-human-inference.md)
+> (section 0) and [`docs/AUTHORING.md`](AUTHORING.md). This file is kept for existing
+> links and `--authoring` inference-asset builds only.
+
 The private Big O City source repository owns this retained grammar. Learn's generators use the release pinned in `web/content/big-o-city-release/pin.json`; update the source and run `npm run big-o-city:import` to change it. This copy keeps existing authoring links available. Complete authoring rules are available only through the admin Content review.
 
 The encoding standard for every problem memory room. A room is a **realistic, walkable,

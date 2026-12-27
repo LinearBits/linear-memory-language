@@ -68,56 +68,84 @@ for (const directory of ['art', 'content', 'public', ...managed]) {
 for (const directory of [...managed.filter((dir) => !dir.startsWith('public/')), 'public']) {
   await walkManagedDirectory(directory);
 }
-let pointers = 0;
+const IO_CONCURRENCY = 16;
+
+async function mapWithConcurrency(items, limit, worker) {
+  const results = new Array(items.length);
+  let next = 0;
+  const workers = Array.from({ length: Math.min(limit, items.length) }, async () => {
+    while (next < items.length) {
+      const index = next++;
+      results[index] = await worker(items[index]);
+    }
+  });
+  await Promise.all(workers);
+  return results;
+}
+
 for (const file of manifest.files) {
   if (forbiddenNames.test(file.path)) errors.push(`Forbidden filename: ${file.path}`);
   if (!actualFiles.has(file.path)) throw new Error(`Missing inventory path: ${file.path}`);
+}
+const digestResults = await mapWithConcurrency(manifest.files, IO_CONCURRENCY, async (file) => {
   const filename = path.join(root, file.path);
-  let sha256;
   try {
-    const found = await fileDigest(filename);
-    sizes.set(file.path, found.bytes);
-    sha256 = found.sha256;
-    if (found.pointer) pointers += 1;
+    return { file, found: await fileDigest(filename) };
   } catch {
+    return { file, missing: true };
+  }
+});
+let pointers = 0;
+for (const { file, found, missing } of digestResults) {
+  if (missing) {
     errors.push(`Missing file: ${file.path}`);
     continue;
   }
-  if (sha256 !== file.sha256) errors.push(`Hash mismatch: ${file.path}`);
+  sizes.set(file.path, found.bytes);
+  if (found.pointer) pointers += 1;
+  if (found.sha256 !== file.sha256) errors.push(`Hash mismatch: ${file.path}`);
 }
 
-let selectedImages = 0;
-for (const room of gallery) {
+const roomResults = await mapWithConcurrency(gallery, IO_CONCURRENCY, async (room) => {
+  const roomErrors = [];
   const filename = path.join(root, 'content/rooms', `${room.id}.json`);
   try {
-    const source = await readFile(filename, 'utf8');
+    const [source, webSource, prompt] = await Promise.all([
+      readFile(filename, 'utf8'),
+      readFile(path.join(root, 'public/data/rooms', `${room.id}.json`), 'utf8'),
+      readFile(path.join(root, 'content/rooms', `${room.id}.md`), 'utf8'),
+    ]);
     const spec = JSON.parse(source);
     checkSpec(rooms.get(room.id), room, spec, sizes);
-    if (spec.id !== room.id) errors.push(`Spec ID mismatch: ${room.id}`);
-    if (source !==
-        (await readFile(path.join(root, 'public/data/rooms', `${room.id}.json`), 'utf8'))) {
-      errors.push(`Web room copy differs from canonical spec: ${room.id}`);
+    if (spec.id !== room.id) roomErrors.push(`Spec ID mismatch: ${room.id}`);
+    if (source !== webSource) {
+      roomErrors.push(`Web room copy differs from canonical spec: ${room.id}`);
     }
     if ('notes' in spec || spec.images.some((image) => 'metadata' in image)) {
-      errors.push(`Internal review metadata leaked: ${room.id}`);
+      roomErrors.push(`Internal review metadata leaked: ${room.id}`);
     }
     if (/\bpublished\b|referenceSolution|pythonSolution/i.test(JSON.stringify(spec))) {
-      errors.push(`Unrewritten source text in room: ${room.id}`);
+      roomErrors.push(`Unrewritten source text in room: ${room.id}`);
     }
-    selectedImages += spec.images.length;
-    if (spec.images.length !== room.imageKeys.length) errors.push(`Image count mismatch: ${room.id}`);
+    if (spec.images.length !== room.imageKeys.length) roomErrors.push(`Image count mismatch: ${room.id}`);
     for (const image of spec.images) {
-      if (!image.assetKey?.startsWith('memory-scenes/problems/')) errors.push(`Bad CDN key: ${room.id}`);
-      if (!image.sourcePath?.startsWith('art/rooms/problems/')) errors.push(`Bad master path: ${room.id}`);
-      if (image.license !== 'CC-BY-NC-ND-4.0') errors.push(`Missing image license: ${room.id}`);
+      if (!image.assetKey?.startsWith('memory-scenes/problems/')) roomErrors.push(`Bad CDN key: ${room.id}`);
+      if (!image.sourcePath?.startsWith('art/rooms/problems/')) roomErrors.push(`Bad master path: ${room.id}`);
+      if (image.license !== 'CC-BY-NC-ND-4.0') roomErrors.push(`Missing image license: ${room.id}`);
     }
-    const prompt = await readFile(path.join(root, 'content/rooms', `${room.id}.md`), 'utf8');
     if (/The problem, in one breath|\*\*Ask:\*\*|referenceSolution|pythonSolution|\bpublished\b/i.test(prompt)) {
-      errors.push(`Private or copied problem material: ${room.id}`);
+      roomErrors.push(`Private or copied problem material: ${room.id}`);
     }
+    return { imageCount: spec.images.length, roomErrors };
   } catch (error) {
-    errors.push(`Room ${room.id}: ${error.message}`);
+    roomErrors.push(`Room ${room.id}: ${error.message}`);
+    return { imageCount: 0, roomErrors };
   }
+});
+let selectedImages = 0;
+for (const { imageCount, roomErrors } of roomResults) {
+  selectedImages += imageCount;
+  errors.push(...roomErrors);
 }
 if (selectedImages !== expectedImageCount) errors.push(`Found ${selectedImages} selected images`);
 

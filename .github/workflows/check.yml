@@ -13,8 +13,90 @@ permissions:
   contents: read
 
 jobs:
-  check-city:
+  changes:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      city: ${{ steps.scope.outputs.city }}
+      web_arch: ${{ steps.scope.outputs.web_arch }}
+      learn: ${{ steps.scope.outputs.learn }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 2
+          lfs: false
+          persist-credentials: false
+      - name: Classify changed paths
+        id: scope
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BEFORE_SHA: ${{ github.event.before }}
+          HEAD_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          city=false
+          web_arch=false
+          learn=false
+          changed=""
+
+          if [[ "$EVENT_NAME" == "pull_request" ]] && git rev-parse --verify --quiet HEAD^2 >/dev/null; then
+            changed="$(git -c core.quotepath=false diff --name-only HEAD^1 HEAD)"
+          elif [[ "$EVENT_NAME" == "push" ]] && [[ "$BEFORE_SHA" =~ ^[0-9a-f]{40}$ ]] && [[ "$BEFORE_SHA" != "0000000000000000000000000000000000000000" ]] && git cat-file -e "${BEFORE_SHA}^{commit}" 2>/dev/null; then
+            changed="$(git -c core.quotepath=false diff --name-only "$BEFORE_SHA" "$HEAD_SHA")"
+          else
+            city=true
+            web_arch=true
+            learn=true
+          fi
+
+          if [[ -n "$changed" ]]; then
+            while IFS= read -r file; do
+              [[ -z "$file" ]] && continue
+              case "$file" in
+                city/src/RoomSceneHost.tsx)
+                  city=true
+                  web_arch=true
+                  learn=true
+                  ;;
+                city/*)
+                  city=true
+                  learn=true
+                  ;;
+                LICENSE|NOTICE|LICENSE-MAP.md|LICENSE-CONTENT.md|CLA.md|TRADEMARKS.md|COMMERCIAL-LICENSE.md)
+                  city=true
+                  ;;
+                web/*)
+                  web_arch=true
+                  learn=true
+                  ;;
+                scripts/check-arch.mjs|scripts/fileSizeRatchet.mjs|scripts/hostImportBaseline.json|scripts/serverStateRatchet.json)
+                  web_arch=true
+                  learn=true
+                  ;;
+                scripts/*|catalog/*|assets/*|docs/memory-room-grammar*.md|docs/memory-room-specs/*|docs/memory-language-book*|docs/memory-language-rule-summaries.json|Makefile)
+                  learn=true
+                  ;;
+                .nvmrc|.github/workflows/check.yml)
+                  city=true
+                  web_arch=true
+                  learn=true
+                  ;;
+              esac
+            done <<< "$changed"
+          fi
+
+          {
+            echo "city=${city}"
+            echo "web_arch=${web_arch}"
+            echo "learn=${learn}"
+          } >> "$GITHUB_OUTPUT"
+          echo "Scope: city=${city} web_arch=${web_arch} learn=${learn}"
+
+  check-city:
+    needs: changes
+    if: needs.changes.outputs.city == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
     defaults:
       run:
         working-directory: city
@@ -33,9 +115,14 @@ jobs:
       - run: npm run check:content
       - run: npm run build
 
+  # Host-compatibility checks intentionally track linear-bits@main rather than a
+  # separate manual pin in this repo; linear-courses and linear-encyclopedia are
+  # checked out at the revisions pinned by linear-bits/.github/workspace-revisions.json.
   check-web-arch:
-    if: github.event_name == 'push' && vars.LINEARBITS_HOST_CHECKS == 'true'
+    needs: changes
+    if: github.event_name == 'push' && vars.LINEARBITS_HOST_CHECKS == 'true' && needs.changes.outputs.web_arch == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     defaults:
       run:
         working-directory: linear-memory-language
@@ -58,13 +145,15 @@ jobs:
           node-version-file: linear-bits/.nvmrc
       - run: node scripts/check-arch.mjs
 
-  # The grammar, room-spec and Big O City pin checks live in Learn and read
-  # this checkout (see the Makefile): run them against this pull request with
-  # Learn's main branch and the course packs and encyclopedia Learn pins.
-  # grammar-check runs check:memory-language, which includes
-  # lint-memory-room-inferences and its tests.
+  # The grammar, room-spec, and Big O City pin checks live in Learn and read
+  # this checkout (see the Makefile): run them on pushes to main when
+  # vars.LINEARBITS_HOST_CHECKS is 'true', using Learn's main branch (unpinned
+  # for live host-compatibility checks) and the course packs and encyclopedia
+  # revisions pinned by Learn. grammar-check runs check:memory-language, which
+  # includes lint-memory-room-inferences and its tests.
   learn-checks:
-    if: github.event_name == 'push' && vars.LINEARBITS_HOST_CHECKS == 'true'
+    needs: changes
+    if: github.event_name == 'push' && vars.LINEARBITS_HOST_CHECKS == 'true' && needs.changes.outputs.learn == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -116,6 +205,26 @@ jobs:
       - name: Grammar, room specs and the Big O City pin
         working-directory: linear-memory-language
         run: |
-          make grammar-check
-          make specs-check
-          make city-pin-check
+          set -euo pipefail
+          logs="$(mktemp -d)"
+          trap 'rm -rf "$logs"' EXIT
+          targets=(grammar-check specs-check city-pin-check)
+          pids=()
+          for target in "${targets[@]}"; do
+            make "$target" >"$logs/$target.log" 2>&1 &
+            pids+=("$!")
+          done
+          failed=0
+          for i in "${!targets[@]}"; do
+            target="${targets[$i]}"
+            status=0
+            wait "${pids[$i]}" || status=$?
+            echo "::group::make ${target} (exit ${status})"
+            cat "$logs/$target.log"
+            echo "::endgroup::"
+            if [[ "$status" -ne 0 ]]; then
+              echo "::error::make ${target} failed with exit code ${status}"
+              failed=1
+            fi
+          done
+          exit "$failed"

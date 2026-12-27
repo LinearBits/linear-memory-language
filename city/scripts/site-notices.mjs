@@ -5,8 +5,14 @@ import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const city = fileURLToPath(new URL('../', import.meta.url));
+const useSiblingRooms3d = process.env.LINEARBITS_USE_SIBLING_ROOMS_3D === '1';
 const sibling = resolve(city, '../../linear-bits/packages/rooms-3d/src');
-export const rooms3d = existsSync(sibling) ? sibling : join(city, 'node_modules/@linearbits/rooms-3d/src');
+if (useSiblingRooms3d && !existsSync(sibling)) {
+  throw new Error(`LINEARBITS_USE_SIBLING_ROOMS_3D=1 requires ${sibling}`);
+}
+export const rooms3d = useSiblingRooms3d
+  ? sibling
+  : join(city, 'node_modules/@linearbits/rooms-3d/src');
 const inRepo = basename(city) === 'city' && existsSync(join(city, '../LICENSE-MAP.md'));
 const root = inRepo ? resolve(city, '..') : city;
 const files = inRepo ? [
