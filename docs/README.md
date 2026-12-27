@@ -20,7 +20,7 @@ When two documents disagree, section 0 of the v3.1 grammar sets the order of pre
 | Document | Use it for |
 | --- | --- |
 | [Authoring a room specification](AUTHORING.md) | Writing, linting, illustrating and handing over a v3.1 room |
-| [Room specifications](memory-room-specs) | 467 finished and candidate rooms to read or copy |
+| [Room specifications](memory-room-specs) | 462 finished and candidate rooms to read or copy |
 | [Graph workshop family](graph-workshop-family-v3-2026-11-10.md) | A record of eight related graph rooms and their traces |
 | [Asset workstation](../catalog/designed/README.md) | Settings, beacons, props, cast sheets and the catalog problem rooms |
 | [Asset library](../catalog/designed/assets/README.md) | Every setting, beacon and prop, with its brief |

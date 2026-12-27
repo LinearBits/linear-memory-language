@@ -51,7 +51,7 @@ The repository holds two families of specification. They have different schemas,
 | --- | --- | --- |
 | File | `catalog/designed/problems/rooms.json` | One Markdown file with a YAML block in `docs/memory-room-specs/` |
 | Grammar | v2 room sentence: setting, anchor, data, oddity, tone, climb, probe | v3.1: adds `causal_inference`, `temporal_mode`, `style_mode` and depth zones |
-| Entries | 381 problems, exactly one each | 467 files: 457 in v3.1 and 10 archived. A problem can have several |
+| Entries | 381 problems, exactly one each | 462 files: 454 in v3.1 and 8 archived. A problem can have several |
 | State | Image reviews in `visual-cue-reviews.json`, withdrawn images in `retired-room-images.json` | `publication_state`: `test`, `published` or `archived` |
 | Check | `make specs-check`, plus `catalog/designed/tools/validate-rooms.mjs` | The inference linter, inside `make grammar-check` |
 | Reaches Learn through | `build-memory-room-specs` | `export-depth-rooms` |

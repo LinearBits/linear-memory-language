@@ -3,7 +3,8 @@ import { defineModule } from '@linearbits/sdk';
 
 /**
  * Memory Palaces: a walkable 2D memory game played in the browser, at
- * `/learn/memory/palaces` (with `/erp/palaces` redirecting here). Choose a
+ * `/learn/memory/palaces` (with `/erp/palaces` redirecting to
+ * `/learn/memory/worlds`). Choose a
  * world, walk Ada and Bit through its hallway and rooms, open each scene
  * anchor, recall the answer, and mark it remembered. The pages live in
  * `@memory/palaces`; progress stays under `lb.erp.palaces.*` and the art
