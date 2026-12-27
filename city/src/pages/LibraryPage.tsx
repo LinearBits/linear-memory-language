@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { matchesRoom, type GalleryRoom } from '../gallery';
+import { complexityRank, matchesRoom, type GalleryRoom } from '../gallery';
 import type { RoomSpec } from '../data/types';
 import { IconArrowLeft, IconArrowRight, IconSearch } from '../components/Icons';
 import { Modal } from '../components/Modal';
@@ -53,6 +53,7 @@ interface LibraryPageProps {
   problem: string | null;
   onUpdateFilters: (search: string, course: string) => void;
   onSelectProblem: (id: string | null) => void;
+  onRetryCatalog: () => void;
 }
 
 function RoomThumb({ room }: { room: GalleryRoom }) {
@@ -90,6 +91,7 @@ export function LibraryPage({
   problem,
   onUpdateFilters,
   onSelectProblem,
+  onRetryCatalog,
 }: LibraryPageProps) {
   const [sortBy, setSortBy] = useState<'default' | 'title' | 'complexity'>('default');
   const [record, setRecord] = useState<{ id: string; spec: RoomSpec | null } | null>(null);
@@ -109,7 +111,11 @@ export function LibraryPage({
     const baseList = rooms.filter((entry) => matchesRoom(entry, search, course));
     if (sortBy === 'title') return [...baseList].sort((a, b) => a.title.localeCompare(b.title));
     if (sortBy === 'complexity')
-      return [...baseList].sort((a, b) => a.complexity.localeCompare(b.complexity));
+      return [...baseList].sort(
+        (a, b) =>
+          complexityRank(a.complexity) - complexityRank(b.complexity) ||
+          a.complexity.localeCompare(b.complexity),
+      );
     return baseList;
   }, [rooms, search, course, sortBy]);
 
@@ -118,6 +124,8 @@ export function LibraryPage({
   const spec = record?.id === problem ? record.spec : undefined;
 
   useEffect(() => {
+    // A picture that failed gets another chance when its room opens again.
+    setImgErrors({});
     if (!problem) {
       setRecord(null);
       return;
@@ -226,18 +234,39 @@ export function LibraryPage({
       </div>
 
       {catalogStatus === 'loading' && (
-        <p className="results-meta">Loading room catalog…</p>
+        <p className="results-meta" role="status">Loading room catalog…</p>
       )}
       {catalogStatus === 'error' && (
-        <div className="empty-state">
-          <h3>Could not load room catalog</h3>
-          <p>Check that `public/data/rooms.json` is reachable and refresh the page.</p>
+        <div className="empty-state" role="alert">
+          <h3>Could not load the rooms</h3>
+          <p>Check your connection and try again.</p>
+          <button type="button" className="btn btn-secondary btn-sm" onClick={onRetryCatalog}>
+            Retry
+          </button>
         </div>
       )}
 
       {catalogStatus === 'ready' && (
         <>
-          <p className="results-meta">
+          {problem && !selectedRoom && (
+            <p className="results-meta" role="alert">
+              {rooms.some((entry) => entry.id === problem)
+                ? 'The room in this link is hidden by the filters above. '
+                : 'The room in this link is not in the library. '}
+              <button
+                type="button"
+                className="btn btn-ghost btn-sm"
+                onClick={() =>
+                  rooms.some((entry) => entry.id === problem)
+                    ? onUpdateFilters('', '')
+                    : onSelectProblem(null)
+                }
+              >
+                {rooms.some((entry) => entry.id === problem) ? 'Clear filters' : 'Dismiss'}
+              </button>
+            </p>
+          )}
+          <p className="results-meta" role="status">
             Showing {filtered.length} of {rooms.length} rooms
           </p>
 
@@ -321,7 +350,7 @@ export function LibraryPage({
                 >
                   <div className="room-thumb-fallback">
                     <span className="pill pill-brass mono">{selectedRoom.complexity}</span>
-                    <span>Preview image unavailable offline</span>
+                    <span>This picture could not be loaded</span>
                   </div>
                 </div>
               ) : (

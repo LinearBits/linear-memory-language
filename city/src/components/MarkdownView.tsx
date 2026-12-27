@@ -1,4 +1,13 @@
 import type { ReactNode } from 'react';
+import { readMarkdownList, type MarkdownList } from '../markdownLists';
+
+// The grammar links to its neighbors in docs/, which this site does not publish.
+const DOCS_URL = 'https://github.com/LinearBits/linear-memory-language/blob/main/docs/';
+
+function linkTarget(href: string): string | null {
+  if (/^(?:https?:\/\/|#|\/(?!\/))/.test(href)) return href;
+  return /^[\w-][\w./-]*\.md(?:#[\w-]*)?$/.test(href) ? `${DOCS_URL}${href}` : null;
+}
 
 function renderInline(text: string, keyPrefix: string): ReactNode[] {
   const nodes: ReactNode[] = [];
@@ -21,18 +30,18 @@ function renderInline(text: string, keyPrefix: string): ReactNode[] {
       const linkMatch = raw.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
       if (linkMatch) {
         const [, label, href] = linkMatch;
-        const safeHref = /^(?:https?:\/\/|#|\/(?!\/))/.test(href) ? href : '#';
-        const external = safeHref.startsWith('http');
-        nodes.push(
+        const target = linkTarget(href);
+        const external = target?.startsWith('http');
+        nodes.push(!target ? label : (
           <a
             key={k}
-            href={safeHref}
+            href={target}
             target={external ? '_blank' : undefined}
             rel={external ? 'noreferrer noopener' : undefined}
           >
             {label}
-          </a>,
-        );
+          </a>
+        ));
       } else {
         nodes.push(raw);
       }
@@ -44,6 +53,22 @@ function renderInline(text: string, keyPrefix: string): ReactNode[] {
 
   if (last < text.length) nodes.push(text.slice(last));
   return nodes;
+}
+
+function renderList(list: MarkdownList, key: string): ReactNode {
+  const items = list.items.map((item, index) => (
+    <li key={index}>
+      {renderInline(item.text, `${key}-${index}`)}
+      {item.lists.map((nested, n) => renderList(nested, `${key}-${index}-${n}`))}
+    </li>
+  ));
+  return list.ordered ? (
+    <ol key={key} start={list.start}>
+      {items}
+    </ol>
+  ) : (
+    <ul key={key}>{items}</ul>
+  );
 }
 
 function splitTableRow(row: string): string[] {
@@ -151,7 +176,13 @@ export function MarkdownView({ markdown }: { markdown: string }) {
         i++;
       }
       blocks.push(
-        <div key={`tbl-${i}`} className="md-table-wrap">
+        <div
+          key={`tbl-${i}`}
+          className="md-table-wrap"
+          role="region"
+          aria-label={`Table: ${stripMarkdownText(header.filter(Boolean).join(', '))}`}
+          tabIndex={0}
+        >
           <table>
             <thead>
               <tr>
@@ -175,55 +206,10 @@ export function MarkdownView({ markdown }: { markdown: string }) {
       continue;
     }
 
-    // Unordered list
-    if (/^\s*[-*]\s+/.test(line)) {
-      const items: string[] = [];
-      while (i < lines.length && /^\s*[-*]\s+/.test(lines[i])) {
-        let item = lines[i].replace(/^\s*[-*]\s+/, '');
-        i++;
-        while (
-          i < lines.length &&
-          lines[i].trim() !== '' &&
-          !/^\s*([-*]|\d+\.|#{1,4}\s|>|\|)/.test(lines[i])
-        ) {
-          item += ' ' + lines[i].trim();
-          i++;
-        }
-        items.push(item);
-      }
-      blocks.push(
-        <ul key={`ul-${i}`}>
-          {items.map((item, li) => (
-            <li key={li}>{renderInline(item, `ul-${i}-${li}`)}</li>
-          ))}
-        </ul>,
-      );
-      continue;
-    }
-
-    // Ordered list
-    if (/^\s*\d+\.\s+/.test(line)) {
-      const items: string[] = [];
-      while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i])) {
-        let item = lines[i].replace(/^\s*\d+\.\s+/, '');
-        i++;
-        while (
-          i < lines.length &&
-          lines[i].trim() !== '' &&
-          !/^\s*([-*]|\d+\.|#{1,4}\s|>|\|)/.test(lines[i])
-        ) {
-          item += ' ' + lines[i].trim();
-          i++;
-        }
-        items.push(item);
-      }
-      blocks.push(
-        <ol key={`ol-${i}`}>
-          {items.map((item, li) => (
-            <li key={li}>{renderInline(item, `ol-${i}-${li}`)}</li>
-          ))}
-        </ol>,
-      );
+    if (/^\s*([-*]|\d+\.)\s+/.test(line)) {
+      const { list, next } = readMarkdownList(lines, i);
+      blocks.push(renderList(list, `list-${i}`));
+      i = next;
       continue;
     }
 

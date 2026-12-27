@@ -905,7 +905,7 @@ Add `source_room_id`, `asset_version: v2`, `publication_state: test`,
 the required `causal_inference`, `temporal_mode`, `style_mode`, and three depth
 zones. The asset sits beside its source room as
 `variants/room-human-inference-v2-2026-10-24.png`; its prompt and spec have versioned
-names too. The three bounded examples are [Two Sum with a hash map](memory-room-specs/two-sum-human-inference-v2-2026-10-24.md),
+names too. The three bounded examples are Two Sum with a hash map (since merged into [its v4 room](memory-room-specs/arrays-two-sum-depth-v4-2026-10-28.md)),
 [sorted Two Sum](memory-room-specs/two-sum-sorted-human-inference-v2-2026-10-24.md), and
 [3Sum](memory-room-specs/three-sum-human-inference-v2-2026-10-24.md).
 

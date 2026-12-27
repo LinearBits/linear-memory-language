@@ -2,6 +2,7 @@ import { useState } from 'react';
 import castRaw from '../data/cast.json';
 import badger512 from '../assets/cast/badger-512.webp';
 import type { CastMember } from '../data/types';
+import { useCopy } from '../useCopy';
 import { IconCheck, IconCopy } from '../components/Icons';
 import { Modal } from '../components/Modal';
 import { InlineMarkdown, stripMarkdownText } from '../components/MarkdownView';
@@ -57,21 +58,7 @@ function initials(name: string): string {
 
 export function CastPage() {
   const [selected, setSelected] = useState<CastMember | null>(null);
-  const [copied, setCopied] = useState(false);
-  const [copyError, setCopyError] = useState(false);
-
-  async function copyText(text: string) {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopyError(false);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
-    } catch {
-      setCopyError(true);
-      window.setTimeout(() => setCopyError(false), 2400);
-    }
-  }
-
+  const { state: copyState, copy, reset } = useCopy();
   return (
     <div className="container">
       <header className="page-intro">
@@ -103,7 +90,7 @@ export function CastPage() {
                     type="button"
                     className={`cast-card${isTrap ? ' cast-card--spotlight' : ''}`}
                     onClick={() => {
-                      setCopied(false);
+                      reset();
                       setSelected(member);
                     }}
                   >
@@ -146,14 +133,14 @@ export function CastPage() {
                 <button
                   type="button"
                   className="btn btn-secondary btn-sm"
-                  onClick={() => copyText(selected.pasteBlock)}
+                  onClick={() => copy(selected.pasteBlock)}
                 >
-                  {copied ? <IconCheck width={15} height={15} /> : <IconCopy width={15} height={15} />}
-                  {copied
+                  {copyState === 'copied' ? <IconCheck width={15} height={15} /> : <IconCopy width={15} height={15} />}
+                  <span aria-live="polite">{copyState === 'copied'
                     ? 'Paste block copied'
-                    : copyError
+                    : copyState === 'failed'
                       ? 'Copy failed'
-                      : 'Copy verbatim paste block'}
+                      : 'Copy verbatim paste block'}</span>
                 </button>
               )}
             </>
