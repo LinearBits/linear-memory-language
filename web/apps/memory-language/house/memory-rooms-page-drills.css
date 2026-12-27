@@ -107,7 +107,7 @@
   color: var(--mroom-ink);
 }
 
-.mroom-blitz__head button[aria-pressed='true'] {
+.mroom-blitz__head button[data-paused='true'] {
   border-color: color-mix(in srgb, var(--mroom-accent) 45%, transparent);
   background: var(--mroom-accent-soft);
   color: var(--mroom-ink);

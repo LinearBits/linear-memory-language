@@ -174,7 +174,6 @@ export function MemoryRoomImmersive() {
               tabIndex={0}
               type="button"
               className="mroom-immersive__control"
-              aria-pressed={nativeFullscreen}
               aria-label={nativeFullscreen ? 'Exit computer fullscreen' : 'Use computer fullscreen'}
               title="Let the plate use the whole computer screen"
               onClick={toggleNativeFullscreen}

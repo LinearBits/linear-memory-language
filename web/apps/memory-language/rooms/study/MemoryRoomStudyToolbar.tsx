@@ -222,7 +222,7 @@ export function MemoryRoomStudyToolbar({
           className="mroom-tools__button"
           data-cluster={STUDY_CLUSTER.narrate}
           aria-pressed={narrating}
-          aria-label={narrating ? 'Stop reading the room aloud' : 'Read the room aloud'}
+          aria-label="Read the room aloud"
           disabled={!isVerified || mode !== 'study' || (dotsDrill && !narrating)}
           title={
             dotsDrill
@@ -253,7 +253,7 @@ export function MemoryRoomStudyToolbar({
           data-cluster={STUDY_CLUSTER['dots-drill']}
           data-memory-room-dots-toggle
           aria-pressed={dotsDrill}
-          aria-label={dotsDrill ? 'Leave the dot drill' : 'Place the dots'}
+          aria-label="Place the dots"
           disabled={(!canDrillDots && !dotsDrill) || mode !== 'study'}
           title={
             canDrillDots

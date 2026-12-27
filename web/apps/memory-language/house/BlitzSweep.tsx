@@ -353,7 +353,7 @@ function BlitzSweepRun({
             ref={pauseRef}
             type="button"
             aria-label={state.paused ? 'Resume the sweep' : 'Pause the sweep'}
-            aria-pressed={state.paused}
+            data-paused={state.paused ? 'true' : undefined}
             aria-keyshortcuts="Space"
             onClick={() =>
               setState((current) =>
