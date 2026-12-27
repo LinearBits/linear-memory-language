@@ -1,5 +1,5 @@
 import type { MemoryLanguageQuizChapter } from './memoryLanguageQuizData';
-import { MEMORY_LANGUAGE_QUIZ_QUESTION_IDS } from './memoryLanguageQuizQuestionIds';
+import { MEMORY_LANGUAGE_QUIZ_QUESTION_IDS } from '@/lib/memory/memoryLanguageQuizQuestionIds';
 
 /**
  * What the route, its SEO and the quiz-path cards need about each chapter,
