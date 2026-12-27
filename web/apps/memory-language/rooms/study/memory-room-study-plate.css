@@ -244,6 +244,11 @@
   gap: 0.35rem;
 }
 
+/* "Leave drill" takes this corner while the dots are being placed. */
+.mroom-plate:has(.mroom-dots) .mroom-plate__pick {
+  display: none;
+}
+
 .mroom-plate__pick-badge,
 .mroom-plate__pick-action {
   display: inline-flex;
