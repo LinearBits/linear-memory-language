@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { canonicalItemId } from '@/lib/content/itemAliases';
 import { useDrillLog, useRecallLog } from '../rooms/house';
 import { usePersonalizationAccess } from '@/shell/memoryLanguageHostSeam';
@@ -168,6 +168,17 @@ export function SessionPlanner({
   const [size, setSize] = useState(DEFAULT_SIZE);
   const [wrapUp, setWrapUp] = useState<WrapUp | null>(null);
   const { weakness, visited } = useTonightWalkInput();
+  const rootRef = useRef<HTMLDivElement>(null);
+  const moveFocus = useRef(false);
+
+  // Start, Finish and Abandon each remove the button that was pressed. What
+  // replaced it takes the focus, or the keyboard falls back to the page.
+  const planned = plan !== null;
+  useEffect(() => {
+    if (!moveFocus.current) return;
+    moveFocus.current = false;
+    rootRef.current?.focus();
+  }, [planned]);
 
   const preview = useMemo(
     () => buildTonightsWalk(walk, { dueIds, weakness, visited, size, startAt: door.itemId }),
@@ -226,12 +237,14 @@ export function SessionPlanner({
     const itemIds = preview.map((room) => room.itemId);
     if (!itemIds.length) return;
     setWrapUp(null);
+    moveFocus.current = true;
     startSessionPlan(itemIds, savePersonalization);
     onPlanChange(itemIds);
   }, [onPlanChange, preview, savePersonalization]);
 
   const finish = useCallback(() => {
     if (!plan) return;
+    moveFocus.current = true;
     setWrapUp(summarize(plan, walk, recallLog, drillLog, Date.now()));
     clearSessionPlan(savePersonalization);
     onPlanChange(null);
@@ -239,6 +252,7 @@ export function SessionPlanner({
 
   const abandon = useCallback(() => {
     setWrapUp(null);
+    moveFocus.current = true;
     clearSessionPlan(savePersonalization);
     onPlanChange(null);
   }, [onPlanChange, savePersonalization]);
@@ -246,7 +260,7 @@ export function SessionPlanner({
   if (plan) {
     const doneCount = plan.done.length;
     return (
-      <div className="mroom-plan">
+      <div ref={rootRef} tabIndex={-1} className="mroom-plan">
         <p className="mroom-plan__progress" role="status">
           {activeIndex >= 0
             ? `Room ${activeIndex + 1} of ${rows.length} tonight — ${doneCount} done.`
@@ -292,7 +306,7 @@ export function SessionPlanner({
   }
 
   return (
-    <div className="mroom-plan">
+    <div ref={rootRef} tabIndex={-1} className="mroom-plan">
       {wrapUp ? (
         <section className="mroom-plan__wrap" role="region" aria-label="Session wrap-up">
           <h3>Tonight’s walk</h3>

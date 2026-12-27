@@ -5,6 +5,8 @@ interface PalaceSceneDialogProps {
   activeScene: SceneVisual;
   roomName: string;
   activeRemembered: boolean;
+  /** The last change to the remembered scenes could not be stored in this browser. */
+  saveFailed: boolean;
   answerRevealed: boolean;
   dialogRef: RefObject<HTMLDivElement | null>;
   firstDialogButtonRef: RefObject<HTMLButtonElement | null>;
@@ -20,6 +22,7 @@ export function PalaceSceneDialog({
   activeScene,
   roomName,
   activeRemembered,
+  saveFailed,
   answerRevealed,
   dialogRef,
   firstDialogButtonRef,
@@ -170,6 +173,11 @@ export function PalaceSceneDialog({
               </ul>
             </div>
           </section>
+        ) : null}
+        {activeRemembered && saveFailed ? (
+          <p className="scene-dialog__save-note">
+            This browser could not save your progress. It lasts until you leave this palace.
+          </p>
         ) : null}
         <div className="scene-dialog__actions">
           <button

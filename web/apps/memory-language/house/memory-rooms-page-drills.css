@@ -302,6 +302,10 @@
   padding: 0.55rem 0.7rem 0.7rem;
 }
 
+.mroom-plan:focus {
+  outline: none;
+}
+
 .mroom-plan__idle {
   display: grid;
   gap: 0.45rem;

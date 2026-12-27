@@ -274,7 +274,7 @@ export function PalaceHudOverlays({
                   type="button"
                   onClick={() => onBeginHallwayTransition(door)}
                 >
-                  <span>{door.side === 'left' ? '←' : '→'}</span>
+                  <span aria-hidden="true">{door.side === 'left' ? '←' : '→'}</span>
                   <span>
                     Room {door.address.roomIndex + 1}
                     <small>{door.room.name}</small>
@@ -288,7 +288,7 @@ export function PalaceHudOverlays({
                   type="button"
                   onClick={() => onBeginHallwayTransition(portal)}
                 >
-                  <span>{portal.direction === 'previous' ? '↓' : '↑'}</span>
+                  <span aria-hidden="true">{portal.direction === 'previous' ? '↓' : '↑'}</span>
                   <span>
                     Hallway passage<small>{portal.label}</small>
                   </span>
@@ -303,10 +303,13 @@ export function PalaceHudOverlays({
                 type="button"
                 onClick={() => onOpenScene(scene)}
               >
-                <span>{completedScenes.has(scene.scene.id) ? '✓' : '○'}</span>
+                <span aria-hidden="true">{completedScenes.has(scene.scene.id) ? '✓' : '○'}</span>
                 <span>
                   {scene.kind}
                   <small>{scene.scene.title}</small>
+                  {completedScenes.has(scene.scene.id) ? (
+                    <span className="palace-game__sr-only">, remembered</span>
+                  ) : null}
                 </span>
               </button>
             ))
