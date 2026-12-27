@@ -187,17 +187,17 @@ export const QUIZ_EXPANSION_ROOM_CHAPTERS: readonly MemoryLanguageQuizChapter[] 
       cipherQuestion({
         artKey: 'setting/hotel-booking-board',
         prompt:
-          "Coloured bars of different lengths lie along a plank board's ledges, each bar stretching a different distance along its ledge, with key tags hanging near a brass rod. What does this room store?",
+          "Colored bars of different lengths lie along a plank board's ledges, each bar stretching a different distance along its ledge, with key tags hanging near a brass rod. What does this room store?",
         hint: 'Watch the widths: every bar covers a start and an end, not a single spot for a single key.',
         imageAlt:
-          "A flat plank board carries rows of ledges; coloured wooden bars of clearly different lengths rest along the ledges, each covering a longer or shorter stretch of its row, while a brass rod and a few key tags hang at the board's side.",
+          "A flat plank board carries rows of ledges; colored wooden bars of clearly different lengths rest along the ledges, each covering a longer or shorter stretch of its row, while a brass rod and a few key tags hang at the board's side.",
         choices: [
           { id: 'intervals', label: 'Intervals — booked start-to-end spans' },
           { id: 'hash-map', label: 'A hash map of keys and hooks' },
         ],
         correctChoice: 'intervals',
         explanation:
-          'This is an interval board because each coloured bar runs from where it starts to where it ends along its ledge, so every entry on a ledge is a span with a width. A hash map would require a free-standing rack of identical hooks, one tag per hook, with no board behind them and nothing spanning a distance. In code, keep pairs of start and end values and check bars for overlap before placing a new one.',
+          'This is an interval board because each colored bar runs from where it starts to where it ends along its ledge, so every entry on a ledge is a span with a width. A hash map would require a free-standing rack of identical hooks, one tag per hook, with no board behind them and nothing spanning a distance. In code, keep pairs of start and end values and check bars for overlap before placing a new one.',
       }),
       cipherQuestion({
         artKey: 'setting/conveyor-slot',
@@ -205,7 +205,7 @@ export const QUIZ_EXPANSION_ROOM_CHAPTERS: readonly MemoryLanguageQuizChapter[] 
           'Parcels emerge one after another from a wall opening onto a moving belt. What kind of data does this room carry?',
         hint: 'Each arrival passes the observer in order; the belt offers no way to revisit earlier parcels.',
         imageAlt:
-          'A grey conveyor belt carries three plain parcels out of a wall opening in sequence, with the first parcel already farther along the belt.',
+          'A gray conveyor belt carries three plain parcels out of a wall opening in sequence, with the first parcel already farther along the belt.',
         choices: [
           { id: 'stream', label: 'A stream — items seen once as they pass' },
           { id: 'queue', label: 'A queue holding everyone until served' },
@@ -250,7 +250,7 @@ export const QUIZ_EXPANSION_ROOM_CHAPTERS: readonly MemoryLanguageQuizChapter[] 
           'An open wall panel tiers its switches — one big, then two, then four — and one throw of an upper switch controls everything wired beneath it. Which structure is the panel?',
         hint: 'The upper switches are not just parents: each one acts on the whole stretch of small switches below it in a single throw.',
         imageAlt:
-          'A grey metal panel stands open on a wall showing tiers of switches in three sizes: one large switch at the top, two medium switches beneath it, and four small switches along the bottom, with wiring that runs from each upper switch down to the whole group of smaller switches it governs.',
+          'A gray metal panel stands open on a wall showing tiers of switches in three sizes: one large switch at the top, two medium switches beneath it, and four small switches along the bottom, with wiring that runs from each upper switch down to the whole group of smaller switches it governs.',
         choices: [
           { id: 'segment-tree', label: 'A segment tree — one switch per span' },
           { id: 'plain-tree', label: 'An ordinary parent–child tree' },
@@ -445,7 +445,7 @@ export const QUIZ_EXPANSION_ROOM_CHAPTERS: readonly MemoryLanguageQuizChapter[] 
           'A long rack of identical open cubbies stands in one row on a plinth; one cubby holds a tall pile of small cubes, another holds a single cube, and the remaining cubbies stand empty, with no labels, tags, or pouches anywhere on the woodwork.',
         choices: [
           { id: 'index-by-value', label: 'Buckets addressed directly by a value or count' },
-          { id: 'keyed-map', label: 'A keyed map of labelled pouches' },
+          { id: 'keyed-map', label: 'A keyed map of labeled pouches' },
         ],
         correctChoice: 'index-by-value',
         explanation:
