@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { matchesRoom, updateGalleryUrl } from '../src/gallery.ts';
+import { complexityRank, matchesRoom, updateGalleryUrl } from '../src/gallery.ts';
+import { readMarkdownList } from '../src/markdownLists.ts';
 
 const room = {
   id: 'minimum-window', title: 'Minimum Window',
@@ -13,8 +14,35 @@ test('course and normalized room keywords narrow the same result set', () => {
   assert.equal(matchesRoom(room, 'Sliding Window', ''), true);
   assert.equal(matchesRoom(room, 'TWO-POINTERS', 'sliding-window'), true);
   assert.equal(matchesRoom(room, 'basket', 'arrays'), false);
+  assert.equal(matchesRoom(room, 'window pointers market', ''), true, 'words match in any order');
+  assert.equal(matchesRoom(room, 'window heap', ''), false);
   assert.equal(matchesRoom(room, 'tree', 'sliding-window'), false);
   assert.equal(matchesRoom(room, '', 'sliding-window'), true);
+});
+
+test('complexities sort by growth, whatever way they are written', () => {
+  const ordered = [
+    'O(1) amortized', 'O(log n) per add', 'O(√n)', 'O(n) average (O(n²) worst)', 'O(n log k)',
+    'O(m·n)', 'O(n² log n)', 'O(n³)', 'O(n · 5^(n/2))', 'O(n * n!)',
+  ];
+  assert.deepEqual([...ordered].reverse().sort((a, b) => complexityRank(a) - complexityRank(b)), ordered);
+  assert.equal(complexityRank('O(1) add · O(p) count'), 0);
+  assert.equal(complexityRank('O(V+E)'), complexityRank('O(n)'));
+});
+
+test('a numbered list keeps its numbers across blank lines and nested lists', () => {
+  const lines = ['1. One', '   - Inside', '     more', '', '2. Two', '', 'After'];
+  const { list, next } = readMarkdownList(lines, 0);
+  assert.deepEqual(list, {
+    ordered: true,
+    start: 1,
+    items: [
+      { text: 'One', lists: [{ ordered: false, start: 1, items: [{ text: 'Inside more', lists: [] }] }] },
+      { text: 'Two', lists: [] },
+    ],
+  });
+  assert.equal(lines[next], '');
+  assert.equal(readMarkdownList(['3. Third'], 0).list.start, 3);
 });
 
 test('inspection and clearing filters retain unrelated city navigation', () => {

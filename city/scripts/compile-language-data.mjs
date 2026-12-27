@@ -1,19 +1,27 @@
-import { readFileSync, readdirSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync, existsSync, mkdirSync, rmSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const cityRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const repoRoot = path.resolve(cityRoot, '..');
 const outDir = path.join(cityRoot, 'src', 'data');
+
+// Compiling without one of these would drop its pegs, prompts or sections from the site.
+const alphabetIndexPath = path.join(repoRoot, 'catalog/designed/memory-alphabet/index.json');
+const v3Path = path.join(repoRoot, 'docs/memory-room-grammar-v3-human-inference.md');
+const missing = [alphabetIndexPath, v3Path].filter((file) => !existsSync(file));
+if (missing.length) {
+  console.error(`Missing source: ${missing.map((file) => path.relative(repoRoot, file)).join(', ')}. Nothing was written.`);
+  process.exit(1);
+}
 mkdirSync(outDir, { recursive: true });
 
 // --- 1. Memory Alphabet (36 pegs: 0-9, a-z) ---
-const alphabetIndexPath = path.join(repoRoot, 'catalog/designed/memory-alphabet/index.json');
-if (existsSync(alphabetIndexPath)) {
+{
   const raw = JSON.parse(readFileSync(alphabetIndexPath, 'utf8'));
   const alphabet = raw.scenes.map((scene) => {
     const promptPath = path.join(repoRoot, 'catalog/designed/memory-alphabet', scene.prompt);
-    const promptText = existsSync(promptPath) ? readFileSync(promptPath, 'utf8').trim() : '';
+    const promptText = readFileSync(promptPath, 'utf8').trim();
     return {
       id: scene.id,
       letter: scene.letter,
@@ -120,8 +128,9 @@ for (const slug of readdirSync(charsDir).sort()) {
     studentInfers: extractBullet(md, 'What the student infers'),
     castingNotes: extractBullet(md, 'Best cast for') || extractBullet(md, 'Casting'),
     pasteBlock: extractSection(md, 'Verbatim paste block'),
-    workingFace: extractBullet(md, 'Working face'),
-    reactionFace: extractBullet(md, 'Reaction face'),
+    // Owners have one working and one reaction face; the human cast have numbered recipes.
+    workingFace: extractBullet(md, 'Working face') || extractBullet(md, 'Signature recipe 1'),
+    reactionFace: extractBullet(md, 'Reaction face') || extractBullet(md, 'Reaction recipe'),
     bodyMarkdown: md,
   });
 }
@@ -222,9 +231,8 @@ const v2Sections = readdirSync(sectionsDir)
   });
 
 // --- 5. Grammar v3.1 Human Inference (split by ## heading) ---
-const v3Path = path.join(repoRoot, 'docs/memory-room-grammar-v3-human-inference.md');
 const v3Sections = [];
-if (existsSync(v3Path)) {
+{
   const v3Raw = readFileSync(v3Path, 'utf8');
   const parts = v3Raw.split(/(?=^## \d+\. )/m);
   parts.forEach((chunk, idx) => {
@@ -263,6 +271,11 @@ writeFileSync(path.join(outDir, 'grammar-toc.json'), JSON.stringify(toc, null, 2
 
 const sectionsOutDir = path.join(outDir, 'grammar-sections');
 mkdirSync(sectionsOutDir, { recursive: true });
+// A renamed section would otherwise leave its old file behind, still shipped in the build.
+const sectionFiles = new Set([...v3Sections, ...v2Sections].map((section) => `${section.id}.json`));
+for (const file of readdirSync(sectionsOutDir)) {
+  if (file.endsWith('.json') && !sectionFiles.has(file)) rmSync(path.join(sectionsOutDir, file));
+}
 for (const section of [...v3Sections, ...v2Sections]) {
   writeFileSync(
     path.join(sectionsOutDir, `${section.id}.json`),

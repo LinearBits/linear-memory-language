@@ -502,7 +502,6 @@ export function MemoryRoomsFoyer({
             courseTitle: wing.title,
             count: wing.floors.reduce((sum, floor) => sum + floor.doors.length, 0),
           }))}
-          dueCount={dueQueue.dueIds.size}
           onOpenDoor={onOpenDoor}
           onOpenPalette={onOpenPalette}
           queueContent={
@@ -563,7 +562,7 @@ export function MemoryRoomsFoyer({
           <span>Rooms &amp; Scenes</span>
           <span aria-hidden="true">·</span>
           <span>
-            {roster.length} rooms across {wings.length} wings · Tonight&apos;s walk brings each room
+            {countLabel(roster.length, 'room')} across {countLabel(wings.length, 'wing')} · Tonight&apos;s walk brings each room
             back before it fades.
           </span>
         </footer>

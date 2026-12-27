@@ -17,7 +17,7 @@ export function CuesPage() {
     return cues.filter((cue) => {
       if (hops !== 'all' && String(cue.hops) !== hops) return false;
       if (!q) return true;
-      return `${cue.name} ${cue.meaning} ${cue.observation} ${cue.inference} ${cue.nearMiss}`
+      return `${cue.name} ${cue.meaning} ${cue.observation} ${cue.question} ${cue.inference} ${cue.code} ${cue.nearMiss}`
         .toLowerCase()
         .includes(q);
     });
@@ -78,13 +78,13 @@ export function CuesPage() {
         </div>
       </div>
 
-      <p className="results-meta">
+      <p className="results-meta" role="status">
         Showing {filtered.length} of {cues.length} causal cues
       </p>
 
       {filtered.length === 0 ? (
         <div className="empty-state">
-          <h3>No cues match “{search}”</h3>
+          <h3>{search.trim() ? `No cues match “${search.trim()}”` : 'No cues match these filters'}</h3>
           <p>Try searching for “wait”, “copy”, “shared”, or “order”.</p>
           <button
             type="button"
@@ -141,6 +141,7 @@ export function CuesPage() {
                   <button
                     type="button"
                     className="btn btn-ghost btn-sm"
+                    aria-expanded={state === 'hint'}
                     onClick={() => toggleReveal(cue.id, 'hint')}
                   >
                     {state === 'hint' ? 'Hide hint' : 'Hint'}
@@ -148,6 +149,7 @@ export function CuesPage() {
                   <button
                     type="button"
                     className="btn btn-secondary btn-sm"
+                    aria-expanded={state === 'full'}
                     onClick={() => toggleReveal(cue.id, 'full')}
                   >
                     {state === 'full' ? 'Hide answer' : 'Reveal rule'}

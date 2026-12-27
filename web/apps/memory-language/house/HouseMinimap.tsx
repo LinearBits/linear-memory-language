@@ -115,11 +115,7 @@ export const HouseMinimap = memo(function HouseMinimap({
               type="button"
               className="mroom-map__wing-head"
               aria-pressed={wingActive}
-              aria-label={
-                wingActive
-                  ? `Walk the whole house again, not just ${wing.courseTitle}`
-                  : `Walk only the ${wing.courseTitle} wing`
-              }
+              aria-label={`Walk only the ${wing.courseTitle} wing`}
               onClick={() => pressScope(wingScope)}
             >
               <span>{wing.courseTitle}</span>
@@ -143,11 +139,7 @@ export const HouseMinimap = memo(function HouseMinimap({
                     className="mroom-map__floor-head"
                     title={floor.topicTitle}
                     aria-pressed={floorActive}
-                    aria-label={
-                      floorActive
-                        ? `Walk the whole house again, not just ${floor.topicTitle}`
-                        : `Walk only the ${floor.topicTitle} floor`
-                    }
+                    aria-label={`Walk only the ${floor.topicTitle} floor`}
                     onClick={() => pressScope(floorScope)}
                   >
                     <span>{floor.topicTitle}</span>

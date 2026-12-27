@@ -143,6 +143,13 @@ describe('RoomNotesTab', () => {
     expect(roomNoteFor('two-sum')).toBe('Typed, then closed the tab.');
   });
 
+  it('saves what was just typed when the page closes', () => {
+    renderTab();
+    fireEvent.change(box(), { target: { value: 'Typed, then closed the window.' } });
+    fireEvent(window, new Event('pagehide'));
+    expect(roomNoteFor('two-sum')).toBe('Typed, then closed the window.');
+  });
+
   it('clears the note and disables the button when there is nothing left to clear', () => {
     setRoomNote('two-sum', 'Ledger remembers the gap.');
     renderTab();

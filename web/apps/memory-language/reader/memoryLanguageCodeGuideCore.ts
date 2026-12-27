@@ -28,7 +28,7 @@ export const CODE_GUIDE_CORE_CHAPTERS: readonly CodeGuideChapter[] = [
       entry(
         'hash-map',
         'Hash map',
-        'A labelled cabinet hook retrieves the value stored under its key.',
+        'A labeled cabinet hook retrieves the value stored under its key.',
         ['setting-key-cabinet', 'modifier-frequency-counting'],
         'Map<Integer, Integer> index = new HashMap<>();\nindex.put(7, 1);\nInteger position = index.get(7);',
         'index = {7: 1}\nposition = index.get(7)',

@@ -717,7 +717,6 @@ describe('MemoryRoomDialog', () => {
     const toggle = screen.getByRole('button', {
       name: `Pause Array Room, memory room for ${MULTI_LABEL}`,
     });
-    expect(toggle.getAttribute('aria-pressed')).toBe('true');
     expect(toggle.querySelector('video')).toBeNull();
     const media = toggle.closest('.problem-memory-room__media')!;
     const video = media.querySelector('video')!;
@@ -861,7 +860,6 @@ describe('MemoryRoomDialog', () => {
     const play = screen.getByRole('button', {
       name: `Play Array Room, memory room for ${MULTI_LABEL}`,
     });
-    expect(play.getAttribute('aria-pressed')).toBe('false');
     const media = play.closest('.problem-memory-room__media')!;
     expect(media.querySelector('video')).toBeNull();
     expect(media.querySelector('img')?.getAttribute('src')).toBe(ARRAY_ROOM);

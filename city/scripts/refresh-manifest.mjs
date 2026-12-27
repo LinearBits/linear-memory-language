@@ -135,8 +135,13 @@ export async function refreshManifest(directory, { dryRun = false } = {}) {
 if (process.argv[1] && (await realpath(process.argv[1])) === fileURLToPath(import.meta.url)) {
   const dryRun = process.argv.includes('--dry-run');
   const root = fileURLToPath(new URL('../', import.meta.url));
-  const { changed, rooms, files } = await refreshManifest(root, { dryRun });
-  console.log(
-    `Checked ${rooms} rooms and ${files} inventory hashes. ${changed.length} files ${dryRun ? 'would change' : 'updated'}.`,
-  );
+  try {
+    const { changed, rooms, files } = await refreshManifest(root, { dryRun });
+    console.log(
+      `Checked ${rooms} rooms and ${files} inventory hashes. ${changed.length} files ${dryRun ? 'would change' : 'updated'}.`,
+    );
+  } catch (error) {
+    console.error(error.message);
+    process.exitCode = 1;
+  }
 }

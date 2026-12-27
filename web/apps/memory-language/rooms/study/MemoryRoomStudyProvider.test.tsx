@@ -431,9 +431,8 @@ describe('MemoryRoomStudyProvider', () => {
     rerender(<Harness rooms={[first, second]} currentRoom={second} />);
     expect(document.querySelector('video')).toBeNull();
     expect(document.querySelector('img')?.getAttribute('src')).toBe(second.imageUrl);
-    expect(screen.getByRole('button', { name: /^Play Room/ }).getAttribute('aria-pressed')).toBe(
-      'false',
-    );
+    expect(screen.getByRole('button', { name: /^Play Room/ })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /^Pause Room/ })).toBeNull();
   });
 
   it('keeps the still visible and lets a failed clip be retried', () => {

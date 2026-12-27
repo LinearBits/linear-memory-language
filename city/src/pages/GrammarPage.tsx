@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import tocRaw from '../data/grammar-toc.json';
 import type { GrammarSectionData, GrammarTocEntry } from '../data/types';
 import { MarkdownView } from '../components/MarkdownView';
@@ -36,6 +36,7 @@ export function GrammarPage() {
   const [loadErrorId, setLoadErrorId] = useState<string | null>(null);
   const [reloadNonce, setReloadNonce] = useState(0);
   const [tocOpen, setTocOpen] = useState(false);
+  const articleRef = useRef<HTMLElement>(null);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -92,7 +93,10 @@ export function GrammarPage() {
     const url = new URL(window.location.href);
     url.searchParams.set('section', id);
     window.history.replaceState(null, '', url);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    // The pressed button can leave the page: the contents close, and the last section has no Next.
+    articleRef.current?.focus({ preventScroll: true });
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' });
   }
 
   const activeIndex = toc.findIndex((entry) => entry.id === activeId);
@@ -166,7 +170,17 @@ export function GrammarPage() {
           >
           {grouped.length === 0 ? (
             <p style={{ color: 'var(--ink-muted)', fontSize: '13.5px', padding: '12px 8px' }}>
-              No sections match “{search}”.
+              No sections match “{search.trim()}”.{' '}
+              <button
+                type="button"
+                className="btn btn-ghost btn-sm"
+                onClick={() => {
+                  setSearch('');
+                  setEdition('all');
+                }}
+              >
+                Reset filters
+              </button>
             </p>
           ) : (
             grouped.map(({ group, entries }) => (
@@ -190,7 +204,12 @@ export function GrammarPage() {
         </aside>
         </div>
 
-        <article className="grammar-article">
+        <article
+          ref={articleRef}
+          tabIndex={-1}
+          aria-label={activeMeta?.fullTitle}
+          className="grammar-article"
+        >
           {activeMeta && (
             <div className="article-meta">
               <span className={`pill ${activeMeta.edition === 'v3' ? 'pill-emerald' : 'pill-brass'}`}>
@@ -204,11 +223,11 @@ export function GrammarPage() {
           )}
 
           {loading && !activeData ? (
-            <p style={{ color: 'var(--ink-muted)' }}>Loading section…</p>
+            <p role="status" style={{ color: 'var(--ink-muted)' }}>Loading section…</p>
           ) : activeData ? (
             <MarkdownView markdown={activeData.markdown} />
           ) : loadErrorId === activeMeta?.id ? (
-            <div className="empty-state">
+            <div className="empty-state" role="alert">
               <h3>Could not load section</h3>
               <p>Check your connection and try loading this section again.</p>
               <button

@@ -350,7 +350,6 @@ export function MemoryRoomStudyPlate({
                   ? `Retry video for ${mediaLabel}`
                   : `Play ${mediaLabel}`
             }
-            aria-pressed={playVideo}
             title={videoFailed ? 'Video could not load. Try again.' : undefined}
             onClick={() => {
               setVideoFailed(false);

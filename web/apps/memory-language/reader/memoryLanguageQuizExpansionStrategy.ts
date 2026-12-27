@@ -17,7 +17,7 @@ export const QUIZ_EXPANSION_STRATEGY_CHAPTERS: readonly MemoryLanguageQuizChapte
           "A laughing helper strides in holding out a full basket of nuts at arm's length. What does the basket he carries stand for?",
         hint: 'The basket arrives already full and delivered in one piece, not filling gradually.',
         imageAlt:
-          "A small boy mid-stride with an open-mouthed laugh carries a woven basket piled with nuts, holding it out in both hands at arm's length as he walks toward the centre of the room, chin up and weight forward on his front foot.",
+          "A small boy mid-stride with an open-mouthed laugh carries a woven basket piled with nuts, holding it out in both hands at arm's length as he walks toward the center of the room, chin up and weight forward on his front foot.",
         choices: [
           { id: 'returned-result', label: "A subproblem's returned result, ready to combine" },
           { id: 'running-total', label: 'One running-total vessel filling as it counts' },
@@ -129,7 +129,7 @@ export const QUIZ_EXPANSION_STRATEGY_CHAPTERS: readonly MemoryLanguageQuizChapte
         ],
         correctChoice: 'structure-star',
         explanation:
-          "This is the structure itself as the whole idea because the glass magnifies the room's own furniture, studied exactly as it stands with nothing being built. Designing a new object would require an open machine on a bench with hands working its slot and lever while its insides show. In code, the task is to understand and use the structure's behaviour, not to invent a new class around it.",
+          "This is the structure itself as the whole idea because the glass magnifies the room's own furniture, studied exactly as it stands with nothing being built. Designing a new object would require an open machine on a bench with hands working its slot and lever while its insides show. In code, the task is to understand and use the structure's behavior, not to invent a new class around it.",
       }),
       cipherQuestion({
         artKey: 'beacon/open-machine',
@@ -159,22 +159,22 @@ export const QUIZ_EXPANSION_STRATEGY_CHAPTERS: readonly MemoryLanguageQuizChapte
       cipherQuestion({
         artKey: 'beacon/booking-board',
         prompt:
-          'Coloured stay bars fill six room rows while one upright brass line crosses every row at a single position. What technique is the line performing?',
+          'Colored stay bars fill six room rows while one upright brass line crosses every row at a single position. What technique is the line performing?',
         hint: 'Notice the line cuts across all rows at one shared instant instead of framing a run of items in one row.',
         imageAlt:
-          'A varnished wooden wall board divided into six horizontal room rows, each holding coloured bars of different lengths that start and end at different grooves; a single upright brass rod stands at one position crossing all six rows at once, with numbered key hooks along the bottom edge.',
+          'A varnished wooden wall board divided into six horizontal room rows, each holding colored bars of different lengths that start and end at different grooves; a single upright brass rod stands at one position crossing all six rows at once, with numbered key hooks along the bottom edge.',
         choices: [
           { id: 'sweep-line', label: 'A sweep line over active intervals' },
           { id: 'sliding-window', label: 'One sliding window over a row' },
         ],
         correctChoice: 'sweep-line',
         explanation:
-          'This is a sweep line because the single upright rod crosses every room row at one shared position, reading which coloured bars are active at that instant. A sliding window would require one frame whose two edges bound a contiguous run of items inside a single row. In code, sort the endpoints, advance one coordinate, and update the active count as each start or end passes it.',
+          'This is a sweep line because the single upright rod crosses every room row at one shared position, reading which colored bars are active at that instant. A sliding window would require one frame whose two edges bound a contiguous run of items inside a single row. In code, sort the endpoints, advance one coordinate, and update the active count as each start or end passes it.',
       }),
       cipherQuestion({
         artKey: 'beacon/tile-march',
         prompt:
-          'A floor of black and cream tiles holds one strict alternation evenly from edge to edge, with no centre where change begins. What work does this floor mark?',
+          'A floor of black and cream tiles holds one strict alternation evenly from edge to edge, with no center where change begins. What work does this floor mark?',
         hint: 'Ask whether the pattern radiates from one starting tile or has been stamped uniformly across the board.',
         imageAlt:
           'A level floor of square tiles in alternating black and cream runs back to a low wooden backstop, viewed straight on; every tile carries the same finish, the strict alternation holds evenly from edge to edge, and no tile sits out of step, with no marks radiating from any single point.',
@@ -208,7 +208,7 @@ export const QUIZ_EXPANSION_STRATEGY_CHAPTERS: readonly MemoryLanguageQuizChapte
           "One figure's arms stretch impossibly far so each hand rests at an opposite far end of the frame. What does this reach announce?",
         hint: 'See where the hands land: at the two extreme ends, not around one small maintained region.',
         imageAlt:
-          'A boy stands in a T-pose at the centre while both arms stretch to impossible lengths, the right hand reaching the far right of the picture and the left arm running clean off the left edge, his small body suspended between the two distant hands.',
+          'A boy stands in a T-pose at the center while both arms stretch to impossible lengths, the right hand reaching the far right of the picture and the left arm running clean off the left edge, his small body suspended between the two distant hands.',
         choices: [
           { id: 'two-pointers', label: 'Two pointers spanning the full range' },
           { id: 'sliding-window', label: "One sliding window's two edges" },
@@ -235,10 +235,10 @@ export const QUIZ_EXPANSION_STRATEGY_CHAPTERS: readonly MemoryLanguageQuizChapte
       cipherQuestion({
         artKey: 'beacon/null-doorway',
         prompt:
-          'A blank-eyed grey figure fills the lit doorway and a boy pulls back before ever stepping through. What is the doorway saying?',
+          'A blank-eyed gray figure fills the lit doorway and a boy pulls back before ever stepping through. What is the doorway saying?',
         hint: 'The boy never entered: the blocking figure rejects the move before any work could fail.',
         imageAlt:
-          'A featureless grey silhouette with pale blank eyes stands motionless, filling a warmly lit doorway, while a worried boy on a checkered path leans away from it, weight back, one hand drawn against his chest as he retreats without having crossed the threshold.',
+          'A featureless gray silhouette with pale blank eyes stands motionless, filling a warmly lit doorway, while a worried boy on a checkered path leans away from it, weight back, one hand drawn against his chest as he retreats without having crossed the threshold.',
         choices: [
           { id: 'invalid-marker', label: 'This placement is invalid — skip it' },
           { id: 'failed-backtrack', label: 'A failed branch being undone' },

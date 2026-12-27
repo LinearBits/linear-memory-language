@@ -208,7 +208,7 @@ const CORE_CHAPTERS = [
         imageWidth: CIPHER_THUMB.width,
         imageHeight: CIPHER_THUMB.height,
         imageAlt:
-          'One ring of grey boot prints closes on itself across a pale floor, the newest marks meeting the stretch of route crossed earlier.',
+          'One ring of gray boot prints closes on itself across a pale floor, the newest marks meeting the stretch of route crossed earlier.',
         choices: [
           { id: 'visited-cycle', label: 'Visited-set cycle detection' },
           { id: 'failed-backtrack', label: 'A failed backtracking branch' },
@@ -444,7 +444,7 @@ const MOVED_CORE_QUESTIONS = [
     hint: 'Follow the work outward into independent pieces and then back inward to one combined answer.',
     imagePath: '/assets/memory-language/quiz/minions.webp',
     imageAlt:
-      'One full-size person waits with open hands while several matching miniature copies gather around separate sides of the same table and return toward the larger figure at the centre.',
+      'One full-size person waits with open hands while several matching miniature copies gather around separate sides of the same table and return toward the larger figure at the center.',
     choices: [
       { id: 'divide-conquer', label: 'Divide and conquer' },
       { id: 'memoization', label: 'Memoization' },

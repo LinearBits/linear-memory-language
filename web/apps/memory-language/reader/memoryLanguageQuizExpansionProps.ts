@@ -118,10 +118,10 @@ export const QUIZ_EXPANSION_PROP_CHAPTERS: readonly MemoryLanguageQuizChapter[] 
       cipherQuestion({
         artKey: 'prop/landing-niche-value',
         prompt:
-          "Set into the landing's wall, a square niche holds a small pile of grey pebbles. What does the pile stand for?",
+          "Set into the landing's wall, a square niche holds a small pile of gray pebbles. What does the pile stand for?",
         hint: 'Something countable is genuinely stored in the recess — the niche is not empty.',
         imageAlt:
-          'A square niche recessed into the plaster wall of a stair landing, holding a small tidy pile of smooth grey pebbles; the pebbles are the only objects kept inside the recess.',
+          'A square niche recessed into the plaster wall of a stair landing, holding a small tidy pile of smooth gray pebbles; the pebbles are the only objects kept inside the recess.',
         choices: [
           { id: 'node-value', label: 'The value stored at the current node' },
           { id: 'null-child', label: 'A null child: nothing beyond this point' },
@@ -190,7 +190,7 @@ export const QUIZ_EXPANSION_PROP_CHAPTERS: readonly MemoryLanguageQuizChapter[] 
           'On a corkboard, one strung photo still shows its face while its neighbour on the same red string has been turned to its blank back. What does the turned photo mean?',
         hint: 'Everything hangs on one continuous string; the only difference is which photos have been turned over.',
         imageAlt:
-          'A small cork noticeboard holds a short run of red string with three pinned photographs along it: a photograph facing outward, a second photograph turned so only its blank grey back shows, and a third photograph facing outward. The string links all three in one continuous line across the cork.',
+          'A small cork noticeboard holds a short run of red string with three pinned photographs along it: a photograph facing outward, a second photograph turned so only its blank gray back shows, and a third photograph facing outward. The string links all three in one continuous line across the cork.',
         choices: [
           { id: 'visited-set', label: 'Already-explored nodes marked as done' },
           { id: 'connected-components', label: 'Separate connected components' },
@@ -307,17 +307,17 @@ export const QUIZ_EXPANSION_PROP_CHAPTERS: readonly MemoryLanguageQuizChapter[] 
       cipherQuestion({
         artKey: 'prop/spacer-blanks',
         prompt:
-          'Letter tiles spell out a word on a rack, then a plain grey tile is deliberately set in place before the next word begins. What is the grey tile doing?',
+          'Letter tiles spell out a word on a rack, then a plain gray tile is deliberately set in place before the next word begins. What is the gray tile doing?',
         hint: 'A real tile occupies that spot on purpose; it separates words rather than leaving a hole.',
         imageAlt:
-          'A wooden rack holds a row of cream tiles bearing the letters T, H and E, followed by one plain grey tile with no marking, seated snugly in the row where further lettered tiles would continue. Every position on the rack is filled and nothing is missing from the line.',
+          'A wooden rack holds a row of cream tiles bearing the letters T, H and E, followed by one plain gray tile with no marking, seated snugly in the row where further lettered tiles would continue. Every position on the rack is filled and nothing is missing from the line.',
         choices: [
           { id: 'delimiter', label: 'A separator between words' },
           { id: 'missing-letter', label: 'A missing letter left as an empty slot' },
         ],
         correctChoice: 'delimiter',
         explanation:
-          'This is a separator because a real grey tile is placed on purpose between one word and the next, and the rack shows no gap anywhere. A missing letter would require an empty hole in the row where a tile should sit. In code, split the text on the marker character so each word between markers comes out as its own piece.',
+          'This is a separator because a real gray tile is placed on purpose between one word and the next, and the rack shows no gap anywhere. A missing letter would require an empty hole in the row where a tile should sit. In code, split the text on the marker character so each word between markers comes out as its own piece.',
       }),
     ],
   },
@@ -332,10 +332,10 @@ export const QUIZ_EXPANSION_PROP_CHAPTERS: readonly MemoryLanguageQuizChapter[] 
       cipherQuestion({
         artKey: 'prop/board-loose-slat-tray',
         prompt:
-          'Five coloured slats lie tossed at random angles in a wooden tray beside the booking board. What does the tray hold?',
+          'Five colored slats lie tossed at random angles in a wooden tray beside the booking board. What does the tray hold?',
         hint: 'Check whether the slats follow any order at all before a single one reaches the board.',
         imageAlt:
-          'A shallow wooden tray holds five painted slats in different colours, each lying at its own careless angle so ends cross and overlap with no two aligned; the tray simply waits, and nothing has been lifted out or placed anywhere yet.',
+          'A shallow wooden tray holds five painted slats in different colors, each lying at its own careless angle so ends cross and overlap with no two aligned; the tray simply waits, and nothing has been lifted out or placed anywhere yet.',
         choices: [
           { id: 'sort-first', label: 'Unsorted input awaiting a sort by start' },
           { id: 'merged-board', label: 'Intervals already merged onto the board' },
@@ -347,10 +347,10 @@ export const QUIZ_EXPANSION_PROP_CHAPTERS: readonly MemoryLanguageQuizChapter[] 
       cipherQuestion({
         artKey: 'prop/stream-k-trough',
         prompt:
-          'A grey trough offers exactly three box slots with an exit ramp, and as a new box arrives the oldest slides out. What is the trough keeping?',
+          'A gray trough offers exactly three box slots with an exit ramp, and as a new box arrives the oldest slides out. What is the trough keeping?',
         hint: 'Count the slots: the capacity never grows, so something must leave for each arrival.',
         imageAlt:
-          "A squat grey metal trough divided into three equal box-sized slots, two of them filled by parcels, while a third parcel tips down a short exit ramp at the trough's open end, making room at the far end for whatever comes next.",
+          "A squat gray metal trough divided into three equal box-sized slots, two of them filled by parcels, while a third parcel tips down a short exit ramp at the trough's open end, making room at the far end for whatever comes next.",
         choices: [
           { id: 'fixed-window', label: 'A fixed-size window of the latest arrivals' },
           { id: 'unbounded-queue', label: 'A queue that keeps every arrival' },
@@ -380,7 +380,7 @@ export const QUIZ_EXPANSION_PROP_CHAPTERS: readonly MemoryLanguageQuizChapter[] 
           'In an open breaker box, one master toggle sits flipped above two rows of small switches that remain untouched. What does the flip record?',
         hint: 'Only the top toggle has moved; every smaller switch below still waits unchanged.',
         imageAlt:
-          'An open grey breaker box on a wall with its door swung aside; a single large master toggle at the top is thrown to one side, wired down to two neat rows of much smaller switches that all still sit in their original positions.',
+          'An open gray breaker box on a wall with its door swung aside; a single large master toggle at the top is thrown to one side, wired down to two neat rows of much smaller switches that all still sit in their original positions.',
         choices: [
           {
             id: 'lazy-propagation',
@@ -470,17 +470,17 @@ export const QUIZ_EXPANSION_PROP_CHAPTERS: readonly MemoryLanguageQuizChapter[] 
       cipherQuestion({
         artKey: 'prop/two-mirrored-shelves-median',
         prompt:
-          'Two mirrored staircase shelves climb toward one centre post, gold trophies rising the same number of steps on each side. What is the furniture keeping?',
+          'Two mirrored staircase shelves climb toward one center post, gold trophies rising the same number of steps on each side. What is the furniture keeping?',
         hint: 'The two sides stay the same size, so the middle is always readable at the post.',
         imageAlt:
-          'Two wooden staircase shelves built as mirror images meet at a single centre post; gold trophies stand on the steps of both sides, climbing symmetrically toward the middle so neither wing holds more than the other.',
+          'Two wooden staircase shelves built as mirror images meet at a single center post; gold trophies stand on the steps of both sides, climbing symmetrically toward the middle so neither wing holds more than the other.',
         choices: [
           { id: 'two-heaps', label: 'Two balanced heaps meeting at the median' },
           { id: 'single-heap', label: 'One heap holding every trophy' },
         ],
         correctChoice: 'two-heaps',
         explanation:
-          'This is two balanced heaps because the mirrored shelves hold equal halves that meet at the centre post, so the middle value is always waiting where they join. One heap holding every trophy would require a single staircase with only its topmost step accessible and no meeting point in the middle. In code, keep a max-heap for the lower half and a min-heap for the upper half, rebalancing so their sizes differ by at most one.',
+          'This is two balanced heaps because the mirrored shelves hold equal halves that meet at the center post, so the middle value is always waiting where they join. One heap holding every trophy would require a single staircase with only its topmost step accessible and no meeting point in the middle. In code, keep a max-heap for the lower half and a min-heap for the upper half, rebalancing so their sizes differ by at most one.',
       }),
     ],
   },

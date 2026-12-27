@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, type MouseEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react';
 import { matchesRoom, updateGalleryUrl, type GalleryRoom } from './gallery';
 import type { PageId } from './data/types';
 import { buildPageUrl, hrefForPage, PAGES, readRouteFromSearch } from './router';
@@ -30,10 +30,15 @@ export function App() {
 
   const [rooms, setRooms] = useState<GalleryRoom[]>([]);
   const [catalogStatus, setCatalogStatus] = useState<'loading' | 'ready' | 'error'>('loading');
+  const [catalogTry, setCatalogTry] = useState(0);
+  const mainRef = useRef<HTMLElement>(null);
+  const menuToggleRef = useRef<HTMLButtonElement>(null);
+  const shownPage = useRef(page);
 
   useEffect(() => {
     if (embedded) return;
     let mounted = true;
+    setCatalogStatus('loading');
     fetch(`${base}data/rooms.json`)
       .then((response) => {
         if (!response.ok) throw new Error(`Room catalog ${response.status}`);
@@ -50,7 +55,25 @@ export function App() {
     return () => {
       mounted = false;
     };
-  }, [embedded]);
+  }, [catalogTry, embedded]);
+
+  // The link that opened the page may be gone with the menu, so the keyboard continues in the content.
+  useEffect(() => {
+    if (shownPage.current === page) return;
+    shownPage.current = page;
+    mainRef.current?.focus({ preventScroll: true });
+  }, [page]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      setMenuOpen(false);
+      menuToggleRef.current?.focus();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [menuOpen]);
 
   useEffect(() => {
     const onPopState = () => {
@@ -105,9 +128,11 @@ export function App() {
     (id: string | null) => {
       setProblem(id);
       const url = updateGalleryUrl(new URL(window.location.href), search, course, id);
-      window.history.pushState(null, '', url);
+      // Stepping from room to room is one visit: Back leaves it instead of replaying every step.
+      if (id && problem) window.history.replaceState(null, '', url);
+      else window.history.pushState(null, '', url);
     },
-    [search, course],
+    [search, course, problem],
   );
 
   const updateFilters = useCallback(
@@ -131,6 +156,16 @@ export function App() {
 
   return (
     <div className="app-shell">
+      <a
+        href="#main"
+        className="skip-link"
+        onClick={(event) => {
+          event.preventDefault();
+          mainRef.current?.focus();
+        }}
+      >
+        Skip to content
+      </a>
       <header className="site-header">
         <div className="container site-header-inner">
           <a
@@ -172,6 +207,7 @@ export function App() {
               Source
             </a>
             <button
+              ref={menuToggleRef}
               type="button"
               className="menu-toggle"
               aria-expanded={menuOpen}
@@ -212,7 +248,7 @@ export function App() {
         </nav>
       )}
 
-      <main className="page-main">
+      <main id="main" ref={mainRef} tabIndex={-1} className="page-main">
         {page === 'overview' && (
           <OverviewPage
             roomCount={rooms.length}
@@ -236,6 +272,7 @@ export function App() {
             problem={problem}
             onUpdateFilters={updateFilters}
             onSelectProblem={selectProblem}
+            onRetryCatalog={() => setCatalogTry((count) => count + 1)}
           />
         )}
         {page === 'extend' && <ExtendPage />}

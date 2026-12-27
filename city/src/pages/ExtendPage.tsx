@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import assetsRaw from '../data/assets-summary.json';
 import type { AssetSummary } from '../data/types';
+import { useCopy } from '../useCopy';
 import { IconArrowRight, IconCheck, IconCopy } from '../components/Icons';
 
 const assets = assetsRaw as AssetSummary;
@@ -85,21 +86,7 @@ function JsonPreview({ source }: { source: string }) {
 }
 
 export function ExtendPage() {
-  const [copied, setCopied] = useState(false);
-  const [copyError, setCopyError] = useState(false);
-
-  async function copyTemplate() {
-    try {
-      await navigator.clipboard.writeText(SPEC_TEMPLATE);
-      setCopyError(false);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
-    } catch {
-      setCopyError(true);
-      window.setTimeout(() => setCopyError(false), 2400);
-    }
-  }
-
+  const { state: copyState, copy } = useCopy();
   return (
     <div className="container">
       <header className="page-intro">
@@ -159,9 +146,9 @@ export function ExtendPage() {
         <div className="code-card">
           <div className="code-card-head">
             <span>room-spec.example.json</span>
-            <button type="button" className="btn btn-secondary btn-sm" onClick={copyTemplate}>
-              {copied ? <IconCheck width={14} height={14} /> : <IconCopy width={14} height={14} />}
-              {copied ? 'Copied' : copyError ? 'Copy failed' : 'Copy template'}
+            <button type="button" className="btn btn-secondary btn-sm" onClick={() => copy(SPEC_TEMPLATE)}>
+              {copyState === 'copied' ? <IconCheck width={14} height={14} /> : <IconCopy width={14} height={14} />}
+              <span aria-live="polite">{copyState === 'copied' ? 'Copied' : copyState === 'failed' ? 'Copy failed' : 'Copy template'}</span>
             </button>
           </div>
           <JsonPreview source={SPEC_TEMPLATE} />

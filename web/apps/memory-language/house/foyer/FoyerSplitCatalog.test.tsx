@@ -48,7 +48,6 @@ describe('FoyerSplitCatalog', () => {
           { courseId: 'arrays', courseTitle: 'Arrays', count: 1 },
           { courseId: 'dp', courseTitle: 'Dynamic Programming', count: 1 },
         ]}
-        dueCount={1}
         onOpenDoor={vi.fn()}
         onOpenPalette={vi.fn()}
         queueContent={<div>Queue</div>}
@@ -81,7 +80,6 @@ describe('FoyerSplitCatalog', () => {
       <FoyerSplitCatalog
         doors={trackedDoors}
         wings={[]}
-        dueCount={1}
         onOpenDoor={vi.fn()}
         onOpenPalette={vi.fn()}
         queueContent={<div>Queue</div>}
@@ -96,5 +94,38 @@ describe('FoyerSplitCatalog', () => {
     }
     expect(nonMatchCueSpy.mock.calls.length).toBe(readsAfterMount);
     expect(screen.getByText('Two Sum II (Sorted)')).toBeTruthy();
+  });
+
+  it('counts the rooms the due filter shows and keeps focus when filters reset', () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => new Response('', { status: 404 })),
+    );
+    const door = (itemId: string, state: FoyerCatalogDoor['state']): FoyerCatalogDoor => ({
+      itemId,
+      title: itemId,
+      courseId: 'arrays',
+      courseTitle: 'Arrays',
+      topicTitle: 'Topic',
+      visited: true,
+      state,
+    });
+    render(
+      <FoyerSplitCatalog
+        doors={[door('one', 'faded'), door('two', 'fading'), door('three', 'firm')]}
+        wings={[]}
+        onOpenDoor={vi.fn()}
+        onOpenPalette={vi.fn()}
+        queueContent={null}
+      />,
+    );
+    fireEvent.click(screen.getByRole('button', { name: /Due & fading\s*2/ }));
+    expect(screen.getByRole('status').textContent).toBe('2 rooms');
+
+    const input = screen.getByRole('searchbox', { name: /Filter rooms and scenes/i });
+    fireEvent.change(input, { target: { value: 'nothing here' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Reset filters' }));
+    expect(screen.getByRole('status').textContent).toBe('3 rooms');
+    expect(document.activeElement).toBe(input);
   });
 });

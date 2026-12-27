@@ -124,6 +124,7 @@ function PalaceGameComponent({ palace, onExit, showExit = true }: PalaceGameProp
   const [assetsReady, setAssetsReady] = useState(false);
   const [assetFailures, setAssetFailures] = useState(0);
   const [announcement, setAnnouncement] = useState('');
+  const [saveFailed, setSaveFailed] = useState(false);
   const [masteryOpen, setMasteryOpen] = usePalaceMastery(
     allScenes.length > 0 && completedScenes.size >= allScenes.length,
   );
@@ -265,6 +266,7 @@ function PalaceGameComponent({ palace, onExit, showExit = true }: PalaceGameProp
     const next = new Set(completedScenes).add(activeScene.scene.id);
     const saved = writeCompletedScenes(palace.id, next);
     setCompletedScenes(next);
+    setSaveFailed(!saved);
     setAnnouncement(
       saved
         ? `${activeScene.scene.title} remembered`
@@ -275,9 +277,7 @@ function PalaceGameComponent({ palace, onExit, showExit = true }: PalaceGameProp
   }, [activeScene, completedScenes, continueDialogButtonRef, palace.id]);
 
   const replayPalace = useCallback(() => {
-    if (!writeCompletedScenes(palace.id, [])) {
-      setAnnouncement('Progress reset for this session');
-    }
+    const unsaved = writeCompletedScenes(palace.id, []) ? '' : ', but this reset was not saved';
     completedRef.current = new Set();
     setCompletedScenes(new Set());
     setMasteryOpen(false);
@@ -285,7 +285,7 @@ function PalaceGameComponent({ palace, onExit, showExit = true }: PalaceGameProp
     pendingSpawnRef.current = { ...initialDestination.spawn };
     pendingFacingRef.current = initialDestination.facing;
     setLocation(initialDestination.location);
-    setAnnouncement(`${palace.name} is ready to walk again`);
+    setAnnouncement(`${palace.name} is ready to walk again${unsaved}`);
     window.requestAnimationFrame(() => canvasRef.current?.focus());
   }, [initialDestination, palace.id, palace.name]);
 
@@ -414,7 +414,7 @@ function PalaceGameComponent({ palace, onExit, showExit = true }: PalaceGameProp
 
   const setWaypointFromPointer = useCallback(
     (event: ReactPointerEvent<HTMLCanvasElement>) => {
-      if (activeSceneRef.current || transitionRef.current) return;
+      if (event.button !== 0 || activeSceneRef.current || transitionRef.current) return;
       event.currentTarget.focus();
       const rect = event.currentTarget.getBoundingClientRect();
       const roomPoint = screenToRoom(
@@ -512,6 +512,7 @@ function PalaceGameComponent({ palace, onExit, showExit = true }: PalaceGameProp
           className="palace-game__canvas"
           onPointerDown={setWaypointFromPointer}
           tabIndex={0}
+          role="application"
           aria-label={`${palace.name}. ${worldTitle}. Walk Ada with W A S D, arrow keys, click, tap, or the joystick. Press E near ${hallwayArt ? 'a doorway' : 'an object'}.`}
         />
 
@@ -560,6 +561,7 @@ function PalaceGameComponent({ palace, onExit, showExit = true }: PalaceGameProp
           activeScene={activeScene}
           roomName={roomArt.room.name}
           activeRemembered={activeRemembered}
+          saveFailed={saveFailed}
           answerRevealed={answerRevealed}
           dialogRef={dialogRef}
           firstDialogButtonRef={firstDialogButtonRef}

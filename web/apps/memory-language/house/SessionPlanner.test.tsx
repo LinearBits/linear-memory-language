@@ -223,6 +223,19 @@ describe('SessionPlanner', () => {
     expect(localStorage.length).toBe(0);
   });
 
+  it('keeps the keyboard in the planner when a button removes itself', () => {
+    renderPanel({ dueIds: new Set(['a']) });
+    const press = (button: HTMLElement) => {
+      button.focus();
+      fireEvent.click(button);
+      expect(document.activeElement?.className).toBe('mroom-plan');
+    };
+    press(planButton());
+    press(screen.getByRole('button', { name: 'Abandon' }));
+    press(planButton());
+    press(screen.getByRole('button', { name: 'Finish' }));
+  });
+
   it('names a planned room the walk no longer carries instead of renumbering', () => {
     const { onGo } = renderPanel({ dueIds: new Set(['a', 'f']) });
     fireEvent.click(screen.getByRole('button', { name: '5' }));
