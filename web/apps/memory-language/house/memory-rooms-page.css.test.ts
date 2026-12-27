@@ -38,8 +38,7 @@ describe('memory rooms page chrome', () => {
     expect(css).toMatch(/\.mroom-page__house-strip\s*\{[\s\S]*?overflow:\s*hidden;/);
     expect(css).toMatch(/\.mroom-page__chrome\s*\{[\s\S]*?display:\s*grid;/);
     expect(css).toMatch(/\.mroom-page__caption\s*\{[\s\S]*?display:\s*grid;/);
-    expect(rule('.mroom-page__breadcrumb')).toMatch(/font-size:\s*var\(--fs-2xs[,)]/);
-    expect(css).not.toMatch(/\.mroom-page__breadcrumb\s*\{[\s\S]*?font-size:\s*0\.42rem;/);
+    expect(rule('.mroom-page__breadcrumb')).toMatch(/font-size:\s*12px;/);
     expect(rule('.mroom-page__turn')).toMatch(/font-size:\s*var\(--fs-sm[,)]/);
     expect(css).toMatch(/\.mroom-page__controls\s*\{[\s\S]*?flex-wrap:\s*nowrap;/);
     expect(css).not.toMatch(

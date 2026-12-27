@@ -113,6 +113,7 @@
   min-height: var(--studio-header-h, 2.75rem);
   flex-direction: row;
   gap: 10px;
+  align-items: center;
   justify-self: center;
   padding: 0 14px;
   overflow: hidden;
@@ -199,7 +200,7 @@
   border: 1px solid color-mix(in srgb, var(--game-accent) 32%, transparent);
   border-radius: 999px;
   color: var(--game-accent);
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 900;
 }
 
@@ -211,7 +212,7 @@
 .erp-palaces .palace-game__room-details > p {
   margin: 0;
   color: var(--pl-a1a8b5);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.45;
 }
 
@@ -259,7 +260,7 @@
 }
 
 .erp-palaces .palace-game__guide > span:last-child {
-  max-width: 220px;
+  max-width: 260px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -290,9 +291,9 @@
 .erp-palaces .palace-game__route li {
   position: relative;
   display: grid;
-  width: 12px;
-  height: 12px;
-  flex: 0 0 12px;
+  width: 10px;
+  height: 10px;
+  flex: 0 0 10px;
   place-items: center;
   border: 1px solid rgba(255, 255, 255, 0.13);
   border-radius: 50%;
@@ -310,13 +311,21 @@
 .erp-palaces .palace-game__route li.is-current {
   border-color: var(--game-accent);
   background: var(--game-accent);
+  width: 20px;
+  height: 20px;
+  flex-basis: 20px;
   color: var(--pl-131007);
-  box-shadow: 0 0 18px color-mix(in srgb, var(--game-accent) 48%, transparent);
-  transform: scale(1.14);
+}
+
+/* Rooms are dots; only the current one has space for its number. */
+.erp-palaces .palace-game__route li span {
+  font-size: 0;
 }
 
 .erp-palaces .palace-game__route li.is-current span {
-  font-size: 6px;
+  color: inherit;
+  font-size: 12px;
+  letter-spacing: 0;
 }
 
 .erp-palaces .palace-game__scene-list {
@@ -371,16 +380,16 @@
 
 .erp-palaces .palace-game__scene-list summary > span:last-child {
   position: absolute;
-  top: 4px;
-  right: 5px;
+  top: 2px;
+  right: 2px;
   display: grid;
-  min-width: 15px;
-  height: 15px;
+  min-width: 18px;
+  height: 18px;
   place-items: center;
   border-radius: 999px;
   background: var(--game-accent);
   color: var(--pl-171109);
-  font-size: 7px;
+  font-size: 12px;
   font-weight: 900;
 }
 
@@ -394,7 +403,7 @@
   justify-items: start;
   padding: 0 13px;
   color: var(--pl-d3d7df);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .erp-palaces .palace-game__scene-list[open] summary > span:first-child {
@@ -451,7 +460,7 @@
 
 .erp-palaces .palace-game__scene-list button > span:last-child {
   overflow: hidden;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -462,7 +471,7 @@
   margin-top: 2px;
   overflow: hidden;
   color: var(--pl-7e8796);
-  font-size: 8px;
+  font-size: 12px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -549,7 +558,7 @@
 
 .erp-palaces .palace-game__loading small {
   color: var(--pl-8c95a4);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .erp-palaces .palace-game__asset-note {
@@ -558,10 +567,7 @@
   bottom: 28px;
   z-index: 7;
   color: var(--pl-858d9b);
-  font-size: 8px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 12px;
 }
 
 .erp-palaces .palace-game__transition {
@@ -589,9 +595,9 @@
 
 .erp-palaces .palace-game__transition span {
   color: var(--game-accent);
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 900;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
@@ -599,4 +605,13 @@
   font-family: var(--pl-display);
   font-size: clamp(34px, 7vw, 72px);
   font-weight: 400;
+}
+
+/* Without its own exit button the top bar leaves this corner free. */
+@media (pointer: fine) {
+  @container palace-game (min-width: 821px) {
+    .erp-palaces .palace-game__topbar:not(:has(.palace-game__exit)) ~ .palace-game__room-hud {
+      top: 12px;
+    }
+  }
 }

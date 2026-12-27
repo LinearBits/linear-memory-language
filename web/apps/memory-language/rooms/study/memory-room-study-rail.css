@@ -140,7 +140,7 @@
   background: transparent;
   color: var(--mroom-ink-2);
   font: inherit;
-  font-size: 0.72rem;
+  font-size: 12px;
   font-weight: 620;
   letter-spacing: 0.005em;
   cursor: pointer;
@@ -238,7 +238,7 @@
   background: transparent;
   color: var(--mroom-ink-2);
   font: inherit;
-  font-size: 0.72rem;
+  font-size: 12px;
   cursor: pointer;
 }
 
@@ -299,7 +299,7 @@
   align-items: center;
   gap: 0.35rem;
   margin: 0;
-  font-size: 0.8rem;
+  font-size: max(12px, 0.8rem);
   font-weight: 620;
   color: var(--mroom-ink);
 }
@@ -313,13 +313,13 @@
 .mroom-rail__section-head > div > span {
   display: block;
   margin-top: 0.1rem;
-  font-size: 0.7rem;
+  font-size: 12px;
   color: var(--mroom-ink-3);
 }
 
 .mroom-rail__section-head > small {
   flex: none;
-  font-size: 0.68rem;
+  font-size: 12px;
   color: var(--mroom-ink-3);
 }
 
@@ -333,14 +333,14 @@
   background: transparent;
   color: var(--mroom-ink-2);
   font: inherit;
-  font-size: 0.7rem;
+  font-size: 12px;
   white-space: nowrap;
   cursor: pointer;
 }
 
 .mroom-rail__note {
   margin: 0;
-  font-size: 0.74rem;
+  font-size: 12px;
   line-height: 1.45;
   color: var(--mroom-ink-3);
 }
@@ -413,7 +413,7 @@
     color-mix(in srgb, var(--mroom-accent) 65%, #0a1f16) 100%
   );
   color: var(--mroom-on-plate);
-  font-size: 0.66rem;
+  font-size: 12px;
   font-weight: 700;
   box-shadow:
     0 1px 4px rgba(0, 0, 0, 0.35),
@@ -434,14 +434,14 @@
 }
 
 .mroom-rail__clue-copy small {
-  font-size: 0.62rem;
+  font-size: 12px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--mroom-ink-3);
 }
 
 .mroom-rail__clue-copy strong {
-  font-size: 0.78rem;
+  font-size: max(12px, 0.78rem);
   font-weight: 560;
   line-height: 1.35;
   color: var(--mroom-ink);
@@ -455,7 +455,7 @@
 
 .mroom-rail__clue-detail > p {
   margin: 0;
-  font-size: 0.74rem;
+  font-size: 12px;
   line-height: 1.45;
   color: var(--mroom-ink-2);
 }
@@ -472,7 +472,7 @@
 
 .mroom-rail__infers p {
   margin: 0;
-  font-size: 0.72rem;
+  font-size: 12px;
   line-height: 1.45;
   color: var(--mroom-ink-3);
 }
@@ -588,7 +588,7 @@
   display: grid;
   gap: 0.25rem;
   min-width: 0;
-  font-size: 0.75rem;
+  font-size: 12px;
   line-height: 1.4;
   color: var(--mroom-ink-2);
 }
@@ -610,7 +610,7 @@
   border-radius: 999px;
   background: var(--mroom-accent-soft);
   color: var(--mroom-accent-ink);
-  font-size: 0.62rem;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -638,7 +638,7 @@
   border-radius: 4px;
   background: color-mix(in srgb, var(--mroom-surface) 60%, transparent);
   border: 1px solid var(--mroom-edge);
-  font-size: 0.58rem;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -646,7 +646,7 @@
 }
 
 .mroom-rail__character-meta {
-  font-size: 0.68rem;
+  font-size: 12px;
   color: var(--mroom-ink-3);
 }
 
@@ -679,7 +679,7 @@
 
 .mroom-rail__recall-intro p {
   margin: 0;
-  font-size: 0.8rem;
+  font-size: max(12px, 0.8rem);
   font-weight: 620;
   color: var(--mroom-ink);
 }
@@ -687,7 +687,7 @@
 .mroom-rail__recall-intro span {
   display: block;
   margin-top: 0.1rem;
-  font-size: 0.72rem;
+  font-size: 12px;
   color: var(--mroom-ink-3);
 }
 
@@ -706,7 +706,7 @@
   );
   color: var(--mroom-ink);
   font: inherit;
-  font-size: 0.78rem;
+  font-size: max(12px, 0.78rem);
   font-weight: 650;
   cursor: pointer;
   box-shadow:
@@ -791,19 +791,19 @@
   border-radius: 999px;
   background: color-mix(in srgb, var(--mroom-surface-2) 90%, #000);
   border: 1px solid var(--mroom-edge);
-  font-size: 0.66rem;
+  font-size: 12px;
   font-weight: 700;
   color: var(--mroom-ink-2);
 }
 
 .mroom-rail__questions button strong {
-  font-size: 0.8rem;
+  font-size: max(12px, 0.8rem);
   font-weight: 580;
   color: var(--mroom-ink);
 }
 
 .mroom-rail__questions button small {
-  font-size: 0.62rem;
+  font-size: 12px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--mroom-ink-3);
@@ -812,7 +812,7 @@
 .mroom-rail__questions p {
   margin: 0;
   padding: 0 0.65rem 0.65rem 2.6rem;
-  font-size: 0.76rem;
+  font-size: max(12px, 0.76rem);
   line-height: 1.45;
   color: var(--mroom-ink-2);
 }
@@ -833,7 +833,7 @@
   border: 1px solid color-mix(in srgb, var(--mroom-warn) 45%, transparent);
   border-radius: 999px;
   color: var(--mroom-warn-ink);
-  font-size: 0.64rem;
+  font-size: 12px;
   white-space: nowrap;
 }
 
@@ -864,7 +864,7 @@
 }
 
 .mroom-rail__passport dt {
-  font-size: 0.6rem;
+  font-size: 12px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--mroom-ink-3);
@@ -872,7 +872,7 @@
 
 .mroom-rail__passport dd {
   margin: 0;
-  font-size: 0.74rem;
+  font-size: 12px;
   line-height: 1.4;
   color: var(--mroom-ink);
   overflow-wrap: anywhere;
@@ -884,7 +884,7 @@
   gap: 0.35rem;
   margin: 0;
   font-family: var(--mroom-mono);
-  font-size: 0.66rem;
+  font-size: 12px;
   color: var(--mroom-ink-3);
 }
 
@@ -907,7 +907,7 @@
 
 .mroom-rail__unauthored p {
   margin: 0;
-  font-size: 0.68rem;
+  font-size: 12px;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--mroom-warn-ink);
@@ -920,6 +920,6 @@
 }
 
 .mroom-rail__unauthored span {
-  font-size: 0.74rem;
+  font-size: 12px;
   line-height: 1.45;
 }

@@ -190,6 +190,8 @@ const drawHumanoidResident = (
   }
 };
 
+const ROLE_FONT = '700 9.5px ui-sans-serif, system-ui, sans-serif';
+
 /** Draws a memory room resident character, held prop accessory, and floating nameplate. */
 export const drawRoomResident = (
   context: CanvasRenderingContext2D,
@@ -231,8 +233,13 @@ export const drawRoomResident = (
   context.restore();
 
   context.save();
+  const role = (
+    resident.role.length > 28 ? `${resident.role.slice(0, 27)}…` : resident.role
+  ).toUpperCase();
+  context.font = ROLE_FONT;
+  const roleWidth = context.measureText(role).width;
   context.font = '800 12px ui-sans-serif, system-ui, sans-serif';
-  const labelWidth = Math.min(218, Math.max(142, context.measureText(resident.name).width + 32));
+  const labelWidth = Math.max(142, context.measureText(resident.name).width + 40, roleWidth + 24);
   const tallestFeature = resident.kind === 'animal' && /stag/.test(cue) ? 172 : 158;
   const labelY = resident.point.y - tallestFeature * scale - 24;
   context.shadowColor = 'rgba(0,0,0,0.42)';
@@ -254,7 +261,7 @@ export const drawRoomResident = (
     resident.point.x + labelWidth / 2 - 10,
   ]) {
     context.beginPath();
-    context.arc(x, labelY, 2.5, 0, Math.PI * 2);
+    context.arc(x, labelY - 5, 2.5, 0, Math.PI * 2);
     context.fill();
   }
   context.fillStyle = 'rgba(255,255,255,0.92)';
@@ -262,8 +269,7 @@ export const drawRoomResident = (
   context.textBaseline = 'middle';
   context.fillText(resident.name, resident.point.x, labelY - 5);
   context.fillStyle = rgba(resident.accent, 0.86);
-  context.font = '700 8.5px ui-sans-serif, system-ui, sans-serif';
-  const role = resident.role.length > 28 ? `${resident.role.slice(0, 27)}…` : resident.role;
-  context.fillText(role.toUpperCase(), resident.point.x, labelY + 10);
+  context.font = ROLE_FONT;
+  context.fillText(role, resident.point.x, labelY + 10);
   context.restore();
 };

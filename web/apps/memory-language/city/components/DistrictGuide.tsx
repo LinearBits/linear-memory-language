@@ -52,7 +52,7 @@ export function DistrictGuide({
         </Stack>
         <Grid min="6rem" fit className="mt-4">
           <Btn
-            icon={<ChevronLeftIcon aria-hidden="true" className="rtl:-scale-x-100" />}
+            icon={<ChevronLeftIcon aria-hidden="true" className="size-4 rtl:-scale-x-100" />}
             onClick={() => onSelect(previousId)}
           >
             Previous

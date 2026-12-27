@@ -202,16 +202,18 @@ interface PalaceMasteryDialogProps {
   sceneCount: number;
   dialogRef: RefObject<HTMLDivElement | null>;
   masteryButtonRef: RefObject<HTMLButtonElement | null>;
+  onContinue: () => void;
   onReplay: () => void;
   onExit: () => void;
 }
 
-/** Completion celebration modal offering replay or palace gallery return. */
+/** Completion dialog: keep walking, start over (which clears the progress), or leave. */
 export function PalaceMasteryDialog({
   palaceName,
   sceneCount,
   dialogRef,
   masteryButtonRef,
+  onContinue,
   onReplay,
   onExit,
 }: PalaceMasteryDialogProps) {
@@ -230,11 +232,15 @@ export function PalaceMasteryDialog({
         <span className="scene-dialog__location">Palace complete</span>
         <h2 id="mastery-title">You can find every memory.</h2>
         <p>
-          Ada and Bit have restored all {sceneCount} objects in {palaceName}.
+          Ada and Bit have restored all {sceneCount} objects in {palaceName}. Starting over marks
+          every scene as not remembered.
         </p>
         <div className="mastery-panel__actions">
-          <button tabIndex={0} ref={masteryButtonRef} type="button" onClick={onReplay}>
-            Walk it again
+          <button tabIndex={0} ref={masteryButtonRef} type="button" onClick={onContinue}>
+            Keep exploring
+          </button>
+          <button tabIndex={0} type="button" onClick={onReplay}>
+            Start over
           </button>
           <button tabIndex={0} type="button" onClick={onExit}>
             Choose another palace

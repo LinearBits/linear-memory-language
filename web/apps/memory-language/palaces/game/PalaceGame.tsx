@@ -27,13 +27,16 @@ import {
 import { derivePalaceHudMeta, PalaceHudOverlays } from './PalaceHudOverlays';
 import { PalaceMasteryDialog, PalaceSceneDialog } from './PalaceSceneDialog';
 import { usePalaceGameLoop, usePalaceSimulationRefs } from './usePalaceGameLoop';
+import { usePalaceMastery } from './usePalaceMastery';
 
 type PalaceGameProps = {
   palace: PalaceDefinition;
   onExit: () => void;
+  /** Off when the page around the game already has a way back. */
+  showExit?: boolean | undefined;
 };
 
-function PalaceGameComponent({ palace, onExit }: PalaceGameProps) {
+function PalaceGameComponent({ palace, onExit, showExit = true }: PalaceGameProps) {
   const initialDestination = useMemo(() => getInitialHallwayDestination(), []);
   const [location, setLocation] = useState<PalaceLocation>(initialDestination.location);
   const roomIndex = location.kind === 'room' ? location.roomIndex : null;
@@ -121,7 +124,9 @@ function PalaceGameComponent({ palace, onExit }: PalaceGameProps) {
   const [assetsReady, setAssetsReady] = useState(false);
   const [assetFailures, setAssetFailures] = useState(0);
   const [announcement, setAnnouncement] = useState('');
-  const [masteryOpen, setMasteryOpen] = useState(false);
+  const [masteryOpen, setMasteryOpen] = usePalaceMastery(
+    allScenes.length > 0 && completedScenes.size >= allScenes.length,
+  );
   const [visitedRooms, setVisitedRooms] = useState<Set<number>>(() => new Set());
 
   const nextScene = useMemo(
@@ -257,14 +262,17 @@ function PalaceGameComponent({ palace, onExit }: PalaceGameProps) {
 
   const rememberActiveScene = useCallback(() => {
     if (!activeScene) return;
-    setCompletedScenes((previous) => {
-      const next = new Set(previous);
-      next.add(activeScene.scene.id);
-      writeCompletedScenes(palace.id, next);
-      return next;
-    });
-    setAnnouncement(`${activeScene.scene.title} remembered`);
-  }, [activeScene, palace.id]);
+    const next = new Set(completedScenes).add(activeScene.scene.id);
+    const saved = writeCompletedScenes(palace.id, next);
+    setCompletedScenes(next);
+    setAnnouncement(
+      saved
+        ? `${activeScene.scene.title} remembered`
+        : `${activeScene.scene.title} remembered for this visit only: this browser could not save it`,
+    );
+    // The button just pressed turns off, which would drop focus out of the dialog.
+    window.requestAnimationFrame(() => continueDialogButtonRef.current?.focus());
+  }, [activeScene, completedScenes, continueDialogButtonRef, palace.id]);
 
   const replayPalace = useCallback(() => {
     if (!writeCompletedScenes(palace.id, [])) {
@@ -283,12 +291,7 @@ function PalaceGameComponent({ palace, onExit }: PalaceGameProps) {
 
   useEffect(() => {
     completedRef.current = completedScenes;
-    if (completedScenes.size === allScenes.length && allScenes.length > 0) {
-      const frame = window.requestAnimationFrame(() => setMasteryOpen(true));
-      return () => window.cancelAnimationFrame(frame);
-    }
-    return undefined;
-  }, [allScenes.length, completedScenes]);
+  }, [completedScenes]);
 
   useEffect(() => {
     activeSceneRef.current = activeScene;
@@ -542,7 +545,7 @@ function PalaceGameComponent({ palace, onExit }: PalaceGameProps) {
           assetFailures={assetFailures}
           transition={transition}
           announcement={announcement}
-          onExit={onExit}
+          onExit={showExit ? onExit : undefined}
           onOpenScene={openScene}
           onBeginHallwayTransition={beginHallwayTransition}
           onActivateNearby={activateNearby}
@@ -574,6 +577,7 @@ function PalaceGameComponent({ palace, onExit }: PalaceGameProps) {
           sceneCount={allScenes.length}
           dialogRef={dialogRef}
           masteryButtonRef={masteryButtonRef}
+          onContinue={closeMastery}
           onReplay={replayPalace}
           onExit={onExit}
         />
@@ -584,7 +588,10 @@ function PalaceGameComponent({ palace, onExit }: PalaceGameProps) {
 
 const PalaceGame = memo(
   PalaceGameComponent,
-  (previous, next) => previous.palace.id === next.palace.id && previous.onExit === next.onExit,
+  (previous, next) =>
+    previous.palace.id === next.palace.id &&
+    previous.onExit === next.onExit &&
+    previous.showExit === next.showExit,
 );
 
 export default PalaceGame;

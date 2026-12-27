@@ -73,6 +73,15 @@ const pagerPos = () => document.querySelector<HTMLElement>('.mroom-page__pager-p
 afterEach(cleanup);
 
 describe('HouseStrip', () => {
+  it('leaves the page h1 to the hub it sits in', () => {
+    renderStrip({ inlineStrip: true });
+    expect(screen.queryByRole('heading', { level: 1 })).toBeNull();
+    expect(screen.getByRole('heading', { level: 2 }).textContent).toBe('Two sum II (sorted)');
+    cleanup();
+    renderStrip();
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Two sum II (sorted)');
+  });
+
   it('holds the room title as the page h1 in the chrome caption', () => {
     const { strip } = renderStrip();
     const heading = screen.getByRole('heading', { level: 1 });

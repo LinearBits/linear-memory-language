@@ -122,7 +122,7 @@ export function GrammarDocumentView({
     <div className="flex min-h-0 flex-1 flex-col">
       {showToolbar ? (
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border-default bg-surface-75 px-3 py-1.5">
-          <div className="flex items-center gap-2 text-xs text-foreground-light">
+          <div className="flex items-center gap-2 text-[12px] text-foreground-light">
             <BookOpenTextIcon aria-hidden="true" className="size-3.5 text-[var(--eh-ink)]" />
             <span>The open standard every memory room follows.</span>
           </div>
@@ -131,9 +131,9 @@ export function GrammarDocumentView({
               <Btn
                 icon={
                   contentsOpen ? (
-                    <PanelLeftCloseIcon aria-hidden="true" className="rtl:-scale-x-100" />
+                    <PanelLeftCloseIcon aria-hidden="true" className="size-4 rtl:-scale-x-100" />
                   ) : (
-                    <PanelLeftOpenIcon aria-hidden="true" className="rtl:-scale-x-100" />
+                    <PanelLeftOpenIcon aria-hidden="true" className="size-4 rtl:-scale-x-100" />
                   )
                 }
                 onClick={onToggleContents}

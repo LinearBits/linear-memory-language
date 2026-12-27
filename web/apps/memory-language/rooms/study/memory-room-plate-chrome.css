@@ -107,7 +107,7 @@
   border-radius: 0.45rem;
   background: rgb(6 9 11 / 0.82);
   color: rgb(255 255 255 / 0.92);
-  font-size: 0.68rem;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.01em;
   line-height: 1.35;
@@ -200,7 +200,7 @@
   padding: 0 0 0 0.15rem;
   background: none;
   color: rgb(255 255 255 / 0.82);
-  font-size: 0.7rem;
+  font-size: 12px;
   font-weight: 650;
   line-height: 1;
 }
@@ -220,6 +220,11 @@
 @container mroom-plate-media (max-width: 34rem) {
   .mroom-plate:has(.mroom-plate-footer) .mroom-plate__pager {
     bottom: 2.6rem;
+  }
+
+  /* The painting's name is on its dot; here it would wrap over the painting. */
+  .mroom-plate .mroom-plate__pager .mroom-plate__variant {
+    display: none;
   }
 }
 
@@ -347,7 +352,7 @@
     rgb(6 12 10 / 0.66);
   color: var(--mroom-on-plate, #fff);
   font: inherit;
-  font-size: 0.74rem;
+  font-size: 12px;
   font-weight: 600;
   line-height: 1;
   box-shadow:
@@ -368,6 +373,14 @@
 /* Over the page's alignment pin, which owns the top-left corner there. */
 .mroom-plate[data-caption='pin'] .mroom-hint__chip {
   left: 3.35rem;
+}
+
+/* A narrow plate has no room for this chip beside the "my room" pill. */
+@container mroom-plate-media (max-width: 34rem) {
+  .mroom-plate:has(.mroom-plate__pick) .mroom-hint__chip {
+    top: 2.9rem;
+    left: 0.75rem;
+  }
 }
 
 .mroom-hint__chip::before {
@@ -454,7 +467,7 @@
   background: rgb(255 255 255 / 0.1);
   color: rgb(255 255 255 / 0.85);
   font-family: var(--mroom-mono);
-  font-size: 0.62rem;
+  font-size: 12px;
   font-weight: 700;
 }
 
@@ -563,7 +576,7 @@
   align-items: center;
   gap: 0.4rem;
   color: var(--mroom-accent-ink);
-  font-size: 0.66rem;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -603,7 +616,7 @@
   background: transparent;
   color: var(--mroom-ink-2);
   font: inherit;
-  font-size: 0.7rem;
+  font-size: 12px;
   font-weight: 600;
   cursor: pointer;
 }

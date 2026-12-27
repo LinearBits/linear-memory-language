@@ -170,8 +170,47 @@ describe('palace game', () => {
     frames(300);
     expect(totalDraws()).toBe(drawsUnderModal);
 
-    fireEvent.click(screen.getByRole('button', { name: /Walk it again/i }));
+    fireEvent.click(screen.getByRole('button', { name: 'Start over' }));
     frames(100);
     expect(totalDraws()).toBeGreaterThan(drawsUnderModal);
+  });
+
+  it('lets a finished palace be explored again without losing what was remembered', () => {
+    const all = sceneIdsOf(palace);
+    publishAccountSession({ id: ACCOUNT, anonymous: false });
+    render(<PalaceGame palace={palace} onExit={() => undefined} />);
+    frames(50);
+    act(() => cloud.arrive.get(`progress.${palace.id}`)?.(all, ACCOUNT));
+    frames(50);
+
+    const keep = screen.getByRole('button', { name: 'Keep exploring' });
+    frames(50);
+    expect(document.activeElement).toBe(keep);
+    fireEvent.click(keep);
+    frames(50);
+    const progress = screen.getByRole('progressbar', { name: 'Scenes remembered' });
+    expect(progress.getAttribute('aria-valuenow')).toBe(String(all.length));
+
+    act(() => publishAccountSession({ id: ACCOUNT, anonymous: false }));
+    frames(50);
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
+  it('keeps focus in the scene after it is marked as remembered', () => {
+    render(<PalaceGame palace={palace} onExit={() => undefined} />);
+    frames(50);
+    fireEvent.click(screen.getByRole('button', { name: /Room 1(?!\d)/, hidden: true }));
+    frames(500);
+    const { scene, kind } = resolveRoomArt(palace, 0).scenes[0]!;
+    fireEvent.click(
+      screen.getByRole('button', { name: new RegExp(`${kind}.*${scene.title}`), hidden: true }),
+    );
+    frames(50);
+    fireEvent.click(screen.getByRole('button', { name: 'Reveal the answer' }));
+    frames(50);
+    fireEvent.click(screen.getByRole('button', { name: 'Mark as remembered' }));
+    frames(50);
+
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Return to the room' }));
   });
 });

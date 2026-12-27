@@ -2,17 +2,64 @@ import type { Facing } from '../roomArt';
 import { FLOOR_HORIZON, ROOM_HEIGHT } from '../roomArt';
 import type { Point } from '../roomEngine';
 import {
+  CHARACTER_ATLAS_SIZE,
+  characterAtlasOutline,
   characterAtlasRegion,
+  characterIsMirrored,
   ROOM_COMPANION_RENDER_ORDER,
+  type AtlasCharacter,
   type AtlasFrame,
 } from '../roomVisualContracts';
-import { drawAtlasSprite, roundRect, type CharacterRenderState } from './canvasPrimitives';
+import { roundRect, type CharacterRenderState } from './canvasPrimitives';
+
+const CHARACTER_ATLAS = '/erp-apps/palaces/game-art/ada-bit-atlas.webp';
+/** Logical pixels per atlas pixel: one scale for every frame, or Ada grows and shrinks as she walks. */
+const CHARACTER_SCALE = 0.67;
 
 const characterFrame = (state: CharacterRenderState) =>
   (state.moving && !state.reducedMotion ? 1 + (Math.floor(state.time / 140) % 3) : 1) as AtlasFrame;
 
-const characterRegion = (facing: Facing, frame: AtlasFrame, character: 'ada' | 'bit') =>
-  characterAtlasRegion(facing, frame, character);
+/** Draws one character standing on (`x`, `y`), without the other one painted beside it. */
+const drawCharacterSprite = (
+  context: CanvasRenderingContext2D,
+  image: HTMLImageElement,
+  state: CharacterRenderState,
+  character: AtlasCharacter,
+  x: number,
+  y: number,
+  scale: number,
+) => {
+  const frame = characterFrame(state);
+  const region = characterAtlasRegion(state.facing, frame, character);
+  const size = CHARACTER_ATLAS_SIZE * CHARACTER_SCALE * scale;
+  const width = region.width * size;
+  const height = region.height * size;
+  context.save();
+  context.translate(x, y);
+  if (characterIsMirrored(state.facing)) context.scale(-1, 1);
+  context.translate(-width / 2, -height);
+  context.beginPath();
+  characterAtlasOutline(state.facing, frame, character).forEach((point, index) => {
+    const outlineX = (point.x - region.x) * size;
+    const outlineY = (point.y - region.y) * size;
+    if (index === 0) context.moveTo(outlineX, outlineY);
+    else context.lineTo(outlineX, outlineY);
+  });
+  context.closePath();
+  context.clip();
+  context.drawImage(
+    image,
+    region.x * image.naturalWidth,
+    region.y * image.naturalHeight,
+    region.width * image.naturalWidth,
+    region.height * image.naturalHeight,
+    0,
+    0,
+    width,
+    height,
+  );
+  context.restore();
+};
 
 const characterDepthScale = (y: number) => {
   const floorDepth = Math.max(0, Math.min(1, (y - FLOOR_HORIZON) / (ROOM_HEIGHT - FLOOR_HORIZON)));
@@ -101,9 +148,7 @@ const drawAdaFallback = (
 
 /** Draws Ada at `state.player` using the sprite atlas or procedural fallback. */
 export const drawAda = (context: CanvasRenderingContext2D, state: CharacterRenderState) => {
-  const atlas = '/erp-apps/palaces/game-art/ada-bit-atlas.webp';
-  const image = state.assets.get(atlas);
-  const frame = characterFrame(state);
+  const image = state.assets.get(CHARACTER_ATLAS);
   const scale = state.depthScale?.(state.player.y) ?? characterDepthScale(state.player.y);
   if (image?.complete && image.naturalWidth > 0) {
     context.save();
@@ -111,22 +156,16 @@ export const drawAda = (context: CanvasRenderingContext2D, state: CharacterRende
     context.beginPath();
     context.ellipse(state.player.x, state.player.y + 10, 42 * scale, 16 * scale, 0, 0, Math.PI * 2);
     context.fill();
-    drawAtlasSprite(
-      context,
-      state.assets,
-      {
-        src: atlas,
-        columns: 1,
-        rows: 1,
-        index: 0,
-        region: characterRegion(state.facing, frame, 'ada'),
-      },
-      state.player.x,
-      state.player.y + 22,
-      126 * scale,
-      190 * scale,
-    );
     context.restore();
+    drawCharacterSprite(
+      context,
+      image,
+      state,
+      'ada',
+      state.player.x,
+      state.player.y + 22 * scale,
+      scale,
+    );
     return;
   }
   context.save();
@@ -256,8 +295,7 @@ const drawLuna = (
 };
 
 const drawBitCompanion = (context: CanvasRenderingContext2D, state: CharacterRenderState) => {
-  const atlas = '/erp-apps/palaces/game-art/ada-bit-atlas.webp';
-  const image = state.assets.get(atlas);
+  const image = state.assets.get(CHARACTER_ATLAS);
   const scale = state.depthScale?.(state.bit.y) ?? characterDepthScale(state.bit.y);
   if (image?.complete && image.naturalWidth > 0) {
     context.save();
@@ -265,22 +303,8 @@ const drawBitCompanion = (context: CanvasRenderingContext2D, state: CharacterRen
     context.beginPath();
     context.ellipse(state.bit.x, state.bit.y + 9, 30 * scale, 11 * scale, 0, 0, Math.PI * 2);
     context.fill();
-    drawAtlasSprite(
-      context,
-      state.assets,
-      {
-        src: atlas,
-        columns: 1,
-        rows: 1,
-        index: 0,
-        region: characterRegion(state.facing, characterFrame(state), 'bit'),
-      },
-      state.bit.x,
-      state.bit.y + 13,
-      98 * scale,
-      106 * scale,
-    );
     context.restore();
+    drawCharacterSprite(context, image, state, 'bit', state.bit.x, state.bit.y + 13 * scale, scale);
     return;
   }
   const wag = state.reducedMotion ? 0 : Math.sin(state.time / 120) * 10;

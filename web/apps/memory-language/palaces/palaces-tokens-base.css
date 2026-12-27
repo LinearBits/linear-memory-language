@@ -196,7 +196,7 @@
   background: rgba(255, 255, 255, 0.045);
   color: var(--pl-d8dbe2);
   cursor: pointer;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.04em;
   transition:
@@ -226,9 +226,9 @@
 
 .erp-palaces .palace-game__identity span {
   color: var(--pl-7f8798);
-  font-size: 8px;
+  font-size: 12px;
   font-weight: 900;
-  letter-spacing: 0.17em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
@@ -256,7 +256,7 @@
 .erp-palaces .palace-game__progress-count small {
   color: var(--pl-686f7f);
   font-family: Arial, Helvetica, sans-serif;
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 800;
 }
 
@@ -301,9 +301,9 @@
 .erp-palaces .scene-dialog__recall-label,
 .erp-palaces .scene-dialog__answer span {
   color: var(--game-accent);
-  font-size: 8px;
+  font-size: 12px;
   font-weight: 900;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
@@ -319,7 +319,7 @@
 .erp-palaces .palace-game__room-hud > p {
   margin: 0;
   color: var(--pl-858c9c);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.05em;
 }
@@ -330,7 +330,7 @@
   align-items: center;
   margin-top: 14px;
   color: var(--pl-a9aebb);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .erp-palaces .palace-game__room-swatch {
@@ -387,7 +387,7 @@
 
 .erp-palaces .palace-game__guide > span:last-child {
   color: var(--pl-818898);
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 700;
 }
 
@@ -405,7 +405,7 @@
   border-radius: 999px;
   background: rgba(6, 10, 19, 0.7);
   color: var(--pl-72798a);
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 700;
   transform: translateX(-50%);
   backdrop-filter: blur(12px);
@@ -426,7 +426,7 @@
   background: rgba(255, 255, 255, 0.07);
   color: var(--pl-cfd3dc);
   font:
-    700 8px Arial,
+    700 12px Arial,
     Helvetica,
     sans-serif;
   text-align: center;
@@ -570,7 +570,7 @@
   padding: 0 18px;
   border-radius: 999px;
   cursor: pointer;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 900;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -701,7 +701,7 @@
   }
 
   .erp-palaces .palace-game__progress {
-    display: block;
+    display: flex;
   }
 
   .erp-palaces .palace-game__progress-count {
@@ -810,10 +810,11 @@
   }
 
   .erp-palaces .palace-game__action small {
-    font-size: 8px;
-    font-weight: 900;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    max-width: 80px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.1;
+    text-align: center;
   }
 
   .erp-palaces .palace-game__action.is-ready {
@@ -861,7 +862,7 @@
   }
 
   .erp-palaces .palace-game__progress {
-    display: block;
+    display: flex;
   }
 
   .erp-palaces .palace-game__progress-count {
@@ -970,10 +971,11 @@
   }
 
   .erp-palaces .palace-game__action small {
-    font-size: 8px;
-    font-weight: 900;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    max-width: 80px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.1;
+    text-align: center;
   }
 
   .erp-palaces .palace-game__action.is-ready {

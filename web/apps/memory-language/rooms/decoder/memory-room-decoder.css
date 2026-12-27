@@ -58,7 +58,7 @@
   gap: 0.35rem;
   margin: 0 0 0.32rem;
   color: var(--memory-room-decoder-accent);
-  font-size: 0.66rem;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -84,7 +84,7 @@
   overflow: hidden;
   margin: 0.32rem 0 0;
   color: var(--muted-foreground, #a4adb3);
-  font-size: 0.74rem;
+  font-size: 12px;
   line-height: 1.35;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -101,7 +101,7 @@
   border-radius: 999px;
   background: color-mix(in srgb, var(--memory-room-decoder-accent) 9%, transparent);
   color: color-mix(in srgb, var(--memory-room-decoder-accent) 82%, white);
-  font-size: 0.62rem;
+  font-size: 12px;
   font-weight: 750;
   white-space: nowrap;
 }
@@ -143,7 +143,7 @@
 .memory-room-scene-explorer__tabs button {
   background: transparent;
   color: var(--muted-foreground, #a4adb3);
-  font-size: 0.78rem;
+  font-size: max(12px, 0.78rem);
   font-weight: 780;
 }
 
@@ -189,7 +189,7 @@
   gap: 0.35rem;
   margin: 0;
   color: var(--ink, #f3f5f4);
-  font-size: 0.82rem;
+  font-size: max(12px, 0.82rem);
   font-weight: 800;
 }
 
@@ -198,7 +198,7 @@
   display: block;
   margin-top: 0.14rem;
   color: var(--muted-foreground, #a4adb3);
-  font-size: 0.65rem;
+  font-size: 12px;
   line-height: 1.35;
 }
 
@@ -221,7 +221,7 @@
   border: 1px solid color-mix(in srgb, var(--memory-room-decoder-accent) 34%, transparent);
   background: color-mix(in srgb, var(--memory-room-decoder-accent) 10%, transparent);
   color: color-mix(in srgb, var(--memory-room-decoder-accent) 84%, white);
-  font-size: 0.7rem;
+  font-size: 12px;
   font-weight: 780;
 }
 
@@ -261,7 +261,7 @@
 .memory-room-scene-explorer__grammar small,
 .memory-room-scene-explorer__fact small {
   color: var(--memory-room-decoder-accent);
-  font-size: 0.57rem;
+  font-size: 12px;
   font-weight: 850;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -271,7 +271,7 @@
   overflow: hidden;
   max-width: 100%;
   color: var(--ink, #f3f5f4);
-  font-size: 0.7rem;
+  font-size: 12px;
   line-height: 1.25;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -358,7 +358,7 @@
 .memory-room-scene-explorer__character-heading strong {
   overflow: hidden;
   color: var(--ink, #f3f5f4);
-  font-size: 0.82rem;
+  font-size: max(12px, 0.82rem);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -370,7 +370,7 @@
   border-radius: 999px;
   background: color-mix(in srgb, #2e90fa 10%, transparent);
   color: var(--memory-room-decoder-info);
-  font-size: 0.55rem;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.07em;
   text-transform: uppercase;
@@ -384,13 +384,13 @@
 
 .memory-room-scene-explorer__character-row {
   color: var(--muted-foreground, #a4adb3);
-  font-size: 0.66rem;
+  font-size: 12px;
   line-height: 1.35;
 }
 
 .memory-room-scene-explorer__character-row small {
   color: var(--memory-room-decoder-muted);
-  font-size: 0.57rem;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -399,7 +399,7 @@
 .memory-room-scene-explorer__character-meta,
 .memory-room-scene-explorer__portrait-note {
   color: color-mix(in srgb, var(--muted-foreground, #a4adb3) 80%, transparent);
-  font-size: 0.58rem;
+  font-size: 12px;
   line-height: 1.35;
 }
 
@@ -442,13 +442,13 @@
 
 .memory-room-scene-explorer__fact strong {
   color: var(--ink, #f3f5f4);
-  font-size: 0.7rem;
+  font-size: 12px;
   line-height: 1.28;
 }
 
 .memory-room-scene-explorer__fact > span {
   color: var(--muted-foreground, #a4adb3);
-  font-size: 0.62rem;
+  font-size: 12px;
   line-height: 1.38;
 }
 
@@ -476,7 +476,7 @@
 .memory-room-scene-explorer__photo-info dt {
   margin-bottom: 0.15rem;
   color: var(--muted-foreground, #a4adb3);
-  font-size: 0.55rem;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.09em;
   text-transform: uppercase;
@@ -486,7 +486,7 @@
   overflow-wrap: anywhere;
   margin: 0;
   color: var(--ink, #f3f5f4);
-  font-size: 0.66rem;
+  font-size: 12px;
   line-height: 1.35;
 }
 
@@ -496,7 +496,7 @@
   gap: 0.32rem;
   margin: 0.55rem 0 0;
   color: var(--muted-foreground, #a4adb3);
-  font-size: 0.58rem;
+  font-size: 12px;
 }
 
 .memory-room-scene-explorer__asset svg {
@@ -510,7 +510,7 @@
   border: 1px dashed color-mix(in srgb, var(--border, #394149) 75%, transparent);
   border-radius: 0.6rem;
   color: var(--muted-foreground, #a4adb3);
-  font-size: 0.7rem;
+  font-size: 12px;
   line-height: 1.45;
   text-align: center;
 }
@@ -543,13 +543,13 @@
 
 .memory-room-scene-explorer__recall-intro p {
   margin: 0 0 0.16rem;
-  font-size: 0.8rem;
+  font-size: max(12px, 0.8rem);
   font-weight: 820;
 }
 
 .memory-room-scene-explorer__recall-intro span {
   color: var(--muted-foreground, #a4adb3);
-  font-size: 0.67rem;
+  font-size: 12px;
   line-height: 1.4;
 }
 
@@ -595,18 +595,18 @@
   border-radius: 50%;
   background: color-mix(in srgb, var(--memory-room-decoder-accent) 12%, transparent);
   color: var(--memory-room-decoder-accent);
-  font-size: 0.68rem;
+  font-size: 12px;
   font-weight: 850;
 }
 
 .memory-room-scene-explorer__questions strong {
-  font-size: 0.72rem;
+  font-size: 12px;
   line-height: 1.32;
 }
 
 .memory-room-scene-explorer__questions small {
   color: var(--memory-room-decoder-accent);
-  font-size: 0.58rem;
+  font-size: 12px;
   font-weight: 780;
 }
 
@@ -615,7 +615,7 @@
   padding: 0.65rem 0.7rem 0.75rem 2.78rem;
   border-top: 1px solid color-mix(in srgb, var(--border, #394149) 58%, transparent);
   color: var(--memory-room-decoder-muted);
-  font-size: 0.7rem;
+  font-size: 12px;
   line-height: 1.5;
 }
 
@@ -627,7 +627,7 @@
   justify-content: center;
   gap: 0.4rem;
   padding: 0 0.75rem;
-  font-size: 0.74rem;
+  font-size: 12px;
   font-weight: 800;
 }
 
@@ -662,13 +662,13 @@
   border-top: 1px solid color-mix(in srgb, var(--border, #394149) 64%, transparent);
   background: color-mix(in srgb, var(--memory-room-decoder-panel) 96%, transparent);
   color: var(--muted-foreground, #a4adb3);
-  font-size: 0.6rem;
+  font-size: 12px;
   backdrop-filter: blur(18px);
 }
 
 .memory-room-scene-explorer__footer strong {
   color: var(--ink, #f3f5f4);
-  font-size: 0.62rem;
+  font-size: 12px;
 }
 
 .memory-room-scene-explorer--empty {
@@ -723,7 +723,7 @@
 .memory-room-scene-explorer__empty p {
   margin: 0 0 0.2rem;
   color: var(--memory-room-decoder-warn);
-  font-size: 0.61rem;
+  font-size: 12px;
   font-weight: 820;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -737,7 +737,7 @@
 .memory-room-scene-explorer__empty span {
   display: block;
   color: var(--muted-foreground, #a4adb3);
-  font-size: 0.7rem;
+  font-size: 12px;
   line-height: 1.5;
 }
 
@@ -750,7 +750,7 @@
   border-radius: 0.35rem;
   background: rgb(0 0 0 / 0.22);
   color: var(--memory-room-decoder-muted);
-  font-size: 0.58rem;
+  font-size: 12px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -819,7 +819,7 @@
 .memory-room-photo-stage__recall-cover span {
   max-width: 30rem;
   color: var(--muted-foreground, #a4adb3);
-  font-size: 0.78rem;
+  font-size: max(12px, 0.78rem);
   line-height: 1.5;
 }
 
@@ -929,7 +929,7 @@
   border-radius: 999px;
   background: linear-gradient(145deg, #171e28, #0b1118);
   color: var(--mroom-on-plate);
-  font-size: 0.58rem;
+  font-size: 12px;
   font-weight: 850;
   font-variant-numeric: tabular-nums;
   box-shadow:
@@ -1022,13 +1022,13 @@
 }
 
 .memory-room-photo-stage__tooltip strong {
-  font-size: 0.68rem;
+  font-size: 12px;
   line-height: 1.25;
 }
 
 .memory-room-photo-stage__tooltip > span {
   color: var(--memory-room-decoder-muted);
-  font-size: 0.6rem;
+  font-size: 12px;
   line-height: 1.42;
 }
 
@@ -1159,7 +1159,7 @@
   gap: 0.35rem;
   margin: 0;
   color: var(--ink, #f3f5f4);
-  font-size: 0.82rem;
+  font-size: max(12px, 0.82rem);
   font-weight: 800;
 }
 
@@ -1182,14 +1182,14 @@
   gap: 0.1rem;
   min-width: 0;
   color: var(--ink, #f3f5f4);
-  font-size: 0.76rem;
+  font-size: max(12px, 0.76rem);
   line-height: 1.4;
 }
 
 .memory-room-causal-chain__links small,
 .memory-room-causal-chain__counterfactual small {
   color: var(--muted-foreground, #a4adb3);
-  font-size: 0.64rem;
+  font-size: 12px;
   font-weight: 750;
   letter-spacing: 0.02em;
   text-transform: uppercase;
@@ -1203,13 +1203,13 @@
 .memory-room-causal-chain__links code {
   overflow-wrap: anywhere;
   white-space: pre-wrap;
-  font-size: 0.72rem;
+  font-size: 12px;
 }
 
 .memory-room-causal-chain__counterfactual {
   margin: 0;
   color: var(--muted-foreground, #a4adb3);
-  font-size: 0.7rem;
+  font-size: 12px;
   line-height: 1.4;
 }
 
@@ -1217,14 +1217,14 @@
   border-top: 1px solid color-mix(in srgb, var(--border, #394149) 48%, transparent);
   padding-top: 0.42rem;
   color: var(--ink, #f3f5f4);
-  font-size: 0.74rem;
+  font-size: 12px;
   line-height: 1.42;
 }
 
 .memory-room-deep-recall > summary {
   cursor: pointer;
   color: var(--muted-foreground, #a4adb3);
-  font-size: 0.68rem;
+  font-size: 12px;
   font-weight: 750;
   letter-spacing: 0.02em;
   text-transform: uppercase;
@@ -1253,7 +1253,7 @@
 .memory-room-deep-recall__card dt,
 .memory-room-deep-recall__card > strong {
   color: var(--ink, #f3f5f4);
-  font-size: 0.74rem;
+  font-size: 12px;
   font-weight: 750;
 }
 
@@ -1262,7 +1262,7 @@
   gap: 0.14rem;
   margin: 0;
   color: var(--muted-foreground, #a4adb3);
-  font-size: 0.71rem;
+  font-size: 12px;
 }
 
 .memory-room-deep-recall__quiz {
@@ -1280,5 +1280,5 @@
 .memory-room-deep-recall__quiz > p {
   margin: 0.3rem 0 0;
   color: var(--muted-foreground, #a4adb3);
-  font-size: 0.72rem;
+  font-size: 12px;
 }

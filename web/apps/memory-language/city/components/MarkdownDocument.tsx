@@ -181,7 +181,7 @@ function BlockView({ block }: { readonly block: Block }): ReactNode {
       );
     case 'code':
       return (
-        <pre className="my-3 max-w-full overflow-x-auto rounded-[var(--radius)] border border-border-default bg-surface-75 p-3 font-mono text-xs leading-relaxed text-text print:overflow-visible print:whitespace-pre-wrap">
+        <pre className="my-3 max-w-full overflow-x-auto rounded-[var(--radius)] border border-border-default bg-surface-75 p-3 font-mono text-[12px] leading-relaxed text-text print:overflow-visible print:whitespace-pre-wrap">
           <code>{block.text}</code>
         </pre>
       );

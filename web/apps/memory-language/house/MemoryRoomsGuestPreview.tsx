@@ -73,7 +73,7 @@ export function MemoryRoomsGuestPreview({
   freeAccountRooms: number;
   limit: MemoryRoomWalkLimit;
   /** Foyer already owns the page h1; embed as h3 there. */
-  captionHeadingLevel?: 1 | 3;
+  captionHeadingLevel?: 1 | 2 | 3;
 }>) {
   const premiumUpgrade = useOptionalPremiumUpgrade();
   const staff = useStaffAccess();
@@ -269,7 +269,7 @@ export function MemoryRoomsGuestPreview({
   ]);
 
   if (!door || !room) {
-    const EmptyHeading = captionHeadingLevel === 3 ? 'h3' : 'h1';
+    const EmptyHeading = `h${captionHeadingLevel}` as const;
     return (
       <div className="mroom-page__empty" role="status">
         <ImageOffIcon aria-hidden="true" />

@@ -1,4 +1,5 @@
 import type { PalaceDefinition } from '../../palaces';
+import { paintedRegion } from '../atlasPaintings';
 import type { Facing, RoomArtDirection, SpriteAtlasDefinition } from '../roomArt';
 import type { Point } from '../roomEngine';
 import type { BoundedCanvasCache } from './canvasCache';
@@ -63,7 +64,14 @@ export const identitySeed = (value: string) => {
   return hash;
 };
 
-/** Renders a sprite cell or normalized sub-region if its texture atlas image has loaded. */
+/** How far a painting with empty space under it may float above its shadow. */
+const MAX_SPRITE_LIFT = 10;
+
+/**
+ * Renders a sprite cell or normalized sub-region if its texture atlas image has loaded.
+ * An object painted past its cell is drawn whole, at the cell's scale unless that
+ * would overflow the target box.
+ */
 export const drawAtlasSprite = (
   context: CanvasRenderingContext2D,
   assets: AssetMap,
@@ -88,6 +96,27 @@ export const drawAtlasSprite = (
   const targetRatio = width / height;
   const drawWidth = sourceRatio > targetRatio ? width : height * sourceRatio;
   const drawHeight = sourceRatio > targetRatio ? width / sourceRatio : height;
+  const painted = paintedRegion(sprite);
+  if (painted) {
+    const paintedWidth = painted.width * image.naturalWidth;
+    const paintedHeight = painted.height * image.naturalHeight;
+    const paintedY = painted.y * image.naturalHeight;
+    const scale = Math.min(drawWidth / cellWidth, width / paintedWidth, height / paintedHeight);
+    const spaceBelow = Math.max(0, sourceY + sourceHeight - (paintedY + paintedHeight)) * scale;
+    const lift = Math.min(spaceBelow, MAX_SPRITE_LIFT);
+    context.drawImage(
+      image,
+      painted.x * image.naturalWidth,
+      paintedY,
+      paintedWidth,
+      paintedHeight,
+      x - (paintedWidth * scale) / 2,
+      y - lift - paintedHeight * scale,
+      paintedWidth * scale,
+      paintedHeight * scale,
+    );
+    return true;
+  }
   context.drawImage(
     image,
     sourceX,

@@ -90,7 +90,7 @@
 
 .code-split__pct {
   position: relative;
-  font-size: 0.72rem;
+  font-size: 12px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.02em;
@@ -100,7 +100,7 @@
 .code-split__pct small {
   margin-inline-start: 0.03em;
   color: var(--mroom-ink-3);
-  font-size: 0.54rem;
+  font-size: 12px;
   font-weight: 600;
 }
 
@@ -119,7 +119,7 @@
 .code-split__verdict small {
   overflow: hidden;
   color: var(--mroom-ink-2);
-  font-size: 0.72rem;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -145,7 +145,7 @@
   margin: 0;
   padding: 0;
   color: var(--mroom-ink-2);
-  font-size: 0.7rem;
+  font-size: 12px;
   list-style: none;
 }
 
@@ -201,7 +201,7 @@
   background: transparent;
   color: var(--mroom-ink-2);
   font: inherit;
-  font-size: 0.72rem;
+  font-size: 12px;
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
@@ -215,7 +215,7 @@
 .code-split__langs button {
   min-height: 1.48rem;
   padding: 0 0.48rem;
-  font-size: 0.66rem;
+  font-size: 12px;
   letter-spacing: 0.04em;
 }
 
@@ -283,7 +283,7 @@
   border-radius: 0.45rem;
   background: color-mix(in srgb, var(--mroom-warn) 10%, transparent);
   color: var(--mroom-warn-ink);
-  font-size: 0.74rem;
+  font-size: 12px;
 }
 
 /* ---- split panes ---- */
@@ -341,14 +341,14 @@
 .code-split__pane-side {
   flex: none;
   color: var(--mroom-ink-3);
-  font-size: 0.68rem;
+  font-size: 12px;
   font-weight: 600;
 }
 
 .code-split__pane-title {
   margin: 0;
   overflow: hidden;
-  font-size: 0.82rem;
+  font-size: max(12px, 0.82rem);
   font-weight: 650;
   line-height: 1.25;
   text-overflow: ellipsis;
@@ -367,7 +367,7 @@
   align-items: center;
   gap: 0.38rem;
   color: var(--mroom-ink-2);
-  font-size: 0.7rem;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -396,7 +396,7 @@
   background: color-mix(in srgb, var(--mroom-ink) 7%, transparent);
   color: var(--mroom-ink-2);
   font-family: var(--mroom-mono);
-  font-size: 0.64rem;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.04em;
 }
@@ -429,7 +429,7 @@
   border-radius: 0;
   background: transparent;
   box-shadow: none;
-  font-size: 0.78rem;
+  font-size: max(12px, 0.78rem);
   line-height: 1.56;
   tab-size: 2;
   -moz-tab-size: 2;
@@ -529,7 +529,7 @@
   border-radius: 0.35rem;
   background: var(--split-tone);
   color: var(--split-on-tone);
-  font: 700 0.6rem/1 var(--mroom-mono);
+  font: 700 12px/1 var(--mroom-mono);
   font-variant-numeric: tabular-nums;
   opacity: 0.9;
 }
@@ -680,7 +680,7 @@
   background: color-mix(in srgb, var(--mroom-surface-2) 65%, var(--mroom-surface));
   color: var(--mroom-ink);
   font: inherit;
-  font-size: 0.78rem;
+  font-size: max(12px, 0.78rem);
   font-weight: 600;
   cursor: pointer;
   transition:
@@ -807,7 +807,7 @@
   border-radius: 0.42rem;
   background: var(--split-tone);
   color: var(--split-on-tone);
-  font: 700 0.68rem/1 var(--mroom-mono);
+  font: 700 12px/1 var(--mroom-mono);
   font-variant-numeric: tabular-nums;
 }
 
@@ -824,14 +824,14 @@
 
 .code-split__part-label {
   overflow: hidden;
-  font-size: 0.76rem;
+  font-size: max(12px, 0.76rem);
   font-weight: 620;
   text-overflow: ellipsis;
 }
 
 .code-split__part-lines {
   color: var(--mroom-ink-2);
-  font: 0.64rem/1.3 var(--mroom-mono);
+  font: 12px/1.3 var(--mroom-mono);
   font-variant-numeric: tabular-nums;
 }
 
@@ -839,7 +839,7 @@
   flex: none;
   margin: 0;
   color: var(--mroom-ink-3);
-  font-size: 0.66rem;
+  font-size: 12px;
   white-space: nowrap;
 }
 
@@ -851,7 +851,7 @@
   margin-inline-end: 0.14rem;
   border: 1px solid var(--mroom-edge-strong);
   border-radius: 0.28rem;
-  font: 600 0.62rem/1.35 var(--mroom-mono);
+  font: 600 12px/1.35 var(--mroom-mono);
 }
 
 .code-split__none {
@@ -861,7 +861,7 @@
   gap: 0.5rem 0.8rem;
   margin: 0;
   color: var(--mroom-ink-2);
-  font-size: 0.8rem;
+  font-size: max(12px, 0.8rem);
 }
 
 .code-split__none button {
@@ -874,7 +874,7 @@
   background: var(--mroom-accent-soft);
   color: var(--mroom-accent-ink);
   font: inherit;
-  font-size: 0.76rem;
+  font-size: max(12px, 0.76rem);
   font-weight: 600;
   cursor: pointer;
 }
@@ -929,14 +929,14 @@
 
 .code-split__pane-caption .mroom-page__turn {
   margin: 0.1rem 0 0;
-  font-size: 0.74rem;
+  font-size: 12px;
 }
 
 /* Compact width inside narrow stages */
 @container code-split (max-width: 900px) {
   .code-split__sheet .highlighted-code.piece-code,
   .code-split__sheet .highlighted-code {
-    font-size: 0.73rem;
+    font-size: 12px;
   }
 
   .code-split__legend {

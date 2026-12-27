@@ -28,7 +28,7 @@ const SCENE_CLASSES: RoomSceneClassNames = {
   canvasRoot: 'relative size-full',
   host: 'relative size-full',
   focusButton:
-    'absolute top-3 right-3 z-[2] rounded-[var(--radius,6px)] border border-border-overlay bg-overlay/90 px-3 py-1.5 text-xs font-medium text-text shadow-sm backdrop-blur hover:bg-overlay focus-visible:outline-2 focus-visible:outline-[var(--eh,currentColor)] disabled:opacity-45',
+    'absolute top-3 right-3 z-[2] rounded-[var(--radius,6px)] border border-border-overlay bg-overlay/90 px-3 py-1.5 text-[12px] font-medium text-text shadow-sm backdrop-blur hover:bg-overlay focus-visible:outline-2 focus-visible:outline-[var(--eh,currentColor)] disabled:opacity-45',
   status:
     'absolute inset-0 z-[1] grid place-items-center bg-overlay/90 p-6 text-center text-sm text-text',
 };
@@ -151,7 +151,7 @@ export function CityWorldStage({
           <div className="flex min-w-0 items-center gap-2">
             {onExit ? (
               <Btn
-                icon={<ArrowLeftIcon aria-hidden="true" className="rtl:-scale-x-100" />}
+                icon={<ArrowLeftIcon aria-hidden="true" className="size-4 rtl:-scale-x-100" />}
                 onClick={onExit}
               >
                 All Worlds
@@ -171,14 +171,14 @@ export function CityWorldStage({
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-1.5">
+          <div className="flex w-full items-center gap-1.5 sm:w-auto">
             <select
               id="city-district-select"
               name="district"
               aria-label="Choose a district"
               value={room.id}
               onChange={(event) => selectChamber(event.target.value)}
-              className={cn(INPUT_CLS, 'w-48 max-w-full cursor-pointer pe-7 sm:w-56')}
+              className={cn(INPUT_CLS, 'min-w-0 flex-1 cursor-pointer pe-7 sm:w-56 sm:flex-none')}
             >
               {city.rooms.map((entry) => (
                 <option key={entry.id} value={entry.id}>
@@ -187,14 +187,14 @@ export function CityWorldStage({
               ))}
             </select>
             <Btn
-              icon={<ChevronLeftIcon aria-hidden="true" className="rtl:-scale-x-100" />}
+              icon={<ChevronLeftIcon aria-hidden="true" className="size-4 rtl:-scale-x-100" />}
               onClick={() => selectChamber(previous.id)}
               title="Previous district (←)"
               aria-label="Previous district"
               aria-keyshortcuts="ArrowLeft"
             />
             <Btn
-              icon={<ChevronRightIcon aria-hidden="true" className="rtl:-scale-x-100" />}
+              icon={<ChevronRightIcon aria-hidden="true" className="size-4 rtl:-scale-x-100" />}
               onClick={() => selectChamber(next.id)}
               title="Next district (→)"
               aria-label="Next district"
@@ -203,9 +203,9 @@ export function CityWorldStage({
             <Btn
               icon={
                 guideOpen ? (
-                  <PanelRightCloseIcon aria-hidden="true" className="rtl:-scale-x-100" />
+                  <PanelRightCloseIcon aria-hidden="true" className="size-4 rtl:-scale-x-100" />
                 ) : (
-                  <PanelRightOpenIcon aria-hidden="true" className="rtl:-scale-x-100" />
+                  <PanelRightOpenIcon aria-hidden="true" className="size-4 rtl:-scale-x-100" />
                 )
               }
               onClick={toggleGuide}

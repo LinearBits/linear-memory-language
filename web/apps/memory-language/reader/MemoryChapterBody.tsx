@@ -48,6 +48,9 @@ export function MemoryChapterBody({
 
   const roomsHref = '/learn/memory/rooms';
 
+  // The drawer opens over a page that has its own h1.
+  const Title = breadcrumbs ? 'h1' : 'h2';
+
   return (
     <div
       className="memory-language-chapter"
@@ -64,7 +67,7 @@ export function MemoryChapterBody({
 
         <header className="memory-language-chapter__hero">
           <p>{chapter.eyebrow}</p>
-          <h1>{chapter.title}</h1>
+          <Title>{chapter.title}</Title>
           <div>
             <span>{countLabel(chapter.questions.length, 'picture quiz', 'picture quizzes')}</span>
             <span>Free for everyone</span>

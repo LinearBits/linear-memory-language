@@ -143,7 +143,7 @@ export function AssetCard({ asset }: { asset: ReviewAsset }) {
         <p className="mlreview-no-photo">No picture is indexed for this asset.</p>
       )}
       {asset.photos.length > 1 ? (
-        <div className="mlreview-choices" aria-label={`${asset.title} photo options`}>
+        <div className="mlreview-choices" role="group" aria-label={`${asset.title} photo options`}>
           {asset.photos.map((photo, index) => (
             <button
               tabIndex={0}

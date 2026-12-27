@@ -46,7 +46,7 @@
   background: var(--ml-panel2);
   color: var(--ml-green-ink);
   font-family: var(--ml-mono);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -114,7 +114,7 @@
   background: var(--ml-panel3);
   color: var(--ml-mut);
   font-family: var(--ml-mono);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
 }
 
@@ -161,7 +161,7 @@
   background: transparent;
   color: var(--ml-green-ink);
   cursor: pointer;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 600;
 }
 
@@ -180,7 +180,7 @@
   border-radius: 0 8px 8px 0;
   background: var(--ml-green-deep);
   color: var(--ml-ink);
-  font-size: 11.5px;
+  font-size: 12px;
   line-height: 1.45;
 }
 
@@ -202,7 +202,7 @@
   place-items: center;
   border-radius: 7px;
   background: var(--ml-panel3);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .mlbible-feedback strong {
@@ -213,7 +213,7 @@
 .mlbible-feedback p {
   margin: 3px 0 0;
   color: var(--ml-mut);
-  font-size: 11.5px;
+  font-size: 12px;
   line-height: 1.5;
 }
 
@@ -268,7 +268,7 @@
   border-top: 1px solid var(--ml-line);
   color: var(--ml-dim);
   font-family: var(--ml-mono);
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.09em;
   text-transform: uppercase;
 }
@@ -532,7 +532,7 @@
   background: var(--ml-panel2);
   color: var(--ml-green-ink);
   font-family: var(--ml-mono);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -557,7 +557,7 @@
   display: block;
   margin: 5px 0 8px;
   color: var(--ml-green-ink);
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -578,7 +578,7 @@
   background: var(--ml-panel2);
   color: var(--ml-green-ink);
   font-family: var(--ml-mono);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.4;
 }
 
@@ -649,7 +649,7 @@
   display: block;
   margin-bottom: 2px;
   font-family: var(--ml-mono);
-  font-size: 9.5px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -694,7 +694,7 @@
 .mlbible-pillars__code-map dt {
   color: var(--ml-dim);
   font-family: var(--ml-mono);
-  font-size: 9.5px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -707,7 +707,7 @@
 .mlbible-pillars__code-map code {
   color: var(--ml-green-ink);
   font-family: var(--ml-mono);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.35;
 }
 
@@ -781,7 +781,7 @@
   display: block;
   margin: 5px 0 8px;
   color: var(--ml-green-ink);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.06em;
   line-height: 1.35;
@@ -850,7 +850,7 @@
   padding: 6px 0;
   color: var(--ml-green-ink);
   font-family: var(--ml-mono);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   text-decoration: none;
 }
@@ -895,7 +895,7 @@
 .mlquiz-launch-card__eyebrow {
   color: var(--ml-dim);
   font-family: var(--ml-mono);
-  font-size: 9.5px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -924,7 +924,7 @@
 .mlquiz-launch-card__score small {
   color: var(--ml-dim);
   font-family: var(--ml-mono);
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 700;
 }
 

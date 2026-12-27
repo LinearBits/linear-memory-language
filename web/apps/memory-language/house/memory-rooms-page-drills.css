@@ -53,7 +53,7 @@
 .mroom-blitz__progress {
   margin: 0;
   color: var(--mroom-ink-3);
-  font-size: 0.76rem;
+  font-size: max(12px, 0.76rem);
   font-variant-numeric: tabular-nums;
 }
 
@@ -159,7 +159,7 @@
 
 .mroom-blitz__plate p span {
   max-width: 26rem;
-  font-size: 0.82rem;
+  font-size: max(12px, 0.82rem);
 }
 
 /* Reserved height. The turn arrives on a keypress, and a box that grows on
@@ -184,7 +184,7 @@
 
 .mroom-blitz__turn span {
   color: var(--mroom-ink-2);
-  font-size: 0.82rem;
+  font-size: max(12px, 0.82rem);
   line-height: 1.45;
 }
 
@@ -205,7 +205,7 @@
   background: var(--mroom-surface-2);
   color: var(--mroom-ink);
   font: inherit;
-  font-size: 0.8rem;
+  font-size: max(12px, 0.8rem);
   font-weight: 600;
   cursor: pointer;
   transition:
@@ -236,7 +236,7 @@
 .mroom-blitz__grade small {
   margin-left: auto;
   color: var(--mroom-ink-3);
-  font-size: 0.7rem;
+  font-size: 12px;
 }
 
 .mroom-blitz__summary {
@@ -275,7 +275,7 @@
   background: transparent;
   color: var(--mroom-ink);
   font: inherit;
-  font-size: 0.82rem;
+  font-size: max(12px, 0.82rem);
   text-align: left;
   cursor: pointer;
   transition:
@@ -290,7 +290,7 @@
 
 .mroom-blitz__misses small {
   color: var(--mroom-ink-3);
-  font-size: 0.7rem;
+  font-size: 12px;
 }
 
 /* --------------------------------------------------------- session planner */
@@ -311,7 +311,7 @@
 .mroom-plan__idle > p {
   margin: 0;
   color: var(--mroom-ink-2);
-  font-size: 0.78rem;
+  font-size: max(12px, 0.78rem);
   line-height: 1.5;
 }
 
@@ -332,7 +332,7 @@
   background: transparent;
   color: var(--mroom-ink-2);
   font: inherit;
-  font-size: 0.76rem;
+  font-size: max(12px, 0.76rem);
   font-variant-numeric: tabular-nums;
   cursor: pointer;
   transition:
@@ -356,13 +356,13 @@
    preview is the quiet line under the loud one. */
 .mroom-plan__idle > p.mroom-plan__preview {
   color: var(--mroom-ink-3);
-  font-size: 0.74rem;
+  font-size: 12px;
 }
 
 .mroom-plan__progress {
   margin: 0;
   color: var(--mroom-accent-ink);
-  font-size: 0.78rem;
+  font-size: max(12px, 0.78rem);
   font-variant-numeric: tabular-nums;
 }
 
@@ -411,7 +411,7 @@
 .mroom-plan__row strong {
   min-width: 0;
   overflow: hidden;
-  font-size: 0.8rem;
+  font-size: max(12px, 0.8rem);
   font-weight: 560;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -446,7 +446,7 @@
   border: 1px solid var(--mroom-edge);
   border-radius: 999px;
   color: var(--mroom-ink-3);
-  font-size: 0.62rem;
+  font-size: 12px;
   letter-spacing: 0.03em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -496,7 +496,7 @@
   background: var(--mroom-surface-2);
   color: var(--mroom-ink);
   font: inherit;
-  font-size: 0.76rem;
+  font-size: max(12px, 0.76rem);
   font-weight: 600;
   cursor: pointer;
   transition:
@@ -526,7 +526,7 @@
 .mroom-plan__wrap h3 {
   margin: 0;
   color: var(--mroom-ink-2);
-  font-size: 0.7rem;
+  font-size: 12px;
   font-weight: 620;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -535,7 +535,7 @@
 .mroom-plan__wrap p {
   margin: 0;
   color: var(--mroom-ink-2);
-  font-size: 0.78rem;
+  font-size: max(12px, 0.78rem);
   line-height: 1.5;
 }
 
@@ -545,7 +545,7 @@
   margin: 0;
   padding-left: 1rem;
   color: var(--mroom-ink-3);
-  font-size: 0.76rem;
+  font-size: max(12px, 0.76rem);
 }
 
 /* ------------------------------------------------------------ house record */
@@ -560,7 +560,7 @@
 .mroom-record h3 {
   margin: 0.3rem 0 0;
   color: var(--mroom-ink-2);
-  font-size: 0.7rem;
+  font-size: 12px;
   font-weight: 620;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -569,7 +569,7 @@
 .mroom-record p {
   margin: 0;
   color: var(--mroom-ink-2);
-  font-size: 0.76rem;
+  font-size: max(12px, 0.76rem);
   line-height: 1.5;
 }
 
@@ -577,12 +577,12 @@
    would outrank a lone class selector here. */
 .mroom-record .mroom-record__line,
 .mroom-record .mroom-record__streak {
-  font-size: 0.8rem;
+  font-size: max(12px, 0.8rem);
 }
 
 .mroom-record .mroom-record__summary {
   color: var(--mroom-ink-3);
-  font-size: 0.72rem;
+  font-size: 12px;
 }
 
 .mroom-record__stat {
@@ -613,12 +613,12 @@
 
 .mroom-record__box small {
   color: var(--mroom-ink-3);
-  font-size: 0.66rem;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
 
 .mroom-record__box .mroom-record__stat {
-  font-size: 0.72rem;
+  font-size: 12px;
   text-align: right;
 }
 
@@ -684,7 +684,7 @@
   .mroom-map__door {
     width: 1.8rem;
     height: 1.8rem;
-    font-size: 0.68rem;
+    font-size: 12px;
   }
 
   .mroom-jump {

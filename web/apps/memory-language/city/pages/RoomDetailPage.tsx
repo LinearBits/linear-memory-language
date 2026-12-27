@@ -189,7 +189,7 @@ export default function RoomDetailPage() {
         actions={
           <ButtonLink
             to={LIBRARY_PATH}
-            icon={<ArrowLeftIcon aria-hidden="true" className="rtl:-scale-x-100" />}
+            icon={<ArrowLeftIcon aria-hidden="true" className="size-4 rtl:-scale-x-100" />}
           >
             Room library
           </ButtonLink>
@@ -258,14 +258,14 @@ export default function RoomDetailPage() {
           </Btn>
           <ButtonLink
             to={LIBRARY_PATH}
-            icon={<ArrowLeftIcon aria-hidden="true" className="rtl:-scale-x-100" />}
+            icon={<ArrowLeftIcon aria-hidden="true" className="size-4 rtl:-scale-x-100" />}
           >
             Room library
           </ButtonLink>
           {previous && (
             <ButtonLink
               to={roomPath(previous.id)}
-              icon={<ChevronLeftIcon aria-hidden="true" className="rtl:-scale-x-100" />}
+              icon={<ChevronLeftIcon aria-hidden="true" className="size-4 rtl:-scale-x-100" />}
               title={`${titleCase(previous.title)} (←)`}
               aria-keyshortcuts="ArrowLeft"
             >
@@ -276,7 +276,7 @@ export default function RoomDetailPage() {
           {next && (
             <ButtonLink
               to={roomPath(next.id)}
-              icon={<ChevronRightIcon aria-hidden="true" className="rtl:-scale-x-100" />}
+              icon={<ChevronRightIcon aria-hidden="true" className="size-4 rtl:-scale-x-100" />}
               title={`${titleCase(next.title)} (→)`}
               aria-keyshortcuts="ArrowRight"
             >

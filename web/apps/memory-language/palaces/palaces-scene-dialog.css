@@ -54,9 +54,9 @@
 
 .erp-palaces .scene-dialog__object span {
   color: var(--game-accent);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 900;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
@@ -84,9 +84,9 @@
 
 .erp-palaces .scene-dialog__problem > span {
   color: var(--game-accent);
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 900;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
@@ -95,6 +95,10 @@
   color: var(--pl-e4e8ed);
   font-size: 13px;
   line-height: 1.52;
+}
+
+.erp-palaces .scene-dialog__problem + .scene-dialog__recall {
+  margin-top: 14px;
 }
 
 .erp-palaces .scene-dialog__dossier {
@@ -114,9 +118,9 @@
 .erp-palaces .scene-dialog__code-shape > span,
 .erp-palaces .scene-dialog__traps > span {
   color: var(--game-accent);
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 900;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
@@ -129,7 +133,7 @@
 
 .erp-palaces .scene-dialog__dossier-heading strong {
   color: var(--pl-aeb7c5);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.01em;
   text-align: right;
@@ -199,7 +203,7 @@
 
 .erp-palaces .scene-dialog__example dt {
   color: var(--pl-8994a5);
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -209,7 +213,7 @@
   margin: 0;
   color: var(--pl-edf0f4);
   font-family: var(--font-mono), monospace;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.38;
   overflow-wrap: anywhere;
 }
@@ -247,7 +251,7 @@
   border-radius: 50%;
   color: var(--game-accent);
   content: counter(solution-step);
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 900;
 }
 
@@ -265,7 +269,7 @@
   margin: 7px 0 0;
   color: var(--pl-dce3eb);
   font-family: var(--font-mono), monospace;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.45;
 }
 
@@ -276,7 +280,7 @@
 .erp-palaces .scene-dialog__complexity strong {
   color: var(--pl-98a5b8);
   font-family: var(--font-sans), Arial, sans-serif;
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -289,7 +293,7 @@
 .erp-palaces .scene-dialog__code-shape code {
   color: var(--pl-d7f7f1);
   font-family: var(--font-mono), monospace;
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.5;
   overflow-wrap: anywhere;
   white-space: pre-wrap;
@@ -362,7 +366,7 @@
 
 .erp-palaces .mastery-panel__actions {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   gap: 10px;
   margin-top: 30px;
 }
@@ -374,7 +378,7 @@
   background: rgba(255, 255, 255, 0.06);
   color: var(--pl-f1f2f4);
   cursor: pointer;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 900;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -716,7 +720,7 @@
 }
 
 @media (pointer: fine) {
-  @container palace-game (min-height: 820px) {
+  @container palace-game (min-width: 821px) and (min-height: 820px) {
     .erp-palaces .palace-game__keyboard-hint {
       display: flex;
     }

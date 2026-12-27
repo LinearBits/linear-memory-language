@@ -24,7 +24,7 @@
   );
   color: var(--mroom-ink);
   font: inherit;
-  font-size: 0.75rem;
+  font-size: 12px;
   font-weight: 650;
   letter-spacing: 0.01em;
   cursor: pointer;
@@ -48,7 +48,7 @@
 
 .mroom-strip__walk kbd {
   font-family: var(--mroom-mono);
-  font-size: 0.62rem;
+  font-size: 12px;
   color: var(--mroom-ink-3);
   padding: 0.05rem 0.25rem;
   border-radius: 3px;
@@ -72,7 +72,7 @@
 
 .mroom-strip__count {
   padding-inline: 0.4rem;
-  font-size: 0.72rem;
+  font-size: 12px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   color: var(--mroom-ink);
@@ -120,7 +120,7 @@
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   color: var(--mroom-ink);
-  font-size: 0.72rem;
+  font-size: 12px;
   font-weight: 600;
 }
 
@@ -140,7 +140,7 @@
   background: color-mix(in srgb, var(--mroom-accent) 24%, transparent);
   color: var(--mroom-ink);
   font: inherit;
-  font-size: 0.7rem;
+  font-size: 12px;
   font-weight: 650;
   cursor: pointer;
   transition: all 140ms var(--mroom-ease);
@@ -158,7 +158,7 @@
 
 .mroom-strip__done kbd {
   font-family: var(--mroom-mono);
-  font-size: 0.6rem;
+  font-size: 12px;
   color: var(--mroom-ink-2);
 }
 
@@ -185,7 +185,7 @@
   background: color-mix(in srgb, var(--mroom-surface) 55%, transparent);
   color: var(--mroom-ink-2);
   font: inherit;
-  font-size: 0.71rem;
+  font-size: 12px;
   font-weight: 520;
   white-space: nowrap;
   cursor: pointer;
@@ -212,7 +212,7 @@
     color-mix(in srgb, var(--mroom-accent) 65%, #0a1f16) 100%
   );
   color: var(--mroom-on-plate);
-  font-size: 0.6rem;
+  font-size: 12px;
   font-weight: 700;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
 }
@@ -255,7 +255,7 @@
 .mroom-rail__recall-log {
   display: block;
   margin-top: 0.25rem;
-  font-size: 0.7rem;
+  font-size: 12px;
   color: var(--mroom-accent-ink);
 }
 
@@ -264,7 +264,7 @@
   padding: 0.45rem 0.6rem;
   border: 1px solid color-mix(in srgb, var(--danger, #e5484d) 45%, transparent);
   border-radius: 0.5rem;
-  font-size: 0.72rem;
+  font-size: 12px;
   line-height: 1.4;
 }
 
@@ -284,7 +284,7 @@
   background: color-mix(in srgb, var(--mroom-surface) 60%, transparent);
   color: var(--mroom-ink-2);
   font: inherit;
-  font-size: 0.72rem;
+  font-size: 12px;
   font-weight: 600;
   cursor: pointer;
   transition: all 140ms var(--mroom-ease);
@@ -332,7 +332,7 @@
   background: transparent;
   color: var(--mroom-ink-3);
   font: inherit;
-  font-size: 0.7rem;
+  font-size: 12px;
   cursor: pointer;
 }
 
@@ -489,12 +489,12 @@
   border: 1px solid var(--mroom-edge, #2b3339);
   border-radius: 0.35rem;
   font-family: var(--mroom-mono, ui-monospace, monospace);
-  font-size: 0.7rem;
+  font-size: 12px;
 }
 
 .mroom-help__keys dd {
   margin: 0;
-  font-size: 0.78rem;
+  font-size: max(12px, 0.78rem);
   color: var(--mroom-ink-2, var(--text-2, #a9b1b8));
 }
 
@@ -610,18 +610,18 @@
 }
 
 .mroom-dots__prompt small {
-  font-size: 0.62rem;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
   opacity: 0.72;
 }
 
 .mroom-dots__prompt strong {
-  font-size: 0.8rem;
+  font-size: max(12px, 0.8rem);
   font-weight: 620;
 }
 
 .mroom-dots__prompt span {
-  font-size: 0.74rem;
+  font-size: 12px;
   line-height: 1.4;
   opacity: 0.88;
 }
@@ -632,7 +632,7 @@
   margin: 0;
   max-width: min(24rem, 82%);
   padding: 0.3rem 0.7rem;
-  font-size: 0.76rem;
+  font-size: max(12px, 0.76rem);
   font-weight: 600;
   text-align: center;
   translate: -50% 0;
@@ -673,7 +673,7 @@
 }
 
 .mroom-dots__done span {
-  font-size: 0.76rem;
+  font-size: max(12px, 0.76rem);
   line-height: 1.45;
   opacity: 0.85;
 }
@@ -684,7 +684,7 @@
   padding: 0.22rem 0.62rem;
   border-radius: 999px;
   font: inherit;
-  font-size: 0.7rem;
+  font-size: 12px;
   font-weight: 600;
   cursor: pointer;
   transition:
@@ -711,7 +711,7 @@
   padding: 0.28rem 0.8rem;
   border-radius: 999px;
   font: inherit;
-  font-size: 0.74rem;
+  font-size: 12px;
   font-weight: 600;
   cursor: pointer;
   translate: -50% 0;
@@ -754,7 +754,7 @@
   padding: 0.06rem 0.35rem;
   border-radius: 999px;
   background: color-mix(in srgb, var(--mroom-plate-ground) 88%, transparent);
-  font-size: 0.62rem;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   translate: -50% 0;
@@ -842,7 +842,7 @@
   align-items: center;
   gap: 0.3rem;
   color: var(--mroom-ink-3);
-  font-size: 0.64rem;
+  font-size: 12px;
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
@@ -854,7 +854,7 @@
 
 .mroom-notes__authored span {
   color: var(--mroom-accent-ink);
-  font-size: 0.8rem;
+  font-size: max(12px, 0.8rem);
   font-style: italic;
   line-height: 1.45;
 }
@@ -863,7 +863,7 @@
    placeholder disappears the moment there is anything to read it against. */
 .mroom-notes__label {
   color: var(--mroom-ink-2);
-  font-size: 0.72rem;
+  font-size: 12px;
   font-weight: 620;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -878,7 +878,7 @@
   background: var(--mroom-surface-2);
   color: var(--mroom-ink);
   font: inherit;
-  font-size: 0.82rem;
+  font-size: max(12px, 0.82rem);
   line-height: 1.5;
   /* Vertical only. The rail is a fixed column and a horizontal drag would put
      the field outside it. */
@@ -914,13 +914,13 @@
 
 .mroom-notes__count {
   color: var(--mroom-ink-3);
-  font-size: 0.68rem;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
 
 .mroom-notes__state {
   color: var(--mroom-accent-ink);
-  font-size: 0.7rem;
+  font-size: 12px;
 }
 
 .mroom-notes__actions button {
@@ -931,7 +931,7 @@
   background: transparent;
   color: var(--mroom-ink-2);
   font: inherit;
-  font-size: 0.7rem;
+  font-size: 12px;
   cursor: pointer;
   transition:
     color 140ms ease,

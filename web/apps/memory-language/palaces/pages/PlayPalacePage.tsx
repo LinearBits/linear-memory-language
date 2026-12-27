@@ -11,7 +11,7 @@ function GalleryLink() {
   return (
     <ButtonLink
       to={PALACES_HOME}
-      icon={<ArrowLeftIcon aria-hidden="true" className="rtl:-scale-x-100" />}
+      icon={<ArrowLeftIcon aria-hidden="true" className="size-4 rtl:-scale-x-100" />}
     >
       Palace gallery
     </ButtonLink>

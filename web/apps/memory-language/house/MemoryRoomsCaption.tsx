@@ -33,12 +33,12 @@ export function MemoryRoomsCaption({
   detail?: ReactNode;
   launches?: ReactNode;
   titleClassName?: string;
-  headingLevel?: 1 | 3;
+  headingLevel?: 1 | 2 | 3;
   density?: MemoryRoomsCaptionDensity;
   className?: string;
   concealIdentity?: boolean;
 }>) {
-  const Title = headingLevel === 3 ? 'h3' : 'h1';
+  const Title = `h${headingLevel}` as const;
   const topicLabel = door.previewDomain ?? door.topicTitle;
   const crumb = `${door.courseTitle} › ${topicLabel}`;
   const densityClass = density === 'full' ? '' : `mroom-page__caption--${density}`;
