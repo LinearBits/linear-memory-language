@@ -276,6 +276,12 @@ function BlitzSweepRun({
 
   const onKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
     if (state.phase === 'done') return;
+    // Holding Enter would click the button under focus again and again, and
+    // grade the rest of the sweep unseen.
+    if (event.repeat) {
+      if (event.key === ' ' || event.key === 'Enter') event.preventDefault();
+      return;
+    }
     // A focused button owns its own Space and Enter — swallowing them here
     // would make Pause reveal the turn instead of pausing.
     const onControl =
@@ -347,7 +353,7 @@ function BlitzSweepRun({
             ref={pauseRef}
             type="button"
             aria-label={state.paused ? 'Resume the sweep' : 'Pause the sweep'}
-            aria-pressed={state.paused}
+            data-paused={state.paused ? 'true' : undefined}
             aria-keyshortcuts="Space"
             onClick={() =>
               setState((current) =>

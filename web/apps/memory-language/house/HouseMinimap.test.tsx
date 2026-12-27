@@ -144,7 +144,7 @@ describe('HouseMinimap', () => {
       />,
     );
 
-    const head = screen.getByRole('button', { name: /not just Arrays/ });
+    const head = screen.getByRole('button', { name: /only the Arrays wing/ });
     expect(head.getAttribute('aria-pressed')).toBe('true');
     fireEvent.click(head);
     expect(onScope).toHaveBeenLastCalledWith(NO_WALK_SCOPE);

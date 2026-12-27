@@ -258,6 +258,17 @@ describe('BlitzSweep', () => {
     expect(screen.getByText(/Room 2 of 2/)).toBeTruthy();
   });
 
+  it('ignores a held key, which would grade the rest of the sweep unseen', () => {
+    render(<BlitzSweep open onClose={vi.fn()} walk={TWO} startAt="two-sum" />);
+    fireEvent.keyDown(panel(), { key: ' ', repeat: true });
+    expect(screen.queryByText(view.turn)).toBeNull();
+    fireEvent.keyDown(panel(), { key: ' ' });
+    fireEvent.keyDown(panel(), { key: 'm', repeat: true });
+    expect(drillScoresFor('two-sum')).toEqual([]);
+    const got = screen.getByRole('button', { name: /Got it/ });
+    expect(fireEvent.keyDown(got, { key: 'Enter', repeat: true })).toBe(false);
+  });
+
   it('leaves Space and Enter to whichever control has focus', () => {
     render(<BlitzSweep open onClose={vi.fn()} walk={TWO} startAt="two-sum" />);
     const pause = screen.getByRole('button', { name: /Pause the sweep/ });

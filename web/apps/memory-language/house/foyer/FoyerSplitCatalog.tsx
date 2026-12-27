@@ -1,4 +1,4 @@
-import { useMemo, useState, type ReactNode } from 'react';
+import { useMemo, useRef, useState, type ReactNode } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useAppRuntime } from '@/lib/runtime/RuntimeContext';
 import { LayoutGridIcon, ListIcon } from 'lucide-react';
@@ -47,10 +47,13 @@ const VIEW_OPTIONS = [
 export interface FoyerSplitCatalogProps {
   readonly doors: readonly FoyerCatalogDoor[];
   readonly wings: readonly FoyerWingEntry[];
-  readonly dueCount: number;
   readonly onOpenDoor: (itemId: string) => void;
   readonly onOpenPalette: () => void;
   readonly queueContent: ReactNode;
+}
+
+function isDueOrFading(door: FoyerCatalogDoor): boolean {
+  return door.state === 'faded' || door.state === 'fading';
 }
 
 function formatSettingLabel(setting: string | undefined): string | undefined {
@@ -65,7 +68,6 @@ function formatSettingLabel(setting: string | undefined): string | undefined {
 export function FoyerSplitCatalog({
   doors,
   wings,
-  dueCount,
   onOpenDoor,
   onOpenPalette,
   queueContent,
@@ -73,6 +75,7 @@ export function FoyerSplitCatalog({
   const runtime = useAppRuntime();
   const [selectedWing, setSelectedWing] = useState<string>('all');
   const [query, setQuery] = useState('');
+  const searchRef = useRef<HTMLInputElement>(null);
   const [view, setView] = usePref<'grid' | 'list'>('mroom.foyer.view', 'grid');
 
   const catalogQuery = useQuery(
@@ -119,10 +122,12 @@ export function FoyerSplitCatalog({
     return index;
   }, [catalogMap, doors]);
 
+  const dueCount = useMemo(() => doors.filter(isDueOrFading).length, [doors]);
+
   const filtered = useMemo(() => {
     const needle = searchable(query);
     return doors.filter((door) => {
-      if (selectedWing === 'due' && door.state !== 'faded' && door.state !== 'fading') {
+      if (selectedWing === 'due' && !isDueOrFading(door)) {
         return false;
       }
       if (selectedWing !== 'all' && selectedWing !== 'due' && door.courseId !== selectedWing) {
@@ -157,7 +162,7 @@ export function FoyerSplitCatalog({
                 <span>{doors.length}</span>
               </button>
             </li>
-            {dueCount > 0 ? (
+            {dueCount > 0 || selectedWing === 'due' ? (
               <li>
                 <button
                   tabIndex={0}
@@ -196,11 +201,14 @@ export function FoyerSplitCatalog({
         <div className="mroom-foyer__catalog-bar">
           <div>
             <h2>{activeWingTitle}</h2>
-            <p className="mroom-foyer__note">{countLabel(filtered.length, 'room')}</p>
+            <p className="mroom-foyer__note" role="status">
+              {countLabel(filtered.length, 'room')}
+            </p>
           </div>
           <div className="mroom-foyer__catalog-controls">
             <SearchField
               value={query}
+              inputRef={searchRef}
               onChange={setQuery}
               onClear={() => setQuery('')}
               label="Filter rooms and scenes"
@@ -235,6 +243,7 @@ export function FoyerSplitCatalog({
                 onClick={() => {
                   setQuery('');
                   setSelectedWing('all');
+                  searchRef.current?.focus();
                 }}
               >
                 Reset filters

@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import alphabetRaw from '../data/alphabet.json';
 import alphabetDiorama from '../assets/showcase/alphabet-diorama.jpg';
 import type { AlphabetEntry } from '../data/types';
+import { useCopy } from '../useCopy';
 import { IconCheck, IconCopy, IconSearch } from '../components/Icons';
 import { Modal } from '../components/Modal';
 import { MarkdownView } from '../components/MarkdownView';
@@ -12,7 +13,7 @@ export function AlphabetPage() {
   const [kind, setKind] = useState<'all' | 'numeral' | 'letter'>('all');
   const [search, setSearch] = useState('');
   const [selected, setSelected] = useState<AlphabetEntry | null>(null);
-  const [copied, setCopied] = useState(false);
+  const { state: copyState, copy, reset } = useCopy();
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -24,20 +25,6 @@ export function AlphabetPage() {
         .includes(q);
     });
   }, [kind, search]);
-
-  const [copyError, setCopyError] = useState(false);
-
-  async function copyPrompt(text: string) {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopyError(false);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
-    } catch {
-      setCopyError(true);
-      window.setTimeout(() => setCopyError(false), 2400);
-    }
-  }
 
   return (
     <div className="container">
@@ -94,13 +81,13 @@ export function AlphabetPage() {
         </div>
       </div>
 
-      <p className="results-meta">
+      <p className="results-meta" role="status">
         Showing {filtered.length} of {scenes.length} memory pegs
       </p>
 
       {filtered.length === 0 ? (
         <div className="empty-state">
-          <h3>No pegs match “{search}”</h3>
+          <h3>{search.trim() ? `No pegs match “${search.trim()}”` : 'No pegs match these filters'}</h3>
           <p>Try searching for an object like “anchor”, “drum”, or a cast name like “tya”.</p>
           <button
             type="button"
@@ -121,7 +108,7 @@ export function AlphabetPage() {
               type="button"
               className="peg-card"
               onClick={() => {
-                setCopied(false);
+                reset();
                 setSelected(entry);
               }}
             >
@@ -152,10 +139,10 @@ export function AlphabetPage() {
                 <button
                   type="button"
                   className="btn btn-secondary btn-sm"
-                  onClick={() => copyPrompt(selected.prompt)}
+                  onClick={() => copy(selected.prompt)}
                 >
-                  {copied ? <IconCheck width={15} height={15} /> : <IconCopy width={15} height={15} />}
-                  {copied ? 'Prompt copied' : copyError ? 'Copy failed' : 'Copy prompt'}
+                  {copyState === 'copied' ? <IconCheck width={15} height={15} /> : <IconCopy width={15} height={15} />}
+                  <span aria-live="polite">{copyState === 'copied' ? 'Prompt copied' : copyState === 'failed' ? 'Copy failed' : 'Copy prompt'}</span>
                 </button>
               )}
             </>

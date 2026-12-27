@@ -287,6 +287,16 @@ describe('MemoryRoomDotsDrill', () => {
     expect(field.getAttribute('aria-label')).toContain('50 percent across, 50 percent down');
   });
 
+  it('ignores a held Enter, which would grade the remaining cues unseen', () => {
+    const field = renderDrill();
+    fireEvent.keyDown(field, { key: 'Enter' });
+    for (let press = 0; press < 8; press += 1) {
+      fireEvent.keyDown(field, { key: 'Enter', repeat: true });
+    }
+    expect(screen.getByText(/Cue 1 of 3/)).toBeTruthy();
+    expect(drillScoresFor('n-queens')).toHaveLength(0);
+  });
+
   it('lets a pointer learner advance without a keyboard', () => {
     const field = renderDrill();
     expect(screen.queryByRole('button', { name: 'Next cue' })).toBeNull();

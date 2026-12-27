@@ -608,6 +608,11 @@
   line-height: 1.6;
 }
 
+.erp-palaces .scene-dialog__save-note {
+  margin: 20px 34px 0;
+  font-size: 14px;
+}
+
 .erp-palaces .scene-dialog__actions {
   display: grid;
   grid-template-columns: 1fr 1fr;

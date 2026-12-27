@@ -79,7 +79,14 @@ function RoomNotesPanel({ itemId, authored }: Readonly<{ itemId: string; authore
 
   // A tab switch or a step to the next room unmounts this panel mid-debounce;
   // without the flush the last half-second of typing is simply gone.
-  useEffect(() => flush, [flush]);
+  // Closing the page unmounts nothing, so that case is caught here.
+  useEffect(() => {
+    window.addEventListener('pagehide', flush);
+    return () => {
+      window.removeEventListener('pagehide', flush);
+      flush();
+    };
+  }, [flush]);
 
   // Adopt a note rewritten in another tab — unless this is the field being
   // typed into, where the incoming value would swallow the keystroke in

@@ -107,7 +107,7 @@
   color: var(--mroom-ink);
 }
 
-.mroom-blitz__head button[aria-pressed='true'] {
+.mroom-blitz__head button[data-paused='true'] {
   border-color: color-mix(in srgb, var(--mroom-accent) 45%, transparent);
   background: var(--mroom-accent-soft);
   color: var(--mroom-ink);
@@ -300,6 +300,10 @@
   align-content: start;
   gap: 0.5rem;
   padding: 0.55rem 0.7rem 0.7rem;
+}
+
+.mroom-plan:focus {
+  outline: none;
 }
 
 .mroom-plan__idle {

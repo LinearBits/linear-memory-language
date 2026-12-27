@@ -214,3 +214,34 @@ describe('palace game', () => {
     expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Return to the room' }));
   });
 });
+
+describe('palace scene dialog', () => {
+  const openFirstScene = () => {
+    render(<PalaceGame palace={palace} onExit={() => undefined} />);
+    frames(50);
+    fireEvent.click(screen.getByRole('button', { name: /Room 1(?!\d)/, hidden: true }));
+    frames(600);
+    const { title } = palace.rooms[0]!.scenes[0]!;
+    fireEvent.click(screen.getByRole('button', { name: new RegExp(title), hidden: true }));
+    frames(50);
+  };
+
+  it('says on screen when a remembered scene could not be saved', () => {
+    openFirstScene();
+    fireEvent.click(screen.getByRole('button', { name: 'Reveal the answer' }));
+    vi.spyOn(window, 'localStorage', 'get').mockImplementation(() => {
+      throw new Error('storage blocked');
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Mark as remembered' }));
+    expect(screen.getByRole('dialog').textContent).toContain(
+      'This browser could not save your progress',
+    );
+  });
+
+  it('brings Tab back into the dialog when focus has left it', () => {
+    openFirstScene();
+    (document.activeElement as HTMLElement | null)?.blur();
+    fireEvent.keyDown(document.body, { key: 'Tab' });
+    expect(screen.getByRole('dialog').contains(document.activeElement)).toBe(true);
+  });
+});
