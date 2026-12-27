@@ -99,7 +99,8 @@ interface PalaceHudOverlaysProps {
   assetFailures: number;
   transition: RoomTransition | null;
   announcement: string;
-  onExit: () => void;
+  /** Left out when the page around the game already has a way back. */
+  onExit: (() => void) | undefined;
   onOpenScene: (scene: SceneVisual) => void;
   onBeginHallwayTransition: (target: HallwayTarget) => void;
   onActivateNearby: () => void;
@@ -150,17 +151,21 @@ export function PalaceHudOverlays({
   return (
     <>
       <header className="palace-game__topbar">
-        <button
-          tabIndex={0}
-          className="palace-game__exit"
-          type="button"
-          onClick={onExit}
-          aria-label="Return to palace gallery"
-          title="Palace gallery"
-        >
-          <span aria-hidden="true">←</span>
-          <span>Palace gallery</span>
-        </button>
+        {onExit ? (
+          <button
+            tabIndex={0}
+            className="palace-game__exit"
+            type="button"
+            onClick={onExit}
+            aria-label="Return to palace gallery"
+            title="Palace gallery"
+          >
+            <span aria-hidden="true">←</span>
+            <span>Palace gallery</span>
+          </button>
+        ) : (
+          <span />
+        )}
         <div className="palace-game__identity">
           <span>
             {hallwayArt
@@ -357,7 +362,7 @@ export function PalaceHudOverlays({
         </div>
       ) : assetFailures > 0 ? (
         <span className="palace-game__asset-note" aria-live="polite">
-          Illustrated fallback active
+          Some art did not load, so simple drawings stand in.
         </span>
       ) : null}
 

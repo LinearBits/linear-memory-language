@@ -39,7 +39,7 @@ export function PalaceGuide() {
             <li key={step.title} className="flex gap-3">
               <span
                 aria-hidden="true"
-                className="grid size-7 shrink-0 place-items-center rounded-full bg-[var(--eh,var(--accent))] text-xs font-semibold text-[var(--eh-contrast,var(--surface))]"
+                className="grid size-7 shrink-0 place-items-center rounded-full bg-[var(--eh,var(--accent))] text-[12px] font-semibold text-[var(--eh-contrast,var(--surface))]"
               >
                 {index + 1}
               </span>
@@ -56,7 +56,7 @@ export function PalaceGuide() {
           {CONTROLS.map((control) => (
             <div key={control.keys} className="contents">
               <dt>
-                <kbd className="rounded border border-edge bg-panel2 px-1.5 py-0.5 font-mono text-[0.7rem] whitespace-nowrap text-ink2">
+                <kbd className="rounded border border-edge bg-panel2 px-1.5 py-0.5 font-mono text-[12px] whitespace-nowrap text-ink2">
                   {control.keys}
                 </kbd>
               </dt>

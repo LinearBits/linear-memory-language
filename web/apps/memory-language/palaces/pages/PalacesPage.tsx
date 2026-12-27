@@ -95,7 +95,7 @@ export default function PalacesPage() {
                 text="Preferences"
               >
                 <div className="w-72 max-w-[calc(100vw-2rem)] p-1.5">
-                  <p className="mb-1.5 text-xs text-ink3">Saved on this device</p>
+                  <p className="mb-1.5 text-[12px] text-ink3">Saved on this device</p>
                   <div className="divide-y divide-edge rounded-[var(--radius)] border border-edge bg-panel2/30 [&>*]:px-2.5 [&>*]:py-2">
                     <Switch
                       label="Featured journey"

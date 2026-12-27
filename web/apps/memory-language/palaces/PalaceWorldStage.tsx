@@ -71,7 +71,7 @@ export function PalaceWorldStage({
 
   const defaultExitAction = (
     <Btn
-      icon={<ArrowLeftIcon aria-hidden="true" className="rtl:-scale-x-100" />}
+      icon={<ArrowLeftIcon aria-hidden="true" className="size-4 rtl:-scale-x-100" />}
       onClick={handleExit}
     >
       All Worlds
@@ -97,7 +97,8 @@ export function PalaceWorldStage({
         <header className="flex min-h-[2.75rem] shrink-0 flex-wrap items-center justify-between gap-2 border-b border-border-default bg-studio px-3 py-1.5">
           <div className="flex min-w-0 items-center gap-2">
             <Btn
-              icon={<ArrowLeftIcon aria-hidden="true" className="rtl:-scale-x-100" />}
+              icon={<ArrowLeftIcon aria-hidden="true" className="size-4 rtl:-scale-x-100" />}
+              className="shrink-0 whitespace-nowrap"
               onClick={handleExit}
             >
               All Worlds
@@ -110,7 +111,7 @@ export function PalaceWorldStage({
             </span>
             <div className="min-w-0">
               <h2 className="truncate text-sm font-semibold text-text">{palace.name}</h2>
-              <p className="truncate text-xs text-foreground-lighter">
+              <p className="truncate text-[12px] text-foreground-lighter">
                 {palace.eyebrow} · {palace.rooms.length} rooms · {palace.sceneCount} scenes
               </p>
             </div>
@@ -134,7 +135,12 @@ export function PalaceWorldStage({
         )}
       >
         <div className="erp-palaces erp-palaces--play">
-          <PalaceGame key={palace.id} palace={palace} onExit={handleExit} />
+          <PalaceGame
+            key={palace.id}
+            palace={palace}
+            onExit={handleExit}
+            showExit={!showStageHeader}
+          />
         </div>
       </PanelBoundary>
     </div>
