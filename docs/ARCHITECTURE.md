@@ -128,7 +128,7 @@ The [build guide](https://github.com/LinearBits/linear-bits/blob/main/docs/BUILD
 2. `city/scripts/build-seo-assets.mjs` writes `robots.txt`, `sitemap.xml`, `llms.txt` and `llms-full.txt` into `city/public/`. It runs at the start of every build.
 3. `tsc` checks types and `vite build` writes `city/dist/`. The build also copies the license files, the third-party notices and `revision.txt` into `dist/`.
 
-The 3D districts come from `@linearbits/rooms-3d`. If `../linear-bits/packages/rooms-3d/src` exists, the build uses it. Otherwise it uses the release package pinned in `city/package-lock.json`.
+The 3D districts come from `@linearbits/rooms-3d`. By default, local builds and CI use the release package pinned in `city/package-lock.json` (and `city/tsconfig.json` resolves it first). Set `LINEARBITS_USE_SIBLING_ROOMS_3D=1` to opt into `../linear-bits/packages/rooms-3d/src` in Vite and `check:content`.
 
 `city/content/manifest.json` lists every exported file with its SHA-256 hash and license, and every room with its paintings. `linear-bits` stores a snapshot of the manifest and the grammar, with the commit they came from, in `../linear-bits/web/content/big-o-city-release/`. `make city-pin-check` fails when the snapshot differs from its recorded hashes, when Learn's published rooms no longer match the release, or when the counts change from 380 rooms and 476 paintings.
 

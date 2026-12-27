@@ -15,8 +15,8 @@
     "types": ["vite/client"],
     "paths": {
       "@linearbits/rooms-3d/*": [
-        "../../linear-bits/packages/rooms-3d/src/*",
-        "./node_modules/@linearbits/rooms-3d/src/*"
+        "./node_modules/@linearbits/rooms-3d/src/*",
+        "../../linear-bits/packages/rooms-3d/src/*"
       ],
       "react": ["./node_modules/@types/react"],
       "react/*": ["./node_modules/@types/react/*"],
