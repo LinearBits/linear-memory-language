@@ -254,6 +254,8 @@ export function MemoryRoomDotsDrill({
     if (event.altKey || event.ctrlKey || event.metaKey) return;
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
+      // A held key would place and grade every remaining cue unseen.
+      if (event.repeat) return;
       if (done) {
         onExit();
         return;
