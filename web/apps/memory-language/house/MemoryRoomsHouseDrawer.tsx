@@ -1,4 +1,5 @@
 import { useRef, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import {
   CalendarDaysIcon,
   HouseIcon,
@@ -28,6 +29,9 @@ const PANEL_META: Readonly<Record<HouseDrawerPanel, { label: string; Icon: Lucid
  * The footer's Blitz button does not carry `data-blitz-toggle`: it unmounts
  * with the drawer the moment it is pressed, so the sweep hands focus back to
  * the HUD's House button, which never does.
+ *
+ * It mounts on the page body: inside the page panel the app header paints over
+ * the drawer's title and Close button.
  */
 export function MemoryRoomsHouseDrawer({
   open,
@@ -54,7 +58,7 @@ export function MemoryRoomsHouseDrawer({
   });
   if (!open) return null;
 
-  return (
+  return createPortal(
     <div
       className="mroom-house"
       onPointerDown={(event) => {
@@ -126,6 +130,7 @@ export function MemoryRoomsHouseDrawer({
           </button>
         </footer>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

@@ -62,7 +62,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  shrink: 0;
+  flex-shrink: 0;
 }
 
 .mlbible-drawer__close {

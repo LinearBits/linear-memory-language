@@ -41,6 +41,11 @@ describe('MemoryRoomsHouseDrawer', () => {
     expect(document.activeElement).toBe(tabs[0]);
   });
 
+  it('mounts on the page body, so no page panel can put the app header over it', () => {
+    const { container } = renderDrawer();
+    expect(container.contains(screen.getByRole('dialog', { name: 'House' }))).toBe(false);
+  });
+
   it('labels the one panel by the selected tab', () => {
     renderDrawer({ panel: 'plan' });
     const panel = screen.getByRole('tabpanel');
@@ -101,10 +106,10 @@ describe('MemoryRoomsHouseDrawer', () => {
   });
 
   it('closes on Escape and on the scrim, and renders nothing while shut', () => {
-    const { onClose, container } = renderDrawer();
+    const { onClose } = renderDrawer();
     fireEvent.keyDown(document, { key: 'Escape' });
     expect(onClose).toHaveBeenCalledTimes(1);
-    fireEvent.pointerDown(container.querySelector('.mroom-house')!);
+    fireEvent.pointerDown(document.querySelector('.mroom-house')!);
     expect(onClose).toHaveBeenCalledTimes(2);
 
     cleanup();

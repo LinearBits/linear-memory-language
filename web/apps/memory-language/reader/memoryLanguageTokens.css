@@ -1,4 +1,5 @@
 .memlang-page,
+.mlbible-drawer,
 .mlqd,
 .mlqd-dock {
   --ml-bg: var(--studio, var(--bg));
