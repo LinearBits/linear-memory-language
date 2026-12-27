@@ -88,7 +88,7 @@ export function Section({
               )}
               <span className="min-w-0 wrap-anywhere">{title}</span>
               {count !== undefined && (
-                <span className="shrink-0 rounded-full bg-panel2 px-1.5 text-[0.68rem] leading-4 font-medium text-ink2 tabular-nums">
+                <span className="shrink-0 rounded-full bg-panel2 px-1.5 text-[12px] leading-4 font-medium text-ink2 tabular-nums">
                   <span className="sr-only">(</span>
                   {formatCount(count)}
                   <span className="sr-only">)</span>

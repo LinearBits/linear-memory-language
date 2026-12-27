@@ -42,7 +42,7 @@ function VersionGallery({ entry, onSpec }: { entry: Entry; onSpec: (name: string
           </div>
           <span className="mlreview-count">0 versions</span>
         </div>
-        <p className="text-xs text-ink3">No review renders available yet for this entry.</p>
+        <p className="text-[12px] text-ink3">No review renders available yet for this entry.</p>
       </article>
     );
   }
