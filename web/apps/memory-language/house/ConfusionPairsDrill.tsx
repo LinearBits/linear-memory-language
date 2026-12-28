@@ -81,10 +81,11 @@ function ConfusionPane({
             // already named "Room A", and the only description that would fit
             // here is the room's name, which is the answer.
             <img
+              key={room.imageUrl}
               src={room.imageUrl}
               alt=""
               decoding="async"
-              loading="lazy"
+              loading="eager"
               {...(memoryRoomPlateSrcAttrs(room.imageUrl, '280px') ?? {})}
               onError={() => setImageFailed(true)}
             />

@@ -57,6 +57,7 @@ export function MemoryRoomStudyPlate({
   navigation = true,
   concealIdentity = false,
   asides = 'below',
+  cover,
 }: Readonly<{
   /**
    * `full` carries the honesty badge, the variant and the turn under the plate;
@@ -86,6 +87,8 @@ export function MemoryRoomStudyPlate({
    * `MemoryRoomPlateAsides` where it has room for them.
    */
   asides?: 'below' | 'none';
+  /** Conceals the plate and its overlays while a recall drill runs beside it. */
+  cover?: Readonly<{ title: string; detail: string }> | undefined;
 }>) {
   const { subject, room, rooms, scene, onStepRoom, immersive, codeCuePreview } =
     useMemoryRoomStudy();
@@ -217,18 +220,21 @@ export function MemoryRoomStudyPlate({
       <MemoryRoomPhotoStage
         presentation={codeCue ? 'compact' : presentation}
         label={
-          codeCue
-            ? concealIdentity
-              ? 'Code cue for this memory room'
-              : `${codeCue.title}, code memory cue for ${subject.title}`
-            : mediaLabel
+          cover
+            ? cover.title
+            : codeCue
+              ? concealIdentity
+                ? 'Code cue for this memory room'
+                : `${codeCue.title}, code memory cue for ${subject.title}`
+              : mediaLabel
         }
         className="mroom-plate__media"
         imageWidth={room?.imageWidth ?? null}
         imageHeight={room?.imageHeight ?? null}
         tooltip="none"
+        cover={cover}
         overlay={
-          !codeCue && (presentation === 'expanded' || pinCaption) ? (
+          !cover && !codeCue && (presentation === 'expanded' || pinCaption) ? (
             <>
               {presentation === 'expanded' ? (
                 <>

@@ -274,7 +274,11 @@ function Harness({
       <RoomConsoleContext.Provider value={value}>
         <MemoryRoomStudySlotsContext.Provider value={slots}>
           <MemoryRoomHost
-            subject={{ itemId: door.itemId, title: door.title, turn: 'The sum meets in the middle.' }}
+            subject={{
+              itemId: door.itemId,
+              title: door.title,
+              turn: 'The sum meets in the middle.',
+            }}
             rooms={[ROOM]}
             room={ROOM}
             roomIndex={0}
@@ -569,6 +573,33 @@ describe('RoomConsole', () => {
     press('r');
     fireEvent.click(within(similarFace).getByRole('button', { name: 'Drill pairs' }));
     expect(document.getElementById('mroom-pairs-sheet')).toBeTruthy();
+  });
+
+  it('covers the open room plate and signs while Drill pairs is open, then restores them on close', () => {
+    render(<Harness />);
+    const viewport = document.querySelector<HTMLElement>('.mroom-console__viewport')!;
+
+    // Before drilling pairs, the open room painting is visible on the stage.
+    expect(viewport.querySelector('img')).toBeTruthy();
+    expect(consoleRoot().getAttribute('data-pairs')).toBeNull();
+
+    fireEvent.click(trainToggle());
+    fireEvent.click(within(trainPanel()).getByRole('button', { name: 'Drill pairs' }));
+
+    expect(document.getElementById('mroom-pairs-sheet')).toBeTruthy();
+    expect(consoleRoot().getAttribute('data-pairs')).toBe('open');
+    expect(viewport.querySelector('img')).toBeNull();
+    expect(within(viewport).getByText('Plate covered while drilling pairs')).toBeTruthy();
+    expect(screen.getByText('Drilling pairs — the plate is covered')).toBeTruthy();
+    expect(screen.getByText('Signs are hidden while drilling pairs.')).toBeTruthy();
+
+    fireEvent.click(
+      within(document.getElementById('mroom-pairs-sheet')!).getByRole('button', { name: 'Close' }),
+    );
+
+    expect(document.getElementById('mroom-pairs-sheet')).toBeNull();
+    expect(consoleRoot().getAttribute('data-pairs')).toBeNull();
+    expect(viewport.querySelector('img')).toBeTruthy();
   });
 
   it('builds the Dossier from the rail as Recall, Notes and About', () => {

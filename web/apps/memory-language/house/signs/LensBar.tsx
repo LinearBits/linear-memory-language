@@ -22,7 +22,8 @@ import { linesMention, signForFocus, useRoomSigns } from './roomSigns';
 export function LensBar() {
   const { activeFocus, mode, dotsSealed, isVerified } = useMemoryRoomScene();
   const { cueLines, focusSolution, revealLine, setCodeOpen } = useMemoryRoomStudy();
-  const { setFace } = useRoomConsole();
+  const { setFace, pairsOpen, face } = useRoomConsole();
+  const pairsActive = pairsOpen && face === 'similar';
   const signs = useRoomSigns();
   const [letterKeys] = useLetterKeysPref();
   const identityConcealed = useContext(MemoryRoomStudySlotsContext)?.concealIdentity ?? false;
@@ -52,6 +53,13 @@ export function LensBar() {
     return (
       <div ref={barRef} className="mroom-lensbar" data-state="recall">
         <p className="mroom-lensbar__hint">Recall in progress — the plate is covered</p>
+      </div>
+    );
+  }
+  if (pairsActive) {
+    return (
+      <div ref={barRef} className="mroom-lensbar" data-state="pairs">
+        <p className="mroom-lensbar__hint">Drilling pairs — the plate is covered</p>
       </div>
     );
   }
