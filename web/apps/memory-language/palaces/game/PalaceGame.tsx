@@ -85,7 +85,6 @@ function PalaceGameComponent({ palace, onExit, showExit = true }: PalaceGameProp
     routeStripRef,
     roomDetailsRef,
     sceneListRef,
-    firstDialogButtonRef,
     continueDialogButtonRef,
     solutionAnswerRef,
     masteryButtonRef,
@@ -395,7 +394,6 @@ function PalaceGameComponent({ palace, onExit, showExit = true }: PalaceGameProp
     canvasRef,
     stageRef,
     dialogRef,
-    firstDialogButtonRef,
     solutionAnswerRef,
     masteryButtonRef,
     refs,
@@ -564,7 +562,6 @@ function PalaceGameComponent({ palace, onExit, showExit = true }: PalaceGameProp
           saveFailed={saveFailed}
           answerRevealed={answerRevealed}
           dialogRef={dialogRef}
-          firstDialogButtonRef={firstDialogButtonRef}
           continueDialogButtonRef={continueDialogButtonRef}
           solutionAnswerRef={solutionAnswerRef}
           onRevealAnswer={() => setAnswerRevealed(true)}

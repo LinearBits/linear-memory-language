@@ -9,7 +9,6 @@ interface PalaceSceneDialogProps {
   saveFailed: boolean;
   answerRevealed: boolean;
   dialogRef: RefObject<HTMLDivElement | null>;
-  firstDialogButtonRef: RefObject<HTMLButtonElement | null>;
   continueDialogButtonRef: RefObject<HTMLButtonElement | null>;
   solutionAnswerRef: RefObject<HTMLDivElement | null>;
   onRevealAnswer: () => void;
@@ -25,7 +24,6 @@ export function PalaceSceneDialog({
   saveFailed,
   answerRevealed,
   dialogRef,
-  firstDialogButtonRef,
   continueDialogButtonRef,
   solutionAnswerRef,
   onRevealAnswer,
@@ -41,6 +39,7 @@ export function PalaceSceneDialog({
         aria-modal="true"
         aria-labelledby="scene-dialog-title"
         aria-describedby="scene-dialog-story"
+        tabIndex={-1}
       >
         <div className="scene-dialog__object">
           <span>{activeScene.kind}</span>
@@ -90,7 +89,6 @@ export function PalaceSceneDialog({
           ) : (
             <button
               tabIndex={0}
-              ref={firstDialogButtonRef}
               className="scene-dialog__reveal"
               type="button"
               onClick={onRevealAnswer}
@@ -182,7 +180,6 @@ export function PalaceSceneDialog({
         <div className="scene-dialog__actions">
           <button
             tabIndex={!answerRevealed || activeRemembered ? -1 : 0}
-            ref={answerRevealed ? firstDialogButtonRef : undefined}
             className={`scene-dialog__remember${activeRemembered ? ' is-complete' : ''}`}
             type="button"
             onClick={onRemember}

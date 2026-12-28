@@ -244,4 +244,78 @@ describe('palace scene dialog', () => {
     fireEvent.keyDown(document.body, { key: 'Tab' });
     expect(screen.getByRole('dialog').contains(document.activeElement)).toBe(true);
   });
+
+  it('opens the recall panel scrolled to the top on a 795x486 viewport without scrolling past the title and close button', () => {
+    const algorithmsHouse = PALACES.find((candidate) => candidate.id === 'algorithms-house')!;
+    const prevWidth = window.innerWidth;
+    const prevHeight = window.innerHeight;
+    Object.defineProperty(window, 'innerWidth', { configurable: true, value: 795 });
+    Object.defineProperty(window, 'innerHeight', { configurable: true, value: 486 });
+
+    // Simulate browser auto-scroll-on-focus when an offscreen lower button receives
+    // `.focus()` without `{ preventScroll: true }`.
+    const nativeFocus = HTMLElement.prototype.focus;
+    const focusSpy = vi.spyOn(HTMLElement.prototype, 'focus').mockImplementation(function (
+      this: HTMLElement,
+      options?: FocusOptions,
+    ) {
+      if (!options?.preventScroll && this.classList.contains('scene-dialog__reveal')) {
+        const dialog = this.closest<HTMLElement>('.scene-dialog');
+        if (dialog) dialog.scrollTop = 280;
+      }
+      return nativeFocus.call(this, options);
+    });
+
+    try {
+      render(<PalaceGame palace={algorithmsHouse} onExit={() => undefined} />);
+      frames(50);
+      fireEvent.click(screen.getByRole('button', { name: /Room 1(?!\d)/, hidden: true }));
+      frames(600);
+
+      const twoPointers = algorithmsHouse.rooms[0]!.scenes[0]!;
+      expect(twoPointers.title).toBe('Two Pointers');
+
+      const openTwoPointers = () => {
+        fireEvent.click(
+          screen.getByRole('button', { name: new RegExp(twoPointers.title), hidden: true }),
+        );
+        frames(50);
+      };
+
+      openTwoPointers();
+      const dialog = screen.getByRole('dialog');
+      expect(dialog.scrollTop).toBe(0);
+      expect(document.activeElement).toBe(dialog);
+      expect(screen.getByRole('heading', { name: 'Two Pointers' })).toBeTruthy();
+      expect(screen.getByRole('button', { name: 'Close scene' })).toBeTruthy();
+      expect(focusSpy).toHaveBeenCalledWith({ preventScroll: true });
+
+      // Shift+Tab from the focused dialog container wraps cleanly inside the modal.
+      fireEvent.keyDown(window, { key: 'Tab', shiftKey: true });
+      expect(document.activeElement).toBe(
+        screen.getByRole('button', { name: 'Return to the room' }),
+      );
+
+      // Closing and reopening starts back at the top with no scroll jump.
+      dialog.scrollTop = 240;
+      fireEvent.click(screen.getByRole('button', { name: 'Close scene' }));
+      frames(50);
+      openTwoPointers();
+      const reopened = screen.getByRole('dialog');
+      expect(reopened.scrollTop).toBe(0);
+      expect(document.activeElement).toBe(reopened);
+
+      // Reveal and Mark as remembered still work end-to-end.
+      fireEvent.click(screen.getByRole('button', { name: 'Reveal the answer' }));
+      frames(50);
+      fireEvent.click(screen.getByRole('button', { name: 'Mark as remembered' }));
+      frames(50);
+      expect(document.activeElement).toBe(
+        screen.getByRole('button', { name: 'Return to the room' }),
+      );
+    } finally {
+      Object.defineProperty(window, 'innerWidth', { configurable: true, value: prevWidth });
+      Object.defineProperty(window, 'innerHeight', { configurable: true, value: prevHeight });
+    }
+  });
 });
