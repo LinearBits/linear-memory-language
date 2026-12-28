@@ -119,6 +119,7 @@
 }
 
 .mroom-blitz__plate {
+  position: relative;
   display: grid;
   place-items: center;
   margin: 0;
@@ -133,15 +134,26 @@
 /* Whole, never cropped, and never taller than half the screen — the turn and
    the grade row have to stay visible with it. */
 .mroom-blitz__plate img {
+  grid-area: 1 / 1;
   display: block;
   max-width: 100%;
   height: auto;
   max-height: 50dvh;
   border-radius: calc(var(--mroom-radius) - 0.4rem);
   object-fit: contain;
+  transition: opacity 160ms ease;
+}
+
+.mroom-blitz__plate img.is-loading {
+  opacity: 0;
+}
+
+.mroom-blitz__plate img.is-loaded {
+  opacity: 1;
 }
 
 .mroom-blitz__plate p {
+  grid-area: 1 / 1;
   display: grid;
   justify-items: center;
   gap: 0.35rem;
@@ -149,6 +161,10 @@
   padding: 2.5rem 1.5rem;
   color: color-mix(in srgb, var(--mroom-on-plate) 76%, transparent);
   text-align: center;
+}
+
+.mroom-blitz__plate p.mroom-blitz__loading {
+  z-index: 1;
 }
 
 .mroom-blitz__plate p svg {
@@ -710,6 +726,7 @@
   .mroom-pairs__choice label,
   .mroom-pairs__actions button,
   .mroom-blitz__head button,
+  .mroom-blitz__plate img,
   .mroom-blitz__grade button,
   .mroom-blitz__misses button,
   .mroom-plan__sizes button,
