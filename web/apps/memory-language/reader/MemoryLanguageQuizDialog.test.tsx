@@ -577,4 +577,74 @@ describe('MemoryLanguageQuizDialog', () => {
     expect(within(dialog()).getByText(`Spread 1 of ${spreadCount}`, { exact: false })).toBeTruthy();
     expect(onClose).not.toHaveBeenCalled();
   });
+
+  it('resets spread and short-viewport dialog scroll to the top on spread navigation while preserving scroll across minimize', () => {
+    renderDialog();
+    const panel = dialog();
+
+    // Move to spread 2 (quizzes 3 and 4) and answer both like a learner reading feedback.
+    fireEvent.click(screen.getByRole('button', { name: /Next/ }));
+    expect(within(panel).getByText(`Spread 2 of ${spreadCount}`, { exact: false })).toBeTruthy();
+
+    for (const question of SPREADS_EXPORT[1]!.questions) {
+      const card = within(
+        screen.getByRole('heading', { name: question.prompt }).closest('article')!,
+      );
+      const correct = question.choices.find((choice) => choice.id === question.correctChoice)!;
+      fireEvent.click(card.getByRole('button', { name: new RegExp(escapeRegExp(correct.label)) }));
+    }
+
+    const spread = panel.querySelector<HTMLElement>('.mlqd-spread')!;
+    // Simulate scrolling both `.mlqd-spread` and `.mlqd` (short-viewport `@media (max-height: 620px)` scroller).
+    spread.scrollTop = 260;
+    panel.scrollTop = 84;
+
+    // Next to spread 3 (chapter 2) resets both scroll containers so visual clues and quiz badges stay uncropped.
+    fireEvent.click(screen.getByRole('button', { name: /Next/ }));
+    expect(within(panel).getByText(`Spread 3 of ${spreadCount}`, { exact: false })).toBeTruthy();
+    expect(spread.scrollTop).toBe(0);
+    expect(panel.scrollTop).toBe(0);
+
+    // Previous, scroll down, Next again resets both scroll containers each turn.
+    spread.scrollTop = 190;
+    panel.scrollTop = 48;
+    fireEvent.click(screen.getByRole('button', { name: /Previous/ }));
+    expect(within(panel).getByText(`Spread 2 of ${spreadCount}`, { exact: false })).toBeTruthy();
+    expect(spread.scrollTop).toBe(0);
+    expect(panel.scrollTop).toBe(0);
+
+    spread.scrollTop = 240;
+    panel.scrollTop = 64;
+    fireEvent.click(screen.getByRole('button', { name: /Next/ }));
+    expect(within(panel).getByText(`Spread 3 of ${spreadCount}`, { exact: false })).toBeTruthy();
+    expect(spread.scrollTop).toBe(0);
+    expect(panel.scrollTop).toBe(0);
+
+    // Chapter rail jump and arrow keys also reset scroll.
+    spread.scrollTop = 180;
+    panel.scrollTop = 40;
+    fireEvent.keyDown(document.body, { key: 'ArrowLeft' });
+    expect(spread.scrollTop).toBe(0);
+    expect(panel.scrollTop).toBe(0);
+
+    spread.scrollTop = 210;
+    panel.scrollTop = 55;
+    const rail = within(panel).getByRole('navigation', { name: 'Quiz chapters' });
+    const thirdChapter = MEMORY_LANGUAGE_QUIZ_CHAPTERS[2]!;
+    fireEvent.click(
+      within(rail).getByRole('button', {
+        name: new RegExp(`^${escapeRegExp(thirdChapter.title)} —`),
+      }),
+    );
+    expect(spread.scrollTop).toBe(0);
+    expect(panel.scrollTop).toBe(0);
+
+    // Minimizing and expanding on the same spread preserves scroll position.
+    spread.scrollTop = 145;
+    panel.scrollTop = 32;
+    fireEvent.click(screen.getByRole('button', { name: 'Minimize the quiz' }));
+    fireEvent.click(screen.getByRole('button', { name: /^Expand\./ }));
+    expect(spread.scrollTop).toBe(145);
+    expect(panel.scrollTop).toBe(32);
+  });
 });
