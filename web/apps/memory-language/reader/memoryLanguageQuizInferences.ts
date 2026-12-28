@@ -2,7 +2,7 @@ import {
   MEMORY_LANGUAGE_CIPHER_ART,
   MEMORY_LANGUAGE_PUBLIC_INFERENCES,
 } from '@/shell/memoryLanguageContentSeam';
-import { cipherArtKey } from './cipherArtKeys';
+import { cipherArtKey } from '@/lib/memory/cipherArtKeys';
 import type {
   MemoryLanguageQuizChapter,
   MemoryLanguageQuizQuestion,

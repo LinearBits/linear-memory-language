@@ -10,7 +10,7 @@ import {
   orderQuizChoices,
   type MemoryLanguageQuizChapter,
 } from './memoryLanguageQuizData';
-import { MEMORY_LANGUAGE_QUIZ_QUESTION_IDS } from './memoryLanguageQuizQuestionIds';
+import { MEMORY_LANGUAGE_QUIZ_QUESTION_IDS } from '@/lib/memory/memoryLanguageQuizQuestionIds';
 
 /** Learn serves the art; vitest runs from linear-bits/web. */
 const LEARN_PUBLIC = join(process.cwd(), 'public');
