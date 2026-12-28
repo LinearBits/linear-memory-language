@@ -318,4 +318,40 @@ describe('palace scene dialog', () => {
       Object.defineProperty(window, 'innerHeight', { configurable: true, value: prevHeight });
     }
   });
+
+  it('opens Array City Hash Brown Café Two Sum at the top and states distinct indices rather than distinct values', () => {
+    const arrayCity = PALACES.find((candidate) => candidate.id === 'array-city')!;
+    const hashBrownCafe = arrayCity.rooms[0]!;
+    const twoSum = hashBrownCafe.scenes[0]!;
+    expect(hashBrownCafe.name).toBe('Hash Brown Café');
+    expect(twoSum.title).toBe('Two Sum');
+
+    const prevWidth = window.innerWidth;
+    const prevHeight = window.innerHeight;
+    Object.defineProperty(window, 'innerWidth', { configurable: true, value: 795 });
+    Object.defineProperty(window, 'innerHeight', { configurable: true, value: 486 });
+
+    try {
+      render(<PalaceGame palace={arrayCity} onExit={() => undefined} />);
+      frames(50);
+      fireEvent.click(screen.getByRole('button', { name: /Room 1(?!\d)/, hidden: true }));
+      frames(600);
+
+      fireEvent.click(
+        screen.getByRole('button', { name: /ticket cubbies.*Two Sum/i, hidden: true }),
+      );
+      frames(50);
+
+      const dialog = screen.getByRole('dialog');
+      expect(dialog.scrollTop).toBe(0);
+      expect(document.activeElement).toBe(dialog);
+      expect(screen.getByRole('heading', { name: 'Two Sum' })).toBeTruthy();
+      expect(screen.getByRole('button', { name: 'Close scene' })).toBeTruthy();
+      expect(dialog.textContent).toContain('two distinct indices whose elements sum to the target');
+      expect(dialog.textContent).not.toMatch(/two distinct values/i);
+    } finally {
+      Object.defineProperty(window, 'innerWidth', { configurable: true, value: prevWidth });
+      Object.defineProperty(window, 'innerHeight', { configurable: true, value: prevHeight });
+    }
+  });
 });
