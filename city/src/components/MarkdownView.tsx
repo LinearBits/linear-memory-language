@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { readMarkdownList, type MarkdownList } from '../markdownLists';
+import { marked, type Token, type Tokens } from 'marked';
 
 // The grammar links to its neighbors in docs/, which this site does not publish.
 const DOCS_URL = 'https://github.com/LinearBits/linear-memory-language/blob/main/docs/';
@@ -9,30 +9,63 @@ function linkTarget(href: string): string | null {
   return /^[\w-][\w./-]*\.md(?:#[\w-]*)?$/.test(href) ? `${DOCS_URL}${href}` : null;
 }
 
-function renderInline(text: string, keyPrefix: string): ReactNode[] {
-  const nodes: ReactNode[] = [];
-  const tokenRe = /(`[^`]+`|\*\*[^*]+\*\*|__[^_]+__|\[[^\]]+\]\([^)]+\)|\*[^*\n]+\*|_[^_\n]+_)/g;
-  let last = 0;
-  let idx = 0;
-  let match: RegExpExecArray | null;
+function tokensToPlainText(tokens: Token[] | undefined): string {
+  if (!tokens) return '';
+  return tokens
+    .map((token) => {
+      switch (token.type) {
+        case 'strong':
+        case 'em':
+        case 'del':
+        case 'link':
+        case 'heading':
+        case 'paragraph':
+        case 'blockquote':
+          return tokensToPlainText((token as { tokens?: Token[] }).tokens);
+        case 'text': {
+          const t = token as Tokens.Text;
+          return t.tokens ? tokensToPlainText(t.tokens) : t.text;
+        }
+        case 'codespan':
+        case 'code':
+        case 'escape':
+          return (token as { text: string }).text;
+        case 'image':
+          return (token as Tokens.Image).text;
+        case 'br':
+        case 'space':
+          return ' ';
+        default:
+          return 'raw' in token && typeof token.raw === 'string' ? token.raw : '';
+      }
+    })
+    .join('');
+}
 
-  while ((match = tokenRe.exec(text)) !== null) {
-    if (match.index > last) {
-      nodes.push(text.slice(last, match.index));
-    }
-    const raw = match[0];
-    const k = `${keyPrefix}-${idx++}`;
-    if (raw.startsWith('`')) {
-      nodes.push(<code key={k}>{raw.slice(1, -1)}</code>);
-    } else if (raw.startsWith('**') || raw.startsWith('__')) {
-      nodes.push(<strong key={k}>{renderInline(raw.slice(2, -2), k)}</strong>);
-    } else if (raw.startsWith('[')) {
-      const linkMatch = raw.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
-      if (linkMatch) {
-        const [, label, href] = linkMatch;
-        const target = linkTarget(href);
-        const external = target?.startsWith('http');
-        nodes.push(!target ? label : (
+function renderInlineTokens(tokens: Token[] | undefined, keyPrefix: string): ReactNode[] {
+  if (!tokens) return [];
+  return tokens.map((token, idx) => {
+    const k = `${keyPrefix}-${idx}`;
+    switch (token.type) {
+      case 'codespan':
+        return <code key={k}>{(token as Tokens.Codespan).text}</code>;
+      case 'strong':
+        return <strong key={k}>{renderInlineTokens((token as Tokens.Strong).tokens, k)}</strong>;
+      case 'em':
+        return <em key={k}>{renderInlineTokens((token as Tokens.Em).tokens, k)}</em>;
+      case 'del':
+        return <del key={k}>{renderInlineTokens((token as Tokens.Del).tokens, k)}</del>;
+      case 'br':
+        return <br key={k} />;
+      case 'escape':
+        return (token as Tokens.Escape).text;
+      case 'link': {
+        const link = token as Tokens.Link;
+        const target = linkTarget(link.href);
+        const label = renderInlineTokens(link.tokens, k);
+        if (!target) return <span key={k}>{label}</span>;
+        const external = target.startsWith('http');
+        return (
           <a
             key={k}
             href={target}
@@ -41,29 +74,49 @@ function renderInline(text: string, keyPrefix: string): ReactNode[] {
           >
             {label}
           </a>
-        ));
-      } else {
-        nodes.push(raw);
+        );
       }
-    } else if (raw.startsWith('*') || raw.startsWith('_')) {
-      nodes.push(<em key={k}>{renderInline(raw.slice(1, -1), k)}</em>);
+      case 'text': {
+        const t = token as Tokens.Text;
+        return t.tokens ? renderInlineTokens(t.tokens, k) : t.text;
+      }
+      // Raw HTML is intentionally rendered as inert text (no dangerouslySetInnerHTML).
+      case 'html':
+        return (token as Tokens.HTML).text;
+      default:
+        return 'text' in token && typeof token.text === 'string' ? token.text : '';
     }
-    last = match.index + raw.length;
-  }
-
-  if (last < text.length) nodes.push(text.slice(last));
-  return nodes;
+  });
 }
 
-function renderList(list: MarkdownList, key: string): ReactNode {
-  const items = list.items.map((item, index) => (
-    <li key={index}>
-      {renderInline(item.text, `${key}-${index}`)}
-      {item.lists.map((nested, n) => renderList(nested, `${key}-${index}-${n}`))}
-    </li>
-  ));
+function renderList(list: Tokens.List, key: string): ReactNode {
+  const items = list.items.map((item, idx) => {
+    const itemKey = `${key}-${idx}`;
+    const children: ReactNode[] = [];
+    item.tokens.forEach((child, cIdx) => {
+      const ck = `${itemKey}-${cIdx}`;
+      if (child.type === 'list') {
+        children.push(renderList(child as Tokens.List, ck));
+      } else if (child.type === 'text') {
+        const t = child as Tokens.Text;
+        children.push(
+          <span key={ck}>{t.tokens ? renderInlineTokens(t.tokens, ck) : t.text}</span>,
+        );
+      } else if (child.type === 'paragraph') {
+        children.push(
+          <p key={ck}>{renderInlineTokens((child as Tokens.Paragraph).tokens, ck)}</p>,
+        );
+      } else if (child.type === 'space') {
+        // Ignore inter-block list whitespace.
+      } else {
+        children.push(renderBlockToken(child, ck));
+      }
+    });
+    return <li key={itemKey}>{children}</li>;
+  });
+
   return list.ordered ? (
-    <ol key={key} start={list.start}>
+    <ol key={key} start={typeof list.start === 'number' ? list.start : undefined}>
       {items}
     </ol>
   ) : (
@@ -71,161 +124,107 @@ function renderList(list: MarkdownList, key: string): ReactNode {
   );
 }
 
-function splitTableRow(row: string): string[] {
-  return row
-    .trim()
-    .replace(/^\|/, '')
-    .replace(/\|$/, '')
-    .split('|')
-    .map((cell) => cell.trim());
-}
-
-export function InlineMarkdown({ text }: { text: string }) {
-  return <>{renderInline(text, 'inline')}</>;
-}
-
-export function stripMarkdownText(text: string): string {
-  return text
-    .replace(/\([^)]*§\d[^)]*\)/g, '')
-    .replace(/`([^`]+)`/g, '$1')
-    .replace(/\*\*([^*]+)\*\*/g, '$1')
-    .replace(/__([^_]+)__/g, '$1')
-    .replace(/\*([^*\n]+)\*/g, '$1')
-    .replace(/_([^_\n]+)_/g, '$1')
-    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-
-export function MarkdownView({ markdown }: { markdown: string }) {
-  const lines = markdown.replace(/\r\n/g, '\n').split('\n');
-  const blocks: ReactNode[] = [];
-  let i = 0;
-
-  while (i < lines.length) {
-    const line = lines[i];
-
-    if (!line.trim()) {
-      i++;
-      continue;
-    }
-
-    // Code fence
-    if (line.trimStart().startsWith('```')) {
-      const codeLines: string[] = [];
-      i++;
-      while (i < lines.length && !lines[i].trimStart().startsWith('```')) {
-        codeLines.push(lines[i]);
-        i++;
-      }
-      i++;
-      blocks.push(
-        <pre key={`code-${i}`}>
-          <code>{codeLines.join('\n')}</code>
-        </pre>,
+function renderBlockToken(token: Token, key: string): ReactNode {
+  switch (token.type) {
+    case 'space':
+    case 'def':
+      return null;
+    case 'code': {
+      const code = token as Tokens.Code;
+      return (
+        <pre key={key}>
+          <code>{code.text}</code>
+        </pre>
       );
-      continue;
     }
-
-    // Horizontal rule
-    if (/^\s*([-*_])\1{2,}\s*$/.test(line)) {
-      blocks.push(<hr key={`hr-${i}`} />);
-      i++;
-      continue;
+    case 'hr':
+      return <hr key={key} />;
+    case 'heading': {
+      const h = token as Tokens.Heading;
+      const content = renderInlineTokens(h.tokens, key);
+      if (h.depth === 1) return <h1 key={key}>{content}</h1>;
+      if (h.depth === 2) return <h2 key={key}>{content}</h2>;
+      if (h.depth === 3) return <h3 key={key}>{content}</h3>;
+      return <h4 key={key}>{content}</h4>;
     }
-
-    // Heading
-    const headingMatch = line.match(/^(#{1,4})\s+(.+)$/);
-    if (headingMatch) {
-      const level = headingMatch[1].length;
-      const content = renderInline(headingMatch[2], `h-${i}`);
-      if (level === 1) blocks.push(<h1 key={`h-${i}`}>{content}</h1>);
-      else if (level === 2) blocks.push(<h2 key={`h-${i}`}>{content}</h2>);
-      else if (level === 3) blocks.push(<h3 key={`h-${i}`}>{content}</h3>);
-      else blocks.push(<h4 key={`h-${i}`}>{content}</h4>);
-      i++;
-      continue;
-    }
-
-    // Blockquote
-    if (line.trimStart().startsWith('>')) {
-      const quoteLines: string[] = [];
-      while (i < lines.length && lines[i].trimStart().startsWith('>')) {
-        quoteLines.push(lines[i].replace(/^\s*>\s?/, ''));
-        i++;
-      }
-      blocks.push(
-        <blockquote key={`bq-${i}`}>
-          <MarkdownView markdown={quoteLines.join('\n')} />
-        </blockquote>,
+    case 'blockquote': {
+      const bq = token as Tokens.Blockquote;
+      return (
+        <blockquote key={key}>
+          <div className="md-prose">
+            {bq.tokens.map((child, idx) => renderBlockToken(child, `${key}-${idx}`))}
+          </div>
+        </blockquote>
       );
-      continue;
     }
-
-    // Table
-    if (
-      line.includes('|') &&
-      i + 1 < lines.length &&
-      /^\s*\|?[\s:|-]+\|[\s:|-]*$/.test(lines[i + 1])
-    ) {
-      const header = splitTableRow(line);
-      i += 2;
-      const rows: string[][] = [];
-      while (i < lines.length && lines[i].includes('|') && lines[i].trim() !== '') {
-        rows.push(splitTableRow(lines[i]));
-        i++;
-      }
-      blocks.push(
+    case 'table': {
+      const tbl = token as Tokens.Table;
+      const headerLabel = tbl.header
+        .map((cell) => stripMarkdownText(tokensToPlainText(cell.tokens)))
+        .filter(Boolean)
+        .join(', ');
+      return (
         <div
-          key={`tbl-${i}`}
+          key={key}
           className="md-table-wrap"
           role="region"
-          aria-label={`Table: ${stripMarkdownText(header.filter(Boolean).join(', '))}`}
+          aria-label={`Table: ${headerLabel}`}
           tabIndex={0}
         >
           <table>
             <thead>
               <tr>
-                {header.map((cell, ci) => (
-                  <th key={ci}>{renderInline(cell, `th-${i}-${ci}`)}</th>
+                {tbl.header.map((cell, ci) => (
+                  <th key={ci}>{renderInlineTokens(cell.tokens, `${key}-th-${ci}`)}</th>
                 ))}
               </tr>
             </thead>
             <tbody>
-              {rows.map((row, ri) => (
+              {tbl.rows.map((row, ri) => (
                 <tr key={ri}>
-                  {header.map((_, ci) => (
-                    <td key={ci}>{renderInline(row[ci] ?? '', `td-${i}-${ri}-${ci}`)}</td>
+                  {tbl.header.map((_, ci) => (
+                    <td key={ci}>
+                      {renderInlineTokens(row[ci]?.tokens, `${key}-td-${ri}-${ci}`)}
+                    </td>
                   ))}
                 </tr>
               ))}
             </tbody>
           </table>
-        </div>,
+        </div>
       );
-      continue;
     }
-
-    if (/^\s*([-*]|\d+\.)\s+/.test(line)) {
-      const { list, next } = readMarkdownList(lines, i);
-      blocks.push(renderList(list, `list-${i}`));
-      i = next;
-      continue;
+    case 'list':
+      return renderList(token as Tokens.List, key);
+    case 'paragraph':
+      return <p key={key}>{renderInlineTokens((token as Tokens.Paragraph).tokens, key)}</p>;
+    case 'text': {
+      const t = token as Tokens.Text;
+      return <p key={key}>{t.tokens ? renderInlineTokens(t.tokens, key) : t.text}</p>;
     }
-
-    // Paragraph
-    const paraLines: string[] = [];
-    while (
-      i < lines.length &&
-      lines[i].trim() !== '' &&
-      !/^(#{1,4}\s|```|\s*>\s?|\s*[-*]\s+|\s*\d+\.\s+|\s*([-*_])\2{2,}\s*$)/.test(lines[i]) &&
-      !(lines[i].includes('|') && i + 1 < lines.length && /^\s*\|?[\s:|-]+\|[\s:|-]*$/.test(lines[i + 1]))
-    ) {
-      paraLines.push(lines[i].trim());
-      i++;
-    }
-    blocks.push(<p key={`p-${i}`}>{renderInline(paraLines.join(' '), `p-${i}`)}</p>);
+    case 'html':
+      return <p key={key}>{(token as Tokens.HTML).text}</p>;
+    default:
+      return null;
   }
+}
 
-  return <div className="md-prose">{blocks}</div>;
+export function InlineMarkdown({ text }: { text: string }) {
+  const tokens = marked.Lexer.lexInline(text, { gfm: true });
+  return <>{renderInlineTokens(tokens, 'inline')}</>;
+}
+
+export function stripMarkdownText(text: string): string {
+  const withoutRefs = text.replace(/\([^)]*§\d[^)]*\)/g, '');
+  const tokens = marked.Lexer.lexInline(withoutRefs, { gfm: true });
+  return tokensToPlainText(tokens).replace(/\s+/g, ' ').trim();
+}
+
+export function MarkdownView({ markdown }: { markdown: string }) {
+  const tokens = marked.lexer(markdown.replace(/\r\n/g, '\n'), { gfm: true });
+  return (
+    <div className="md-prose">
+      {tokens.map((token, idx) => renderBlockToken(token, `blk-${idx}`))}
+    </div>
+  );
 }
