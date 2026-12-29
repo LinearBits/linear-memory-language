@@ -78,6 +78,11 @@ const FACE_ICON: Readonly<Record<ConsoleFace, LucideIcon>> = {
   dossier: NotebookTextIcon,
 };
 
+const PAIRS_STAGE_COVER = {
+  title: 'Plate covered while drilling pairs',
+  detail: 'Tell Room A and Room B apart from memory. Close Room pairs to return to this painting.',
+} as const;
+
 /** An attribute-selector value, quoted: item ids are slugs, but a quote must not end it. */
 function quoted(value: string): string {
   return `"${value.replace(/["\\]/g, '\\$&')}"`;
@@ -148,7 +153,8 @@ export function RoomConsole({
   onFocusedSimilarItem: () => void;
   identityConcealed?: boolean;
 }>) {
-  const { face, setFace } = useRoomConsole();
+  const { face, setFace, pairsOpen } = useRoomConsole();
+  const pairsActive = pairsOpen && face === 'similar';
   const { room, setHelpOpen } = useMemoryRoomStudy();
   const [visitedFaces, setVisitedFaces] = useState<ReadonlySet<ConsoleFace>>(() => new Set([face]));
   useEffect(() => {
@@ -234,7 +240,13 @@ export function RoomConsole({
 
   return (
     <>
-      <div ref={rootRef} className="mroom-console" data-memory-room-study data-face={face}>
+      <div
+        ref={rootRef}
+        className="mroom-console"
+        data-memory-room-study
+        data-face={face}
+        data-pairs={pairsActive ? 'open' : undefined}
+      >
         <div
           ref={stageRef}
           className="mroom-console__stage"
@@ -244,7 +256,12 @@ export function RoomConsole({
             {/* The viewport is sized to the painting alone; anything stacked
                 under it would spill over the dock. The family card reads in
                 the Depth face instead. */}
-            <MemoryRoomStudyPlate caption="pin" concealIdentity={identityConcealed} asides="none" />
+            <MemoryRoomStudyPlate
+              caption="pin"
+              concealIdentity={identityConcealed}
+              asides="none"
+              cover={pairsActive ? PAIRS_STAGE_COVER : undefined}
+            />
           </div>
           <RoomDock onOpenSweep={onOpenSweep} blitzDisabled={blitzDisabled} />
           <div className="mroom-console__plaque">

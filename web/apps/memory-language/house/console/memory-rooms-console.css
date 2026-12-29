@@ -471,8 +471,9 @@ section.mroom-page__study {
   vertical-align: 0.1em;
 }
 
-/* The turn is the room's own answer: covered with the plate while recalling. */
-.mroom-console[data-mode='recall'] .mroom-console__plaque .mroom-page__turn {
+/* The turn is the room's own answer: covered with the plate while recalling or drilling pairs. */
+.mroom-console[data-mode='recall'] .mroom-console__plaque .mroom-page__turn,
+.mroom-console[data-pairs='open'] .mroom-console__plaque .mroom-page__turn {
   visibility: hidden;
 }
 

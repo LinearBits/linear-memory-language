@@ -19,7 +19,7 @@ import {
   type MemoryRoomSceneFocus,
 } from '../../rooms/houseConsole';
 import { TOUR_ANCHORS, tourAnchor } from '@/shell/memoryLanguageAccessSeam';
-import { useRoomConsoleLaneFocus } from '../console/consoleContext';
+import { useRoomConsole, useRoomConsoleLaneFocus } from '../console/consoleContext';
 import { CipherSign } from './CipherSign';
 import { SIGN_LANE_LABEL, SIGN_LANES } from './lanes';
 import { linesMention, type RoomSign, useRoomSigns } from './roomSigns';
@@ -71,6 +71,7 @@ export function SignRibbon() {
   } = useMemoryRoomScene();
   const { controls, immersive } = useMemoryRoomStudy();
   const { walk, walkDone, startWalk, stepWalk, stopWalk } = useMemoryRoomStudyActivity();
+  const { face, pairsOpen } = useRoomConsole();
   const { laneFocus, setLaneFocus } = useRoomConsoleLaneFocus();
   const signs = useRoomSigns();
   const { mastered } = useSignMastery();
@@ -85,7 +86,8 @@ export function SignRibbon() {
   );
 
   const studying = mode === 'study';
-  const showSigns = studying && isVerified && tiles.length > 0;
+  const pairsActive = pairsOpen && face === 'similar';
+  const showSigns = studying && !pairsActive && isVerified && tiles.length > 0;
   const focusOf = (sign: RoomSign): MemoryRoomSceneFocus =>
     focusFor(spec ? relatedHotspot(spec, { factId: sign.factId }) : undefined, {
       factId: sign.factId,
@@ -263,6 +265,8 @@ export function SignRibbon() {
 
       {!studying ? (
         <p className="mroom-sigrib__note">Signs are hidden while you recall.</p>
+      ) : pairsActive ? (
+        <p className="mroom-sigrib__note">Signs are hidden while drilling pairs.</p>
       ) : !showSigns ? (
         // The one place the page says so: the decode line steps aside rather
         // than repeating it. Written-but-unreviewed rooms say that, not "none".

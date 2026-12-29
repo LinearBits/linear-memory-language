@@ -3,13 +3,13 @@ import { arrayLesson, example, type SceneLesson } from './palaceBuilders';
 export const ARRAY_ROUTE_SCENE_LESSONS: Readonly<Record<string, SceneLesson>> = {
   'two-sum': arrayLesson({
     problem:
-      'Given an unsorted array and a target, return the indices of two distinct values whose sum is the target.',
+      'Given an unsorted array and a target, return two distinct indices whose elements sum to the target.',
     recognition: 'You need a pair, the input is not sorted, and original indices matter.',
     invariant: 'Before index i, seen maps every earlier value to the index where it appeared.',
     steps: [
       'At index i, compute want = target − nums[i].',
       'If want already exists in seen, return its stored index with i.',
-      'Only then record nums[i] in seen, so one value cannot be reused.',
+      'Only then record nums[i] in seen, so the same element cannot be reused.',
     ],
     time: 'O(n)',
     space: 'O(n)',

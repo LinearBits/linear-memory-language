@@ -1,5 +1,5 @@
 /** @vitest-environment happy-dom */
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 // The view is the room's own data pipeline — payload fetch, publication
@@ -103,6 +103,11 @@ function panel() {
   return screen.getByRole('dialog');
 }
 
+function finishPlateLoad() {
+  const img = document.querySelector<HTMLImageElement>('.mroom-blitz__plate img');
+  if (img) fireEvent.load(img);
+}
+
 beforeEach(() => {
   view.turn = 'Ledger clerk pockets the complement.';
   view.loading = false;
@@ -133,6 +138,7 @@ describe('BlitzSweep', () => {
 
   it('holds the turn back until the learner reveals it', () => {
     render(<BlitzSweep open onClose={vi.fn()} walk={TWO} startAt="two-sum" />);
+    finishPlateLoad();
     expect(screen.queryByText(view.turn)).toBeNull();
     expect(screen.getByText(/Room 1 of 2/)).toBeTruthy();
 
@@ -151,6 +157,7 @@ describe('BlitzSweep', () => {
 
   it('records one blitz row per room graded, and one house row at the end', () => {
     render(<BlitzSweep open onClose={vi.fn()} walk={TWO} startAt="two-sum" />);
+    finishPlateLoad();
 
     fireEvent.click(screen.getByRole('button', { name: /Reveal the turn/ }));
     fireEvent.click(screen.getByRole('button', { name: /Got it/ }));
@@ -158,6 +165,7 @@ describe('BlitzSweep', () => {
     // Nothing is filed for the house until the sweep is actually over.
     expect(drillScoresFor(MEMORY_ROOM_HOUSE_SCORE_ID)).toEqual([]);
 
+    finishPlateLoad();
     fireEvent.click(screen.getByRole('button', { name: /Reveal the turn/ }));
     fireEvent.click(screen.getByRole('button', { name: /Missed it/ }));
     expect(drillScoresFor('three-sum')).toMatchObject([{ kind: 'blitz', score: 0 }]);
@@ -170,8 +178,10 @@ describe('BlitzSweep', () => {
     personalization.canMark = false;
     personalization.savesToAccount = false;
     render(<BlitzSweep open onClose={vi.fn()} walk={TWO} startAt="two-sum" />);
+    finishPlateLoad();
     fireEvent.click(screen.getByRole('button', { name: /Reveal the turn/ }));
     fireEvent.click(screen.getByRole('button', { name: /Got it/ }));
+    finishPlateLoad();
     fireEvent.click(screen.getByRole('button', { name: /Reveal the turn/ }));
     fireEvent.click(screen.getByRole('button', { name: /Missed it/ }));
     expect(drillScoresFor('two-sum')).toMatchObject([{ kind: 'blitz', score: 1 }]);
@@ -187,8 +197,10 @@ describe('BlitzSweep', () => {
 
   it('shows no save hint once sweep scores reach the account', () => {
     render(<BlitzSweep open onClose={vi.fn()} walk={TWO} startAt="two-sum" />);
+    finishPlateLoad();
     fireEvent.click(screen.getByRole('button', { name: /Reveal the turn/ }));
     fireEvent.click(screen.getByRole('button', { name: /Got it/ }));
+    finishPlateLoad();
     fireEvent.click(screen.getByRole('button', { name: /Reveal the turn/ }));
     fireEvent.click(screen.getByRole('button', { name: /Missed it/ }));
     expect(screen.queryByRole('note')).toBeNull();
@@ -201,9 +213,11 @@ describe('BlitzSweep', () => {
     render(
       <BlitzSweep open onClose={onClose} walk={TWO} startAt="two-sum" onOpenRoom={onOpenRoom} />,
     );
+    finishPlateLoad();
 
     fireEvent.click(screen.getByRole('button', { name: /Reveal the turn/ }));
     fireEvent.click(screen.getByRole('button', { name: /Missed it/ }));
+    finishPlateLoad();
     fireEvent.click(screen.getByRole('button', { name: /Reveal the turn/ }));
     fireEvent.click(screen.getByRole('button', { name: /Got it/ }));
 
@@ -215,6 +229,7 @@ describe('BlitzSweep', () => {
 
   it('grades a room once however fast the button is pressed twice', () => {
     render(<BlitzSweep open onClose={vi.fn()} walk={TWO} startAt="two-sum" />);
+    finishPlateLoad();
     fireEvent.click(screen.getByRole('button', { name: /Reveal the turn/ }));
     const got = screen.getByRole('button', { name: /Got it/ });
     fireEvent.click(got);
@@ -227,6 +242,7 @@ describe('BlitzSweep', () => {
 
   it('stops on Escape and reports only what was graded', () => {
     render(<BlitzSweep open onClose={vi.fn()} walk={TWO} startAt="two-sum" />);
+    finishPlateLoad();
     fireEvent.click(screen.getByRole('button', { name: /Reveal the turn/ }));
     fireEvent.click(screen.getByRole('button', { name: /Got it/ }));
     fireEvent.keyDown(panel(), { key: 'Escape' });
@@ -251,6 +267,7 @@ describe('BlitzSweep', () => {
 
   it('drives the whole drill from the keyboard', () => {
     render(<BlitzSweep open onClose={vi.fn()} walk={TWO} startAt="two-sum" />);
+    finishPlateLoad();
     fireEvent.keyDown(panel(), { key: ' ' });
     expect(screen.getByText(view.turn)).toBeTruthy();
     fireEvent.keyDown(panel(), { key: 'm' });
@@ -260,6 +277,7 @@ describe('BlitzSweep', () => {
 
   it('ignores a held key, which would grade the rest of the sweep unseen', () => {
     render(<BlitzSweep open onClose={vi.fn()} walk={TWO} startAt="two-sum" />);
+    finishPlateLoad();
     fireEvent.keyDown(panel(), { key: ' ', repeat: true });
     expect(screen.queryByText(view.turn)).toBeNull();
     fireEvent.keyDown(panel(), { key: ' ' });
@@ -271,6 +289,7 @@ describe('BlitzSweep', () => {
 
   it('leaves Space and Enter to whichever control has focus', () => {
     render(<BlitzSweep open onClose={vi.fn()} walk={TWO} startAt="two-sum" />);
+    finishPlateLoad();
     const pause = screen.getByRole('button', { name: /Pause the sweep/ });
     // The event bubbles to the dialog from the button; the dialog must not read
     // it as "reveal" or Space would stop pausing.
@@ -294,6 +313,7 @@ describe('BlitzSweep', () => {
   it('pauses itself when the tab goes away', () => {
     stubReducedMotion(false);
     render(<BlitzSweep open onClose={vi.fn()} walk={TWO} />);
+    finishPlateLoad();
     Object.defineProperty(document, 'hidden', { value: true, configurable: true });
     fireEvent(document, new Event('visibilitychange'));
     const resume = screen.getByRole('button', { name: /Resume the sweep/ });
@@ -310,10 +330,82 @@ describe('BlitzSweep', () => {
     view.turn = '';
     view.error = 'offline';
     render(<BlitzSweep open onClose={vi.fn()} walk={TWO} startAt="two-sum" />);
+    finishPlateLoad();
     fireEvent.click(screen.getByRole('button', { name: /Reveal the turn/ }));
     expect(screen.getByText(/could not be loaded/)).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: /Missed it/ }));
     expect(drillScoresFor('two-sum')).toHaveLength(1);
+  });
+
+  it('clears the previous plate and holds the timer and reveal until the next plate loads', () => {
+    vi.useFakeTimers();
+    try {
+      stubReducedMotion(false);
+      const pair = walkOf([door('graph-traversal'), door('binary-search')]);
+      render(<BlitzSweep open onClose={vi.fn()} walk={pair} startAt="graph-traversal" />);
+
+      const firstImg = screen.getByAltText('The graph-traversal Room') as HTMLImageElement;
+      const revealBtn = () =>
+        screen.getByRole('button', { name: /Reveal the turn/ }) as HTMLButtonElement;
+
+      // Room 1 stays gated until its plate image loads.
+      expect(revealBtn().disabled).toBe(true);
+      act(() => {
+        vi.advanceTimersByTime(3000);
+      });
+      expect(screen.getByRole('timer').textContent).toBe('8s');
+
+      fireEvent.load(firstImg);
+      expect(revealBtn().disabled).toBe(false);
+      fireEvent.click(revealBtn());
+      fireEvent.click(screen.getByRole('button', { name: /Got it/ }));
+
+      // Room 2 mounts a fresh <img> (previous plate unmounted immediately),
+      // keeps Reveal disabled, and freezes the 8s countdown while the image loads.
+      expect(screen.getByText(/Room 2 of 2/)).toBeTruthy();
+      expect(firstImg.isConnected).toBe(false);
+      const secondImg = screen.getByAltText('The binary-search Room') as HTMLImageElement;
+      expect(secondImg).not.toBe(firstImg);
+      expect(secondImg.classList.contains('is-loading')).toBe(true);
+      expect(secondImg.getAttribute('loading')).toBe('eager');
+      expect(revealBtn().disabled).toBe(true);
+      expect(screen.getByText('Loading the room…')).toBeTruthy();
+
+      // Keyboard Space/Enter must not reveal before the plate arrives, and the clock stays at 8s.
+      fireEvent.keyDown(panel(), { key: ' ' });
+      expect(screen.queryByText(view.turn)).toBeNull();
+      act(() => {
+        vi.advanceTimersByTime(2500);
+      });
+      expect(screen.getByRole('timer').textContent).toBe('8s');
+
+      // Once Room 2's plate finishes loading, the countdown starts and Reveal enables.
+      fireEvent.load(secondImg);
+      expect(secondImg.classList.contains('is-loaded')).toBe(true);
+      expect(screen.queryByText('Loading the room…')).toBeNull();
+      expect(revealBtn().disabled).toBe(false);
+      expect(document.activeElement).toBe(revealBtn());
+
+      act(() => {
+        vi.advanceTimersByTime(1000);
+      });
+      expect(screen.getByRole('timer').textContent).toBe('7s');
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('unlocks reveal when the next plate fails to load so the learner is never stuck', () => {
+    render(<BlitzSweep open onClose={vi.fn()} walk={TWO} startAt="two-sum" />);
+    const img = screen.getByAltText('The two-sum Room');
+    expect(
+      (screen.getByRole('button', { name: /Reveal the turn/ }) as HTMLButtonElement).disabled,
+    ).toBe(true);
+    fireEvent.error(img);
+    expect(screen.getByText(/plate could not be loaded/)).toBeTruthy();
+    expect(
+      (screen.getByRole('button', { name: /Reveal the turn/ }) as HTMLButtonElement).disabled,
+    ).toBe(false);
   });
 
   it('sweeps a room reachable under two ids only once', () => {

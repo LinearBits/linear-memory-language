@@ -138,17 +138,21 @@ function ObservedStudy({ children }: Readonly<{ children: ReactNode }>) {
   );
 }
 
-function renderBar({ ribbon = false }: Readonly<{ ribbon?: boolean }> = {}) {
+function renderBar({
+  ribbon = false,
+  face = 'code',
+  pairsOpen = false,
+}: Readonly<{ ribbon?: boolean; face?: RoomConsoleValue['face']; pairsOpen?: boolean }> = {}) {
   const value: RoomConsoleValue = {
     door: { itemId: ROOM_ID, title: 'Two sum II (sorted)' } as MemoryRoomDoor,
     payload,
     payloadLoading: false,
-    face: 'code',
+    face,
     setFace,
     laneFocus: null,
     setLaneFocus: () => {},
     trainSign: () => {},
-    pairsOpen: false,
+    pairsOpen,
     openPairs: () => {},
     closePairs: () => {},
   };
@@ -262,5 +266,11 @@ describe('LensBar', () => {
     renderBar();
     fireEvent.keyDown(document, { key: 'd', bubbles: true });
     expect(bar().textContent).toBe('Placing the dots — signs return after the drill');
+  });
+
+  it('covers itself while drilling pairs on the Similar face', () => {
+    renderBar({ face: 'similar', pairsOpen: true, ribbon: true });
+    expect(bar().textContent).toBe('Drilling pairs — the plate is covered');
+    expect(screen.getByText('Signs are hidden while drilling pairs.')).toBeTruthy();
   });
 });

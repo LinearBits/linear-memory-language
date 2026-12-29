@@ -21,16 +21,23 @@ import type { MemoryRoomView } from './useMemoryRoomView';
  * light up the right, or the comparison teaches the wrong thing.
  */
 
+const PAIRS_COMPARE_COVER = {
+  title: 'Plate covered while drilling pairs',
+  detail: 'Tell Room A and Room B apart from memory. Close Room pairs to compare again.',
+} as const;
+
 export function RoomCompare({
   left,
   right,
   onSwap,
   onClear,
+  covered = false,
 }: Readonly<{
   left: MemoryRoomView;
   right: MemoryRoomView;
   onSwap: () => void;
   onClear: () => void;
+  covered?: boolean;
 }>) {
   const rows = useMemo(
     () => (left.payload && right.payload ? comparePayloads(left.payload, right.payload) : []),
@@ -92,9 +99,11 @@ export function RoomCompare({
               headingLevel={3}
               className="mroom-compare__plate-head"
               detail={
-                <p className="mroom-page__turn">
-                  {view.payload?.summary.turn ?? view.scene.turn ?? view.scene.encoding}
-                </p>
+                covered ? null : (
+                  <p className="mroom-page__turn">
+                    {view.payload?.summary.turn ?? view.scene.turn ?? view.scene.encoding}
+                  </p>
+                )
               }
             />
             {/*
@@ -106,17 +115,17 @@ export function RoomCompare({
               opposite of the point.
             */}
             {index === 0 ? (
-              <RoomStage view={view} compact />
+              <RoomStage view={view} compact cover={covered ? PAIRS_COMPARE_COVER : undefined} />
             ) : (
               <MemoryRoomSceneProvider spec={view.scene}>
-                <RoomStage view={view} compact />
+                <RoomStage view={view} compact cover={covered ? PAIRS_COMPARE_COVER : undefined} />
               </MemoryRoomSceneProvider>
             )}
           </section>
         ))}
       </div>
 
-      {specless ? (
+      {covered ? null : specless ? (
         <section className="mroom-compare__axes" aria-label="How these two rooms differ">
           <header>
             <h3>

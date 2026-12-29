@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState, type KeyboardEvent } from 'react';
+import { useCallback, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { EyeIcon, EyeOffIcon, BookOpenIcon, DoorOpenIcon } from 'lucide-react';
 import {
   PALACE_WINGS,
@@ -29,12 +29,47 @@ export interface PalaceWingsAtlasProps {
 export function PalaceWingsAtlas({ onOpenChapter, onExploreRooms }: PalaceWingsAtlasProps) {
   const [selectedId, setSelectedId] = useState<string>(PALACE_WINGS[0]!.id);
   const [revealed, setRevealed] = useState<boolean>(false);
+  const [loadedImages, setLoadedImages] = useState<ReadonlySet<string>>(() => new Set());
+  const [failedImages, setFailedImages] = useState<ReadonlySet<string>>(() => new Set());
+  const imgRef = useRef<HTMLImageElement | null>(null);
   const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
   const active: PalaceWingSpec = PALACE_WINGS.find((w) => w.id === selectedId) ?? PALACE_WINGS[0]!;
   const matchingAppliances = appliancesForWing(active.id);
+  const imageLoaded = loadedImages.has(active.image);
+  const imageFailed = failedImages.has(active.image);
+  const imageLoading = !imageLoaded && !imageFailed;
+
+  const markImageLoaded = useCallback((src: string) => {
+    setLoadedImages((prev) => (prev.has(src) ? prev : new Set(prev).add(src)));
+    setFailedImages((prev) => {
+      if (!prev.has(src)) return prev;
+      const next = new Set(prev);
+      next.delete(src);
+      return next;
+    });
+  }, []);
+
+  const markImageFailed = useCallback((src: string) => {
+    setFailedImages((prev) => (prev.has(src) ? prev : new Set(prev).add(src)));
+  }, []);
+
+  useLayoutEffect(() => {
+    const img = imgRef.current;
+    if (!img || !img.complete || img.naturalWidth <= 0) return;
+    markImageLoaded(active.image);
+  }, [active.image, markImageLoaded]);
 
   const selectWing = useCallback((id: string) => {
+    const target = PALACE_WINGS.find((w) => w.id === id);
+    if (target) {
+      setFailedImages((prev) => {
+        if (!prev.has(target.image)) return prev;
+        const next = new Set(prev);
+        next.delete(target.image);
+        return next;
+      });
+    }
     setSelectedId(id);
     setRevealed(false);
   }, []);
@@ -119,13 +154,38 @@ export function PalaceWingsAtlas({ onOpenChapter, onExploreRooms }: PalaceWingsA
 
       <article className="mldio-stage" aria-live="polite">
         <div>
-          <div className="mldio-stage__plate">
-            <img
-              src={active.image}
-              alt={`${active.title} — ${active.setting}`}
-              loading="eager"
-              decoding="async"
-            />
+          <div
+            className="mldio-stage__plate"
+            data-loading={imageLoading ? 'true' : 'false'}
+            aria-busy={imageLoading}
+          >
+            {imageLoading ? (
+              <div className="mldio-stage__placeholder" role="status">
+                <span className="mldio-stage__placeholder-label">
+                  Loading Wing {active.index} scene…
+                </span>
+              </div>
+            ) : null}
+            {imageFailed ? (
+              <div className="mldio-stage__placeholder is-error" role="status">
+                <span className="mldio-stage__placeholder-label">
+                  Wing {active.index} scene couldn&apos;t load.
+                </span>
+              </div>
+            ) : (
+              <img
+                key={active.image}
+                ref={imgRef}
+                src={active.image}
+                alt={`${active.title} — ${active.setting}`}
+                loading="eager"
+                decoding="async"
+                fetchPriority="high"
+                className={imageLoading ? 'is-loading' : 'is-loaded'}
+                onLoad={() => markImageLoaded(active.image)}
+                onError={() => markImageFailed(active.image)}
+              />
+            )}
           </div>
           <div className="mldio-stage__caption">
             <span>

@@ -2,6 +2,7 @@ import {
   useCallback,
   useEffect,
   useId,
+  useLayoutEffect,
   useRef,
   useState,
   type KeyboardEvent as ReactKeyboardEvent,
@@ -143,8 +144,36 @@ function BlitzSweepRun({
   const room = view.room;
   const turn = view.payload?.summary.turn ?? null;
 
-  const [imageFailed, setImageFailed] = useState(false);
-  useEffect(() => setImageFailed(false), [room?.imageUrl]);
+  const [loadedUrls, setLoadedUrls] = useState<ReadonlySet<string>>(() => new Set());
+  const [failedUrls, setFailedUrls] = useState<ReadonlySet<string>>(() => new Set());
+  const plateImgRef = useRef<HTMLImageElement | null>(null);
+
+  const imageUrl = room?.imageUrl ?? null;
+  const imageLoaded = imageUrl !== null && loadedUrls.has(imageUrl);
+  const imageFailed = imageUrl !== null && failedUrls.has(imageUrl);
+  const imagePending = imageUrl !== null && !imageLoaded && !imageFailed;
+  const platePending = view.payloadLoading || imagePending;
+
+  const markImageLoaded = useCallback((url: string) => {
+    setLoadedUrls((prev) => (prev.has(url) ? prev : new Set(prev).add(url)));
+    setFailedUrls((prev) => {
+      if (!prev.has(url)) return prev;
+      const next = new Set(prev);
+      next.delete(url);
+      return next;
+    });
+  }, []);
+
+  const markImageFailed = useCallback((url: string) => {
+    setFailedUrls((prev) => (prev.has(url) ? prev : new Set(prev).add(url)));
+  }, []);
+
+  useLayoutEffect(() => {
+    if (!imageUrl) return;
+    const img = plateImgRef.current;
+    if (!img || !img.complete || img.naturalWidth <= 0) return;
+    markImageLoaded(imageUrl);
+  }, [imageUrl, markImageLoaded]);
 
   const primaryRef = useRef<HTMLButtonElement>(null);
   const pauseRef = useRef<HTMLButtonElement>(null);
@@ -152,11 +181,11 @@ function BlitzSweepRun({
   const bankedRef = useRef(-1);
   const housedRef = useRef(false);
 
-  // Restarted once the room has loaded too: the clocked sweep waits for the
-  // payload, and the unclocked one must not bill the learner for the fetch.
+  // Restarted once both payload and plate image are ready: the clocked sweep
+  // waits for the plate, and the unclocked one must not bill for image fetch.
   useEffect(() => {
-    shownAtRef.current = Date.now();
-  }, [state.index, view.payloadLoading]);
+    if (!platePending) shownAtRef.current = Date.now();
+  }, [state.index, platePending]);
 
   // Reduced motion flipping mid-sweep must reach the reducer, or the panel
   // would hide a clock that is still counting down towards an auto-reveal.
@@ -166,18 +195,17 @@ function BlitzSweepRun({
     );
   }, [reduceMotion]);
 
-  // The clock waits for the room. Every door but the first arrives with its
-  // payload unfetched, so a budget that started on mount spent its first
-  // seconds counting down against a placeholder — and the placeholder said the
-  // room had no painting, which is a different claim entirely.
+  // The clock waits for the room and its plate image. Every door after the
+  // first may arrive with an uncached painting, so a budget that started on
+  // turn would tick down before the learner could see the new plate.
   useEffect(() => {
     if (state.phase !== 'hidden' || state.paused || state.budgetMs <= 0) return;
-    if (view.payloadLoading) return;
+    if (platePending) return;
     const id = window.setInterval(() => {
       setState((current) => sweepReducer(current, { type: 'tick', ms: TICK_MS }));
     }, TICK_MS);
     return () => window.clearInterval(id);
-  }, [state.phase, state.paused, state.budgetMs, state.index, view.payloadLoading]);
+  }, [state.phase, state.paused, state.budgetMs, state.index, platePending]);
 
   // A budget that keeps running while the tab is in the background would grade
   // rooms the learner never saw. Coming back does NOT resume: the seconds are
@@ -190,11 +218,18 @@ function BlitzSweepRun({
     return () => document.removeEventListener('visibilitychange', onVisibility);
   }, []);
 
-  // The drill owns focus: the control that does the next thing is the one under
-  // the keyboard, every time the phase turns over.
+  // The drill owns focus: once the plate is ready (or the turn is revealed),
+  // place focus on the primary control; while Reveal is disabled for loading,
+  // hold focus inside the dialog rather than letting it drop to <body>.
   useEffect(() => {
+    if (state.phase === 'hidden' && platePending) {
+      if (!document.activeElement || document.activeElement === document.body) {
+        pauseRef.current?.focus();
+      }
+      return;
+    }
     primaryRef.current?.focus();
-  }, [state.phase, state.index]);
+  }, [state.phase, state.index, platePending]);
 
   // A pause disables Reveal, which would drop focus to the body (a hidden tab
   // pauses without a click), so it lands on the control that resumes.
@@ -203,11 +238,13 @@ function BlitzSweepRun({
     if (pausedOnHidden) pauseRef.current?.focus();
   }, [pausedOnHidden]);
 
+  const revealDisabled = state.paused || platePending;
   const reveal = useCallback(() => {
+    if (platePending) return;
     setState((current) =>
       sweepReducer(current, { type: 'reveal', ms: Date.now() - shownAtRef.current }),
     );
-  }, []);
+  }, [platePending]);
 
   const grade = useCallback(
     (got: boolean) => {
@@ -289,7 +326,7 @@ function BlitzSweepRun({
     if (!onControl && (event.key === ' ' || event.key === 'Enter')) {
       event.preventDefault();
       if (state.phase === 'hidden') {
-        if (!state.paused) reveal();
+        if (!revealDisabled) reveal();
       } else grade(true);
       return;
     }
@@ -443,21 +480,34 @@ function BlitzSweepRun({
         </>
       ) : (
         <>
-          <figure className="mroom-blitz__plate lb-mark-host">
-            {room && !imageFailed ? (
+          <figure
+            className="mroom-blitz__plate lb-mark-host"
+            data-loading={platePending ? 'true' : 'false'}
+            aria-busy={platePending}
+          >
+            {room && imageUrl && !imageFailed ? (
               <>
                 <img
-                  src={room.imageUrl}
+                  key={imageUrl}
+                  ref={plateImgRef}
+                  src={imageUrl}
                   alt={plateLabel}
                   {...(room.imageWidth ? { width: room.imageWidth } : {})}
                   {...(room.imageHeight ? { height: room.imageHeight } : {})}
                   decoding="async"
-                  loading="lazy"
-                  {...(memoryRoomPlateSrcAttrs(room.imageUrl, '(max-width: 720px) 100vw, 800px') ??
-                    {})}
-                  onError={() => setImageFailed(true)}
+                  loading="eager"
+                  fetchPriority="high"
+                  className={imageLoaded ? 'is-loaded' : 'is-loading'}
+                  {...(memoryRoomPlateSrcAttrs(imageUrl, '(max-width: 720px) 100vw, 800px') ?? {})}
+                  onLoad={() => markImageLoaded(imageUrl)}
+                  onError={() => markImageFailed(imageUrl)}
                 />
-                <ContentMark />
+                {imageLoaded ? <ContentMark /> : null}
+                {imagePending ? (
+                  <p className="mroom-blitz__loading" role="status">
+                    <span>Loading the room…</span>
+                  </p>
+                ) : null}
               </>
             ) : view.payloadLoading ? (
               // Not "no painting" — the room simply has not arrived. The clock
@@ -493,7 +543,9 @@ function BlitzSweepRun({
               <span>
                 {state.paused
                   ? 'Paused. Resume when you are looking at the plate again.'
-                  : 'Say this room’s turn in your head, then reveal it.'}
+                  : platePending
+                    ? 'Loading the next plate… the clock starts when it appears.'
+                    : 'Say this room’s turn in your head, then reveal it.'}
               </span>
             )}
           </div>
@@ -501,11 +553,11 @@ function BlitzSweepRun({
           <div className="mroom-blitz__grade">
             {state.phase === 'hidden' ? (
               <button
-                tabIndex={state.paused ? -1 : 0}
+                tabIndex={revealDisabled ? -1 : 0}
                 type="button"
                 data-blitz-primary
                 ref={primaryRef}
-                disabled={state.paused}
+                disabled={revealDisabled}
                 onClick={reveal}
               >
                 <EyeIcon aria-hidden="true" />

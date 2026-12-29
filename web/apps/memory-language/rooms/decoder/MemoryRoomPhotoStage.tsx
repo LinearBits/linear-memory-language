@@ -42,6 +42,7 @@ export function MemoryRoomPhotoStage({
   imageHeight,
   tooltip = 'inline',
   overlay,
+  cover,
 }: Readonly<{
   children: ReactNode;
   label: string;
@@ -57,6 +58,12 @@ export function MemoryRoomPhotoStage({
   tooltip?: 'inline' | 'none';
   /** Rendered above the hotspot layer and outside its clipping box. */
   overlay?: ReactNode;
+  /**
+   * Optional host-supplied cover (such as while drilling confusable pairs
+   * beside this stage). Conceals the painting and its hotspots so the open
+   * room cannot give away which plate is which.
+   */
+  cover?: Readonly<{ title: string; detail: string }> | undefined;
 }>) {
   const {
     spec,
@@ -78,9 +85,10 @@ export function MemoryRoomPhotoStage({
     imageWidth && imageHeight
       ? ({ aspectRatio: `${imageWidth} / ${imageHeight}` } satisfies CSSProperties)
       : undefined;
-  const sceneConcealed = presentation === 'expanded' && mode === 'recall' && !recallSceneRevealed;
+  const recallConcealed = presentation === 'expanded' && mode === 'recall' && !recallSceneRevealed;
+  const sceneConcealed = recallConcealed || Boolean(cover);
   const drawnHotspots =
-    !spec || presentation !== 'expanded' || visibleHotspots.kind === 'none'
+    sceneConcealed || !spec || presentation !== 'expanded' || visibleHotspots.kind === 'none'
       ? []
       : visibleHotspots.kind === 'all'
         ? spec.hotspots
@@ -106,8 +114,11 @@ export function MemoryRoomPhotoStage({
         {sceneConcealed ? (
           <div className="memory-room-photo-stage__recall-cover" role="status">
             <BrainCircuitIcon aria-hidden="true" />
-            <strong>Rebuild the room from memory</strong>
-            <span>Answer the four prompts, then reveal the scene key when you are ready.</span>
+            <strong>{cover?.title ?? 'Rebuild the room from memory'}</strong>
+            <span>
+              {cover?.detail ??
+                'Answer the four prompts, then reveal the scene key when you are ready.'}
+            </span>
           </div>
         ) : (
           <>

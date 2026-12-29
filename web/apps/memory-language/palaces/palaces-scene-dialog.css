@@ -22,6 +22,10 @@
   animation: erp-palaces-scene-panel-in 320ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
+.erp-palaces .scene-dialog:focus:not(:focus-visible) {
+  outline: none;
+}
+
 .erp-palaces .scene-dialog__object {
   position: relative;
   display: flex;

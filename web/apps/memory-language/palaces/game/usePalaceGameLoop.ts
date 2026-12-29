@@ -37,7 +37,6 @@ export function usePalaceSimulationRefs(
   const routeStripRef = useRef<HTMLOListElement>(null);
   const roomDetailsRef = useRef<HTMLDetailsElement>(null);
   const sceneListRef = useRef<HTMLDetailsElement>(null);
-  const firstDialogButtonRef = useRef<HTMLButtonElement>(null);
   const continueDialogButtonRef = useRef<HTMLButtonElement>(null);
   const solutionAnswerRef = useRef<HTMLDivElement>(null);
   const masteryButtonRef = useRef<HTMLButtonElement>(null);
@@ -112,7 +111,6 @@ export function usePalaceSimulationRefs(
       routeStripRef,
       roomDetailsRef,
       sceneListRef,
-      firstDialogButtonRef,
       continueDialogButtonRef,
       solutionAnswerRef,
       masteryButtonRef,
@@ -137,7 +135,6 @@ interface UsePalaceGameLoopArgs {
   canvasRef: RefObject<HTMLCanvasElement | null>;
   stageRef: RefObject<HTMLDivElement | null>;
   dialogRef: RefObject<HTMLDivElement | null>;
-  firstDialogButtonRef: RefObject<HTMLButtonElement | null>;
   solutionAnswerRef: RefObject<HTMLDivElement | null>;
   masteryButtonRef: RefObject<HTMLButtonElement | null>;
   refs: PalaceSimulationRefs;
@@ -169,7 +166,6 @@ export function usePalaceGameLoop({
   canvasRef,
   stageRef,
   dialogRef,
-  firstDialogButtonRef,
   solutionAnswerRef,
   masteryButtonRef,
   refs,
@@ -350,10 +346,14 @@ export function usePalaceGameLoop({
 
   useEffect(() => {
     if (!activeScene && !masteryOpen) return;
+    if (dialogRef.current) dialogRef.current.scrollTop = 0;
     const frame = window.requestAnimationFrame(() => {
       clearMovement();
-      if (activeScene) firstDialogButtonRef.current?.focus();
-      else masteryButtonRef.current?.focus();
+      if (dialogRef.current) dialogRef.current.scrollTop = 0;
+      // Focus the dialog top without scrolling so short viewports never jump
+      // past the title and close button down to the offscreen Reveal control.
+      if (activeScene) dialogRef.current?.focus({ preventScroll: true });
+      else masteryButtonRef.current?.focus({ preventScroll: true });
     });
     const handleDialogKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
@@ -372,7 +372,10 @@ export function usePalaceGameLoop({
         (event.shiftKey ? last : first).focus();
         return;
       }
-      if (event.shiftKey && document.activeElement === first) {
+      if (
+        event.shiftKey &&
+        (document.activeElement === first || document.activeElement === dialogRef.current)
+      ) {
         event.preventDefault();
         last.focus();
       } else if (!event.shiftKey && document.activeElement === last) {
@@ -391,7 +394,6 @@ export function usePalaceGameLoop({
     closeDialog,
     closeMastery,
     dialogRef,
-    firstDialogButtonRef,
     masteryButtonRef,
     masteryOpen,
   ]);

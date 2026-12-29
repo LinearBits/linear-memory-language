@@ -220,12 +220,15 @@ export function MemoryRoomsWorkspace({
     [setFace],
   );
   const closePairs = useCallback(() => setPairsOpen(false), []);
+  const comparingRooms = view === 'room' && Boolean(compareDoor);
+  const comparingCode = view === 'code';
+  const comparing = comparingRooms || comparingCode;
   // The drill belongs to the Similar face of this door: leaving either ends
   // it, or coming back later would reopen a sheet nobody asked for (and its
   // modal flag would keep holding the page keys meanwhile).
   useEffect(() => {
-    if (face !== 'similar') setPairsOpen(false);
-  }, [face]);
+    if (comparing ? sidePanel !== 'similar' : face !== 'similar') setPairsOpen(false);
+  }, [comparing, face, sidePanel]);
   useEffect(() => setPairsOpen(false), [door.itemId]);
   const clearFocusSimilarItem = useCallback(() => setFocusSimilarItem(null), []);
 
@@ -252,9 +255,6 @@ export function MemoryRoomsWorkspace({
   // it is still filtering what the arrows do.
   const scopeSuspended = !scopeEmpty && scope.kind !== 'none' && pagerWalk !== scopedWalk;
 
-  const comparingRooms = view === 'room' && Boolean(compareDoor);
-  const comparingCode = view === 'code';
-  const comparing = comparingRooms || comparingCode;
   const identityConcealed =
     import.meta.env.DEV &&
     !comparing &&
@@ -499,6 +499,7 @@ export function MemoryRoomsWorkspace({
                         right={secondary}
                         onSwap={swap}
                         onClear={closeComparison}
+                        covered={pairsOpen && sidePanel === 'similar'}
                       />
                     )}
                   </Suspense>

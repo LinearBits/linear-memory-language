@@ -118,6 +118,7 @@ function MemoryLanguageQuizSession({
   const titleId = useId();
   const panelId = useId();
   const panelRef = useRef<HTMLDivElement>(null);
+  const spreadRef = useRef<HTMLDivElement>(null);
   const focusAfterTurn = useRef(false);
   const progress = useMemoryLanguageQuizProgress();
   const canPersist = access.canMark && !access.pending && !access.accountBlocked;
@@ -212,6 +213,8 @@ function MemoryLanguageQuizSession({
   }, [index, progress.completed]);
 
   useLayoutEffect(() => {
+    if (spreadRef.current) spreadRef.current.scrollTop = 0;
+    if (panelRef.current) panelRef.current.scrollTop = 0;
     if (!focusAfterTurn.current) return;
     focusAfterTurn.current = false;
     panelRef.current
@@ -465,7 +468,7 @@ function MemoryLanguageQuizSession({
           </nav>
 
           {spread ? (
-            <div className="mlqd-spread" data-spread-index={index}>
+            <div ref={spreadRef} className="mlqd-spread" data-spread-index={index}>
               {spread.questions.map((question, questionIndex) => (
                 <MemoryLanguageQuizCard
                   key={question.id}

@@ -29,11 +29,14 @@ export function RoomStage({
   view,
   onStepRoom,
   compact = false,
+  cover,
 }: Readonly<{
   view: MemoryRoomView;
   onStepRoom?: (delta: number) => void;
   /** Comparison panes are smaller and drop the chrome the single view carries. */
   compact?: boolean;
+  /** Conceals the plate while a pairs recall drill runs beside it. */
+  cover?: Readonly<{ title: string; detail: string }> | undefined;
 }>) {
   const { room, roomIndex, rooms, scene, door } = view;
   const [imageFailed, setImageFailed] = useState(false);
@@ -62,10 +65,11 @@ export function RoomStage({
     >
       <MemoryRoomPhotoStage
         presentation="expanded"
-        label={mediaLabel}
+        label={cover ? cover.title : mediaLabel}
         className="mroom-stage__media"
         imageWidth={room?.imageWidth ?? null}
         imageHeight={room?.imageHeight ?? null}
+        cover={cover}
       >
         {room && !imageFailed ? (
           <img
@@ -135,58 +139,60 @@ export function RoomStage({
         ) : null}
       </MemoryRoomPhotoStage>
 
-      {!room?.id.startsWith('scene-book-memory-two-pointer-class-') ? (
+      {!cover && !room?.id.startsWith('scene-book-memory-two-pointer-class-') ? (
         <TwoPointerRoomStructureReference family={family} room={room} compact={compact} />
       ) : null}
 
-      <figcaption className="mroom-stage__caption">
-        {/*
+      {!cover ? (
+        <figcaption className="mroom-stage__caption">
+          {/*
           A `title` on a non-focusable span reaches a mouse and nothing else —
           no keyboard, no touch. This is the page's honesty badge, so its
           explanation is the most important sentence here. A real button
           carries it: focusable, and the full text is on the accessible name
           rather than in a tooltip.
         */}
-        <button
-          tabIndex={0}
-          type="button"
-          className="mroom-stage__alignment"
-          data-alignment={alignment.key}
-          title={alignment.detail}
-          aria-label={`${alignment.label}. ${alignment.detail}`}
-          aria-expanded={detailOpen}
-          onClick={() => setDetailOpen((open) => !open)}
-        >
-          {alignment.derived ? (
-            <ScanLineIcon aria-hidden="true" />
-          ) : (
-            <MapPinIcon aria-hidden="true" />
-          )}
-          {alignment.label}
-        </button>
-        {room && rooms.length > 1 && onStepRoom && roomIndex >= 0 && !compact ? (
-          <select
-            className="mroom-stage__choice"
-            aria-label={`Choose solution or painting for ${door.title}`}
-            value={room.id}
-            onChange={(event) => {
-              const next = rooms.findIndex((option) => option.id === event.target.value);
-              if (next >= 0 && next !== roomIndex) onStepRoom(next - roomIndex);
-            }}
+          <button
+            tabIndex={0}
+            type="button"
+            className="mroom-stage__alignment"
+            data-alignment={alignment.key}
+            title={alignment.detail}
+            aria-label={`${alignment.label}. ${alignment.detail}`}
+            aria-expanded={detailOpen}
+            onClick={() => setDetailOpen((open) => !open)}
           >
-            {rooms.map((option, index) => (
-              <option key={option.id} value={option.id}>
-                {`${index + 1}. ${memoryRoomChoiceLabel(door.itemId, option)}`}
-              </option>
-            ))}
-          </select>
-        ) : null}
-        {solutionLabel || room?.variant ? (
-          <span className="mroom-stage__variant">{solutionLabel ?? room?.variant}</span>
-        ) : null}
-        <span className="mroom-stage__turn">{scene.turn ?? scene.encoding}</span>
-        {detailOpen ? <p className="mroom-stage__alignment-detail">{alignment.detail}</p> : null}
-      </figcaption>
+            {alignment.derived ? (
+              <ScanLineIcon aria-hidden="true" />
+            ) : (
+              <MapPinIcon aria-hidden="true" />
+            )}
+            {alignment.label}
+          </button>
+          {room && rooms.length > 1 && onStepRoom && roomIndex >= 0 && !compact ? (
+            <select
+              className="mroom-stage__choice"
+              aria-label={`Choose solution or painting for ${door.title}`}
+              value={room.id}
+              onChange={(event) => {
+                const next = rooms.findIndex((option) => option.id === event.target.value);
+                if (next >= 0 && next !== roomIndex) onStepRoom(next - roomIndex);
+              }}
+            >
+              {rooms.map((option, index) => (
+                <option key={option.id} value={option.id}>
+                  {`${index + 1}. ${memoryRoomChoiceLabel(door.itemId, option)}`}
+                </option>
+              ))}
+            </select>
+          ) : null}
+          {solutionLabel || room?.variant ? (
+            <span className="mroom-stage__variant">{solutionLabel ?? room?.variant}</span>
+          ) : null}
+          <span className="mroom-stage__turn">{scene.turn ?? scene.encoding}</span>
+          {detailOpen ? <p className="mroom-stage__alignment-detail">{alignment.detail}</p> : null}
+        </figcaption>
+      ) : null}
     </figure>
   );
 }
