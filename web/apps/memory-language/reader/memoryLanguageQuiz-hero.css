@@ -429,8 +429,8 @@
   white-space: nowrap;
 }
 
-.mlquiz-search-row input {
-  flex: 1 1 12rem;
+.mlquiz-search-row input,
+.mlquiz-search-row select {
   min-width: 0;
   max-width: 420px;
   padding: 8px 12px;
@@ -441,9 +441,14 @@
   font-size: 13px;
 }
 
+.mlquiz-search-row input {
+  flex: 1 1 12rem;
+}
+
 .mlquiz-search-row button,
 .mlquiz-filters button {
   flex: none;
+  max-width: 100%;
   padding: 8px 10px;
   border: 1px solid var(--ml-line);
   border-radius: 6px;
@@ -497,7 +502,8 @@
     font-size: 1rem;
   }
 
-  .mlquiz-search-row button {
+  .mlquiz-search-row button,
+  .mlquiz-search-row select {
     grid-column: 1 / -1;
   }
 
@@ -531,7 +537,7 @@
   background: var(--ml-panel2);
 }
 
-.mlquiz-search-row :is(input, button):focus-visible,
+.mlquiz-search-row :is(input, button, select):focus-visible,
 .mlquiz-filters button:focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: -2px;

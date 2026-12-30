@@ -113,6 +113,31 @@
   letter-spacing: -0.015em;
 }
 
+.memory-language-chapter__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block-end: 14px;
+}
+
+.memory-language-chapter__controls :is(select, button),
+.memory-language-chapter__clues figcaption button {
+  width: fit-content;
+  min-height: var(--studio-control-h, 2rem);
+  padding-inline: 0.65rem;
+  border: 1px solid var(--chapter-line);
+  border-radius: var(--radius);
+  color: var(--chapter-ink);
+  background: var(--surface);
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.memory-language-chapter__clues button:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
 .memory-language-chapter__clues ol {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -196,7 +221,7 @@
   text-align: right;
 }
 
-.memory-language-chapter :is(button, a):focus-visible {
+.memory-language-chapter :is(button, a, select, figure):focus-visible {
   outline: 2px solid var(--chapter-accent-ink);
   outline-offset: 3px;
 }

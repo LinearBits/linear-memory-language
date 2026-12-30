@@ -66,6 +66,21 @@ describe('MemoryLanguageBiblePage', () => {
     expect(screen.queryByRole('tab')).toBeNull();
   });
 
+  it('focuses a direct cast link and filters characters by name and room', () => {
+    history.replaceState(null, '', '/learn/memory#cast');
+    renderPage();
+    expect(document.activeElement).toBe(
+      screen.getByRole('heading', { name: 'Familiar faces in every room.' }),
+    );
+    const search = screen.getByRole('searchbox', { name: 'Find a character' });
+    fireEvent.change(search, { target: { value: 'Destiny' } });
+    const cast = within(screen.getByRole('list', { name: 'BigO City characters' }));
+    expect(cast.getAllByRole('listitem')).toHaveLength(1);
+    fireEvent.click(screen.getByRole('button', { name: 'Reset cast filters' }));
+    fireEvent.click(screen.getByRole('button', { name: 'With rooms' }));
+    expect(cast.getAllByRole('listitem').every((item) => item.querySelector('details'))).toBe(true);
+  });
+
   it('shows the established cast and readable character details without authoring rules', () => {
     renderPage();
     const cast = within(screen.getByRole('list', { name: 'BigO City characters' }));
@@ -303,6 +318,21 @@ describe('MemoryLanguageBiblePage', () => {
     );
   });
 
+  it('orders the filtered chapters and practices the first unfinished one', () => {
+    renderPage();
+    const sort = screen.getByRole<HTMLSelectElement>('combobox', { name: 'Sort chapters' });
+    fireEvent.change(sort, { target: { value: 'title' } });
+    const launcher = screen.getByRole('navigation', { name: 'Open a quiz chapter' });
+    const first = within(launcher).getAllByRole('button')[0]!;
+    const name = first.getAttribute('aria-label')!;
+    const search = screen.getByRole('searchbox', { name: 'Find a chapter' });
+    fireEvent.change(search, { target: { value: name.replace('Practice ', '') } });
+    const path = within(screen.getByTestId('memory-language-quiz'));
+    const next = path.getByRole('button', { name: name.replace('Practice ', 'Start ') });
+    fireEvent.click(next);
+    expect(location.search).toContain('quiz=decoder');
+  });
+
   it('returns focus to the route when progress removes the launching card from the active filter', async () => {
     renderPage();
     const path = screen.getByTestId('memory-language-quiz');
@@ -499,6 +529,23 @@ describe('MemoryLanguageBiblePage', () => {
       }),
     );
     expect(await screen.findByRole('dialog', { name: 'Code ↔ picture guide' })).toBeTruthy();
+  });
+
+  it('jumps to clues, reveals hints independently and opens only one quiz in the chapter drawer', async () => {
+    render(<MemoryLanguageBiblePage activeChapterId={MEMORY_LANGUAGE_QUIZ_CHAPTERS[0]!.id} />);
+    const drawer = within(
+      await screen.findByRole('dialog', { name: MEMORY_LANGUAGE_QUIZ_CHAPTERS[0]!.title }),
+    );
+    const jump = await drawer.findByRole('combobox', { name: 'Jump to clue' });
+    fireEvent.change(jump, { target: { value: '0' } });
+    expect(document.activeElement).toBe(drawer.getAllByRole('figure')[0]);
+    fireEvent.click(drawer.getByRole('button', { name: 'Hide all hints' }));
+    expect(drawer.queryByText(firstQuestion.hint)).toBeNull();
+    fireEvent.click(drawer.getByRole('button', { name: 'Show hint for clue 1' }));
+    expect(drawer.getByText(firstQuestion.hint)).toBeTruthy();
+    fireEvent.click(drawer.getByRole('button', { name: /Start this chapter/ }));
+    await screen.findByTestId('memory-language-quiz-dialog');
+    expect(screen.getAllByTestId('memory-language-quiz-dialog')).toHaveLength(1);
   });
 
   it('says so when a chapter link names no chapter, instead of loading forever', async () => {

@@ -1,4 +1,5 @@
 import { CheckIcon, EyeOffIcon } from 'lucide-react';
+import { useEffect, useRef, type KeyboardEvent } from 'react';
 import { memoryRoomPlateSrcAttrs } from '@/lib/memory/memoryRoomPlate';
 import { memoryRoomChoiceLabel } from './memoryRoomSolutionLabels';
 import { useMemoryRoomSceneMeta } from './decoder/MemoryRoomSceneProvider';
@@ -13,14 +14,41 @@ import { useMemoryRoomStudy } from './study';
 export function MemoryRoomPager({ className = '' }: Readonly<{ className?: string }>) {
   const { subject, rooms, roomIndex, onStepRoom, immersive } = useMemoryRoomStudy();
   const { mode } = useMemoryRoomSceneMeta();
+  const list = useRef<HTMLOListElement>(null);
+  useEffect(() => {
+    list.current?.querySelector('[aria-current="true"]')?.scrollIntoView?.({
+      block: 'nearest',
+      inline: 'nearest',
+    });
+  }, [roomIndex, immersive, rooms.length]);
   if (immersive || rooms.length < 2 || !onStepRoom || roomIndex < 0) return null;
   // While recall covers the plate, the thumbnails and the method names would
   // hand back what the learner is rebuilding: numbers only until they reveal.
   const concealed = mode === 'recall';
 
+  const onKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    if (
+      event.altKey ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.nativeEvent.isComposing
+    )
+      return;
+    let next: number;
+    if (event.key === 'Home') next = 0;
+    else if (event.key === 'End') next = rooms.length - 1;
+    else if (event.key === 'ArrowUp') next = (index + rooms.length - 1) % rooms.length;
+    else if (event.key === 'ArrowDown') next = (index + 1) % rooms.length;
+    else return;
+    event.preventDefault();
+    list.current?.querySelectorAll('button')[next]?.focus();
+    if (next !== roomIndex) onStepRoom(next - roomIndex);
+  };
+
   return (
     <nav className={`mroom-paintings ${className}`.trim()} aria-label="Choose memory room solution">
-      <ol className="mroom-paintings__list">
+      <ol ref={list} className="mroom-paintings__list">
         {rooms.map((option, index) => {
           const current = index === roomIndex;
           const label = concealed
@@ -29,8 +57,10 @@ export function MemoryRoomPager({ className = '' }: Readonly<{ className?: strin
           return (
             <li key={option.id}>
               <button
-                tabIndex={0}
+                tabIndex={current ? 0 : -1}
                 type="button"
+                aria-keyshortcuts="Home End ArrowUp ArrowDown"
+                onKeyDown={(event) => onKeyDown(event, index)}
                 className="mroom-paintings__item"
                 aria-current={current ? 'true' : undefined}
                 aria-label={`${index + 1}. ${label}`}

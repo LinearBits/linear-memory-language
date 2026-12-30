@@ -96,6 +96,19 @@ function renderAt(path: string) {
 }
 
 describe('the city', () => {
+  it('searches the district route and conceals clues until revealed', () => {
+    renderAt('/learn/memory/city?chamber=city-hash-market');
+    fireEvent.click(screen.getByRole('button', { name: 'Test recall' }));
+    expect(screen.queryByText('Complexity')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Reveal clues' }));
+    expect(screen.getByText('Complexity')).toBeTruthy();
+    fireEvent.change(screen.getByRole('searchbox', { name: 'Search districts' }), {
+      target: { value: 'The Core' },
+    });
+    expect(screen.queryByRole('button', { name: /Hash Map/ })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: /The Core/ }));
+    expect(screen.getByRole('button', { name: 'Reveal clues' })).toBeTruthy();
+  });
   it('folds the route list in the guide', () => {
     renderAt('/learn/memory/city?chamber=city-hash-market');
     const route = screen.getByRole('button', { name: /^Route/ });

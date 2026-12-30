@@ -1,4 +1,4 @@
-import { lazy, Suspense, type ReactNode } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react';
 import { closeOverlay, openOverlay, useOverlayParam } from '@/lib/navigation/overlayRoute';
 import { countLabel } from '@/lib/utils/plural';
 import {
@@ -47,12 +47,34 @@ export function MemoryChapterBody({
   };
 
   const roomsHref = '/learn/memory/rooms';
+  const chapterRef = useRef<HTMLDivElement>(null);
+  const previousChapter = useRef(chapter.id);
+  const [hiddenHints, setHiddenHints] = useState<ReadonlySet<string>>(() => new Set());
+  const questionRefs = useRef<(HTMLElement | null)[]>([]);
+  useEffect(() => {
+    if (previousChapter.current === chapter.id) return;
+    previousChapter.current = chapter.id;
+    setHiddenHints(new Set());
+    chapterRef.current?.focus({ preventScroll: true });
+    chapterRef.current?.scrollTo?.(0, 0);
+  }, [chapter.id]);
+
+  const toggleHint = (id: string) => {
+    setHiddenHints((current) => {
+      const next = new Set(current);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  };
 
   // The drawer opens over a page that has its own h1.
   const Title = breadcrumbs ? 'h1' : 'h2';
 
   return (
     <div
+      ref={chapterRef}
+      tabIndex={-1}
       className="memory-language-chapter"
       style={{ ['--chapter-accent' as string]: chapter.accent }}
     >
@@ -83,10 +105,47 @@ export function MemoryChapterBody({
             <p>Picture path</p>
             <h2 id="chapter-clues-title">Read the scene before you name the algorithm.</h2>
           </div>
+          <div className="memory-language-chapter__controls">
+            <select
+              aria-label="Jump to clue"
+              value=""
+              onChange={(event) => {
+                if (!event.target.value) return;
+                const target = questionRefs.current[Number(event.target.value)];
+                target?.focus({ preventScroll: true });
+                target?.scrollIntoView?.({ block: 'start' });
+              }}
+            >
+              <option value="">Jump to clue</option>
+              {chapter.questions.map((question, index) => (
+                <option value={index} key={question.id}>
+                  Clue {index + 1}
+                </option>
+              ))}
+            </select>
+            <button
+              type="button"
+              tabIndex={0}
+              onClick={() =>
+                setHiddenHints(
+                  hiddenHints.size
+                    ? new Set()
+                    : new Set(chapter.questions.map((question) => question.id)),
+                )
+              }
+            >
+              {hiddenHints.size ? 'Show all hints' : 'Hide all hints'}
+            </button>
+          </div>
           <ol>
             {chapter.questions.map((question, index) => (
               <li key={question.id}>
-                <figure>
+                <figure
+                  ref={(node) => {
+                    questionRefs.current[index] = node;
+                  }}
+                  tabIndex={-1}
+                >
                   <span className="lb-mark-host">
                     <img
                       src={question.imageSources?.[0]?.src ?? question.imagePath}
@@ -108,7 +167,15 @@ export function MemoryChapterBody({
                   <figcaption>
                     <span>Clue {index + 1}</span>
                     <strong>{question.prompt}</strong>
-                    <small>{question.hint}</small>
+                    {!hiddenHints.has(question.id) && <small>{question.hint}</small>}
+                    <button
+                      type="button"
+                      tabIndex={0}
+                      aria-label={`${hiddenHints.has(question.id) ? 'Show' : 'Hide'} hint for clue ${index + 1}`}
+                      onClick={() => toggleHint(question.id)}
+                    >
+                      {hiddenHints.has(question.id) ? 'Show hint' : 'Hide hint'}
+                    </button>
                   </figcaption>
                 </figure>
               </li>

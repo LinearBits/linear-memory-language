@@ -1,5 +1,6 @@
 import { useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { countLabel } from '@/lib/utils/plural';
+import { Btn } from '@linearbits/sdk/ui';
 import { AssetCard, photoUrl, type PhotoCatalog } from './MemoryLanguageAssetCard';
 
 export type { PhotoCatalog };
@@ -29,7 +30,7 @@ export function MemoryLanguageAssetExplorer({ catalog }: { catalog: PhotoCatalog
   const [kind, setKind] = useState<string>('working-shape');
   const [search, setSearch] = useState('');
   const searchField = useRef<HTMLInputElement>(null);
-  const [onlyChoices, setOnlyChoices] = useState(false);
+  const [status, setStatus] = useState('all');
   const [limit, setLimit] = useState(24);
   const query = search.trim().toLowerCase();
   const filteredAssets = useMemo(
@@ -37,10 +38,13 @@ export function MemoryLanguageAssetExplorer({ catalog }: { catalog: PhotoCatalog
       catalog.assets.filter(
         (asset) =>
           (kind === 'all' || asset.kind === kind) &&
-          (!onlyChoices ||
-            asset.photos.some(
-              (photo) => photo.status === 'candidate' || photo.status === 'repair candidate',
-            )) &&
+          (status === 'all' ||
+            (status === 'missing' && asset.photos.length === 0) ||
+            (status === 'choices' &&
+              asset.photos.some(
+                (photo) => photo.status === 'candidate' || photo.status === 'repair candidate',
+              )) ||
+            asset.photos.some((photo) => photo.status === status)) &&
           matches(query, [
             asset.id,
             asset.title,
@@ -50,17 +54,29 @@ export function MemoryLanguageAssetExplorer({ catalog }: { catalog: PhotoCatalog
             asset.shapeIds,
             asset.problemId,
             asset.approachId,
+            asset.reviewStatus,
+            ...asset.photos.flatMap((photo) => [photo.id, photo.label, photo.file]),
           ]),
       ),
-    [catalog.assets, kind, onlyChoices, query],
+    [catalog.assets, kind, status, query],
   );
   const [selectedAssetId, setSelectedAssetId] = useState('');
   const exact = query ? filteredAssets.find((asset) => asset.id.toLowerCase() === query) : null;
-  const visibleAssets = exact
-    ? [exact, ...filteredAssets.filter((asset) => asset !== exact)].slice(0, limit)
-    : filteredAssets.slice(0, limit);
-  const selectedAsset =
-    visibleAssets.find((asset) => asset.id === selectedAssetId) ?? visibleAssets[0];
+  const orderedAssets = exact
+    ? [exact, ...filteredAssets.filter((asset) => asset !== exact)]
+    : filteredAssets;
+  const visibleAssets = orderedAssets.slice(0, limit);
+  const selectedIndex = Math.max(
+    0,
+    visibleAssets.findIndex((asset) => asset.id === selectedAssetId),
+  );
+  const selectedAsset = visibleAssets[selectedIndex];
+  const moveTo = (index: number) => {
+    const asset = orderedAssets[index];
+    if (!asset) return;
+    setSelectedAssetId(asset.id);
+    if (index >= limit) setLimit(limit + 24);
+  };
 
   const moveSelection = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
@@ -97,7 +113,7 @@ export function MemoryLanguageAssetExplorer({ catalog }: { catalog: PhotoCatalog
     setSearch('');
     if (view === 'assets') {
       setKind('all');
-      setOnlyChoices(false);
+      setStatus('all');
       setSelectedAssetId('');
     }
     setLimit(24);
@@ -141,7 +157,7 @@ export function MemoryLanguageAssetExplorer({ catalog }: { catalog: PhotoCatalog
     if (!asset) return;
     setView('assets');
     setKind(asset.kind);
-    setOnlyChoices(false);
+    setStatus('all');
     setSearch(asset.id);
     setSelectedAssetId(asset.id);
     setLimit(24);
@@ -243,20 +259,26 @@ export function MemoryLanguageAssetExplorer({ catalog }: { catalog: PhotoCatalog
                 ))}
               </select>
             </label>
-            <label className="mlreview-choice-toggle">
-              <input
-                type="checkbox"
-                checked={onlyChoices}
+            <label>
+              <span>Picture status</span>
+              <select
+                value={status}
                 onChange={(event) => {
-                  setOnlyChoices(event.target.checked);
+                  setStatus(event.target.value);
                   setLimit(24);
                 }}
-              />
-              Choices only
+              >
+                <option value="all">All pictures</option>
+                <option value="choices">Choices only</option>
+                <option value="candidate">Candidates</option>
+                <option value="repair candidate">Repair candidates</option>
+                <option value="current">Current pictures</option>
+                <option value="missing">Missing pictures</option>
+              </select>
             </label>
           </>
         ) : null}
-        {search || (view === 'assets' && (kind !== 'all' || onlyChoices)) ? (
+        {search || (view === 'assets' && (kind !== 'all' || status !== 'all')) ? (
           <button tabIndex={0} type="button" className="mlreview-reset" onClick={resetFilters}>
             Reset filters
           </button>
@@ -265,9 +287,25 @@ export function MemoryLanguageAssetExplorer({ catalog }: { catalog: PhotoCatalog
 
       {view === 'assets' ? (
         <>
-          <p role="status" className="mlreview-result-count">
-            {countLabel(filteredAssets.length, 'asset')}
-          </p>
+          <div className="flex flex-wrap items-center gap-2">
+            <p role="status" className="mlreview-result-count">
+              {selectedAsset && `${selectedIndex + 1} of `}
+              {countLabel(filteredAssets.length, 'asset')}
+            </p>
+            {selectedAsset && (
+              <>
+                <Btn disabled={selectedIndex === 0} onClick={() => moveTo(selectedIndex - 1)}>
+                  Previous asset
+                </Btn>
+                <Btn
+                  disabled={selectedIndex === orderedAssets.length - 1}
+                  onClick={() => moveTo(selectedIndex + 1)}
+                >
+                  Next asset
+                </Btn>
+              </>
+            )}
+          </div>
           {selectedAsset ? (
             <div className="mlreview-asset-browser">
               <div className="mlreview-asset-list" role="group" aria-label="Browse assets">

@@ -121,6 +121,16 @@ describe('JumpPalette', () => {
     expect(rows[0]?.textContent).toContain('Reverse string');
   });
 
+  it('limits the walk to accessible doors and compares the selected result by button', () => {
+    const { onCompareRoom } = renderPalette();
+    fireEvent.click(screen.getByRole('switch', { name: 'Openable only' }));
+    expect(screen.queryByText('Clone graph')).toBeNull();
+    expect(document.activeElement).toBe(input());
+    type('reverse');
+    fireEvent.click(screen.getByRole('button', { name: 'Compare rooms' }));
+    expect(onCompareRoom).toHaveBeenCalledWith('reverse-string');
+  });
+
   it('moves the active option without moving focus', () => {
     renderPalette();
     const field = input();

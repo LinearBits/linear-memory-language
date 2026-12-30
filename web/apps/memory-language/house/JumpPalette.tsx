@@ -17,6 +17,8 @@
  */
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { LockIcon, XIcon } from 'lucide-react';
+import { Btn } from '@linearbits/sdk/ui';
+import { Switch } from '@memory/chrome/controls';
 import type { WalkScope } from '@/lib/navigation/memoryRoomsRoute';
 import { countLabel } from '@/lib/utils/plural';
 import { useFocusTrap } from '@/lib/utils/useFocusTrap';
@@ -79,6 +81,7 @@ export function JumpPalette({
   const listRef = useRef<HTMLDivElement>(null);
   const [query, setQuery] = useState('');
   const [selected, setSelected] = useState(0);
+  const [openOnly, setOpenOnly] = useState(false);
   const { canMark: savePersonalization } = usePersonalizationAccess();
   const recents = useJumpRecents();
   const deferredQuery = useDeferredValue(query);
@@ -87,11 +90,12 @@ export function JumpPalette({
     (text: string): { entries: readonly JumpEntry[]; matched: number } => {
       const parsed = parseJumpQuery(text);
       const list: JumpEntry[] = [];
-      const suggestion = jumpScopeSuggestion(house.doors, parsed.facets);
+      const suggestion = openOnly ? null : jumpScopeSuggestion(house.doors, parsed.facets);
       // A filter alone asks for the walk; a filter with words asks for a door,
       // so Enter on the first row must open that door, not narrow the walk.
       if (suggestion && !parsed.terms) list.push({ kind: 'scope', suggestion });
-      const source = parsed.terms ? house.doors : recentDoorsFirst(house, recents);
+      const available = openOnly ? walk : house;
+      const source = parsed.terms ? available.doors : recentDoorsFirst(available, recents);
       const ranking = rankJumpDoors(source, parsed);
       for (const door of ranking.doors) {
         // Openable is the ENTITLED walk's verdict, not the house's — the house
@@ -101,7 +105,7 @@ export function JumpPalette({
       if (suggestion && parsed.terms) list.push({ kind: 'scope', suggestion });
       return { entries: list, matched: ranking.matched };
     },
-    [house, recents, walk],
+    [house, openOnly, recents, walk],
   );
   const { entries, matched } = useMemo(() => listFor(deferredQuery), [deferredQuery, listFor]);
 
@@ -125,6 +129,7 @@ export function JumpPalette({
     if (!open) return;
     setQuery('');
     setSelected(0);
+    setOpenOnly(false);
   }, [open]);
 
   useFocusTrap(open, panelRef, {
@@ -169,7 +174,20 @@ export function JumpPalette({
     queueMicrotask(action.run);
   };
 
+  const chooseActive = (action: JumpAction) => {
+    const live = deferredQuery === query ? entries : listFor(query).entries;
+    const entry = live[Math.min(active, live.length - 1)];
+    if (entry) choose(entry, action);
+  };
+
   const onKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
+    if (isImeComposing(event)) return;
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      if (command === null) chooseActive(actionFor(event));
+      else if (activeAction) runAction(activeAction);
+      return;
+    }
     if (!listed) return;
     const last = listed - 1;
     if (event.key === 'ArrowDown' || (event.ctrlKey && event.key.toLowerCase() === 'n')) {
@@ -184,18 +202,6 @@ export function JumpPalette({
     } else if (event.key === 'End') {
       event.preventDefault();
       setSelected(last);
-    } else if (event.key === 'Enter' && !isImeComposing(event)) {
-      event.preventDefault();
-      if (command !== null) {
-        if (activeAction) runAction(activeAction);
-        return;
-      }
-      // Typed-then-Enter can beat the deferred render: rank the live query so
-      // the door opened is the one the learner's words select, not the
-      // previous keystroke's.
-      const live = deferredQuery === query ? entries : listFor(query).entries;
-      const entry = live[Math.min(active, live.length - 1)];
-      if (entry) choose(entry, actionFor(event));
     }
   };
 
@@ -263,6 +269,29 @@ export function JumpPalette({
           ) : null}
         </div>
 
+        {command === null && (
+          <div className="flex flex-wrap items-center gap-2 px-3 pt-2">
+            <Switch
+              label="Openable only"
+              checked={openOnly}
+              onChange={(next) => {
+                setOpenOnly(next);
+                setSelected(0);
+                panelRef.current?.querySelector<HTMLInputElement>('.mroom-jump__input')?.focus();
+              }}
+            />
+            {entries[active]?.kind === 'door' && (
+              <>
+                <Btn variant="ghost" onClick={() => chooseActive('room')}>
+                  Compare rooms
+                </Btn>
+                <Btn variant="ghost" onClick={() => chooseActive('code')}>
+                  Compare code
+                </Btn>
+              </>
+            )}
+          </div>
+        )}
         <p className="mroom-jump__hint" role="status">
           {status}
         </p>

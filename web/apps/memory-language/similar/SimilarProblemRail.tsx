@@ -1,6 +1,7 @@
 import { Fragment, type ComponentType, type RefObject } from 'react';
 import { BrainIcon, LockIcon, SearchIcon, XIcon } from 'lucide-react';
 import { cn } from '@/lib/utils/cn';
+import { Btn, INPUT_CLS } from '@linearbits/sdk/ui';
 
 type IconComponent = ComponentType<{ 'aria-hidden'?: boolean | 'true' | 'false' }>;
 
@@ -44,6 +45,9 @@ export function SimilarProblemRail({
   filters,
   activeFilter,
   onFilterChange,
+  progressFilter,
+  onProgressFilterChange,
+  onReset,
   groups,
   selectedId,
   roomsEnabled,
@@ -60,6 +64,9 @@ export function SimilarProblemRail({
   filters: readonly RailFilterEntry[];
   activeFilter: string | null;
   onFilterChange: (relation: string | null) => void;
+  progressFilter: string;
+  onProgressFilterChange: (value: string) => void;
+  onReset: () => void;
   groups: readonly SimilarRailGroupData[];
   selectedId: string | null;
   roomsEnabled: boolean;
@@ -136,6 +143,27 @@ export function SimilarProblemRail({
         </div>
       ) : null}
 
+      {totalCount > 0 && (
+        <div className="flex items-center gap-1 px-2 pt-1">
+          <select
+            aria-label="Filter by progress or access"
+            className={cn(INPUT_CLS, 'min-w-0 flex-1')}
+            value={progressFilter}
+            onChange={(event) => onProgressFilterChange(event.target.value)}
+          >
+            <option value="all">Any progress</option>
+            <option value="todo">To do</option>
+            <option value="attempted">Attempted</option>
+            <option value="solved">Solved</option>
+            <option value="open">Unlocked</option>
+          </select>
+          {(activeFilter || progressFilter !== 'all' || search) && (
+            <Btn variant="ghost" onClick={onReset}>
+              Reset filters
+            </Btn>
+          )}
+        </div>
+      )}
       <ol ref={listRef} className="psim-rail__list">
         {groups.length ? (
           groups.map((group) => (
@@ -225,9 +253,11 @@ export function SimilarProblemRail({
               </ol>
             </li>
           ))
-        ) : search.trim() ? (
+        ) : totalCount > 0 ? (
           <li className="psim-rail__empty" role="status">
-            No problems match “{search.trim()}”.
+            {search.trim()
+              ? `No problems match “${search.trim()}”.`
+              : 'No problems match these filters.'}
           </li>
         ) : null}
       </ol>

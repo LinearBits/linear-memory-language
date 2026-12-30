@@ -14,6 +14,7 @@ import { navigateToAppUrl } from '@/lib/navigation/appRoute';
 import { closeOverlay, openOverlay, useOverlayParam } from '@/lib/navigation/overlayRoute';
 import { MEMORY_LANGUAGE_PROMISE } from '@/lib/seo/site';
 import { countLabel } from '@/lib/utils/plural';
+import { sortRowsBy } from '@memory/chrome/format';
 import { HeroBacktrackDemo } from './HeroBacktrackDemo';
 import { HeroGigabyteScene } from './HeroGigabyteScene';
 import {
@@ -204,6 +205,9 @@ export function MemoryLanguageBiblePage({
               <a className="mlbible-chapter-jump" href="#memory-language-quiz-panel">
                 Browse the 15 chapters <span aria-hidden>↓</span>
               </a>
+              <a className="mlbible-chapter-jump" href="#cast">
+                Meet the cast <span aria-hidden>↓</span>
+              </a>
             </div>
             <div className="mlbible-stats" aria-label="Memory language coverage">
               <span>
@@ -283,7 +287,7 @@ export function MemoryLanguageBiblePage({
         </footer>
       </div>
 
-      {quiz ? (
+      {quiz && !(drawerChapterId && quizParam === 'decoder') ? (
         <Suspense fallback={null}>
           <MemoryLanguageQuizDialog
             onClose={closeQuizDialog}
@@ -345,6 +349,7 @@ function QuizLauncher({
   const [search, setSearch] = useState('');
   const searchInput = useRef<HTMLInputElement>(null);
   const [filter, setFilter] = useState<'all' | 'new' | 'started' | 'mastered'>('all');
+  const [sort, setSort] = useState('');
   const query = search.trim().toLowerCase();
   const matches = chapters.filter(({ chapter }) =>
     [chapter.title, chapter.eyebrow, chapter.summary].join(' ').toLowerCase().includes(query),
@@ -363,7 +368,11 @@ function QuizLauncher({
       rows: matches.filter(({ chapter, done }) => done === chapter.questionIds.length),
     },
   ] as const;
-  const visible = filters.find(({ id }) => id === filter)!.rows;
+  const visible = sortRowsBy(filters.find(({ id }) => id === filter)!.rows, sort, {
+    remaining: ({ chapter, done }) => chapter.questionIds.length - done,
+    title: ({ chapter }) => chapter.title,
+  });
+  const next = visible.find(({ chapter, done }) => done < chapter.questionIds.length);
   return (
     <section
       id="memory-language-quiz-panel"
@@ -390,13 +399,32 @@ function QuizLauncher({
           placeholder="Search topics or chapters"
         />
         <span role="status">{countLabel(visible.length, 'chapter')}</span>
-        {search || filter !== 'all' ? (
+        <select
+          aria-label="Sort chapters"
+          value={sort}
+          onChange={(event) => setSort(event.target.value)}
+        >
+          <option value="">Chapter order</option>
+          <option value="remaining">Fewest clues left</option>
+          <option value="title">Title, A to Z</option>
+        </select>
+        {next && (
+          <button
+            type="button"
+            tabIndex={0}
+            onClick={(event) => onOpenChapter(next.chapter.id, event.currentTarget)}
+          >
+            {next.done ? 'Resume' : 'Start'} {next.chapter.title}
+          </button>
+        )}
+        {search || filter !== 'all' || sort ? (
           <button
             tabIndex={0}
             type="button"
             onClick={() => {
               setSearch('');
               setFilter('all');
+              setSort('');
               searchInput.current?.focus();
             }}
           >

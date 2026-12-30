@@ -19,11 +19,13 @@ export function PalaceList({
   remembered,
   lastPalaceId,
   totals,
+  filtered,
 }: {
   readonly palaces: readonly PalaceDefinition[];
   readonly remembered: Readonly<Record<string, number>>;
   readonly lastPalaceId: string | null;
   readonly totals: LibraryTotals;
+  readonly filtered: boolean;
 }) {
   return (
     <div className="overflow-x-auto">
@@ -107,7 +109,7 @@ export function PalaceList({
         <tfoot>
           <tr className="border-t border-edge">
             <th scope="row" className={cn(LABEL, CELL, 'text-start')}>
-              All worlds
+              {filtered ? 'Shown worlds' : 'All worlds'}
             </th>
             <td className={cn(FIGURE, 'font-semibold')}>{formatCount(totals.rooms)}</td>
             <td className={cn(FIGURE, 'font-semibold')}>{formatCount(totals.scenes)}</td>

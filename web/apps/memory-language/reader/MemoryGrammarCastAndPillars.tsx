@@ -1,4 +1,6 @@
+import { useEffect, useRef, useState } from 'react';
 import { requireCatalogAssetUrl } from '@linearbits/shared/assets/catalog';
+import { subscribeAppUrl } from '@/lib/navigation/appRoute';
 import {
   CITY_SPOTLIGHT_PREVIEWS,
   MEMORY_LANGUAGE_PUBLIC_CAST_2026_10_24,
@@ -169,15 +171,73 @@ export function CodePillarsBlueprint({
 }
 
 export function CharacterCastGallery() {
+  const heading = useRef<HTMLHeadingElement>(null);
+  const [query, setQuery] = useState('');
+  const [roomsOnly, setRoomsOnly] = useState(false);
+  useEffect(() => {
+    const jump = () => {
+      if (window.location.hash !== '#cast') return;
+      heading.current?.focus({ preventScroll: true });
+      heading.current?.scrollIntoView?.({ block: 'start' });
+    };
+    jump();
+    const unsubscribe = subscribeAppUrl(jump);
+    window.addEventListener('hashchange', jump);
+    return () => {
+      unsubscribe();
+      window.removeEventListener('hashchange', jump);
+    };
+  }, []);
+  const search = query.trim().toLowerCase();
+  const visible = MEMORY_LANGUAGE_PUBLIC_CAST_2026_10_24.filter(
+    ({ name, role, district }) =>
+      (!roomsOnly || district) &&
+      [name, role, district?.title, district?.pattern].some((field) =>
+        field?.toLowerCase().includes(search),
+      ),
+  );
   return (
-    <section className="mlbible-characters" aria-labelledby="memory-language-cast-heading">
+    <section
+      id="cast"
+      className="mlbible-characters"
+      aria-labelledby="memory-language-cast-heading"
+    >
       <div className="mlbible-section-heading">
         <span className="mlbible-mini-label">Meet the city cast</span>
-        <h2 id="memory-language-cast-heading">Familiar faces in every room.</h2>
+        <h2 id="memory-language-cast-heading" ref={heading} tabIndex={-1}>
+          Familiar faces in every room.
+        </h2>
         <p>Explorers, detectives, makers, and curious creatures give the city its personality.</p>
       </div>
+      <div className="mlquiz-search-row">
+        <label htmlFor="mlbible-cast-search">Find a character</label>
+        <input
+          id="mlbible-cast-search"
+          type="search"
+          placeholder="Name, role or pattern"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+        />
+        <button type="button" aria-pressed={roomsOnly} onClick={() => setRoomsOnly(!roomsOnly)}>
+          With rooms
+        </button>
+        <span role="status">
+          {visible.length} of {MEMORY_LANGUAGE_PUBLIC_CAST_2026_10_24.length}
+        </span>
+        {(search || roomsOnly) && (
+          <button
+            type="button"
+            onClick={() => {
+              setQuery('');
+              setRoomsOnly(false);
+            }}
+          >
+            Reset cast filters
+          </button>
+        )}
+      </div>
       <ul className="mlbible-characters__grid" aria-label="BigO City characters">
-        {MEMORY_LANGUAGE_PUBLIC_CAST_2026_10_24.map((character) => (
+        {visible.map((character) => (
           <li key={character.name} className="mlbible-characters__card">
             <img src={character.image} alt="" loading="lazy" decoding="async" />
             <div>

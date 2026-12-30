@@ -1264,6 +1264,23 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem;
+  min-width: 0;
+}
+
+.mroom-foyer__search {
+  display: flex;
+  flex: 1 1 18rem;
+  min-width: 0;
+  gap: 0.5rem;
+}
+
+.mroom-foyer__search > div {
+  flex: 1;
+}
+
+.mroom-foyer__search button:disabled {
+  cursor: default;
+  opacity: 0.55;
 }
 
 .mroom-foyer__room-grid {
@@ -1271,7 +1288,7 @@
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr));
   gap: 0.85rem;
 }
 

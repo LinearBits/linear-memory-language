@@ -837,17 +837,17 @@
   background: var(--mroom-surface-2);
 }
 
-.mroom-notes__authored small {
+.mroom-notes__authored button {
   display: inline-flex;
+  justify-self: start;
   align-items: center;
   gap: 0.3rem;
-  color: var(--mroom-ink-3);
+  cursor: pointer;
+  color: var(--mroom-ink-2);
   font-size: 12px;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
 }
 
-.mroom-notes__authored small svg {
+.mroom-notes__authored button svg {
   width: 0.8rem;
   height: 0.8rem;
 }
@@ -907,6 +907,7 @@
  */
 .mroom-notes__actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem;
   min-height: 1.7rem;
@@ -923,11 +924,14 @@
   font-size: 12px;
 }
 
+.mroom-notes__actions button:first-of-type {
+  margin-inline-start: auto;
+}
+
 .mroom-notes__actions button {
-  margin-left: auto;
   padding: 0.2rem 0.6rem;
   border: 1px solid var(--mroom-edge);
-  border-radius: 999px;
+  border-radius: var(--radius);
   background: transparent;
   color: var(--mroom-ink-2);
   font: inherit;
@@ -936,6 +940,11 @@
   transition:
     color 140ms ease,
     border-color 140ms ease;
+}
+
+.mroom-notes button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
 }
 
 .mroom-notes__actions button:hover:not(:disabled) {

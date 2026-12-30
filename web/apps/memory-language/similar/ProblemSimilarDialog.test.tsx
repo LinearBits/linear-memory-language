@@ -440,6 +440,21 @@ describe('ProblemSimilarDialog', () => {
     expect(row(dialog, 'three-sum').dataset.progress).toBe('todo');
   });
 
+  it('filters by progress, clears the comparison when empty and restores all results', () => {
+    mocks.solved.add('four-sum');
+    const { dialog } = renderDialog();
+    const progress = within(dialog).getByRole('combobox', { name: 'Filter by progress or access' });
+    fireEvent.change(progress, { target: { value: 'solved' } });
+    expect(dialog.querySelectorAll('.psim-row')).toHaveLength(1);
+    expect(row(dialog, 'four-sum').getAttribute('aria-current')).toBe('true');
+    fireEvent.change(progress, { target: { value: 'attempted' } });
+    expect(within(dialog).getByText('No matching comparisons')).toBeTruthy();
+    fireEvent.keyDown(dialog, { key: 'o' });
+    expect(mocks.openProblem).not.toHaveBeenCalled();
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Reset filters' }));
+    expect(dialog.querySelectorAll('.psim-row').length).toBeGreaterThan(1);
+  });
+
   it('opens the picked neighbour with the O key', () => {
     const { dialog } = renderDialog();
     fireEvent.keyDown(row(dialog, 'three-sum'), { key: 'o' });
