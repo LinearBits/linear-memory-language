@@ -224,7 +224,27 @@
   }
 
   .memory-dashboard-cipher {
-    min-height: clamp(225px, 52cqi, 330px);
+    --cipher-caption-height: 158px;
+    min-height: clamp(340px, 82cqi, 430px);
+  }
+
+  .memory-dashboard-cipher :is(img, video) {
+    height: calc(100% - var(--cipher-caption-height));
+    mask-image: none;
+  }
+
+  .memory-dashboard-cipher .mlbible-scene-question {
+    top: calc(100% - var(--cipher-caption-height) + 12px);
+    bottom: auto;
+    gap: 6px;
+  }
+
+  .memory-dashboard-cipher .mlbible-scene-question strong {
+    font-size: clamp(17px, 11.5cqw, 23px);
+  }
+
+  .memory-dashboard-cipher .memory-dashboard-practice {
+    padding-block-end: 13px;
   }
 }
 
