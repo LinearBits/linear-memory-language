@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { complexityRank, matchesRoom, type GalleryRoom } from '../gallery';
+import { complexityRank, searchRooms, type GalleryRoom } from '../gallery';
 import type { RoomSpec } from '../data/types';
 import { IconArrowLeft, IconArrowRight, IconSearch } from '../components/Icons';
 import { Modal } from '../components/Modal';
@@ -108,7 +108,7 @@ export function LibraryPage({
   );
 
   const filtered = useMemo(() => {
-    const baseList = rooms.filter((entry) => matchesRoom(entry, search, course));
+    const baseList = searchRooms(rooms, search, course);
     if (sortBy === 'title') return [...baseList].sort((a, b) => a.title.localeCompare(b.title));
     if (sortBy === 'complexity')
       return [...baseList].sort(

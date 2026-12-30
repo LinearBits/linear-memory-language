@@ -21,6 +21,7 @@
     "deploy:production": "npm run build && node scripts/check-public-export.mjs --release && wrangler pages deploy dist --project-name big-o-city --branch main"
   },
   "dependencies": {
+    "@orama/orama": "3.1.18",
     "@react-three/drei": "10.7.9",
     "@react-three/fiber": "9.8.2",
     "marked": "^18.4.5",
