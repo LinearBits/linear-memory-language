@@ -154,6 +154,14 @@ it('loads the gallery and source through credentialed admin requests', async () 
   const optionB = screen.getByRole('button', { name: 'Option B' });
   fireEvent.click(optionB);
   expect(optionB.getAttribute('aria-pressed')).toBe('true');
+  const status = screen.getByRole('combobox', { name: 'Picture status' });
+  fireEvent.change(status, { target: { value: 'missing' } });
+  expect(screen.getByText('No assets match these filters.')).toBeTruthy();
+  fireEvent.change(status, { target: { value: 'all' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Next asset' }));
+  expect(screen.getByRole('heading', { name: 'Hash map' })).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', { name: 'Previous asset' }));
+  expect(screen.getByRole('heading', { name: 'Scalar numeric state' })).toBeTruthy();
   expect(
     document.querySelector('img[src*="/api/admin/memory-language/review-2026-10-24/assets/"]'),
   ).toBeTruthy();
@@ -174,6 +182,8 @@ it('loads the gallery and source through credentialed admin requests', async () 
   fireEvent.keyDown(hashMap, { key: 'ArrowRight' });
   expect(first.tabIndex).toBe(0);
   expect(screen.getByRole('heading', { name: 'Scalar numeric state' })).toBeTruthy();
+  fireEvent.change(search, { target: { value: 'hash-map.webp' } });
+  expect(screen.getByRole('heading', { name: 'Hash map' })).toBeTruthy();
   fireEvent.change(search, { target: { value: 'no-such-photo' } });
   expect(screen.getByText('No assets match these filters.')).toBeTruthy();
   expect(screen.queryByRole('group', { name: 'Browse assets' })).toBeNull();

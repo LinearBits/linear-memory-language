@@ -18,6 +18,8 @@ If you want the public site at [city.linearbits.com](https://city.linearbits.com
 
 Two neighbors complete the suite. `web/memoryPlatform/` holds a review screen for the admin console. `web/modules/learning/` holds the three module manifests, all behind the `memory_language` feature flag.
 
+The admin asset map searches filenames and picture labels, filters by review status and moves between matching assets with Previous asset and Next asset.
+
 The chapter picker can order practice by title or clues left and start the first unfinished chapter in the results. In a room with multiple paintings, use Up and Down to cycle through them and Home or End to jump to either end. The House jump palette can show only accessible rooms and compare a selected room or its code. Similar problems can be filtered by progress or access.
 
 The city guide searches districts by title, metaphor or use case. Test recall hides the cue, use case and complexity until the learner reveals them. In the city library, `?art=painted` limits the results to rooms with paintings. Random room draws from the current results. The palace picker filters by progress and sorts by name or scenes left. Its list totals reflect the visible worlds.
