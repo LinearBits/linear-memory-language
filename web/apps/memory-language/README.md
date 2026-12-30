@@ -57,4 +57,6 @@ If you change an export that Learn imports, update its stub in `../linear-bits/w
 
 ## Data
 
+The reader opens the cast at `/learn/memory#cast`. Search by character, role, district or pattern and select With rooms to see only characters with a room preview.
+
 These screens hold no room content. Room specs, the grammar and image manifests are generated into Learn from this repository's sources. The exceptions are the quiz chapters in `reader/memoryLanguageQuiz*.ts` and the palace worlds in `palaces/data/`, which are written here. After changing a quiz chapter, run `build-memory-language-chapters` in `linear-bits`. See [Generators](../../../docs/ARCHITECTURE.md#generators).

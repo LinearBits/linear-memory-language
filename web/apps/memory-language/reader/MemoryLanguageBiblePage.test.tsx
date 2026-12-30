@@ -66,6 +66,21 @@ describe('MemoryLanguageBiblePage', () => {
     expect(screen.queryByRole('tab')).toBeNull();
   });
 
+  it('focuses a direct cast link and filters characters by name and room', () => {
+    history.replaceState(null, '', '/learn/memory#cast');
+    renderPage();
+    expect(document.activeElement).toBe(
+      screen.getByRole('heading', { name: 'Familiar faces in every room.' }),
+    );
+    const search = screen.getByRole('searchbox', { name: 'Find a character' });
+    fireEvent.change(search, { target: { value: 'Destiny' } });
+    const cast = within(screen.getByRole('list', { name: 'BigO City characters' }));
+    expect(cast.getAllByRole('listitem')).toHaveLength(1);
+    fireEvent.click(screen.getByRole('button', { name: 'Reset cast filters' }));
+    fireEvent.click(screen.getByRole('button', { name: 'With rooms' }));
+    expect(cast.getAllByRole('listitem').every((item) => item.querySelector('details'))).toBe(true);
+  });
+
   it('shows the established cast and readable character details without authoring rules', () => {
     renderPage();
     const cast = within(screen.getByRole('list', { name: 'BigO City characters' }));

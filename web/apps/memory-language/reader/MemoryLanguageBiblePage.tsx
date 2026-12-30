@@ -205,6 +205,9 @@ export function MemoryLanguageBiblePage({
               <a className="mlbible-chapter-jump" href="#memory-language-quiz-panel">
                 Browse the 15 chapters <span aria-hidden>↓</span>
               </a>
+              <a className="mlbible-chapter-jump" href="#cast">
+                Meet the cast <span aria-hidden>↓</span>
+              </a>
             </div>
             <div className="mlbible-stats" aria-label="Memory language coverage">
               <span>
