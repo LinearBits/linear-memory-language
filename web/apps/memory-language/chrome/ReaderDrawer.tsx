@@ -14,6 +14,8 @@ export function ReaderDrawer({
   title,
   closeLabel,
   wide = false,
+  suspended = false,
+  initialFocusSelector = '.mlbible-drawer__close',
   onClose,
   children,
 }: Readonly<{
@@ -22,18 +24,21 @@ export function ReaderDrawer({
   title: ReactNode;
   closeLabel: string;
   wide?: boolean;
+  suspended?: boolean;
+  initialFocusSelector?: string | undefined;
   onClose: () => void;
   children: ReactNode;
 }>) {
   const panelRef = useRef<HTMLDivElement>(null);
-  useFocusTrap(true, panelRef, {
+  useFocusTrap(!suspended, panelRef, {
     onEscape: onClose,
-    initialFocusSelector: '.mlbible-drawer__close',
+    initialFocusSelector,
   });
 
   return createPortal(
     <div
       className="mlbible-drawer-backdrop"
+      style={suspended ? { display: 'none' } : undefined}
       role="presentation"
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose();

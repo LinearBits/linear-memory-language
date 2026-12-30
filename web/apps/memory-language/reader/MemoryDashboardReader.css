@@ -1,0 +1,238 @@
+.memlang-page.mlbible.memory-dashboard-reader {
+  container: memory-dashboard / inline-size;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+}
+
+.memory-dashboard-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr);
+  grid-template-rows: auto minmax(320px, 1fr);
+  grid-template-areas: 'intro ciphers' 'map ciphers';
+  gap: clamp(12px, 1.3cqi, 20px);
+  min-height: 100%;
+  padding: clamp(15px, 1.8cqi, 28px);
+}
+
+.mlbible-hero.memory-dashboard-intro {
+  grid-area: intro;
+  display: block;
+  padding: 0;
+}
+
+.memory-dashboard-intro .mlbible-hero-copy {
+  max-width: none;
+}
+
+.memory-dashboard-intro .mlbible-eyebrow {
+  margin-block-end: 7px;
+  font-family: var(--ml-mono);
+  font-size: 11px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.memory-dashboard-intro .mlbible-hero-title {
+  max-width: 21ch;
+  font-size: clamp(32px, 3.5cqi, 55px);
+  line-height: 0.99;
+}
+
+.memory-dashboard-intro .mlbible-lede {
+  margin-block-start: 10px;
+}
+
+.memory-dashboard-intro .mlbible-access {
+  margin-block-start: 4px;
+  font-size: 12px;
+}
+
+.memory-dashboard-intro .mlbible-hero-actions {
+  gap: 6px;
+  margin-block-start: 14px;
+}
+
+.memory-dashboard-intro .mlbible-hero-actions :is(button, a) {
+  min-height: 34px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.memory-dashboard-intro .mlbible-passport {
+  margin: 14px 0 0;
+  padding: 7px 0 0;
+  border: 0;
+  border-block-start: 1px solid var(--ml-line);
+  border-radius: 0;
+  background: transparent;
+}
+
+.memory-dashboard-intro .memory-dashboard-chapter-score {
+  width: fit-content;
+  border-bottom-color: transparent;
+  font-size: 11px;
+}
+.memory-dashboard-intro .memory-dashboard-chapter-score:hover {
+  text-decoration: underline;
+}
+
+.memory-dashboard-map {
+  grid-area: map;
+  min-width: 0;
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+}
+
+.memory-dashboard-ciphers {
+  grid-area: ciphers;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  min-width: 0;
+}
+
+.memory-dashboard-cipher {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #12201a;
+  color: #f7faf8;
+}
+
+.memory-dashboard-cipher :is(.mlbible-hero-scene, .mlbible-demo) {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  min-height: 0;
+  aspect-ratio: auto;
+  border: 0;
+  border-radius: inherit;
+  container-type: inline-size;
+  background: #12201a;
+}
+.memory-dashboard-cipher .mlbible-demo {
+  background: #111c25;
+}
+.memory-dashboard-cipher :is(img, video) {
+  height: min(86%, 228cqw);
+  mask-image: linear-gradient(to bottom, black 74%, transparent);
+}
+.memory-dashboard-cipher .mlbible-demo :is(img, video) {
+  object-position: 55% center;
+}
+.memory-dashboard-cipher .mlbible-scene-question {
+  inset-inline: clamp(12px, 7cqw, 24px);
+  bottom: clamp(76px, 12%, 110px);
+  grid-template-columns: 1fr;
+  align-content: end;
+  gap: 12px;
+}
+.memory-dashboard-cipher .mlbible-scene-question::before {
+  content: none;
+}
+
+.memory-dashboard-cipher .mlbible-scene-question > span {
+  color: #c4e9cb;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+}
+
+.memory-dashboard-cipher .mlbible-scene-question strong {
+  font-size: clamp(20px, 12cqw, 36px);
+  line-height: 1.07;
+  text-wrap: balance;
+}
+
+.memory-dashboard-cipher .mlbible-scene-question div {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.memory-dashboard-cipher .mlbible-scene-question i {
+  display: inline;
+  min-width: 0;
+  height: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: #d4dfda;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+
+.memory-dashboard-cipher .mlbible-scene-question i + i::before {
+  content: '·';
+  margin-inline-end: 6px;
+}
+
+.memory-dashboard-cipher .memory-dashboard-practice {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 0 clamp(9px, 1.15cqi, 18px) 17px;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 750;
+  text-align: start;
+  cursor: pointer;
+}
+
+.memory-dashboard-practice span {
+  font-size: 17px;
+  line-height: 1;
+}
+
+.memory-dashboard-cipher:focus-within {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.memory-dashboard-cipher:hover .memory-dashboard-practice {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.memlang-page.mlbible.memory-dashboard-section {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: auto;
+  padding: clamp(12px, 2vw, 26px);
+  container: memory-reader / inline-size;
+}
+.memory-dashboard-section > section {
+  padding-top: 0;
+  margin-top: 0;
+  border-top: 0;
+}
+
+@container memory-dashboard (max-width: 720px) {
+  .memory-dashboard-spread {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(320px, 1fr);
+    grid-template-areas: 'intro' 'ciphers' 'map';
+  }
+
+  .memory-dashboard-cipher {
+    min-height: clamp(225px, 52cqi, 330px);
+  }
+}
+
+@container memory-dashboard (max-width: 400px) {
+  .memory-dashboard-intro .mlbible-passport {
+    grid-template-columns: minmax(0, 1fr) minmax(36px, 0.35fr) auto;
+  }
+  .memory-dashboard-intro .mlbible-passport strong {
+    font-size: 11px;
+  }
+}

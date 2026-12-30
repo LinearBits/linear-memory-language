@@ -20,6 +20,8 @@ Two neighbors complete the suite. `web/memoryPlatform/` holds a review screen fo
 
 The admin asset map searches filenames and picture labels, filters by review status and moves between matching assets with Previous asset and Next asset.
 
+The Memory dashboard pairs its catalog and interactive study map with two illustrated quiz entrances. Chapters, cast, palace wings, appliances, crafted rooms and code pillars open in reading sheets. The illustrated quizzes open the corresponding City Decoder spreads and update the same passport as chapter practice.
+
 The chapter picker can order practice by title or clues left and start the first unfinished chapter in the results. In a room with multiple paintings, use Up and Down to cycle through them and Home or End to jump to either end. The House jump palette can show only accessible rooms and compare a selected room or its code. Similar problems can be filtered by progress or access.
 
 In the House, combine a wing with visited or unvisited rooms and search terms. Order by title or
