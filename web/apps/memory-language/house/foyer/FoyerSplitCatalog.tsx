@@ -253,7 +253,7 @@ export function FoyerSplitCatalog({
               className={cn(INPUT_CLS, 'w-auto')}
               aria-label="Sort rooms"
               value={sort}
-              onChange={(event) => setSort(event.target.value)}
+              onChange={(event) => setSort(event.target.value as typeof sort)}
             >
               <option value="">House order</option>
               <option value="title">Title A–Z</option>
