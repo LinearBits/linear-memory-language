@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { complexityRank, matchesRoom, updateGalleryUrl } from '../src/gallery.ts';
+import { complexityRank, matchesRoom, searchRooms, updateGalleryUrl } from '../src/gallery.ts';
 import { readMarkdownList } from '../src/markdownLists.ts';
 
 const room = {
@@ -75,4 +75,32 @@ test('matchesRoom caches normalized room haystacks per room object across keystr
   }
   assert.equal(patternReads, 1);
   assert.equal(matchesRoom(tracked, 'complement', 'arrays'), true);
+});
+
+test('searchRooms uses Orama typo fallback while respecting course filter', () => {
+  const catalog = [
+    room,
+    {
+      id: 'coin-change',
+      title: 'Coin Change',
+      courseId: 'dynamic-programming',
+      setting: 'Vault',
+      pattern: 'Bottom-up tabulation',
+      complexity: 'O(n * amount)',
+      scene: 'Coins stack in shelves',
+      imageKeys: [],
+    },
+  ];
+  assert.deepEqual(
+    searchRooms(catalog, 'minmum windw', '').map((r) => r.id),
+    ['minimum-window'],
+  );
+  assert.deepEqual(
+    searchRooms(catalog, 'minmum windw', 'dynamic-programming').map((r) => r.id),
+    [],
+  );
+  assert.deepEqual(
+    searchRooms(catalog, 'tabultion', 'dynamic-programming').map((r) => r.id),
+    ['coin-change'],
+  );
 });

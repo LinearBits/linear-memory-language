@@ -1,3 +1,5 @@
+import { create, insertMultiple, search, type AnyOrama } from '@orama/orama';
+
 export type GalleryRoom = {
   id: string;
   title: string;
@@ -8,6 +10,73 @@ export type GalleryRoom = {
   scene: string;
   imageKeys: string[];
 };
+
+const roomOramaCache = new WeakMap<
+  readonly GalleryRoom[],
+  { db: AnyOrama; byId: Map<string, GalleryRoom> }
+>();
+
+function getRoomOramaIndex(rooms: readonly GalleryRoom[]) {
+  const cached = roomOramaCache.get(rooms);
+  if (cached) return cached;
+  const db = create({
+    schema: {
+      id: 'string',
+      title: 'string',
+      courseId: 'string',
+      pattern: 'string',
+      setting: 'string',
+      scene: 'string',
+      complexity: 'string',
+    },
+  });
+  const byId = new Map<string, GalleryRoom>();
+  const docs = rooms.map((entry) => {
+    byId.set(entry.id, entry);
+    return {
+      id: entry.id,
+      title: entry.title,
+      courseId: entry.courseId,
+      pattern: entry.pattern,
+      setting: entry.setting,
+      scene: entry.scene,
+      complexity: entry.complexity,
+    };
+  });
+  if (docs.length > 0) insertMultiple(db, docs);
+  const built = { db, byId };
+  roomOramaCache.set(rooms, built);
+  return built;
+}
+
+export function searchRooms(
+  rooms: readonly GalleryRoom[],
+  rawSearch: string,
+  course: string,
+): GalleryRoom[] {
+  const exact = rooms.filter((entry) => matchesRoom(entry, rawSearch, course));
+  const query = rawSearch.trim();
+  if (exact.length > 0 || query.length < 4 || rooms.length === 0) return exact;
+
+  const { db, byId } = getRoomOramaIndex(rooms);
+  const tolerance = query.length >= 7 ? 2 : 1;
+  const results = search(db, {
+    term: query,
+    tolerance,
+    limit: rooms.length,
+    boost: { title: 4, pattern: 3, setting: 2, scene: 1 },
+  });
+  const out: GalleryRoom[] = [];
+  if (!('hits' in results)) return out;
+  for (const hit of results.hits) {
+    const id = typeof hit.document.id === 'string' ? hit.document.id : '';
+    const room = byId.get(id);
+    if (room && (!course || room.courseId === course)) {
+      out.push(room);
+    }
+  }
+  return out;
+}
 
 function searchable(value: string): string {
   return value.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
