@@ -138,6 +138,7 @@ export function ProblemSimilarDialog({
 
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [filter, setFilter] = useState<SimilarRelation | null>(null);
+  const [progressFilter, setProgressFilter] = useState('all');
   const [search, setSearch] = useState('');
   const [mode, setModeState] = useState<SimilarMode>('code');
   const [swapped, setSwapped] = useState(false);
@@ -209,10 +210,13 @@ export function ProblemSimilarDialog({
   const trimmedSearch = search.trim().toLowerCase();
   const showSearch = neighbours.length >= SEARCH_THRESHOLD;
 
-  const groups = useMemo(
-    () => filterAndGroupRail(rows, activeFilter, trimmedSearch, familyMember),
-    [activeFilter, familyMember, rows, trimmedSearch],
-  );
+  const groups = useMemo(() => {
+    const candidates = rows.filter((row) => {
+      if (progressFilter === 'open') return !row.lock.locked;
+      return progressFilter === 'all' || row.progress === progressFilter;
+    });
+    return filterAndGroupRail(candidates, activeFilter, trimmedSearch, familyMember);
+  }, [activeFilter, familyMember, progressFilter, rows, trimmedSearch]);
 
   const railGroups = useMemo<SimilarRailGroupData[]>(
     () =>
@@ -235,9 +239,7 @@ export function ProblemSimilarDialog({
   );
 
   const visible = useMemo(() => groups.flatMap((group) => group.rows), [groups]);
-  const selectedRow =
-    visible.find((row) => row.neighbour.itemId === selectedId) ??
-    (!trimmedSearch ? visible[0] : (visible[0] ?? rows[0]));
+  const selectedRow = visible.find((row) => row.neighbour.itemId === selectedId) ?? visible[0];
   const selected = selectedRow?.neighbour ?? null;
   const selectedIndex = selectedRow ? visible.indexOf(selectedRow) : -1;
 
@@ -251,6 +253,7 @@ export function ProblemSimilarDialog({
     if (open) return;
     setSelectedId(null);
     setFilter(null);
+    setProgressFilter('all');
     setSearch('');
     setModeState('code');
   }, [open, item.id]);
@@ -323,6 +326,10 @@ export function ProblemSimilarDialog({
       <p className="psim-loading" role="status">
         Finding similar problems…
       </p>
+    ) : rows.length ? (
+      <Notice icon={RouteIcon} title="No matching comparisons">
+        <p>Clear the filters to compare another problem.</p>
+      </Notice>
     ) : (
       <Notice icon={RouteIcon} title="No similar problems yet">
         <p>
@@ -529,6 +536,13 @@ export function ProblemSimilarDialog({
           filters={relations}
           activeFilter={activeFilter}
           onFilterChange={(next) => setFilter(next as SimilarRelation | null)}
+          progressFilter={progressFilter}
+          onProgressFilterChange={setProgressFilter}
+          onReset={() => {
+            setSearch('');
+            setFilter(null);
+            setProgressFilter('all');
+          }}
           groups={railGroups}
           selectedId={selected?.itemId ?? null}
           roomsEnabled={roomsEnabled}

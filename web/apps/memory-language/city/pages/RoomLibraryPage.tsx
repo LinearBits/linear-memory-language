@@ -2,7 +2,7 @@ import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
 import { useAppRuntime } from '@/lib/runtime/RuntimeContext';
-import { BookmarkIcon, LayoutGridIcon, LibraryBigIcon, ListIcon } from 'lucide-react';
+import { BookmarkIcon, LayoutGridIcon, LibraryBigIcon, ListIcon, ShuffleIcon } from 'lucide-react';
 import { Btn, chromeText, cn, EmptyState, INPUT_CLS, Skeleton } from '@linearbits/sdk/ui';
 import { Switch, ViewToggle, type ViewToggleOption } from '@memory/chrome/controls';
 import { LoadFailed, noMatchesEmpty, SearchField } from '@memory/chrome/feedback';
@@ -61,7 +61,10 @@ export default function RoomLibraryPage() {
   const bookmarkedRef = useRef<HTMLButtonElement>(null);
   const [query, setQuery] = useQueryText('q');
   const [course, setCourse] = useQueryParam('course', '');
-  const searching = query.trim() !== '' || course !== '';
+  const [art, setArt] = useQueryParam<'all' | 'painted'>('art', 'all', {
+    allowed: ['all', 'painted'],
+  });
+  const searching = query.trim() !== '' || course !== '' || art !== 'all';
   const deferredQuery = useDeferredValue(query);
 
   const catalogQuery = useQuery(
@@ -90,10 +93,10 @@ export default function RoomLibraryPage() {
 
   const rooms = load.status === 'ready' ? load.rooms : NO_ROOMS;
   const courses = useMemo(() => courseCounts(rooms), [rooms]);
-  const found = useMemo(
-    () => filterRooms(rooms, deferredQuery, course),
-    [rooms, deferredQuery, course],
-  );
+  const found = useMemo(() => {
+    const results = filterRooms(rooms, deferredQuery, course);
+    return art === 'painted' ? results.filter((room) => room.imageKeys.length > 0) : results;
+  }, [rooms, deferredQuery, course, art]);
   const matches = useMemo(
     () =>
       sortRowsBy(
@@ -110,7 +113,7 @@ export default function RoomLibraryPage() {
 
   const clearSearch = () => {
     setQuery('');
-    setCourse(null);
+    setCourse(null, { resets: ['art'] });
   };
   const openRoom = (room: GalleryRoom) => {
     void navigate(roomPath(room.id));
@@ -156,7 +159,7 @@ export default function RoomLibraryPage() {
                 <select
                   value={course}
                   onChange={(event) => setCourse(event.target.value)}
-                  className={cn(INPUT_CLS, 'w-auto')}
+                  className={cn(INPUT_CLS, 'w-auto max-w-[min(16rem,60vw)]')}
                 >
                   <option value="">All courses</option>
                   {course && !courses.some((entry) => entry.id === course) && (
@@ -169,6 +172,11 @@ export default function RoomLibraryPage() {
                   ))}
                 </select>
               </label>
+              <Switch
+                checked={art === 'painted'}
+                onChange={(checked) => setArt(checked ? 'painted' : null)}
+                label="With paintings"
+              />
               <Switch
                 ref={bookmarkedRef}
                 checked={bookmarkedOnly}
@@ -186,6 +194,28 @@ export default function RoomLibraryPage() {
               >
                 {load.status === 'ready' ? countOf(matches.length, 'room') : ''}
               </span>
+              {(searching || bookmarkedOnly) && (
+                <Btn
+                  variant="ghost"
+                  onClick={() => {
+                    clearSearch();
+                    setBookmarkedOnly(false);
+                    searchRef.current?.focus();
+                  }}
+                >
+                  Reset filters
+                </Btn>
+              )}
+              <Btn
+                disabled={!matches.length || query !== deferredQuery}
+                onClick={() => {
+                  const room = matches[Math.floor(Math.random() * matches.length)];
+                  if (room) openRoom(room);
+                }}
+              >
+                <ShuffleIcon aria-hidden="true" className="size-3.5" />
+                Random room
+              </Btn>
               {view === 'cards' && (
                 <label className="flex items-center gap-2">
                   <span className={cn(chromeText.xs, 'text-ink3')}>Sort</span>

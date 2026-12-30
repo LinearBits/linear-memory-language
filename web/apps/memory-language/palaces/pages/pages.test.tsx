@@ -33,6 +33,23 @@ afterEach(() => {
 });
 
 describe('world picker', () => {
+  it('filters and sorts both layouts and totals only the shown worlds', () => {
+    const palace = PALACES[1]!;
+    window.localStorage.setItem(progressKey(palace.id), JSON.stringify(sceneIdsOf(palace)));
+    renderAt('/learn/memory/palaces');
+    fireEvent.change(screen.getByRole('combobox', { name: 'Sort palaces' }), {
+      target: { value: 'remaining' },
+    });
+    expect(screen.getAllByRole('heading', { level: 3 })[0]?.textContent).toBe(palace.name);
+    fireEvent.change(screen.getByRole('combobox', { name: 'Palace progress' }), {
+      target: { value: 'complete' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'List' }));
+    expect(screen.getAllByRole('row')).toHaveLength(3);
+    expect(screen.getByRole('rowheader', { name: 'Shown worlds' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Reset' }));
+    expect(screen.getAllByRole('row')).toHaveLength(PALACES.length + 2);
+  });
   it('lists every palace with its rooms, scenes, and a way in', () => {
     renderAt('/learn/memory/palaces');
     expect(screen.getByText('Choose your world')).toBeTruthy();

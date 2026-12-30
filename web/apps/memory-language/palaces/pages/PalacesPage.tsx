@@ -1,4 +1,7 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
+import { Btn, EmptyState, INPUT_CLS, cn } from '@linearbits/sdk/ui';
+import { noMatchesEmpty } from '@memory/chrome/feedback';
+import { sortRowsBy } from '@memory/chrome/format';
 import { CastleIcon, FootprintsIcon, LayoutGridIcon, ListIcon, Settings2Icon } from 'lucide-react';
 import {
   ButtonLink,
@@ -18,7 +21,7 @@ import { PalaceGuide } from '../components/PalaceGuide';
 import { PalaceList } from '../components/PalaceList';
 import { usePalaceProgress } from '../hooks/usePalaceProgress';
 import { libraryTotals } from '../library';
-import { PALACES } from '../palaces';
+import { PALACES, type PalaceDefinition } from '../palaces';
 import { palacePlayPath } from '../paths';
 import '../palaces.css';
 import '../portrait.css';
@@ -39,10 +42,29 @@ export default function PalacesPage() {
   const [view, setView] = usePref<LibraryView>('palaces.layout', 'gallery', LIBRARY_VIEWS);
   const [showFeatured, setShowFeatured] = usePref<boolean>('palaces.featured', true);
   const [showArt, setShowArt] = usePref<boolean>('palaces.art', true);
+  const [filter, setFilter] = useState('all');
+  const [sort, setSort] = useState('');
 
-  const featured = PALACES.find((palace) => palace.id === lastPalaceId) ?? PALACES[0]!;
-  const resuming = lastPalaceId !== null;
+  const last = PALACES.find((palace) => palace.id === lastPalaceId);
+  const featured = last ?? PALACES[0]!;
+  const resuming = Boolean(last);
   const totals = useMemo(() => libraryTotals(PALACES, remembered), [remembered]);
+  const remaining = (palace: PalaceDefinition) => palace.sceneCount - (remembered[palace.id] ?? 0);
+  const visible = sortRowsBy(
+    PALACES.filter((palace) => {
+      const done = remembered[palace.id] ?? 0;
+      if (filter === 'new') return done === 0;
+      if (filter === 'started') return done > 0 && remaining(palace) > 0;
+      if (filter === 'complete') return remaining(palace) === 0;
+      return true;
+    }),
+    sort,
+    { remaining, name: (palace) => palace.name },
+  );
+  const reset = () => {
+    setFilter('all');
+    setSort('');
+  };
 
   return (
     <Page
@@ -77,12 +99,38 @@ export default function PalacesPage() {
         <Section
           title="Choose your world"
           description="Each palace has its own atmosphere, route, and visual anchors. Progress is saved on this device."
-          count={PALACES.length}
+          count={visible.length}
           padded={view === 'gallery'}
-          resetKeys={[view, remembered]}
+          resetKeys={[view, remembered, filter, sort]}
           landmark
           actions={
             <>
+              <select
+                aria-label="Palace progress"
+                value={filter}
+                onChange={(event) => setFilter(event.target.value)}
+                className={cn(INPUT_CLS, 'w-auto')}
+              >
+                <option value="all">All worlds</option>
+                <option value="new">Not started</option>
+                <option value="started">In progress</option>
+                <option value="complete">Finished worlds</option>
+              </select>
+              <select
+                aria-label="Sort palaces"
+                value={sort}
+                onChange={(event) => setSort(event.target.value)}
+                className={cn(INPUT_CLS, 'w-auto')}
+              >
+                <option value="">World order</option>
+                <option value="remaining">Fewest scenes left</option>
+                <option value="name">Name, A to Z</option>
+              </select>
+              {(filter !== 'all' || sort) && (
+                <Btn variant="ghost" onClick={reset}>
+                  Reset
+                </Btn>
+              )}
               <ViewToggle
                 label="Palace layout"
                 options={VIEW_OPTIONS}
@@ -120,20 +168,25 @@ export default function PalacesPage() {
             </>
           }
         >
-          {view === 'list' ? (
+          {visible.length === 0 ? (
+            <EmptyState
+              {...noMatchesEmpty({ title: 'No worlds match this progress', onClear: reset })}
+            />
+          ) : view === 'list' ? (
             <PalaceList
-              palaces={PALACES}
+              palaces={visible}
               remembered={remembered}
               lastPalaceId={lastPalaceId}
-              totals={totals}
+              totals={filter === 'all' ? totals : libraryTotals(visible, remembered)}
+              filtered={filter !== 'all'}
             />
           ) : (
             <Grid as="ul" label="Palaces" min="17.5rem" fit>
-              {PALACES.map((palace, index) => (
+              {visible.map((palace) => (
                 <li key={palace.id} className="grid grid-cols-1">
                   <PalaceCard
                     palace={palace}
-                    index={index}
+                    index={PALACES.indexOf(palace)}
                     remembered={remembered[palace.id] ?? 0}
                     isLast={palace.id === lastPalaceId}
                     showArt={showArt}

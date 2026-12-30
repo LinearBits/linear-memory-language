@@ -303,6 +303,21 @@ describe('MemoryLanguageBiblePage', () => {
     );
   });
 
+  it('orders the filtered chapters and practices the first unfinished one', () => {
+    renderPage();
+    const sort = screen.getByRole<HTMLSelectElement>('combobox', { name: 'Sort chapters' });
+    fireEvent.change(sort, { target: { value: 'title' } });
+    const launcher = screen.getByRole('navigation', { name: 'Open a quiz chapter' });
+    const first = within(launcher).getAllByRole('button')[0]!;
+    const name = first.getAttribute('aria-label')!;
+    const search = screen.getByRole('searchbox', { name: 'Find a chapter' });
+    fireEvent.change(search, { target: { value: name.replace('Practice ', '') } });
+    const path = within(screen.getByTestId('memory-language-quiz'));
+    const next = path.getByRole('button', { name: name.replace('Practice ', 'Start ') });
+    fireEvent.click(next);
+    expect(location.search).toContain('quiz=decoder');
+  });
+
   it('returns focus to the route when progress removes the launching card from the active filter', async () => {
     renderPage();
     const path = screen.getByTestId('memory-language-quiz');

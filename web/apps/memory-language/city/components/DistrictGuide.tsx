@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import {
   BookOpenTextIcon,
   ChevronLeftIcon,
@@ -8,6 +9,7 @@ import {
 import { Btn, chromeText, cn, focusRing } from '@linearbits/sdk/ui';
 import type { Room } from '@linearbits/rooms-3d/types';
 import { formatCount } from '@memory/chrome/format';
+import { SearchField } from '@memory/chrome/feedback';
 import { Grid, Stack } from '@memory/chrome/layout';
 import { Section } from '@memory/chrome/Section';
 import { SOURCE_URL } from '../paths';
@@ -34,6 +36,14 @@ export function DistrictGuide({
   readonly nextId: string;
   readonly onSelect: (id: string) => void;
 }) {
+  const [query, setQuery] = useState('');
+  const [practice, setPractice] = useState(false);
+  const [revealedId, setRevealedId] = useState<string | null>(null);
+  const term = query.trim().toLowerCase();
+  const matches = rooms.filter((entry) =>
+    [entry.title, entry.metaphor, entry.useWhen].join(' ').toLowerCase().includes(term),
+  );
+  const hidden = practice && revealedId !== room.id;
   return (
     <aside
       aria-label="District guide"
@@ -45,11 +55,33 @@ export function DistrictGuide({
         </p>
         <h2 className="heading-subSection mt-1 text-text">{room.title}</h2>
         <p className={cn(chromeText.sm, 'mt-2 text-foreground-light')}>{room.metaphor}</p>
-        <Stack as="dl" tight className="mt-3">
-          <Fact label="Recall">{room.recallCue}</Fact>
-          <Fact label="Use when">{room.useWhen}</Fact>
-          <Fact label="Complexity">{room.complexity}</Fact>
-        </Stack>
+        <div className="mt-3 flex flex-wrap gap-1">
+          <Btn
+            aria-pressed={practice}
+            onClick={() => {
+              setPractice(!practice);
+              setRevealedId(null);
+            }}
+          >
+            Test recall
+          </Btn>
+          {practice && (
+            <Btn onClick={() => setRevealedId(hidden ? room.id : null)}>
+              {hidden ? 'Reveal clues' : 'Hide clues'}
+            </Btn>
+          )}
+        </div>
+        {hidden ? (
+          <p className={cn(chromeText.sm, 'mt-3 text-foreground-light')}>
+            When would you use this technique, and what does it cost?
+          </p>
+        ) : (
+          <Stack as="dl" tight className="mt-3">
+            <Fact label="Recall">{room.recallCue}</Fact>
+            <Fact label="Use when">{room.useWhen}</Fact>
+            <Fact label="Complexity">{room.complexity}</Fact>
+          </Stack>
+        )}
         <Grid min="6rem" fit className="mt-4">
           <Btn
             icon={<ChevronLeftIcon aria-hidden="true" className="size-4 rtl:-scale-x-100" />}
@@ -66,14 +98,26 @@ export function DistrictGuide({
       <Section
         title="Route"
         icon={RouteIcon}
-        count={rooms.length}
+        count={matches.length}
         resetKeys={[room.id]}
         flush
         className="shrink-0 border-b border-border-default"
       >
         <nav aria-label="Choose a district" className="p-2">
+          <SearchField
+            label="Search districts"
+            value={query}
+            onChange={setQuery}
+            onClear={() => setQuery('')}
+            className="mb-2"
+          />
+          {matches.length === 0 && (
+            <p role="status" className={cn(chromeText.sm, 'text-foreground-light')}>
+              No districts match.
+            </p>
+          )}
           <ol className="grid gap-0.5">
-            {rooms.map((entry) => {
+            {matches.map((entry) => {
               const current = entry.id === room.id;
               return (
                 <li key={entry.id}>

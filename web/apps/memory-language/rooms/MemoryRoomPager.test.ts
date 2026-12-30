@@ -96,6 +96,22 @@ describe('MemoryRoomPager', () => {
     }
   });
 
+  it('moves between paintings with vertical arrows and jumps to either end', () => {
+    render(createElement(MemoryRoomPager));
+    const [first, second] = screen.getAllByRole('button');
+    expect(first?.tabIndex).toBe(0);
+    expect(second?.tabIndex).toBe(-1);
+    fireEvent.keyDown(first!, { key: 'ArrowUp' });
+    expect(document.activeElement).toBe(second);
+    expect(state.step).toHaveBeenCalledWith(1);
+    fireEvent.keyDown(second!, { key: 'Home' });
+    expect(document.activeElement).toBe(first);
+    fireEvent.keyDown(first!, { key: 'End' });
+    expect(document.activeElement).toBe(second);
+    fireEvent.keyDown(second!, { key: 'ArrowDown' });
+    expect(document.activeElement).toBe(first);
+  });
+
   it('distinguishes the two Two Sum methods and multi-solution array methods', () => {
     expect(memoryRoomChoiceLabel('prep-arrays-two-sum', rooms[0]!)).toBe('Solution 1 · Hash map');
     expect(
