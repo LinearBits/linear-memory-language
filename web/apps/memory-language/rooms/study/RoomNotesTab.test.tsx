@@ -88,6 +88,21 @@ describe('RoomNotesTab', () => {
     expect(box().value).toBe('Ledger remembers the gap.');
   });
 
+  it('hides the prompt, saves with the keyboard and restores a cleared note', () => {
+    renderTab();
+    fireEvent.click(screen.getByRole('button', { name: 'Hide room sentence' }));
+    expect(screen.queryByText(scene.turn)).toBeNull();
+    fireEvent.change(box(), { target: { value: 'Remember the complement.' } });
+    fireEvent.keyDown(box(), { key: 's', ctrlKey: true });
+    expect(roomNoteFor('two-sum')).toBe('Remember the complement.');
+    fireEvent.click(screen.getByRole('button', { name: /^Clear/ }));
+    fireEvent.click(screen.getByRole('button', { name: 'Undo clear' }));
+    expect(roomNoteFor('two-sum')).toBe('Remember the complement.');
+    expect(document.activeElement).toBe(box());
+    fireEvent.click(screen.getByRole('button', { name: 'Show room sentence' }));
+    expect(screen.getByText(scene.turn)).toBeTruthy();
+  });
+
   it('keeps a stored room note hidden until the account is verified', () => {
     setRoomNote('two-sum', 'Private learner sentence.');
     renderTab({ configured: false, loading: true, isAnonymous: true, userId: null });

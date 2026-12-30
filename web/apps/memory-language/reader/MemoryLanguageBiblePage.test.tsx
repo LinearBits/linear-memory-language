@@ -516,6 +516,23 @@ describe('MemoryLanguageBiblePage', () => {
     expect(await screen.findByRole('dialog', { name: 'Code ↔ picture guide' })).toBeTruthy();
   });
 
+  it('jumps to clues, reveals hints independently and opens only one quiz in the chapter drawer', async () => {
+    render(<MemoryLanguageBiblePage activeChapterId={MEMORY_LANGUAGE_QUIZ_CHAPTERS[0]!.id} />);
+    const drawer = within(
+      await screen.findByRole('dialog', { name: MEMORY_LANGUAGE_QUIZ_CHAPTERS[0]!.title }),
+    );
+    const jump = await drawer.findByRole('combobox', { name: 'Jump to clue' });
+    fireEvent.change(jump, { target: { value: '0' } });
+    expect(document.activeElement).toBe(drawer.getAllByRole('figure')[0]);
+    fireEvent.click(drawer.getByRole('button', { name: 'Hide all hints' }));
+    expect(drawer.queryByText(firstQuestion.hint)).toBeNull();
+    fireEvent.click(drawer.getByRole('button', { name: 'Show hint for clue 1' }));
+    expect(drawer.getByText(firstQuestion.hint)).toBeTruthy();
+    fireEvent.click(drawer.getByRole('button', { name: /Start this chapter/ }));
+    await screen.findByTestId('memory-language-quiz-dialog');
+    expect(screen.getAllByTestId('memory-language-quiz-dialog')).toHaveLength(1);
+  });
+
   it('says so when a chapter link names no chapter, instead of loading forever', async () => {
     const onCloseChapter = vi.fn();
     render(

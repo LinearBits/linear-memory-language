@@ -284,7 +284,7 @@ export function MemoryLanguageBiblePage({
         </footer>
       </div>
 
-      {quiz ? (
+      {quiz && !(drawerChapterId && quizParam === 'decoder') ? (
         <Suspense fallback={null}>
           <MemoryLanguageQuizDialog
             onClose={closeQuizDialog}

@@ -5,6 +5,7 @@ import { FoyerSplitCatalog, type FoyerCatalogDoor } from './FoyerSplitCatalog';
 
 afterEach(() => {
   cleanup();
+  localStorage.removeItem('lb.memory.view.mroom.foyer.sort');
   vi.unstubAllGlobals();
 });
 
@@ -127,5 +128,45 @@ describe('FoyerSplitCatalog', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Reset filters' }));
     expect(screen.getByRole('status').textContent).toBe('3 rooms');
     expect(document.activeElement).toBe(input);
+  });
+
+  it('sorts and narrows by visits and search terms before opening the first room', () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => new Response('', { status: 404 })),
+    );
+    const onOpenDoor = vi.fn();
+    const doors = ['Zebra', 'Apple', 'Banana'].map((title) => ({
+      itemId: title,
+      title,
+      courseId: 'arrays',
+      courseTitle: 'Arrays',
+      topicTitle: 'Two Pointers',
+      visited: title === 'Apple',
+    }));
+    render(
+      <FoyerSplitCatalog
+        doors={doors}
+        wings={[]}
+        onOpenDoor={onOpenDoor}
+        onOpenPalette={vi.fn()}
+        queueContent={null}
+      />,
+    );
+    fireEvent.change(screen.getByRole('combobox', { name: 'Filter by visits' }), {
+      target: { value: 'new' },
+    });
+    fireEvent.change(screen.getByRole('combobox', { name: 'Sort rooms' }), {
+      target: { value: 'title' },
+    });
+    expect(screen.getByRole('status').textContent).toBe('2 rooms');
+    const search = screen.getByRole('searchbox', { name: 'Filter rooms and scenes' });
+    fireEvent.change(search, { target: { value: 'pointers arrays' } });
+    fireEvent.submit(search.closest('form')!);
+    expect(onOpenDoor).toHaveBeenCalledWith('Banana');
+    fireEvent.change(search, { target: { value: 'apple' } });
+    expect(screen.getByRole('button', { name: 'Open first' }).hasAttribute('disabled')).toBe(true);
+    fireEvent.click(screen.getByRole('button', { name: 'Reset filters' }));
+    expect(screen.getByRole('status').textContent).toBe('3 rooms');
   });
 });

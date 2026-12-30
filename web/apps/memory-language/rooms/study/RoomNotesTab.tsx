@@ -57,6 +57,8 @@ function RoomNotesPanel({ itemId, authored }: Readonly<{ itemId: string; authore
   const stored = useRoomNote(itemId);
   const [draft, setDraft] = useState(stored);
   const [result, setResult] = useState<RoomNoteWriteResult | null>(null);
+  const [cleared, setCleared] = useState<string | null>(null);
+  const [showAuthored, setShowAuthored] = useState(true);
   const boxRef = useRef<HTMLTextAreaElement | null>(null);
   const pending = useRef<string | null>(null);
   const timer = useRef<number | null>(null);
@@ -99,6 +101,7 @@ function RoomNotesPanel({ itemId, authored }: Readonly<{ itemId: string; authore
   }, [stored]);
 
   const onChange = (value: string) => {
+    setCleared(null);
     setDraft(value);
     pending.current = value;
     // The status line reports the last write, it does not narrate typing:
@@ -114,8 +117,23 @@ function RoomNotesPanel({ itemId, authored }: Readonly<{ itemId: string; authore
       timer.current = null;
     }
     pending.current = null;
-    setDraft('');
-    setResult(setRoomNote(itemId, ''));
+    const outcome = setRoomNote(itemId, '');
+    if (outcome === 'cleared') {
+      setCleared(draft || stored);
+      setDraft('');
+    }
+    setResult(outcome);
+    boxRef.current?.focus();
+  };
+
+  const undoClear = () => {
+    if (!cleared || stored || draft) return;
+    const outcome = setRoomNote(itemId, cleared);
+    setResult(outcome);
+    if (outcome === 'saved') {
+      setDraft(cleared);
+      setCleared(null);
+    }
     boxRef.current?.focus();
   };
 
@@ -133,12 +151,17 @@ function RoomNotesPanel({ itemId, authored }: Readonly<{ itemId: string; authore
   return (
     <div className="mroom-notes">
       {authored ? (
-        <p className="mroom-notes__authored">
-          <small>
-            <QuoteIcon aria-hidden="true" /> Room sentence
-          </small>
-          <span>{authored}</span>
-        </p>
+        <div className="mroom-notes__authored">
+          <button
+            type="button"
+            tabIndex={0}
+            aria-expanded={showAuthored}
+            onClick={() => setShowAuthored((current) => !current)}
+          >
+            <QuoteIcon aria-hidden="true" /> {showAuthored ? 'Hide' : 'Show'} room sentence
+          </button>
+          {showAuthored && <span>{authored}</span>}
+        </div>
       ) : null}
 
       <label className="mroom-notes__label" htmlFor={fieldId}>
@@ -159,10 +182,17 @@ function RoomNotesPanel({ itemId, authored }: Readonly<{ itemId: string; authore
         // rather than making the learner wait out a debounce they cannot see.
         onBlur={flush}
         onKeyDown={(event) => {
+          if (isImeComposing(event)) return;
+          if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 's') {
+            event.preventDefault();
+            event.stopPropagation();
+            flush();
+            return;
+          }
           // A pending draft is not a sentence yet. Escape puts the stored one
           // back and must not fall through to the dialog, which would unmount
           // this panel and flush the draft on the way out.
-          if (event.key !== 'Escape' || isImeComposing(event) || pending.current === null) return;
+          if (event.key !== 'Escape' || pending.current === null) return;
           event.preventDefault();
           event.stopPropagation();
           if (timer.current !== null) {
@@ -184,6 +214,11 @@ function RoomNotesPanel({ itemId, authored }: Readonly<{ itemId: string; authore
         <span className="mroom-notes__state" role="status">
           {result === 'saved' && savedToAccount ? 'Saved' : result ? RESULT_COPY[result] : ''}
         </span>
+        {cleared && !draft && !stored && (
+          <button type="button" tabIndex={0} onClick={undoClear}>
+            Undo clear
+          </button>
+        )}
         <button
           tabIndex={!draft && !stored ? -1 : 0}
           type="button"

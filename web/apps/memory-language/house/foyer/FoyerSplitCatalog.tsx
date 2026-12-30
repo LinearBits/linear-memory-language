@@ -2,12 +2,13 @@ import { useMemo, useRef, useState, type ReactNode } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useAppRuntime } from '@/lib/runtime/RuntimeContext';
 import { LayoutGridIcon, ListIcon } from 'lucide-react';
-import { cn, focusRing } from '@linearbits/sdk/ui';
+import { cn, focusRing, INPUT_CLS } from '@linearbits/sdk/ui';
 import { canonicalItemId } from '@/lib/content/itemAliases';
 import { memoryRoomPlateSrcAttrs, memoryRoomPlateThumb } from '@/lib/memory/memoryRoomPlate';
 import { countLabel } from '@/lib/utils/plural';
 import { ViewToggle } from '@memory/chrome/controls';
 import { SearchField } from '@memory/chrome/feedback';
+import { sortRowsBy } from '@memory/chrome/format';
 import { loadRoomCatalog, searchable, type GalleryRoom } from '@memory/chrome/roomCatalog';
 import { usePref } from '@memory/chrome/usePref';
 
@@ -75,6 +76,8 @@ export function FoyerSplitCatalog({
   const runtime = useAppRuntime();
   const [selectedWing, setSelectedWing] = useState<string>('all');
   const [query, setQuery] = useState('');
+  const [visit, setVisit] = useState('all');
+  const [sort, setSort] = usePref('mroom.foyer.sort', '', ['', 'title', 'topic']);
   const searchRef = useRef<HTMLInputElement>(null);
   const [view, setView] = usePref<'grid' | 'list'>('mroom.foyer.view', 'grid');
 
@@ -125,18 +128,23 @@ export function FoyerSplitCatalog({
   const dueCount = useMemo(() => doors.filter(isDueOrFading).length, [doors]);
 
   const filtered = useMemo(() => {
-    const needle = searchable(query);
-    return doors.filter((door) => {
+    const terms = searchable(query).split(/\s+/).filter(Boolean);
+    const matches = doors.filter((door) => {
       if (selectedWing === 'due' && !isDueOrFading(door)) {
         return false;
       }
       if (selectedWing !== 'all' && selectedWing !== 'due' && door.courseId !== selectedWing) {
         return false;
       }
-      if (!needle) return true;
-      return (doorSearchIndex.get(door)?.haystack ?? '').includes(needle);
+      if (visit !== 'all' && door.visited !== (visit === 'visited')) return false;
+      const haystack = doorSearchIndex.get(door)?.haystack ?? '';
+      return terms.every((term) => haystack.includes(term));
     });
-  }, [doorSearchIndex, doors, query, selectedWing]);
+    return sortRowsBy(matches, sort, {
+      title: (door) => door.title,
+      topic: (door) => door.topicTitle,
+    });
+  }, [doorSearchIndex, doors, query, selectedWing, sort, visit]);
 
   const activeWingTitle =
     selectedWing === 'all'
@@ -206,14 +214,51 @@ export function FoyerSplitCatalog({
             </p>
           </div>
           <div className="mroom-foyer__catalog-controls">
-            <SearchField
-              value={query}
-              inputRef={searchRef}
-              onChange={setQuery}
-              onClear={() => setQuery('')}
-              label="Filter rooms and scenes"
-              placeholder="Search title, topic, pattern…"
-            />
+            <form
+              className="mroom-foyer__search"
+              onSubmit={(event) => {
+                event.preventDefault();
+                if (filtered[0]) onOpenDoor(filtered[0].itemId);
+              }}
+            >
+              <SearchField
+                value={query}
+                inputRef={searchRef}
+                onChange={setQuery}
+                onClear={() => setQuery('')}
+                label="Filter rooms and scenes"
+                placeholder="Search title, topic, pattern…"
+              />
+              <button
+                type="submit"
+                tabIndex={0}
+                disabled={!filtered.length}
+                className="mroom-foyer__btn"
+                title={filtered[0]?.title}
+              >
+                Open first
+              </button>
+            </form>
+            <select
+              className={cn(INPUT_CLS, 'w-auto')}
+              aria-label="Filter by visits"
+              value={visit}
+              onChange={(event) => setVisit(event.target.value)}
+            >
+              <option value="all">All visits</option>
+              <option value="new">Unvisited</option>
+              <option value="visited">Visited</option>
+            </select>
+            <select
+              className={cn(INPUT_CLS, 'w-auto')}
+              aria-label="Sort rooms"
+              value={sort}
+              onChange={(event) => setSort(event.target.value)}
+            >
+              <option value="">House order</option>
+              <option value="title">Title A–Z</option>
+              <option value="topic">Topic A–Z</option>
+            </select>
             <button
               tabIndex={0}
               type="button"
@@ -235,7 +280,7 @@ export function FoyerSplitCatalog({
         {filtered.length === 0 ? (
           <div className="mroom-foyer__empty-grid">
             <p>No rooms match this filter.</p>
-            {query || selectedWing !== 'all' ? (
+            {query || selectedWing !== 'all' || visit !== 'all' ? (
               <button
                 tabIndex={0}
                 type="button"
@@ -243,6 +288,7 @@ export function FoyerSplitCatalog({
                 onClick={() => {
                   setQuery('');
                   setSelectedWing('all');
+                  setVisit('all');
                   searchRef.current?.focus();
                 }}
               >

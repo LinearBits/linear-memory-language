@@ -22,6 +22,11 @@ The admin asset map searches filenames and picture labels, filters by review sta
 
 The chapter picker can order practice by title or clues left and start the first unfinished chapter in the results. In a room with multiple paintings, use Up and Down to cycle through them and Home or End to jump to either end. The House jump palette can show only accessible rooms and compare a selected room or its code. Similar problems can be filtered by progress or access.
 
+In the House, combine a wing with visited or unvisited rooms and search terms. Order by title or
+topic. Enter in the search box opens the first result. In a chapter, jump to a clue and hide hints
+until you need them. In room notes, hide the room sentence, save immediately with Ctrl+S or
+Command+S, or undo a clear before changing the note.
+
 The city guide searches districts by title, metaphor or use case. Test recall hides the cue, use case and complexity until the learner reveals them. In the city library, `?art=painted` limits the results to rooms with paintings. Random room draws from the current results. The palace picker filters by progress and sorts by name or scenes left. Its list totals reflect the visible worlds.
 
 ## Run it
