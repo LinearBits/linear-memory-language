@@ -28,7 +28,7 @@ const STILL = {
 
 const CLIP = asset('hero/gigabyte-jump.mp4');
 
-export function HeroGigabyteScene() {
+export function HeroGigabyteScene({ portrait = false }: { readonly portrait?: boolean } = {}) {
   const { frameRef, playVideo } = useDecorativeClip<HTMLDivElement>();
 
   return (
@@ -55,7 +55,7 @@ export function HeroGigabyteScene() {
         <img
           src={STILL.src}
           srcSet={STILL.srcSet}
-          sizes={STILL.sizes}
+          sizes={portrait ? '(max-width: 720px) 650px, max(900px, 135vh)' : STILL.sizes}
           alt={ALT}
           loading="eager"
           decoding="async"

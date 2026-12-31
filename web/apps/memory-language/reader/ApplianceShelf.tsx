@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { EyeIcon, EyeOffIcon } from 'lucide-react';
 import { APPLIANCES, type ApplianceSpec } from '@/lib/memory/memoryDioramaCatalog';
 import './memoryDiorama.css';
@@ -9,6 +9,7 @@ function ApplianceCard({ appliance }: { readonly appliance: ApplianceSpec }) {
   return (
     <article
       id={`appliance-${appliance.id}`}
+      tabIndex={-1}
       className="mldio-appliance-card"
       data-testid={`appliance-card-${appliance.id}`}
     >
@@ -61,6 +62,21 @@ function ApplianceCard({ appliance }: { readonly appliance: ApplianceSpec }) {
  * self-test question and collapsible whiteboard skeleton.
  */
 export function ApplianceShelf() {
+  useEffect(() => {
+    const focusAppliance = () => {
+      const id = window.location.hash.slice(1);
+      if (!id.startsWith('appliance-')) return;
+      const card = document.getElementById(id);
+      card?.focus({ preventScroll: true });
+      card?.scrollIntoView?.({ block: 'start' });
+    };
+    const frame = requestAnimationFrame(focusAppliance);
+    window.addEventListener('hashchange', focusAppliance);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('hashchange', focusAppliance);
+    };
+  }, []);
   return (
     <section
       className="mldio-section"
