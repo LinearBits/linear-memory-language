@@ -6,7 +6,7 @@ export MEMORY_LANGUAGE_DIR := $(CURDIR)
 export LINEARBITS_REQUIRE_MEMORY_LANGUAGE_SOURCE := 1
 
 .DEFAULT_GOAL := help
-.PHONY: help check grammar-check specs-check city-pin-check city-check web-arch web-test
+.PHONY: help arch check grammar-check specs-check city-pin-check city-check web-arch web-test
 
 help:
 	@echo "make check | grammar-check | specs-check | city-pin-check | city-check | web-arch | web-test"
@@ -24,6 +24,8 @@ city-check:
 	@$(NVM) && npm --prefix city run --silent check:content
 
 # The UI under web/ builds and tests inside Learn, which mounts it as a sibling suite.
+arch: web-arch
+
 web-arch:
 	@$(NVM) && node scripts/check-arch.mjs
 
