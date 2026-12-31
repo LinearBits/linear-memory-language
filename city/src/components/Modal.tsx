@@ -1,16 +1,30 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { IconClose } from './Icons';
 
 interface ModalProps {
   title: string;
   subtitle?: string;
   wide?: boolean;
+  /** Lets users toggle between normal and expanded modal width. */
+  expandable?: boolean;
+  /** Optional shortcut hint shown beside footer actions (e.g. "Esc to close"). */
+  shortcutHint?: ReactNode;
   onClose: () => void;
   footer?: ReactNode;
   children: ReactNode;
 }
 
-export function Modal({ title, subtitle, wide, onClose, footer, children }: ModalProps) {
+export function Modal({
+  title,
+  subtitle,
+  wide,
+  expandable = true,
+  shortcutHint,
+  onClose,
+  footer,
+  children,
+}: ModalProps) {
+  const [expanded, setExpanded] = useState(false);
   const closeRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
@@ -77,7 +91,7 @@ export function Modal({ title, subtitle, wide, onClose, footer, children }: Moda
       <div
         ref={panelRef}
         tabIndex={-1}
-        className={`modal-panel${wide ? ' modal-panel--wide' : ''}`}
+        className={`modal-panel${wide || expanded ? ' modal-panel--wide' : ''}${expanded ? ' modal-panel--expanded' : ''}`}
         role="dialog"
         aria-modal="true"
         aria-label={title}
@@ -87,18 +101,37 @@ export function Modal({ title, subtitle, wide, onClose, footer, children }: Moda
             {subtitle && <span className="pill pill-brass">{subtitle}</span>}
             <h2 className="modal-title" aria-live="polite">{title}</h2>
           </div>
-          <button
-            ref={closeRef}
-            type="button"
-            className="modal-close"
-            onClick={onClose}
-            aria-label="Close dialog"
-          >
-            <IconClose />
-          </button>
+          <div className="modal-head-actions">
+            {expandable && (
+              <button
+                type="button"
+                className="modal-close modal-expand"
+                onClick={() => setExpanded((prev) => !prev)}
+                aria-pressed={expanded}
+                aria-label={expanded ? 'Compact dialog width' : 'Expand dialog width'}
+                title={expanded ? 'Compact width' : 'Expand width'}
+              >
+                {expanded ? '⇥⇤' : '⇤⇥'}
+              </button>
+            )}
+            <button
+              ref={closeRef}
+              type="button"
+              className="modal-close"
+              onClick={onClose}
+              aria-label="Close dialog"
+            >
+              <IconClose />
+            </button>
+          </div>
         </header>
         <div ref={bodyRef} className="modal-body">{children}</div>
-        {footer && <footer className="modal-foot">{footer}</footer>}
+        {(footer || shortcutHint) && (
+          <footer className="modal-foot">
+            {shortcutHint ? <span className="modal-shortcut">{shortcutHint}</span> : <span />}
+            <div className="modal-foot-actions">{footer}</div>
+          </footer>
+        )}
       </div>
     </div>
   );
