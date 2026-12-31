@@ -119,13 +119,13 @@ export function subscribePalaceProgressHydration(
     stateStore.hydrate<unknown>('last-palace', (remote, accountId) => {
       if (typeof remote !== 'string' || !palaces.some((p) => p.id === remote)) return;
       const key = accountLocalKey(LAST_PALACE_KEY, accountId);
-      if (!window.localStorage.getItem(key)) {
-        try {
+      try {
+        if (!window.localStorage.getItem(key)) {
           window.localStorage.setItem(key, remote);
           onHydrated();
-        } catch {
-          // Ignore private mode storage errors.
         }
+      } catch {
+        // Ignore private mode storage errors.
       }
     }),
   );

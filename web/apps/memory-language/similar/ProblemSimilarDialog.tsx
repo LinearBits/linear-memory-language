@@ -249,13 +249,13 @@ export function ProblemSimilarDialog({
     if (!open || !target) return;
     prefetchProblemSourceAvailability(problemSourceLookupId(target));
   }, [open, selectedRow?.target]);
+  const prevItemIdRef = useRef(item.id);
   useEffect(() => {
-    if (open) return;
-    setSelectedId(null);
-    setFilter(null);
-    setProgressFilter('all');
-    setSearch('');
-    setModeState('code');
+    const itemChanged = prevItemIdRef.current !== item.id;
+    prevItemIdRef.current = item.id;
+    if (open && !itemChanged) return;
+    setSelectedId(null); setFilter(null); setProgressFilter('all');
+    setSearch(''); setModeState('code'); setSwapped(false);
   }, [open, item.id]);
 
   const leftDoor = useMemo(

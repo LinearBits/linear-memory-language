@@ -97,6 +97,19 @@ function writeBookmarkTimes(times: BookmarkTimes, accountId?: string | null): vo
   }
 }
 
+function writeBookmarks(
+  rooms: ReadonlySet<string>,
+  times: BookmarkTimes,
+  accountId?: string | null,
+): void {
+  const ordered = [...new Set(rooms)]
+    .map((id) => id.trim())
+    .filter(Boolean)
+    .sort((a, b) => (times[b] ?? 0) - (times[a] ?? 0));
+  writeStringSet(BOOKMARKS_KEY, ordered, accountId);
+  writeBookmarkTimes(times, accountId);
+}
+
 /**
  * Per room, the side that changed it last wins. Rooms with no time on either side
  * come from before removals were tracked and keep the old rule: bookmarked on
@@ -180,12 +193,12 @@ export function toggleBookmarkedRoom(roomId: string): boolean {
   const added = !next.has(clean);
   if (added) next.add(clean);
   else next.delete(clean);
-  writeStringSet(BOOKMARKS_KEY, next);
-  const times = readBookmarkTimes();
-  writeBookmarkTimes({
-    ...times,
-    [clean]: Math.max(Date.now(), (times[clean] ?? 0) + 1),
-  });
+  const existingTimes = readBookmarkTimes();
+  const times = {
+    ...existingTimes,
+    [clean]: Math.max(Date.now(), (existingTimes[clean] ?? 0) + 1),
+  };
+  writeBookmarks(next, times);
   syncBigOCityCloud();
   return added;
 }
@@ -200,17 +213,31 @@ export function subscribeBigOCityCloudHydration(onHydrated?: () => void): () => 
     if (!remote || typeof remote !== 'object') return;
     let changed = false;
     let cloudBehind = false;
+    if (typeof remote.guideOpen === 'boolean') {
+      try {
+        if (readAccountLocalItem(localStore(), GUIDE_KEY, accountId) === null) {
+          window.localStorage.setItem(
+            accountLocalKey(GUIDE_KEY, accountId),
+            remote.guideOpen ? 'open' : 'closed',
+          );
+          changed = true;
+        }
+      } catch {
+        // Ignore private mode storage errors.
+      }
+    }
     if (Array.isArray(remote.visited)) {
       const visited = new Set(
         remote.visited.filter((v): v is string => typeof v === 'string' && v.trim() !== ''),
       );
-      changed = mergeAccountProgress(
-        accountId,
-        VISITED_KEY,
-        visited,
-        (account) => readStringSet(VISITED_KEY, account),
-        MAX_STORED,
-      );
+      changed =
+        mergeAccountProgress(
+          accountId,
+          VISITED_KEY,
+          visited,
+          (account) => readStringSet(VISITED_KEY, account),
+          MAX_STORED,
+        ) || changed;
     }
     if (Array.isArray(remote.bookmarks)) {
       const merged = mergeBookmarks(
@@ -219,13 +246,17 @@ export function subscribeBigOCityCloudHydration(onHydrated?: () => void): () => 
           times: readBookmarkTimes(accountId),
         },
         {
-          rooms: new Set(remote.bookmarks.filter((v): v is string => typeof v === 'string')),
+          rooms: new Set(
+            remote.bookmarks
+              .filter((v): v is string => typeof v === 'string')
+              .map((v) => v.trim())
+              .filter(Boolean),
+          ),
           times: toBookmarkTimes(remote.bookmarkTimes),
         },
       );
       if (merged.localChanged) {
-        writeStringSet(BOOKMARKS_KEY, merged.rooms, accountId);
-        writeBookmarkTimes(merged.times, accountId);
+        writeBookmarks(merged.rooms, merged.times, accountId);
         changed = true;
       }
       cloudBehind = merged.remoteBehind;

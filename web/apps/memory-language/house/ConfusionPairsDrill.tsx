@@ -173,15 +173,25 @@ export function ConfusionPairsDrill({
   const [tally, setTally] = useState<Tally>(NO_ROUNDS);
 
   const drilling = door.itemId;
-  const openedFor = useRef(drilling);
+  const requestedId = requested?.itemId ?? null;
+  const openedFor = useRef({ itemId: drilling, requestedId });
   useEffect(() => {
     // The lazy initial state already dealt the first round. Re-running on mount
     // would reroll it before the learner had looked at it, and a catalog swap
     // (which gives `kin` a new identity for the same door) would yank a round
-    // out from under an answer in progress. Only a new door is a new drill —
-    // except an empty pool: the kinship map and the entitled walk both arrive
-    // after mount, and a drill dealt nothing then must deal once they land.
-    if (openedFor.current === drilling) {
+    // out from under an answer in progress. Only a new door or a newly
+    // requested pair redeals — except an empty pool: the kinship map and the
+    // entitled walk both arrive after mount, and a drill dealt nothing then
+    // must deal once they land.
+    if (openedFor.current.itemId === drilling) {
+      if (openedFor.current.requestedId !== requestedId) {
+        openedFor.current = { itemId: drilling, requestedId };
+        if (requestedId !== null) {
+          setRound(firstRound());
+          setChoice(null);
+        }
+        return;
+      }
       if (!round && kin.length) {
         setRound(firstRound());
         return;
@@ -195,11 +205,11 @@ export function ConfusionPairsDrill({
       }
       return;
     }
-    openedFor.current = drilling;
+    openedFor.current = { itemId: drilling, requestedId };
     setRound(firstRound());
     setChoice(null);
     setTally(NO_ROUNDS);
-  }, [choice, door, drilling, firstRound, kin, round]);
+  }, [choice, door, drilling, firstRound, kin, requestedId, round]);
 
   /**
    * Exactly two views, always, whatever the round holds. `useMemoryRoomView` is

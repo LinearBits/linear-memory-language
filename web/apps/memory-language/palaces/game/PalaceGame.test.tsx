@@ -175,6 +175,19 @@ describe('palace game', () => {
     expect(totalDraws()).toBeGreaterThan(drawsUnderModal);
   });
 
+  it('cancels a pending room transition when Start over resets the palace', () => {
+    render(<PalaceGame palace={palace} onExit={() => undefined} />);
+    frames(50);
+    // Start walking into Room 1, then trigger mastery + Start over before transition completes.
+    fireEvent.click(screen.getByRole('button', { name: /Room 1(?!\d)/, hidden: true }));
+    publishAccountSession({ id: ACCOUNT, anonymous: false });
+    act(() => cloud.arrive.get(`progress.${palace.id}`)?.(sceneIdsOf(palace), ACCOUNT));
+    frames(20);
+    fireEvent.click(screen.getByRole('button', { name: 'Start over' }));
+    frames(1000);
+    expect(world()).toBe('hallway');
+  });
+
   it('lets a finished palace be explored again without losing what was remembered', () => {
     const all = sceneIdsOf(palace);
     publishAccountSession({ id: ACCOUNT, anonymous: false });

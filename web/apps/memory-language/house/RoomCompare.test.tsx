@@ -1,8 +1,12 @@
 /** @vitest-environment happy-dom */
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import type { MemoryRoomView } from './useMemoryRoomView';
 
+const clearCache = vi.hoisted(() => vi.fn());
+vi.mock('@/platform/api/memoryRoomsApi', () => ({
+  clearMemoryRoomCache: clearCache,
+}));
 vi.mock('./RoomStage', () => ({ RoomStage: () => <div data-testid="room-stage" /> }));
 vi.mock('../rooms/house', () => ({
   MemoryRoomSceneProvider: ({ children }: { children: unknown }) => children,
@@ -10,7 +14,10 @@ vi.mock('../rooms/house', () => ({
 
 import { RoomCompare } from './RoomCompare';
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  clearCache.mockClear();
+});
 
 function view(itemId: string, overrides: Partial<MemoryRoomView> = {}): MemoryRoomView {
   return {
@@ -56,4 +63,24 @@ it('still waits while an authored room is loading', () => {
     />,
   );
   expect(screen.getByRole('status').textContent).toBe('Loading both authored rooms…');
+});
+
+it('shows an alert with retry, swap, and close controls when a room fails to load', () => {
+  const onSwap = vi.fn();
+  const onClear = vi.fn();
+  render(
+    <RoomCompare
+      left={view('a', { payloadError: 'network down' })}
+      right={view('b')}
+      onSwap={onSwap}
+      onClear={onClear}
+    />,
+  );
+  expect(screen.getByRole('alert').textContent).toContain('Could not load both authored rooms');
+  fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+  expect(clearCache).toHaveBeenCalledTimes(1);
+  fireEvent.click(screen.getByRole('button', { name: 'Swap sides' }));
+  expect(onSwap).toHaveBeenCalledTimes(1);
+  fireEvent.click(screen.getByRole('button', { name: 'Close comparison' }));
+  expect(onClear).toHaveBeenCalledTimes(1);
 });

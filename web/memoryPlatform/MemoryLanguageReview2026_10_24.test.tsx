@@ -195,7 +195,18 @@ it('loads the gallery and source through credentialed admin requests', async () 
   expect(screen.queryByRole('heading', { name: 'Scalar numeric state' })).toBeNull();
   fireEvent.click(screen.getByRole('button', { name: 'Method mapping' }));
   expect(screen.getByText('Fast exponentiation')).toBeTruthy();
+  const methodSearch = screen.getByRole('searchbox', { name: 'Search methods' });
+  fireEvent.change(methodSearch, { target: { value: 'go' } });
+  expect(screen.getByText('Fast exponentiation')).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', { name: 'Approaches' }));
+  fireEvent.change(screen.getByRole('searchbox', { name: 'Search approaches' }), {
+    target: { value: 'powx-n' },
+  });
+  expect(screen.getByText('Fast exponentiation')).toBeTruthy();
   fireEvent.click(screen.getByRole('button', { name: 'Code types' }));
+  fireEvent.change(screen.getByRole('searchbox', { name: 'Search types' }), {
+    target: { value: 'primary' },
+  });
   expect(screen.getByText('int')).toBeTruthy();
   fireEvent.click(screen.getByRole('button', { name: 'Test rooms' }));
   expect(await screen.findByText('Two Sum · hash map')).toBeTruthy();

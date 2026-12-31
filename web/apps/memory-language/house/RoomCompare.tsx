@@ -1,5 +1,7 @@
 import { useMemo } from 'react';
 import { ArrowLeftRightIcon, EqualIcon, SplitIcon } from 'lucide-react';
+import { useAppRuntime } from '@/lib/runtime/RuntimeContext';
+import { clearMemoryRoomCache } from '@/platform/api/memoryRoomsApi';
 import { MemoryRoomSceneProvider } from '../rooms/house';
 import { MemoryRoomsCaption } from './MemoryRoomsCaption';
 import { RoomStage } from './RoomStage';
@@ -58,24 +60,15 @@ export function RoomCompare({
   const differingCorpus = corpusLabels(false);
   const sharedCorpus = corpusLabels(true);
 
+  const runtime = useAppRuntime();
   const failed = left.payloadError || right.payloadError;
-  if (
-    (!left.payload || !right.payload) &&
-    (failed || left.payloadLoading || right.payloadLoading)
-  ) {
-    return (
-      <div className="mroom-compare" role="status">
-        {failed
-          ? 'Could not load both authored rooms. Retry by reopening the comparison.'
-          : 'Loading both authored rooms…'}
-      </div>
-    );
-  }
-  // A local preview plate is never fetched, so it has no authored spec to read
-  // axes from: show both plates and say so instead of waiting on nothing.
-  const specless = !left.payload || !right.payload;
-  const tools = (
+  const tools = (retry?: () => void) => (
     <span className="mroom-compare__tools">
+      {retry ? (
+        <button tabIndex={0} type="button" onClick={retry}>
+          Try again
+        </button>
+      ) : null}
       <button tabIndex={0} type="button" onClick={onSwap}>
         Swap sides
       </button>
@@ -84,6 +77,24 @@ export function RoomCompare({
       </button>
     </span>
   );
+  if ((!left.payload || !right.payload) && failed) {
+    return (
+      <div className="mroom-compare" role="alert">
+        <p>Could not load both authored rooms.</p>
+        {tools(() => clearMemoryRoomCache(runtime))}
+      </div>
+    );
+  }
+  if ((!left.payload || !right.payload) && (left.payloadLoading || right.payloadLoading)) {
+    return (
+      <div className="mroom-compare" role="status">
+        Loading both authored rooms…
+      </div>
+    );
+  }
+  // A local preview plate is never fetched, so it has no authored spec to read
+  // axes from: show both plates and say so instead of waiting on nothing.
+  const specless = !left.payload || !right.payload;
 
   return (
     <div className="mroom-compare">
@@ -136,7 +147,7 @@ export function RoomCompare({
               {(!left.payload ? left : right).door.title} is a preview plate without an authored
               room spec, so its axes cannot be set side by side yet.
             </p>
-            {tools}
+            {tools()}
           </header>
         </section>
       ) : (
@@ -164,7 +175,7 @@ export function RoomCompare({
                     ? 'Distinct enough to sit on the same walk.'
                     : 'Too alike for neighbouring doors: three axes should differ, and fewer do.'}
               </p>
-              {tools}
+              {tools()}
             </header>
             <dl>
               {rows.map((row) => (

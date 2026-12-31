@@ -1410,4 +1410,50 @@ describe('the Spatial control (City Decoder quiz)', () => {
       await waitFor(() => expect(hotspots().length).toBeGreaterThan(0));
     });
   });
+
+  it('resets recall grades cleanly when switching rooms in recall mode', () => {
+    const { rerender } = render(
+      <MemoryRoomStudyProvider
+        subject={{ itemId: 'room-a', title: 'Room A' }}
+        rooms={[room]}
+        room={room}
+        roomIndex={0}
+        scene={scene}
+      >
+        <MemoryRoomStudyRail defaultTab="recall" />
+      </MemoryRoomStudyProvider>,
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Cover the plate and recall' }));
+    fireEvent.click(screen.getByRole('button', { name: /Which room did you enter/ }));
+    fireEvent.click(
+      within(screen.getByRole('group', { name: 'Grade your answer to question 1' })).getByRole(
+        'button',
+        { name: /Had it/ },
+      ),
+    );
+    expect(
+      within(screen.getByRole('group', { name: 'Grade your answer to question 1' }))
+        .getByRole('button', { name: /Had it/ })
+        .getAttribute('aria-pressed'),
+    ).toBe('true');
+
+    rerender(
+      <MemoryRoomStudyProvider
+        subject={{ itemId: 'room-b', title: 'Room B' }}
+        rooms={[room]}
+        room={room}
+        roomIndex={0}
+        scene={{ ...scene, key: 'room-b:primary' }}
+      >
+        <MemoryRoomStudyRail defaultTab="recall" />
+      </MemoryRoomStudyProvider>,
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Cover the plate and recall' }));
+    fireEvent.click(screen.getByRole('button', { name: /Which room did you enter/ }));
+    expect(
+      within(screen.getByRole('group', { name: 'Grade your answer to question 1' }))
+        .getByRole('button', { name: /Had it/ })
+        .getAttribute('aria-pressed'),
+    ).toBe('false');
+  });
 });

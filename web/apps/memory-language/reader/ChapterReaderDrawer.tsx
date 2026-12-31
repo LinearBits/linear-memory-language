@@ -80,8 +80,19 @@ export function ChapterReaderDrawer({
           </button>
         </div>
       ) : error ? (
-        <div className="p-6 text-sm text-foreground-light">
-          Could not load this chapter right now. Close and try opening it again.
+        <div
+          role="alert"
+          className="grid justify-items-start gap-4 p-6 text-sm text-foreground-light"
+        >
+          <p>Could not load this chapter right now.</p>
+          <button
+            tabIndex={0}
+            type="button"
+            className="mlbible-secondary"
+            onClick={() => void chaptersQuery.refetch()}
+          >
+            Try again
+          </button>
         </div>
       ) : (
         <div className="grid gap-4 p-6" aria-busy="true">

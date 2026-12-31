@@ -19,7 +19,7 @@ import { countOf } from '@memory/chrome/format';
 import { Page } from '@memory/chrome/Page';
 import { useKeys } from '@memory/chrome/useKeys';
 import { useQueryParam } from '@memory/chrome/useQueryParam';
-import { readGuideOpen, writeGuideOpen } from '../lib/prefs';
+import { readGuideOpen, subscribeBigOCityCloudHydration, writeGuideOpen } from '../lib/prefs';
 import { RoomSceneHost } from '../../../../../city/src/RoomSceneHost';
 import { DistrictGuide, routeNumber } from '../components/DistrictGuide';
 
@@ -108,6 +108,10 @@ function FallbackNotice({
 export default function CityPage() {
   const [chamber, setChamber] = useQueryParam('chamber', '');
   const [guideOpen, setGuideOpen] = useState(readGuideOpen);
+  useEffect(() => {
+    setGuideOpen(readGuideOpen());
+    return subscribeBigOCityCloudHydration(() => setGuideOpen(readGuideOpen()));
+  }, []);
   const ensureGuideOpen = useCallback(() => {
     setGuideOpen(true);
   }, []);

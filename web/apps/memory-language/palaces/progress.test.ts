@@ -8,6 +8,7 @@ import {
   readPalaceProgress,
   rememberLastPalace,
   sceneIdsOf,
+  subscribePalaceProgressHydration,
   subscribeSceneHydration,
   writeCompletedScenes,
 } from './progress';
@@ -15,15 +16,17 @@ import {
 const cloud = vi.hoisted(() => ({
   write: vi.fn(),
   arrive: (_remote: unknown, _account: string): void => undefined,
+  handlers: new Map<string, (remote: unknown, accountId: string) => void>(),
 }));
 
 vi.mock('@/lib/persistence/moduleState', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/lib/persistence/moduleState')>()),
   createModuleStateStore: () => ({
     scheduleWrite: cloud.write,
-    hydrate: (_key: string, applyRemote: typeof cloud.arrive) => {
+    hydrate: (key: string, applyRemote: typeof cloud.arrive) => {
       cloud.arrive = applyRemote;
-      return () => undefined;
+      cloud.handlers.set(key, applyRemote);
+      return () => void cloud.handlers.delete(key);
     },
   }),
 }));
@@ -102,4 +105,19 @@ it('hydrates valid scenes only for the account that requested them', () => {
   expect([...readCompletedScenes(palace, 'two')]).toEqual([second]);
   expect(refreshed).toHaveBeenCalledTimes(2);
   stop();
+});
+
+it('ignores blocked localStorage while hydrating last-palace without throwing', () => {
+  const refreshed = vi.fn();
+  const stop = subscribePalaceProgressHydration(PALACES, refreshed);
+  const blocked = vi.spyOn(window, 'localStorage', 'get').mockImplementation(() => {
+    throw new Error('storage blocked');
+  });
+  try {
+    expect(() => cloud.handlers.get('last-palace')?.(palace.id, 'one')).not.toThrow();
+    expect(refreshed).not.toHaveBeenCalled();
+  } finally {
+    blocked.mockRestore();
+    stop();
+  }
 });

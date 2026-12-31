@@ -233,32 +233,29 @@ function StudyContext({
    * resets on remount splits one attempt into two log records and forgets
    * verdicts already given. One session, one start time, one record.
    */
-  const [recallGrades, setRecallGrades] =
-    useState<readonly (MemoryRoomRecallGrade | null)[]>(DEFAULT_UNGRADED_RECALL);
+  const [recallGrades, setRecallGrades] = useState<readonly (MemoryRoomRecallGrade | null)[]>(DEFAULT_UNGRADED_RECALL);
+  const recallGradesRef = useRef<readonly (MemoryRoomRecallGrade | null)[]>(DEFAULT_UNGRADED_RECALL);
   const recallSessionAt = useRef(0);
   const recallReview = useMemoryRoomRecallReview(subject.itemId);
   useEffect(() => {
     if (mode !== 'recall') return;
     recallSessionAt.current = Date.now();
+    recallGradesRef.current = DEFAULT_UNGRADED_RECALL;
     setRecallGrades(DEFAULT_UNGRADED_RECALL);
-  }, [mode]);
+  }, [mode, subject.itemId]);
   const gradeRecall = useCallback(
     (index: number, verdict: MemoryRoomRecallGrade) => {
-      const next = recallGrades.map((held, at) =>
-        at === index ? (held === verdict ? null : verdict) : held,
-      );
+      if (recallSessionAt.current === 0) recallSessionAt.current = Date.now();
+      const next = recallGradesRef.current.map((held, at) => (at === index ? (held === verdict ? null : verdict) : held));
+      recallGradesRef.current = next;
       setRecallGrades(next);
       const attempt = { at: recallSessionAt.current, grades: next };
       if (next.some(Boolean)) {
         recordRecallAttempt(subject.itemId, attempt, savePersonalization);
-        // A fully graded session is also the room's FSRS review (see recallReview).
-        if (savePersonalization) recallReview.review(attempt);
-      } else {
-        // Withdrawing the only grade withdraws the record: an all-null attempt reads as clean.
-        removeRecallAttempt(subject.itemId, recallSessionAt.current, savePersonalization);
-      }
+        if (savePersonalization) recallReview.review(attempt); // Also the room's FSRS review.
+      } else removeRecallAttempt(subject.itemId, recallSessionAt.current, savePersonalization);
     },
-    [recallGrades, recallReview.review, savePersonalization, subject.itemId],
+    [recallReview.review, savePersonalization, subject.itemId],
   );
 
   const {
