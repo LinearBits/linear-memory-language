@@ -52,6 +52,8 @@ export function MemoryLanguageAssetExplorer({ catalog }: { catalog: PhotoCatalog
             asset.meaning,
             asset.assetIds,
             asset.shapeIds,
+            asset.cueIds,
+            asset.operationIds,
             asset.problemId,
             asset.approachId,
             asset.reviewStatus,
@@ -127,12 +129,15 @@ export function MemoryLanguageAssetExplorer({ catalog }: { catalog: PhotoCatalog
           method.approachId,
           method.approachLabel,
           method.course,
+          method.language,
+          method.sourceFile,
           method.shapeIds,
           method.assetIds,
           method.cueAssetIds,
           method.candidateShapeIds,
           method.candidateCueIds,
           method.queryOperationIds,
+          ...Object.values(method.codeTypes),
         ]),
       ),
     [catalog.methods, query],
@@ -140,14 +145,26 @@ export function MemoryLanguageAssetExplorer({ catalog }: { catalog: PhotoCatalog
   const filteredApproaches = useMemo(
     () =>
       catalog.approaches.filter((approach) =>
-        matches(query, [approach.id, approach.label, approach.shapeIds, approach.assetIds]),
+        matches(query, [
+          approach.id,
+          approach.label,
+          approach.shapeIds,
+          approach.assetIds,
+          approach.exampleProblemId,
+        ]),
       ),
     [catalog.approaches, query],
   );
   const filteredTypes = useMemo(
     () =>
       catalog.typeExpressions.filter((type) =>
-        matches(query, [type.language, type.expression, type.syntaxFamily, type.exampleProblemId]),
+        matches(query, [
+          type.language,
+          type.expression,
+          type.syntaxFamily,
+          type.exampleProblemId,
+          type.exampleApproachId,
+        ]),
       ),
     [catalog.typeExpressions, query],
   );

@@ -202,6 +202,26 @@ describe('SessionPlanner', () => {
     expect(within(wrap).queryByText('Room A')).toBeNull();
   });
 
+  it('stops flagging a room once it is repaired later in the same session', () => {
+    renderPanel({ dueIds: new Set(['a', 'b']) });
+    fireEvent.click(screen.getByRole('button', { name: '5' }));
+    fireEvent.click(planButton());
+
+    act(() => {
+      const start = Date.now();
+      recordRecallAttempt('a', { at: start, grades: ['missed', 'got', 'got', 'got'] });
+      recordRecallAttempt('a', { at: start + 1_000, grades: ['got', 'got', 'got', 'got'] });
+      recordDrillScore('b', { at: start, kind: 'dots', score: 0.2, rounds: 3 });
+      recordDrillScore('b', { at: start + 1_000, kind: 'dots', score: 0.9, rounds: 3 });
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Finish' }));
+
+    const wrap = screen.getByRole('region', { name: 'Session wrap-up' });
+    expect(within(wrap).queryByText('Room A')).toBeNull();
+    expect(within(wrap).queryByText('Room B')).toBeNull();
+    expect(within(wrap).getByText(/Nothing you graded or drilled tonight went badly/)).toBeTruthy();
+  });
+
   it('claims nothing about a session that graded nothing', () => {
     renderPanel({ dueIds: new Set(['a']) });
     fireEvent.click(screen.getByRole('button', { name: '5' }));

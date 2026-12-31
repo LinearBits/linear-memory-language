@@ -136,4 +136,25 @@ describe('RoomNotesTab save wording', () => {
     await new Promise((resolve) => setTimeout(resolve, 50));
     expect(state().textContent).toBe('Saved on this device');
   });
+
+  it('keeps an unsaved draft when a local write fails and another tab updates the stored note', async () => {
+    renderTab();
+    const setItem = vi.spyOn(window.localStorage, 'setItem').mockImplementation(() => {
+      throw new Error('quota exceeded');
+    });
+    try {
+      fireEvent.change(box(), { target: { value: 'Unsaved local mnemonic.' } });
+      fireEvent.blur(box());
+      expect(state().textContent).toBe('This browser would not store the note.');
+    } finally {
+      setItem.mockRestore();
+    }
+
+    localStorage.setItem(
+      'linear-pad:memory-room:notes',
+      JSON.stringify({ 'two-sum': { body: 'Remote note', at: Date.now() } }),
+    );
+    window.dispatchEvent(new StorageEvent('storage', { key: 'linear-pad:memory-room:notes' }));
+    expect(box().value).toBe('Unsaved local mnemonic.');
+  });
 });

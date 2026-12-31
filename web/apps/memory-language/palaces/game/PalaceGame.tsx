@@ -63,55 +63,16 @@ function PalaceGameComponent({ palace, onExit, showExit = true }: PalaceGameProp
       },
     [hallwayArt, roomArt],
   );
-  const worldSpawn = useMemo(
-    () => roomArt?.spawn ?? hallwayArt?.spawn ?? initialDestination.spawn,
-    [hallwayArt, initialDestination.spawn, roomArt],
-  );
+  const worldSpawn = useMemo(() => roomArt?.spawn ?? hallwayArt?.spawn ?? initialDestination.spawn, [hallwayArt, initialDestination.spawn, roomArt]);
   const worldKey = roomArt ? `room:${roomArt.room.id}` : `hallway:${hallwayArt?.wingIndex ?? 0}`;
   const allScenes = useMemo(
-    () =>
-      palace.rooms.flatMap((room, nextRoomIndex) =>
-        room.scenes.map((scene) => ({ scene, room, roomIndex: nextRoomIndex })),
-      ),
+    () => palace.rooms.flatMap((room, nextRoomIndex) => room.scenes.map((scene) => ({ scene, room, roomIndex: nextRoomIndex }))),
     [palace],
   );
-
   const { refs, dom, pendingSpawnRef, pendingFacingRef, transitionTimerRef } =
     usePalaceSimulationRefs(worldSpawn, initialDestination.facing, walkable, obstacles);
-  const {
-    canvasRef,
-    stageRef,
-    dialogRef,
-    routeStripRef,
-    roomDetailsRef,
-    sceneListRef,
-    continueDialogButtonRef,
-    solutionAnswerRef,
-    masteryButtonRef,
-  } = dom;
-  const {
-    pressedKeysRef,
-    joystickRef,
-    routeRef,
-    exitRouteRef,
-    playerRef,
-    bitRef,
-    velocityRef,
-    adaTrailRef,
-    bitRouteRef,
-    bitTargetRef,
-    bitRouteRefreshRef,
-    cameraRef,
-    facingRef,
-    movingRef,
-    transformRef,
-    nearestSceneRef,
-    nearestHallTargetRef,
-    activeSceneRef,
-    completedRef,
-    transitionRef,
-    reducedMotionRef,
-  } = refs;
+  const { canvasRef, stageRef, dialogRef, routeStripRef, roomDetailsRef, sceneListRef, continueDialogButtonRef, solutionAnswerRef, masteryButtonRef } = dom;
+  const { pressedKeysRef, joystickRef, routeRef, exitRouteRef, playerRef, bitRef, velocityRef, adaTrailRef, bitRouteRef, bitTargetRef, bitRouteRefreshRef, cameraRef, facingRef, movingRef, transformRef, nearestSceneRef, nearestHallTargetRef, activeSceneRef, completedRef, transitionRef, reducedMotionRef } = refs;
 
   const [nearestScene, setNearestScene] = useState<SceneVisual | null>(null);
   const [nearestHallTarget, setNearestHallTarget] = useState<HallwayTarget | null>(null);
@@ -262,7 +223,8 @@ function PalaceGameComponent({ palace, onExit, showExit = true }: PalaceGameProp
 
   const rememberActiveScene = useCallback(() => {
     if (!activeScene) return;
-    const next = new Set(completedScenes).add(activeScene.scene.id);
+    const next = new Set(completedRef.current).add(activeScene.scene.id);
+    completedRef.current = next;
     const saved = writeCompletedScenes(palace.id, next);
     setCompletedScenes(next);
     setSaveFailed(!saved);
@@ -273,20 +235,31 @@ function PalaceGameComponent({ palace, onExit, showExit = true }: PalaceGameProp
     );
     // The button just pressed turns off, which would drop focus out of the dialog.
     window.requestAnimationFrame(() => continueDialogButtonRef.current?.focus());
-  }, [activeScene, completedScenes, continueDialogButtonRef, palace.id]);
+  }, [activeScene, continueDialogButtonRef, palace.id]);
+
+  const cancelTransition = useCallback(() => {
+    if (transitionTimerRef.current !== null) {
+      window.clearTimeout(transitionTimerRef.current);
+      transitionTimerRef.current = null;
+    }
+    transitionRef.current = null;
+  }, []);
 
   const replayPalace = useCallback(() => {
-    const unsaved = writeCompletedScenes(palace.id, []) ? '' : ', but this reset was not saved';
+    cancelTransition();
+    setTransition(null);
+    const saved = writeCompletedScenes(palace.id, []);
     completedRef.current = new Set();
     setCompletedScenes(new Set());
+    setSaveFailed(!saved);
     setMasteryOpen(false);
     setVisitedRooms(new Set());
     pendingSpawnRef.current = { ...initialDestination.spawn };
     pendingFacingRef.current = initialDestination.facing;
     setLocation(initialDestination.location);
-    setAnnouncement(`${palace.name} is ready to walk again${unsaved}`);
+    setAnnouncement(`${palace.name} is ready to walk again${saved ? '' : ', but this reset was not saved'}`);
     window.requestAnimationFrame(() => canvasRef.current?.focus());
-  }, [initialDestination, palace.id, palace.name]);
+  }, [cancelTransition, initialDestination, palace.id, palace.name]);
 
   useEffect(() => {
     completedRef.current = completedScenes;
@@ -307,10 +280,13 @@ function PalaceGameComponent({ palace, onExit, showExit = true }: PalaceGameProp
   }, [roomIndex]);
 
   useEffect(() => {
+    cancelTransition();
     const frame = window.requestAnimationFrame(() => {
       const loaded = readCompletedScenes(palace);
       completedRef.current = loaded;
       setCompletedScenes(loaded);
+      setSaveFailed(false);
+      setTransition(null);
       setMasteryOpen(false);
       setVisitedRooms(new Set());
       pendingSpawnRef.current = { ...initialDestination.spawn };
@@ -318,7 +294,7 @@ function PalaceGameComponent({ palace, onExit, showExit = true }: PalaceGameProp
       setLocation(initialDestination.location);
     });
     return () => window.cancelAnimationFrame(frame);
-  }, [initialDestination, palace]);
+  }, [cancelTransition, initialDestination, palace]);
 
   useEffect(() => {
     const reload = () => {

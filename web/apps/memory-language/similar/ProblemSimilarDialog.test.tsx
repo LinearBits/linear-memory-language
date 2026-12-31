@@ -538,4 +538,29 @@ describe('ProblemSimilarDialog', () => {
     );
     expect(relationTexts.some((text) => /^Level \d+/.test(text ?? ''))).toBe(false);
   });
+
+  it('resets filters, search, mode, and swap when the item changes while open', () => {
+    const onClose = vi.fn();
+    const view = render(<ProblemSimilarDialog open onClose={onClose} item={ITEMS['two-sum']!} />);
+    const dialog = screen.getByRole('dialog');
+    fireEvent.click(within(dialog).getByRole('tab', { name: /Approach split/ }));
+    fireEvent.click(within(dialog).getByRole('button', { name: /Swap sides/ }));
+    fireEvent.change(within(dialog).getByRole('combobox', { name: 'Filter by progress or access' }), {
+      target: { value: 'solved' },
+    });
+
+    view.rerender(<ProblemSimilarDialog open onClose={onClose} item={ITEMS['three-sum']!} />);
+    expect(
+      within(screen.getByRole('dialog'))
+        .getByRole('tab', { name: /Code split/ })
+        .getAttribute('aria-selected'),
+    ).toBe('true');
+    expect(
+      (
+        within(screen.getByRole('dialog')).getByRole('combobox', {
+          name: 'Filter by progress or access',
+        }) as HTMLSelectElement
+      ).value,
+    ).toBe('all');
+  });
 });

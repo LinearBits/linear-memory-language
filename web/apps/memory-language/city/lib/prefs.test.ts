@@ -3,12 +3,14 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { publishAccountSession, resetAccountSessionForTests } from '@/lib/session/accountSession';
 import {
   readBookmarkedRooms,
+  readGuideOpen,
   subscribeBigOCityCloudHydration,
   subscribeBigOCitySessionRefresh,
   toggleBookmarkedRoom,
 } from './prefs';
 
 type CloudState = {
+  readonly guideOpen?: boolean;
   readonly bookmarks?: readonly string[];
   readonly bookmarkTimes?: Readonly<Record<string, number>>;
 };
@@ -159,6 +161,42 @@ it('merges visits only once per account and reports successful writes only', () 
     expect(localStorage.getItem(key + ACCOUNT)).toBe('["a"]');
   } finally {
     writes.mockRestore();
+    stop();
+  }
+});
+
+it('keeps the newest 500 bookmarks, trims blank remote ids, and hydrates guideOpen when unset', () => {
+  const refreshed = vi.fn();
+  const stop = subscribeBigOCityCloudHydration(refreshed);
+  try {
+    for (let i = 0; i < 500; i += 1) {
+      vi.setSystemTime(NOON + i);
+      toggleBookmarkedRoom(`room-${i}`);
+    }
+    vi.setSystemTime(NOON + 10_000);
+    expect(toggleBookmarkedRoom('room-500')).toBe(true);
+    const saved = readBookmarkedRooms();
+    expect(saved.size).toBe(500);
+    expect(saved.has('room-500')).toBe(true);
+    expect(saved.has('room-0')).toBe(false);
+
+    cloud.arrive(
+      {
+        guideOpen: false,
+        bookmarks: ['  lru-cache  ', '   '],
+        bookmarkTimes: {
+          'lru-cache': NOON + 20_000,
+          '   ': NOON + 20_001,
+        },
+      },
+      ACCOUNT,
+    );
+    expect(readGuideOpen()).toBe(false);
+    expect(readBookmarkedRooms().has('lru-cache')).toBe(true);
+    expect(readBookmarkedRooms().has('')).toBe(false);
+    expect(readBookmarkedRooms().has('room-0')).toBe(false);
+    expect(refreshed).toHaveBeenCalled();
+  } finally {
     stop();
   }
 });

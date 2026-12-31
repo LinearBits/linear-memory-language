@@ -120,6 +120,14 @@ function emptyPreviewLabel(walk: EntitledMemoryRoomWalk): string {
  * cut is `startedAt`, so a room that went badly last week is not held against
  * tonight and a room repaired tonight is not still called rough.
  */
+function latestEntry<T extends { readonly at: number }>(entries: readonly T[]): T | undefined {
+  let latest: T | undefined;
+  for (const entry of entries) {
+    if (!latest || entry.at >= latest.at) latest = entry;
+  }
+  return latest;
+}
+
 function summarize(
   plan: SessionPlan,
   walk: EntitledMemoryRoomWalk,
@@ -135,8 +143,10 @@ function summarize(
     const scores = (drillLog[logId] ?? []).filter((score) => score.at >= plan.startedAt);
     if (!attempts.length && !scores.length) continue;
     probed += 1;
-    const missed = attempts.some((attempt) => attempt.grades.some((grade) => grade === 'missed'));
-    const stumbled = scores.some((score) => score.score < ROUGH_DRILL_SCORE);
+    const latestAttempt = latestEntry(attempts);
+    const latestScore = latestEntry(scores);
+    const missed = latestAttempt ? latestAttempt.grades.some((grade) => grade === 'missed') : false;
+    const stumbled = latestScore ? latestScore.score < ROUGH_DRILL_SCORE : false;
     if (missed || stumbled) rough.push(walk.door(itemId)?.title ?? itemId);
   }
   return {

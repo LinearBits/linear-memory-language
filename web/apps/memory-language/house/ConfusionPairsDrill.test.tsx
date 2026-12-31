@@ -301,4 +301,31 @@ describe('ConfusionPairsDrill', () => {
     );
     expect(personalization.requireAccount).toHaveBeenCalledTimes(1);
   });
+
+  it('redeals with the newly requested decoy when the pair changes on the same door', () => {
+    const secondDecoy = doorAt('valid-palindrome', 'Valid palindrome', 4);
+    const { rerender } = render(
+      <ConfusionPairsDrill
+        door={HERE}
+        walk={walkOf([HERE, KIN_A, KIN_B, secondDecoy])}
+        decoy={KIN_A}
+        onOpen={vi.fn()}
+      />,
+    );
+    fireEvent.click(screen.getByRole('radio', { name: 'Room A' }));
+    expect(screen.getByText(KIN_A.title)).toBeTruthy();
+
+    rerender(
+      <ConfusionPairsDrill
+        door={HERE}
+        walk={walkOf([HERE, KIN_A, KIN_B, secondDecoy])}
+        decoy={secondDecoy}
+        onOpen={vi.fn()}
+      />,
+    );
+    expect(screen.getByRole('status').textContent).toBe('');
+    fireEvent.click(screen.getByRole('radio', { name: 'Room A' }));
+    expect(screen.getByText(secondDecoy.title)).toBeTruthy();
+    expect(screen.queryByText(KIN_A.title)).toBeNull();
+  });
 });

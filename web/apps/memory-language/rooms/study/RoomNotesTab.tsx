@@ -92,10 +92,12 @@ function RoomNotesPanel({ itemId, authored }: Readonly<{ itemId: string; authore
 
   // Adopt a note rewritten in another tab — unless this is the field being
   // typed into, where the incoming value would swallow the keystroke in
-  // flight, or a save is still queued and would be overwritten by its own
-  // stale predecessor.
+  // flight, a save is still queued, or the last write failed and left an
+  // unsaved draft in the box.
+  const saveFailedRef = useRef(false);
+  saveFailedRef.current = result !== null && result !== 'saved' && result !== 'cleared';
   useEffect(() => {
-    if (pending.current !== null) return;
+    if (pending.current !== null || saveFailedRef.current) return;
     if (boxRef.current && document.activeElement === boxRef.current) return;
     setDraft(stored);
   }, [stored]);
