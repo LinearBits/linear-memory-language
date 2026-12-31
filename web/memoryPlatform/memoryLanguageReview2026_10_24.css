@@ -512,9 +512,20 @@
 .mlreview-compact-list article {
   min-width: 0;
   border: 1px solid var(--ml-line2);
-  border-radius: 8px;
-  padding: 17px;
+  border-radius: var(--card-radius, 10px);
+  padding: 18px;
   background: var(--ml-panel);
+  background-image: var(--card-sheen, none);
+  box-shadow: var(--card-shadow, inset 0 1px 0 hsl(0 0% 100% / 0.05));
+  transition:
+    border-color 160ms var(--ease-ui-out, cubic-bezier(0.23, 1, 0.32, 1)),
+    box-shadow 180ms var(--ease-ui-out, cubic-bezier(0.23, 1, 0.32, 1));
+}
+.mlreview-asset-card:hover,
+.mlreview-map-row:hover,
+.mlreview-compact-list article:hover {
+  border-color: var(--border-control-hover, var(--ml-line2));
+  box-shadow: var(--card-shadow-hover, inset 0 1px 0 hsl(0 0% 100% / 0.08));
 }
 .mlreview-asset-card-heading {
   display: flex;

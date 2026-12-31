@@ -200,30 +200,39 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
   background:
     radial-gradient(
       circle at 50% 23%,
-      color-mix(in srgb, var(--palace-glow) 11%, transparent),
-      transparent 33%
+      color-mix(in srgb, var(--palace-glow) 13%, transparent),
+      transparent 35%
     ),
     linear-gradient(
       180deg,
-      color-mix(in srgb, var(--palace-surface) 72%, var(--pl-151b2b)),
+      color-mix(in srgb, var(--palace-surface) 74%, var(--pl-151b2b)),
       var(--pl-0d121f)
     );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 2px 6px rgba(0, 0, 0, 0.28),
+    0 14px 28px -18px rgba(0, 0, 0, 0.55);
   color: var(--pl-paper);
   transition:
-    border-color 220ms ease,
-    transform 220ms ease,
-    box-shadow 220ms ease;
+    border-color 200ms cubic-bezier(0.23, 1, 0.32, 1),
+    transform 180ms cubic-bezier(0.23, 1, 0.32, 1),
+    box-shadow 200ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-.erp-palaces .palaces-card:hover {
-  border-color: color-mix(in srgb, var(--palace-accent) 46%, transparent);
-  box-shadow: 0 2px 6px rgb(0 0 0 / 0.14);
-  transform: translateY(-3px);
+@media (hover: hover) and (pointer: fine) {
+  .erp-palaces .palaces-card:hover {
+    border-color: color-mix(in srgb, var(--palace-accent) 52%, transparent);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.13),
+      0 6px 16px -6px rgba(0, 0, 0, 0.42),
+      0 20px 36px -20px rgba(0, 0, 0, 0.6);
+    transform: translateY(-2px);
+  }
 }
 
 .erp-palaces .palaces-card__topline {

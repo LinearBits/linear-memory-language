@@ -49,6 +49,6 @@ describe('ReaderDrawer', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Open the spec' }));
     screen.getByRole('link', { name: 'First section' }).focus();
     fireEvent.keyDown(document.activeElement!, { key: 'Tab' });
-    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Close the spec' }));
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Expand drawer width' }));
   });
 });

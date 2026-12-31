@@ -64,7 +64,7 @@
 }
 
 .mlcg-code {
-  border-right: 1px solid var(--ml-line);
+  border-inline-end: 1px solid var(--ml-line);
 }
 
 .mlcg-visual {
@@ -84,7 +84,7 @@
   gap: 10px;
   max-height: min(52vh, 520px);
   overflow-y: auto;
-  padding-right: 4px;
+  padding-inline-end: 4px;
   scrollbar-color: var(--ml-green) transparent;
   scrollbar-width: thin;
 }
@@ -224,7 +224,7 @@
   }
 
   .mlcg-code {
-    border-right: 0;
+    border-inline-end: 0;
     border-bottom: 1px solid var(--ml-line);
   }
 
