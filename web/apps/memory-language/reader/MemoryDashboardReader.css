@@ -28,7 +28,7 @@
 .memory-dashboard-intro .mlbible-eyebrow {
   margin-block-end: 7px;
   font-family: var(--ml-mono);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.09em;
   text-transform: uppercase;
 }
@@ -72,7 +72,7 @@
 .memory-dashboard-intro .memory-dashboard-chapter-score {
   width: fit-content;
   border-bottom-color: transparent;
-  font-size: 11px;
+  font-size: 12px;
 }
 .memory-dashboard-intro .memory-dashboard-chapter-score:hover {
   text-decoration: underline;
@@ -138,7 +138,7 @@
 
 .memory-dashboard-cipher .mlbible-scene-question > span {
   color: #c4e9cb;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.14em;
 }
 
@@ -162,7 +162,7 @@
   border-radius: 0;
   background: none;
   color: #d4dfda;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.04em;
 }
 
@@ -253,6 +253,6 @@
     grid-template-columns: minmax(0, 1fr) minmax(36px, 0.35fr) auto;
   }
   .memory-dashboard-intro .mlbible-passport strong {
-    font-size: 11px;
+    font-size: 12px;
   }
 }
