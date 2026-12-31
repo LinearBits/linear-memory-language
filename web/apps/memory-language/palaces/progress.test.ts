@@ -13,13 +13,14 @@ import {
 } from './progress';
 
 const cloud = vi.hoisted(() => ({
+  write: vi.fn(),
   arrive: (_remote: unknown, _account: string): void => undefined,
 }));
 
 vi.mock('@/lib/persistence/moduleState', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/lib/persistence/moduleState')>()),
   createModuleStateStore: () => ({
-    scheduleWrite: vi.fn(),
+    scheduleWrite: cloud.write,
     hydrate: (_key: string, applyRemote: typeof cloud.arrive) => {
       cloud.arrive = applyRemote;
       return () => undefined;
@@ -43,6 +44,23 @@ describe('palace progress storage', () => {
     const [first, second] = sceneIdsOf(palace);
     expect(writeCompletedScenes(palace.id, [first!, second!, 'retired-scene'])).toBe(true);
     expect(readCompletedScenes(palace)).toEqual(new Set([first, second]));
+  });
+
+  it('queues account progress even when this device cannot save it', () => {
+    const write = vi.spyOn(window, 'localStorage', 'get').mockImplementation(() => {
+      throw new Error('Storage is full');
+    });
+    cloud.write.mockClear();
+    try {
+      expect(writeCompletedScenes(palace.id, ['scene-1'])).toBe(false);
+      expect(rememberLastPalace(palace.id)).toBe(false);
+      expect(cloud.write.mock.calls).toEqual([
+        ['progress.' + palace.id, ['scene-1']],
+        ['last-palace', palace.id],
+      ]);
+    } finally {
+      write.mockRestore();
+    }
   });
 
   it('treats corrupt storage as no progress', () => {

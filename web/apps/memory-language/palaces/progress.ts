@@ -35,15 +35,25 @@ export function readCompletedScenes(
   }
 }
 
-export function writeCompletedScenes(palaceId: string, completed: Iterable<string>): boolean {
-  const list = Array.from(completed);
+function savePalaceValue(key: string, encoded: string, value: string | string[]): boolean {
+  let savedLocally = false;
   try {
-    window.localStorage.setItem(accountLocalKey(progressKey(palaceId)), JSON.stringify(list));
-    stateStore.scheduleWrite(`progress.${palaceId}`, list);
-    return true;
+    window.localStorage.setItem(accountLocalKey(PREFIX + key), encoded);
+    savedLocally = true;
+  } catch {
+    // Account sync can still work when local storage is full or unavailable.
+  }
+  try {
+    stateStore.scheduleWrite(key, value);
+    return savedLocally;
   } catch {
     return false;
   }
+}
+
+export function writeCompletedScenes(palaceId: string, completed: Iterable<string>): boolean {
+  const scenes = Array.from(completed);
+  return savePalaceValue(`progress.${palaceId}`, JSON.stringify(scenes), scenes);
 }
 
 export function readLastPalace(): string | null {
@@ -73,13 +83,7 @@ export function readPalaceProgress(palaces: readonly PalaceDefinition[]): Palace
 }
 
 export function rememberLastPalace(palaceId: string): boolean {
-  try {
-    window.localStorage.setItem(accountLocalKey(LAST_PALACE_KEY), palaceId);
-    stateStore.scheduleWrite('last-palace', palaceId);
-    return true;
-  } catch {
-    return false;
-  }
+  return savePalaceValue('last-palace', palaceId, palaceId);
 }
 
 /** Merges one palace's remembered scenes from PostgreSQL into this device's progress. */
