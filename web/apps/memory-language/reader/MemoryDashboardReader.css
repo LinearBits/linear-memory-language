@@ -121,6 +121,8 @@
 }
 .memory-dashboard-cipher :is(img, video) {
   height: min(86%, 228cqw);
+}
+.memory-dashboard-cipher img {
   mask-image: linear-gradient(to bottom, black 74%, transparent);
 }
 .memory-dashboard-cipher .mlbible-demo :is(img, video) {

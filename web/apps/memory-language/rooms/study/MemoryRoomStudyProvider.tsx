@@ -76,6 +76,25 @@ export {
   type MemoryRoomStudySubject,
 } from './MemoryRoomStudyContext';
 
+type AppRuntime = ReturnType<typeof useAppRuntime>;
+
+function createLazyQuizDialog(runtime: AppRuntime) {
+  return lazy(() => loadMemoryLanguageQuizDialog(runtime));
+}
+
+type LazyQuizDialog = ReturnType<typeof createLazyQuizDialog>;
+
+const lazyQuizDialogCache = new WeakMap<AppRuntime, LazyQuizDialog>();
+
+function getLazyQuizDialog(runtime: AppRuntime): LazyQuizDialog {
+  let cached = lazyQuizDialogCache.get(runtime);
+  if (!cached) {
+    cached = createLazyQuizDialog(runtime);
+    lazyQuizDialogCache.set(runtime, cached);
+  }
+  return cached;
+}
+
 function StudyContext({
   subject,
   rooms,
@@ -117,10 +136,7 @@ function StudyContext({
   children: ReactNode;
 }>) {
   const runtime = useAppRuntime();
-  const MemoryLanguageQuizDialog = useMemo(
-    () => lazy(() => loadMemoryLanguageQuizDialog(runtime)),
-    [runtime],
-  );
+  const MemoryLanguageQuizDialog = getLazyQuizDialog(runtime);
   const { canSave: savePersonalization } = usePersonalizationAccess();
   const {
     activeFocus,

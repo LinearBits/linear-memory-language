@@ -1,21 +1,35 @@
 import { Component, useState, type ReactNode } from 'react';
 
+let cachedWebGLSupport: boolean | null = null;
+
 function supportsWebGL(): boolean {
+  if (cachedWebGLSupport !== null) return cachedWebGLSupport;
   try {
     const canvas = document.createElement('canvas');
     const context = canvas.getContext('webgl2') ?? canvas.getContext('webgl');
     context?.getExtension('WEBGL_lose_context')?.loseContext();
-    return Boolean(context);
+    cachedWebGLSupport = Boolean(context);
   } catch {
-    return false;
+    cachedWebGLSupport = false;
   }
+  return cachedWebGLSupport;
 }
 
 class SceneBoundary extends Component<
-  { children: ReactNode; failure: ReactNode },
-  { failed: boolean }
+  { roomId: string; children: ReactNode; failure: ReactNode },
+  { failed: boolean; roomId: string }
 > {
-  override state = { failed: false };
+  override state = { failed: false, roomId: this.props.roomId };
+
+  static getDerivedStateFromProps(
+    props: { roomId: string },
+    state: { failed: boolean; roomId: string },
+  ) {
+    if (props.roomId !== state.roomId) {
+      return { failed: false, roomId: props.roomId };
+    }
+    return null;
+  }
 
   static getDerivedStateFromError() {
     return { failed: true };
@@ -37,7 +51,7 @@ export function RoomSceneHost({ roomId, children, unavailable, failure }: RoomSc
   const [supported] = useState(supportsWebGL);
   if (!supported) return unavailable;
   return (
-    <SceneBoundary key={roomId} failure={failure}>
+    <SceneBoundary roomId={roomId} failure={failure}>
       {children}
     </SceneBoundary>
   );
