@@ -5,7 +5,7 @@
   inset: 0;
   /* Above the memory-room dialog shell (z-index 90): the quiz opens on top
      of an open room. */
-  z-index: 120;
+  z-index: var(--z-modal, 100);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -136,7 +136,7 @@
   position: fixed;
   right: max(18px, env(safe-area-inset-right));
   bottom: calc(max(18px, env(safe-area-inset-bottom)) + var(--plan-tray-dock, 0px) + 52px);
-  z-index: 120;
+  z-index: var(--z-modal, 100);
   display: flex;
   gap: 2px;
   align-items: center;

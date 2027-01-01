@@ -450,7 +450,7 @@
 .erp-palaces .scene-dialog__backdrop {
   position: absolute;
   inset: 0;
-  z-index: 300;
+  z-index: var(--z-modal, 100);
   display: grid;
   padding: 24px;
   place-items: center;

@@ -1,5 +1,5 @@
 .erp-palaces .scene-dialog__backdrop {
-  z-index: 140;
+  z-index: var(--z-modal, 100);
   display: flex;
   align-items: stretch;
   justify-content: flex-end;

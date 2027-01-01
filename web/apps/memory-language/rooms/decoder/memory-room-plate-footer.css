@@ -133,7 +133,7 @@
   --mroom-cast-ink: #f7faf8;
   --mroom-cast-portrait-ink: #f4f7f6;
   position: fixed;
-  z-index: 10050;
+  z-index: var(--z-popover, 400);
   width: min(18.75rem, calc(100vw - 1.5rem));
   max-height: min(22rem, calc(100dvh - 1.5rem));
   overflow: auto;
