@@ -3,7 +3,7 @@ import {
   createModuleStateStore,
   readAccountLocalItem,
 } from '@/lib/persistence/moduleState';
-import { subscribeAccountSession } from '@/lib/session/accountSession';
+import { currentAccountSession, subscribeAccountSession } from '@/lib/session/accountSession';
 import { subscribeMemoryRoomCacheInvalidation } from '@/platform/api/memoryRoomsApi';
 
 import { mergeAccountProgress } from '../../chrome/mergeAccountProgress';
@@ -83,14 +83,27 @@ function readBookmarkTimes(accountId?: string | null): BookmarkTimes {
   }
 }
 
-function writeBookmarkTimes(times: BookmarkTimes, accountId?: string | null): void {
-  const newest = Object.entries(times)
-    .sort((a, b) => b[1] - a[1])
+function orderedBookmarks(rooms: ReadonlySet<string>, times: BookmarkTimes): string[] {
+  return [...new Set(rooms)]
+    .map((id) => id.trim())
+    .filter(Boolean)
+    .sort((a, b) => (times[b] ?? 0) - (times[a] ?? 0))
     .slice(0, MAX_STORED);
+}
+
+function newestBookmarkTimes(times: BookmarkTimes): BookmarkTimes {
+  return Object.fromEntries(
+    Object.entries(times)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, MAX_STORED),
+  );
+}
+
+function writeBookmarkTimes(times: BookmarkTimes, accountId?: string | null): void {
   try {
     window.localStorage.setItem(
       accountLocalKey(BOOKMARK_TIMES_KEY, accountId),
-      JSON.stringify(Object.fromEntries(newest)),
+      JSON.stringify(newestBookmarkTimes(times)),
     );
   } catch {
     // Ignore storage quota errors in private mode.
@@ -102,11 +115,7 @@ function writeBookmarks(
   times: BookmarkTimes,
   accountId?: string | null,
 ): void {
-  const ordered = [...new Set(rooms)]
-    .map((id) => id.trim())
-    .filter(Boolean)
-    .sort((a, b) => (times[b] ?? 0) - (times[a] ?? 0));
-  writeStringSet(BOOKMARKS_KEY, ordered, accountId);
+  writeStringSet(BOOKMARKS_KEY, orderedBookmarks(rooms, times), accountId);
   writeBookmarkTimes(times, accountId);
 }
 
@@ -141,19 +150,30 @@ function mergeBookmarks(local: BookmarkState, remote: BookmarkState) {
   return { rooms, times, localChanged, remoteBehind };
 }
 
-function syncBigOCityCloud(): void {
-  stateStore.scheduleWrite('state.v1', {
-    guideOpen: readGuideOpen(),
-    visited: [...readVisitedRooms()],
-    bookmarks: [...readBookmarkedRooms()],
-    bookmarkTimes: readBookmarkTimes(),
-  });
+interface BigOCityCloudState {
+  readonly guideOpen: boolean;
+  readonly visited: readonly string[];
+  readonly bookmarks: readonly string[];
+  readonly bookmarkTimes: BookmarkTimes;
+}
+
+function syncBigOCityCloud(snapshot?: BigOCityCloudState, accountId?: string | null): void {
+  if (accountId !== undefined && accountId !== currentAccountSession().accountId) return;
+  stateStore.scheduleWrite(
+    'state.v1',
+    snapshot ?? {
+      guideOpen: readGuideOpen(),
+      visited: [...readVisitedRooms()],
+      bookmarks: [...readBookmarkedRooms()],
+      bookmarkTimes: readBookmarkTimes(),
+    },
+  );
 }
 
 /** Whether the city's district guide is open; per browser, open unless closed before. */
-export function readGuideOpen(): boolean {
+export function readGuideOpen(accountId?: string | null): boolean {
   try {
-    return readAccountLocalItem(window.localStorage, GUIDE_KEY) !== 'closed';
+    return readAccountLocalItem(window.localStorage, GUIDE_KEY, accountId) !== 'closed';
   } catch {
     return true;
   }
@@ -213,6 +233,7 @@ export function subscribeBigOCityCloudHydration(onHydrated?: () => void): () => 
     if (!remote || typeof remote !== 'object') return;
     let changed = false;
     let cloudBehind = false;
+    let guideOpen = readGuideOpen(accountId);
     if (typeof remote.guideOpen === 'boolean') {
       try {
         if (readAccountLocalItem(localStore(), GUIDE_KEY, accountId) === null) {
@@ -220,16 +241,24 @@ export function subscribeBigOCityCloudHydration(onHydrated?: () => void): () => 
             accountLocalKey(GUIDE_KEY, accountId),
             remote.guideOpen ? 'open' : 'closed',
           );
+          guideOpen = remote.guideOpen;
           changed = true;
         }
       } catch {
         // Ignore private mode storage errors.
+        guideOpen = remote.guideOpen;
       }
     }
+    let visitedRooms = readStringSet(VISITED_KEY, accountId);
     if (Array.isArray(remote.visited)) {
       const visited = new Set(
         remote.visited.filter((v): v is string => typeof v === 'string' && v.trim() !== ''),
       );
+      const mergedVisited = new Set(visitedRooms);
+      for (const id of visited) {
+        if (mergedVisited.size >= MAX_STORED) break;
+        mergedVisited.add(id);
+      }
       changed =
         mergeAccountProgress(
           accountId,
@@ -238,12 +267,15 @@ export function subscribeBigOCityCloudHydration(onHydrated?: () => void): () => 
           (account) => readStringSet(VISITED_KEY, account),
           MAX_STORED,
         ) || changed;
+      visitedRooms = mergedVisited;
     }
+    let bookmarks = readStringSet(BOOKMARKS_KEY, accountId);
+    let bookmarkTimes = readBookmarkTimes(accountId);
     if (Array.isArray(remote.bookmarks)) {
       const merged = mergeBookmarks(
         {
-          rooms: readStringSet(BOOKMARKS_KEY, accountId),
-          times: readBookmarkTimes(accountId),
+          rooms: bookmarks,
+          times: bookmarkTimes,
         },
         {
           rooms: new Set(
@@ -255,6 +287,8 @@ export function subscribeBigOCityCloudHydration(onHydrated?: () => void): () => 
           times: toBookmarkTimes(remote.bookmarkTimes),
         },
       );
+      bookmarks = merged.rooms;
+      bookmarkTimes = merged.times;
       if (merged.localChanged) {
         writeBookmarks(merged.rooms, merged.times, accountId);
         changed = true;
@@ -262,7 +296,17 @@ export function subscribeBigOCityCloudHydration(onHydrated?: () => void): () => 
       cloudBehind = merged.remoteBehind;
     }
     if (changed) onHydrated?.();
-    if (cloudBehind) syncBigOCityCloud();
+    if (cloudBehind) {
+      syncBigOCityCloud(
+        {
+          guideOpen,
+          visited: [...visitedRooms],
+          bookmarks: orderedBookmarks(bookmarks, bookmarkTimes),
+          bookmarkTimes: newestBookmarkTimes(bookmarkTimes),
+        },
+        accountId,
+      );
+    }
   });
   const stopSession = subscribeAccountSession(() => {
     onHydrated?.();

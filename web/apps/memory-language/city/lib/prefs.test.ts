@@ -200,3 +200,47 @@ it('keeps the newest 500 bookmarks, trims blank remote ids, and hydrates guideOp
     stop();
   }
 });
+
+it('syncs the merged snapshot to cloud even when localStorage.setItem throws, and skips stale accounts', () => {
+  toggleBookmarkedRoom('local-room');
+  vi.setSystemTime(NOON + 60_000);
+  const refreshed = vi.fn();
+  const stop = subscribeBigOCityCloudHydration(refreshed);
+  const writes = vi.spyOn(window.localStorage, 'setItem').mockImplementation(() => {
+    throw new Error('quota exceeded');
+  });
+  try {
+    cloud.writes.length = 0;
+    cloud.arrive(
+      {
+        guideOpen: false,
+        visited: ['room-remote'],
+        bookmarks: ['remote-room'],
+        bookmarkTimes: { 'remote-room': NOON + 30_000 },
+      },
+      ACCOUNT,
+    );
+    expect(cloud.writes).toHaveLength(1);
+    const written = lastWrite() as CloudState & { visited?: string[] };
+    expect(written.guideOpen).toBe(false);
+    expect(written.visited).toEqual(['room-remote']);
+    expect(written.bookmarks?.toSorted()).toEqual(['local-room', 'remote-room']);
+    expect(written.bookmarkTimes).toEqual({
+      'local-room': NOON,
+      'remote-room': NOON + 30_000,
+    });
+
+    cloud.writes.length = 0;
+    cloud.arrive(
+      {
+        bookmarks: ['other-room'],
+        bookmarkTimes: { 'other-room': NOON + 90_000 },
+      },
+      'other-account',
+    );
+    expect(cloud.writes).toEqual([]);
+  } finally {
+    writes.mockRestore();
+    stop();
+  }
+});

@@ -171,7 +171,7 @@
   position: fixed;
   inset: var(--header-h) 0 0 0;
   z-index: 39;
-  background: #090e0b;
+  background: var(--canvas, #131413);
   padding: 20px;
   display: flex;
   flex-direction: column;
