@@ -376,7 +376,13 @@ export function MemoryLanguageBiblePage({
         </ReaderDrawer>
       ) : null}
       {quiz && !(drawerChapterId && quizParam === 'decoder') ? (
-        <Suspense fallback={null}>
+        <Suspense
+          fallback={
+            <span className="sr-only" role="status">
+              Loading quiz…
+            </span>
+          }
+        >
           <MemoryLanguageQuizDialog
             onClose={closeQuizDialog}
             initialChapterId={quiz.chapterId}
@@ -392,12 +398,24 @@ export function MemoryLanguageBiblePage({
         </Suspense>
       ) : null}
       {codeGuideOpen ? (
-        <Suspense fallback={null}>
+        <Suspense
+          fallback={
+            <span className="sr-only" role="status">
+              Loading code guide…
+            </span>
+          }
+        >
           <MemoryLanguageCodeGuideDialog onClose={closeQuizDialog} />
         </Suspense>
       ) : null}
       {drawerChapterId ? (
-        <Suspense fallback={null}>
+        <Suspense
+          fallback={
+            <span className="sr-only" role="status">
+              Loading chapter…
+            </span>
+          }
+        >
           <ChapterReaderDrawer
             chapterId={drawerChapterId}
             onClose={closeChapterDrawer}

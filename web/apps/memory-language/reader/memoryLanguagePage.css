@@ -68,7 +68,7 @@
 }
 .memlang-list {
   margin: 0;
-  padding-left: 22px;
+  padding-inline-start: 22px;
   list-style: disc;
 }
 ol.memlang-list {
@@ -87,7 +87,7 @@ ol.memlang-list {
 }
 .memlang-list--check {
   list-style: none;
-  padding-left: 0;
+  padding-inline-start: 0;
 }
 .memlang-check {
   display: grid;
@@ -103,7 +103,7 @@ ol.memlang-list {
   margin: 0;
   padding: 12px 16px;
   border: 1px solid var(--border-default, var(--ml-line));
-  border-left: 3px solid var(--brand-default, var(--ml-green));
+  border-inline-start: 3px solid var(--brand-default, var(--ml-green));
   background: var(--surface-75, var(--ml-bg2));
   border-radius: var(--radius, 0.375rem);
   font-family: var(--ml-sans);
@@ -149,7 +149,7 @@ ol.memlang-list {
   padding: 10px 12px;
   border-bottom: 1px solid var(--border-default, var(--ml-line));
   vertical-align: top;
-  text-align: left;
+  text-align: start;
   min-width: 140px;
 }
 .memlang-table th {
@@ -190,7 +190,7 @@ ol.memlang-list {
   border-bottom: 1px solid var(--border-default, var(--border));
 }
 .memlang-admin-switch-badge {
-  margin-right: 6px;
+  margin-inline-end: 6px;
   padding: 2px 8px;
   border-radius: 999px;
   background: var(--warn-bg);

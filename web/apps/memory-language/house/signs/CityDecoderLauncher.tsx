@@ -43,7 +43,13 @@ export function CityDecoderLauncher({
     undefined;
 
   return (
-    <Suspense fallback={null}>
+    <Suspense
+      fallback={
+        <span className="sr-only" role="status">
+          Loading City Decoder…
+        </span>
+      }
+    >
       <MemoryLanguageQuizDialog
         onClose={close}
         onHideToday={hideToday}

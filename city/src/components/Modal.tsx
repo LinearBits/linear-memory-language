@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { IconClose } from './Icons';
+import { IconClose, IconCollapse, IconExpand } from './Icons';
 
 interface ModalProps {
   title: string;
@@ -111,7 +111,7 @@ export function Modal({
                 aria-label={expanded ? 'Compact dialog width' : 'Expand dialog width'}
                 title={expanded ? 'Compact width' : 'Expand width'}
               >
-                {expanded ? '⇥⇤' : '⇤⇥'}
+                {expanded ? <IconCollapse /> : <IconExpand />}
               </button>
             )}
             <button

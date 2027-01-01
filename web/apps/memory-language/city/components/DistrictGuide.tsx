@@ -58,6 +58,7 @@ export function DistrictGuide({
         <div className="mt-3 flex flex-wrap gap-1">
           <Btn
             aria-pressed={practice}
+            className="max-sm:min-h-[2.75rem] pointer-coarse:min-h-[2.75rem]"
             onClick={() => {
               setPractice(!practice);
               setRevealedId(null);
@@ -66,7 +67,10 @@ export function DistrictGuide({
             Test recall
           </Btn>
           {practice && (
-            <Btn onClick={() => setRevealedId(hidden ? room.id : null)}>
+            <Btn
+              className="max-sm:min-h-[2.75rem] pointer-coarse:min-h-[2.75rem]"
+              onClick={() => setRevealedId(hidden ? room.id : null)}
+            >
               {hidden ? 'Reveal clues' : 'Hide clues'}
             </Btn>
           )}
@@ -85,11 +89,15 @@ export function DistrictGuide({
         <Grid min="6rem" fit className="mt-4">
           <Btn
             icon={<ChevronLeftIcon aria-hidden="true" className="size-4 rtl:-scale-x-100" />}
+            className="max-sm:min-h-[2.75rem] pointer-coarse:min-h-[2.75rem]"
             onClick={() => onSelect(previousId)}
           >
             Previous
           </Btn>
-          <Btn onClick={() => onSelect(nextId)}>
+          <Btn
+            className="max-sm:min-h-[2.75rem] pointer-coarse:min-h-[2.75rem]"
+            onClick={() => onSelect(nextId)}
+          >
             Next
             <ChevronRightIcon aria-hidden="true" className="size-3.5 rtl:-scale-x-100" />
           </Btn>
@@ -128,7 +136,7 @@ export function DistrictGuide({
                     onClick={() => onSelect(entry.id)}
                     className={cn(
                       focusRing,
-                      'flex min-h-[var(--studio-row-h,1.875rem)] w-full items-center gap-2 rounded-[var(--studio-control,0.375rem)] px-2 text-start text-[length:var(--studio-nav-font,0.8125rem)] transition-colors pointer-coarse:min-h-[var(--studio-target-h,2.75rem)]',
+                      'flex min-h-[var(--studio-row-h,1.875rem)] w-full items-center gap-2 rounded-[var(--studio-control,0.375rem)] px-2 text-start text-[length:var(--studio-nav-font,0.8125rem)] transition-colors max-sm:min-h-[var(--studio-target-h,2.75rem)] pointer-coarse:min-h-[var(--studio-target-h,2.75rem)]',
                       current
                         ? 'bg-accentbg font-semibold text-text shadow-[inset_2px_0_var(--accent)] rtl:shadow-[inset_-2px_0_var(--accent)]'
                         : 'text-foreground-light hover:bg-surface-200 hover:text-text',

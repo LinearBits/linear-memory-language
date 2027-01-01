@@ -140,7 +140,7 @@
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.01em;
-  text-align: right;
+  text-align: end;
 }
 
 .erp-palaces .scene-dialog__dossier-core,
@@ -312,7 +312,7 @@
   display: grid;
   gap: 4px;
   margin: 0;
-  padding-left: 16px;
+  padding-inline-start: 16px;
 }
 
 .erp-palaces .scene-dialog__traps li::marker {
@@ -517,9 +517,8 @@
   .erp-palaces .scene-dialog {
     width: 100%;
     max-height: min(80cqh, 720px);
-    border-right: 0;
+    border-inline: 0;
     border-bottom: 0;
-    border-left: 0;
     border-radius: 26px 26px 0 0;
     animation-name: erp-palaces-dialog-rise;
   }
@@ -538,8 +537,7 @@
   .erp-palaces .scene-dialog__problem,
   .erp-palaces .scene-dialog__recall,
   .erp-palaces .scene-dialog__dossier {
-    margin-right: 20px;
-    margin-left: 20px;
+    margin-inline: 20px;
   }
 
   .erp-palaces .scene-dialog__story {
@@ -649,9 +647,8 @@
   .erp-palaces .scene-dialog {
     width: 100%;
     max-height: min(80cqh, 720px);
-    border-right: 0;
+    border-inline: 0;
     border-bottom: 0;
-    border-left: 0;
     border-radius: 26px 26px 0 0;
     animation-name: erp-palaces-dialog-rise;
   }
@@ -670,8 +667,7 @@
   .erp-palaces .scene-dialog__problem,
   .erp-palaces .scene-dialog__recall,
   .erp-palaces .scene-dialog__dossier {
-    margin-right: 20px;
-    margin-left: 20px;
+    margin-inline: 20px;
   }
 
   .erp-palaces .scene-dialog__story {
@@ -719,7 +715,7 @@
   }
 
   .erp-palaces .scene-dialog__dossier-heading strong {
-    text-align: left;
+    text-align: start;
   }
 }
 

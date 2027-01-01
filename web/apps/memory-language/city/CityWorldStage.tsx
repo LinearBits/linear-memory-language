@@ -28,7 +28,7 @@ const SCENE_CLASSES: RoomSceneClassNames = {
   canvasRoot: 'relative size-full',
   host: 'relative size-full',
   focusButton:
-    'absolute top-3 right-3 z-[2] rounded-[var(--radius,6px)] border border-border-overlay bg-overlay/90 px-3 py-1.5 text-[12px] font-medium text-text shadow-sm backdrop-blur hover:bg-overlay focus-visible:outline-2 focus-visible:outline-[var(--eh,currentColor)] disabled:opacity-45',
+    'absolute top-3 end-3 z-[2] rounded-[var(--radius,6px)] border border-border-overlay bg-overlay/90 px-3 py-1.5 text-[12px] font-medium text-text shadow-sm backdrop-blur hover:bg-overlay focus-visible:outline-2 focus-visible:outline-[var(--eh,currentColor)] disabled:opacity-45 max-sm:min-h-[2.75rem] pointer-coarse:min-h-[2.75rem]',
   status:
     'absolute inset-0 z-[1] grid place-items-center bg-overlay/90 p-6 text-center text-sm text-text',
 };
@@ -153,6 +153,7 @@ export function CityWorldStage({
               <Btn
                 icon={<ArrowLeftIcon aria-hidden="true" className="size-4 rtl:-scale-x-100" />}
                 onClick={onExit}
+                className="max-sm:min-h-[2.75rem] pointer-coarse:min-h-[2.75rem]"
               >
                 All Worlds
               </Btn>
@@ -178,7 +179,10 @@ export function CityWorldStage({
               aria-label="Choose a district"
               value={room.id}
               onChange={(event) => selectChamber(event.target.value)}
-              className={cn(INPUT_CLS, 'min-w-0 flex-1 cursor-pointer pe-7 sm:w-56 sm:flex-none')}
+              className={cn(
+                INPUT_CLS,
+                'min-w-0 flex-1 cursor-pointer pe-7 sm:w-56 sm:flex-none max-sm:min-h-[2.75rem] pointer-coarse:min-h-[2.75rem]',
+              )}
             >
               {city.rooms.map((entry) => (
                 <option key={entry.id} value={entry.id}>
@@ -192,6 +196,7 @@ export function CityWorldStage({
               title="Previous district (←)"
               aria-label="Previous district"
               aria-keyshortcuts="ArrowLeft"
+              className="max-sm:min-h-[2.75rem] max-sm:min-w-[2.75rem] pointer-coarse:min-h-[2.75rem] pointer-coarse:min-w-[2.75rem]"
             />
             <Btn
               icon={<ChevronRightIcon aria-hidden="true" className="size-4 rtl:-scale-x-100" />}
@@ -199,6 +204,7 @@ export function CityWorldStage({
               title="Next district (→)"
               aria-label="Next district"
               aria-keyshortcuts="ArrowRight"
+              className="max-sm:min-h-[2.75rem] max-sm:min-w-[2.75rem] pointer-coarse:min-h-[2.75rem] pointer-coarse:min-w-[2.75rem]"
             />
             <Btn
               icon={
@@ -211,6 +217,7 @@ export function CityWorldStage({
               onClick={toggleGuide}
               aria-pressed={guideOpen}
               title="Show or hide the district guide"
+              className="max-sm:min-h-[2.75rem] pointer-coarse:min-h-[2.75rem]"
             >
               Guide
             </Btn>
