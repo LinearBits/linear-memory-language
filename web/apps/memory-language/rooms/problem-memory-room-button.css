@@ -107,8 +107,8 @@
 }
 
 .problem-memory-room__pending .problem-memory-room__pending-primary {
-  border-color: var(--accent, #3ecf8e);
-  background: var(--accent, #3ecf8e);
+  border-color: var(--accent, #4acd8b);
+  background: var(--accent, #4acd8b);
   color: var(--on-accent, #0a1410);
 }
 

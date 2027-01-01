@@ -226,7 +226,7 @@
   position: relative;
   min-width: 0;
   min-height: 22rem;
-  border: 1px solid var(--border-overlay, var(--border-default, var(--border, #2e2e2e)));
+  border: 1px solid var(--border-overlay, var(--border-default, var(--border, #232524)));
   border-radius: var(--radius, 0.5rem);
   background: var(--overlay, var(--surface-100, var(--memory-room-shell-surface-2)));
 }
