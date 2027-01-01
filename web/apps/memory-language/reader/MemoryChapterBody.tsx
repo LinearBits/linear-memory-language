@@ -87,9 +87,15 @@ export function MemoryChapterBody({
           </nav>
         ) : null}
 
-        <header className="memory-language-chapter__hero">
-          <p>{chapter.eyebrow}</p>
-          <Title>{chapter.title}</Title>
+        <header
+          className={`memory-language-chapter__hero${breadcrumbs ? '' : ' memory-language-chapter__hero--compact'}`}
+        >
+          {breadcrumbs ? (
+            <>
+              <p>{chapter.eyebrow}</p>
+              <Title>{chapter.title}</Title>
+            </>
+          ) : null}
           <div>
             <span>{countLabel(chapter.questions.length, 'picture quiz', 'picture quizzes')}</span>
             <span>Free for everyone</span>
@@ -240,7 +246,13 @@ export function MemoryChapterBody({
       </div>
 
       {quizOpen ? (
-        <Suspense fallback={null}>
+        <Suspense
+          fallback={
+            <span className="sr-only" role="status">
+              Loading quiz…
+            </span>
+          }
+        >
           <MemoryLanguageQuizDialog
             initialChapterId={chapter.id}
             onClose={() => setQuizOpen(false)}

@@ -1,11 +1,10 @@
 .mlbible-drawer-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 60;
+  z-index: var(--z-modal, 100);
   display: flex;
   justify-content: flex-end;
-  background: color-mix(in oklab, var(--bg, #000) 58%, transparent);
-  backdrop-filter: blur(4px);
+  background: color-mix(in oklab, var(--bg, #000) 68%, transparent);
 }
 
 .mlbible-drawer {
@@ -27,12 +26,6 @@
 
 .mlbible-drawer--expanded {
   width: min(92vw, 92rem);
-}
-
-@media (max-width: 720px) {
-  .mlbible-drawer__expand {
-    display: none;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -100,6 +93,29 @@
 .mlbible-drawer__expand:hover {
   border-color: var(--border-stronger, var(--text-3));
   background: var(--surface-200, var(--surface-2));
+}
+
+@media (max-width: 720px) {
+  .mlbible-drawer__actions .mlbible-drawer__expand {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .mlbible-drawer,
+  .mlbible-drawer--wide,
+  .mlbible-drawer--expanded {
+    width: 100%;
+    border-inline-start: 0;
+  }
+}
+
+@media (max-width: 640px), (pointer: coarse) {
+  .mlbible-drawer__close,
+  .mlbible-drawer__expand {
+    width: 44px;
+    height: 44px;
+  }
 }
 
 .mlbible-drawer__body {

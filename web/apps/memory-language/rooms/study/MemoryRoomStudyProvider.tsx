@@ -458,7 +458,13 @@ function StudyContext({
             native-fullscreened element. */}
         {helpOpen && active && !immersive ? <MemoryRoomStudyHelp /> : null}
         {languageQuizOpen && active ? (
-          <Suspense fallback={null}>
+          <Suspense
+            fallback={
+              <span className="sr-only" role="status">
+                Loading quiz…
+              </span>
+            }
+          >
             <MemoryLanguageQuizDialog
               onClose={() => setLanguageQuizOpen(false)}
               onHideToday={hideLanguageQuizToday}

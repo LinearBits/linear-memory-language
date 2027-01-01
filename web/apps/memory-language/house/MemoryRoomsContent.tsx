@@ -155,7 +155,13 @@ export function MemoryRoomsContent({
         <NoRoomsYet />
       )}
       {page.paletteOpen ? (
-        <Suspense fallback={null}>
+        <Suspense
+          fallback={
+            <span className="sr-only" role="status">
+              Loading palette…
+            </span>
+          }
+        >
           <HouseJumpPalette
             pageActions={pageActions}
             onClose={() => page.setPaletteOpen(false)}
@@ -169,7 +175,13 @@ export function MemoryRoomsContent({
         </Suspense>
       ) : null}
       {page.sweepOpen ? (
-        <Suspense fallback={null}>
+        <Suspense
+          fallback={
+            <span className="sr-only" role="status">
+              Loading blitz sweep…
+            </span>
+          }
+        >
           <BlitzSweep
             open
             onClose={() => page.setSweepOpen(false)}

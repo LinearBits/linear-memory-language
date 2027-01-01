@@ -11,8 +11,7 @@
   justify-content: center;
   padding: clamp(0px, 2vh, 28px) clamp(0px, 2.4vw, 32px);
   overscroll-behavior: contain;
-  background: rgba(4, 9, 6, 0.72);
-  backdrop-filter: blur(6px);
+  background: rgba(4, 9, 6, 0.8);
 }
 
 /* Author `display: flex` would otherwise beat the UA `[hidden]` rule and
@@ -134,7 +133,7 @@
    from the edge) and the mobile plan tray. */
 .mlqd-dock {
   position: fixed;
-  right: max(18px, env(safe-area-inset-right));
+  inset-inline-end: max(18px, env(safe-area-inset-right));
   bottom: calc(max(18px, env(safe-area-inset-bottom)) + var(--plan-tray-dock, 0px) + 52px);
   z-index: var(--z-modal, 100);
   display: flex;
@@ -235,9 +234,8 @@
 
 .mlqd-dock-meter {
   position: absolute;
-  right: 0;
+  inset-inline: 0;
   bottom: 0;
-  left: 0;
   height: 2px;
   background: var(--ml-panel3);
 }

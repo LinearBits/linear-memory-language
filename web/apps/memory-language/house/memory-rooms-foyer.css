@@ -78,7 +78,7 @@
   cursor: pointer;
   font: inherit;
   color: var(--mroom-on-plate);
-  text-align: left;
+  text-align: start;
 }
 
 .mroom-foyer__stage img {
@@ -410,7 +410,7 @@
   color: color-mix(in srgb, var(--mroom-accent-ink) 70%, var(--mroom-ink-3));
 }
 
-.mroom-foyer__statement h1 {
+.mroom-foyer__statement :is(h1, h2) {
   margin: 0;
   max-width: 16ch;
   font-family: var(--serif, Georgia, serif);
@@ -422,7 +422,7 @@
   color: var(--mroom-ink);
 }
 
-.mroom-foyer__statement h1 em {
+.mroom-foyer__statement :is(h1, h2) em {
   font-style: italic;
   font-weight: 400;
   color: var(--mroom-accent-ink);
@@ -511,6 +511,13 @@
   font-size: 12px;
   font-weight: 500;
   opacity: 0.55;
+}
+
+@media (pointer: coarse), (max-width: 640px) {
+  .mroom-foyer__btn kbd,
+  .mroom-index__search kbd {
+    display: none;
+  }
 }
 
 .mroom-foyer__num {
@@ -728,7 +735,7 @@
 
 .mroom-tonight__ord {
   position: absolute;
-  left: 0.45rem;
+  inset-inline-start: 0.45rem;
   bottom: 0.45rem;
   z-index: 1;
   border-radius: 999px;
@@ -863,7 +870,7 @@
 .mroom-tonight__state {
   position: absolute;
   top: 0.45rem;
-  right: 0.45rem;
+  inset-inline-end: 0.45rem;
   z-index: 1;
   display: inline-flex;
   align-items: center;
@@ -1354,7 +1361,7 @@
 .mroom-foyer__room-card-state {
   position: absolute;
   top: 8px;
-  right: 8px;
+  inset-inline-end: 8px;
 }
 
 .mroom-foyer__room-card-body {
@@ -1434,7 +1441,7 @@
 .mroom-foyer__list-meta {
   font-size: max(12px, 0.78rem);
   color: var(--foreground-light, var(--text-2));
-  margin-right: auto;
+  margin-inline-end: auto;
 }
 
 .mroom-foyer__list-badge {

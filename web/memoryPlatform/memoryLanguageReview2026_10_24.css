@@ -146,7 +146,7 @@
   overflow: hidden;
   border: 1px solid var(--ml-line2);
   border-radius: 8px;
-  background: #151719;
+  background: var(--ml-panel3);
 }
 .mlreview-figure img {
   display: block;
@@ -178,7 +178,7 @@
   border-radius: 10px;
   background: var(--ml-panel3);
   color: var(--ml-ink);
-  text-align: left;
+  text-align: start;
 }
 .mlreview-choices button[aria-pressed='true'] {
   border-color: var(--ml-teal);
@@ -242,7 +242,7 @@
   margin: 12px 0;
 }
 .mlreview-document .memlang-list {
-  padding-left: 22px;
+  padding-inline-start: 22px;
   list-style: disc;
 }
 .mlreview-document ol.memlang-list {
@@ -271,7 +271,7 @@
 .mlreview-document .memlang-quote {
   margin: 12px 0;
   padding: 12px 16px;
-  border-left: 3px solid var(--ml-teal);
+  border-inline-start: 3px solid var(--ml-teal);
   background: var(--ml-panel3);
 }
 .mlreview-document .memlang-table-wrap {
@@ -290,7 +290,7 @@
   min-width: 130px;
   padding: 9px 11px;
   border-bottom: 1px solid var(--ml-line2);
-  text-align: left;
+  text-align: start;
   vertical-align: top;
 }
 .mlreview-document .memlang-table th {
@@ -460,7 +460,7 @@
   border-radius: 0;
   background: transparent;
   color: var(--ml-ink);
-  text-align: left;
+  text-align: start;
   cursor: pointer;
 }
 .mlreview-asset-list-item:hover {

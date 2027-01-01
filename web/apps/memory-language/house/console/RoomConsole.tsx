@@ -289,7 +289,13 @@ export function RoomConsole({
                 operatorInfo={<MemoryRoomOperatorInfo itemId={door.itemId} room={room} />}
                 launches={
                   !door.localPreviewOnly ? (
-                    <Suspense fallback={null}>
+                    <Suspense
+                      fallback={
+                        <span className="sr-only" role="status">
+                          Loading problem launches…
+                        </span>
+                      }
+                    >
                       <MemoryRoomProblemLaunches
                         itemId={door.itemId}
                         pluginId={door.pluginId}
@@ -301,7 +307,13 @@ export function RoomConsole({
                 }
                 scratch={
                   !door.localPreviewOnly && !identityConcealed ? (
-                    <Suspense fallback={null}>
+                    <Suspense
+                      fallback={
+                        <span className="sr-only" role="status">
+                          Loading scratch pad…
+                        </span>
+                      }
+                    >
                       <ProblemScratchButton
                         itemId={door.itemId}
                         itemTitle={door.title}

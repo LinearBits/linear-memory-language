@@ -300,7 +300,7 @@ export function MemoryRoomsFoyer({
                 key: 'practice',
                 headingId: 'mroom-practice-heading',
                 title: 'More practice memory rooms',
-                lead: 'Open a room to read the problem, its domain, and the code beside the painting.',
+                lead: 'Walk classic interview problems paired with their pattern, domain, and side-by-side code.',
                 cta: 'Try a practice room',
                 doors: roster.filter((door) => door.previewCollections?.includes('practice')),
               },
@@ -308,7 +308,7 @@ export function MemoryRoomsFoyer({
                 key: 'design',
                 headingId: 'mroom-design-heading',
                 title: 'Design memory rooms',
-                lead: 'Open a room to read the problem, its domain, and the code beside the painting.',
+                lead: 'Trace system components, trade-offs, and data flow as physical mechanisms inside each room.',
                 cta: 'Try a Design room',
                 doors: roster.filter((door) => door.previewCollections?.includes('design')),
               },
@@ -316,7 +316,7 @@ export function MemoryRoomsFoyer({
                 key: 'arrays',
                 headingId: 'mroom-arrays-heading',
                 title: 'Arrays memory rooms',
-                lead: 'Open a room to read the array problem, its algorithm domain, and the code beside the painting.',
+                lead: 'Compare pointers, windows, and prefix sums using the physical rails and bins of Array City.',
                 cta: 'Try an Arrays room',
                 doors: roster.filter((door) => door.previewCollections?.includes('arrays')),
               },
@@ -469,7 +469,9 @@ export function MemoryRoomsFoyer({
           <section key={group.key} className="mroom-foyer__sec" aria-labelledby={group.headingId}>
             <header className="mroom-foyer__sec-head">
               <h2 id={group.headingId}>{group.title}</h2>
-              <span className="mroom-foyer__note">Local preview collection</span>
+              <span className="mroom-foyer__note">
+                Local preview · {countLabel(group.doors.length, 'room')}
+              </span>
             </header>
             <p className="mroom-foyer__lead">{group.lead}</p>
             <div className="mroom-foyer__acts">

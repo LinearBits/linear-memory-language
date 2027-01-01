@@ -89,8 +89,9 @@
 .memory-dashboard-ciphers {
   grid-area: ciphers;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 10px;
   min-width: 0;
 }
 
@@ -123,7 +124,9 @@
   mask-image: linear-gradient(to bottom, black 74%, transparent);
 }
 .memory-dashboard-cipher .mlbible-demo :is(img, video) {
-  object-position: 55% center;
+  object-position: 38% center;
+  transform: scale(1.06);
+  transform-origin: left center;
 }
 .memory-dashboard-cipher .mlbible-scene-question {
   inset-inline: clamp(12px, 7cqw, 24px);
@@ -143,7 +146,7 @@
 }
 
 .memory-dashboard-cipher .mlbible-scene-question strong {
-  font-size: clamp(20px, 12cqw, 36px);
+  font-size: clamp(20px, 7.5cqw, 30px);
   line-height: 1.07;
   text-wrap: balance;
 }
@@ -221,6 +224,11 @@
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto auto minmax(320px, 1fr);
     grid-template-areas: 'intro' 'ciphers' 'map';
+  }
+
+  .memory-dashboard-ciphers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
   }
 
   .memory-dashboard-cipher {

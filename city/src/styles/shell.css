@@ -111,8 +111,7 @@
 .nav-link[aria-current='page']::after {
   content: '';
   position: absolute;
-  left: 11px;
-  right: 11px;
+  inset-inline: 11px;
   bottom: 2px;
   height: 1.5px;
   border-radius: 99px;
@@ -369,7 +368,7 @@
 
 .search-icon {
   position: absolute;
-  left: 13px;
+  inset-inline-start: 13px;
   top: 50%;
   transform: translateY(-50%);
   color: var(--ink-dim);
@@ -379,7 +378,8 @@
 .search-input {
   width: 100%;
   height: 42px;
-  padding: 0 14px 0 38px;
+  padding-block: 0;
+  padding-inline: 38px 14px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--rule-strong);
   background: var(--surface);
@@ -392,15 +392,17 @@
   color: var(--ink-dim);
 }
 
-.search-input:focus {
-  outline: none;
+.search-input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
   border-color: var(--accent);
   background: var(--surface-raised);
 }
 
 .select-input {
   height: 42px;
-  padding: 0 38px 0 14px;
+  padding-block: 0;
+  padding-inline: 14px 38px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--rule-strong);
   background-color: var(--surface);
@@ -412,6 +414,10 @@
   color: var(--ink);
   font-size: 13.5px;
   cursor: pointer;
+}
+
+[dir='rtl'] .select-input {
+  background-position: left 12px center;
 }
 
 .seg-group {
@@ -505,12 +511,6 @@
   letter-spacing: -0.05em;
 }
 
-@media (max-width: 720px) {
-  .modal-expand {
-    display: none;
-  }
-}
-
 .modal-shortcut {
   font-size: 12px;
   color: var(--ink-muted);
@@ -571,6 +571,20 @@
   .modal-close:hover {
     color: var(--ink);
     border-color: var(--brass-border);
+  }
+}
+
+@media (max-width: 720px) {
+  .modal-close.modal-expand {
+    display: none;
+  }
+}
+
+@media (max-width: 640px), (pointer: coarse) {
+  .menu-toggle,
+  .modal-close {
+    width: 44px;
+    height: 44px;
   }
 }
 
@@ -757,7 +771,7 @@
 
 .skip-link {
   position: absolute;
-  left: 12px;
+  inset-inline-start: 12px;
   top: -60px;
   z-index: 50;
   padding: 10px 16px;
