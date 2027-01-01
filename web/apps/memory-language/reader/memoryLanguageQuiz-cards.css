@@ -96,7 +96,7 @@
   background: var(--ml-panel2);
   box-shadow: var(--surface-rim, none);
   cursor: pointer;
-  text-align: left;
+  text-align: start;
   transition:
     border-color 150ms var(--ease-ui-out, cubic-bezier(0.23, 1, 0.32, 1)),
     background-color 150ms var(--ease-ui-out, cubic-bezier(0.23, 1, 0.32, 1)),
@@ -193,14 +193,15 @@
 }
 
 .mlbible-hint-button span {
-  margin-right: 2px;
+  margin-inline-end: 2px;
 }
 
 .mlbible-hint {
   margin: 0;
   padding: 8px 10px;
-  border-left: 2px solid color-mix(in srgb, var(--accent) 40%, transparent);
-  border-radius: 0 8px 8px 0;
+  border-inline-start: 2px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  border-start-end-radius: 8px;
+  border-end-end-radius: 8px;
   background: var(--ml-green-deep);
   color: var(--ml-ink);
   font-size: 12px;
@@ -384,9 +385,8 @@
   }
 
   .mlbible-scene-question {
-    right: 15px;
+    inset-inline: 15px;
     bottom: 14px;
-    left: 15px;
   }
 
   .mlbible-passport {
@@ -859,7 +859,7 @@
   background: transparent;
   color: inherit;
   font: inherit;
-  text-align: left;
+  text-align: start;
   cursor: pointer;
 }
 
@@ -869,7 +869,8 @@
   gap: 4px;
   min-height: 32px;
   align-self: flex-start;
-  margin: auto 14px 8px 60px;
+  margin-block: auto 8px;
+  margin-inline: 60px 14px;
   padding: 6px 0;
   color: var(--ml-green-ink);
   font-family: var(--ml-mono);
@@ -986,7 +987,7 @@
   }
 
   .mlquiz-launch-card__read {
-    margin-left: 52px;
+    margin-inline-start: 52px;
   }
 }
 

@@ -72,6 +72,7 @@ export function PalaceWorldStage({
   const defaultExitAction = (
     <Btn
       icon={<ArrowLeftIcon aria-hidden="true" className="size-4 rtl:-scale-x-100" />}
+      className="max-sm:min-h-[2.75rem] pointer-coarse:min-h-[2.75rem]"
       onClick={handleExit}
     >
       All Worlds
@@ -98,7 +99,7 @@ export function PalaceWorldStage({
           <div className="flex min-w-0 items-center gap-2">
             <Btn
               icon={<ArrowLeftIcon aria-hidden="true" className="size-4 rtl:-scale-x-100" />}
-              className="shrink-0 whitespace-nowrap"
+              className="shrink-0 whitespace-nowrap max-sm:min-h-[2.75rem] pointer-coarse:min-h-[2.75rem]"
               onClick={handleExit}
             >
               All Worlds

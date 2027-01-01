@@ -1044,6 +1044,22 @@ describe('MemoryRoomDialog', () => {
     expect(payloadHook).toHaveBeenCalledWith('backtracking-pruning', undefined, false);
   });
 
+  it('offers a Sign in CTA inside the dialog when the room payload returns 401', () => {
+    window.history.replaceState(null, '', '/learn/studio?memroom=two-sum-sorted');
+    payloadHook.mockImplementation(() => ({
+      payload: null,
+      loading: false,
+      status: 401,
+      error: 'unauthorized',
+    }));
+
+    render(<ProblemMemoryRoomButton itemId="two-sum-sorted" label={LABEL} />);
+
+    expect(screen.getByRole('alert').textContent).toContain('Sign in to walk this room.');
+    fireEvent.click(screen.getByRole('button', { name: 'Sign in' }));
+    expect(openAuthDialog).toHaveBeenCalledWith({ source: 'memory-room-dialog' });
+  });
+
   it('keeps the still first and offers manual playback with reduced motion', () => {
     vi.spyOn(window, 'matchMedia').mockImplementation(
       (query: string) =>

@@ -16,11 +16,13 @@ import { useAppRuntime } from '@/lib/runtime/RuntimeContext';
 import {
   type StudioPagerDirection,
   useMemoryRoomChoices,
+  useOptionalPremiumUpgrade,
   useOptionalWorkspaceNavigation,
   usePersonalizationAccess,
   useProblemPagerNavigation,
   useTokens,
 } from '@/shell/memoryLanguageHostSeam';
+import { openAuthDialog } from '@/platform/session/authDialogStore';
 import { BrainIcon, CoinsIcon, LockIcon } from 'lucide-react';
 import {
   hasMemoryRoomSpecIdentity,
@@ -178,6 +180,7 @@ export function ProblemMemoryRoomButton({
     if (publishedAllowed && import.meta.env.MODE !== 'test') ensureMemoryRoomMirrorsLoaded();
   }, [publishedAllowed]);
   const navigation = useOptionalWorkspaceNavigation();
+  const premiumUpgrade = useOptionalPremiumUpgrade();
   const identity = useMemo(
     () => ({ itemId, label, pluginId, courseId }),
     [courseId, itemId, label, pluginId],
@@ -442,7 +445,35 @@ export function ProblemMemoryRoomButton({
                     ? 'This room is part of Pro.'
                     : 'The room could not be loaded right now.'}
               </p>
-              {roomPayload.status === 401 || roomPayload.status === 402 ? null : (
+              {roomPayload.status === 401 ? (
+                <button
+                  tabIndex={0}
+                  type="button"
+                  className="problem-memory-room__pending-primary"
+                  onClick={() => openAuthDialog({ source: 'memory-room-dialog' })}
+                >
+                  Sign in
+                </button>
+              ) : roomPayload.status === 402 ? (
+                premiumUpgrade ? (
+                  <button
+                    tabIndex={0}
+                    type="button"
+                    className="problem-memory-room__pending-primary"
+                    onClick={() =>
+                      premiumUpgrade.open({
+                        source: 'memory-room-dialog',
+                        planId: 'pro',
+                        featureLabel: 'Memory Rooms',
+                        title: 'Walk this room with Pro',
+                        lede: 'Upgrade to Pro to unlock this problem and its memory room.',
+                      })
+                    }
+                  >
+                    Upgrade to Pro
+                  </button>
+                ) : null
+              ) : (
                 <button tabIndex={0} type="button" onClick={() => clearMemoryRoomCache(runtime)}>
                   Try again
                 </button>

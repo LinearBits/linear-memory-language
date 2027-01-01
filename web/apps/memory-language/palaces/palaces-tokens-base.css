@@ -536,7 +536,7 @@
 .erp-palaces .scene-dialog__method strong {
   color: var(--pl-d8dce4);
   font-size: 12px;
-  text-align: right;
+  text-align: end;
 }
 
 .erp-palaces .scene-dialog__story {
@@ -693,8 +693,8 @@
 
   .erp-palaces .palace-game__identity {
     align-items: flex-start;
-    padding-left: 10px;
-    text-align: left;
+    padding-inline-start: 10px;
+    text-align: start;
   }
 
   .erp-palaces .palace-game__identity strong {
@@ -854,8 +854,8 @@
 
   .erp-palaces .palace-game__identity {
     align-items: flex-start;
-    padding-left: 10px;
-    text-align: left;
+    padding-inline-start: 10px;
+    text-align: start;
   }
 
   .erp-palaces .palace-game__identity strong {
@@ -1000,9 +1000,8 @@
   .erp-palaces .scene-dialog {
     width: 100%;
     max-height: min(88cqh, 760px);
-    border-right: 0;
+    border-inline: 0;
     border-bottom: 0;
-    border-left: 0;
     border-radius: 26px 26px 0 0;
   }
 
@@ -1013,8 +1012,7 @@
   .erp-palaces .scene-dialog__method,
   .erp-palaces .scene-dialog__story,
   .erp-palaces .scene-dialog__recall {
-    margin-right: 20px;
-    margin-left: 20px;
+    margin-inline: 20px;
   }
 
   .erp-palaces .scene-dialog__story {
