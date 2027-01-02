@@ -12,6 +12,15 @@ function readCss(url: URL): string {
 
 const css = readCss(new URL('./memoryLanguageQuiz.css', import.meta.url));
 
+it('pairs reader actions with the Studio foreground, hover and focus roles', () => {
+  const primary = css.split(/\n\.mlbible-primary \{/)[1]?.split('}')[0];
+  expect(primary).toContain('var(--primary-solid)');
+  expect(primary).toContain('var(--primary-solid-foreground)');
+  expect(primary).toContain('var(--button-shadow-raised)');
+  expect(css).toMatch(/\.mlbible-primary:hover\s*\{[^}]*var\(--primary-solid-hover\)/);
+  expect(css).toMatch(/\.mlbible-secondary\):focus-visible\s*\{[^}]*var\(--ring\)/);
+});
+
 describe('Memory Language quiz colours', () => {
   it.each([
     ['wrong', 'bad'],
