@@ -82,7 +82,9 @@ const reviewPath = '/api/admin/memory-language/review-2026-10-24';
 export function photoUrl(photo: ReviewPhoto): string {
   const raw = photo.url?.trim();
   if (!raw) {
-    return apiUrl(`${reviewPath}/assets/${encodeURIComponent(photo.file ?? '')}`);
+    const file = photo.file?.trim();
+    if (!file) return '#';
+    return apiUrl(`${reviewPath}/assets/${encodeURIComponent(file)}`);
   }
   if (raw.startsWith('https://assets.linearbits.com/catalog/')) {
     return raw.slice('https://assets.linearbits.com'.length);

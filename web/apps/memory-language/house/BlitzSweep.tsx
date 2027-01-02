@@ -142,7 +142,7 @@ function BlitzSweepRun({
   // hooks-order violation the first time a sweep was a different length.
   const view = useMemoryRoomView(door);
   const room = view.room;
-  const turn = view.payload?.summary.turn ?? null;
+  const turn = view.payload?.summary.turn ?? view.scene.turn ?? null;
 
   const [loadedUrls, setLoadedUrls] = useState<ReadonlySet<string>>(() => new Set());
   const [failedUrls, setFailedUrls] = useState<ReadonlySet<string>>(() => new Set());
@@ -534,9 +534,9 @@ function BlitzSweepRun({
                 <strong>{door.title}</strong>
                 <span>
                   {turn ??
-                    (view.payloadError
-                      ? 'The authored turn could not be loaded. Grade yourself on what you recalled.'
-                      : 'The authored turn is still loading.')}
+                    (view.payloadLoading
+                      ? 'The authored turn is still loading.'
+                      : 'The authored turn could not be loaded. Grade yourself on what you recalled.')}
                 </span>
               </>
             ) : (

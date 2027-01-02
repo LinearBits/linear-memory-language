@@ -333,6 +333,8 @@ export function MemoryLanguageReview2026_10_24() {
           <div className="mlreview-document">
             {documentError ? (
               <LoadError message={documentError} onRetry={() => void documentQuery.refetch()} />
+            ) : !documentName ? (
+              <p className="mlreview-no-results">No review documents available.</p>
             ) : documentQuery.isSuccess && !source.trim() ? (
               <p className="mlreview-no-results">This document is empty.</p>
             ) : source ? (

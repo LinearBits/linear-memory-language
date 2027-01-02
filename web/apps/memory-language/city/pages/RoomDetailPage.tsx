@@ -78,7 +78,7 @@ function RoomSpecDetails({ room, spec }: { readonly room: GalleryRoom; readonly 
     <>
       <Stack as="dl" tight className="p-3">
         {spec.turn && <Fact label="Scene">{spec.turn}</Fact>}
-        <Fact label="Setting">{humanize(spec.setting)}</Fact>
+        <Fact label="Setting">{humanize(spec.setting ?? room.setting)}</Fact>
         <Fact label="Data">{spec.data}</Fact>
         {spec.trap && <Fact label="The trap">{spec.trap}</Fact>}
         {spec.climb?.complexity && <Fact label="Complexity">{spec.climb.complexity}</Fact>}
@@ -295,16 +295,18 @@ export default function RoomDetailPage() {
       >
         <Stack>
           <article className="rounded-[var(--radius)] border border-[var(--eh-line)] bg-[var(--eh-soft)] p-3">
-            <p className={eyebrowClass}>{humanize(spec.id)}</p>
+            <p className={eyebrowClass}>{humanize(spec.id ?? room.id)}</p>
             <h2 className={cn(chromeText.title, 'mt-1 max-w-[70ch] leading-snug text-ink')}>
               {spec.settingLine}
             </h2>
             <p className={cn(chromeText.sm, 'mt-3 max-w-[75ch] text-ink2')}>
               <b className="text-ink">The moment:</b> {spec.oddity}
             </p>
-            <p className={cn(chromeText.sm, 'mt-2 max-w-[75ch] text-ink2')}>
-              <b className="text-ink">What it means:</b> {spec.probe.means}
-            </p>
+            {spec.probe?.means ? (
+              <p className={cn(chromeText.sm, 'mt-2 max-w-[75ch] text-ink2')}>
+                <b className="text-ink">What it means:</b> {spec.probe.means}
+              </p>
+            ) : null}
           </article>
 
           {paintingCount > 0 && (
