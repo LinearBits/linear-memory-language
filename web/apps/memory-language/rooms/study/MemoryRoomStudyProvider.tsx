@@ -11,7 +11,6 @@
  */
 import {
   Suspense,
-  lazy,
   type ReactNode,
   useCallback,
   useEffect,
@@ -19,8 +18,7 @@ import {
   useRef,
   useState,
 } from 'react';
-import { loadMemoryLanguageQuizDialog } from '@/lib/memory/memoryLanguageQuizHost';
-import { useAppRuntime } from '@/lib/runtime/RuntimeContext';
+import { useStudyQuizDialog } from './useStudyQuizDialog';
 import type { ProblemMemoryRoom } from '@/lib/memory/problemMemoryRoom';
 import {
   useNarrationEnabled,
@@ -76,25 +74,6 @@ export {
   type MemoryRoomStudySubject,
 } from './MemoryRoomStudyContext';
 
-type AppRuntime = ReturnType<typeof useAppRuntime>;
-
-function createLazyQuizDialog(runtime: AppRuntime) {
-  return lazy(() => loadMemoryLanguageQuizDialog(runtime));
-}
-
-type LazyQuizDialog = ReturnType<typeof createLazyQuizDialog>;
-
-const lazyQuizDialogCache = new WeakMap<AppRuntime, LazyQuizDialog>();
-
-function getLazyQuizDialog(runtime: AppRuntime): LazyQuizDialog {
-  let cached = lazyQuizDialogCache.get(runtime);
-  if (!cached) {
-    cached = createLazyQuizDialog(runtime);
-    lazyQuizDialogCache.set(runtime, cached);
-  }
-  return cached;
-}
-
 function StudyContext({
   subject,
   rooms,
@@ -135,8 +114,7 @@ function StudyContext({
   onFocusSolution: (() => void) | null;
   children: ReactNode;
 }>) {
-  const runtime = useAppRuntime();
-  const MemoryLanguageQuizDialog = getLazyQuizDialog(runtime);
+  const MemoryLanguageQuizDialog = useStudyQuizDialog();
   const { canSave: savePersonalization } = usePersonalizationAccess();
   const {
     activeFocus,

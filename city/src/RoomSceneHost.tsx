@@ -1,18 +1,14 @@
 import { Component, useState, type ReactNode } from 'react';
 
-let cachedWebGLSupport: boolean | null = null;
-
 function supportsWebGL(): boolean {
-  if (cachedWebGLSupport !== null) return cachedWebGLSupport;
   try {
     const canvas = document.createElement('canvas');
     const context = canvas.getContext('webgl2') ?? canvas.getContext('webgl');
     context?.getExtension('WEBGL_lose_context')?.loseContext();
-    cachedWebGLSupport = Boolean(context);
+    return Boolean(context);
   } catch {
-    cachedWebGLSupport = false;
+    return false;
   }
-  return cachedWebGLSupport;
 }
 
 class SceneBoundary extends Component<
