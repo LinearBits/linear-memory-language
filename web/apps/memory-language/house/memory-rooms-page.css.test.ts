@@ -145,7 +145,7 @@ describe('memory rooms page chrome', () => {
   });
 
   it('gives portaled jump and blitz overlays a self-contained dark palette', () => {
-    expect(css).toMatch(/\.mroom-jump,\s*\.mroom-blitz\s*\{[\s\S]*?--mroom-ink:\s*#e8eaec;/);
+    expect(css).toMatch(/\.mroom-jump,\s*\.mroom-blitz\s*\{[\s\S]*?--mroom-ink:\s*#edefee;/);
     expect(css).not.toMatch(/\.mroom-jump,\s*\.mroom-blitz\s*\{[\s\S]*?--mroom-ink:\s*var\(--text/);
   });
 

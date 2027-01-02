@@ -83,6 +83,16 @@ describe('the city scene', () => {
     expect(screen.queryByRole('alert')).toBeNull();
   });
 
+  it('checks again on reopening the city after a temporary WebGL failure', () => {
+    const getContext = vi.mocked(HTMLCanvasElement.prototype.getContext);
+    getContext.mockReturnValueOnce(null).mockReturnValueOnce(null);
+    const first = renderCity();
+    expect(screen.getByRole('status').textContent).toContain('3D is unavailable');
+    first.unmount();
+    renderCity();
+    expect(screen.getByTestId('canvas')).toBeTruthy();
+  });
+
   it('lets the district move only while the tab is visible', () => {
     renderCity();
     expect(screen.getByTestId('canvas')).toBeTruthy();

@@ -216,7 +216,7 @@ export function KinSigns({
     <KinReadout
       observe={setNode}
       kinship={kinship}
-      reading={armed && !failed && (neighbour.loading || Boolean(neighbour.payload))}
+      reading={Boolean(current) && armed && !failed && neighbour.loading}
     />
   );
 }

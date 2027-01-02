@@ -41,33 +41,33 @@
 :root {
   color-scheme: dark;
 
-  /* Obsidian Museum / Diorama Dark palette */
-  --canvas: #090e0b;
-  --canvas-deep: #060a08;
-  --surface: #111a14;
-  --surface-raised: #17231b;
-  --surface-glass: rgba(9, 14, 11, 0.86);
+  /* Supabase Studio Obsidian Emerald palette */
+  --canvas: #131413;
+  --canvas-deep: #0f100f;
+  --surface: #181a19;
+  --surface-raised: #1e201f;
+  --surface-glass: rgba(19, 20, 19, 0.86);
 
-  --ink: #edf3ef;
-  --ink-secondary: #b9cabf;
-  --ink-muted: #8ea396;
-  --ink-dim: #7c9486;
+  --ink: #edefee;
+  --ink-secondary: #bcbdbc;
+  --ink-muted: #929292;
+  --ink-dim: #7a7d7b;
 
-  --accent: #3ddc84;
-  --accent-strong: #5ee99b;
-  --accent-soft: rgba(61, 220, 132, 0.12);
-  --accent-border: rgba(61, 220, 132, 0.34);
+  --accent: #4acd8b;
+  --accent-strong: #86e4b8;
+  --accent-soft: color-mix(in srgb, #4acd8b 14%, transparent);
+  --accent-border: oklch(from #4acd8b l c h / 30%);
 
-  --brass: #e8b04b;
-  --brass-soft: rgba(232, 176, 75, 0.13);
-  --brass-border: rgba(232, 176, 75, 0.36);
+  --brass: #f2af48;
+  --brass-soft: color-mix(in srgb, #f2af48 14%, transparent);
+  --brass-border: oklch(from #f2af48 l c h / 30%);
 
-  --crimson: #e56a5a;
-  --crimson-soft: rgba(229, 106, 90, 0.12);
+  --crimson: #ea6a64;
+  --crimson-soft: color-mix(in srgb, #ea6a64 14%, transparent);
 
-  --teal: #57c4be;
-  --rule: rgba(190, 224, 202, 0.11);
-  --rule-strong: rgba(190, 224, 202, 0.22);
+  --teal: #5eead4;
+  --rule: oklch(0.95 0.0015 157.5 / 7.5%);
+  --rule-strong: oklch(0.95 0.0015 157.5 / 13.5%);
 
   /* Typography */
   --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;

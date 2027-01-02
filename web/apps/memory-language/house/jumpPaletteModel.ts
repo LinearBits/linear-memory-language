@@ -24,7 +24,7 @@ import {
   writeStorageText,
 } from '@/shell/memoryLanguageHostSeam';
 import type { WalkScope } from '@/lib/navigation/memoryRoomsRoute';
-import { compactSearchText, parseSearchTerms, scoreDocument } from '@/lib/search/score';
+import { catalogScorer, compactSearchText, parseSearchTerms } from '@/lib/search/score';
 import type { SearchDocument } from '@/lib/search/types';
 import { canonicalItemId } from '@/lib/content/itemAliases';
 import type { JumpPaletteAction } from './hud/paletteActions';
@@ -173,9 +173,10 @@ export function rankJumpDoors(
   const terms = parseSearchTerms(query.terms);
   if (terms.length === 0) return { doors: filtered.slice(0, limit), matched: filtered.length };
 
+  const scoreDoor = catalogScorer(terms);
   const scored: { door: MemoryRoomDoor; score: number }[] = [];
   for (const door of filtered) {
-    const score = scoreDocument(jumpDocument(door), terms);
+    const score = scoreDoor(jumpDocument(door));
     if (score > 0) scored.push({ door, score });
   }
   // Ties break on house order, so two equally-good matches still read as a walk.

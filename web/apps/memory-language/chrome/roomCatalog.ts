@@ -106,7 +106,7 @@ export async function loadRoomSpec(id: string, signal?: AbortSignal): Promise<Ro
     signal ? { signal } : {},
   );
   if (result.ok) {
-    if (!result.data.spec) throw new MissingFile(id);
+    if (!result.data?.spec) throw new MissingFile(id);
     return result.data.spec;
   }
   if (result.status === 404) throw new MissingFile(id);

@@ -7,8 +7,12 @@
  * same way.
  */
 import { useMemo } from 'react';
+import { canonicalItemId } from '@/lib/content/itemAliases';
 import { useMemoryRoomOverlayVersion } from '@/lib/memory/memoryRoomOverlayStore';
-import { hasPublishedSceneBookMemoryRooms } from '@/shell/memoryLanguageContentSeam';
+import {
+  hasMemoryRoomSpecIdentity,
+  hasPublishedSceneBookMemoryRooms,
+} from '@/shell/memoryLanguageContentSeam';
 import { roomHookLine } from '@/lib/memory/roomHookCopy';
 import { useMemoryRoomChoice, usePersonalizationAccess } from '@/shell/memoryLanguageHostSeam';
 import { useAuthOptional } from '@/platform/session/authContext';
@@ -98,15 +102,16 @@ export function useMemoryRoomView(
   const serverEntitled =
     !devBypass || everyRoom || (!verdict.locked && verdict.reason === undefined);
   const previewsReady = !devBypass || depth.loaded;
-  const hasLocalPreview =
-    Boolean(door.previewImageUrl) ||
-    Boolean(localPreview) ||
-    Boolean(localSecondPreview) ||
-    Boolean(legacyLineupPreview);
+  const hasPublishedSpec =
+    !door.previewImageUrl &&
+    hasMemoryRoomSpecIdentity(
+      canonicalItemId(door.itemId),
+      door.pluginId ? canonicalItemId(door.pluginId) : undefined,
+    );
   const payloadState = useMemoryRoomPayload(
     door.itemId,
     door.pluginId,
-    enabled && previewsReady && !hasLocalPreview && serverEntitled,
+    enabled && previewsReady && hasPublishedSpec && serverEntitled,
   );
   // `problemMemoryRooms` applies admin publication overrides by reading a module
   // map live, so its result changes when that mirror lands — but a memo keyed
@@ -189,7 +194,10 @@ export function useMemoryRoomView(
         (localSecondPreview && room?.id === localSecondPreview.id) ||
         (legacyLineupPreview && room?.id === legacyLineupPreview.id)
           ? (room?.blurb ?? '')
-          : (payloadState.payload?.summary.turn ?? 'Authored room cues are loading.'),
+          : (payloadState.payload?.summary.turn ??
+            (payloadState.loading
+              ? 'Authored room cues are loading.'
+              : 'Authored room cues are unavailable.')),
       route: `${door.courseTitle} / ${door.previewDomain ?? door.topicTitle} / door ${door.ordinal}`,
       // Real arity, not a floor of 1: a room with no published plate reported
       // "1/1 plates", claiming a painting that does not exist.
@@ -206,6 +214,7 @@ export function useMemoryRoomView(
       localPreview,
       localSecondPreview,
       legacyLineupPreview,
+      payloadState.loading,
       payloadState.payload?.summary.turn,
       room,
       roomIndex,

@@ -447,15 +447,18 @@
 .mroom-foyer__btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  min-height: var(--studio-control-h, 2rem);
   gap: 0.4rem;
   margin: 0;
-  border: 1px solid var(--foyer-hair);
+  border: 1px solid var(--border-control, var(--foyer-hair));
   border-radius: 0.375rem;
-  background: var(--foyer-paper);
-  padding: 0.48rem 0.9rem;
+  background: var(--control, var(--foyer-paper));
+  box-shadow: var(--button-shadow-default, none);
+  padding: 0.375rem 0.75rem;
   font: inherit;
-  font-size: max(12px, 0.82rem);
-  font-weight: 600;
+  font-size: max(12px, 0.8125rem);
+  font-weight: 500;
   color: var(--mroom-ink);
   cursor: pointer;
   max-width: 100%;
@@ -466,7 +469,8 @@
 }
 
 .mroom-foyer__btn:hover {
-  border-color: color-mix(in srgb, var(--mroom-accent) 50%, var(--mroom-edge));
+  background: var(--control-hover, var(--mroom-surface-2));
+  border-color: var(--border-control-hover, var(--mroom-edge));
 }
 
 .mroom-foyer__btn:active:not(:disabled) {
@@ -483,15 +487,15 @@
 }
 
 .mroom-foyer__btn--go {
-  background: var(--mroom-accent);
-  border-color: var(--mroom-accent);
-  color: var(--mroom-on-accent);
-  box-shadow: 0 6px 16px color-mix(in srgb, var(--mroom-accent) 18%, transparent);
+  background: var(--primary-solid, var(--mroom-accent));
+  border-color: transparent;
+  color: var(--primary-solid-foreground, var(--mroom-on-accent));
+  box-shadow: var(--button-shadow-raised, none);
 }
 
 .mroom-foyer__btn--go:hover {
-  filter: brightness(1.07);
-  transform: translateY(-1px);
+  background: var(--primary-solid-hover, var(--primary-solid, var(--mroom-accent)));
+  border-color: transparent;
 }
 
 .mroom-foyer__btn--go svg {

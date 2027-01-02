@@ -30,7 +30,7 @@
   min-height: 3.2rem;
   padding: 0.42rem 0.6rem 0.42rem 0.95rem;
   background: var(--surface-100, var(--memory-room-shell-surface));
-  border-bottom: 1px solid var(--border-default, var(--border, #2e2e2e));
+  border-bottom: 1px solid var(--border-default, var(--border, #232524));
 }
 
 .psim-dialog .memory-room-dialog-shell__control {
@@ -65,7 +65,7 @@
 }
 
 .psim-dialog .memory-room-dialog-shell__control:focus-visible {
-  outline: 2px solid var(--accent-text, var(--accent, #3ecf8e));
+  outline: 2px solid var(--accent-text, var(--accent, #4acd8b));
   outline-offset: 1px;
 }
 
@@ -121,7 +121,7 @@
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--accent-text, var(--accent, #3ecf8e));
+  color: var(--accent-text, var(--accent, #4acd8b));
   font: inherit;
   font-size: 12px;
   font-weight: 600;
@@ -140,9 +140,9 @@
   gap: 0.12rem;
   margin-inline-end: 0.5rem;
   padding: 0.18rem;
-  border: 1px solid var(--border-default, var(--border, #2e2e2e));
+  border: 1px solid var(--border-default, var(--border, #232524));
   border-radius: 0.58rem;
-  background: color-mix(in srgb, var(--studio, var(--bg, #171717)) 65%, transparent);
+  background: color-mix(in srgb, var(--studio, var(--bg, #131413)) 65%, transparent);
 }
 
 .psim-modes::after {
@@ -151,7 +151,7 @@
   inset-block: 0.3rem;
   inset-inline-end: -0.52rem;
   width: 1px;
-  background: var(--border-default, var(--border, #2e2e2e));
+  background: var(--border-default, var(--border, #232524));
 }
 
 .psim-modes button {
@@ -201,7 +201,7 @@
 }
 
 .psim-modes button[aria-selected='true'] svg {
-  color: var(--accent-text, var(--accent, #3ecf8e));
+  color: var(--accent-text, var(--accent, #4acd8b));
   opacity: 1;
 }
 
