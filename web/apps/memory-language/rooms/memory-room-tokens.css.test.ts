@@ -4,9 +4,12 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 const tokensCss = readFileSync(new URL('./memory-room-tokens.css', import.meta.url), 'utf8');
-const styles = new URL('../../../../../linear-bits/web/src/styles/', import.meta.url);
-const themeCss = readFileSync(new URL('themes/index.css', styles), 'utf8');
-const cbCss = readFileSync(new URL('theme-cb-layer.css', styles), 'utf8');
+const host = new URL('../../../../../linear-bits/', import.meta.url);
+const themeCss = readFileSync(
+  new URL('packages/design/src/components/theme-presets.css', host),
+  'utf8',
+);
+const cbCss = readFileSync(new URL('web/src/styles/theme-cb-layer.css', host), 'utf8');
 const presets = [...themeCss.matchAll(/^:root\[data-theme='([^']+)'\]/gm)].map((m) => m[1]!);
 
 const LANES = ['door', 'act', 'data', 'twist', 'room', 'trap', 'witness', 'turn'] as const;
